@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Nyuchi site link is the www host (2026-12-04, #772)
+
+Closes #772. Public links to the bare nyuchi.com host (the README, the sample data and the brand source url) now point at https://www.nyuchi.com, the primary site. Documentation and link metadata only: no change to any API response, token value or published package behaviour.
+
 ### Changed — TypeScript is capped at v6 and Dependabot ignores TypeScript 7 (2026-11-28, #759)
 
 The registry's TypeScript is capped at `^6.0.3`. Dependabot ignores TypeScript major version 7 until the org adopts it by hand. Build tooling only: no change to any shipped content or API response.
