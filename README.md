@@ -267,7 +267,7 @@ agent working in this repo needs to know before pushing.
 | Mukoko News                                                                                      | [news.mukoko.com](https://news.mukoko.com)         | Pan-African news aggregation                                                                                |
 | Mukoko Events                                                                                    | [events.mukoko.com](https://events.mukoko.com)     | Events and cultural gatherings                                                                              |
 | Shamwari                                                                                         | [shamwari.ai](https://shamwari.ai)                 | AI companion with open weights                                                                              |
-| Nyuchi                                                                                           | [nyuchi.com](https://nyuchi.com)                   | Enterprise layer                                                                                            |
+| Nyuchi                                                                                           | [nyuchi.com](https://www.nyuchi.com)                   | Enterprise layer                                                                                            |
 | Bundu                                                                                            | [bundu.family](https://bundu.family)               | The ecosystem                                                                                               |
 
 ---
