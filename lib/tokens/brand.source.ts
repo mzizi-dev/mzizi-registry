@@ -805,7 +805,7 @@ export const ecosystem: BrandEcosystemEntry[] = [
     adopterType: "ecosystem_brand",
   },
   {
-    url: "https://nyuchi.com",
+    url: "https://www.nyuchi.com",
     name: "nyuchi",
     role: "Infrastructure & enterprise",
     voice: "Technical, reliable, industrious",

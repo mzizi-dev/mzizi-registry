@@ -262,7 +262,7 @@ export const sampleData: SampleData = {
       schemaOrgType: "Corporation",
       ecosystemRole: "pillar",
       logo: img("nyuchi-logo", 200, 200),
-      url: "https://nyuchi.com",
+      url: "https://www.nyuchi.com",
       address: { addressLocality: "Harare", addressCountry: "ZW" },
       memberCount: 11,
       bundu: {
