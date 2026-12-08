@@ -10,6 +10,19 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — dependency overrides raised past new advisories (2026-12-08)
+
+`pnpm audit` failed on `main` on advisories published since its last green run. The `pnpm.overrides` now require `cross-spawn` >=7.1.2 (eslint's, Windows command and argument injection), `minimatch` >=11.0.8, `ws` >=8.23.1 (miniflare's, pong flood), `dompurify` >=3.5.0 (`SAFE_FOR_TEMPLATES` bypass) and `terser` >=5.51.3 (sourcemap leak). Build tooling and the sanitizer only: no change to any shipped component.
+
+### Added — `server-problem` and `server-m2m`, the TypeScript server helpers for problem responses and machine tokens (2026-12-08)
+
+Two `registry:lib` items in `n4-safety`, so `@bundu/server` 0.2.0 (mzizi-dev/packages-npm#164) builds them from here like the other `server-*` helpers:
+
+- **`server-problem`:** RFC 9457 `application/problem+json` responses. A status outside 400–599 throws, extensions cannot overwrite the standard members, and a `__proto__` key is kept as data.
+- **`server-m2m`:** WorkOS machine-to-machine bearer-token checks on Web Crypto alone: RS256 only, issuer, audience, expiry with leeway and an optional organization allowlist. The JWKS is cached, an unknown key refetches at most once per cooldown, cached keys keep working through a failed refresh for up to 24 hours, and a key or configuration failure answers 503 rather than 401.
+- **Counts:** `registry.json` 693 to 695 items.
+- **Not changed:** `mzizi-roots-server`. The Nyuchi Servers API already verifies these tokens in Rust; a shared crate waits for a second Rust caller.
+
 ### Changed — TypeScript is capped at v6 and Dependabot ignores TypeScript 7 (2026-11-28, #759)
 
 The registry's TypeScript is capped at `^6.0.3`. Dependabot ignores TypeScript major version 7 until the org adopts it by hand. Build tooling only: no change to any shipped content or API response.

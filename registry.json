@@ -20809,6 +20809,40 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "safety"],
       "dependencies": [],
+      "description": "WorkOS machine-to-machine bearer-token verification (RS256, cached JWKS with stale-if-error). Framework-free on Web APIs (Web Crypto, URL, Headers), so it runs in Astro server routes and middleware, Node and Cloudflare Workers. The TypeScript mirror of Mzizi Roots' mzizi-roots-server.",
+      "docs": "Use it for: WorkOS machine-to-machine bearer-token verification (RS256, cached JWKS with stale-if-error).\nIncludes: WorkOS machine-to-machine bearer-token verification (RS256, cached JWKS with stale-if-error).\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/server-m2m",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-m2m.ts",
+          "target": "lib/server-m2m.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Non-visual helper - no direct a11y requirements"],
+        "collection": "lib",
+        "features": [
+          "WorkOS machine-to-machine bearer-token verification (RS256, cached JWKS with stale-if-error)"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "WorkOS machine-to-machine bearer-token verification (RS256, cached JWKS with stale-if-error)"
+        ]
+      },
+      "name": "server-m2m",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/server-base64url",
+        "https://api.mzizi.dev/v1/ui/server-problem"
+      ],
+      "title": "Server M2m",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
       "description": "Bare-origin URL checks. Framework-free on Web APIs (Web Crypto, URL, Headers), so it runs in Astro server routes and middleware, Node and Cloudflare Workers. The TypeScript mirror of Mzizi Roots' mzizi-roots-server.",
       "docs": "Use it for: Bare-origin URL checks.\nIncludes: Bare-origin URL checks.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/server-origin",
       "files": [
@@ -20830,6 +20864,33 @@
       "name": "server-origin",
       "registryDependencies": [],
       "title": "Server Origin",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
+      "description": "RFC 9457 problem responses (application/problem+json). Framework-free on Web APIs (Web Crypto, URL, Headers), so it runs in Astro server routes and middleware, Node and Cloudflare Workers. The TypeScript mirror of Mzizi Roots' mzizi-roots-server.",
+      "docs": "Use it for: RFC 9457 problem responses (application/problem+json).\nIncludes: RFC 9457 problem responses (application/problem+json).\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/server-problem",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-problem.ts",
+          "target": "lib/server-problem.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Non-visual helper - no direct a11y requirements"],
+        "collection": "lib",
+        "features": ["RFC 9457 problem responses (application/problem+json)"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["RFC 9457 problem responses (application/problem+json)"]
+      },
+      "name": "server-problem",
+      "registryDependencies": [],
+      "title": "Server Problem",
       "type": "registry:lib"
     },
     {
