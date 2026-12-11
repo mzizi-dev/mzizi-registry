@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `site-seo` and `reading-time`, the page helpers the Bundu marketing sites shared (2026-12-11)
+
+Two brand-free `registry:lib` items, so `@bundu/ui` can ship what bundu.org, nyuchi.com and mukoko.com kept as workspace packages in bundu-labs/marketing, which is being split into one repo per site (bundu-labs/marketing#322):
+
+- **`site-seo`** (`n6-pages`): Schema.org JSON-LD builders, `breadcrumb`, `faqPage` and `articleLd` (Article, NewsArticle or BlogPosting). The publisher is an argument. The breadcrumb item type is named `SeoBreadcrumbItem`, so it does not clash with `site-breadcrumbs`.
+- **`reading-time`** (`n2-primitives`): `countWords` and `readingTimeMinutes` for Markdown bodies.
+- **Counts:** `registry.json` 695 to 697 items.
+
+### Security — `mongodb` and `css-what` raised past new advisories (2026-12-11)
+
+`pnpm audit` failed on `main` again, which blocks every commit through the pre-commit hook. The `mongodb` dev dependency (used only by `scripts/push-samples.ts`) now requires >=7.9.1, and a new `pnpm.overrides` entry requires `css-what` >=8.1.0 (astro's svgo). Build tooling only: no change to any shipped component.
+
 ### Security — dependency overrides raised past new advisories (2026-12-08)
 
 `pnpm audit` failed on `main` on advisories published since its last green run. The `pnpm.overrides` now require `cross-spawn` >=7.1.2 (eslint's, Windows command and argument injection), `minimatch` >=11.0.8, `ws` >=8.23.1 (miniflare's, pong flood), `dompurify` >=3.5.0 (`SAFE_FOR_TEMPLATES` bypass) and `terser` >=5.51.3 (sourcemap leak). Build tooling and the sanitizer only: no change to any shipped component.
