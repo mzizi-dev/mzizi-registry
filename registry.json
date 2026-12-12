@@ -19896,6 +19896,33 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Word count and reading time for Markdown bodies. Code fences, inline code, images and link targets are left out of the count; reading time rounds up at 200 words a minute, never under one minute.",
+      "docs": "Use it for: Word count and reading time for Markdown.\nIncludes: Word count and reading time for Markdown.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/reading-time",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/reading-time.ts",
+          "target": "lib/reading-time.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Non-visual helper - no direct a11y requirements"],
+        "collection": "lib",
+        "features": ["Word count and reading time for Markdown"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Word count and reading time for Markdown"]
+      },
+      "name": "reading-time",
+      "registryDependencies": [],
+      "title": "Reading Time",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Record/pause/stop button group with timer display and recording state indicators. The standard media capture control bar. Used in Bytes (video), Campfire (voice notes), and any creation flow involving recording.",
@@ -22416,6 +22443,37 @@
       "registryDependencies": [],
       "title": "Site Section Header",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "pages"],
+      "dependencies": [],
+      "description": "Schema.org JSON-LD builders for marketing pages: BreadcrumbList, FAQPage and Article, NewsArticle or BlogPosting. Pure functions that return plain objects for a JSON-LD script tag. The publisher is an argument, so any site can use them.",
+      "docs": "Use it for: Schema.org JSON-LD for breadcrumbs, FAQ pages and articles.\nIncludes: Schema.org JSON-LD for breadcrumbs, FAQ pages and articles.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/site-seo",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/site-seo.ts",
+          "target": "lib/site-seo.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Non-visual helper - no direct a11y requirements"],
+        "collection": "lib",
+        "features": [
+          "Schema.org JSON-LD for breadcrumbs, FAQ pages and articles"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Schema.org JSON-LD for breadcrumbs, FAQ pages and articles"
+        ]
+      },
+      "name": "site-seo",
+      "registryDependencies": [],
+      "title": "Site SEO",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
