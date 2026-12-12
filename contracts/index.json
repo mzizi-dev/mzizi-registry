@@ -480,6 +480,15 @@
       "rs": null
     },
     {
+      "name": "site/head-meta",
+      "title": "HeadMeta",
+      "version": "1.0.0",
+      "file": "site/head-meta.contract.json",
+      "astro": "site-head-meta",
+      "tsx": "site-head-meta",
+      "rs": null
+    },
+    {
       "name": "site/hero",
       "title": "Hero",
       "version": "1.0.1",

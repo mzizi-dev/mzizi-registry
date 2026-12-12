@@ -22238,6 +22238,44 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["site", "pages"],
       "dependencies": [],
+      "description": "The <head> tags every marketing page needs: canonical link, title, description, robots, Open Graph, Twitter card, article metadata, feed links, and the site's Organization and WebSite JSON-LD plus per-page JSON-LD.",
+      "docs": "Use it for: The <head> metadata of a marketing page: SEO, social cards and JSON-LD (marketing-site family).\nIncludes: Renders, in order: the canonical link; the RSS and JSON Feed alternate links when `brand` names them; <title>; the description and robots metas; the og:* metas; the article:* metas when `ogType` is article; the twitter:* metas; then the Organization, WebSite and each extra JSON-LD script., Robots is `index, follow, max-image-preview:large`, or `noindex, nofollow` with `noIndex`., og:locale is `brand.ogLocale`, else en_US. The image alt tags render only with `ogImageAlt`., JSON-LD is serialised with every `<` escaped as \\u003c, so a string in it cannot close the script element., It renders no element of its own around the tags and no favicon, font, analytics or executable script: those stay in the layout..\nAccessibility: None: it renders metadata only. `fullTitle` is the page title screen readers announce..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/site-head-meta",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/site-head-meta.tsx",
+          "target": "components/ui/site-head-meta.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "None: it renders metadata only. `fullTitle` is the page title screen readers announce."
+        ],
+        "collection": "site",
+        "contract": "site/head-meta",
+        "features": [
+          "Renders, in order: the canonical link; the RSS and JSON Feed alternate links when `brand` names them; <title>; the description and robots metas; the og:* metas; the article:* metas when `ogType` is article; the twitter:* metas; then the Organization, WebSite and each extra JSON-LD script.",
+          "Robots is `index, follow, max-image-preview:large`, or `noindex, nofollow` with `noIndex`.",
+          "og:locale is `brand.ogLocale`, else en_US. The image alt tags render only with `ogImageAlt`.",
+          "JSON-LD is serialised with every `<` escaped as \\u003c, so a string in it cannot close the script element.",
+          "It renders no element of its own around the tags and no favicon, font, analytics or executable script: those stay in the layout."
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The <head> metadata of a marketing page: SEO, social cards and JSON-LD (marketing-site family)"
+        ]
+      },
+      "name": "site-head-meta",
+      "registryDependencies": [],
+      "title": "Site Head Meta",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["site", "pages"],
+      "dependencies": [],
       "description": "The top band of a marketing page: an optional status badge and eyebrow, the page's one serif <h1>, a lead, and at most two pill calls to action, with an optional media region beside (split) or below (stack) the text.",
       "docs": "Use it for: The top band of a marketing page: an optional status badge and eyebrow, the page's one serif <h1>, a lead, and at most two pill calls to action, with an optional media region beside (split) or below (stack) the text (marketing-site family).\nIncludes: The title is the hero's only <h1>., With no media, no split layout, no badge and a variant other than showcase, the markup is the 0.1.x template exactly (the legacy branch): no data-layout, no data-slot on the text column., Otherwise the root carries data-layout, the text column is data-slot=\"hero-text\", the badge is data-slot=\"hero-badge\" and the media region data-slot=\"hero-media\"., The calls to action are CtaButton links (data-slot=\"button\"): the primary is the primary pill, the secondary the ghost pill with an aria-hidden arrow. An external one has target=\"_blank\" and rel=\"noopener noreferrer\"..\nAccessibility: The media region is role=\"group\" with aria-label only when mediaLabel is given., The badge dot and the secondary call to action's arrow are aria-hidden..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/site-hero",
       "files": [
