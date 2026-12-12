@@ -13262,6 +13262,78 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "site-head-meta": [
+    {
+      "name": "brand",
+      "type": "BrandMeta",
+      "required": true
+    },
+    {
+      "name": "canonicalURL",
+      "type": "URL | string",
+      "required": true
+    },
+    {
+      "name": "fullTitle",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "ogImage",
+      "type": "URL | string",
+      "required": true
+    },
+    {
+      "name": "ogImageAlt",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "ogType",
+      "type": "\"website\" | \"article\"",
+      "required": false
+    },
+    {
+      "name": "noIndex",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "articlePublishedTime",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "articleModifiedTime",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "articleAuthor",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "articleSection",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "articleTags",
+      "type": "string[]",
+      "required": false
+    },
+    {
+      "name": "extraLdBlocks",
+      "type": "Record<string, unknown>[]",
+      "required": false
+    }
+  ],
   "site-hero": [
     {
       "name": "title",

@@ -6,7 +6,7 @@ Four families, all in one format. Astro is the default web UI, so every contract
 
 - `app/`: the 35 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
-- `site/`: the marketing-site components (hero, sections, container, breadcrumb, icons, the mineral strip).
+- `site/`: the marketing-site components (hero, sections, container, breadcrumb, head metadata, icons, the mineral strip).
 - `lib/`: the non-visual libraries (N5 resilience: circuit breaker, retry, bulkhead, rate limiter, fallback chain, deadline; N8: the chaos engine), in their own format (`schema/lib-contract.schema.json`): config, operations, and named invariants each held by a test in the implementing crate, plus the shared vectors in `__tests__/fixtures/resilience/`. `mzizi-rs/crates/mzizi-resilience/tests/contract.rs` fails if a contract names a test or fixture that does not exist. **Every new build starts from its contract**, library or component (owner, 2026-10-31).
 - `ui/`: registry primitives in every format (button, card, input, label, alert, skeleton, status badge, native select, segmented control, toaster, safe-area frame, markdown renderer, device code), and the Kweli Address primitives (address code, address share card with QR, the "deliver to" address selector, the private-address row) the trust meter (`mzizi-trust-meter`) and the verified badge (`mzizi-verified-badge`). Where a Dashboard Standard build of the same primitive exists, it is `app-<name>` (`app-button.astro` / `app-button.tsx`) and keeps `app/<name>`; the registry primitive `<name>` keeps `ui/<name>`, and each lists the other under `related`.
 
@@ -120,6 +120,7 @@ Every Discover component also works in a server-filled shell (an Astro page buil
 | --------------------- | ------------- | ---- | ------- | --------------------- | -------------------------------- | ---------- |
 | `site/breadcrumb`     | Breadcrumb    | N6   | 1.0.0   | `site-breadcrumb`     | `site-breadcrumb` (contract)     | —          |
 | `site/container`      | Container     | N6   | 1.0.1   | `site-container`      | `site-container` (contract)      | —          |
+| `site/head-meta`      | HeadMeta      | N6   | 1.0.0   | `site-head-meta`      | `site-head-meta` (contract)      | —          |
 | `site/hero`           | Hero          | N6   | 1.0.1   | `site-hero`           | `site-hero` (contract)           | —          |
 | `site/icon`           | Icon          | N2   | 1.0.0   | `site-icon`           | `site-icon` (contract)           | —          |
 | `site/mineral-strip`  | MineralStrip  | N3   | 1.0.0   | `site-mineral-strip`  | `site-mineral-strip` (contract)  | —          |

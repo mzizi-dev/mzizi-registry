@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `site-head-meta`, the `<head>` metadata of a marketing page, contract `site/head-meta` (2026-12-12)
+
+The shared `HeadMeta` the Bundu marketing sites kept in a workspace package (`layout-meta` in bundu-labs/marketing, which is being split into one repo per site, bundu-labs/marketing#322), now upstream with a contract, an Astro build and a React build:
+
+- **`site-head-meta`** (`n6-pages`): the canonical link, feed links, title, description, robots, Open Graph, Twitter card and article metadata, and the site's Organization and WebSite JSON-LD plus per-page blocks. Site-wide values come in a `brand` prop, so nothing in it names a brand.
+- **Changed from the workspace copy:** `ogType` defaults to `website` and `noIndex` to `false`; JSON-LD escapes `<` as `\u003c`, so a string in it cannot close the script element.
+- **Contract:** `contracts/site/head-meta.contract.json` (1.0.0), with three states. The site family now has 9 contracts. `<title>` carries `data-slot="head-meta"`, since the runners skip `link` and `meta` when finding the root.
+- **Counts:** `registry.json` 697 to 698 items (505 `registry:ui`).
+
 ### Added — `site-seo` and `reading-time`, the page helpers the Bundu marketing sites shared (2026-12-11)
 
 Two brand-free `registry:lib` items, so `@bundu/ui` can ship what bundu.org, nyuchi.com and mukoko.com kept as workspace packages in bundu-labs/marketing, which is being split into one repo per site (bundu-labs/marketing#322):
