@@ -9,8 +9,8 @@ import { buttonVariants } from "@/lib/ui-variants";
  * built on), mapped onto the Five-African-Minerals semantic tokens.
  *
  * Astro adaptation: renders an <a> when `href` is set, otherwise a
- * <button>. Touch targets follow the Ubuntu checklist — 56px (h-14)
- * for the large size, 48px (h-12) minimum — for outdoor, all-ages use.
+ * <button>. Touch targets follow the Bundu floor — `h-control` 49px,
+ * `h-control-lg` 56px, never below a 45px hit region on touch.
  */
 
 const ArrowRight = () => (

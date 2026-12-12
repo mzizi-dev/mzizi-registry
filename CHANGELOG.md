@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — React input, select and textarea radii match the registry spec (2026-12-12)
+
+`inputClasses` and `selectClasses` were `rounded-lg` (14px) and `textareaClasses` was `rounded-lg` too, while `componentSpecs.input` is a pill (9999), the select trigger is `rounded-full` and the textarea is `radius-xl` (17px). The React primitives now match the Astro input and the registry sources. The `react-button` and `react-input` comments name the 45px touch floor, not a 48px minimum.
+
 ### Added — `site-seo` and `reading-time`, the page helpers the Bundu marketing sites shared (2026-12-11)
 
 Two brand-free `registry:lib` items, so `@bundu/ui` can ship what bundu.org, nyuchi.com and mukoko.com kept as workspace packages in bundu-labs/marketing, which is being split into one repo per site (bundu-labs/marketing#322):
