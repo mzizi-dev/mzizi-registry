@@ -783,6 +783,8 @@ export const REGISTRY_FILES: readonly string[] = [
   "n6-pages/site-breadcrumbs.ts",
   "n6-pages/site-container.astro",
   "n6-pages/site-container.tsx",
+  "n6-pages/site-head-meta.astro",
+  "n6-pages/site-head-meta.tsx",
   "n6-pages/site-hero.astro",
   "n6-pages/site-hero.tsx",
   "n6-pages/site-section-header.astro",

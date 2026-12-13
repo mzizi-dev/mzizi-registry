@@ -29,7 +29,7 @@ source of truth checked from both directions.
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 ```
 
-**697 registry items** (`registry.json`: 504 `registry:ui`, 105 `registry:block` and 88 libraries, hooks and other items) across 8 architectural nodes and 4 rungs, served from disk —
+**698 registry items** (`registry.json`: 505 `registry:ui`, 105 `registry:block` and 88 libraries, hooks and other items) across 8 architectural nodes and 4 rungs, served from disk —
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.

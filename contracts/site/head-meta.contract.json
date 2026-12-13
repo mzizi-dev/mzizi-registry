@@ -1,0 +1,348 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "site/head-meta",
+  "title": "HeadMeta",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The <head> tags every marketing page needs: canonical link, title, description, robots, Open Graph, Twitter card, article metadata, feed links, and the site's Organization and WebSite JSON-LD plus per-page JSON-LD.",
+  "implementations": {
+    "astro": {
+      "registry": "site-head-meta",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/HeadMeta.astro",
+      "since": "0.18.0"
+    },
+    "tsx": {
+      "registry": "site-head-meta",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["site-seo", "site-breadcrumb", "discover-meta"]
+  },
+  "props": [
+    {
+      "name": "brand",
+      "type": "BrandMeta",
+      "required": true,
+      "description": "Site-wide values: `siteName` (og:site_name), `twitterHandle` (twitter:site), optional `ogLocale` (default en_US), optional `rssTitle` and `jsonFeedTitle` (feed links to /rss.xml and /feed.json), and the `organizationLd` and `webSiteLd` JSON-LD objects."
+    },
+    {
+      "name": "canonicalURL",
+      "type": "URL | string",
+      "required": true,
+      "description": "The page's canonical URL: the canonical link and og:url."
+    },
+    {
+      "name": "fullTitle",
+      "type": "string",
+      "required": true,
+      "description": "The <title>, og:title and twitter:title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "The meta description, og:description and twitter:description."
+    },
+    {
+      "name": "ogImage",
+      "type": "URL | string",
+      "required": true,
+      "description": "The share image: og:image and twitter:image. The caller chooses it."
+    },
+    {
+      "name": "ogImageAlt",
+      "type": "string",
+      "required": false,
+      "description": "og:image:alt and twitter:image:alt; neither renders without it."
+    },
+    {
+      "name": "ogType",
+      "type": "\"website\" | \"article\"",
+      "required": false,
+      "description": "og:type. Only `article` renders the article:* tags.",
+      "default": "website",
+      "values": ["website", "article"]
+    },
+    {
+      "name": "noIndex",
+      "type": "boolean",
+      "required": false,
+      "description": "`true` sets robots to noindex, nofollow.",
+      "default": "false"
+    },
+    {
+      "name": "articlePublishedTime",
+      "type": "string",
+      "required": false,
+      "description": "article:published_time (ISO 8601), on articles only."
+    },
+    {
+      "name": "articleModifiedTime",
+      "type": "string",
+      "required": false,
+      "description": "article:modified_time, on articles only."
+    },
+    {
+      "name": "articleAuthor",
+      "type": "string",
+      "required": false,
+      "description": "article:author, on articles only."
+    },
+    {
+      "name": "articleSection",
+      "type": "string",
+      "required": false,
+      "description": "article:section, on articles only."
+    },
+    {
+      "name": "articleTags",
+      "type": "string[]",
+      "required": false,
+      "description": "One article:tag each, on articles only.",
+      "default": "[]"
+    },
+    {
+      "name": "extraLdBlocks",
+      "type": "Record<string, unknown>[]",
+      "required": false,
+      "description": "Per-page schema.org objects, each in its own JSON-LD script after the site-wide two.",
+      "default": "[]"
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Renders, in order: the canonical link; the RSS and JSON Feed alternate links when `brand` names them; <title data-slot=\"head-meta\">, the fragment's one non-link, non-meta element; the description and robots metas; the og:* metas; the article:* metas when `ogType` is article; the twitter:* metas; then the Organization, WebSite and each extra JSON-LD script.",
+    "Robots is `index, follow, max-image-preview:large`, or `noindex, nofollow` with `noIndex`.",
+    "og:locale is `brand.ogLocale`, else en_US. The image alt tags render only with `ogImageAlt`.",
+    "JSON-LD is serialised with every `<` escaped as \\u003c, so a string in it cannot close the script element.",
+    "It renders no element of its own around the tags and no favicon, font, analytics or executable script: those stay in the layout."
+  ],
+  "states": {
+    "default": {
+      "description": "A website page with both feeds and an image alt.",
+      "props": {
+        "brand": {
+          "siteName": "Example Foundation",
+          "twitterHandle": "@example",
+          "rssTitle": "Example Foundation news",
+          "jsonFeedTitle": "Example Foundation news (JSON)",
+          "organizationLd": {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Example Foundation",
+            "url": "https://example.org/"
+          },
+          "webSiteLd": {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Example Foundation",
+            "url": "https://example.org/"
+          }
+        },
+        "canonicalURL": "https://example.org/about",
+        "fullTitle": "About | Example Foundation",
+        "description": "Who we are.",
+        "ogImage": "https://example.org/og/about.png",
+        "ogImageAlt": "The team"
+      }
+    },
+    "article": {
+      "description": "An article with its metadata, two tags and one extra JSON-LD block.",
+      "props": {
+        "brand": {
+          "siteName": "Example Foundation",
+          "twitterHandle": "@example",
+          "rssTitle": "Example Foundation news",
+          "jsonFeedTitle": "Example Foundation news (JSON)",
+          "organizationLd": {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Example Foundation",
+            "url": "https://example.org/"
+          },
+          "webSiteLd": {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Example Foundation",
+            "url": "https://example.org/"
+          }
+        },
+        "canonicalURL": "https://example.org/news/launch",
+        "fullTitle": "We launched | Example Foundation",
+        "description": "The launch.",
+        "ogImage": "/og/launch.png",
+        "ogType": "article",
+        "articlePublishedTime": "2026-12-01T08:00:00Z",
+        "articleModifiedTime": "2026-12-02T08:00:00Z",
+        "articleAuthor": "A. Writer",
+        "articleSection": "News",
+        "articleTags": ["launch", "open"],
+        "extraLdBlocks": [
+          {
+            "@type": "NewsArticle",
+            "headline": "We launched </script><b>"
+          }
+        ]
+      }
+    },
+    "noindex": {
+      "description": "A hidden page on a site with no feeds, another locale, no image alt, and article fields ignored on a website.",
+      "props": {
+        "brand": {
+          "siteName": "Example",
+          "twitterHandle": "@example",
+          "ogLocale": "en_ZW",
+          "organizationLd": {
+            "@type": "Organization",
+            "name": "Example"
+          },
+          "webSiteLd": {
+            "@type": "WebSite",
+            "name": "Example"
+          }
+        },
+        "canonicalURL": "https://example.org/draft",
+        "fullTitle": "Draft",
+        "description": "Not for search.",
+        "ogImage": "/og.png",
+        "noIndex": true,
+        "articleAuthor": "Ignored"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [],
+    "keyboard": ["None: nothing it renders is visible."],
+    "focus": ["None."],
+    "aria": [
+      "None: it renders metadata only. `fullTitle` is the page title screen readers announce."
+    ],
+    "wcag": ["2.4.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [],
+    "brandOverlay": "Nothing visual. The brand reaches it only as data in `brand`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: the only <script> elements are JSON-LD data, never executed."
+  },
+  "responsive": ["Not applicable: it renders <head> metadata only."],
+  "contract": "contract\n  slot is \"head-meta\"\n  when default shows title \"About | Example Foundation\"\n  when noindex shows title \"Draft\"\nend",
+  "checks": [
+    {
+      "say": "One title.",
+      "state": "*",
+      "select": "title",
+      "count": 1
+    },
+    {
+      "say": "The canonical link.",
+      "select": "link[rel=\"canonical\"][href=\"https://example.org/about\"]",
+      "count": 1
+    },
+    {
+      "say": "Both feed links.",
+      "select": "link[rel=\"alternate\"]",
+      "count": 2
+    },
+    {
+      "say": "Indexable by default.",
+      "select": "meta[name=\"robots\"][content=\"index, follow, max-image-preview:large\"]",
+      "count": 1
+    },
+    {
+      "say": "og:type defaults to website.",
+      "select": "meta[property=\"og:type\"][content=\"website\"]",
+      "count": 1
+    },
+    {
+      "say": "og:locale defaults to en_US.",
+      "select": "meta[property=\"og:locale\"][content=\"en_US\"]",
+      "count": 1
+    },
+    {
+      "say": "The image alt, on Open Graph and Twitter.",
+      "select": "meta[content=\"The team\"]",
+      "count": 2
+    },
+    {
+      "say": "No article tags on a website page.",
+      "select": "meta[property^=\"article:\"]",
+      "absent": true
+    },
+    {
+      "say": "The two site-wide JSON-LD blocks.",
+      "select": "script[type=\"application/ld+json\"]",
+      "count": 2
+    },
+    {
+      "say": "A large Twitter card.",
+      "state": "*",
+      "select": "meta[name=\"twitter:card\"][content=\"summary_large_image\"]",
+      "count": 1
+    },
+    {
+      "say": "Article metadata: published, modified, author, section and one tag each.",
+      "state": "article",
+      "select": "meta[property^=\"article:\"]",
+      "count": 6
+    },
+    {
+      "say": "og:type article.",
+      "state": "article",
+      "select": "meta[property=\"og:type\"][content=\"article\"]",
+      "count": 1
+    },
+    {
+      "say": "The extra JSON-LD block after the site-wide two.",
+      "state": "article",
+      "select": "script[type=\"application/ld+json\"]",
+      "count": 3
+    },
+    {
+      "say": "A < in JSON-LD is escaped, so the script is not closed early.",
+      "state": "article",
+      "select": "script[type=\"application/ld+json\"] + b",
+      "absent": true
+    },
+    {
+      "say": "noIndex hides the page.",
+      "state": "noindex",
+      "select": "meta[name=\"robots\"][content=\"noindex, nofollow\"]",
+      "count": 1
+    },
+    {
+      "say": "No feeds named, no feed links.",
+      "state": "noindex",
+      "select": "link[rel=\"alternate\"]",
+      "absent": true
+    },
+    {
+      "say": "No alt, no image alt tags.",
+      "state": "noindex",
+      "select": "meta[property=\"og:image:alt\"], meta[name=\"twitter:image:alt\"]",
+      "absent": true
+    },
+    {
+      "say": "Article fields are ignored on a website page.",
+      "state": "noindex",
+      "select": "meta[property^=\"article:\"]",
+      "absent": true
+    },
+    {
+      "say": "The brand's locale.",
+      "state": "noindex",
+      "select": "meta[property=\"og:locale\"][content=\"en_ZW\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The feed paths are fixed at /rss.xml and /feed.json.",
+    "Favicons, fonts, theme-flash guards and analytics are deliberately left to the layout, so their order stays explicit there."
+  ]
+}
