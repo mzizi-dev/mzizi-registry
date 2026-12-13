@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-13)
+
+Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
+
+- **Rounded:** `home`, `calendar`, `truck`, `bag`, `panel-left`, `log-out`, `book`, `inbox`, `wallet`, `file`, `message`, `clipboard`, `server`, `trash`, `image`, `mail`, `grid`, `copy`. `mail`'s flap now starts at the end of the corner arc (y 8, was 7).
+- **Left sharp on purpose:** points that are the shape itself (`star`, `shield`, `shield-check`, `warning`, `badge-check`, `sparkle`), arrows, chevrons and the file's folded corner.
+- **The rule is written down** in the `site-icons.ts` header, so a new glyph follows it.
+- **Builds:** the Astro and React `Icon` (`site-icon`) both draw from `ICON_PATHS`, so both change; `@bundu/ui` picks it up when mzizi-dev/packages-npm bumps its registry pin. There is no Rust build of the Icon set yet (`contracts/site/icon.contract.json` has `rs: null`).
+
 ### Added — `site-head-meta`, the `<head>` metadata of a marketing page, contract `site/head-meta` (2026-12-12)
 
 The shared `HeadMeta` the Bundu marketing sites kept in a workspace package (`layout-meta` in bundu-labs/marketing, which is being split into one repo per site, bundu-labs/marketing#322), now upstream with a contract, an Astro build and a React build:
