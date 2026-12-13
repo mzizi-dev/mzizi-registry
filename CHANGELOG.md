@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — `BrandMark` and `nyuchi-logo` write the wordmark with an initial capital (2026-12-13)
+
+The owner's ruling of 2026-11-23 (#752) now reaches the rendered components, as the owner asked on 2026-12-13 (#792). Closes the "Not changed here" note of #752 for the components.
+
+- **`app-brand-mark`** (Astro and React): the wordmark reads Nyuchi, Mukoko and Kweli, without the `lowercase` class, and the mark's alt text is the capitalised name. The `brand` values stay `nyuchi`, `mukoko` and `kweli`.
+- **`nyuchi-logo`**: the wordmark and alt text read Nyuchi; a suffix shows as written.
+- **Contract `app/brand-mark` 1.4.0**: the summary, the alt and text checks and the Kweli tagline example (`Mukoko · Africa`) follow.
+- **Not changed here:** `plugin/skills/mzizi-design` and `plugin/skills/mukoko-design` still say lowercase; they follow `@nyuchi/mzizi-skills` in mzizi-dev/agent-tools. `@bundu/ui` follows with a registry pin bump (mzizi-dev/packages-npm#168).
+
 ### Added — `site-head-meta`, the `<head>` metadata of a marketing page, contract `site/head-meta` (2026-12-12)
 
 The shared `HeadMeta` the Bundu marketing sites kept in a workspace package (`layout-meta` in bundu-labs/marketing, which is being split into one repo per site, bundu-labs/marketing#322), now upstream with a contract, an Astro build and a React build:
