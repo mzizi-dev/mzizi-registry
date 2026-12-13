@@ -64,7 +64,7 @@ Every format that exists is tested against the contract, here:
 | `app/stat-tile`          | StatTile          | N6   | 1.0.0   | `app-stat-tile`          | `app-stat-tile` (contract)          | —                       |
 | `app/info-tip`           | InfoTip           | N6   | 1.0.0   | `app-info-tip`           | `app-info-tip` (contract)           | —                       |
 | `app/empty-state`        | EmptyState        | N6   | 1.0.0   | `app-empty-state`        | `app-empty-state` (contract)        | —                       |
-| `app/brand-mark`         | BrandMark         | N3   | 1.3.0   | `app-brand-mark`         | `app-brand-mark` (contract)         | —                       |
+| `app/brand-mark`         | BrandMark         | N3   | 1.4.0   | `app-brand-mark`         | `app-brand-mark` (contract)         | —                       |
 | `app/data-table`         | DataTable         | N6   | 1.2.0   | `app-data-table`         | `app-data-table` (contract)         | —                       |
 | `app/plan-summary`       | PlanSummary       | N6   | 1.0.0   | `app-plan-summary`       | `app-plan-summary` (contract)       | —                       |
 | `app/tier-status`        | TierStatus        | N6   | 1.2.0   | `app-tier-status`        | `app-tier-status` (contract)        | —                       |

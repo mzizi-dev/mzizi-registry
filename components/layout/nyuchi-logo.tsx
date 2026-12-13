@@ -4,7 +4,7 @@ export interface NyuchiLogoProps {
   size?: number
   /** When `true`, render the wordmark text alongside the mark. */
   showWordmark?: boolean
-  /** Optional secondary word displayed in muted colour after "nyuchi". */
+  /** Optional secondary word displayed in muted colour after "Nyuchi". */
   suffix?: string
   className?: string
 }
@@ -30,7 +30,7 @@ export function NyuchiLogo({
       {/* Light surfaces: copper bee. Dark surfaces: gold bee. Transparent PNGs. */}
       <img
         src="/icons/nyuchi-icon-light.png"
-        alt="nyuchi"
+        alt="Nyuchi"
         width={size}
         height={size}
         decoding="async"
@@ -47,9 +47,9 @@ export function NyuchiLogo({
       />
       {showWordmark && (
         <>
-          <span className="tracking-tight lowercase">nyuchi</span>
+          <span className="tracking-tight">Nyuchi</span>
           {suffix && (
-            <span className="tracking-tight text-muted-foreground lowercase">{suffix}</span>
+            <span className="tracking-tight text-muted-foreground">{suffix}</span>
           )}
         </>
       )}

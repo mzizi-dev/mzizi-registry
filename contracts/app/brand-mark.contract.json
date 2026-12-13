@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/brand-mark",
   "title": "BrandMark",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "node": 3,
   "kind": "primitive",
-  "summary": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, or, for a brand with no pair, its own shipped mark, never redrawn), with its lower-case serif wordmark and an optional tagline when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme.",
+  "summary": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, or, for a brand with no pair, its own shipped mark, never redrawn), with its serif wordmark in an initial capital (Nyuchi, Mukoko, Kweli) and an optional tagline when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme.",
   "implementations": {
     "astro": {
       "registry": "app-brand-mark",
@@ -53,7 +53,7 @@
       "name": "tagline",
       "type": "string",
       "required": false,
-      "description": "A muted line under the wordmark, for a mini-app's lockup (Kweli: \"mukoko · Africa\"). Shown only with `wordmark`."
+      "description": "A muted line under the wordmark, for a mini-app's lockup (Kweli: \"Mukoko · Africa\"). Shown only with `wordmark`."
     },
     {
       "name": "decorative",
@@ -118,13 +118,13 @@
       "props": {
         "brand": "kweli",
         "wordmark": true,
-        "tagline": "mukoko · Africa"
+        "tagline": "Mukoko · Africa"
       }
     },
     "tagline-without-wordmark": {
       "props": {
         "brand": "kweli",
-        "tagline": "mukoko · Africa"
+        "tagline": "Mukoko · Africa"
       }
     },
     "eager": {
@@ -152,7 +152,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": ["The wordmark truncates; the mark never shrinks."],
-  "contract": "contract\n  slot is \"brand-mark\"\n  when lockup shows span \"nyuchi\"\nend",
+  "contract": "contract\n  slot is \"brand-mark\"\n  when lockup shows span \"Nyuchi\"\nend",
   "checks": [
     {
       "say": "Two marks, light and dark.",
@@ -165,7 +165,7 @@
       "select": "img",
       "count": 2,
       "attr": {
-        "alt": "nyuchi",
+        "alt": "Nyuchi",
         "width": "28",
         "height": "28"
       }
@@ -193,7 +193,7 @@
       "select": "img",
       "count": 2,
       "attr": {
-        "alt": "mukoko"
+        "alt": "Mukoko"
       }
     },
     {
@@ -222,7 +222,7 @@
       "state": "mukoko-lockup",
       "select": "[data-slot=\"brand-wordmark\"]",
       "count": 1,
-      "text": "mukoko"
+      "text": "Mukoko"
     },
     {
       "say": "Kweli shows the Kweli pair, named.",
@@ -230,7 +230,7 @@
       "select": "img",
       "count": 2,
       "attr": {
-        "alt": "kweli"
+        "alt": "Kweli"
       }
     },
     {
@@ -250,14 +250,14 @@
       "state": "kweli-lockup",
       "select": "[data-slot=\"brand-wordmark\"]",
       "count": 1,
-      "text": "kweli"
+      "text": "Kweli"
     },
     {
       "say": "The Kweli lockup carries its tagline.",
       "state": "kweli-lockup",
       "select": "[data-slot=\"brand-tagline\"]",
       "count": 1,
-      "text": "mukoko · Africa"
+      "text": "Mukoko · Africa"
     },
     {
       "say": "In the lockup the images are decorative.",
