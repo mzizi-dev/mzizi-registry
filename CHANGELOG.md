@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — economy topics in `semanticIcons` (2026-12-14, #796)
+
+Thirteen semantic names for the topics of an economy page, so `<Icon name="mining" />` works and a later change of glyph happens here once (#797):
+
+- **Economy group:** `growth` (TrendingUp), `money` (Banknote), `markets` (ChartCandlestick), `trade` (ArrowLeftRight), `mining` (Pickaxe), `minerals` (Gem), `farming` (Wheat), `tobacco` (Leaf), `fuel` (Fuel), `power` (Zap), `water` (Waves), `costOfLiving` (ShoppingBasket) and `government` (Landmark).
+- **No new glyphs:** each name points at an existing Lucide icon, so the set stays in one style. First user: the Zim Economy dashboard (economy.travel-info.co.zw).
+
 ### Changed — `BrandMark` and `nyuchi-logo` write the wordmark with an initial capital (2026-12-13)
 
 The owner's ruling of 2026-11-23 (#752) now reaches the rendered components, as the owner asked on 2026-12-13 (#792). Closes the "Not changed here" note of #752 for the components.
