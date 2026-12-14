@@ -26,7 +26,7 @@
   background-color: var(--background);
   color: var(--foreground);
   font-size: var(--fs-body);
-  line-height: 1.5;
+  line-height: var(--leading-floor);
 
   [data-slot="sr-only"] {
     position: absolute;
@@ -84,7 +84,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-floor);
-  padding: 0 var(--space-base);
+  padding: 0 var(--space-control-x);
   border-radius: var(--r-full);
   background-color: var(--docs-accent);
   color: var(--primary-foreground);
@@ -139,9 +139,9 @@
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: var(--space-base);
+  gap: var(--space-control-between);
   min-height: var(--docs-header-height);
-  padding: 0 var(--space-base);
+  padding: 0 var(--space-page-x);
   border-bottom: 1px solid var(--border);
   background-color: var(--background);
 }
@@ -149,7 +149,7 @@
 [data-slot="docs-shell"] :is([data-slot="brand"], [data-slot="sidebar-brand"]) {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-control-between);
   min-height: var(--target-floor);
   font-weight: 600;
   text-decoration: none;
@@ -195,7 +195,7 @@
 
   ul {
     display: flex;
-    gap: var(--space-xs);
+    gap: var(--space-control-between);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -206,7 +206,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-floor);
-  padding: 0 var(--space-md);
+  padding: 0 var(--space-control-x);
   border-radius: var(--r-full);
   color: var(--muted-foreground);
   text-decoration: none;
@@ -225,9 +225,9 @@
 [data-slot="header-actions"] {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-control-between);
   margin-left: auto;
-  padding: var(--space-xs);
+  padding: var(--gap-floor);
   border: 1px solid var(--border);
   border-radius: var(--r-full);
 }
@@ -243,7 +243,7 @@
   width: min(var(--docs-sidebar-width), 85vw);
   height: 100dvh;
   margin: 0;
-  padding: var(--space-base);
+  padding: var(--space-page-x);
   overflow-y: auto;
   border: 0;
   border-right: 1px solid var(--sidebar-border);
@@ -264,6 +264,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control-between);
   }
 }
 
@@ -278,8 +281,8 @@
 }
 
 [data-slot="sidebar-group-label"] {
-  margin: 0 0 var(--space-xs);
-  padding: 0 var(--space-md);
+  margin: 0 0 var(--gap-floor);
+  padding: 0 var(--space-control-x);
   color: var(--muted-foreground);
   font-size: var(--fs-small);
   font-weight: 600;
@@ -290,7 +293,7 @@
   display: flex;
   align-items: center;
   min-height: var(--target-floor);
-  padding: 0 var(--space-md);
+  padding: 0 var(--space-control-x);
   border-radius: var(--r-full);
   text-decoration: none;
   cursor: pointer;
@@ -308,8 +311,9 @@
 }
 
 [data-slot="sidebar-sub"] > ul {
-  margin-left: var(--space-md);
-  padding-left: var(--space-sm);
+  margin-top: var(--space-control-between);
+  margin-left: var(--space-control-x);
+  padding-left: var(--space-control-between);
   border-left: 1px solid var(--sidebar-border);
 }
 
@@ -319,7 +323,7 @@
   min-width: 0;
   max-width: 50rem;
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-base);
+  padding: var(--space-lg) var(--space-page-x);
 
   &:focus {
     outline: none;
@@ -339,13 +343,16 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control-between);
   }
 }
 
 [data-slot="footer-inner"] {
   max-width: 80rem;
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-base);
+  padding: var(--space-lg) var(--space-page-x);
 }
 
 [data-slot="footer-grid"] {
@@ -365,7 +372,7 @@
 }
 
 [data-slot="footer-heading"] {
-  margin: 0 0 var(--space-xs);
+  margin: 0 0 var(--gap-floor);
   font-size: var(--fs-small);
   font-weight: 600;
 }
@@ -417,7 +424,7 @@
   }
 
   [data-slot="docs-main"] {
-    padding: var(--space-lg) var(--space-lg);
+    padding: var(--space-lg) var(--space-page-x-wide);
   }
 
   [data-slot="footer-grid"] {
