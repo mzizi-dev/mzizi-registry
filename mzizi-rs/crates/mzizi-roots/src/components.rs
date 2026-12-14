@@ -17,6 +17,9 @@ pub mod card;
 #[path = "generated/chart.rs"]
 pub mod chart;
 
+#[path = "generated/docs-shell.rs"]
+pub mod docs_shell;
+
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
