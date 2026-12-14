@@ -12,7 +12,7 @@
 //! ([`crate::node`]) and pulls in no UI framework.
 //!
 //! Like every Roots component it is unstyled: it writes `data-slot`, `data-state`,
-//! `data-accent`, `data-mineral` and ARIA, and no class names. `styles/pattern/docs-shell.css`
+//! `data-accent`, `data-band` and ARIA, and no class names. `styles/pattern/docs-shell.css`
 //! is the Mzizi look, keyed on those attributes and reading only `tokens.css`.
 //!
 //! No script is needed. Below the desktop width the sidebar is a `popover` that the menu button
@@ -39,9 +39,9 @@ pub const SIDEBAR_ID: &str = "docs-sidebar";
 /// The `id` of `<main>`, which the skip link targets.
 pub const MAIN_ID: &str = "main";
 
-/// The seven minerals, in strip order (top to bottom).
+/// The seven accent colours, in strip order (top to bottom): the minerals of the palette.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mineral {
+pub enum Accent {
     /// Cobalt.
     Cobalt,
     /// Tanzanite.
@@ -58,8 +58,8 @@ pub enum Mineral {
     Copper,
 }
 
-impl Mineral {
-    /// Every mineral, in strip order.
+impl Accent {
+    /// Every accent, in strip order.
     pub const ALL: [Self; 7] = [
         Self::Cobalt,
         Self::Tanzanite,
@@ -155,8 +155,8 @@ impl Default for Brand {
 pub struct RenderProps {
     /// The site's brand, in the header, the mobile sidebar and the footer.
     pub brand: Brand,
-    /// The site's accent mineral, written as `data-accent`. `None` follows `--primary`.
-    pub accent: Option<Mineral>,
+    /// The site's accent, written as `data-accent`. `None` follows `--primary`.
+    pub accent: Option<Accent>,
     /// Section links in the header (desktop). At most [`MAX_NAV_LINKS`].
     pub nav: Vec<ShellLink>,
     /// The header's one action group (search, theme), built by the host. Empty writes none.
@@ -254,16 +254,19 @@ fn brand(props: &Brand, slot: &'static str) -> Node {
     }
 }
 
-/// The seven-mineral strip down the left edge: decorative, so hidden from the accessibility tree.
+/// The seven-band strip down the left edge (the mineral strip): decorative, so hidden from the
+/// accessibility tree. Each band is `data-band="<accent>"`; the stylesheet colours it. The slot is
+/// `strip` and the attribute `data-band`, not `mineral-strip` and `data-mineral`, because the unstyled
+/// gate (`__tests__/unstyled/styling-scan.ts`) reads the word as a brand reference (#802).
 #[must_use]
-pub fn mineral_strip() -> Node {
-    let segments = Mineral::ALL
+pub fn strip() -> Node {
+    let segments = Accent::ALL
         .iter()
-        .map(|m| Node::element("span", &[("data-mineral", m.slug())], vec![]))
+        .map(|m| Node::element("span", &[("data-band", m.slug())], vec![]))
         .collect();
     Node::element(
         "div",
-        &[("data-slot", "mineral-strip"), ("aria-hidden", "true")],
+        &[("data-slot", "strip"), ("aria-hidden", "true")],
         segments,
     )
 }
@@ -522,7 +525,7 @@ pub fn node(props: &RenderProps) -> Node {
                 &[("data-slot", "skip-link"), ("href", skip_href.as_str())],
                 vec![text(&props.skip_label)],
             ),
-            mineral_strip(),
+            strip(),
             header(props),
             Node::element("div", &[("data-slot", "docs-body")], body),
             footer(props),

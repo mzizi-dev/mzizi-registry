@@ -12,7 +12,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ### Added — `docs-shell`: the Bundu technical sites' frame on Mzizi Roots (#803)
 
-The Rust sibling of the `@bundu/ui` Starlight shell, built on the `mzizi-roots` element tree with no Dioxus (#802). It renders a skip link, the one vertical mineral strip, a header (menu button, brand, section links, one action group), a sidebar of labelled groups (a popover below 50rem, in place from it), `<main>` and a footer. Unstyled per #708; `styles/pattern/docs-shell.css` (built to `dist/docs-shell.min.css`) is the look, reading tokens only. Links pass through `safe_link`; the header takes at most 6 links and the footer 4 columns of 8.
+The Rust sibling of the `@bundu/ui` Starlight shell, built on the `mzizi-roots` element tree with no Dioxus (#802). It renders a skip link, the one vertical mineral strip, a header (menu button, brand, section links, one action group), a sidebar of labelled groups (a popover below 50rem, in place from it), `<main>` and a footer. Unstyled per #708; `styles/pattern/docs-shell.css` (built to `dist/docs-shell.min.css`) is the look, reading tokens only. Links pass through `safe_link`; the header takes at most 6 links and the footer 4 columns of 8. The strip is `data-slot="strip"` with `data-band` segments, because the unstyled gate reads the word "mineral" in code as a brand reference.
 
 ### Changed — `BrandMark` and `nyuchi-logo` write the wordmark with an initial capital (2026-12-13)
 

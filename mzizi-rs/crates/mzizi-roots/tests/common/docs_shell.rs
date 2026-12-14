@@ -4,7 +4,7 @@
 #![allow(dead_code)]
 
 use mzizi_roots::components::docs_shell::{
-    Brand, FooterColumn, Mineral, RenderProps, ShellLink, SidebarGroup, SidebarItem,
+    Accent, Brand, FooterColumn, RenderProps, ShellLink, SidebarGroup, SidebarItem,
 };
 use mzizi_roots::node::Node;
 
@@ -41,7 +41,7 @@ pub fn full() -> RenderProps {
                 )],
             )],
         },
-        accent: Some(Mineral::Malachite),
+        accent: Some(Accent::Malachite),
         nav: vec![
             ShellLink {
                 current: true,
