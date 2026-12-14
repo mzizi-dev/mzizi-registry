@@ -23,7 +23,7 @@ fn landmarks_and_order() {
     let html = render(&full());
     let order = [
         "data-slot=\"skip-link\" href=\"#main\"",
-        "data-slot=\"strip\" aria-hidden=\"true\"",
+        "data-slot=\"mineral-strip\" aria-hidden=\"true\"",
         "<header data-slot=\"docs-header\"",
         "<nav data-slot=\"docs-sidebar\" id=\"docs-sidebar\" aria-label=\"Main\" popover=\"auto\"",
         "<main data-slot=\"docs-main\" id=\"main\" tabindex=\"-1\"",
@@ -38,11 +38,11 @@ fn landmarks_and_order() {
     }
     assert_eq!(html.matches("<main").count(), 1);
     assert_eq!(
-        html.matches("data-slot=\"strip\"").count(),
+        html.matches("data-slot=\"mineral-strip\"").count(),
         1,
         "one strip, vertical"
     );
-    assert_eq!(html.matches("data-band=").count(), 7);
+    assert_eq!(html.matches("data-mineral=").count(), 7);
     assert!(html.contains("data-accent=\"malachite\""));
 }
 

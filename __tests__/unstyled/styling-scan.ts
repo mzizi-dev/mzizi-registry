@@ -8,7 +8,10 @@
  *   - a colour literal: `#rgb`, `#rrggbb`, `#rrggbbaa` (anchors in `href` and `url(#…)` are not colours),
  *     `rgb(`, `rgba(`, `hsl(`, `hsla(`, `oklch(`;
  *   - a length literal in code: `12px`, `0.75rem`;
- *   - a brand reference: `--mineral-*`, `--brand-*`, the word `mineral`, or a brand wordmark.
+ *   - a brand reference: `--mineral-*`, `--brand-*`, the word `mineral`, or a brand wordmark. Two names
+ *     that carry the word are not references: the `data-mineral` attribute (docs/unstyled/decisions.md)
+ *     and the `mineral-strip` slot, the name of the brand element (owner, 2026-12-14: "Mineral strip is
+ *     a branding choice"). Their colours stay in a stylesheet.
  * A pass-through is a class attribute whose value is one bare identifier from PASS_THROUGH_NAMES. Such a
  * component takes the adopter's classes and emits none of its own, so it is not styling.
  * Counts are a heuristic (about ±5%). The ratchet in structure.test.ts is the contract, not the count.
@@ -34,7 +37,7 @@ export const PASS_THROUGH_NAMES = new Set([
 ]);
 
 const BRAND_RE =
-  /--(?:mineral|brand)-[\w-]+|\bmineral\b|\b(?:mukoko|nyuchi|bundu|kweli|shamwari)\b/i;
+  /--(?:mineral|brand)-[\w-]+|(?<!data-)\bmineral\b(?!-strip\b)|\b(?:mukoko|nyuchi|bundu|kweli|shamwari)\b/i;
 const COLOUR_RE = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/;
 const LENGTH_RE = /(?<![\w.-])\d+(?:\.\d+)?(?:px|rem)\b/;
 const COMPOSE_RE =

@@ -8,7 +8,7 @@
  * desktop width, in place from it), the page, and a full-width footer.
  *
  * It targets only the attributes the component writes (data-slot, data-state,
- * data-accent, data-band, aria-current) and reads values only from
+ * data-accent, data-mineral, aria-current) and reads values only from
  * tokens.css, so the hit region and body size follow the Bundu floor for the
  * pointer in use. Load it after tokens.css and floor.css.
  * ════════════════════════════════════════════════════════════════════════════ */
@@ -52,13 +52,27 @@
 }
 
 /* The accent: a mineral's AA text colour, so links and the active item pass AA. */
-[data-slot="docs-shell"][data-accent="cobalt"] { --docs-accent: var(--mineral-cobalt-aa); }
-[data-slot="docs-shell"][data-accent="tanzanite"] { --docs-accent: var(--mineral-tanzanite-aa); }
-[data-slot="docs-shell"][data-accent="malachite"] { --docs-accent: var(--mineral-malachite-aa); }
-[data-slot="docs-shell"][data-accent="gold"] { --docs-accent: var(--mineral-gold-aa); }
-[data-slot="docs-shell"][data-accent="terracotta"] { --docs-accent: var(--mineral-terracotta-aa); }
-[data-slot="docs-shell"][data-accent="sodalite"] { --docs-accent: var(--mineral-sodalite-aa); }
-[data-slot="docs-shell"][data-accent="copper"] { --docs-accent: var(--mineral-copper-aa); }
+[data-slot="docs-shell"][data-accent="cobalt"] {
+  --docs-accent: var(--mineral-cobalt-aa);
+}
+[data-slot="docs-shell"][data-accent="tanzanite"] {
+  --docs-accent: var(--mineral-tanzanite-aa);
+}
+[data-slot="docs-shell"][data-accent="malachite"] {
+  --docs-accent: var(--mineral-malachite-aa);
+}
+[data-slot="docs-shell"][data-accent="gold"] {
+  --docs-accent: var(--mineral-gold-aa);
+}
+[data-slot="docs-shell"][data-accent="terracotta"] {
+  --docs-accent: var(--mineral-terracotta-aa);
+}
+[data-slot="docs-shell"][data-accent="sodalite"] {
+  --docs-accent: var(--mineral-sodalite-aa);
+}
+[data-slot="docs-shell"][data-accent="copper"] {
+  --docs-accent: var(--mineral-copper-aa);
+}
 
 /* ── Skip link: off screen until focused. ─────────────────────────────────── */
 [data-slot="skip-link"] {
@@ -81,7 +95,7 @@
 }
 
 /* ── The one vertical mineral strip down the left edge. ───────────────────── */
-[data-slot="docs-shell"] [data-slot="strip"] {
+[data-slot="docs-shell"] [data-slot="mineral-strip"] {
   position: fixed;
   top: 0;
   left: 0;
@@ -96,13 +110,27 @@
     flex: 1 1 0;
   }
 }
-[data-slot="strip"] [data-band="cobalt"] { background-color: var(--mineral-cobalt); }
-[data-slot="strip"] [data-band="tanzanite"] { background-color: var(--mineral-tanzanite); }
-[data-slot="strip"] [data-band="malachite"] { background-color: var(--mineral-malachite); }
-[data-slot="strip"] [data-band="gold"] { background-color: var(--mineral-gold); }
-[data-slot="strip"] [data-band="terracotta"] { background-color: var(--mineral-terracotta); }
-[data-slot="strip"] [data-band="sodalite"] { background-color: var(--mineral-sodalite); }
-[data-slot="strip"] [data-band="copper"] { background-color: var(--mineral-copper); }
+[data-slot="mineral-strip"] [data-mineral="cobalt"] {
+  background-color: var(--mineral-cobalt);
+}
+[data-slot="mineral-strip"] [data-mineral="tanzanite"] {
+  background-color: var(--mineral-tanzanite);
+}
+[data-slot="mineral-strip"] [data-mineral="malachite"] {
+  background-color: var(--mineral-malachite);
+}
+[data-slot="mineral-strip"] [data-mineral="gold"] {
+  background-color: var(--mineral-gold);
+}
+[data-slot="mineral-strip"] [data-mineral="terracotta"] {
+  background-color: var(--mineral-terracotta);
+}
+[data-slot="mineral-strip"] [data-mineral="sodalite"] {
+  background-color: var(--mineral-sodalite);
+}
+[data-slot="mineral-strip"] [data-mineral="copper"] {
+  background-color: var(--mineral-copper);
+}
 
 /* ── Header ───────────────────────────────────────────────────────────────── */
 [data-slot="docs-header"] {
@@ -257,7 +285,8 @@
   font-weight: 600;
 }
 
-[data-slot="docs-shell"] :is([data-slot="sidebar-item"], [data-slot="sidebar-sub-label"]) {
+[data-slot="docs-shell"]
+  :is([data-slot="sidebar-item"], [data-slot="sidebar-sub-label"]) {
   display: flex;
   align-items: center;
   min-height: var(--target-floor);

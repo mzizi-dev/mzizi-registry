@@ -78,6 +78,7 @@ describe("unstyled components pass the structure gate", () => {
     "components/registry/n2-primitives/chart.rs",
     "components/registry/n2-primitives/progress.rs",
     "components/registry/n2-primitives/separator.rs",
+    "components/registry/n7-shell/docs-shell.rs",
     "components/registry/n6-pages/discover-meta.tsx",
     "components/registry/n6-pages/discover-meta.astro",
     "components/registry/n4-safety/ai-safety.tsx",
@@ -96,4 +97,26 @@ describe("unstyled components pass the structure gate", () => {
       );
     },
   );
+});
+
+describe("brand names that carry the word mineral", () => {
+  // Owner, 2026-12-14: "Mineral strip is a branding choice". The `mineral-strip` slot and the
+  // `data-mineral` attribute (docs/unstyled/decisions.md) name the brand element; they colour nothing.
+  it("allows the mineral-strip slot and the data-mineral attribute", () => {
+    expect(
+      stylingReasons(
+        'Node::element("div", &[("data-slot", "mineral-strip")], vec![]);',
+      ),
+    ).toEqual([]);
+    expect(stylingReasons("<span data-mineral={m} />")).toEqual([]);
+  });
+
+  it("still flags the bare word and the mineral custom properties", () => {
+    expect(stylingReasons('const tone = "mineral";')).toContain(
+      "brand reference",
+    );
+    expect(stylingReasons('const v = "var(--mineral-cobalt)";')).toContain(
+      "brand reference",
+    );
+  });
 });

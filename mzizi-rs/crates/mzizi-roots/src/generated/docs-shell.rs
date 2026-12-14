@@ -21,7 +21,7 @@
 //! ([`crate::node`]) and pulls in no UI framework.
 //!
 //! Like every Roots component it is unstyled: it writes `data-slot`, `data-state`,
-//! `data-accent`, `data-band` and ARIA, and no class names. `styles/pattern/docs-shell.css`
+//! `data-accent`, `data-mineral` and ARIA, and no class names. `styles/pattern/docs-shell.css`
 //! is the Mzizi look, keyed on those attributes and reading only `tokens.css`.
 //!
 //! No script is needed. Below the desktop width the sidebar is a `popover` that the menu button
@@ -263,19 +263,17 @@ fn brand(props: &Brand, slot: &'static str) -> Node {
     }
 }
 
-/// The seven-band strip down the left edge (the mineral strip): decorative, so hidden from the
-/// accessibility tree. Each band is `data-band="<accent>"`; the stylesheet colours it. The slot is
-/// `strip` and the attribute `data-band`, not `mineral-strip` and `data-mineral`, because the unstyled
-/// gate (`__tests__/unstyled/styling-scan.ts`) reads the word as a brand reference (#802).
+/// The mineral strip down the left edge: seven bands, `data-mineral="<name>"`, coloured by the
+/// stylesheet. Decorative, so hidden from the accessibility tree.
 #[must_use]
-pub fn strip() -> Node {
+pub fn mineral_strip() -> Node {
     let segments = Accent::ALL
         .iter()
-        .map(|m| Node::element("span", &[("data-band", m.slug())], vec![]))
+        .map(|m| Node::element("span", &[("data-mineral", m.slug())], vec![]))
         .collect();
     Node::element(
         "div",
-        &[("data-slot", "strip"), ("aria-hidden", "true")],
+        &[("data-slot", "mineral-strip"), ("aria-hidden", "true")],
         segments,
     )
 }
@@ -534,7 +532,7 @@ pub fn node(props: &RenderProps) -> Node {
                 &[("data-slot", "skip-link"), ("href", skip_href.as_str())],
                 vec![text(&props.skip_label)],
             ),
-            strip(),
+            mineral_strip(),
             header(props),
             Node::element("div", &[("data-slot", "docs-body")], body),
             footer(props),
