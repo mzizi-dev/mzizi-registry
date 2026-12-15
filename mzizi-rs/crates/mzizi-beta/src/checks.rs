@@ -8,7 +8,7 @@
 //!   strip with the seven minerals in order, the skip link, one `h1`, a language, the wordmark
 //!   spelled `Mzizi`, every button a Mzizi button).
 //! - **Suites**: results the CI run passes in (`--results`), such as the Roots contract tests and
-//!   `mz floor`, one `name<TAB>pass|fail|skip<TAB>detail` line each.
+//!   `mz floor`, one `name<TAB>pass|fail|skip<TAB>detail[<TAB>log path]` line each.
 
 use crate::css::{Vars, block_vars, contrast, hex, px, resolve};
 
@@ -60,6 +60,8 @@ pub struct Check {
     pub outcome: Outcome,
     /// The measured value and the floor, in words.
     pub detail: String,
+    /// A path under the site, relative to its base, to the full output (a suite's log).
+    pub log: Option<String>,
 }
 
 fn check(group: &str, name: &str, outcome: Outcome, detail: impl Into<String>) -> Check {
@@ -68,6 +70,7 @@ fn check(group: &str, name: &str, outcome: Outcome, detail: impl Into<String>) -
         name: name.to_owned(),
         outcome,
         detail: detail.into(),
+        log: None,
     }
 }
 
@@ -372,13 +375,15 @@ pub fn page_checks(path: &str, html: &str) -> Vec<Check> {
     out
 }
 
-/// Results a CI run passes in: `name<TAB>pass|fail|skip<TAB>detail`, one per line.
+/// Results a CI run passes in: `name<TAB>pass|fail|skip<TAB>detail[<TAB>log path]`, one per line.
+/// A log path is kept only when it is a plain relative path (letters, digits, `-`, `_`, `.`, `/`,
+/// no `..`).
 #[must_use]
 pub fn suite_results(text: &str) -> Vec<Check> {
     text.lines()
         .filter(|line| !line.trim().is_empty() && !line.starts_with('#'))
         .map(|line| {
-            let mut parts = line.splitn(3, '\t');
+            let mut parts = line.splitn(4, '\t');
             let name = parts.next().unwrap_or_default().trim();
             let outcome = match parts.next().unwrap_or_default().trim() {
                 "pass" => Outcome::Pass,
@@ -387,7 +392,17 @@ pub fn suite_results(text: &str) -> Vec<Check> {
                 _ => Outcome::Skip,
             };
             let detail = parts.next().unwrap_or_default().trim();
-            check("Test suites", name, outcome, detail)
+            let log = parts.next().map(str::trim).filter(|p| {
+                !p.is_empty()
+                    && !p.contains("..")
+                    && !p.starts_with('/')
+                    && p.chars()
+                        .all(|c| c.is_ascii_alphanumeric() || "-_./".contains(c))
+            });
+            Check {
+                log: log.map(str::to_owned),
+                ..check("Test suites", name, outcome, detail)
+            }
         })
         .collect()
 }

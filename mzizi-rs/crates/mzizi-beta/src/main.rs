@@ -938,7 +938,12 @@ impl Site {
             });
             for c in items {
                 let name = html(&[el("td", &[], vec![txt(&c.name)])]);
-                let detail = html(&[el("td", &[], vec![txt(&c.detail)])]);
+                let mut detail_nodes = vec![txt(&c.detail)];
+                if let Some(log) = &c.log {
+                    detail_nodes.push(txt(" "));
+                    detail_nodes.push(el("a", &[("href", &self.href(log))], vec![txt("Full log")]));
+                }
+                let detail = html(&[el("td", &[], detail_nodes)]);
                 let status = wrap("td", &[], &status_badge(c.outcome));
                 rows.push_str(&wrap("tr", &[], &format!("{status}{name}{detail}")));
             }
@@ -1164,6 +1169,7 @@ fn run() -> Result<bool, String> {
             name: "Icon set read".to_owned(),
             outcome: Outcome::Fail,
             detail: "No glyphs found in site-icons.ts".to_owned(),
+            log: None,
         });
     }
     for slot in SHOWN {
@@ -1177,6 +1183,7 @@ fn run() -> Result<bool, String> {
             } else {
                 format!("No registry stylesheet targets [data-slot=\"{slot}\"] yet")
             },
+            log: None,
         });
     }
     base_checks.extend(site.suites.iter().cloned());

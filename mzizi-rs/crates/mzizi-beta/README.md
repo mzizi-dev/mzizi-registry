@@ -20,7 +20,7 @@ Every page is written in Rust with the Mzizi Roots element tree and components, 
 - Buttons are pills.
 - Every page: one mineral strip with the seven minerals in order, the skip link, one `h1`, a language, the wordmark, every button a Mzizi button. A failing page check fails the build.
 - The Mzizi look in the Rust path: components no registry stylesheet targets yet are listed as gaps.
-- Test suites passed in with `--results`: `build.sh` runs `cargo test -p mzizi-roots`, this crate's tests and `mz floor`.
+- Test suites passed in with `--results`: `build.sh` runs `cargo test -p mzizi-roots`, this crate's tests and `mz floor`, and publishes each full log at `/logs/`.
 
 ## Build and deploy
 

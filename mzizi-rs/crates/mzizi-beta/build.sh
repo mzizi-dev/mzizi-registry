@@ -24,38 +24,48 @@ manifest="$repo/mzizi-rs/Cargo.toml"
 results="$PWD/results.tsv"
 : > "$results"
 
+# Each suite's full output is kept in ./logs and published at /logs/<slug>.txt, linked from
+# /checks/, so a failure can be read on the site.
+logs="$PWD/logs"
+rm -rf "$logs"
+mkdir -p "$logs"
+
 suite() {
+  local slug="$1"; shift
   local name="$1"; shift
-  local log
-  log="$(mktemp)"
+  local log="$logs/$slug.txt"
   if "$@" >"$log" 2>&1; then
     local passed
     passed="$(grep -oE '[0-9]+ passed' "$log" | awk '{s += $1} END {print s + 0}')"
     if [ "$passed" -gt 0 ]; then
-      printf '%s\tpass\t%s tests passed\n' "$name" "$passed" >>"$results"
+      printf '%s\tpass\t%s tests passed\tlogs/%s.txt\n' "$name" "$passed" "$slug" >>"$results"
     else
-      printf '%s\tpass\t%s\n' "$name" "$(tail -n 1 "$log" | tr '\t' ' ')" >>"$results"
+      printf '%s\tpass\t%s\tlogs/%s.txt\n' "$name" "$(tail -n 1 "$log" | tr '\t' ' ')" "$slug" >>"$results"
     fi
   else
-    printf '%s\tfail\t%s\n' "$name" "$(tail -n 3 "$log" | tr '\t\n' '  ')" >>"$results"
+    printf '%s\tfail\t%s\tlogs/%s.txt\n' "$name" "$(tail -n 3 "$log" | tr '\t\n' '  ')" "$slug" >>"$results"
   fi
-  rm -f "$log"
 }
 
-suite "Mzizi Roots tests (cargo test -p mzizi-roots)" \
+suite roots-tests "Mzizi Roots tests (cargo test -p mzizi-roots)" \
   cargo test --manifest-path "$manifest" -p mzizi-roots --no-default-features
-suite "Beta checks' own tests (cargo test -p mzizi-beta)" \
+suite beta-tests "Beta checks' own tests (cargo test -p mzizi-beta)" \
   cargo test --manifest-path "$manifest" -p mzizi-beta
 if command -v npx >/dev/null 2>&1; then
-  suite "mz floor over the pattern stylesheets and beta.css" \
+  suite mz-floor "mz floor over the pattern stylesheets and beta.css" \
     npx --yes @nyuchi/mzizi-cli floor "$repo/styles/pattern" "$PWD/assets"
 else
   printf 'mz floor\tskip\tnpx not available in this build\n' >>"$results"
 fi
 
 branch="${WORKERS_CI_BRANCH:-$(git -C "$repo" rev-parse --abbrev-ref HEAD 2>/dev/null || echo local)}"
-sha="${WORKERS_CI_COMMIT_SHA:-$(git -C "$repo" rev-parse HEAD 2>/dev/null || echo)}"
+sha="${WORKERS_CI_COMMIT_SHA:-}"
+# A manual build can leave the variable empty or set to something that is not a commit.
+if ! [[ "$sha" =~ ^[0-9a-f]{7,40}$ ]]; then
+  sha="$(git -C "$repo" rev-parse HEAD 2>/dev/null || echo)"
+fi
 
 rm -rf dist
 cargo run --release --manifest-path "$manifest" -p mzizi-beta -- \
   --repo "$repo" --out dist --label "$branch" --sha "$sha" --results "$results"
+cp -R "$logs" dist/logs
