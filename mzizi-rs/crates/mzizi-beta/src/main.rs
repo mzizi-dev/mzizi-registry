@@ -83,6 +83,7 @@ fn parse_args() -> Result<Args, String> {
         previews: None,
         source_url: "https://github.com/mzizi-dev/mzizi-registry".to_owned(),
     };
+    // nosemgrep: rust.lang.security.args.args -- reads this build tool's own flags; argv[0] is skipped and nothing security-relevant depends on it.
     let mut it = std::env::args().skip(1);
     while let Some(flag) = it.next() {
         let mut value = || it.next().ok_or_else(|| format!("{flag} needs a value"));
