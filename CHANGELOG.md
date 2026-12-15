@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-beta`: beta.mzizi.dev, a live test bed built in Rust (#804)
+
+A new unpublished crate, `mzizi-rs/crates/mzizi-beta`, writes beta.mzizi.dev with the Mzizi Roots element tree and components inside the Roots docs shell, with no framework and no client script. It shows the Roots components in their states, the identity (mark, wordmark, mineral strip, icons) and the tokens, and checks every build: the Bundu floor and contrast from `tokens.css`, the pill rule, the shell and identity on every page (a failing page fails the build), which Roots components still lack the Mzizi look in Rust, and the Roots tests and `mz floor`. It deploys as the static-assets Worker `mzizi-beta` through Workers Builds: `main` to beta.mzizi.dev, other branches to preview URLs.
+
 ### Added — `docs-shell`: the Bundu technical sites' frame on Mzizi Roots (#803)
 
 The Rust sibling of the `@bundu/ui` Starlight shell, built on the `mzizi-roots` element tree with no Dioxus (#802). It renders a skip link, the one vertical mineral strip, a header (menu button, brand, section links, one action group), a sidebar of labelled groups (a popover below 50rem, in place from it), `<main>` and a footer. Unstyled per #708; `styles/pattern/docs-shell.css` (built to `dist/docs-shell.min.css`) is the look, reading tokens only, with the Bundu floor's layer tokens for spacing (`--space-control-between` between controls, `--space-control-x` inside them, `--space-page-x` at the page edge, `--leading-floor` for body). Links pass through `safe_link`; the header takes at most 6 links and the footer 4 columns of 8. The unstyled gate (`__tests__/unstyled/styling-scan.ts`) no longer reads the `mineral-strip` slot or the `data-mineral` attribute as a brand reference: the owner ruled on 2026-12-14 that the mineral strip is a branding choice, and `data-mineral` was already a sanctioned attribute (docs/unstyled/decisions.md).
