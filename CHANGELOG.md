@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-13)
+### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
 
@@ -18,6 +18,15 @@ Eighteen glyphs in the shared Icon set drew frames and containers with square co
 - **Left sharp on purpose:** points that are the shape itself (`star`, `shield`, `shield-check`, `warning`, `badge-check`, `sparkle`), arrows, chevrons and the file's folded corner.
 - **The rule is written down** in the `site-icons.ts` header, so a new glyph follows it.
 - **Builds:** the Astro and React `Icon` (`site-icon`) both draw from `ICON_PATHS`, so both change; `@bundu/ui` picks it up when mzizi-dev/packages-npm bumps its registry pin. There is no Rust build of the Icon set yet (`contracts/site/icon.contract.json` has `rs: null`).
+
+### Changed — `BrandMark` and `nyuchi-logo` write the wordmark with an initial capital (2026-12-13)
+
+The owner's ruling of 2026-11-23 (#752) now reaches the rendered components, as the owner asked on 2026-12-13 (#792). Closes the "Not changed here" note of #752 for the components.
+
+- **`app-brand-mark`** (Astro and React): the wordmark reads Nyuchi, Mukoko and Kweli, without the `lowercase` class, and the mark's alt text is the capitalised name. The `brand` values stay `nyuchi`, `mukoko` and `kweli`.
+- **`nyuchi-logo`**: the wordmark and alt text read Nyuchi; a suffix shows as written.
+- **Contract `app/brand-mark` 1.4.0**: the summary, the alt and text checks and the Kweli tagline example (`Mukoko · Africa`) follow.
+- **Not changed here:** `plugin/skills/mzizi-design` and `plugin/skills/mukoko-design` still say lowercase; they follow `@nyuchi/mzizi-skills` in mzizi-dev/agent-tools. `@bundu/ui` follows with a registry pin bump (mzizi-dev/packages-npm#168).
 
 ### Added — `site-head-meta`, the `<head>` metadata of a marketing page, contract `site/head-meta` (2026-12-12)
 
