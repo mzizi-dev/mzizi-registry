@@ -29,7 +29,7 @@ Every page is written in Rust with the Mzizi Roots element tree and components, 
 npx wrangler dev      # look at it locally
 ```
 
-`build.sh` installs Rust with the official rustup installer when `cargo` is missing, as on the Workers Builds image. Workers Builds runs it from this directory: `main` deploys with `npx wrangler deploy` to beta.mzizi.dev, other branches run `npx wrangler versions upload` and get a preview URL each.
+`build.sh` installs Rust with the official `rustup-init`, checked against its published SHA-256, when `cargo` is missing, as on the Workers Builds image. Workers Builds runs it from this directory: `main` deploys with `npx wrangler deploy` to beta.mzizi.dev, other branches run `npx wrangler versions upload` and get a preview URL each.
 
 ```sh
 cargo run -p mzizi-beta -- --repo ../../.. --out dist [--base /pr/N/] [--label TEXT] \

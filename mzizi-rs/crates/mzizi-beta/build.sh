@@ -3,8 +3,8 @@
 # (root directory mzizi-rs/crates/mzizi-beta; deploy command `npx wrangler deploy`, or
 # `npx wrangler versions upload` for a branch preview).
 #
-# 1. Make sure cargo is there: the Workers Builds image has no Rust, so it takes the official
-#    rustup installer, minimal profile.
+# 1. Make sure cargo is there: the Workers Builds image has no Rust, so it downloads the official
+#    rustup-init, checks its SHA-256 and installs the minimal profile.
 # 2. Run the test suites the beta reports (the Mzizi Roots tests, this crate's tests, and
 #    `mz floor` over the pattern stylesheets and the beta's own sheet) into results.tsv. A failing
 #    suite is shown on /checks/, it does not stop the build.
@@ -15,9 +15,18 @@ cd "$(dirname "$0")"
 repo="$(cd ../../.. && pwd)"
 
 if ! command -v cargo >/dev/null 2>&1; then
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-  # shellcheck disable=SC1091
-  . "$HOME/.cargo/env"
+  # rustup-init from the Rust project's own server, checked against its published SHA-256
+  # before it runs. Nothing is piped into a shell.
+  tmp="$(mktemp -d)"
+  url="https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init"
+  curl --proto '=https' --tlsv1.2 -sSfL -o "$tmp/rustup-init" "$url"
+  curl --proto '=https' --tlsv1.2 -sSfL -o "$tmp/rustup-init.sha256" "$url.sha256"
+  expected="$(cut -d ' ' -f 1 "$tmp/rustup-init.sha256")"
+  echo "$expected  $tmp/rustup-init" | sha256sum --check --status
+  chmod +x "$tmp/rustup-init"
+  "$tmp/rustup-init" -y --profile minimal --no-modify-path
+  rm -rf "$tmp"
+  export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
 manifest="$repo/mzizi-rs/Cargo.toml"

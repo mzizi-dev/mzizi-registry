@@ -84,7 +84,10 @@ body {
   gap: var(--space-control-between);
   min-height: var(--target-floor);
   min-width: 0;
-  overflow-x: auto;
+
+  & > * {
+    max-width: 100%;
+  }
 }
 
 [data-slot="beta-look"] {
