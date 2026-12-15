@@ -275,6 +275,19 @@ import {
   Settings as _Settings,
   User as _Profile,
   Star as _Favorite,
+  TrendingUp as _Growth,
+  Banknote as _Money,
+  ChartCandlestick as _Markets,
+  ArrowLeftRight as _Trade,
+  Pickaxe as _Mining,
+  Gem as _Minerals,
+  Wheat as _Farming,
+  Leaf as _Tobacco,
+  Fuel as _Fuel,
+  Zap as _Power,
+  Waves as _Water,
+  ShoppingBasket as _CostOfLiving,
+  Landmark as _Government,
 } from "lucide-react"
 
 export const semanticIcons = {
@@ -313,6 +326,21 @@ export const semanticIcons = {
   settings: _Settings,
   profile: _Profile,
   favorite: _Favorite,
+
+  // Economy: the topics of a national economy dashboard (economy.travel-info.co.zw)
+  growth: _Growth,
+  money: _Money,
+  markets: _Markets,
+  trade: _Trade,
+  mining: _Mining,
+  minerals: _Minerals,
+  farming: _Farming,
+  tobacco: _Tobacco,
+  fuel: _Fuel,
+  power: _Power,
+  water: _Water,
+  costOfLiving: _CostOfLiving,
+  government: _Government,
 } as const
 
 export type SemanticIconName = keyof typeof semanticIcons
