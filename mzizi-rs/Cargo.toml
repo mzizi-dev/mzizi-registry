@@ -52,6 +52,7 @@ members = [
   "crates/mzizi-data",
   "crates/mzizi-mongodb",
   "crates/mzizi-css",
+  "crates/mzizi-beta",
 ]
 
 [workspace.package]

@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-beta`: beta.mzizi.dev, a live test bed built in Rust (#804)
+
+A new unpublished crate, `mzizi-rs/crates/mzizi-beta`, writes beta.mzizi.dev with the Mzizi Roots element tree and components inside the Roots docs shell, with no framework and no client script. It shows the Roots components in their states, the identity (mark, wordmark, mineral strip, icons) and the tokens, and checks every build: the Bundu floor and contrast from `tokens.css`, the pill rule, the shell and identity on every page (a failing page fails the build), which Roots components still lack the Mzizi look in Rust, and the Roots tests and `mz floor`. It deploys as the static-assets Worker `mzizi-beta` through Workers Builds: `main` to beta.mzizi.dev, other branches to preview URLs.
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:

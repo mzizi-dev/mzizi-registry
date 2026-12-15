@@ -1,0 +1,17 @@
+[package]
+name = "mzizi-beta"
+description = "Builds beta.mzizi.dev: the Mzizi Roots components, the docs shell and the visual identity rendered in Rust, with the floor, contrast and identity checks run against the pages it writes."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The core only: the element tree, the unstyled components and the docs shell. No Dioxus.
+mzizi-roots = { path = "../mzizi-roots", version = "0.12.0", default-features = false }
