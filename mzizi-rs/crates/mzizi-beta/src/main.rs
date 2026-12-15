@@ -407,7 +407,7 @@ impl Site {
 - **Identity** shows the mark, the wordmark, the mineral strip and the icon set.\n\
 - **Tokens** shows the colours, spacing, type and radii the registry ships.\n\
 - **Checks** holds the Bundu floor, contrast, the pill rule and the identity against every page, plus the test suites CI ran.\n\
-- **Previews** lists open pull requests built the same way, so work can be seen before it merges.",
+- **Previews** says where each branch's own build is, so work can be seen before it merges.",
             2,
         );
         Page {
@@ -982,14 +982,14 @@ impl Site {
     fn previews_page(&self) -> Page {
         let mut body = self.intro(
             "Previews",
-            "Open pull requests, each built the same way under its own path, so new work can be seen and checked before it merges.",
+            "Branch work, built the same way, so new work can be seen and checked before it merges.",
         );
         if self.previews.is_empty() {
             body.push_str(&section(
                 "none",
-                "No previews on this build",
+                "Where branch previews are",
                 &markdown(
-                    "Previews are built by CI for open pull requests in mzizi-registry. A build made by hand, or one for a pull request, lists none.",
+                    "Every branch pushed to mzizi-registry is built the same way and gets its own preview link from Cloudflare. Open the pull request and follow the **Workers Builds: mzizi-beta** check to its preview. This page lists previews only when a build passes it a list.",
                     3,
                 ),
             ));
