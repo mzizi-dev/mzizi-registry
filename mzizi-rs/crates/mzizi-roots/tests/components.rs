@@ -14,6 +14,9 @@ use mzizi_roots::components::{
 };
 use mzizi_roots::node::Node;
 
+#[path = "common/docs_shell.rs"]
+mod docs_shell_fixtures;
+
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
 
@@ -446,8 +449,21 @@ fn separator_cases() -> Vec<Case> {
     ]
 }
 
+fn docs_shell_cases() -> Vec<Case> {
+    use mzizi_roots::components::docs_shell::render;
+    vec![
+        case("docs-shell", "full", render(&docs_shell_fixtures::full())),
+        case(
+            "docs-shell",
+            "minimal",
+            render(&docs_shell_fixtures::minimal()),
+        ),
+    ]
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
+    all.extend(docs_shell_cases());
     all.extend(badge_cases());
     all.extend(card_cases());
     all.extend(chart_cases());

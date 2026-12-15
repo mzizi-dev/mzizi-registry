@@ -6,5 +6,6 @@
   "n2-primitives/progress.rs": "mzizi-roots",
   "n2-primitives/separator.rs": "mzizi-roots",
   "n2-primitives/safe-area-frame.rs": "mzizi-roots",
-  "n2-primitives/markdown-renderer.rs": "mzizi-roots"
+  "n2-primitives/markdown-renderer.rs": "mzizi-roots",
+  "n7-shell/docs-shell.rs": "mzizi-roots"
 }

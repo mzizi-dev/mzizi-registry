@@ -815,6 +815,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n7-shell/app-workspace-switcher.tsx",
   "n7-shell/discover-shell.astro",
   "n7-shell/discover-shell.tsx",
+  "n7-shell/docs-shell.rs",
   "n7-shell/mzizi-bottom-nav.rs",
   "n7-shell/mzizi-bottom-nav.tsx",
   "n7-shell/mzizi-command-palette.rs",
