@@ -17,32 +17,46 @@
       "order": [
         "mzizi-mark-light.svg",
         "mzizi-mark-dark.svg",
+        "mzizi-badge.svg",
         "mzizi-mark-light.png",
-        "mzizi-mark-dark.png"
+        "mzizi-mark-dark.png",
+        "mzizi-badge.png"
       ],
       "files": {
         "mzizi-mark-light.svg": {
           "name": "mzizi-mark-light.svg",
-          "blob": "d5c9a9dadef6752a8e96ca13fc5bbe16",
-          "size": 1097,
+          "blob": "6591b9bfccb46f8173a03f3b25755522",
+          "size": 1224,
           "type": "image/svg+xml"
         },
         "mzizi-mark-dark.svg": {
           "name": "mzizi-mark-dark.svg",
-          "blob": "8d237a73b9519cf9319d50576f259028",
-          "size": 1097,
+          "blob": "5938ec9596f9e90b5a8afff96a0106ac",
+          "size": 1223,
           "type": "image/svg+xml"
         },
         "mzizi-mark-light.png": {
           "name": "mzizi-mark-light.png",
-          "blob": "40dca259c315010def03e23c201dabe0",
-          "size": 16217,
+          "blob": "983456d59ca9aa200c3abcf98e8f6c7d",
+          "size": 35826,
           "type": "image/png"
         },
         "mzizi-mark-dark.png": {
           "name": "mzizi-mark-dark.png",
-          "blob": "b5c6518394f1425acdc9d778d1e05925",
-          "size": 16501,
+          "blob": "835cb936a58690b9fb448615c4325456",
+          "size": 35459,
+          "type": "image/png"
+        },
+        "mzizi-badge.svg": {
+          "name": "mzizi-badge.svg",
+          "blob": "6c36abc483e9dad6869148b98c2fa26c",
+          "size": 1120,
+          "type": "image/svg+xml"
+        },
+        "mzizi-badge.png": {
+          "name": "mzizi-badge.png",
+          "blob": "95de710332667211ba1932df5491d532",
+          "size": 37338,
           "type": "image/png"
         }
       }
@@ -105,8 +119,8 @@
   },
   "lastChange": {
     "by": "Bryan Fawcett",
-    "at": "2026-12-17T07:08:27Z",
+    "at": "2026-12-17T07:24:24Z",
     "via": "Claude Code · mzizi-dev/mzizi-registry",
-    "note": "Republished to a new artifact from design-system/ (registry 4.51.0); the previous artifact is no longer available"
+    "note": "The Mzizi mark is the tree whose roots mirror its crown (from mzizi-site), replacing the old seven-node network; the badge joins Logos; the cover draws the tree"
   }
 }
