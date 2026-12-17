@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — `/v1/brand` serves ink `primary` and `ring` and a gold default `brand-accent` (Refs #812)
+
+The brand canon (`lib/tokens/brand.source.ts`) still gave `primary` and `brand-accent` as tanzanite and `ring` as cobalt, while the stylesheet and the design system ship ink and gold. `/api/v1/brand` and the Mzizi MCP's `get_tokens` serve the canon, so agents were told the wrong primary colour. The three rows now carry the stylesheet's values (`primary` and `ring` `#141413` / `#F5F5F4`, high contrast `#000000` / `#FFFFFF`; `brand-accent` `#7A5C00` / `#FFD740`, no high-contrast value) and usage notes, `accessibility.focusIndicator` describes the ink ring the components draw, and the brand is version 4.1.0, updated 2026-12-17. No CSS changes: only the status rows of `semanticColors` feed the stylesheet. `accent`, `border` and `input` still differ from the stylesheet and are left for #484.
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
