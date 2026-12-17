@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the Mzizi mark is the tree, not the seven-node network (Refs #808)
+
+The registry's `mzizi-mark-{light,dark}` still drew the old network of seven nodes, while mzizi-site has carried the current mark (a tree whose roots mirror its crown) since 2026-11-04. Both SVGs are now generated from the site's master `public/brand/mzizi-mark.svg` with a fixed hematite per theme, and their PNGs re-rendered at 500px. File names and the shadcn install URLs are unchanged. `mzizi-badge.svg`/`.png` (the icon on a hematite disc) join `components/registry/assets/` and the design system's Logos group. The Logos notes, the two registry items' accessibility notes ("Strokes clear 4.5:1") and the design-system cover, which drew the node network as its pattern, now follow the tree.
+
+### Changed — `design-system`: published to a new Design System artifact (Refs #808)
+
 ### Changed — control size set 42 / 45 / 49 / 56 on touch: extra-large 56px added, desktop large 41 → 42px (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.

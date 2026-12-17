@@ -34,13 +34,12 @@
   .ink {
     fill: var(--primary);
   }
-  .node {
-    fill: var(--hematite);
-  }
-  .edge {
+  .tree {
+    fill: none;
     stroke: var(--hematite);
-    stroke-width: 3;
-    stroke-opacity: 0.55;
+    stroke-width: 14;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
   }
   .text {
     position: absolute;
@@ -67,26 +66,28 @@
   <svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
     <!-- blocks: hematite (mzizi's mineral) 112×260 pill, tanzanite 112×182 radius-lg, malachite 112 disc, copper 160×48 pill, primary ink 112×48 pill -->
     <!-- arrangement: one tall hematite slab bleeding off the top with satellites; tanzanite bleeds top-right; malachite, copper and ink bleed off the bottom -->
-    <!-- pattern: the mzizi mark's seven-node network (a hub and six roots joined by edges), redrawn as a motif in hematite nodes on hematite edges at 55%, as the mark draws it in both themes, because the mark itself is that network -->
-    <!-- scales: node radius 12 / hub 15 (radius-md, radius-lg); pill heights touch-min 48px; gap space-base 16px; radii radius-full, radius-lg 14px -->
-    <line class="edge" x1="515.5" y1="44.0" x2="639.5" y2="59.5" />
-    <line class="edge" x1="515.5" y1="44.0" x2="577.5" y2="137.0" />
-    <line class="edge" x1="515.5" y1="44.0" x2="500.0" y2="168.0" />
-    <line class="edge" x1="639.5" y1="59.5" x2="577.5" y2="137.0" />
-    <line class="edge" x1="639.5" y1="59.5" x2="670.5" y2="168.0" />
-    <line class="edge" x1="577.5" y1="137.0" x2="500.0" y2="168.0" />
-    <line class="edge" x1="577.5" y1="137.0" x2="670.5" y2="168.0" />
-    <line class="edge" x1="577.5" y1="137.0" x2="562.0" y2="221.9" />
-    <line class="edge" x1="577.5" y1="137.0" x2="608.5" y2="221.9" />
-    <line class="edge" x1="500.0" y1="168.0" x2="562.0" y2="221.9" />
-    <line class="edge" x1="670.5" y1="168.0" x2="608.5" y2="221.9" />
-    <circle class="node" cx="515.5" cy="44.0" r="12" />
-    <circle class="node" cx="639.5" cy="59.5" r="12" />
-    <circle class="node" cx="577.5" cy="137.0" r="15" />
-    <circle class="node" cx="500.0" cy="168.0" r="12" />
-    <circle class="node" cx="670.5" cy="168.0" r="12" />
-    <circle class="node" cx="562.0" cy="221.9" r="12" />
-    <circle class="node" cx="608.5" cy="221.9" r="12" />
+    <!-- pattern: the Mzizi mark itself, a tree whose roots mirror its crown, drawn once from the master's own strokes in hematite; a literal motif, because Mzizi is the root system and the mark already says so -->
+    <!-- scales: mark at 0.45 (230px) in the x 480+ zone; stroke 14 units as the mark draws it; pill heights touch-min 48px; gap space-base 16px; radii radius-full, radius-lg 14px -->
+    <g class="tree" transform="translate(484 30) scale(0.45)">
+      <defs>
+        <g id="cover-half">
+          <path d="M256 122 C256 98 236 82 230 54" />
+          <path d="M256 240 C240 200 196 150 184 60" />
+          <path d="M218 170 C190 146 150 126 98 122" />
+          <path
+            d="M78 352 L156 352 Q192 352 192 316 L192 274 C192 238 150 212 58 210"
+          />
+          <path d="M171 236 C150 200 118 172 80 154" />
+          <path d="M192 292 C160 290 110 296 62 312" />
+          <path d="M112 352 C130 352 124 382 108 402" />
+          <path d="M134 352 C160 352 164 400 156 434" />
+          <path d="M256 356 C256 394 214 412 206 454" />
+        </g>
+      </defs>
+      <line x1="256" y1="52" x2="256" y2="460" />
+      <use href="#cover-half" />
+      <use href="#cover-half" transform="translate(512 0) scale(-1 1)" />
+    </g>
     <rect class="hematite" x="720" y="-40" width="112" height="260" rx="56" />
     <rect class="tanzanite" x="848" y="-14" width="112" height="182" rx="14" />
     <circle class="malachite" cx="904" cy="248" r="56" />
