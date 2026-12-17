@@ -1,4 +1,4 @@
-// Props of the mzizi N2 primitives, from components/registry/n2-primitives/*.tsx (documentation only).
+// Props of the Mzizi N2 primitives, from components/registry/n2-primitives/*.tsx (documentation only).
 import type * as React from "react";
 export interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
