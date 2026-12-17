@@ -80,7 +80,7 @@ describe("design-system/tokens.json", () => {
 
   it("keeps the design-system index's title and mzizi mark records", () => {
     const index = JSON.parse(readFileSync(join(ROOT, "design-system/design-system.json"), "utf8"))
-    expect(index.title).toBe("mzizi")
+    expect(index.title).toBe("Mzizi")
     expect(index.createdOnFiles ?? index.convertedFrom).toBeDefined()
     expect(Object.keys(index.assetGroups.Logos.files)).toContain("mzizi-mark-light.svg")
   })

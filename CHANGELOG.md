@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — the design system is titled Mzizi, with a capital M (Refs #808)
+
+The design-system index title, the cover's name and the components' type header now read `Mzizi`, following the initial-capital wordmark rule (owner, 2026-11-23); `__tests__/design-system.test.ts` pins the new title. Package names, domains and slugs stay lowercase.
+
+### Fixed — the Mzizi mark is the tree, not the seven-node network (Refs #808)
+
+The registry's `mzizi-mark-{light,dark}` still drew the old network of seven nodes, while mzizi-site has carried the current mark (a tree whose roots mirror its crown) since 2026-11-04. Both SVGs are now generated from the site's master `public/brand/mzizi-mark.svg` with a fixed hematite per theme, and their PNGs re-rendered at 500px. File names and the shadcn install URLs are unchanged. `mzizi-badge.svg`/`.png` (the icon on a hematite disc) join `components/registry/assets/` and the design system's Logos group. The Logos notes, the two registry items' accessibility notes ("Strokes clear 4.5:1") and the design-system cover, which drew the node network as its pattern, now follow the tree.
+
+### Changed — `design-system`: published to a new Design System artifact (Refs #808)
+
+The artifact `design-system/PUBLISHING.md` pointed to is no longer available, so the folder was republished, file for file, to a new one: <https://claude.ai/artifact/T7qT3a1L8pBycQyvnMPuUZ>. `PUBLISHING.md` now names it. `design-system.json` carries the new artifact's upload ids for the ten Logos and Ecosystem marks and a fresh `lastChange`. Tokens, README and components are unchanged (`pnpm design-system:generate:check` passes at 4.51.0).
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:

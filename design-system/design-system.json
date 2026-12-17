@@ -5,7 +5,7 @@
     "v": 1,
     "at": "2026-09-30T17:08:33Z"
   },
-  "title": "mzizi",
+  "title": "Mzizi",
   "namespace": "Mzizi",
   "libraries": [],
   "sections": {},
@@ -17,32 +17,46 @@
       "order": [
         "mzizi-mark-light.svg",
         "mzizi-mark-dark.svg",
+        "mzizi-badge.svg",
         "mzizi-mark-light.png",
-        "mzizi-mark-dark.png"
+        "mzizi-mark-dark.png",
+        "mzizi-badge.png"
       ],
       "files": {
         "mzizi-mark-light.svg": {
           "name": "mzizi-mark-light.svg",
-          "blob": "2718e28c2753c50334e243fd3c5a0667",
-          "size": 1097,
+          "blob": "6591b9bfccb46f8173a03f3b25755522",
+          "size": 1224,
           "type": "image/svg+xml"
         },
         "mzizi-mark-dark.svg": {
           "name": "mzizi-mark-dark.svg",
-          "blob": "2d1237cf0f4ec14040c4a273155a9c6f",
-          "size": 1097,
+          "blob": "5938ec9596f9e90b5a8afff96a0106ac",
+          "size": 1223,
           "type": "image/svg+xml"
         },
         "mzizi-mark-light.png": {
           "name": "mzizi-mark-light.png",
-          "blob": "a799165eb4312948b7a2fee5aaf01e3a",
-          "size": 16217,
+          "blob": "983456d59ca9aa200c3abcf98e8f6c7d",
+          "size": 35826,
           "type": "image/png"
         },
         "mzizi-mark-dark.png": {
           "name": "mzizi-mark-dark.png",
-          "blob": "538d57a6128833b688707b83376f4e5f",
-          "size": 16501,
+          "blob": "835cb936a58690b9fb448615c4325456",
+          "size": 35459,
+          "type": "image/png"
+        },
+        "mzizi-badge.svg": {
+          "name": "mzizi-badge.svg",
+          "blob": "6c36abc483e9dad6869148b98c2fa26c",
+          "size": 1120,
+          "type": "image/svg+xml"
+        },
+        "mzizi-badge.png": {
+          "name": "mzizi-badge.png",
+          "blob": "95de710332667211ba1932df5491d532",
+          "size": 37338,
           "type": "image/png"
         }
       }
@@ -61,37 +75,37 @@
       "files": {
         "bundu-mark-light.png": {
           "name": "bundu-mark-light.png",
-          "blob": "86cd3e5ca82b1136e493ab699abb5947",
+          "blob": "2e681b94d90d0eac0488be62a1e7981e",
           "size": 86339,
           "type": "image/png"
         },
         "bundu-mark-dark.png": {
           "name": "bundu-mark-dark.png",
-          "blob": "cbf41ba53180a2e248b2b14f9ff09af1",
+          "blob": "52de5eb7d52519dda8b0b6d8fa2ef4be",
           "size": 87018,
           "type": "image/png"
         },
         "nyuchi-bee-light.png": {
           "name": "nyuchi-bee-light.png",
-          "blob": "9e8016d8f4739e5bdc94e6e93d190d71",
+          "blob": "d8551cdbbf27458a073e262e11ecda93",
           "size": 65633,
           "type": "image/png"
         },
         "nyuchi-bee-dark.png": {
           "name": "nyuchi-bee-dark.png",
-          "blob": "381976da4e7434d09a7ad16a06aec965",
+          "blob": "c17f8e6784864da2163db6b446b52cc6",
           "size": 63895,
           "type": "image/png"
         },
         "mukoko-mark-light.png": {
           "name": "mukoko-mark-light.png",
-          "blob": "35f2b6f0e3cf560a9235931efab1bd18",
+          "blob": "304def06e0d4ec9fbd738448aceb18c0",
           "size": 94928,
           "type": "image/png"
         },
         "mukoko-mark-dark.png": {
           "name": "mukoko-mark-dark.png",
-          "blob": "a851eb46fe9dcbcdfd51ccf4625c630c",
+          "blob": "53c66e79a0bf778ce9846f2ef0eb72b1",
           "size": 80333,
           "type": "image/png"
         }
@@ -105,8 +119,8 @@
   },
   "lastChange": {
     "by": "Bryan Fawcett",
-    "at": "2026-10-04T13:38:05Z",
-    "via": "GitHub \u00b7 mzizi-dev/mzizi-registry",
-    "note": "mzizi mark redrawn in hematite (mzizi is not gold); design system now kept in the repo"
+    "at": "2026-12-17T07:24:24Z",
+    "via": "Claude Code · mzizi-dev/mzizi-registry",
+    "note": "The Mzizi mark is the tree whose roots mirror its crown (from mzizi-site), replacing the old seven-node network; the badge joins Logos; the cover draws the tree"
   }
 }
