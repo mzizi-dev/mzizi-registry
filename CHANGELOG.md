@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — `design-system`: published to a new Design System artifact (Refs #808)
+
+The artifact `design-system/PUBLISHING.md` pointed to is no longer available, so the folder was republished, file for file, to a new one: <https://claude.ai/artifact/T7qT3a1L8pBycQyvnMPuUZ>. `PUBLISHING.md` now names it. `design-system.json` carries the new artifact's upload ids for the ten Logos and Ecosystem marks, the title `Mzizi Design System` (was `mzizi`, from before the initial-capital wordmark decision) and a fresh `lastChange`. Tokens, README and components are unchanged (`pnpm design-system:generate:check` passes at 4.51.0).
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:

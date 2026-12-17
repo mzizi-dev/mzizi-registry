@@ -5,7 +5,7 @@
     "v": 1,
     "at": "2026-09-30T17:08:33Z"
   },
-  "title": "mzizi",
+  "title": "Mzizi Design System",
   "namespace": "Mzizi",
   "libraries": [],
   "sections": {},
@@ -23,25 +23,25 @@
       "files": {
         "mzizi-mark-light.svg": {
           "name": "mzizi-mark-light.svg",
-          "blob": "2718e28c2753c50334e243fd3c5a0667",
+          "blob": "d5c9a9dadef6752a8e96ca13fc5bbe16",
           "size": 1097,
           "type": "image/svg+xml"
         },
         "mzizi-mark-dark.svg": {
           "name": "mzizi-mark-dark.svg",
-          "blob": "2d1237cf0f4ec14040c4a273155a9c6f",
+          "blob": "8d237a73b9519cf9319d50576f259028",
           "size": 1097,
           "type": "image/svg+xml"
         },
         "mzizi-mark-light.png": {
           "name": "mzizi-mark-light.png",
-          "blob": "a799165eb4312948b7a2fee5aaf01e3a",
+          "blob": "40dca259c315010def03e23c201dabe0",
           "size": 16217,
           "type": "image/png"
         },
         "mzizi-mark-dark.png": {
           "name": "mzizi-mark-dark.png",
-          "blob": "538d57a6128833b688707b83376f4e5f",
+          "blob": "b5c6518394f1425acdc9d778d1e05925",
           "size": 16501,
           "type": "image/png"
         }
@@ -61,37 +61,37 @@
       "files": {
         "bundu-mark-light.png": {
           "name": "bundu-mark-light.png",
-          "blob": "86cd3e5ca82b1136e493ab699abb5947",
+          "blob": "2e681b94d90d0eac0488be62a1e7981e",
           "size": 86339,
           "type": "image/png"
         },
         "bundu-mark-dark.png": {
           "name": "bundu-mark-dark.png",
-          "blob": "cbf41ba53180a2e248b2b14f9ff09af1",
+          "blob": "52de5eb7d52519dda8b0b6d8fa2ef4be",
           "size": 87018,
           "type": "image/png"
         },
         "nyuchi-bee-light.png": {
           "name": "nyuchi-bee-light.png",
-          "blob": "9e8016d8f4739e5bdc94e6e93d190d71",
+          "blob": "d8551cdbbf27458a073e262e11ecda93",
           "size": 65633,
           "type": "image/png"
         },
         "nyuchi-bee-dark.png": {
           "name": "nyuchi-bee-dark.png",
-          "blob": "381976da4e7434d09a7ad16a06aec965",
+          "blob": "c17f8e6784864da2163db6b446b52cc6",
           "size": 63895,
           "type": "image/png"
         },
         "mukoko-mark-light.png": {
           "name": "mukoko-mark-light.png",
-          "blob": "35f2b6f0e3cf560a9235931efab1bd18",
+          "blob": "304def06e0d4ec9fbd738448aceb18c0",
           "size": 94928,
           "type": "image/png"
         },
         "mukoko-mark-dark.png": {
           "name": "mukoko-mark-dark.png",
-          "blob": "a851eb46fe9dcbcdfd51ccf4625c630c",
+          "blob": "53c66e79a0bf778ce9846f2ef0eb72b1",
           "size": 80333,
           "type": "image/png"
         }
@@ -105,8 +105,8 @@
   },
   "lastChange": {
     "by": "Bryan Fawcett",
-    "at": "2026-10-04T13:38:05Z",
-    "via": "GitHub \u00b7 mzizi-dev/mzizi-registry",
-    "note": "mzizi mark redrawn in hematite (mzizi is not gold); design system now kept in the repo"
+    "at": "2026-12-17T07:08:27Z",
+    "via": "Claude Code · mzizi-dev/mzizi-registry",
+    "note": "Republished to a new artifact from design-system/ (registry 4.51.0); the previous artifact is no longer available"
   }
 }
