@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — `semver` held at its patched versions (Refs #810)
+
+`pnpm audit` flagged the semver ReDoS advisory [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) twice: 7.8.5 through `next>sharp` and 6.3.1 through `@vitejs/plugin-react>@babel/core`. Two `pnpm.overrides` entries lift each to its patched release in the same major (`semver@>=7.0.0 <7.8.6` to `^7.8.6`, `semver@>=6.0.0 <6.3.2` to `^6.3.2`), so `@babel/core` keeps semver 6. Development dependencies only; nothing shipped changes.
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
