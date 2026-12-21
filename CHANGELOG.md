@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — December Dependabot batch: Radix UI, Base UI, Tailwind, Wrangler and tooling (2026-12-21)
+
+The twelve open Dependabot updates land together. All are minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed. No component API changes.
+
+- **Components:** the `radix-ui` group (28 packages, `radix-ui` 1.6.7 to 1.8.4, was #818), `@base-ui/react` 1.7.0 to 1.9.0 (was #822), `recharts` 3.10.1 to 3.11.3 (was #827), `@hookform/resolvers` 5.9.1 to 5.9.2 (was #825), and the tailwind group (`tailwindcss` 4.3.5, `tailwind-merge` 3.7.3, was #820).
+- **Tooling:** `wrangler` 4.143.0 to 4.173.1 (was #823), `typescript-eslint` 8.75.0 (was #824), the testing group (`vitest` 5.1.2, `jsdom` 30.1.3, was #819), the types group (`@types/node` 26.6.12, `@types/react-dom` 19.3.0, was #821) and `domutils` 4.1.2 (was #826).
+- **CI:** `nyuchi/.github` `next-version` action and `reusable-auto-tag.yml` workflow 0.54.0 to 0.55.0 (was #816 and #817).
+
 ### Changed — `react` 19.3.1 and `sanitize-html` 2.18.2 (2026-12-21)
 
 The two open Dependabot updates land together. `react` and `react-dom` move from 19.2.8 to 19.3.1 and `@types/react` from 19.2.18 to 19.3.3 (was #781). `sanitize-html` moves from 2.18.1 to 2.18.2, in the dependency floor and in `pnpm.overrides`, and `@types/sanitize-html` from 2.16.1 to 2.16.2 (was #784). All minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed rather than newer ones published this week. No component API changes.
