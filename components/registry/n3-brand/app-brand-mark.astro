@@ -10,9 +10,9 @@
  * the theme (`[data-theme="dark"]`, or the system setting when the app
  * follows it), so it needs no script.
  *
- * The wordmark is the brand name in lower case in the serif face, as the
- * registry's own logo component sets it, with an optional muted suffix
- * ("console"). The mark alone carries the brand's name as its alt text
+ * The wordmark is the brand name with an initial capital in the serif face
+ * (Nyuchi, Mukoko, Kweli: the owner's ruling of 2026-11-23), with an optional
+ * muted suffix ("console"). The mark alone carries the brand's name as its alt text
  * unless `decorative` (when a neighbouring text already names it).
  *
  * Today the set is Nyuchi (the bee: nyuchi is "bee"), Mukoko (the
@@ -27,7 +27,7 @@
  * MARKS (and the contract's `brand` values).
  *
  * `tagline` sets a muted line under the wordmark, for a mini-app's lockup:
- * Kweli's is "mukoko · Africa". It shows only with the wordmark.
+ * Kweli's is "Mukoko · Africa". It shows only with the wordmark.
  */
 import mukokoDark from "./assets/mukoko-icon-dark.png";
 import mukokoLight from "./assets/mukoko-icon-light.png";
@@ -37,9 +37,9 @@ import nyuchiDark from "./assets/nyuchi-mark-dark.png";
 import nyuchiLight from "./assets/nyuchi-mark-light.png";
 
 const MARKS = {
-  nyuchi: { name: "nyuchi", light: nyuchiLight, dark: nyuchiDark },
-  mukoko: { name: "mukoko", light: mukokoLight, dark: mukokoDark },
-  kweli: { name: "kweli", light: kweliLight, dark: kweliDark },
+  nyuchi: { name: "Nyuchi", light: nyuchiLight, dark: nyuchiDark },
+  mukoko: { name: "Mukoko", light: mukokoLight, dark: mukokoDark },
+  kweli: { name: "Kweli", light: kweliLight, dark: kweliDark },
 } as const;
 
 export type BrandName = keyof typeof MARKS;
@@ -50,7 +50,7 @@ interface Props {
   size?: number;
   wordmark?: boolean;
   suffix?: string;
-  /** A muted line under the wordmark (a mini-app lockup: "mukoko · Africa"). Needs `wordmark`. */
+  /** A muted line under the wordmark (a mini-app lockup: "Mukoko · Africa"). Needs `wordmark`. */
   tagline?: string;
   decorative?: boolean;
   /**
@@ -77,7 +77,7 @@ const alt = decorative || wordmark ? "" : mark.name;
   <img src={src(mark.dark)} alt={alt} width={size} height={size} loading={loading} decoding="async" class="brand-mark-dark hidden shrink-0" />
   {
     wordmark && !tagline && (
-      <span data-slot="brand-wordmark" class="truncate font-serif text-body font-semibold tracking-tight lowercase">
+      <span data-slot="brand-wordmark" class="truncate font-serif text-body font-semibold tracking-tight">
         {mark.name}
         {suffix && <span class="font-normal text-muted-foreground"> {suffix}</span>}
       </span>
@@ -86,7 +86,7 @@ const alt = decorative || wordmark ? "" : mark.name;
   {
     wordmark && tagline && (
       <span data-slot="brand-lockup" class="flex min-w-0 flex-col gap-2 leading-none">
-        <span data-slot="brand-wordmark" class="truncate font-serif text-body font-semibold tracking-tight lowercase">
+        <span data-slot="brand-wordmark" class="truncate font-serif text-body font-semibold tracking-tight">
           {mark.name}
           {suffix && <span class="font-normal text-muted-foreground"> {suffix}</span>}
         </span>

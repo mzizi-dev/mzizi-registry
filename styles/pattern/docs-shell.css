@@ -1,0 +1,439 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * docs-shell.css: the Mzizi look of the docs shell (n7-shell/docs-shell.rs).
+ *
+ * The frame of the Bundu technical sites (Bundu docs, vocab, standards, the
+ * living lab), matching the @bundu/ui Starlight shell: one vertical mineral
+ * strip down the left edge, a sticky header with the brand, section links and
+ * one pill action group, a sidebar of labelled groups (a popover below the
+ * desktop width, in place from it), the page, and a full-width footer.
+ *
+ * It targets only the attributes the component writes (data-slot, data-state,
+ * data-accent, data-mineral, aria-current) and reads values only from
+ * tokens.css, so the hit region and body size follow the Bundu floor for the
+ * pointer in use. Load it after tokens.css and floor.css.
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="docs-shell"] {
+  --docs-accent: var(--primary);
+  --docs-header-height: calc(var(--target-floor) + 2 * var(--space-sm));
+  --docs-sidebar-width: 17rem;
+  --docs-strip-width: 6px;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--docs-strip-width);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: var(--leading-floor);
+
+  [data-slot="sr-only"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The accent: a mineral's AA text colour, so links and the active item pass AA. */
+[data-slot="docs-shell"][data-accent="cobalt"] {
+  --docs-accent: var(--mineral-cobalt-aa);
+}
+[data-slot="docs-shell"][data-accent="tanzanite"] {
+  --docs-accent: var(--mineral-tanzanite-aa);
+}
+[data-slot="docs-shell"][data-accent="malachite"] {
+  --docs-accent: var(--mineral-malachite-aa);
+}
+[data-slot="docs-shell"][data-accent="gold"] {
+  --docs-accent: var(--mineral-gold-aa);
+}
+[data-slot="docs-shell"][data-accent="terracotta"] {
+  --docs-accent: var(--mineral-terracotta-aa);
+}
+[data-slot="docs-shell"][data-accent="sodalite"] {
+  --docs-accent: var(--mineral-sodalite-aa);
+}
+[data-slot="docs-shell"][data-accent="copper"] {
+  --docs-accent: var(--mineral-copper-aa);
+}
+
+/* ── Skip link: off screen until focused. ─────────────────────────────────── */
+[data-slot="skip-link"] {
+  position: absolute;
+  top: var(--space-sm);
+  left: calc(var(--docs-strip-width) + var(--space-sm));
+  z-index: 60;
+  transform: translateY(-200%);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  padding: 0 var(--space-control-x);
+  border-radius: var(--r-full);
+  background-color: var(--docs-accent);
+  color: var(--primary-foreground);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+/* ── The one vertical mineral strip down the left edge. ───────────────────── */
+[data-slot="docs-shell"] [data-slot="mineral-strip"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: var(--docs-strip-width);
+  height: 100dvh;
+  pointer-events: none;
+
+  span {
+    flex: 1 1 0;
+  }
+}
+[data-slot="mineral-strip"] [data-mineral="cobalt"] {
+  background-color: var(--mineral-cobalt);
+}
+[data-slot="mineral-strip"] [data-mineral="tanzanite"] {
+  background-color: var(--mineral-tanzanite);
+}
+[data-slot="mineral-strip"] [data-mineral="malachite"] {
+  background-color: var(--mineral-malachite);
+}
+[data-slot="mineral-strip"] [data-mineral="gold"] {
+  background-color: var(--mineral-gold);
+}
+[data-slot="mineral-strip"] [data-mineral="terracotta"] {
+  background-color: var(--mineral-terracotta);
+}
+[data-slot="mineral-strip"] [data-mineral="sodalite"] {
+  background-color: var(--mineral-sodalite);
+}
+[data-slot="mineral-strip"] [data-mineral="copper"] {
+  background-color: var(--mineral-copper);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+[data-slot="docs-header"] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-control-between);
+  min-height: var(--docs-header-height);
+  padding: 0 var(--space-page-x);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+[data-slot="docs-shell"] :is([data-slot="brand"], [data-slot="sidebar-brand"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control-between);
+  min-height: var(--target-floor);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-slot="brand-mark"] {
+  display: inline-flex;
+
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+[data-slot="menu-trigger"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-floor);
+  height: var(--target-floor);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Three bars drawn from one element, so no icon font or image is needed. */
+[data-slot="menu-icon"] {
+  width: 1.125rem;
+  height: 2px;
+  border-radius: var(--r-full);
+  background-color: currentColor;
+  box-shadow:
+    0 -6px 0 currentColor,
+    0 6px 0 currentColor;
+}
+
+[data-slot="header-nav"] {
+  display: none;
+
+  ul {
+    display: flex;
+    gap: var(--space-control-between);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+[data-slot="header-link"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  padding: 0 var(--space-control-x);
+  border-radius: var(--r-full);
+  color: var(--muted-foreground);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--foreground);
+  }
+
+  &[aria-current="page"] {
+    color: var(--docs-accent);
+    font-weight: 600;
+  }
+}
+
+/* One action group, a pill, at the end of the header. */
+[data-slot="header-actions"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control-between);
+  margin-left: auto;
+  padding: var(--gap-floor);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+}
+
+/* ── Body: sidebar and page ───────────────────────────────────────────────── */
+[data-slot="docs-body"] {
+  flex: 1 0 auto;
+  display: flex;
+}
+
+[data-slot="docs-sidebar"] {
+  box-sizing: border-box;
+  width: min(var(--docs-sidebar-width), 85vw);
+  height: 100dvh;
+  margin: 0;
+  padding: var(--space-page-x);
+  overflow-y: auto;
+  border: 0;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar);
+  color: var(--sidebar-foreground);
+
+  /* As a popover (below the desktop width) it slides in from the left edge. */
+  &:popover-open {
+    position: fixed;
+    inset: 0 auto 0 var(--docs-strip-width);
+  }
+
+  &::backdrop {
+    background-color: var(--scrim);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control-between);
+  }
+}
+
+[data-slot="sidebar-separator"] {
+  margin: var(--space-sm) 0;
+  border: 0;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+[data-slot="sidebar-group"] + [data-slot="sidebar-group"] {
+  margin-top: var(--space-lg);
+}
+
+[data-slot="sidebar-group-label"] {
+  margin: 0 0 var(--gap-floor);
+  padding: 0 var(--space-control-x);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+[data-slot="docs-shell"]
+  :is([data-slot="sidebar-item"], [data-slot="sidebar-sub-label"]) {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  padding: 0 var(--space-control-x);
+  border-radius: var(--r-full);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+  }
+}
+
+[data-slot="sidebar-item"][aria-current="page"] {
+  background-color: color-mix(in srgb, var(--docs-accent) 14%, transparent);
+  color: var(--docs-accent);
+  font-weight: 600;
+}
+
+[data-slot="sidebar-sub"] > ul {
+  margin-top: var(--space-control-between);
+  margin-left: var(--space-control-x);
+  padding-left: var(--space-control-between);
+  border-left: 1px solid var(--sidebar-border);
+}
+
+[data-slot="docs-main"] {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-page-x);
+
+  &:focus {
+    outline: none;
+  }
+
+  a {
+    color: var(--docs-accent);
+  }
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+[data-slot="docs-footer"] {
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control-between);
+  }
+}
+
+[data-slot="footer-inner"] {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-page-x);
+}
+
+[data-slot="footer-grid"] {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+[data-slot="footer-tagline"] {
+  margin: var(--space-sm) 0 0;
+  color: var(--muted-foreground);
+}
+
+[data-slot="footer-columns"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-lg);
+}
+
+[data-slot="footer-heading"] {
+  margin: 0 0 var(--gap-floor);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+[data-slot="footer-link"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  color: var(--muted-foreground);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+[data-slot="footer-legal"] {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-base);
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+
+  p {
+    margin: 0;
+  }
+}
+
+/* ── Desktop: the sidebar sits in place and the header shows its links. ───── */
+@media (min-width: 50rem) {
+  [data-slot="menu-trigger"],
+  [data-slot="sidebar-brand"],
+  [data-slot="sidebar-separator"] {
+    display: none;
+  }
+
+  [data-slot="header-nav"] {
+    display: block;
+  }
+
+  /* Override the popover's hidden state: in place, in the flow, not in the top layer. */
+  [data-slot="docs-sidebar"][popover]:not(:popover-open) {
+    position: sticky;
+    top: var(--docs-header-height);
+    display: block;
+    flex: 0 0 auto;
+    height: calc(100dvh - var(--docs-header-height));
+    inset: auto;
+  }
+
+  [data-slot="docs-main"] {
+    padding: var(--space-lg) var(--space-page-x-wide);
+  }
+
+  [data-slot="footer-grid"] {
+    grid-template-columns: minmax(12rem, 1fr) 3fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="skip-link"] {
+    transition: none;
+  }
+}

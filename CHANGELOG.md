@@ -14,6 +14,78 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Closes #772. Public links to the bare nyuchi.com host (the README, the sample data and the brand source url) now point at <https://www.nyuchi.com>, the primary site. Documentation and link metadata only: no change to any API response, token value or published package behaviour.
 
+### Changed — December Dependabot batch: Radix UI, Base UI, Tailwind, Wrangler and tooling (2026-12-21)
+
+The twelve open Dependabot updates land together. All are minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed. No component API changes.
+
+- **Components:** the `radix-ui` group (28 packages, `radix-ui` 1.6.7 to 1.8.4, was #818), `@base-ui/react` 1.7.0 to 1.9.0 (was #822), `recharts` 3.10.1 to 3.11.3 (was #827), `@hookform/resolvers` 5.9.1 to 5.9.2 (was #825), and the tailwind group (`tailwindcss` 4.3.5, `tailwind-merge` 3.7.3, was #820).
+- **Tooling:** `wrangler` 4.143.0 to 4.173.1 (was #823), `typescript-eslint` 8.75.0 (was #824), the testing group (`vitest` 5.1.2, `jsdom` 30.1.3, was #819), the types group (`@types/node` 26.6.12, `@types/react-dom` 19.3.0, was #821) and `domutils` 4.1.2 (was #826).
+- **CI:** `nyuchi/.github` `next-version` action and `reusable-auto-tag.yml` workflow 0.54.0 to 0.55.0 (was #816 and #817).
+
+### Changed — `react` 19.3.1 and `sanitize-html` 2.18.2 (2026-12-21)
+
+The two open Dependabot updates land together. `react` and `react-dom` move from 19.2.8 to 19.3.1 and `@types/react` from 19.2.18 to 19.3.3 (was #781). `sanitize-html` moves from 2.18.1 to 2.18.2, in the dependency floor and in `pnpm.overrides`, and `@types/sanitize-html` from 2.16.1 to 2.16.2 (was #784). All minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed rather than newer ones published this week. No component API changes.
+
+### Security — `vite` 8.3.7 and patched `semver` so Security Audit passes (2026-12-21)
+
+`pnpm audit` on `main` now fails on three findings that were published after the last green run: critical GHSA-p4f5-76q4-ffq7 (`vite` >=8.3.0 <8.3.7, network-exposed dev server RCE) and moderate GHSA-rfgr-cjwv-66j6 (`semver` 7.8.5 via `next>sharp` and 6.3.1 via `@vitejs/plugin-react>@babel/core`, ReDoS in range parsing). The `vite` floor and override move to >=8.3.7, the same patch Dependabot opened in #807, and the lockfile takes 8.3.7. Two `pnpm.overrides` entries hold each `semver` major at its patched release (`semver@>=7.0.0 <7.8.6` to `^7.8.6`, `semver@>=6.0.0 <6.3.2` to `^6.3.2`), so Babel keeps semver 6. Build tooling only: no change to any shipped component. Refs #810.
+
+### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
+
+Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
+
+- **Rounded:** `home`, `calendar`, `truck`, `bag`, `panel-left`, `log-out`, `book`, `inbox`, `wallet`, `file`, `message`, `clipboard`, `server`, `trash`, `image`, `mail`, `grid`, `copy`. `mail`'s flap now starts at the end of the corner arc (y 8, was 7).
+- **Left sharp on purpose:** points that are the shape itself (`star`, `shield`, `shield-check`, `warning`, `badge-check`, `sparkle`), arrows, chevrons and the file's folded corner.
+- **The rule is written down** in the `site-icons.ts` header, so a new glyph follows it.
+- **Builds:** the Astro and React `Icon` (`site-icon`) both draw from `ICON_PATHS`, so both change; `@bundu/ui` picks it up when mzizi-dev/packages-npm bumps its registry pin. There is no Rust build of the Icon set yet (`contracts/site/icon.contract.json` has `rs: null`).
+
+### Added — `docs-shell`: the Bundu technical sites' frame on Mzizi Roots (#803)
+
+The Rust sibling of the `@bundu/ui` Starlight shell, built on the `mzizi-roots` element tree with no Dioxus (#802). It renders a skip link, the one vertical mineral strip, a header (menu button, brand, section links, one action group), a sidebar of labelled groups (a popover below 50rem, in place from it), `<main>` and a footer. Unstyled per #708; `styles/pattern/docs-shell.css` (built to `dist/docs-shell.min.css`) is the look, reading tokens only, with the Bundu floor's layer tokens for spacing (`--space-control-between` between controls, `--space-control-x` inside them, `--space-page-x` at the page edge, `--leading-floor` for body). Links pass through `safe_link`; the header takes at most 6 links and the footer 4 columns of 8. The unstyled gate (`__tests__/unstyled/styling-scan.ts`) no longer reads the `mineral-strip` slot or the `data-mineral` attribute as a brand reference: the owner ruled on 2026-12-14 that the mineral strip is a branding choice, and `data-mineral` was already a sanctioned attribute (docs/unstyled/decisions.md).
+
+### Changed — `BrandMark` and `nyuchi-logo` write the wordmark with an initial capital (2026-12-13)
+
+The owner's ruling of 2026-11-23 (#752) now reaches the rendered components, as the owner asked on 2026-12-13 (#792). Closes the "Not changed here" note of #752 for the components.
+
+- **`app-brand-mark`** (Astro and React): the wordmark reads Nyuchi, Mukoko and Kweli, without the `lowercase` class, and the mark's alt text is the capitalised name. The `brand` values stay `nyuchi`, `mukoko` and `kweli`.
+- **`nyuchi-logo`**: the wordmark and alt text read Nyuchi; a suffix shows as written.
+- **Contract `app/brand-mark` 1.4.0**: the summary, the alt and text checks and the Kweli tagline example (`Mukoko · Africa`) follow.
+- **Not changed here:** `plugin/skills/mzizi-design` and `plugin/skills/mukoko-design` still say lowercase; they follow `@nyuchi/mzizi-skills` in mzizi-dev/agent-tools. `@bundu/ui` follows with a registry pin bump (mzizi-dev/packages-npm#168).
+
+### Added — `site-head-meta`, the `<head>` metadata of a marketing page, contract `site/head-meta` (2026-12-12)
+
+The shared `HeadMeta` the Bundu marketing sites kept in a workspace package (`layout-meta` in bundu-labs/marketing, which is being split into one repo per site, bundu-labs/marketing#322), now upstream with a contract, an Astro build and a React build:
+
+- **`site-head-meta`** (`n6-pages`): the canonical link, feed links, title, description, robots, Open Graph, Twitter card and article metadata, and the site's Organization and WebSite JSON-LD plus per-page blocks. Site-wide values come in a `brand` prop, so nothing in it names a brand.
+- **Changed from the workspace copy:** `ogType` defaults to `website` and `noIndex` to `false`; JSON-LD escapes `<` as `\u003c`, so a string in it cannot close the script element.
+- **Contract:** `contracts/site/head-meta.contract.json` (1.0.0), with three states. The site family now has 9 contracts. `<title>` carries `data-slot="head-meta"`, since the runners skip `link` and `meta` when finding the root.
+- **Counts:** `registry.json` 697 to 698 items (505 `registry:ui`).
+
+### Added — `site-seo` and `reading-time`, the page helpers the Bundu marketing sites shared (2026-12-11)
+
+Two brand-free `registry:lib` items, so `@bundu/ui` can ship what bundu.org, nyuchi.com and mukoko.com kept as workspace packages in bundu-labs/marketing, which is being split into one repo per site (bundu-labs/marketing#322):
+
+- **`site-seo`** (`n6-pages`): Schema.org JSON-LD builders, `breadcrumb`, `faqPage` and `articleLd` (Article, NewsArticle or BlogPosting). The publisher is an argument. The breadcrumb item type is named `SeoBreadcrumbItem`, so it does not clash with `site-breadcrumbs`.
+- **`reading-time`** (`n2-primitives`): `countWords` and `readingTimeMinutes` for Markdown bodies.
+- **Counts:** `registry.json` 695 to 697 items.
+
+### Security — `mongodb` and `css-what` raised past new advisories (2026-12-11)
+
+`pnpm audit` failed on `main` again, which blocks every commit through the pre-commit hook. The `mongodb` dev dependency (used only by `scripts/push-samples.ts`) now requires >=7.9.1, and a new `pnpm.overrides` entry requires `css-what` >=8.1.0 (astro's svgo). Build tooling only: no change to any shipped component.
+
+### Security — dependency overrides raised past new advisories (2026-12-08)
+
+`pnpm audit` failed on `main` on advisories published since its last green run. The `pnpm.overrides` now require `cross-spawn` >=7.1.2 (eslint's, Windows command and argument injection), `minimatch` >=11.0.8, `ws` >=8.23.1 (miniflare's, pong flood), `dompurify` >=3.5.0 (`SAFE_FOR_TEMPLATES` bypass) and `terser` >=5.51.3 (sourcemap leak). Build tooling and the sanitizer only: no change to any shipped component.
+
+### Added — `server-problem` and `server-m2m`, the TypeScript server helpers for problem responses and machine tokens (2026-12-08)
+
+Two `registry:lib` items in `n4-safety`, so `@bundu/server` 0.2.0 (mzizi-dev/packages-npm#164) builds them from here like the other `server-*` helpers:
+
+- **`server-problem`:** RFC 9457 `application/problem+json` responses. A status outside 400–599 throws, extensions cannot overwrite the standard members, and a `__proto__` key is kept as data.
+- **`server-m2m`:** WorkOS machine-to-machine bearer-token checks on Web Crypto alone: RS256 only, issuer, audience, expiry with leeway and an optional organization allowlist. The JWKS is cached, an unknown key refetches at most once per cooldown, cached keys keep working through a failed refresh for up to 24 hours, and a key or configuration failure answers 503 rather than 401.
+- **Counts:** `registry.json` 693 to 695 items.
+- **Not changed:** `mzizi-roots-server`. The Nyuchi Servers API already verifies these tokens in Rust; a shared crate waits for a second Rust caller.
+
 ### Changed — TypeScript is capped at v6 and Dependabot ignores TypeScript 7 (2026-11-28, #759)
 
 The registry's TypeScript is capped at `^6.0.3`. Dependabot ignores TypeScript major version 7 until the org adopts it by hand. Build tooling only: no change to any shipped content or API response.
