@@ -75,7 +75,7 @@
     "test:astro": "vitest run --config vitest.astro.config.ts"
   },
   "dependencies": {
-    "@base-ui/react": ">=1.7.0",
+    "@base-ui/react": ">=1.9.0",
     "@hookform/resolvers": ">=5.9.1",
     "@nyuchi/mzizi-skills": "^0.25.0",
     "@radix-ui/react-accordion": ">=1.2.20",
