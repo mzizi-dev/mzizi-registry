@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — `react` 19.3.1 and `sanitize-html` 2.18.2 (2026-12-21)
+
+The two open Dependabot updates land together. `react` and `react-dom` move from 19.2.8 to 19.3.1 and `@types/react` from 19.2.18 to 19.3.3 (was #781). `sanitize-html` moves from 2.18.1 to 2.18.2, in the dependency floor and in `pnpm.overrides`, and `@types/sanitize-html` from 2.16.1 to 2.16.2 (was #784). All minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed rather than newer ones published this week. No component API changes.
+
 ### Security — `vite` 8.3.7 and patched `semver` so Security Audit passes (2026-12-21)
 
 `pnpm audit` on `main` now fails on three findings that were published after the last green run: critical GHSA-p4f5-76q4-ffq7 (`vite` >=8.3.0 <8.3.7, network-exposed dev server RCE) and moderate GHSA-rfgr-cjwv-66j6 (`semver` 7.8.5 via `next>sharp` and 6.3.1 via `@vitejs/plugin-react>@babel/core`, ReDoS in range parsing). The `vite` floor and override move to >=8.3.7, the same patch Dependabot opened in #807, and the lockfile takes 8.3.7. Two `pnpm.overrides` entries hold each `semver` major at its patched release (`semver@>=7.0.0 <7.8.6` to `^7.8.6`, `semver@>=6.0.0 <6.3.2` to `^6.3.2`), so Babel keeps semver 6. Build tooling only: no change to any shipped component. Refs #810.
