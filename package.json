@@ -143,7 +143,7 @@
     "astro": ">=7.4.14",
     "css-select": ">=6.0.0",
     "domhandler": ">=5.0.3",
-    "domutils": "4.0.2",
+    "domutils": "4.1.2",
     "eslint": ">=10.16.0",
     "htmlparser2": ">=10.1.0",
     "husky": ">=9.1.7",
