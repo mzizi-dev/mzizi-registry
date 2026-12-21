@@ -14,6 +14,22 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 The brand canon (`lib/tokens/brand.source.ts`) still gave `primary` and `brand-accent` as tanzanite and `ring` as cobalt, while the stylesheet and the design system ship ink and gold. `/api/v1/brand` and the Mzizi MCP's `get_tokens` serve the canon, so agents were told the wrong primary colour. The three rows now carry the stylesheet's values (`primary` and `ring` `#141413` / `#F5F5F4`, high contrast `#000000` / `#FFFFFF`; `brand-accent` `#7A5C00` / `#FFD740`, no high-contrast value) and usage notes, `accessibility.focusIndicator` describes the ink ring the components draw, and the brand is version 4.1.0, updated 2026-12-17. No CSS changes: only the status rows of `semanticColors` feed the stylesheet. `accent`, `border` and `input` still differ from the stylesheet and are left for #484.
 
+### Changed — December Dependabot batch: Radix UI, Base UI, Tailwind, Wrangler and tooling (2026-12-21)
+
+The twelve open Dependabot updates land together. All are minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed. No component API changes.
+
+- **Components:** the `radix-ui` group (28 packages, `radix-ui` 1.6.7 to 1.8.4, was #818), `@base-ui/react` 1.7.0 to 1.9.0 (was #822), `recharts` 3.10.1 to 3.11.3 (was #827), `@hookform/resolvers` 5.9.1 to 5.9.2 (was #825), and the tailwind group (`tailwindcss` 4.3.5, `tailwind-merge` 3.7.3, was #820).
+- **Tooling:** `wrangler` 4.143.0 to 4.173.1 (was #823), `typescript-eslint` 8.75.0 (was #824), the testing group (`vitest` 5.1.2, `jsdom` 30.1.3, was #819), the types group (`@types/node` 26.6.12, `@types/react-dom` 19.3.0, was #821) and `domutils` 4.1.2 (was #826).
+- **CI:** `nyuchi/.github` `next-version` action and `reusable-auto-tag.yml` workflow 0.54.0 to 0.55.0 (was #816 and #817).
+
+### Changed — `react` 19.3.1 and `sanitize-html` 2.18.2 (2026-12-21)
+
+The two open Dependabot updates land together. `react` and `react-dom` move from 19.2.8 to 19.3.1 and `@types/react` from 19.2.18 to 19.3.3 (was #781). `sanitize-html` moves from 2.18.1 to 2.18.2, in the dependency floor and in `pnpm.overrides`, and `@types/sanitize-html` from 2.16.1 to 2.16.2 (was #784). All minor or patch; the lockfile keeps the repository's seven-day cooldown, so it takes the versions Dependabot proposed rather than newer ones published this week. No component API changes.
+
+### Security — `vite` 8.3.7 and patched `semver` so Security Audit passes (2026-12-21)
+
+`pnpm audit` on `main` now fails on three findings that were published after the last green run: critical GHSA-p4f5-76q4-ffq7 (`vite` >=8.3.0 <8.3.7, network-exposed dev server RCE) and moderate GHSA-rfgr-cjwv-66j6 (`semver` 7.8.5 via `next>sharp` and 6.3.1 via `@vitejs/plugin-react>@babel/core`, ReDoS in range parsing). The `vite` floor and override move to >=8.3.7, the same patch Dependabot opened in #807, and the lockfile takes 8.3.7. Two `pnpm.overrides` entries hold each `semver` major at its patched release (`semver@>=7.0.0 <7.8.6` to `^7.8.6`, `semver@>=6.0.0 <6.3.2` to `^6.3.2`), so Babel keeps semver 6. Build tooling only: no change to any shipped component. Refs #810.
+
 ### Changed — `site-icons`: box-shaped glyphs get soft, rounded corners (2026-12-15, #795)
 
 Eighteen glyphs in the shared Icon set drew frames and containers with square corners, so they looked harder than the rest of the set (`external`, `building`, `newspaper`) and than the Lucide icons `mzizi-icons` re-exports. Each frame now turns its corners with a 2px arc, 1.5px on the 7px `grid` tiles and 1px on small details (the clipboard clip, the trash lid handle). Same 24px grid, 1.75 weight and footprint, so nothing that places an icon moves:
