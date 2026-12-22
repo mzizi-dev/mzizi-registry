@@ -464,6 +464,7 @@ export const MziziRoles = {
         spacingControl: 42,
         spacingControlSm: 42,
         spacingControlLg: 49,
+        spacingControlXl: 56,
         spacingControlIcon: 42,
         spacingControlDense: 33,
         spacingField: 45,

@@ -479,6 +479,7 @@ class MziziRoleMetrics:
     SPACING_CONTROL: int = 42
     SPACING_CONTROL_SM: int = 42
     SPACING_CONTROL_LG: int = 49
+    SPACING_CONTROL_XL: int = 56
     SPACING_CONTROL_ICON: int = 42
     SPACING_CONTROL_DENSE: int = 33
     SPACING_FIELD: int = 45

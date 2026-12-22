@@ -470,6 +470,7 @@ object MziziRoles {
     val spacingControl = 42.dp
     val spacingControlSm = 42.dp
     val spacingControlLg = 49.dp
+    val spacingControlXl = 56.dp
     val spacingControlIcon = 42.dp
     val spacingControlDense = 33.dp
     val spacingField = 45.dp

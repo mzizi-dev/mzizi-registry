@@ -12,7 +12,7 @@ was removed, and every public host is served by its own repo (`mzizi.dev` →
 `mzizi-dev/mzizi-site`, `app.mzizi.dev` → `mzizi-dev/mzizi-console`, `api.mzizi.dev` →
 `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`), `mcp.mzizi.dev` → `mzizi-mcp` in `mzizi-dev/agent-tools`).
 What it ships is the registry, the token pipeline, the Rust crates (`mzizi-rs/`), the
-generators and their checks, the public plugin (`plugin/`), and the `lib/` readers the
+generators and their checks, and the `lib/` readers the
 gateway bundles at a pinned commit. It is a **Mzizi**-governed standard; Nyuchi
 operates it. It is **not** Mzizi-the-language (`mzizi-dev/mzizi`) — that's a different
 research project that happens to share the org and a name fragment.
