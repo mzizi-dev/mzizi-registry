@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "site/icon",
   "title": "Icon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "primitive",
   "summary": "One glyph from the design system's curated inline-SVG set: stroke-drawn at 1.75 weight on a 24px grid, in currentColor, sized to 1em. Decorative unless it has a title.",
@@ -14,7 +14,7 @@
       "since": "0.3.0"
     },
     "tsx": { "registry": "site-icon", "identity": "contract" },
-    "rs": null,
+    "rs": { "registry": "site-icon", "identity": "contract" },
     "related": ["site-social-icon"]
   },
   "props": [
@@ -80,7 +80,7 @@
   "responsive": [
     "It scales with the font size (1em) unless a class sets its size."
   ],
-  "contract": "contract\n  slot is \"icon\"\n  class is \"inline-block h-[1em] w-[1em]\"\n  when titled role is \"img\"\n  when titled label is \"Search\"\n  when sized class is \"inline-block h-[1em] w-[1em] h-5 w-5 text-primary\"\nend",
+  "contract": "contract\n  slot is \"icon\"\n  class contains \"inline-block h-[1em] w-[1em]\"\n  when titled role is \"img\"\n  when titled label is \"Search\"\n  when sized class contains \"inline-block h-[1em] w-[1em] h-5 w-5 text-primary\"\nend",
   "checks": [
     {
       "say": "The glyph is named and drawn as a stroke on the 24px grid.",
@@ -132,6 +132,7 @@
   ],
   "gaps": [
     "Size comes from classes (`h-[1em] w-[1em]`), so a later size class only wins through the stylesheet order; the component does not merge them.",
-    "The set is curated by hand; there is no check that every glyph is drawn on the 24px grid at the 1.75 weight."
+    "The set is curated by hand; there is no check that every glyph is drawn on the 24px grid at the 1.75 weight.",
+    "The Rust build is unstyled (#708): it writes no class of its own and holds the 1em size in `width` and `height` attributes."
   ]
 }

@@ -31,6 +31,17 @@ Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository
 - **Not changed yet:** `plugin/` and `plugin-dev/` stay, though nothing installs them, because the Claude plugin directory's submission reads `plugin/`.
 - **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and `@nyuchi/mzizi-skills` 0.27.0 follow.
 
+### Changed — `@/lib/icons` draws Mzizi's own icons, not Lucide's (2026-12-22, #839)
+
+Owner, 2026-12-22: "We need to use our own when ever we can and add any that are missing atm". Every icon a registry component imports is now Mzizi's own drawing: soft, rounded, on a 24px grid at 1.75 weight (Lucide draws at 2, so icons read slightly lighter).
+
+- **Added:** 136 glyphs in `site-icons`, 205 in all, for the Astro and React `Icon` and for `@/lib/icons`.
+- **Changed, `mzizi-icons`:** exports the set under the names Lucide uses, aliases and `…Icon` forms included, so `import { Bell } from "@/lib/icons"` needs no edit. The props are the same. A name Mzizi has not drawn still answers with Lucide's icon, and a `Lucide`-prefixed name (`LucideBell`) is always Lucide's. Each icon carries `data-icon="<glyph>"`; it no longer carries Lucide's `lucide lucide-<name>` classes, so a stylesheet that selected those must select `data-icon`.
+- **Changed, twelve existing glyphs redrawn:** `search`, `external`, `code`, `workflow`, `trending-up` and `history` matched an open-source set too closely to call our own; `more` has larger dots; `wallet` was a payment card, which is now `credit-card`, and is drawn as a wallet. `heart` and `sparkle` now fill the box like their neighbours, `sparkle` and `layers` sit on centre, and `log-out` points out to the right instead of back to the left.
+- **Added, Rust:** `mzizi_roots::components::site_icon` renders one glyph and `site_icons` holds the set. The `site/icon` contract is 1.1.0: it names the Rust build, and its class clauses say `contains`.
+- **Added:** `pnpm icons:sync` (and `:check`) writes the React and Rust builds from `site-icons.ts`, with the React names in `lib/icon-names.source.ts`. `__tests__/icons.test.tsx` fails if a component imports `lucide-react` or an icon Mzizi has not drawn.
+- **Fixed:** `mzizi-event-card` imported from `lucide-react` directly; it now installs `mzizi-icons`. `mzizi-icons` declares the `lucide-react` it falls back to.
+
 ## [4.52.0] - 2026-12-22
 
 Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.

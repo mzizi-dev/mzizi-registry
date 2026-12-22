@@ -84,7 +84,8 @@ There are three groups of seven, and each colour works in both themes.
 
 ## Iconography
 
-- Use **Lucide** (`lucide-react`), re-exported through `@/lib/icons` so a consumer can swap the set. Icons are 16px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
+- Use **Mzizi's own icons**: soft, rounded glyphs on a 24px grid at 1.75 weight, drawn once in `site-icons.ts` for Astro, React and Rust. In React, import them from `@/lib/icons` under the names Lucide uses (`Bell`, `ChevronDown`), never from `lucide-react`. Lucide answers only for a name Mzizi has not drawn; add the missing glyph to `site-icons.ts` rather than relying on that. Another company's logo is that company's own mark, not an icon to redraw.
+- Icons are 16px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
 - Don't use emoji as icons.
 - The marks are in the **Logos** (Mzizi) and **Ecosystem** (Bundu, Nyuchi, Mukoko) asset groups, each with a light and a dark version. Use the one that matches the theme, and never redraw or recolour a mark:
   - **Mzizi**: a seven-node network drawn in `hematite`, Mzizi's mineral: `#546e7a` on light grounds, `#90a4ae` on dark. Never gold; gold is Nyuchi's.

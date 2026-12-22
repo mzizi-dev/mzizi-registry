@@ -50,7 +50,7 @@ own change.
 **No third-party Rust UI framework (Dioxus, Leptos, Yew) and no Svelte, anywhere** (owner, 2026-10-20 and 2026-11-04:
 "dioxus is out!!!"). Mzizi's Rust components use Mzizi's own render path (`render(props) -> String`,
 `docs/roots/RFC-roots-renderer.md`). `mzizi-roots` holds that path and has no Dioxus: its `node` module is the
-element tree and serialiser, and `components` holds the eight components that render through it, unstyled (#710).
+element tree and serialiser, and `components` holds the components that render through it, unstyled (#710).
 Other crates still carry the framework until their components move (#635, #710). The guards that refuse Svelte imports stay.
 
 **Astro is the default web UI; other stacks get the same component** (owner, 2026-10-05: "Astro
