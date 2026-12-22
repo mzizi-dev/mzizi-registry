@@ -146,7 +146,7 @@
       "state": "seeall",
       "select": "[data-slot=\"related-rail\"] > div > div > a",
       "fine": 33,
-      "coarse": 49
+      "coarse": 42
     }
   ],
   "theming": {

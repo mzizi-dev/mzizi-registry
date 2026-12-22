@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — touch controls drawn at 42px, 49px only for hero buttons and calls to action, fields 45px (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA". On a touch screen the default, small and icon controls (`--size-control`, `-sm`, `-icon`) are now drawn at 42px, down from 49; the large size (`--size-control-lg`) is 49px, down from 56, and is for hero buttons and calls to action only. The tap region stays at the 45px Bundu floor: the `hit-area` pseudo-element now also covers `[data-slot="button"]`, so a link drawn as a button keeps it, and `buttonVariants` and `appButtonVariants` carry `hit-area`. Native fields and selects have no pseudo-element, so their box is their tap region and they draw at 45px. Desktop sizes are unchanged (36 / 33 / 41). **Visible:** buttons, tabs, inputs and selects on phones are 4 to 7px shorter; the site hero and the "Open in Mukoko" link stay at 49px.
+
+- **Changed, the size roles:** `spacing-control`, `-sm` and `-icon` are no longer clamped to the 45px floor (the `hit-area` rule carries it); `spacing-control-lg`, `spacing-field`, `spacing-field-sm` and `spacing-touch` still are.
+- **Changed, component specs** (`/v1/brand` `componentSpecs`, `lib/tokens`): button heights 42 / 42 / 42 / 49 (default, sm, icon, lg), input 45, tabs 42.
+- **Changed, the contract evaluators** (`contracts/runner.ts`, `mzizi-rs/contract-eval`): the role table follows, and `min_height` judges the tap region where an element carries `hit-area`. Density rows for buttons and links read 42 on touch, fields and selects 45, the hero and open-in-app calls to action 49.
+
 ### Changed — tokens on the Bundu Order: spacing ladder, smallest radius 5px, page margins 17 / 28 / 35 / 42 (#829)
 
 Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "all of mzizi needs to adopt it". The number rule in `lib/tokens/roles.source.ts` (every spacing or size value a multiple of 3, a multiple of 7 or a prime, page layout in 7s) now holds for the token sources, and `__tests__/bundu-order.test.ts` fails when one breaks it. Stage one of the Order audit; the components, type sizes, page widths and shadows follow in their own pull requests. **Visible:** spacing on every site that reads these tokens moves by 1 to 5px.

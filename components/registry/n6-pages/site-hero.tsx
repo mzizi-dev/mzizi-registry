@@ -92,7 +92,11 @@ function Copy({
           )}
         >
           {primaryCTA && (
-            <CtaButton href={primaryCTA.href} external={primaryCTA.external}>
+            <CtaButton
+              href={primaryCTA.href}
+              external={primaryCTA.external}
+              className="pointer-coarse:h-control-lg"
+            >
               {primaryCTA.text}
             </CtaButton>
           )}
@@ -102,6 +106,7 @@ function Copy({
               external={secondaryCTA.external}
               variant="ghost"
               arrow
+              className="pointer-coarse:h-control-lg"
             >
               {secondaryCTA.text}
             </CtaButton>
