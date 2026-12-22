@@ -119,8 +119,8 @@
   },
   "lastChange": {
     "by": "Bryan Fawcett",
-    "at": "2026-12-22T05:17:07Z",
+    "at": "2026-12-22T06:30:00Z",
     "via": "GitHub · mzizi-dev/mzizi-registry",
-    "note": "Brought up to date with Mzizi: controls at 42, 45, 49 and 56px, spacing, radii and page margins on the Bundu Order, Mzizi's own icons, the tree mark, and wordmarks with an initial capital"
+    "note": "Final Bundu Order sizes: headings, page widths, shadows, component spacing and the switch, as Mzizi ships them"
   }
 }

@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — `design-system/`: component renditions follow stage three of the Bundu Order (2026-12-22, #838)
+
+Refs #838. The renditions still drew the sizes from before #850 and #851. **Visible:** gaps and padding inside the renditions grow by about 1px.
+
+- **Changed, `bundle.css` and the component notes:** gaps 8 → 9px, side padding 16 → 17px, inner padding 4 → 5px, compact card 16 → 17px, checkbox 16 → 17px, tab icon 16 → 17px, switch 32 × 18.4 → 33 × 19px with a 17px thumb (as #852 ships it).
+- **Published:** the artifact takes these and the stage-two sizes (#848) in one publish.
+
 ### Changed — Bundu Order stage three, part two: component sizes on the Order (2026-12-22, #838)
 
 - 62 components under `components/registry` drop their off-Order bracketed sizes for the next Order value up:
