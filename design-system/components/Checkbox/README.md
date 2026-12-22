@@ -1,4 +1,4 @@
-A 16px box for multi-select options and consent, with the 7px `radius-sm` corner.
+A 17px box for multi-select options and consent, with the 7px `radius-sm` corner.
 
 Hand-written from `components/registry/n2-primitives/checkbox.tsx` (Radix Checkbox; `.mz-check`).
 

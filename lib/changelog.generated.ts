@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.54.0",
+    title: "v4.54.0 — Tailwind's steps and component sizes on the Bundu Order",
+    description:
+      "Releases the changes merged since v4.53.0 as the next minor (nyuchi/.github#80). Changed: Tailwind's numbered spacing steps are raised to the next size on the Bundu Order, so gap-4 is 17px and size-8 is 33px, and 62 components drop their own off-Order sizes (#838); most gaps and paddings grow by 1px. agent skills regenerated from @nyuchi/mzizi-skills 0.29.0; crates 0.14.0 carry the meta tile and bottom nav sizes. Fixed: the default Switch thumb sits inside its track (#838), and the Mzizi mark is the tree (#808). The design-system folder is rebuilt on the shipped sizes (#808). Nothing is breaking.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 54,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-22T06:35:00.000+00:00",
+    created_at: "2026-12-22T06:35:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.53.0",
     title:
       "v4.53.0 — sizes and spacing on the Bundu Order; 42px touch controls; Mzizi's own icons",

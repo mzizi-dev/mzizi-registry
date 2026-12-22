@@ -178,7 +178,7 @@ body {
   border-radius: 9999px;
   border: 1px solid var(--input);
   background: color-mix(in oklab, var(--input) 30%, transparent);
-  padding: 4px 16px;
+  padding: 5px 17px;
   font-family: inherit;
   font-size: var(--mz-body);
   line-height: 1.5;
@@ -221,7 +221,7 @@ body {
 .mz-field {
   display: grid;
   gap: var(--space-label-gap, 7px);
-  width: 320px;
+  width: 321px;
   max-width: 100%;
 }
 
@@ -230,7 +230,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   height: 24px;
   box-sizing: border-box;
   padding: 2px 14px;
@@ -267,7 +267,7 @@ body {
   border-radius: 9999px;
 }
 
-/* Card: radius-lg, a 1px ring of foreground at 10%, 24px padding and gaps (16px for sm) */
+/* Card: radius-lg, a 1px ring of foreground at 10%, 24px padding and gaps (17px for sm) */
 .mz-card {
   display: flex;
   flex-direction: column;
@@ -280,23 +280,23 @@ body {
   font-size: 14px;
   line-height: 1.5;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
-  width: 340px;
+  width: 343px;
   max-width: 100%;
 }
 .mz-card.sm {
-  gap: 16px;
-  padding: 16px 0;
+  gap: 17px;
+  padding: 17px 0;
 }
 .mz-card-header {
   display: grid;
-  gap: 8px;
+  gap: 9px;
   padding: 0 24px;
   grid-template-columns: 1fr auto;
 }
 .mz-card.sm .mz-card-header,
 .mz-card.sm .mz-card-content,
 .mz-card.sm .mz-card-footer {
-  padding: 0 16px;
+  padding: 0 17px;
 }
 .mz-card-title {
   font-size: var(--mz-body);
@@ -320,14 +320,14 @@ body {
   padding: 0 24px;
 }
 
-/* Switch: 32×18.4, a pill, thumb 16px */
+/* Switch: 33×19, a pill, thumb 17px, 1px all round */
 .mz-switch {
   position: relative;
   display: inline-flex;
   align-items: center;
   flex: none;
-  width: 32px;
-  height: 18.4px;
+  width: 33px;
+  height: 19px;
   box-sizing: border-box;
   border-radius: 9999px;
   border: 1px solid transparent;
@@ -337,8 +337,8 @@ body {
 }
 .mz-switch::before {
   content: "";
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   border-radius: 9999px;
   background: var(--background);
   transition: transform 0.15s;
@@ -364,15 +364,15 @@ body {
   cursor: not-allowed;
 }
 
-/* Checkbox: 16px box, radius-sm */
+/* Checkbox: 17px box, radius-sm */
 .mz-check {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   box-sizing: border-box;
   border-radius: var(--radius-sm, 7px);
   border: 1px solid var(--input);
@@ -393,7 +393,7 @@ body {
 .mz-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-size: 14px;
 }
 
@@ -404,7 +404,7 @@ body {
   gap: var(--space-card-gap-dense, 7px);
   height: 56px;
   box-sizing: border-box;
-  padding: 4px;
+  padding: 5px;
   border-radius: 9999px;
   background: var(--muted);
   color: var(--muted-foreground);
@@ -413,10 +413,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   height: calc(100% - 2px);
   box-sizing: border-box;
-  padding: 8px 16px;
+  padding: 9px 17px;
   border-radius: 9999px;
   border: 1px solid transparent;
   font-size: 14px;
@@ -424,6 +424,10 @@ body {
   line-height: 1.5;
   white-space: nowrap;
   color: color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+.mz-tab .mz-icon {
+  width: 17px;
+  height: 17px;
 }
 [data-theme="dark"] .mz-tab {
   color: var(--muted-foreground);
@@ -440,7 +444,7 @@ body {
 .mz-tabs-list.line {
   background: transparent;
   border-radius: 0;
-  gap: 8px;
+  gap: 9px;
 }
 .mz-tabs-list.line .mz-tab {
   position: relative;
