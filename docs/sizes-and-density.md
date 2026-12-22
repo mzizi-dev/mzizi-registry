@@ -6,7 +6,7 @@ Three owner decisions shape this page. Sizes follow Apple's Human Interface Guid
 
 Every Mzizi spacing or size value is a multiple of 3, a multiple of 7, or a prime number. Start from the recommended value (WCAG, Apple HIG or Material 3) and take the nearest Mzizi number at or above it. A little larger is fine; lower never is. Cards, containers and page layout use multiples of 7. Controls may use any Mzizi number.
 
-The rule is called the Bundu Order. The control heights it changed on 2026-11-19 are the dense and small steps: `spacing-control-sm` and `spacing-control-dense` 32 to 33, `spacing-field-sm` 32 to 33, and `--touch-target-sm` 40 to 41, which is prime and the nearest Mzizi number at or above 40. The touch and large heights changed on 2026-12-22 (see Control heights).
+The rule is called the Bundu Order. The control heights it changed on 2026-11-19 are the dense and small steps: `spacing-control-sm` and `spacing-control-dense` 32 to 33, `spacing-field-sm` 32 to 33, and `--touch-target-sm` 40 to 41, which is prime and the nearest Mzizi number at or above 40. The touch and large heights changed on 2026-12-22 (see Control heights). From 4.54.0 Tailwind's numbered steps follow it too: the theme names each step whose stock value is off the Order and raises it to the next size on it (`1` is 5px, `2` 9, `4` 17, `8` 33, `10` 41, `16` 66; the full list is `TAILWIND_STEPS` in `scripts/render-globals-css.ts`).
 
 ## The hit region
 

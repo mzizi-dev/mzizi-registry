@@ -10,6 +10,20 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.54.0] - 2026-12-22
+
+Releases the changes merged since 4.53.0 as the next minor (nyuchi/.github#80). Stage three of the Bundu Order: Tailwind's numbered steps and the components' own sizes follow it, the default Switch thumb sits inside its track, and the design system and the Mzizi mark are current.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.29.0 (2026-12-22, #838)
+
+Refs #838. The skills give the phone page title as 35px, say what each Tailwind step is from this release (`gap-4` is 17px), and install the plugins from mzizi-dev/mzizi-plugin.
+
+- **Changed:** the dependency is `^0.29.0`; `lib/skills.generated.ts`, the copies under `plugin/skills/` and `plugin-dev/skills/`, and the manifests that name the skills version follow.
+
+### Changed — `mzizi-rs` crates 0.14.0: the meta tile and bottom nav on the Bundu Order (2026-12-22, #838)
+
+Every crate moves from 0.13.0 to 0.14.0, so `cargo add mzizi-roots` draws the same meta tile and bottom nav as the registry's React and Astro builds.
+
 ### Changed — `design-system/`: component renditions follow stage three of the Bundu Order (2026-12-22, #838)
 
 Refs #838. The renditions still drew the sizes from before #850 and #851. **Visible:** gaps and padding inside the renditions grow by about 1px.

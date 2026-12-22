@@ -280,7 +280,7 @@ install at all by the MCP's `mzizi_execute get_skills`.
 The public Claude Code plugin installs these skills and the MCP in one step:
 
 ```
-/plugin marketplace add mzizi-dev/mzizi-registry
+/plugin marketplace add mzizi-dev/mzizi-plugin
 /plugin install mzizi@mzizi
 ```
 
