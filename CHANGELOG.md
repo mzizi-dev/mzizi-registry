@@ -17,6 +17,10 @@ Refs #838. The renditions still drew the sizes from before #850 and #851. **Visi
 - **Changed, `bundle.css` and the component notes:** gaps 8 → 9px, side padding 16 → 17px, inner padding 4 → 5px, compact card 16 → 17px, checkbox 16 → 17px, tab icon 16 → 17px, switch 32 × 18.4 → 33 × 19px with a 17px thumb (as #852 ships it).
 - **Published:** the artifact takes these and the stage-two sizes (#848) in one publish.
 
+### Fixed — the default Switch thumb sits inside its track (2026-12-22, #838)
+
+- With the Order's 17px thumb, the 18.4px track left the thumb 1px past the end when on. The track is now 19px high and the thumb travels 14px, which leaves 1px all round.
+
 ### Changed — Bundu Order stage three, part two: component sizes on the Order (2026-12-22, #838)
 
 - 62 components under `components/registry` drop their off-Order bracketed sizes for the next Order value up:
