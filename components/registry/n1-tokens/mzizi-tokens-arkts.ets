@@ -59,16 +59,16 @@ export const MziziColors = {
 } as const
 
 export const MziziSpacing = {
-    xs: 4,
-    sm: 8,
+    xs: 5,
+    sm: 9,
     md: 12,
-    base: 16,
+    base: 17,
     lg: 24,
-    xl: 32,
+    xl: 35,
 } as const
 
 export const MziziRadius = {
-    xs: 4,
+    xs: 5,
     sm: 7,
     md: 12,
     lg: 14,
@@ -430,6 +430,8 @@ export const MziziRoles = {
         spacingGapFloor: 7,
         spacingPageX: 17,
         spacingPageXWide: 28,
+        spacingPageXLg: 35,
+        spacingPageXXl: 42,
         spacingPageXWideDense: 21,
         spacingSection: 49,
         spacingSectionDense: 28,
