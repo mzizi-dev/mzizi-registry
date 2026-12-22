@@ -1479,7 +1479,7 @@ impl Roles {
     pub const SPACING_CONTROL_SM: u32 = 42;
     /// 49px. Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22).
     pub const SPACING_CONTROL_LG: u32 = 49;
-    /// 56px. Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 47px (prime) on a desktop. A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: "42, 45, 49 and 56 these are the variables").
+    /// 56px. Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 49px on a desktop (the touch hero size, so phone and desktop share numbers). A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: "42, 45, 49 and 56 these are the variables").
     pub const SPACING_CONTROL_XL: u32 = 56;
     /// 42px. Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA").
     pub const SPACING_CONTROL_ICON: u32 = 42;

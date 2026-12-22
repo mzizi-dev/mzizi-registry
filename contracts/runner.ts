@@ -196,7 +196,7 @@ export const ROLE_HEIGHTS: Readonly<Record<string, readonly [number, number]>> =
     control: [42, 36],
     "control-sm": [42, 33],
     "control-lg": [49, 42],
-    "control-xl": [56, 47],
+    "control-xl": [56, 49],
     "control-icon": [42, 36],
     "control-dense": [33, 28],
     field: [45, 36],
