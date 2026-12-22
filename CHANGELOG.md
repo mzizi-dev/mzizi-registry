@@ -21,7 +21,7 @@ Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "a
 - **Changed, `lib/tokens` component tokens:** page margin 20 → 17 (`--space-page-x`), card padding 16 → 21 (the cards layer), badge padding 8 → 9 (`--space-pill-x`).
 - **Not changed:** the `data-mzizi-sizes="legacy"` block, which restores pre-2026-11-01 sizes on purpose; the agent skills text, which is authored in mzizi-dev/agent-tools and still says 4px for `xs`.
 
-### Changed — the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (2026-12-22, #PRNUM)
+### Changed — the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (2026-12-22, #843)
 
 Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository of their own, [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin), which takes each `@nyuchi/mzizi-skills` release by itself.
 
