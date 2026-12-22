@@ -21,6 +21,16 @@ Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "a
 - **Changed, `lib/tokens` component tokens:** page margin 20 → 17 (`--space-page-x`), card padding 16 → 21 (the cards layer), badge padding 8 → 9 (`--space-pill-x`).
 - **Not changed:** the `data-mzizi-sizes="legacy"` block, which restores pre-2026-11-01 sizes on purpose; the agent skills text, which is authored in mzizi-dev/agent-tools and still says 4px for `xs`.
 
+### Changed — the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (2026-12-22, #PRNUM)
+
+Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository of their own, [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin), which takes each `@nyuchi/mzizi-skills` release by itself.
+
+- **Changed:** install with `/plugin marketplace add mzizi-dev/mzizi-plugin`, or `codex plugin marketplace add mzizi-dev/mzizi-plugin`. The plugin names are the same.
+- **Changed, existing installs:** `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` point at the new repository, so a plugin installed from here updates to `mzizi` 1.12.0 and `mzizi-dev` 0.3.0 with nothing to do. Checked in Claude Code 2.1.354 and Codex 0.179.0.
+- **Changed:** the README and the two AI instruction documents give the new address.
+- **Not changed yet:** `plugin/` and `plugin-dev/` stay, though nothing installs them, because the Claude plugin directory's submission reads `plugin/`.
+- **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and `@nyuchi/mzizi-skills` 0.27.0 follow.
+
 ## [4.52.0] - 2026-12-22
 
 Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.
