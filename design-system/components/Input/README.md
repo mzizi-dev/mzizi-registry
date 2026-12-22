@@ -1,4 +1,4 @@
-A single-line text field — a 48px pill, to match the buttons.
+A single-line text field, a pill to match the buttons: 45px tall on touch, 36px on a desktop.
 
 Hand-written from `components/registry/n2-primitives/input.tsx` (`.mz-input` in `bundle.css`).
 
@@ -6,7 +6,9 @@ Hand-written from `components/registry/n2-primitives/input.tsx` (`.mz-input` in 
 
 ## Rules
 
-- Height is 48px (`touch-min`), radius `radius-full`, padding `space-base` horizontally.
+- Height is `size-field`, radius `radius-full`, side padding 16px.
+- A field has no invisible tap area around it, so on touch it is drawn at the full 45px, a little taller than a button.
+- Leave 7px (`space-label-gap`) between the label and the field.
 - Fill is `input` at 30% with a 1px `input` border; placeholder in `muted-foreground`.
-- Text is 16px on mobile (stops iOS zoom) and 14px from `md` up.
-- Focus: `ring` border + 3px `ring` halo at 50%.
+- Text is 17px on a phone (which also stops iOS zoom) and 14px from 768px up.
+- Focus: `ring` border plus a 3px `ring` halo at 50%.

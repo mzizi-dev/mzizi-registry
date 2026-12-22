@@ -5,7 +5,7 @@
     "v": 1,
     "at": "2026-09-30T17:08:33Z"
   },
-  "title": "mzizi",
+  "title": "Mzizi",
   "namespace": "Mzizi",
   "libraries": [],
   "sections": {},
@@ -18,31 +18,45 @@
         "mzizi-mark-light.svg",
         "mzizi-mark-dark.svg",
         "mzizi-mark-light.png",
-        "mzizi-mark-dark.png"
+        "mzizi-mark-dark.png",
+        "mzizi-badge.svg",
+        "mzizi-badge.png"
       ],
       "files": {
         "mzizi-mark-light.svg": {
           "name": "mzizi-mark-light.svg",
-          "blob": "2718e28c2753c50334e243fd3c5a0667",
-          "size": 1097,
+          "blob": "d7ce45885ac6140706332e5a0e78b32b",
+          "size": 8854,
           "type": "image/svg+xml"
         },
         "mzizi-mark-dark.svg": {
           "name": "mzizi-mark-dark.svg",
-          "blob": "2d1237cf0f4ec14040c4a273155a9c6f",
-          "size": 1097,
+          "blob": "bbc2d55b48d23f1adc3900294c9a85a1",
+          "size": 8854,
           "type": "image/svg+xml"
         },
         "mzizi-mark-light.png": {
           "name": "mzizi-mark-light.png",
-          "blob": "a799165eb4312948b7a2fee5aaf01e3a",
-          "size": 16217,
+          "blob": "e571792e9b4b82c6d65e4b9e477a7ad8",
+          "size": 41596,
           "type": "image/png"
         },
         "mzizi-mark-dark.png": {
           "name": "mzizi-mark-dark.png",
-          "blob": "538d57a6128833b688707b83376f4e5f",
-          "size": 16501,
+          "blob": "298b1e9678b97fc26fdd622690e09295",
+          "size": 41229,
+          "type": "image/png"
+        },
+        "mzizi-badge.svg": {
+          "name": "mzizi-badge.svg",
+          "blob": "4d0acdf6759e7afda4cc6d9c8e4f10fb",
+          "size": 8776,
+          "type": "image/svg+xml"
+        },
+        "mzizi-badge.png": {
+          "name": "mzizi-badge.png",
+          "blob": "6dc5fb4721961eb2f96676867b4946e2",
+          "size": 43108,
           "type": "image/png"
         }
       }
@@ -105,8 +119,8 @@
   },
   "lastChange": {
     "by": "Bryan Fawcett",
-    "at": "2026-10-04T13:38:05Z",
-    "via": "GitHub \u00b7 mzizi-dev/mzizi-registry",
-    "note": "mzizi mark redrawn in hematite (mzizi is not gold); design system now kept in the repo"
+    "at": "2026-12-22T05:17:07Z",
+    "via": "GitHub · mzizi-dev/mzizi-registry",
+    "note": "Brought up to date with Mzizi: controls at 42, 45, 49 and 56px, spacing, radii and page margins on the Bundu Order, Mzizi's own icons, the tree mark, and wordmarks with an initial capital"
   }
 }
