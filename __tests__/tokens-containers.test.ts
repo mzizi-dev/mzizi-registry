@@ -46,9 +46,9 @@ function rule(css: string, selector: string): string {
 describe("mzizi-tokens-globals.css containers", () => {
   it("declares the three widths in @theme, in the generated part", () => {
     expect(GENERATED).toMatch(/^\s*--container-narrow: 42rem;/m)
-    expect(GENERATED).toMatch(/^\s*--container-prose: 48rem;/m)
-    expect(GENERATED).toMatch(/^\s*--container-wide: 80rem;/m)
-    expect(CONTAINERS.map(([n, v]) => `${n}=${v}`)).toEqual(["narrow=42rem", "prose=48rem", "wide=80rem"])
+    expect(GENERATED).toMatch(/^\s*--container-prose: 48\.125rem;/m)
+    expect(GENERATED).toMatch(/^\s*--container-wide: 80\.0625rem;/m)
+    expect(CONTAINERS.map(([n, v]) => `${n}=${v}`)).toEqual(["narrow=42rem", "prose=48.125rem", "wide=80.0625rem"])
   })
 
   it("ships the three utilities in the generated part", () => {
@@ -80,9 +80,9 @@ describe("mzizi-tokens-globals.css containers", () => {
     }
 
     // The values the utilities read: the widths, and the four page margins.
-    expect(out).toMatch(/--container-wide: 80rem;/)
+    expect(out).toMatch(/--container-wide: 80\.0625rem;/)
     expect(out).toMatch(/--container-narrow: 42rem;/)
-    expect(out).toMatch(/--container-prose: 48rem;/)
+    expect(out).toMatch(/--container-prose: 48\.125rem;/)
     expect(out).toMatch(/--space-page-x: 1\.0625rem;/)
     expect(out).toMatch(/--space-page-x-wide: 1\.75rem;/)
     expect(out).toMatch(/--space-page-x-lg: 2\.1875rem;/)
