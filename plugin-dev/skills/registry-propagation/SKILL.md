@@ -24,8 +24,9 @@ mzizi-registry main (a release, e.g. v4.25.0)
    +--> mzizi-site        builds from api.mzizi.dev      -> mzizi.dev       (counts in verify-rendered.py)
    +--> mzizi-docs        facts checked against the API  -> docs.mzizi.dev  (check-freshness.mjs)
    |
-   +--> skills            agent-tools mzizi-skills (npm) -> the registry's skills:generate and plugin:skills
-                                                            -> api /v1/skills, mcp mzizi_execute get_skills, the plugin
+   +--> skills            agent-tools mzizi-skills (npm) -> the registry's skills:generate -> api /v1/skills
+                                                            -> mcp mzizi_execute get_skills (built from agent-tools)
+                                                            -> mzizi-plugin, by its own workflow
 ```
 
 Each arrow is a PR on `staging` of the receiving repo, then a release of that repo to `main`
@@ -91,11 +92,13 @@ Each arrow is a PR on `staging` of the receiving repo, then a release of that re
 
 5. **Skills.** A skills change starts in agent-tools `mzizi-skills` (a release to npm, see
    `ship-release`). The registry then takes it: its `@nyuchi/mzizi-skills` range lets
-   `pnpm skills:generate` and `pnpm plugin:skills` regenerate the bundled copies (check with
-   `pnpm skills:generate:check` and `pnpm plugin:skills:check`). The API serves skills through
-   the registry's dependency and its pin, the MCP bundles them from agent-tools at build time,
-   and the public plugin carries the generated copy. A skills release is done only when npm,
-   the MCP and the API all serve it.
+   `pnpm skills:generate` regenerates the bundled copy (check with `pnpm skills:generate:check`).
+   While the registry still has its old `plugin/` folder, run `pnpm plugin:skills` too: its CI
+   compares that copy, though nothing installs it.
+   The API serves skills through the registry's dependency and its pin, and the MCP bundles them
+   from agent-tools at build time. The plugins for Claude Code and Codex need no hand work:
+   `mzizi-dev/mzizi-plugin` opens and merges its own update when npm has a new version. A skills
+   release is done only when npm, the MCP, the API and the plugin all serve it.
 6. **Site** (mzizi-site, base `staging`). It builds from the live API, so its counts move
    when the API changes and the rendered gate fails on every branch until they are updated:
    `python3 scripts/verify-rendered.py dist` (after `pnpm build`). Update the expected numbers
@@ -147,6 +150,7 @@ gh api repos/mzizi-dev/mzizi-registry/commits/main --jq '.sha[0:12]'
 | Skills (npm) | `@nyuchi/mzizi-skills` `latest`                                  | the version that was cut  | `npm view @nyuchi/mzizi-skills version`                                                                         |
 | Skills (MCP) | `catalogue.json` `skills.version`                                | the same version          | `curl -s https://mcp.mzizi.dev/catalogue.json \| grep -o '"skills":{"version":"[^"]*"'`                         |
 | Skills (API) | `/v1/skills` `meta.version` (it can lag npm: it follows the pin) | the same version          | `curl -s https://api.mzizi.dev/v1/skills \| grep -o '"meta":{[^}]*}'`                                           |
+| Plugin       | `skills.json` `version` in mzizi-plugin                          | the same version          | `gh api "repos/mzizi-dev/mzizi-plugin/contents/skills.json" --jq .content \| base64 -d`                         |
 | Components   | `/v1/ui` `meta.total` (the count the site and docs state)        | the registry's count      | `curl -s https://api.mzizi.dev/v1/ui \| grep -o '"meta":{"total":[0-9]*'`                                       |
 | Site         | the rendered gate on `main`, and the page itself                 | counts equal the API's    | `python3 scripts/verify-rendered.py dist` (in mzizi-site, after `pnpm build`)                                   |
 | Docs         | the freshness check                                              | no drift                  | `node scripts/check-freshness.mjs` (in mzizi-docs; needs the network)                                           |
