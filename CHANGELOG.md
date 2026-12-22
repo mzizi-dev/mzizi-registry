@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the default Switch thumb sits inside its track (2026-12-22, #838)
+
+- With the Order's 17px thumb, the 18.4px track left the thumb 1px past the end when on. The track is now 19px high and the thumb travels 14px, which leaves 1px all round.
+
 ### Changed — Bundu Order stage three, part two: component sizes on the Order (2026-12-22, #838)
 
 - 62 components under `components/registry` drop their off-Order bracketed sizes for the next Order value up:
