@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Bundu Order stage three, part one: Tailwind's spacing steps on the Order (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "The order should be moved and mzizi updated that happens now". Tailwind draws every spacing utility (`p-*`, `m-*`, `gap-*`, `space-*`, `w-*`, `h-*`, `size-*`, `inset-*`, `translate-*`) from a 4px step unless the theme names that step. The theme now names each step whose value is off the Order, rounded up to the next Order value, so the 4,000-odd component classes move without a file changing: 1 → 5px, 2 → 9, 2.5 → 11, 4 → 17, 5 → 21, 8 → 33, 9.5 → 39, 10 → 41, 11 → 45, 13 → 53, 15 → 61, 16 → 66, 20 → 81, 32 → 129, 40 → 161, 44 → 177, 50 → 201, 52 → 210, 64 → 257, 80 → 321. Steps already on the Order keep the multiplier. `shadow-2xl` is named too (offset 27, blur 51). **Visible:** most gaps and paddings grow by 1px, 16px icons draw at 17, 32px avatars at 33. Arbitrary values in brackets (`w-[...]`) and px literals are part two.
+
+- `scripts/render-globals-css.ts`: `TAILWIND_STEPS`, emitted as `--spacing-<step>` in the `@theme inline` block; `SHADOW` gains `2xl`.
+- `__tests__/bundu-order.test.ts`: each named step is on the Order and the nearest one above, and every Tailwind step up to 96 is either on the Order or named.
+
 ### Changed — `design-system/`: rebuilt on the shipped sizes, and published to the Design System artifact (2026-12-22, #808, #838)
 
 Refs #808, #838. The design system on claude.ai was still the 4.2.0 copy, and this folder had fallen behind the components it describes. It is rebuilt here and published. The stage-two sizes (#848) came after that publish: they are in this folder and reach the artifact with the next one.

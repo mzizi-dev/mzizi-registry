@@ -307,6 +307,39 @@ export const SPACING = [
   ["6xl", "8.3125rem", 133],
 ] as const;
 
+/**
+ * Tailwind's numeric spacing steps on the Bundu Order (stage three, owner 2026-12-22: "The order should be moved and
+ * mzizi updated that happens now", mzizi-registry#838). Tailwind 4 draws `p-4`, `gap-2`, `size-8`, `w-10`, `-mt-1`
+ * and every other spacing utility from `calc(var(--spacing) * n)`, 4px a step, unless the theme names that step:
+ * `--spacing-4` wins over the multiplier. Each step whose 4px value is off the Order is named here, rounded UP to the
+ * next Order value (a multiple of 3, a multiple of 7 or a prime), so the 4,000-odd classes in the components move
+ * without a file changing. Steps already on the Order (0.5 = 2, 1.5 = 6, 3 = 12, 3.5 = 14, 6 = 24, 7 = 28, 9 = 36,
+ * 12 = 48, 14 = 56, 18 = 72, 24 = 96, 28 = 112, 36 = 144, 48 = 192, 56 = 224, 60 = 240, 72 = 288, 96 = 384) keep the
+ * multiplier. `[step, px]`; a `.5` step is written `2_5` in the theme key, which Tailwind reads for `p-2.5`.
+ */
+export const TAILWIND_STEPS = [
+  ["1", 5],
+  ["2", 9],
+  ["2.5", 11],
+  ["4", 17],
+  ["5", 21],
+  ["8", 33],
+  ["9.5", 39],
+  ["10", 41],
+  ["11", 45],
+  ["13", 53],
+  ["15", 61],
+  ["16", 66],
+  ["20", 81],
+  ["32", 129],
+  ["40", 161],
+  ["44", 177],
+  ["50", 201],
+  ["52", 210],
+  ["64", 257],
+  ["80", 321],
+] as const;
+
 /** Type scale — 13 sizes, `/v1/brand` `typography.scale`. */
 export const TYPE = [
   // Phone / coarse pointer: Apple HIG Typography, iOS/iPadOS "Large (default)" text styles
@@ -384,6 +417,7 @@ export const SHADOW = [
   ["md", "0 5px 12px rgba(0, 0, 0, 0.2)"],
   ["lg", "0 9px 24px rgba(0, 0, 0, 0.25)"],
   ["xl", "0 21px 60px rgba(0, 0, 0, 0.4)"],
+  ["2xl", "0 27px 51px -12px rgba(0, 0, 0, 0.25)"], // Tailwind's shadow-2xl (25 / 50) on the Bundu Order
   ["inner", "inset 0 2px 5px rgba(20, 20, 19, 0.06)"],
   ["focus-ring", "0 0 0 2px var(--background), 0 0 0 5px var(--ring)"],
 ] as const;
@@ -2066,6 +2100,11 @@ function themeBlock(
   out.push("");
   out.push(box("SPACING / RADIUS / TYPE / SHADOW / EASING"));
   for (const [n] of SPACING) out.push(`  --spacing-${n}: var(--space-${n});`);
+  // Tailwind's numeric steps, raised onto the Bundu Order (TAILWIND_STEPS).
+  for (const [step, px] of TAILWIND_STEPS)
+    out.push(
+      `  --spacing-${step.replace(".", "_")}: ${px / 16}rem; /* ${px}px, Tailwind ${step} (${Number(step) * 4}px) on the Bundu Order */`,
+    );
   for (const [n] of RADIUS) out.push(`  --radius-${n}: var(--r-${n});`);
   for (const [n] of TYPE) out.push(`  --text-${n}: var(--fs-${n});`);
   for (const [alias, size] of TYPE_ALIASES)

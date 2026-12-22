@@ -440,6 +440,26 @@
   --spacing-4xl: var(--space-4xl);
   --spacing-5xl: var(--space-5xl);
   --spacing-6xl: var(--space-6xl);
+  --spacing-1: 0.3125rem; /* 5px, Tailwind 1 (4px) on the Bundu Order */
+  --spacing-2: 0.5625rem; /* 9px, Tailwind 2 (8px) on the Bundu Order */
+  --spacing-2_5: 0.6875rem; /* 11px, Tailwind 2.5 (10px) on the Bundu Order */
+  --spacing-4: 1.0625rem; /* 17px, Tailwind 4 (16px) on the Bundu Order */
+  --spacing-5: 1.3125rem; /* 21px, Tailwind 5 (20px) on the Bundu Order */
+  --spacing-8: 2.0625rem; /* 33px, Tailwind 8 (32px) on the Bundu Order */
+  --spacing-9_5: 2.4375rem; /* 39px, Tailwind 9.5 (38px) on the Bundu Order */
+  --spacing-10: 2.5625rem; /* 41px, Tailwind 10 (40px) on the Bundu Order */
+  --spacing-11: 2.8125rem; /* 45px, Tailwind 11 (44px) on the Bundu Order */
+  --spacing-13: 3.3125rem; /* 53px, Tailwind 13 (52px) on the Bundu Order */
+  --spacing-15: 3.8125rem; /* 61px, Tailwind 15 (60px) on the Bundu Order */
+  --spacing-16: 4.125rem; /* 66px, Tailwind 16 (64px) on the Bundu Order */
+  --spacing-20: 5.0625rem; /* 81px, Tailwind 20 (80px) on the Bundu Order */
+  --spacing-32: 8.0625rem; /* 129px, Tailwind 32 (128px) on the Bundu Order */
+  --spacing-40: 10.0625rem; /* 161px, Tailwind 40 (160px) on the Bundu Order */
+  --spacing-44: 11.0625rem; /* 177px, Tailwind 44 (176px) on the Bundu Order */
+  --spacing-50: 12.5625rem; /* 201px, Tailwind 50 (200px) on the Bundu Order */
+  --spacing-52: 13.125rem; /* 210px, Tailwind 52 (208px) on the Bundu Order */
+  --spacing-64: 16.0625rem; /* 257px, Tailwind 64 (256px) on the Bundu Order */
+  --spacing-80: 20.0625rem; /* 321px, Tailwind 80 (320px) on the Bundu Order */
   --radius-xs: var(--r-xs);
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -478,6 +498,7 @@
   --shadow-md: var(--elevation-md);
   --shadow-lg: var(--elevation-lg);
   --shadow-xl: var(--elevation-xl);
+  --shadow-2xl: var(--elevation-2xl);
   --shadow-inner: var(--elevation-inner);
   --shadow-focus-ring: var(--elevation-focus-ring);
   --ease-entrance: var(--easing-entrance);
@@ -970,6 +991,7 @@
   --elevation-md: 0 5px 12px rgba(0, 0, 0, 0.2);
   --elevation-lg: 0 9px 24px rgba(0, 0, 0, 0.25);
   --elevation-xl: 0 21px 60px rgba(0, 0, 0, 0.4);
+  --elevation-2xl: 0 27px 51px -12px rgba(0, 0, 0, 0.25);
   --elevation-inner: inset 0 2px 5px rgba(20, 20, 19, 0.06);
   --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
 
