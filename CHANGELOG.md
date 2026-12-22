@@ -37,7 +37,7 @@ Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository
 - **Changed, existing installs:** `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` point at the new repository, so a plugin installed from here updates to `mzizi` 1.12.0 and `mzizi-dev` 0.3.0 with nothing to do. Checked in Claude Code 2.1.354 and Codex 0.179.0.
 - **Changed:** the README and the two AI instruction documents give the new address.
 - **Not changed yet:** `plugin/` and `plugin-dev/` stay, though nothing installs them, because the Claude plugin directory's submission reads `plugin/`.
-- **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and `@nyuchi/mzizi-skills` 0.27.0 follow.
+- **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and the next `@nyuchi/mzizi-skills` follow.
 
 ### Changed — `@/lib/icons` draws Mzizi's own icons, not Lucide's (2026-12-22, #839)
 
