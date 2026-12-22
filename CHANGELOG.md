@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — seven more icons of Mzizi's own (2026-12-22, #839)
+
+Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew
+Lucide's until now; docs.mzizi.dev uses all seven.
+
+- **Visible:** an app that imports one of those names from `@/lib/icons` draws Mzizi's icon from this release.
+- **By name:** `brain`, `chef-hat`, `cpu`, `dna`, `flask`, `ruler` and `scale` in the Astro, React and Rust `Icon`.
+
 ### Changed — `design-system/`: the icon in a button is 17px (2026-12-22, #838)
 
 Refs #838. The button rendition, its note and the brand book follow the Button pattern (#854). The README no longer names a component size that is off the Bundu Order.

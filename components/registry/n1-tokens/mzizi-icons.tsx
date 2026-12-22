@@ -900,6 +900,34 @@ const LandmarkGlyph = /* @__PURE__ */ glyph(
   "landmark",
   "M11.2 3.9a1.5 1.5 0 0 1 1.6 0l6.9 4.3a0.7 0.7 0 0 1-0.4 1.3H4.7a0.7 0.7 0 0 1-0.4-1.3l6.9-4.3zM6.5 9.5v7M12 9.5v7M17.5 9.5v7M4 20h16M5 16.5h14"
 )
+const BrainGlyph = /* @__PURE__ */ glyph(
+  "brain",
+  "M12 5.8a3 3 0 0 0-5.4 0.5 3.2 3.2 0 0 0-2.4 4.6 3.4 3.4 0 0 0 0.5 5 3.1 3.1 0 0 0 3.7 3.5 2.6 2.6 0 0 0 3.6-0.9M12 5.8a3 3 0 0 1 5.4 0.5 3.2 3.2 0 0 1 2.4 4.6 3.4 3.4 0 0 1-0.5 5 3.1 3.1 0 0 1-3.7 3.5 2.6 2.6 0 0 1-3.6-0.9M12 5.8v12.7M12 11.2h-1.2a2.3 2.3 0 0 1-2.3-2.3M12 14.6h1.4a2.3 2.3 0 0 0 2.3-2.3"
+)
+const ChefHatGlyph = /* @__PURE__ */ glyph(
+  "chef-hat",
+  "M7.5 15.5v-2.3a4.2 4.2 0 1 1 1.2-7.7 3.9 3.9 0 0 1 6.6 0 4.2 4.2 0 1 1 1.2 7.7v2.3M8 15.5h8a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19v-2A1.5 1.5 0 0 1 8 15.5z"
+)
+const CpuGlyph = /* @__PURE__ */ glyph(
+  "cpu",
+  "M8.5 5.5h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3zM11 9.5h2a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 13v-2A1.5 1.5 0 0 1 11 9.5zM9.5 5.5v-3M14.5 5.5v-3M9.5 21.5v-3M14.5 21.5v-3M5.5 9.5h-3M5.5 14.5h-3M21.5 9.5h-3M21.5 14.5h-3"
+)
+const DnaGlyph = /* @__PURE__ */ glyph(
+  "dna",
+  "M6.5 3c0 4.5 11 4.5 11 9s-11 4.5-11 9M17.5 3c0 4.5-11 4.5-11 9s11 4.5 11 9M7.6 5h8.8M6.5 12h11M7.6 19h8.8"
+)
+const FlaskGlyph = /* @__PURE__ */ glyph(
+  "flask",
+  "M8.5 3.5h7M10 3.5v5L4.8 17.4a2.1 2.1 0 0 0 1.8 3.1h10.8a2.1 2.1 0 0 0 1.8-3.1L14 8.5v-5M6.9 14c1.7-1.1 3.4-1.1 5.1 0s3.4 1.1 5.1 0"
+)
+const RulerGlyph = /* @__PURE__ */ glyph(
+  "ruler",
+  "M4.5 7h15a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM6.5 7v4.5M10.2 7v2.7M13.9 7v4.5M17.6 7v2.7"
+)
+const ScaleGlyph = /* @__PURE__ */ glyph(
+  "scale",
+  "M12 3.5v17M8 20.5h8M5.5 7c2.4 0 4.4-0.3 6.5-1.3 2.1 1 4.1 1.3 6.5 1.3M5.5 7l-3 6.5h6L5.5 7zM18.5 7l-3 6.5h6L18.5 7zM2.5 13.5a3 3 0 0 0 6 0M15.5 13.5a3 3 0 0 0 6 0"
+)
 
 export {
   ArrowRightGlyph as ArrowRight,
@@ -1418,6 +1446,20 @@ export {
   WavesGlyph as WavesHorizontalIcon,
   LandmarkGlyph as Landmark,
   LandmarkGlyph as LandmarkIcon,
+  BrainGlyph as Brain,
+  BrainGlyph as BrainIcon,
+  ChefHatGlyph as ChefHat,
+  ChefHatGlyph as ChefHatIcon,
+  CpuGlyph as Cpu,
+  CpuGlyph as CpuIcon,
+  DnaGlyph as Dna,
+  DnaGlyph as DnaIcon,
+  FlaskGlyph as FlaskConical,
+  FlaskGlyph as FlaskConicalIcon,
+  RulerGlyph as Ruler,
+  RulerGlyph as RulerIcon,
+  ScaleGlyph as Scale,
+  ScaleGlyph as ScaleIcon,
 }
 
 // END GENERATED: icons
