@@ -30,7 +30,7 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
     pathname == item.href || pathname.starts_with(&format!("{}/", item.href))
 }
 
-const FAB: &str = "flex size-[52px] -translate-y-6 items-center justify-center rounded-full \
+const FAB: &str = "flex size-[53px] -translate-y-6 items-center justify-center rounded-full \
      bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
      transition-transform active:scale-95";

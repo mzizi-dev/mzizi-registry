@@ -261,8 +261,8 @@ function PublishBar({
           onClick={onPublish}
           disabled={disabled || loading}
           className={cn(
-            "flex h-[52px] flex-1 items-center justify-center gap-2",
-            "rounded-full bg-[var(--color-malachite)] text-[16px] font-semibold text-background",
+            "flex h-[53px] flex-1 items-center justify-center gap-2",
+            "rounded-full bg-[var(--color-malachite)] text-[17px] font-semibold text-background",
             "transition-opacity disabled:opacity-50"
           )}
         >
@@ -286,7 +286,7 @@ function CreateHeader({ title, onCancel, actions, className }: CreateHeaderProps
     <div
       data-slot="create-header"
       className={cn(
-        "flex h-[52px] items-center justify-between border-b border-border bg-card px-5",
+        "flex h-[53px] items-center justify-between border-b border-border bg-card px-5",
         className
       )}
     >
@@ -297,7 +297,7 @@ function CreateHeader({ title, onCancel, actions, className }: CreateHeaderProps
         <X className="size-5" />
         Cancel
       </button>
-      <span className="text-[16px] font-bold text-foreground">{title}</span>
+      <span className="text-[17px] font-bold text-foreground">{title}</span>
       <div className="w-[70px]">{actions}</div>
     </div>
   )

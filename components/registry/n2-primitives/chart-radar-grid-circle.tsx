@@ -38,7 +38,7 @@ export function ChartRadarGridCircle({ loading = false }: { loading?: boolean } 
         <ChartContainer
           config={config}
           loading={loading}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[251px]"
         >
           <RadarChart data={DEFAULT_DATA}>
             <ChartTooltip content={<ChartTooltipContent />} />

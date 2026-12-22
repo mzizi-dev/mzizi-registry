@@ -42,7 +42,7 @@ export function ChartRadialShape({ loading = false }: { loading?: boolean } = {}
         <ChartContainer
           config={config}
           loading={loading}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[251px]"
         >
           <RadialBarChart data={DEFAULT_DATA} innerRadius={20} outerRadius={100} barSize={12}>
             <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />

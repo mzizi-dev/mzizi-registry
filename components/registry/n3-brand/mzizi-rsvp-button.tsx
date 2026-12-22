@@ -117,7 +117,7 @@ function MziziRSVPButton({
         disabled={disabled || loading}
         aria-label={label}
         className={cn(
-          "flex h-[52px] min-h-[48px] items-center justify-center gap-2 rounded-full text-[16px] font-semibold transition-all",
+          "flex h-[53px] min-h-[48px] items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-all",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
           "disabled:opacity-50",
           full ? "w-full" : "px-6"

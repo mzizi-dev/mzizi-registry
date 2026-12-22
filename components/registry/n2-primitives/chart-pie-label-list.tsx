@@ -42,7 +42,7 @@ export function ChartPieLabelList({ loading = false }: { loading?: boolean } = {
         <ChartContainer
           config={config}
           loading={loading}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[251px]"
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent nameKey="city" hideLabel />} />

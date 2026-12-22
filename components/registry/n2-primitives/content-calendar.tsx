@@ -83,7 +83,7 @@ function ContentCalendar({
           return (
             <div
               key={key}
-              className={cn("min-h-[100px]", !inCurrentMonth && "opacity-40")}
+              className={cn("min-h-[101px]", !inCurrentMonth && "opacity-40")}
               onClick={() => onDateClick?.(key)}
             >
               <div

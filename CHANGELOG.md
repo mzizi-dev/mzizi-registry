@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Bundu Order stage three, part two: component sizes on the Order (2026-12-22, #838)
+
+- 62 components under `components/registry` drop their off-Order bracketed sizes for the next Order value up:
+  16→17, 20→21, 22→23, 26→27, 32→33, 52→53, 64→66, 76→77, 80→81, 100→101, 160→161, 200→201, 220→222, 250→251
+  and 400→401 px, and the rem sizes 0.2 and 0.3→0.3125, 8→8.0625, 13→13.125, 32→32.0625 and -0.15→-0.1875.
+- `lib/registry-source.generated.json` and the generated Rust tiles for the meta tile and bottom nav follow.
+- Hairlines (1px), breakpoints and body and caption text stay as they are.
+
 ### Changed — Bundu Order stage three, part one: Tailwind's spacing steps on the Order (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "The order should be moved and mzizi updated that happens now". Tailwind draws every spacing utility (`p-*`, `m-*`, `gap-*`, `space-*`, `w-*`, `h-*`, `size-*`, `inset-*`, `translate-*`) from a 4px step unless the theme names that step. The theme now names each step whose value is off the Order, rounded up to the next Order value, so the 4,000-odd component classes move without a file changing: 1 → 5px, 2 → 9, 2.5 → 11, 4 → 17, 5 → 21, 8 → 33, 9.5 → 39, 10 → 41, 11 → 45, 13 → 53, 15 → 61, 16 → 66, 20 → 81, 32 → 129, 40 → 161, 44 → 177, 50 → 201, 52 → 210, 64 → 257, 80 → 321. Steps already on the Order keep the multiplier. `shadow-2xl` is named too (offset 27, blur 51). **Visible:** most gaps and paddings grow by 1px, 16px icons draw at 17, 32px avatars at 33. Arbitrary values in brackets (`w-[...]`) and px literals are part two.
