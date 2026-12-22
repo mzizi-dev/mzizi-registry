@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — `parse5` 8.1.1 so Security Audit passes (2026-12-22)
+
+A `pnpm.overrides` entry holds `parse5` at `>=8.1.1`, clearing GHSA-wp8c-jm64-5g84 (high, denial of service). It comes in through `jsdom`, a test dependency; the patched release stays on major 8.
+
 ### Changed — Nyuchi site link is the www host (2026-12-04, #772)
 
 Closes #772. Public links to the bare nyuchi.com host (the README, the sample data and the brand source url) now point at <https://www.nyuchi.com>, the primary site. Documentation and link metadata only: no change to any API response, token value or published package behaviour.
