@@ -52,6 +52,23 @@ describe("Mzizi's own icons", () => {
     expect(direct.map((f) => f.slice(ROOT.length + 1))).toEqual([])
   })
 
+  it("draws no icon by hand inside a component", () => {
+    const allowed = new Map([
+      ["mzizi-icons.tsx", "the set itself"],
+      ["site-icon.tsx", "draws a glyph of the set by name"],
+      ["site-social-icon.tsx", "other companies' marks"],
+      ["share-dialog.tsx", "other companies' marks"],
+      ["login-03.tsx", "other companies' marks"],
+      ["signup-05.tsx", "other companies' marks"],
+      ["react-button.tsx", "the set's arrow-right, kept inline"],
+      ["site-cta-button.tsx", "the set's arrow-right, kept inline"],
+    ])
+    const drawn = sources().filter(
+      (f) => !allowed.has(f.split("/").pop()!) && /viewBox="0 0 24 24"/.test(readFileSync(f, "utf8"))
+    )
+    expect(drawn.map((f) => f.slice(ROOT.length + 1)), "import it from @/lib/icons").toEqual([])
+  })
+
   it("answers every alias Lucide gives a name it owns, so no alias slips back to Lucide", () => {
     const slipped = Object.keys(theirs).filter(
       (alias) =>

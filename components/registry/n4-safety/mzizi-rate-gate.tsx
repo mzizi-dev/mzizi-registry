@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Clock } from "@/lib/icons"
 
 interface MziziRateGateProps {
   children: React.ReactNode
@@ -83,20 +84,7 @@ export function MziziRateGate({
       )}
     >
       <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning,#F59E0B)]/15">
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--status-warning, #F59E0B)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" />
-        </svg>
+        <Clock size={24} color="var(--status-warning, #F59E0B)" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">Too many attempts</p>

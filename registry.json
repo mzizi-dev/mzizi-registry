@@ -221,7 +221,7 @@
         ]
       },
       "name": "address-private-row",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Address Private Row",
       "type": "registry:ui"
     },
@@ -2730,7 +2730,7 @@
         "variants": ["default", "loading"]
       },
       "name": "billing-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Billing Page",
       "type": "registry:ui"
     },
@@ -2829,7 +2829,7 @@
         "variants": ["default", "loading"]
       },
       "name": "booking-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Booking Page",
       "type": "registry:ui"
     },
@@ -6015,7 +6015,7 @@
         "variants": ["default", "loading"]
       },
       "name": "chat-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Chat Page",
       "type": "registry:ui"
     },
@@ -6122,7 +6122,7 @@
         "variants": ["default", "loading"]
       },
       "name": "checkout-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Checkout Page",
       "type": "registry:ui"
     },
@@ -11723,7 +11723,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-chain-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Chain Gate",
       "type": "registry:ui"
     },
@@ -11757,7 +11757,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-chain-resilience",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Chain Resilience",
       "type": "registry:ui"
     },
@@ -11874,7 +11874,7 @@
         ]
       },
       "name": "mzizi-command-palette",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Command Palette",
       "type": "registry:ui"
     },
@@ -12058,7 +12058,8 @@
       "name": "mzizi-content-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Content Gate",
       "type": "registry:ui"
@@ -12353,7 +12354,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-crypto-fallback",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Crypto Fallback",
       "type": "registry:ui"
     },
@@ -12388,7 +12389,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-crypto-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Crypto Gate",
       "type": "registry:ui"
     },
@@ -12669,7 +12670,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-did-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Did Gate",
       "type": "registry:ui"
     },
@@ -12855,7 +12856,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-empty-screen",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Empty Screen",
       "type": "registry:ui"
     },
@@ -13132,7 +13133,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-feature-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Feature Gate",
       "type": "registry:ui"
     },
@@ -13490,7 +13491,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-geo-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Geo Gate",
       "type": "registry:ui"
     },
@@ -13685,7 +13686,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/sidebar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -14435,7 +14437,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-moderation-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Moderation Gate",
       "type": "registry:ui"
     },
@@ -14506,7 +14508,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-notification-center",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Notification Center",
       "type": "registry:ui"
     },
@@ -14629,7 +14631,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-offline-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Offline Gate",
       "type": "registry:ui"
     },
@@ -14745,7 +14747,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Page",
       "type": "registry:ui"
     },
@@ -14904,7 +14906,8 @@
       "name": "mzizi-permission-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Permission Gate",
       "type": "registry:ui"
@@ -14941,7 +14944,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-persistent-player",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Persistent Player",
       "type": "registry:ui"
     },
@@ -15592,7 +15595,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-rate-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Rate Gate",
       "type": "registry:ui"
     },
@@ -16427,7 +16430,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-success-screen",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Success Screen",
       "type": "registry:ui"
     },
@@ -16500,7 +16503,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-sync-status",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Sync Status",
       "type": "registry:ui"
     },
@@ -16700,7 +16703,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-toast-provider",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Toast Provider",
       "type": "registry:ui"
     },
@@ -17335,7 +17338,8 @@
       "name": "mzizi-trust-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Trust Gate",
       "type": "registry:ui"
@@ -17668,7 +17672,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-wallet-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Wallet Gate",
       "type": "registry:ui"
     },
@@ -18231,7 +18235,8 @@
       "name": "offline-banner",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Offline Banner",
       "type": "registry:ui"
@@ -18396,7 +18401,7 @@
         "variants": ["default", "loading"]
       },
       "name": "org-profile-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Org Profile Page",
       "type": "registry:ui"
     },
@@ -18565,7 +18570,7 @@
         "variants": ["default", "loading"]
       },
       "name": "payment-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Payment Page",
       "type": "registry:ui"
     },
@@ -22653,7 +22658,7 @@
         "variants": ["default", "loading"]
       },
       "name": "social-feed-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Social Feed Page",
       "type": "registry:ui"
     },
@@ -24599,7 +24604,7 @@
         "variants": ["default", "loading"]
       },
       "name": "verification-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Verification Page",
       "type": "registry:ui"
     },

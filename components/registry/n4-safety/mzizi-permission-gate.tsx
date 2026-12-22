@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Shield } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PERMISSION GATE — Layer 4 Safety & Trust
@@ -114,19 +115,7 @@ export function MziziPermissionGate({
         className="flex size-14 items-center justify-center rounded-full"
         style={{ backgroundColor: `color-mix(in srgb, ${requiredColor} 15%, transparent)` }}
       >
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={requiredColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
+        <Shield size={28} color={requiredColor} />
       </div>
       <div>
         <p

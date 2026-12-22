@@ -4,6 +4,7 @@
  * build of contract `ui/address-private-row`, beside `address-private-row.astro`.
  */
 import { cn } from "@/lib/utils"
+import { Lock } from "@/lib/icons"
 
 export interface AddressPrivateRowProps {
   /** "Home", "Mum's place". */
@@ -40,20 +41,7 @@ export function AddressPrivateRow({
         className
       )}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-5 shrink-0 text-muted-foreground"
-      >
-        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
+      <Lock className="size-5 shrink-0 text-muted-foreground" />
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="flex items-center gap-2">
           <span className="truncate text-body-sm font-medium">{label}</span>
