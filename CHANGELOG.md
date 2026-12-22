@@ -24,6 +24,13 @@ Refs #838. The skills give the phone page title as 35px, say what each Tailwind 
 
 Every crate moves from 0.13.0 to 0.14.0, so `cargo add mzizi-roots` draws the same meta tile and bottom nav as the registry's React and Astro builds.
 
+### Changed — `design-system/`: component renditions follow stage three of the Bundu Order (2026-12-22, #838)
+
+Refs #838. The renditions still drew the sizes from before #850 and #851. **Visible:** gaps and padding inside the renditions grow by about 1px.
+
+- **Changed, `bundle.css` and the component notes:** gaps 8 → 9px, side padding 16 → 17px, inner padding 4 → 5px, compact card 16 → 17px, checkbox 16 → 17px, tab icon 16 → 17px, switch 32 × 18.4 → 33 × 19px with a 17px thumb (as #852 ships it).
+- **Published:** the artifact takes these and the stage-two sizes (#848) in one publish.
+
 ### Fixed — the default Switch thumb sits inside its track (2026-12-22, #838)
 
 - With the Order's 17px thumb, the 18.4px track left the thumb 1px past the end when on. The track is now 19px high and the thumb travels 14px, which leaves 1px all round.

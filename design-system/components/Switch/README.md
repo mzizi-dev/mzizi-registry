@@ -1,4 +1,4 @@
-An on/off toggle for settings that apply immediately, a 32×18.4px pill.
+An on/off toggle for settings that apply immediately, a 33×19px pill.
 
 Hand-written from `components/registry/n2-primitives/switch.tsx` (Radix Switch; `.mz-switch`).
 
