@@ -13055,7 +13055,7 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
-      "dependencies": ["lucide-react"],
+      "dependencies": [],
       "description": "DEPRECATED: Use mzizi-ticket-card instead. This was an early pre-brand event card without harness, motion, or ARIA integration. Kweli still uses it, so it takes optional price (or free, shown as \"Free\" or freeLabel), description (two lines) and share slots, and all seven minerals: cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper.",
       "docs": "Use it for: Event listings in Mukoko Events (meetups, gatherings, ceremonies), Upcoming shows and performances, Calendar agenda items with location, RSVP-driven community events, Ticketed events with date and price.\nVariants: default, compact, hero, agenda-row.\nIncludes: Date and time display with locale formatting, Location with map link, RSVP button slot, Mineral accent per event category, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced, price / free, description and share slots, All seven minerals (cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper).\nAccessibility: role=article, aria-label with event title and date, Focus-visible ring, 45px minimum touch target, Screen reader announces title, date, location, RSVP count, Time elements use datetime attribute for assistive tech.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-event-card",
       "files": [
@@ -13097,7 +13097,7 @@
         "variants": ["default", "compact", "hero", "agenda-row"]
       },
       "name": "mzizi-event-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Event Card",
       "type": "registry:ui"
     },
@@ -13776,9 +13776,9 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
-      "dependencies": [],
-      "description": "Central icon registry for Mzizi. Installs to lib/icons/index.tsx, the `@/lib/icons` every registry component imports from, and re-exports every Lucide icon under its own name besides the semantic aliases. The module is server-safe (no \"use client\": it only re-exports and defines stateless components), so Server Components and client components can both import it; Next rejects `export *` inside a client boundary imported from a server module. A project with a hand-written lib/icons/index.ts must delete it before installing: shadcn writes index.tsx beside it, and the bundler resolves the .ts file first, shadowing the registry module. Maps semantic icon names to Lucide React icons. All components should import icons from this registry, not directly from lucide-react. Provides: consistent sizing (16/20/24/32), brand icon overrides, semantic naming (icon-success vs CheckCircle), tree-shaking optimization, and custom Nyuchi icons. N1 infrastructure — consumed by all layers above. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
-      "docs": "Use it for: Central icon registry for all components, Semantic icon naming (icon-success vs CheckCircle), Custom brand icons (MukokoLogo, MineralStrip), Size system: xs(16), sm(20), md(24), lg(32), xl(40).\nSizes: xs, sm, md, lg, xl.\nIncludes: 120+ Lucide re-exports, Semantic aliases, Icon component with name prop, MukokoLogo brand mark, MineralStrip color bar, Tree-shaking optimized.\nAccessibility: aria-hidden on decorative icons, role=img with aria-label on meaningful icons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-icons",
+      "dependencies": ["lucide-react"],
+      "description": "Mzizi's own icon set for React: soft, rounded stroke icons on a 24px grid at 1.75 weight, exported under the Lucide names every component already imports (`Bell`, `BellIcon`). Installs to lib/icons/index.tsx, the `@/lib/icons` every registry component imports from. The glyphs are drawn once, in site-icons, which the Astro and Rust builds read too. A name outside the set still answers with Lucide's icon, and a `Lucide`-prefixed name (`LucideBell`) is always Lucide's. The module is server-safe (no \"use client\": it only exports and defines stateless components), so Server Components and client components can both import it; Next rejects `export *` inside a client boundary imported from a server module. A project with a hand-written lib/icons/index.ts must delete it before installing: shadcn writes index.tsx beside it, and the bundler resolves the .ts file first, shadowing the registry module. Also maps semantic names (success, warning, wallet) to icons, with an `Icon` component and size presets. All components import icons from here, never directly from lucide-react. Each icon carries its own path, so a bundler keeps only the ones an app uses. N1 infrastructure — consumed by all layers above. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
+      "docs": "Use it for: Central icon registry for all components, Semantic icon naming (icon-success vs CheckCircle), Custom brand icons (MukokoLogo, MineralStrip), Size system: xs(16), sm(20), md(24), lg(32), xl(40).\nSizes: xs, sm, md, lg, xl.\nIncludes: Mzizi's own icon set, under Lucide's names, Semantic aliases, Icon component with name prop, MukokoLogo brand mark, MineralStrip color bar, Tree-shaking optimized.\nAccessibility: aria-hidden on decorative icons, role=img with aria-label on meaningful icons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-icons",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-icons.tsx",
@@ -13793,7 +13793,7 @@
         ],
         "collection": "styling-libs",
         "features": [
-          "120+ Lucide re-exports",
+          "Mzizi's own icon set, under Lucide's names",
           "Semantic aliases",
           "Icon component with name prop",
           "MukokoLogo brand mark",
@@ -17424,7 +17424,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "The Mukoko trust model for React, server-safe: ASSURANCE_CONFIG and ATTESTATION_CONFIG (the assurance levels and attestations of nyuchi-api assurance.py, each with its Lucide icon and fg/bg CSS values), legacyTierToAssurance, legacyTier and normalizeAttestations, and the legacy TIER_CONFIG (the five-rung ladder), STATUS_OVERLAY, the VerificationTier and PlatformStatus types and computeTrustScore. Built from the framework-free mzizi-trust-tier-data, which holds the labels, levels and tokens once. No \"use client\", hooks or browser globals. mzizi-verified-badge re-exports it.",
+      "description": "The Mukoko trust model for React, server-safe: ASSURANCE_CONFIG and ATTESTATION_CONFIG (the assurance levels and attestations of nyuchi-api assurance.py, each with its icon and fg/bg CSS values), legacyTierToAssurance, legacyTier and normalizeAttestations, and the legacy TIER_CONFIG (the five-rung ladder), STATUS_OVERLAY, the VerificationTier and PlatformStatus types and computeTrustScore. Built from the framework-free mzizi-trust-tier-data, which holds the labels, levels and tokens once. No \"use client\", hooks or browser globals. mzizi-verified-badge re-exports it.",
       "docs": "Use it for: Reading the tier ladder on the server, Computing a trust score outside a client component.\nIncludes: TIER_CONFIG, STATUS_OVERLAY and computeTrustScore, server-safe.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-trust-tiers",
       "files": [
         {

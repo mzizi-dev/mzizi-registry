@@ -18,7 +18,7 @@ use std::cell::RefCell;
 use std::fs;
 use std::path::PathBuf;
 
-use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_frame};
+use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_frame, site_icon};
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
@@ -68,6 +68,7 @@ const RENDERED: &[&str] = &[
     "card",
     "markdown-renderer",
     "safe-area-frame",
+    "site-icon",
 ];
 
 /// Render one state of a registry build from its contract props and slots.
@@ -141,6 +142,11 @@ fn render_state(registry: &str) -> String {
                 class: class(),
             })
         }
+        "site-icon" => site_icon::render(&site_icon::RenderProps {
+            name: prop("name").expect("site-icon: name"),
+            title: prop("title"),
+            class: class(),
+        }),
         other => panic!("no Roots renderer for `{other}.rs`"),
     }
 }
