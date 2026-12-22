@@ -402,6 +402,10 @@
     var(--size-control-lg),
     var(--control-floor)
   ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
+  --spacing-control-xl: max(
+    var(--size-control-xl),
+    var(--control-floor)
+  ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
   --spacing-control-icon: var(--size-control-icon);
   --spacing-control-dense: var(--size-control-dense);
   --spacing-field: max(
@@ -1025,6 +1029,7 @@
   --size-control: 2.625rem; /* 42px — Default control height. componentSpecs.button.heights.default. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
   --size-control-sm: 2.625rem; /* 42px — Small control height. componentSpecs.button.heights.sm. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
   --size-control-lg: 3.0625rem; /* 49px — Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22). */
+  --size-control-xl: 3.5rem; /* 56px — Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 47px (prime) on a desktop. A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: "42, 45, 49 and 56 these are the variables"). */
   --size-control-icon: 2.625rem; /* 42px — Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
   --size-control-dense: 2.0625rem; /* 33px — Dense control height for a fine pointer only (`pointer-fine:h-control-dense`); drawn below the hit-area floor on purpose (#484 §2a), its 45px hit region kept by the `hit-area` pseudo-element; 28px under desktop density. 33px (3 x 11), rounded up from 32 by the number rule (owner 2026-11-19). */
   --size-field: 2.8125rem; /* 45px — Input height. componentSpecs.input.heights.default. */
@@ -1600,7 +1605,8 @@
     --size-touch: 2.25rem; /* 36px */
     --size-control: 2.25rem; /* 36px */
     --size-control-sm: 2.0625rem; /* 33px */
-    --size-control-lg: 2.5625rem; /* 41px */
+    --size-control-lg: 2.625rem; /* 42px */
+    --size-control-xl: 2.9375rem; /* 47px */
     --size-control-icon: 2.25rem; /* 36px */
     --size-control-dense: 1.75rem; /* 28px */
     --size-field: 2.25rem; /* 36px */
@@ -1636,6 +1642,7 @@
   --size-control: 3.5rem; /* 56px */
   --size-control-sm: 3rem; /* 48px */
   --size-control-lg: 3.5rem; /* 56px */
+  --size-control-xl: 3.5rem; /* 56px */
   --size-control-icon: 3rem; /* 48px */
   --size-control-dense: 2rem; /* 32px */
   --size-field: 3.5rem; /* 56px */

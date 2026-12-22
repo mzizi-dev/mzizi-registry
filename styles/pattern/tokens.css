@@ -435,6 +435,7 @@
   --size-control: 2.625rem;
   --size-control-sm: 2.625rem;
   --size-control-lg: 3.0625rem;
+  --size-control-xl: 3.5rem;
   --size-control-icon: 2.625rem;
   --size-control-dense: 2.0625rem;
   --size-field: 2.8125rem;
@@ -1028,7 +1029,8 @@
     --size-touch: 2.25rem;
     --size-control: 2.25rem;
     --size-control-sm: 2.0625rem;
-    --size-control-lg: 2.5625rem;
+    --size-control-lg: 2.625rem;
+    --size-control-xl: 2.9375rem;
     --size-control-icon: 2.25rem;
     --size-control-dense: 1.75rem;
     --size-field: 2.25rem;

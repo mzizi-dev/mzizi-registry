@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — control size set 42 / 45 / 49 / 56 on touch: extra-large 56px added, desktop large 41 → 42px (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.
+
+- **Added, `spacing-control-xl`** (`--size-control-xl`, `h-control-xl`, `componentSpecs.button.heights.xl`, `button.heightXl`): 56px on touch, 47px on a desktop (prime, on the Order, above the 42px large size). Floored at 45px like `control-lg`. A variable only; 49px (`control-lg`) stays the hero and call-to-action size.
+- **Changed, desktop `control-lg`:** 41 → 42px. The desktop set is 28 dense, 33 small, 36 standard, 42 large, 47 extra large.
+- The contract evaluators' role tables and the segmented control's small-segment density row follow.
+
 ### Changed — touch controls drawn at 42px, 49px only for hero buttons and calls to action, fields 45px (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA". On a touch screen the default, small and icon controls (`--size-control`, `-sm`, `-icon`) are now drawn at 42px, down from 49; the large size (`--size-control-lg`) is 49px, down from 56, and is for hero buttons and calls to action only. The tap region stays at the 45px Bundu floor: the `hit-area` pseudo-element now also covers `[data-slot="button"]`, so a link drawn as a button keeps it, and `buttonVariants` and `appButtonVariants` carry `hit-area`. Native fields and selects have no pseudo-element, so their box is their tap region and they draw at 45px. Desktop sizes are unchanged (36 / 33 / 41). **Visible:** buttons, tabs, inputs and selects on phones are 4 to 7px shorter; the site hero and the "Open in Mukoko" link stay at 49px.

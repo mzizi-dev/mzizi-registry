@@ -3037,6 +3037,12 @@ export const roles = {
     light: "49px",
     dark: "49px",
   },
+  "spacing-control-xl": {
+    kind: "size",
+    cssVar: "--size-control-xl",
+    light: "56px",
+    dark: "56px",
+  },
   "spacing-control-icon": {
     kind: "size",
     cssVar: "--size-control-icon",

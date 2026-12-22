@@ -431,7 +431,7 @@ describe("the touch floor holds for every floored size role", () => {
 
   it("covers touch, control-lg, field and field-sm, by the floor flag", () => {
     expect(floored.map((r) => r.name).sort()).toEqual(
-      ["spacing-control-lg", "spacing-field", "spacing-field-sm", "spacing-touch"].sort()
+      ["spacing-control-lg", "spacing-control-xl", "spacing-field", "spacing-field-sm", "spacing-touch"].sort()
     )
   })
 

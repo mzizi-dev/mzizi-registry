@@ -1296,8 +1296,9 @@ export const brandMeta: BrandMeta = {
   componentSpecs: [
     {
       name: "button",
-      note: "Buttons are ALWAYS pill-shaped (rounded-full). Brand identity decision. On touch the default, small and icon sizes draw at 42px, below the 45px hit area on purpose: the hit-area pseudo-element keeps the tap region at 45px. 49px (lg) is for hero buttons and calls to action only (owner 2026-12-22).",
+      note: "Buttons are ALWAYS pill-shaped (rounded-full). Brand identity decision. On touch the default, small and icon sizes draw at 42px, below the 45px hit area on purpose: the hit-area pseudo-element keeps the tap region at 45px. 49px (lg) is for hero buttons and calls to action only (owner 2026-12-22). 56px (xl) is available as a variable and no component uses it by default (owner 2026-12-22: \"42, 45, 49 and 56 these are the variables\").",
       heights: {
+        xl: 56,
         lg: 49,
         sm: 42,
         icon: 42,
