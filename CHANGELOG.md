@@ -10,6 +10,9 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — `parse5` 8.1.1 so Security Audit passes (2026-12-22)
+
+A `pnpm.overrides` entry holds `parse5` at `>=8.1.1`, clearing GHSA-wp8c-jm64-5g84 (high, denial of service). It comes in through `jsdom`, a test dependency; the patched release stays on major 8.
 ### Fixed — desktop layouts: drawn sizes off the hit-region floor, button and docs-shell spacing on the layer tokens (2026-12-22, #829, #806)
 
 - `docs-shell.css`: the header height, menu trigger and the brand, header, sidebar, footer and skip links drew at `--target-floor`, which the desktop density block lowers to 24px (a hit region, not a size). They now read `--size-control`, `--size-control-icon` and `max(var(--target-floor), var(--control-floor))`, so nothing is drawn under 28px on a desktop and the header holds its pill action group.
