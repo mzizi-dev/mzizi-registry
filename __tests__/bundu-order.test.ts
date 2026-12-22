@@ -18,6 +18,7 @@ import {
   CONTAINERS,
   SHADOW,
   SPACING,
+  TAILWIND_STEPS,
   TYPE,
   TYPE_STEPS,
 } from "../scripts/render-globals-css";
@@ -131,5 +132,18 @@ describe("the Bundu Order", () => {
         for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
     };
     walk(componentTokens, "componentTokens");
+  });
+
+  it("names every off-Order Tailwind spacing step up to 96, rounded up onto the Order (stage three)", () => {
+    const named = new Map(TAILWIND_STEPS.map(([s, px]) => [Number(s), px]));
+    for (const [step, px] of named) {
+      expect(onOrder(px), `Tailwind ${step} is ${px}px`).toBe(true);
+      expect(px, `Tailwind ${step} rounds up`).toBeGreaterThan(step * 4);
+      for (let n = step * 4 + 1; n < px; n++)
+        expect(onOrder(n), `Tailwind ${step}: ${n}px is nearer`).toBe(false);
+    }
+    const steps = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96];
+    for (const s of steps)
+      expect(onOrder(s * 4) || named.has(s), `Tailwind ${s} (${s * 4}px)`).toBe(true);
   });
 });

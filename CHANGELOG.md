@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Bundu Order stage three, part one: Tailwind's spacing steps on the Order (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "The order should be moved and mzizi updated that happens now". Tailwind draws every spacing utility (`p-*`, `m-*`, `gap-*`, `space-*`, `w-*`, `h-*`, `size-*`, `inset-*`, `translate-*`) from a 4px step unless the theme names that step. The theme now names each step whose value is off the Order, rounded up to the next Order value, so the 4,000-odd component classes move without a file changing: 1 → 5px, 2 → 9, 2.5 → 11, 4 → 17, 5 → 21, 8 → 33, 9.5 → 39, 10 → 41, 11 → 45, 13 → 53, 15 → 61, 16 → 66, 20 → 81, 32 → 129, 40 → 161, 44 → 177, 50 → 201, 52 → 210, 64 → 257, 80 → 321. Steps already on the Order keep the multiplier. `shadow-2xl` is named too (offset 27, blur 51). **Visible:** most gaps and paddings grow by 1px, 16px icons draw at 17, 32px avatars at 33. Arbitrary values in brackets (`w-[...]`) and px literals are part two.
+
+- `scripts/render-globals-css.ts`: `TAILWIND_STEPS`, emitted as `--spacing-<step>` in the `@theme inline` block; `SHADOW` gains `2xl`.
+- `__tests__/bundu-order.test.ts`: each named step is on the Order and the nearest one above, and every Tailwind step up to 96 is either on the Order or named.
+
 ### Changed — Bundu Order stage two: type sizes, content widths, shadows and component tokens (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "Cover everything" and "The order should be moved and mzizi updated that happens now". Every size is rounded up to a multiple of 3, a multiple of 7 or a prime, page layout to a multiple of 7. `__tests__/bundu-order.test.ts` now holds all of these. **Visible:** headings 1px larger at most steps, reading and wide columns 1 to 3px wider, shadows 1px deeper; body text and captions do not move.
