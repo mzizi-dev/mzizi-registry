@@ -1,7 +1,7 @@
 import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt";
 
@@ -25,7 +25,11 @@ function render(ui: React.ReactElement) {
   };
 }
 
+// jsdom has no matchMedia, and the harness reads the motion preference with it.
+beforeEach(() => vi.stubGlobal("matchMedia", () => ({ matches: false })));
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   for (const root of mounted.splice(0)) act(() => root.unmount());
   document.body.innerHTML = "";
 });
