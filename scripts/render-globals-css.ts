@@ -1817,12 +1817,14 @@ function densityLayer(): string {
      min-height instead (below), and a calendar day ([data-day]) is a grid cell, left as drawn;
    - an element that clips its overflow (overflow-hidden), which would clip the pseudo-element too: add
      the wrapper-level hit-area, or size it at the floor.
+   A link drawn as a button ([data-slot="button"], Button with an href) is covered too, since touch controls are
+   drawn at 42px, under the floor (owner 2026-12-22).
    Inline links in running text are exempt, as in WCAG 2.5.8; add \`hit-area\` to any other target. */
 @layer base {
-  :where(button, [role="button"], [role="tab"], [role="switch"], summary, .hit-area):not([class*="after:"], [data-day]) {
+  :where(button, [data-slot="button"], [role="button"], [role="tab"], [role="switch"], summary, .hit-area):not([class*="after:"], [data-day]) {
     position: relative;
   }
-  :where(button, [role="button"], [role="tab"], [role="switch"], summary, .hit-area):not([class*="after:"], [data-day])::after {
+  :where(button, [data-slot="button"], [role="button"], [role="tab"], [role="switch"], summary, .hit-area):not([class*="after:"], [data-day])::after {
     content: "";
     position: absolute;
     top: 50%;

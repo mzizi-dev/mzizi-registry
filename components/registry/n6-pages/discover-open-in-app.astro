@@ -40,7 +40,7 @@ const url = href ?? openInMukokoUrl(service as MukokoService, id as string);
 
 <div class="flex flex-col items-start gap-2" data-slot="open-in-app">
   <div class="flex flex-wrap items-center gap-3">
-    <a href={url} class={buttonVariants({ variant, size: "md" })} data-variant={variant}>{label}</a>
+    <a href={url} class={`${buttonVariants({ variant, size: "md" })} pointer-coarse:h-control-lg`} data-variant={variant}>{label}</a>
     <slot />
   </div>
   {hint !== "" && <p class="text-body-sm text-muted-foreground empty:hidden">{hint}</p>}

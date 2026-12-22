@@ -1970,9 +1970,8 @@ export const ROLES: readonly Role[] = [
     kind: "size",
     required: true,
     description:
-      "Default control height. componentSpecs.button.heights.default.",
+      "Default control height. componentSpecs.button.heights.default. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.default },
-    floor: true,
     block: "invariant",
   },
   {
@@ -1980,9 +1979,8 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Small control height. componentSpecs.button.heights.sm.",
+    description: "Small control height. componentSpecs.button.heights.sm. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.sm },
-    floor: true,
     block: "invariant",
   },
   {
@@ -1990,7 +1988,7 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Large control height. componentSpecs.button.heights.lg.",
+    description: "Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22).",
     default: { px: spec("button").heights.lg },
     floor: true,
     block: "invariant",
@@ -2000,9 +1998,8 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Icon-button size. componentSpecs.button.heights.icon.",
+    description: "Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.icon },
-    floor: true,
     block: "invariant",
   },
   {
@@ -2201,7 +2198,7 @@ export const SIZING: ReadonlyArray<readonly [string, string, string]> = [
   [
     "h-input",
     rem(spec("input").heights.default),
-    `${spec("input").heights.default}px — inputs match the default button`,
+    `${spec("input").heights.default}px — the native field holds its own 45px tap region`,
   ],
 ];
 

@@ -3022,26 +3022,26 @@ export const roles = {
   "spacing-control": {
     kind: "size",
     cssVar: "--size-control",
-    light: "49px",
-    dark: "49px",
+    light: "42px",
+    dark: "42px",
   },
   "spacing-control-sm": {
     kind: "size",
     cssVar: "--size-control-sm",
-    light: "49px",
-    dark: "49px",
+    light: "42px",
+    dark: "42px",
   },
   "spacing-control-lg": {
     kind: "size",
     cssVar: "--size-control-lg",
-    light: "56px",
-    dark: "56px",
+    light: "49px",
+    dark: "49px",
   },
   "spacing-control-icon": {
     kind: "size",
     cssVar: "--size-control-icon",
-    light: "49px",
-    dark: "49px",
+    light: "42px",
+    dark: "42px",
   },
   "spacing-control-dense": {
     kind: "size",
@@ -3052,14 +3052,14 @@ export const roles = {
   "spacing-field": {
     kind: "size",
     cssVar: "--size-field",
-    light: "49px",
-    dark: "49px",
+    light: "45px",
+    dark: "45px",
   },
   "spacing-field-sm": {
     kind: "size",
     cssVar: "--size-field-sm",
-    light: "49px",
-    dark: "49px",
+    light: "45px",
+    dark: "45px",
   },
   "radius-control": {
     kind: "radius",

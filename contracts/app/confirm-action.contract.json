@@ -244,7 +244,7 @@
       "state": "typed",
       "select": "[data-slot=\"confirm-action\"] > button",
       "fine": 33,
-      "coarse": 49
+      "coarse": 42
     },
     {
       "part": "submit",

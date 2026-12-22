@@ -429,9 +429,9 @@ const resolveWith = (roles: readonly Role[]) => resolveRoles(minerals, heritageC
 describe("the touch floor holds for every floored size role", () => {
   const floored = ROLES.filter((r) => r.floor)
 
-  it("covers touch, control, control-sm, -lg, -icon, field and field-sm, by the floor flag", () => {
+  it("covers touch, control-lg, field and field-sm, by the floor flag", () => {
     expect(floored.map((r) => r.name).sort()).toEqual(
-      ["spacing-control", "spacing-control-icon", "spacing-control-lg", "spacing-control-sm", "spacing-field", "spacing-field-sm", "spacing-touch"].sort()
+      ["spacing-control-lg", "spacing-field", "spacing-field-sm", "spacing-touch"].sort()
     )
   })
 
@@ -439,6 +439,9 @@ describe("the touch floor holds for every floored size role", () => {
     for (const r of floored) expect(INLINE.get(`--${r.name}`), r.name).toBe(`max( var(${roleVar(r)}), var(--control-floor) )`)
     // Not floored: the dense control is below the floor on purpose, and moves freely.
     expect(INLINE.get("--spacing-control-dense")).toBe("var(--size-control-dense)")
+    // Not floored either (owner 2026-12-22): the default, small and icon controls draw at 42px on touch,
+    // their 45px tap region kept by the hit-area pseudo-element.
+    for (const n of ["control", "control-sm", "control-icon"]) expect(INLINE.get(`--spacing-${n}`)).toBe(`var(--size-${n})`)
   })
 
   it("still computes >= 45px when a brand lowers the bare var to 32px", () => {

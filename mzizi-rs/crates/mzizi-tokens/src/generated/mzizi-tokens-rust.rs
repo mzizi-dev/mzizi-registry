@@ -1482,20 +1482,20 @@ impl Roles {
     pub const SPACING_LABEL_GAP: u32 = 7;
     /// 5px. Layer: Controls, gap between a label and its field. Dense 5px (prime); reference: M3 4. The absolute floor: nothing goes below it. Derived from the number rule; confirmed by the owner (2026-11-20).
     pub const SPACING_LABEL_GAP_DENSE: u32 = 5;
-    /// 49px. Default control height. componentSpecs.button.heights.default.
-    pub const SPACING_CONTROL: u32 = 49;
-    /// 49px. Small control height. componentSpecs.button.heights.sm.
-    pub const SPACING_CONTROL_SM: u32 = 49;
-    /// 56px. Large control height. componentSpecs.button.heights.lg.
-    pub const SPACING_CONTROL_LG: u32 = 56;
-    /// 49px. Icon-button size. componentSpecs.button.heights.icon.
-    pub const SPACING_CONTROL_ICON: u32 = 49;
+    /// 42px. Default control height. componentSpecs.button.heights.default. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA").
+    pub const SPACING_CONTROL: u32 = 42;
+    /// 42px. Small control height. componentSpecs.button.heights.sm. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA").
+    pub const SPACING_CONTROL_SM: u32 = 42;
+    /// 49px. Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22).
+    pub const SPACING_CONTROL_LG: u32 = 49;
+    /// 42px. Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA").
+    pub const SPACING_CONTROL_ICON: u32 = 42;
     /// 33px. Dense control height for a fine pointer only (`pointer-fine:h-control-dense`); drawn below the hit-area floor on purpose (#484 §2a), its 45px hit region kept by the `hit-area` pseudo-element; 28px under desktop density. 33px (3 x 11), rounded up from 32 by the number rule (owner 2026-11-19).
     pub const SPACING_CONTROL_DENSE: u32 = 33;
-    /// 49px. Input height. componentSpecs.input.heights.default.
-    pub const SPACING_FIELD: u32 = 49;
-    /// 49px. Small input height. componentSpecs.input.heights.sm.
-    pub const SPACING_FIELD_SM: u32 = 49;
+    /// 45px. Input height. componentSpecs.input.heights.default.
+    pub const SPACING_FIELD: u32 = 45;
+    /// 45px. Small input height. componentSpecs.input.heights.sm.
+    pub const SPACING_FIELD_SM: u32 = 45;
     /// 9999px. Buttons and controls. Mzizi keeps pill (owner decision 2026-10-07); a pack may switch it.
     pub const RADIUS_CONTROL: u32 = 9999;
     /// 9999px. Inputs. componentSpecs.input.borderRadius.
@@ -1516,10 +1516,7 @@ impl Roles {
 
 // The touch floor (#484), checked at compile time: no floored size may undercut it.
 const _: () = assert!(Roles::SPACING_TOUCH >= Roles::SPACING_TOUCH_MIN);
-const _: () = assert!(Roles::SPACING_CONTROL >= Roles::SPACING_TOUCH_MIN);
-const _: () = assert!(Roles::SPACING_CONTROL_SM >= Roles::SPACING_TOUCH_MIN);
 const _: () = assert!(Roles::SPACING_CONTROL_LG >= Roles::SPACING_TOUCH_MIN);
-const _: () = assert!(Roles::SPACING_CONTROL_ICON >= Roles::SPACING_TOUCH_MIN);
 const _: () = assert!(Roles::SPACING_FIELD >= Roles::SPACING_TOUCH_MIN);
 const _: () = assert!(Roles::SPACING_FIELD_SM >= Roles::SPACING_TOUCH_MIN);
 // ─── Contrast ────────────────────────────────────────────────────────────────
