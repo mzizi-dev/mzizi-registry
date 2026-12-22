@@ -6,7 +6,7 @@ Hand-written from `components/registry/n2-primitives/input.tsx` (`.mz-input` in 
 
 ## Rules
 
-- Height is `size-field`, radius `radius-full`, side padding 16px.
+- Height is `size-field`, radius `radius-full`, side padding 17px.
 - A field has no invisible tap area around it, so on touch it is drawn at the full 45px, a little taller than a button.
 - Leave 7px (`space-label-gap`) between the label and the field.
 - Fill is `input` at 30% with a 1px `input` border; placeholder in `muted-foreground`.

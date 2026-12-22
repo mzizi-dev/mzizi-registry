@@ -6,7 +6,7 @@ Hand-written from `components/registry/n2-primitives/card.tsx` (`.mz-card` and i
 
 ## Rules
 
-- Padding is 24px (`space-lg`), or 16px for `sm`. The gap between parts is the same.
+- Padding is 24px (`space-lg`), or 17px for `sm`. The gap between parts is the same.
 - Never pad a card below 14px (`space-card-dense`). Leave 14px (`space-card-gap`) between cards.
 - Border is a ring of `foreground` at 10%, not a shadow.
 - An image as the first child goes edge to edge, with `radius-md` top corners.
