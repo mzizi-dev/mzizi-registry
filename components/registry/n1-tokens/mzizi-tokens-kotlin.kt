@@ -64,16 +64,16 @@ object MziziColors {
 }
 
 object MziziSpacing {
-    val xs = 4.dp
-    val sm = 8.dp
+    val xs = 5.dp
+    val sm = 9.dp
     val md = 12.dp
-    val base = 16.dp
+    val base = 17.dp
     val lg = 24.dp
-    val xl = 32.dp
+    val xl = 35.dp
 }
 
 object MziziRadius {
-    val xs = 4.dp
+    val xs = 5.dp
     val sm = 7.dp
     val md = 12.dp
     val lg = 14.dp
@@ -436,6 +436,8 @@ object MziziRoles {
     val spacingGapFloor = 7.dp
     val spacingPageX = 17.dp
     val spacingPageXWide = 28.dp
+    val spacingPageXLg = 35.dp
+    val spacingPageXXl = 42.dp
     val spacingPageXWideDense = 21.dp
     val spacingSection = 49.dp
     val spacingSectionDense = 28.dp
@@ -465,13 +467,14 @@ object MziziRoles {
     val spacingPillGapDense = 3.dp
     val spacingLabelGap = 7.dp
     val spacingLabelGapDense = 5.dp
-    val spacingControl = 49.dp
-    val spacingControlSm = 49.dp
-    val spacingControlLg = 56.dp
-    val spacingControlIcon = 49.dp
+    val spacingControl = 42.dp
+    val spacingControlSm = 42.dp
+    val spacingControlLg = 49.dp
+    val spacingControlXl = 56.dp
+    val spacingControlIcon = 42.dp
     val spacingControlDense = 33.dp
-    val spacingField = 49.dp
-    val spacingFieldSm = 49.dp
+    val spacingField = 45.dp
+    val spacingFieldSm = 45.dp
     val radiusControl = 9999.dp
     val radiusField = 9999.dp
     val radiusBadge = 9999.dp

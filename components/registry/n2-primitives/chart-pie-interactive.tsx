@@ -43,7 +43,7 @@ export function ChartPieInteractive({ loading = false }: { loading?: boolean } =
         <ChartContainer
           config={config}
           loading={loading}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[251px]"
         >
           <PieChart>
             <ChartTooltip

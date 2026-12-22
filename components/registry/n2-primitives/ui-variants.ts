@@ -15,7 +15,7 @@ export const alertDescriptionClasses =
   "text-body-sm [&_p]:leading-relaxed opacity-90";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-medium rounded-full transition-all duration-200 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
+  "hit-area inline-flex items-center justify-center gap-2 font-medium rounded-full transition-all duration-200 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
   {
     variants: {
       variant: {
@@ -98,7 +98,7 @@ export const labelClasses = "text-body-sm font-medium text-foreground";
  * use these; the marketing primitives above are unchanged.
  */
 export const appButtonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-sm border border-transparent transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
+  "hit-area inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-sm border border-transparent transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
   {
     variants: {
       variant: {

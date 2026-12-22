@@ -1,4 +1,4 @@
-// Props of the mzizi N2 primitives, from components/registry/n2-primitives/*.tsx (documentation only).
+// Props of the Mzizi N2 primitives, from components/registry/n2-primitives/*.tsx (documentation only).
 import type * as React from "react";
 export interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
@@ -13,7 +13,7 @@ export interface BadgeProps extends React.ComponentProps<"span"> {
   asChild?: boolean;
 }
 export interface StatusBadgeProps extends React.ComponentProps<"span"> {
-  status: "stable" | "beta" | "alpha" | "deprecated";
+  status?: "stable" | "beta" | "alpha" | "deprecated";
 }
 export interface CardProps extends React.ComponentProps<"div"> {
   size?: "default" | "sm";

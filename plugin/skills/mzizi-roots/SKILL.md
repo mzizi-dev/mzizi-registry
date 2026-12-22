@@ -165,7 +165,9 @@ What a Roots UI component looks like:
   (`n2-primitives/badge.rs`, `button.rs`).
 - **Browser facilities are props.** Where the `.tsx` reads `useMziziHarness`, the Rust takes the
   one bit it branches on, usually `prefers_reduced_motion: bool`. Logging is the host's.
-- **Icons are slots:** an `Element` the host renders, where the `.tsx` takes a Lucide component.
+- **Icons are slots:** an `Element` the host renders, where the `.tsx` takes an icon component from
+  `@/lib/icons` (Mzizi's own set, under the names Lucide uses). The same glyphs in Rust are
+  `mzizi_roots::components::site_icon`, in the crates release after 0.12.0.
 - **Each file is self-contained.** No helpers shared between components.
 
 ## The two frontend paths
@@ -278,7 +280,7 @@ install at all by the MCP's `mzizi_execute get_skills`.
 The public Claude Code plugin installs these skills and the MCP in one step:
 
 ```
-/plugin marketplace add mzizi-dev/mzizi-registry
+/plugin marketplace add mzizi-dev/mzizi-plugin
 /plugin install mzizi@mzizi
 ```
 
@@ -447,11 +449,11 @@ Standard's; the Discover Standard's differ (below):
 - **Density.** Each row gives a part's height in px for a fine pointer and a coarse one
   (touch), read from the rendered classes (`h-N`, `min-h-N`, `size-N` = N×4;
   `pointer-coarse:` for touch). Dashboards are drawn dense on a mouse and at the floor on touch:
-  the app Button's `md` row reads 36px fine and 48px coarse as the **drawn** height (its
+  the app Button's `md` row reads 36px fine and 42px coarse as the **drawn** height (its
   `button.contract.json` density rows), with the small radius; a button is a `hit-area` element,
   so its **hit region is 45px** on touch and 24px on a mouse, the floor of each tier, and its `sm` link row is a pinned gap, and nav rows
   are drawn 32 on a mouse. The registry primitives read the same density from the size roles
-  (`h-control`: 49px coarse, 36px drawn at desktop density, where the drawn box is the hit region), which the
+  (`h-control`: 42px coarse with a 45px hit region through `hit-area`, 36px drawn at desktop density, where the drawn box is the hit region), which the
   runner and `mzizi-rs/contract-eval` understand (`ROLE_HEIGHTS`). Since the Bundu floor (registry
   4.23.0) both fail a density row whose interactive control has a hit region under the floor of its
   pointer (45px on touch, 24px on a mouse), or a button-like control whose hit region is under that; on touch they
@@ -523,8 +525,8 @@ contracts state differently:
   `enhancement` like AppShell's or CommandPalette's. Views are URLs, not client state: search
   is a GET form (`?q=`, with no `cursor`, so a new search starts at the first page), a category
   is a link, and paging is LoadMore's `rel="next"` link to `?cursor=`.
-- **Sizes come from the size roles, with gaps still pinned.** Discover's search field is 49px on
-  touch and 36px on a mouse and its submit button 36px drawn on a mouse and 49px on touch (the size roles,
+- **Sizes come from the size roles, with gaps still pinned.** Discover's search field is 45px on
+  touch and 36px on a mouse and its submit button 36px drawn on a mouse and 42px on touch (the size roles,
   mzizi-registry#597). "See all", LoadMore, OpenInApp, DiscoverCard's app link, the category
   chips, the navigation links and the home link are pinned in the registry's `HIT_AREA_GAPS`
   (links, or literal `h-11`/`h-12` classes) until they move onto a size role or take `hit-area`;
@@ -799,9 +801,11 @@ Follow the criteria for the chosen node.
 - `data-portal` attribute pointing at `https://mzizi.dev/components/<name>`
 - `cn()` for className composition in the `.tsx`
 - No raw Tailwind colours: use semantic tokens (`bg-primary`, `text-foreground`, …)
-- Icons from `@/lib/icons` in the `.tsx`, never `lucide-react` directly
-- **The Bundu floor has two tiers, with a 45px touch hit region and a 24px desktop hit region** (owner, 2026-11-02 and 2026-11-12 for the tiers; the hit floors are the owner's ruling of 2026-11-19, which replaces the 49px touch and 28px desktop hit floors). On touch (a coarse pointer, or a window under 64rem) every interactive control has a 45px hit region and body text is 17px. On a desktop (a fine pointer with hover, 64rem and up, and no coarse pointer anywhere) the desktop hit region is 24px and body text is 15px, with body-large 17px. Captions are 14px on both; nothing readable is under 14px, so use `text-sm` (14px), never `text-[10px]`. Buttons and inputs take their height from the size roles, never `h-12`, `h-14` or `min-h-[44px]`: `h-control` (49px drawn on touch, 36px at desktop density), `h-control-sm`, `h-control-lg` (56px touch), `size-control-icon`, `h-field` (49px drawn on touch and 36px on a mouse, because a native field cannot carry a pseudo-element), as `button.tsx`, `button.astro` and `button.rs` state. Dense controls keep the full hit region: on touch the token layer's `hit-area` rule gives a control a transparent `::after` of `max(100%, var(--target-floor))`, 45px on touch and 24px on a desktop. The rule steps aside for an element with its own `after:` utility, for menu and listbox rows (they take `min-height: var(--target-floor)`), for a calendar day and for an element with `overflow: hidden`; a standalone link that is a target is drawn at 49px or takes `hit-area`. A smaller visual box, such as a badge, is not a touch target; if it becomes one, give it `min-h-touch-min`. `data-mzizi-sizes="legacy"` on the root is the compatibility alias that restores the pre-2026-11-01 sizes (and steps out of the floor); it is planned for removal in the next major, so set it only to buy time. Contrast floors beside it: body 7:1, non-body 4.5:1, UI 3:1, with five button-label roles held at 4.5:1 (`primary-foreground`, `brand-accent-foreground`, `app-accent-foreground`, `sidebar-primary-foreground`, `destructive-foreground`). `text-base` can collide with `--color-base`: write `text-body` (details in `mzizi-design`).
-- **The spacing layers: a default floor and a dense floor for each layer** (owner, 2026-11-19; replaces the 2026-11-04 spacing floor of 14px inset and 7px gaps). Each layer has a default value (the floor at default density) and a dense value (the absolute floor, which nothing goes below). Layers: layout (`--space-page-x` 17, `--space-page-x-wide` 28 or dense 21, `--space-section` 49 or dense 28), containers (`--space-container` 28 or dense 21, `--space-container-gap` 21 or dense 14), cards (`--space-card` 21 or dense 14, `--space-card-gap` 14 or dense 7, `--space-card-stack` 7), controls (`--space-control-x` 17 or dense 12, `--space-field-x` 17 or dense 12, `--space-control-gap` 9 or dense 7, `--space-control-between` 9, `--space-label-gap` 7 or dense 5), chips (`--space-chip-x` 12 or dense 9) and pills and badges (`--space-pill-x` 9 or dense 5, `--space-pill-gap` 5 or dense 3). Every spacing value is a Mzizi number (a multiple of 3, a multiple of 7, or a prime). Sibling items in a list, grid or toolbar take `--space-card-gap`, and the label-to-field gap is `--space-label-gap`; both are derived from the number rule, pending the owner's confirmation. Use the components and the layer tokens, and never `p-0`, `px-0`, `gap-0`, a negative margin, `leading-none`, `leading-tight` or an arbitrary `p-[4px]` on a text container or a row of controls without an exception comment (`mzizi-spacing-exempt: <reason>`); pick dense only for data-heavy screens (tables, toolbars, status pills), and never below the dense value. `mz floor` (`@nyuchi/mzizi-cli`) checks each layer's floor where the line names its layer, the 45px and 24px hit floors, and the number rule (as a warning). A registry or `@bundu/ui` older than the layer tokens has none of the custom properties. Details in `mzizi-design`.
+- Icons from `@/lib/icons` in the `.tsx` (Mzizi's own glyphs), never `lucide-react` directly. A glyph
+  Mzizi has not drawn is added in `site-icons.ts` and `lib/icon-names.source.ts`, then
+  `pnpm icons:sync`; `__tests__/icons.test.tsx` fails on one that is missing
+- **The Bundu floor has two tiers, with a 45px touch hit region and a 24px desktop hit region** (owner, 2026-11-02 and 2026-11-12 for the tiers; the hit floors are the owner's ruling of 2026-11-19, which replaces the 49px touch and 28px desktop hit floors). On touch (a coarse pointer, or a window under 64rem) every interactive control has a 45px hit region and body text is 17px. On a desktop (a fine pointer with hover, 64rem and up, and no coarse pointer anywhere) the desktop hit region is 24px and body text is 15px, with body-large 17px. Captions are 14px on both; nothing readable is under 14px, so use `text-sm` (14px), never `text-[10px]`. Buttons and inputs take their height from the size roles, never `h-12`, `h-14` or `min-h-[44px]`: `h-control` (42px drawn on touch, 36px at desktop density), `h-control-sm`, `size-control-icon`, `h-control-lg` (49px on touch, for hero buttons and calls to action only; owner, 2026-12-22), `h-control-xl` (56px, used by nothing by default), `h-field` (45px drawn on touch and 36px on a mouse, because a native field cannot carry a pseudo-element), as `button.tsx`, `button.astro` and `button.rs` state. Dense controls keep the full hit region: on touch the token layer's `hit-area` rule gives a control a transparent `::after` of `max(100%, var(--target-floor))`, 45px on touch and 24px on a desktop. The rule steps aside for an element with its own `after:` utility, for menu and listbox rows (they take `min-height: var(--target-floor)`), for a calendar day and for an element with `overflow: hidden`; a standalone link that is a target takes `hit-area`, and so does any link drawn as a button that is not a `Button`, because 42px is under the hit region. A smaller visual box, such as a badge, is not a touch target; if it becomes one, give it `min-h-touch-min`. `data-mzizi-sizes="legacy"` on the root is the compatibility alias that restores the pre-2026-11-01 sizes (and steps out of the floor); it is planned for removal in the next major, so set it only to buy time. Contrast floors beside it: body 7:1, non-body 4.5:1, UI 3:1, with five button-label roles held at 4.5:1 (`primary-foreground`, `brand-accent-foreground`, `app-accent-foreground`, `sidebar-primary-foreground`, `destructive-foreground`). `text-base` can collide with `--color-base`: write `text-body` (details in `mzizi-design`).
+- **The spacing layers: a default floor and a dense floor for each layer** (owner, 2026-11-19; replaces the 2026-11-04 spacing floor of 14px inset and 7px gaps). Each layer has a default value (the floor at default density) and a dense value (the absolute floor, which nothing goes below). Layers: layout (`--space-page-x` 17, `--space-page-x-wide` 28 or dense 21, then `--space-page-x-lg` 35 and `--space-page-x-xl` 42 on wider screens, `--space-section` 49 or dense 28), containers (`--space-container` 28 or dense 21, `--space-container-gap` 21 or dense 14), cards (`--space-card` 21 or dense 14, `--space-card-gap` 14 or dense 7, `--space-card-stack` 7), controls (`--space-control-x` 17 or dense 12, `--space-field-x` 17 or dense 12, `--space-control-gap` 9 or dense 7, `--space-control-between` 9, `--space-label-gap` 7 or dense 5), chips (`--space-chip-x` 12 or dense 9) and pills and badges (`--space-pill-x` 9 or dense 5, `--space-pill-gap` 5 or dense 3). Every spacing value is a Mzizi number (a multiple of 3, a multiple of 7, or a prime: the Bundu Order), so never 4, 8, 16, 32 or 40. Sibling items in a list, grid or toolbar take `--space-card-gap`, and the label-to-field gap is `--space-label-gap`; both are derived from the number rule, pending the owner's confirmation. Use the components and the layer tokens, and never `p-0`, `px-0`, `gap-0`, a negative margin, `leading-none`, `leading-tight` or an arbitrary `p-[4px]` on a text container or a row of controls without an exception comment (`mzizi-spacing-exempt: <reason>`); pick dense only for data-heavy screens (tables, toolbars, status pills), and never below the dense value. `mz floor` (`@nyuchi/mzizi-cli`) checks each layer's floor where the line names its layer, the 45px and 24px hit floors, and the number rule (as a warning). A registry or `@bundu/ui` older than the layer tokens has none of the custom properties. Details in `mzizi-design`.
 - Pill-shaped categories (button, input, avatar, badge, toggle) use `rounded-full`
 
 #### N3 brand checklist
@@ -895,7 +899,7 @@ body that a component changed, so the site, the docs and the skills are updated 
   overwrites.
 - Never hardcode hex colour values (except documented third-party brands like Ethereum,
   Google, EcoCash).
-- Never use `lucide-react` directly in a `.tsx`; go through `@/lib/icons`.
+- Never use `lucide-react` directly in a `.tsx`; go through `@/lib/icons`, which draws Mzizi's own icons.
 - Never use `margin-left` / `padding-right` / `left`; use logical properties
   (`margin-inline-start`, …) for RTL support.
 - Never start new work in the React build alone. If a component has a Rust implementation,

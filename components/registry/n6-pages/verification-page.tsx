@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Check } from "@/lib/icons"
 
 type VerificationStep =
   "phone" | "otp" | "id-upload" | "selfie" | "biometric" | "review" | "complete"
@@ -88,17 +89,12 @@ export function VerificationPage({
                   <span className="text-sm font-medium">{t.label}</span>
                 </div>
                 {t.completed && (
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="var(--status-success,var(--color-malachite,#64FFDA))"
-                    strokeWidth="2"
+                  <Check
+                    size={16}
+                    color="var(--status-success,var(--color-malachite,#64FFDA))"
+                    role="img"
                     aria-label="Completed"
-                  >
-                    <path d="M5 12l5 5L20 7" />
-                  </svg>
+                  />
                 )}
               </div>
               <div className="mt-1 flex flex-wrap gap-2">

@@ -427,12 +427,35 @@
     inset: auto;
   }
 
+  /* The page margins step up the Mzizi page-margin scale, 17 / 28 / 35 / 42
+     (owner 2026-12-22): the header, the main column and the footer share one edge. */
+  [data-slot="docs-header"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-wide);
+  }
+
   [data-slot="docs-main"] {
     padding: var(--space-lg) var(--space-page-x-wide);
   }
 
   [data-slot="footer-grid"] {
     grid-template-columns: minmax(12rem, 1fr) 3fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-slot="docs-header"],
+  [data-slot="docs-main"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  [data-slot="docs-header"],
+  [data-slot="docs-main"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-xl);
   }
 }
 

@@ -79,7 +79,7 @@ export function MziziMetaTile({
         )}
         <div
           className={cn(
-            "truncate text-[16px] leading-[1.25] font-semibold text-foreground",
+            "truncate text-[17px] leading-[1.25] font-semibold text-foreground",
             caption && "mt-1"
           )}
         >

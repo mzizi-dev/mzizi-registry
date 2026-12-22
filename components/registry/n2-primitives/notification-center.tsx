@@ -203,7 +203,7 @@ function NotificationCenter() {
               <TabsTrigger value="mentions">Mentions</TabsTrigger>
             </TabsList>
           </div>
-          <ScrollArea className="h-[400px]">
+          <ScrollArea className="h-[401px]">
             <div className="p-3">
               <TabsContent value="all">
                 <NotificationList items={notifications} />

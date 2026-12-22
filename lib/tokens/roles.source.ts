@@ -229,7 +229,7 @@ export interface Role {
  * may use any Mzizi number. The derivations below say which rung each number is; they are not the reason for it.
  *
  * Where each number comes from:
- *   - `unitPx` 7: the radius unit (`brand.source.ts`, `--radius-unit`); the radii are 4/7/12/14/17 and a pill.
+ *   - `unitPx` 7: the radius unit (`brand.source.ts`, `--radius-unit`); the radii are 5/7/12/14/17 and a pill (5 since 2026-12-22, owner; it was 4, off the number rule).
  *   - `bodyPx` 17: body text on touch (every device that is not a desktop). It is Apple's iOS default body size, and a prime.
  *   - `captionPx` 14: captions, metadata and secondary labels; 2 x 7. Nothing readable is smaller.
  *   - `hitAreaPx` 45: every interactive control keeps a hit region this size on touch. WCAG 2.5.5 and Apple ask for 44;
@@ -247,6 +247,7 @@ export interface Role {
  *     dense value (the absolute floor: nothing goes below it). Dense controls are drawn smaller and keep the full hit
  *     area (45 touch, 24 desktop). `layers` holds each layer's `px` and `dense`:
  *       layout      page-x 17 (prime), page-x-wide 28 / 21 (7 x 4, 7 x 3), section 49 / 28 (7 x 7, 7 x 4)
+ *                   page margins 17 / 28 / 35 / 42 (page-x, page-x-wide, page-x-lg, page-x-xl; owner 2026-12-22)
  *       containers  padding 28 / 21 (7 x 4, 7 x 3), gap 21 / 14 (7 x 3, 7 x 2)
  *       cards       padding 21 / 14 (7 x 3, 7 x 2), gap 14 / 7, stack 7 / 7
  *       controls    x 17 / 12 (prime, 3 x 4), field-x 17 / 12, gap 9 / 7 (3 x 3), between 9 / 9 (3 x 3)
@@ -1592,6 +1593,30 @@ export const ROLES: readonly Role[] = [
     block: "invariant",
   },
   {
+    name: "spacing-page-x-lg",
+    group: "size",
+    kind: "size",
+    required: true,
+    description:
+      "Layer: Layout (page edge, desktop, from 64rem). 35px (7 x 5), on the Bundu Order. One step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22: \"Use from 17-42 all option are variables\").",
+    default: { px: 35 },
+    fixed: true,
+    space: true,
+    block: "invariant",
+  },
+  {
+    name: "spacing-page-x-xl",
+    group: "size",
+    kind: "size",
+    required: true,
+    description:
+      "Layer: Layout (page edge, wide desktop, from 80rem). 42px (7 x 6), on the Bundu Order. The widest step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22).",
+    default: { px: 42 },
+    fixed: true,
+    space: true,
+    block: "invariant",
+  },
+  {
     name: "spacing-page-x-wide-dense",
     group: "size",
     kind: "size",
@@ -1945,9 +1970,8 @@ export const ROLES: readonly Role[] = [
     kind: "size",
     required: true,
     description:
-      "Default control height. componentSpecs.button.heights.default.",
+      "Default control height. componentSpecs.button.heights.default. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.default },
-    floor: true,
     block: "invariant",
   },
   {
@@ -1955,9 +1979,8 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Small control height. componentSpecs.button.heights.sm.",
+    description: "Small control height. componentSpecs.button.heights.sm. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.sm },
-    floor: true,
     block: "invariant",
   },
   {
@@ -1965,8 +1988,19 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Large control height. componentSpecs.button.heights.lg.",
+    description: "Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22).",
     default: { px: spec("button").heights.lg },
+    floor: true,
+    block: "invariant",
+  },
+  {
+    name: "spacing-control-xl",
+    group: "size",
+    kind: "size",
+    required: true,
+    description:
+      "Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 49px on a desktop (the touch hero size, so phone and desktop share numbers). A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: \"42, 45, 49 and 56 these are the variables\").",
+    default: { px: spec("button").heights.xl },
     floor: true,
     block: "invariant",
   },
@@ -1975,9 +2009,8 @@ export const ROLES: readonly Role[] = [
     group: "size",
     kind: "size",
     required: true,
-    description: "Icon-button size. componentSpecs.button.heights.icon.",
+    description: "Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: \"49 is lowered to 42 49 is only for hero buttons or CTA\").",
     default: { px: spec("button").heights.icon },
-    floor: true,
     block: "invariant",
   },
   {
@@ -2127,8 +2160,8 @@ export const STATUS: ReadonlyArray<readonly [string, string, string, string]> =
 
 /**
  * The radius ladder, from `brandMeta.radii`, in ladder order. CLAUDE.md §7.5:
- * every radius derives from a 7px unit, giving the ecosystem numbers 4 / 7 /
- * 12 / 14 / 17 (xs is the unit less 3, for the smallest marks: swatches, kbd). A `--radius` of 10px or 12px with a `calc()` scale hung off it puts
+ * every radius derives from a 7px unit, giving the ecosystem numbers 5 / 7 /
+ * 12 / 14 / 17 (xs is 5, a prime, for the smallest marks: swatches, kbd; owner 2026-12-22, was 4). A `--radius` of 10px or 12px with a `calc()` scale hung off it puts
  * every derived rung off the system.
  */
 export const RADIUS: ReadonlyArray<readonly [string, string]> = (
@@ -2176,7 +2209,7 @@ export const SIZING: ReadonlyArray<readonly [string, string, string]> = [
   [
     "h-input",
     rem(spec("input").heights.default),
-    `${spec("input").heights.default}px — inputs match the default button`,
+    `${spec("input").heights.default}px — the native field holds its own 45px tap region`,
   ],
 ];
 
@@ -2232,7 +2265,8 @@ export const DESKTOP_SIZES: Readonly<Record<string, number>> = {
   "spacing-touch": 36,
   "spacing-control": 36,
   "spacing-control-sm": 33,
-  "spacing-control-lg": 41,
+  "spacing-control-lg": 42,
+  "spacing-control-xl": 49,
   "spacing-control-icon": 36,
   "spacing-control-dense": 28,
   "spacing-field": 36,
@@ -2248,6 +2282,7 @@ export const LEGACY_SIZES: Readonly<Record<string, number>> = {
   "spacing-control": 56,
   "spacing-control-sm": 48,
   "spacing-control-lg": 56,
+  "spacing-control-xl": 56,
   "spacing-control-icon": 48,
   "spacing-control-dense": 32,
   "spacing-field": 56,
