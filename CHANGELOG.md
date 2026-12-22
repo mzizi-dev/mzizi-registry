@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #PRNUM)
+
+The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
+
+- **`mzizi-listing-card`** (`row` variant): no 4px mineral left border. The `mineralAccents` map is gone; the card keeps its `ring-1 ring-foreground/10` outline, the mineral shows in the category badge, and the row insets `px-3.5 py-3` (was `py-3 pr-4 pl-3`).
+- **`mzizi-place-card`** (`row` variant): no 4px left border and no inline `border-left-color` style. The icon tile keeps the mineral accent; the row insets `px-3.5 py-3`.
+- **`mzizi-alert-banner`** (`.tsx` and `.rs`, and the generated copy in `mzizi-brand`): the 3px mineral left border is a full 1px `border border-border`, and the inline `border-left-color` is gone. The tinted background, the coloured severity label and the details-button fill stay. The Rust contract test no longer allows a `border-left-color` inline style.
+- Not breaking: no prop, variant, slot or API field changed. Other components that still draw a side stripe are not changed here.
+
 ## [4.52.0] - 2026-12-22
 
 Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.
