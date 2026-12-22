@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.52.0] - 2026-12-22
+
+Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.
+
 ### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.26.0: wordmarks take an initial capital (2026-12-22, #832)
 
 Closes #832. `@nyuchi/mzizi-skills` 0.26.0 carries the owner's 2026-11-23 ruling into the agent instructions.
