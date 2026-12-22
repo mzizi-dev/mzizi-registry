@@ -126,6 +126,9 @@ body {
   width: var(--mz-control);
   padding: 0;
 }
+.mz-btn.icon.sm {
+  width: var(--mz-control-sm);
+}
 .mz-btn.outline {
   border-color: var(--border);
   background-color: color-mix(in oklab, var(--input) 30%, transparent);

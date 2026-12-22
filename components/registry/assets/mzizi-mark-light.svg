@@ -3,7 +3,7 @@
   <!-- The Mzizi mark: a tree whose roots mirror its crown, in hematite (light value #546e7a).
        Generated from mzizi-dev/mzizi-site public/brand/mzizi-mark.svg, the source; do not edit by hand. -->
   <defs>
-    <g id="half" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round">
+    <g id="mzizi-mark-half" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round">
       <path d="M256 122 C256 98 236 82 230 54" />
       <path d="M256 240 C240 200 196 150 184 60" />
       <path d="M218 170 C190 146 150 126 98 122" />
@@ -17,7 +17,7 @@
   </defs>
   <g class="m" style="color: #546e7a">
     <line x1="256" y1="52" x2="256" y2="460" stroke="currentColor" stroke-width="14" />
-    <use href="#half" />
-    <use href="#half" transform="translate(512 0) scale(-1 1)" />
+    <use href="#mzizi-mark-half" />
+    <use href="#mzizi-mark-half" transform="translate(512 0) scale(-1 1)" />
   </g>
 </svg>

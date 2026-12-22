@@ -2,7 +2,7 @@
   <!-- The Mzizi mark on a hematite disc: the favicon, avatar and the share cards' mark,
        with fewer, heavier strokes than mzizi-mark.svg so it holds at 16 px. -->
   <defs>
-    <g id="half" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round">
+    <g id="mzizi-badge-half" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round">
       <path d="M256 240 C240 200 196 150 184 60" />
       <path d="M218 170 C190 146 150 126 98 122" />
       <path d="M78 352 L156 352 Q192 352 192 316 L192 274 C192 238 150 212 58 210" />
@@ -14,7 +14,7 @@
   <circle cx="256" cy="256" r="256" fill="#546e7a" />
   <g style="color: #eceff1" transform="translate(256 256) scale(0.74) translate(-256 -256)">
     <line x1="256" y1="52" x2="256" y2="460" stroke="currentColor" stroke-width="24" />
-    <use href="#half" />
-    <use href="#half" transform="translate(512 0) scale(-1 1)" />
+    <use href="#mzizi-badge-half" />
+    <use href="#mzizi-badge-half" transform="translate(512 0) scale(-1 1)" />
   </g>
 </svg>
