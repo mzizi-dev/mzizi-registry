@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #PRNUM)
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
 
 The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
 
