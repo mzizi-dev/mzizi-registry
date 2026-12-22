@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-update-prompt` has a small badge, `size="compact"` (2026-12-22, #859)
+
+- One row: "Update available", the version, "Update" and "Later". The card stays the default, and a critical update always draws it.
+- **Accessibility:** an update that can wait is announced politely and never takes focus. Only a critical update is an `alertdialog`, now described by its text, with focus on "Update".
+- **Behaviour:** while hidden, the component renders an empty, visually hidden live region where it rendered nothing, so that showing it is announced. The React build's entrance is a class, not an inline style.
+
 ### Added — seven more icons of Mzizi's own (2026-12-22, #839)
 
 Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew
