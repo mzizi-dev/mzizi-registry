@@ -37,6 +37,16 @@ Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "a
 - **Changed, `lib/tokens` component tokens:** page margin 20 → 17 (`--space-page-x`), card padding 16 → 21 (the cards layer), badge padding 8 → 9 (`--space-pill-x`).
 - **Not changed:** the `data-mzizi-sizes="legacy"` block, which restores pre-2026-11-01 sizes on purpose; the agent skills text, which is authored in mzizi-dev/agent-tools and still says 4px for `xs`.
 
+### Changed — the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (2026-12-22, #843)
+
+Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository of their own, [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin), which takes each `@nyuchi/mzizi-skills` release by itself.
+
+- **Changed:** install with `/plugin marketplace add mzizi-dev/mzizi-plugin`, or `codex plugin marketplace add mzizi-dev/mzizi-plugin`. The plugin names are the same.
+- **Changed, existing installs:** `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` point at the new repository, so a plugin installed from here updates to `mzizi` 1.12.0 and `mzizi-dev` 0.3.0 with nothing to do. Checked in Claude Code 2.1.354 and Codex 0.179.0.
+- **Changed:** the README and the two AI instruction documents give the new address.
+- **Not changed yet:** `plugin/` and `plugin-dev/` stay, though nothing installs them, because the Claude plugin directory's submission reads `plugin/`.
+- **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and the next `@nyuchi/mzizi-skills` follow.
+
 ### Changed — `@/lib/icons` draws Mzizi's own icons, not Lucide's (2026-12-22, #839)
 
 Owner, 2026-12-22: "We need to use our own when ever we can and add any that are missing atm". Every icon a registry component imports is now Mzizi's own drawing: soft, rounded, on a 24px grid at 1.75 weight (Lucide draws at 2, so icons read slightly lighter).
