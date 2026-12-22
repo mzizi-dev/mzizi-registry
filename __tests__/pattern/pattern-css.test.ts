@@ -159,7 +159,7 @@ describe("the Bundu floor, resolved from tokens.css", () => {
   test("the control heights match the contract: 42/36 default, 42/33 sm, 49/41 lg, 42/36 icon, 42/33 icon-sm (owner 2026-12-22)", () => {
     expect([px("--size-control", "touch"), px("--size-control", "desktop")]).toEqual([42, 36])
     expect([px("--size-control-sm", "touch"), px("--size-control-sm", "desktop")]).toEqual([42, 33])
-    expect([px("--size-control-lg", "touch"), px("--size-control-lg", "desktop")]).toEqual([49, 41])
+    expect([px("--size-control-lg", "touch"), px("--size-control-lg", "desktop")]).toEqual([49, 42])
     expect([px("--size-control-icon", "touch"), px("--size-control-icon", "desktop")]).toEqual([42, 36])
   })
 

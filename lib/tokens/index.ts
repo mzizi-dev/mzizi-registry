@@ -785,7 +785,7 @@ export const componentTokens = {
   avatar: { sm: "32px", md: "40px", lg: "64px", xl: "80px", xxl: "120px" },
   badge: { height: "24px", padding: "0 9px", fontSize: "14px" },
   input: { height: "45px" },
-  button: { height: "42px", heightSm: "42px", heightLg: "49px" },
+  button: { height: "42px", heightSm: "42px", heightLg: "49px", heightXl: "56px" },
   card: { padding: "21px", gap: "14px" },
   page: { maxWidth: "1280px", margin: "17px" },
   focusRing: { width: "2px", offset: "2px", color: "var(--ring)" },

@@ -467,6 +467,7 @@ public struct MziziRoles {
     public static let spacingControl: CGFloat = 42
     public static let spacingControlSm: CGFloat = 42
     public static let spacingControlLg: CGFloat = 49
+    public static let spacingControlXl: CGFloat = 56
     public static let spacingControlIcon: CGFloat = 42
     public static let spacingControlDense: CGFloat = 33
     public static let spacingField: CGFloat = 45
