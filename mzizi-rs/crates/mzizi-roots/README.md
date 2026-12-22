@@ -14,8 +14,8 @@ The core has no dependency and no renderer. It has two parts:
 - **`components`**: the components that render through the core, each unstyled. They carry the hooks
   a stylesheet keys off (`data-slot`, `data-variant`, `data-size`, `data-state`, `data-loading`, ARIA)
   and no class names. A `class` passed in is a pass-through for the adopter's own styling, written
-  last, as given. The nine are alert, badge, card, chart, docs-shell, progress, separator,
-  safe-area-frame and markdown-renderer. `docs-shell` is the frame of the Bundu technical sites
+  last, as given. The ten are alert, badge, card, chart, docs-shell, progress, separator,
+  safe-area-frame, markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
 

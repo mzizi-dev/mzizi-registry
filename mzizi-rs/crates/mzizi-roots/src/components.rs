@@ -32,10 +32,17 @@ pub mod safe_area_frame;
 #[path = "generated/separator.rs"]
 pub mod separator;
 
+#[path = "generated/site-icon.rs"]
+pub mod site_icon;
+
+#[path = "generated/site-icons.rs"]
+pub mod site_icons;
+
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("card", card::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("site-icon", site_icon::CONTRACT),
 ];
