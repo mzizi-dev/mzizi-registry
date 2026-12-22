@@ -285,24 +285,26 @@ export const MUTED: readonly [string, string] = (() => {
 })();
 
 /** Spacing — 17 rungs, `/v1/brand` `spacing`. */
+/* Every rung is on the Bundu Order (a multiple of 3, a multiple of 7 or a prime; page rungs, xl and up, in 7s).
+   Moved onto it 2026-12-22 (owner: "The Bundu order and mzizi need to align"); `__tests__/bundu-order.test.ts` holds it. */
 export const SPACING = [
   ["xxs", "0.125rem", 2],
-  ["xs", "0.25rem", 4],
+  ["xs", "0.3125rem", 5],
   ["xs-plus", "0.375rem", 6],
-  ["sm", "0.5rem", 8],
-  ["sm-plus", "0.625rem", 10],
+  ["sm", "0.5625rem", 9],
+  ["sm-plus", "0.6875rem", 11],
   ["md", "0.75rem", 12],
-  ["base", "1rem", 16],
-  ["base-plus", "1.25rem", 20],
+  ["base", "1.0625rem", 17],
+  ["base-plus", "1.3125rem", 21],
   ["lg", "1.5rem", 24],
-  ["xl", "2rem", 32],
-  ["xl-plus", "2.5rem", 40],
-  ["2xl", "3rem", 48],
+  ["xl", "2.1875rem", 35],
+  ["xl-plus", "2.625rem", 42],
+  ["2xl", "3.0625rem", 49],
   ["2xl-plus", "3.5rem", 56],
-  ["3xl", "4rem", 64],
-  ["4xl", "5rem", 80],
-  ["5xl", "6rem", 96],
-  ["6xl", "8rem", 128],
+  ["3xl", "4.375rem", 70],
+  ["4xl", "5.25rem", 84],
+  ["5xl", "6.125rem", 98],
+  ["6xl", "8.3125rem", 133],
 ] as const;
 
 /** Type scale — 13 sizes, `/v1/brand` `typography.scale`. */
@@ -464,14 +466,14 @@ export const CONTAINERS = [
 
 /**
  * The container utilities: width, centring, and the responsive side gutters,
- * on the spacing ladder. Same boxes as `@bundu/ui` 0.5.0's `px-6 sm:px-8
- * lg:px-10` — `--space-lg` 24px, `--space-xl` 32px, `--space-xl-plus` 40px at
- * Tailwind's default `sm` (40rem) and `lg` (64rem).
+ * on the page-margin scale (owner 2026-12-22): `--space-page-x` 17px, `--space-page-x-wide` 28px at `sm`
+ * (40rem), `--space-page-x-lg` 35px at `lg` (64rem) and `--space-page-x-xl` 42px at `xl` (80rem). Until
+ * 2026-12-22 these were 24/32/40 (`@bundu/ui` 0.5.0's `px-6 sm:px-8 lg:px-10`); 32 and 40 are off the Bundu Order.
  */
 export const CONTAINER_UTILITIES = [
-  ["container-custom", "wide", ["lg", "xl", "xl-plus"]],
-  ["container-narrow", "narrow", ["lg", "xl"]],
-  ["container-prose", "prose", ["lg", "xl"]],
+  ["container-custom", "wide", ["page-x", "page-x-wide", "page-x-lg", "page-x-xl"]],
+  ["container-narrow", "narrow", ["page-x", "page-x-wide", "page-x-lg"]],
+  ["container-prose", "prose", ["page-x", "page-x-wide", "page-x-lg"]],
 ] as const;
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -2170,7 +2172,7 @@ function containerTheme(): string {
 
 /** `.container-custom`, `.container-narrow`, `.container-prose` as `@utility`. */
 function containerUtilities(): string {
-  const bp = ["sm", "lg"] as const;
+  const bp = ["sm", "lg", "xl"] as const;
   const blocks = CONTAINER_UTILITIES.map(([name, width, gutters]) => {
     const out = [`@utility ${name} {`];
     out.push(`  max-width: var(--container-${width});`);

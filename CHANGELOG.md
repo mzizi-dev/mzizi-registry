@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — tokens on the Bundu Order: spacing ladder, smallest radius 5px, page margins 17 / 28 / 35 / 42 (#829)
+
+Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "all of mzizi needs to adopt it". The number rule in `lib/tokens/roles.source.ts` (every spacing or size value a multiple of 3, a multiple of 7 or a prime, page layout in 7s) now holds for the token sources, and `__tests__/bundu-order.test.ts` fails when one breaks it. Stage one of the Order audit; the components, type sizes, page widths and shadows follow in their own pull requests. **Visible:** spacing on every site that reads these tokens moves by 1 to 5px.
+
+- **Changed, the spacing ladder** (`--space-*`, `/v1/brand` `spacing`, every platform file): `xs` 4 → 5, `sm` 8 → 9, `sm-plus` 10 → 11, `base` 16 → 17, `base-plus` 20 → 21; the page rungs to multiples of 7: `xl` 32 → 35, `xl-plus` 40 → 42, `2xl` 48 → 49, `3xl` 64 → 70, `4xl` 80 → 84, `5xl` 96 → 98, `6xl` 128 → 133. `xxs` 2, `xs-plus` 6, `md` 12, `lg` 24 and `2xl-plus` 56 were already on the Order.
+- **Changed, the smallest radius:** `--radius-xs` 4 → 5px (owner: "Make it 5"); the radii are 5 / 7 / 12 / 14 / 17 and a pill. `brandMeta.radii`, `Radius::XS` in Rust and the Swift, Kotlin, ArkTS, Python and React Native files follow; `styles/globals.css` derives it as `calc(var(--radius-unit) - 2px)`.
+- **Added, the page-margin scale:** `--space-page-x-lg` 35px and `--space-page-x-xl` 42px beside `--space-page-x` 17 and `--space-page-x-wide` 28 (owner: "Use from 17-42 all option are variables"). The existing two keep their meaning.
+- **Changed, the containers:** `.container-custom` is 17 / 28 / 35 / 42px at 0 / 40 / 64 / 80rem (was 24 / 32 / 40), and `.container-narrow` and `.container-prose` 17 / 28 / 35. The `docs-shell` header, main column and footer step up the same scale.
+- **Changed, `lib/tokens` component tokens:** page margin 20 → 17 (`--space-page-x`), card padding 16 → 21 (the cards layer), badge padding 8 → 9 (`--space-pill-x`).
+- **Not changed:** the `data-mzizi-sizes="legacy"` block, which restores pre-2026-11-01 sizes on purpose; the agent skills text, which is authored in mzizi-dev/agent-tools and still says 4px for `xs`.
+
 ## [4.52.0] - 2026-12-22
 
 Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.
