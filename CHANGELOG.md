@@ -24,6 +24,21 @@ Refs #808, #838. The design system on claude.ai was still the 4.2.0 copy, and th
 
 The registry's `mzizi-mark-{light,dark}` still drew the old network of seven nodes, while mzizi-site has carried the current mark (a tree whose roots mirror its crown) since 2026-11-04. Both SVGs are now generated from the site's master `public/brand/mzizi-mark.svg` with a fixed hematite per theme, and their PNGs re-rendered at 500px. File names and the shadcn install URLs are unchanged. `mzizi-badge.svg`/`.png` (the icon on a hematite disc) join `components/registry/assets/` and the design system's Logos group. The Logos notes, the two registry items' accessibility notes ("Strokes clear 4.5:1") and the design-system cover, which drew the node network as its pattern, now follow the tree.
 
+## [4.53.0] - 2026-12-22
+
+Releases the changes merged since 4.52.0 as the next minor (nyuchi/.github#80). Spacing, corners, page margins, headings, content widths and shadows follow the Bundu Order; on touch a standard control is drawn at 42px inside its 45px hit region, and 49px is for hero buttons and calls to action; the large desktop control is 42px; the components draw Mzizi's own icons; and the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.27.0: Bundu Order sizes, 42px touch controls, own icons (2026-12-22, #838)
+
+Refs #838. Agents reading the skills stop generating 49px and 56px buttons, a 4px corner and Lucide icons.
+
+- **Changed:** the dependency is `^0.27.0`; `lib/skills.generated.ts` and the committed copies under `plugin/skills/` (`mzizi-design`, `mzizi-roots`, `mzizi-architecture`) follow, and the manifests that name the skills version say 0.27.0.
+- **Fixed, `docs/sizes-and-density.md`:** the control heights table still said 49 / 49 / 56px on touch and 49px fields. It now lists 42 standard, 45 fields, 49 hero and call to action, and 56 extra large, with 28 / 33 / 36 / 42 / 49px on a desktop, and the 35px and 42px page margins.
+
+### Changed — `mzizi-rs` crates 0.13.0: Mzizi's own icons in Rust, Bundu Order tokens (2026-12-22, #838, #839)
+
+Every crate moves from 0.12.0 to 0.13.0, so `cargo add mzizi-roots` gets today's changes: `mzizi_roots::components::site_icon` draws one of Mzizi's 205 own glyphs, and `mzizi-tokens` carries the Bundu Order spacing, the 5px smallest radius and the 42 / 45 / 49 / 56px control sizes.
+
 ### Changed — Bundu Order stage two: type sizes, content widths, shadows and component tokens (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "Cover everything" and "The order should be moved and mzizi updated that happens now". Every size is rounded up to a multiple of 3, a multiple of 7 or a prime, page layout to a multiple of 7. `__tests__/bundu-order.test.ts` now holds all of these. **Visible:** headings 1px larger at most steps, reading and wide columns 1 to 3px wider, shadows 1px deeper; body text and captions do not move.

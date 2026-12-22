@@ -6,7 +6,7 @@ Three owner decisions shape this page. Sizes follow Apple's Human Interface Guid
 
 Every Mzizi spacing or size value is a multiple of 3, a multiple of 7, or a prime number. Start from the recommended value (WCAG, Apple HIG or Material 3) and take the nearest Mzizi number at or above it. A little larger is fine; lower never is. Cards, containers and page layout use multiples of 7. Controls may use any Mzizi number.
 
-Component heights are not changed by this rule. The control heights that do change are the dense and small steps: `spacing-control-sm` and `spacing-control-dense` 32 to 33, `spacing-field-sm` 32 to 33, `spacing-control-lg` 40 to 41, and `--touch-target-sm` 40 to 41. 41 is prime, and it is the nearest Mzizi number at or above 40.
+The rule is called the Bundu Order. The control heights it changed on 2026-11-19 are the dense and small steps: `spacing-control-sm` and `spacing-control-dense` 32 to 33, `spacing-field-sm` 32 to 33, and `--touch-target-sm` 40 to 41, which is prime and the nearest Mzizi number at or above 40. The touch and large heights changed on 2026-12-22 (see Control heights).
 
 ## The hit region
 
@@ -19,7 +19,7 @@ A desktop control is drawn at least 28px (`visibleControlMinPx`, unchanged), so 
 
 - **An element that draws its own `after:` pseudo-element** (`:not([class*="after:"])`): checkbox, switch, radio-group and the tabs line variant keep theirs. A Tailwind `after:` utility overrides the rule.
 - **Composite widgets.** A 45px overlay on rows 24 to 36px apart would make each row's overlay cover its neighbours, so menu and listbox rows take `min-height` instead of a pseudo-element.
-- **A native `input`, `select` or `textarea`** cannot carry a pseudo-element, so its drawn box is its hit region. The field roles (`h-field`, `h-field-sm`) are 49px on touch, which is above the 45px floor, and step down on a desktop.
+- **A native `input`, `select` or `textarea`** cannot carry a pseudo-element, so its drawn box is its hit region. The field roles (`h-field`, `h-field-sm`) are 45px on touch, the floor itself, and step down on a desktop.
 - **A link is not covered** (an inline link in text is exempt, as in WCAG 2.5.8). A standalone link that is a target is drawn at 45px on touch.
 - **Hit regions may touch, never overlap.** Where two covered controls sit closer than the tier's floor apart, their overlays overlap and the later sibling wins the overlap. Keep gaps from the spacing tokens.
 
@@ -33,6 +33,8 @@ Each layer has a default value (the floor at default density) and a dense value 
 | ---------------- | ------------------------- | ------- | ----- | ------------------------------------------- |
 | Layout           | `--space-page-x`          | 17      | none  | prime (Apple and M3 compact 16)             |
 | Layout           | `--space-page-x-wide`     | 28      | 21    | 7 x 4 and 7 x 3 (M3 medium and expanded 24) |
+| Layout           | `--space-page-x-lg`       | 35      | none  | 7 x 5, from 64rem                           |
+| Layout           | `--space-page-x-xl`       | 42      | none  | 7 x 6, from 80rem                           |
 | Layout           | `--space-section`         | 49      | 28    | 7 x 7 and 7 x 4 (48)                        |
 | Containers       | `--space-container`       | 28      | 21    | 7 x 4 and 7 x 3 (M3 dialog 24)              |
 | Containers       | `--space-container-gap`   | 21      | 14    | 7 x 3 and 7 x 2 (M3 dialog 16)              |
@@ -97,14 +99,16 @@ The heights are size roles, and they step down with the density layer:
 
 | Token                  | Touch | Desktop | Note                                                                 |
 | ---------------------- | ----- | ------- | -------------------------------------------------------------------- |
-| `--size-control`       | 49px  | 36px    | `componentSpecs.button.heights.default`                              |
-| `--size-control-sm`    | 49px  | 33px    | Rounded up from 32 (3 x 11)                                          |
-| `--size-control-lg`    | 56px  | 41px    | Rounded up from 40 (prime)                                           |
+| `--size-control`       | 42px  | 36px    | `componentSpecs.button.heights.default`; 6 x 7 on touch              |
+| `--size-control-sm`    | 42px  | 33px    | Desktop rounded up from 32 (3 x 11)                                  |
+| `--size-control-lg`    | 49px  | 42px    | Hero buttons and calls to action only                                |
+| `--size-control-xl`    | 56px  | 49px    | Extra large; no component uses it by default                         |
 | `--size-control-dense` | 33px  | 28px    | Rounded up from 32; fine pointer only                                |
-| `--size-field-sm`      | 49px  | 33px    | Rounded up from 32                                                   |
+| `--size-field`         | 45px  | 36px    | The drawn box is the hit region                                      |
+| `--size-field-sm`      | 45px  | 33px    | Desktop rounded up from 32                                           |
 | `--touch-target-sm`    | 41px  | none    | Dense secondary action, rounded up from 40; not for primary controls |
 
-Component heights (the touch heights of buttons, inputs and tabs at 49px) are unchanged.
+The touch heights are the owner's ruling of 2026-12-22 (#838). A 42px control is drawn under the 45px touch floor on purpose: the hit-area rule gives it its 45px hit region.
 
 ## Text floors
 

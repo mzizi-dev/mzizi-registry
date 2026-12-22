@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.53.0",
+    title:
+      "v4.53.0 — sizes and spacing on the Bundu Order; 42px touch controls; Mzizi's own icons",
+    description:
+      "Releases the changes merged since v4.52.0 as the next minor (nyuchi/.github#80). Changed: the spacing ladder, the smallest radius (5px), the page margins (17, 28, 35, 42px), the heading sizes, content widths and shadows follow the Bundu Order (#829, #838); on touch a standard control is drawn at 42px inside its 45px hit region, fields at 45px, and 49px is for hero buttons and calls to action; the large desktop control is 42px (#838); @/lib/icons draws Mzizi's own 205 icons, with Lucide as the fallback, and no component keeps its own copy (#839); agent skills regenerated from @nyuchi/mzizi-skills 0.27.0; the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (#843). Added: an extra large control size, 56px on touch and 49px on a desktop, and the site_icon component in Rust (crates 0.13.0). Nothing is breaking.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 53,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-22T05:30:00.000+00:00",
+    created_at: "2026-12-22T05:30:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.52.0",
     title:
       "v4.52.0 — desktop controls at their size roles; wordmarks take an initial capital; docs-shell and site helpers",
