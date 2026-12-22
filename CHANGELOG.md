@@ -10,6 +10,21 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.53.0] - 2026-12-22
+
+Releases the changes merged since 4.52.0 as the next minor (nyuchi/.github#80). Spacing, corners and page margins follow the Bundu Order; on touch a standard control is drawn at 42px inside its 45px hit region, and 49px is for hero buttons and calls to action; the large desktop control is 42px; the components draw Mzizi's own icons; and the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.27.0: Bundu Order sizes, 42px touch controls, own icons (2026-12-22, #838)
+
+Refs #838. Agents reading the skills stop generating 49px and 56px buttons, a 4px corner and Lucide icons.
+
+- **Changed:** the dependency is `^0.27.0`; `lib/skills.generated.ts` and the committed copies under `plugin/skills/` (`mzizi-design`, `mzizi-roots`, `mzizi-architecture`) follow, and the manifests that name the skills version say 0.27.0.
+- **Fixed, `docs/sizes-and-density.md`:** the control heights table still said 49 / 49 / 56px on touch and 49px fields. It now lists 42 standard, 45 fields, 49 hero and call to action, and 56 extra large, with 28 / 33 / 36 / 42 / 49px on a desktop, and the 35px and 42px page margins.
+
+### Changed — `mzizi-rs` crates 0.13.0: Mzizi's own icons in Rust, Bundu Order tokens (2026-12-22, #838, #839)
+
+Every crate moves from 0.12.0 to 0.13.0, so `cargo add mzizi-roots` gets today's changes: `mzizi_roots::components::site_icon` draws one of Mzizi's 205 own glyphs, and `mzizi-tokens` carries the Bundu Order spacing, the 5px smallest radius and the 42 / 45 / 49 / 56px control sizes.
+
 ### Changed — control size set 42 / 45 / 49 / 56 on touch: extra-large 56px added, desktop large 41 → 42px (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.
