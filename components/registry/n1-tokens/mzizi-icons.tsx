@@ -218,7 +218,7 @@ const ChevronsUpDownGlyph = /* @__PURE__ */ glyph(
 )
 const LogOutGlyph = /* @__PURE__ */ glyph(
   "log-out",
-  "M15 4h2a2 2 0 012 2v12a2 2 0 01-2 2h-2M10 8l-4 4 4 4M6 12h10"
+  "M9 4H7a2 2 0 00-2 2v12a2 2 0 002 2h2M15 8l4 4-4 4M19 12H9"
 )
 const BookGlyph = /* @__PURE__ */ glyph(
   "book",
@@ -262,7 +262,7 @@ const MessageGlyph = /* @__PURE__ */ glyph(
 )
 const HeartGlyph = /* @__PURE__ */ glyph(
   "heart",
-  "M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"
+  "M12 20s-8.5-4.9-8.5-11a4.7 4.7 0 018.5-2.8A4.7 4.7 0 0120.5 9c0 6.1-8.5 11-8.5 11z"
 )
 const FlameGlyph = /* @__PURE__ */ glyph(
   "flame",
@@ -290,7 +290,7 @@ const ImageGlyph = /* @__PURE__ */ glyph(
 )
 const LayersGlyph = /* @__PURE__ */ glyph(
   "layers",
-  "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"
+  "M12 4.5l9 5-9 5-9-5 9-5zM3 14.5l9 5 9-5"
 )
 const MailGlyph = /* @__PURE__ */ glyph(
   "mail",
@@ -322,7 +322,7 @@ const MoonGlyph = /* @__PURE__ */ glyph(
 )
 const SparkleGlyph = /* @__PURE__ */ glyph(
   "sparkle",
-  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"
+  "M12 4l2.1 5.9L20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.1L12 4z"
 )
 const ShieldGlyph = /* @__PURE__ */ glyph(
   "shield",
