@@ -375,13 +375,16 @@ export const TYPE_STEPS = {
     display: ["3rem", 48],
     "display-sm": ["2.5625rem", 41],
   },
+  // Desktop headings: the website sizes in the brand canon (owner 2026-12-22: "Headings need to be a bit bigger outdoor
+  // readable"; bundu.org's look is the floor). All on the Bundu Order; body text keeps its desktop step.
   desktop: {
-    display: ["3rem", 48],
-    "display-sm": ["2.5625rem", 41],
-    h1: ["2.0625rem", 33],
-    h2: ["1.5rem", 24],
-    h3: ["1.3125rem", 21],
-    h4: ["1.125rem", 18],
+    display: ["3.5625rem", 57],
+    "display-sm": ["3rem", 48],
+    h1: ["3rem", 48],
+    h2: ["2.25rem", 36],
+    h3: ["1.875rem", 30],
+    h4: ["1.5rem", 24],
+    h5: ["1.3125rem", 21],
     "body-lg": ["1.0625rem", 17],
     body: ["0.9375rem", 15],
   },

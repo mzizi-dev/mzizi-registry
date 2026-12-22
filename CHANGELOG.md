@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — bigger headings on a desktop, for reading outdoors (2026-12-22, #838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable". On a desktop, headings now take the
+  website sizes in the brand canon instead of stepping down: display 48 → 57, display-sm 41 → 48, h1 33 → 48,
+  h2 24 → 36, h3 21 → 30, h4 18 → 24, h5 17 → 21px. All on the Bundu Order, and the same as bundu.org shows today.
+- Phones and tablets keep their sizes (display 42, h1 35, h2 28, h3 23, h4 21), and body text, captions, controls and
+  spacing do not move.
+
 ### Fixed — `max-w-sm`, `max-w-lg`, `max-w-2xl` and the other container widths are wide again (2026-12-22, #838)
 
 - The spacing ladder was registered as `--spacing-xs` to `--spacing-6xl`. Tailwind v4 reads `max-w-*` and `w-*` from

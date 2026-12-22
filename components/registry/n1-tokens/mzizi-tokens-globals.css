@@ -1623,12 +1623,13 @@
     --size-control-dense: 1.75rem; /* 28px */
     --size-field: 2.25rem; /* 36px */
     --size-field-sm: 2.0625rem; /* 33px */
-    --fs-display: 3rem; /* 48px */
-    --fs-display-sm: 2.5625rem; /* 41px */
-    --fs-h1: 2.0625rem; /* 33px */
-    --fs-h2: 1.5rem; /* 24px */
-    --fs-h3: 1.3125rem; /* 21px */
-    --fs-h4: 1.125rem; /* 18px */
+    --fs-display: 3.5625rem; /* 57px */
+    --fs-display-sm: 3rem; /* 48px */
+    --fs-h1: 3rem; /* 48px */
+    --fs-h2: 2.25rem; /* 36px */
+    --fs-h3: 1.875rem; /* 30px */
+    --fs-h4: 1.5rem; /* 24px */
+    --fs-h5: 1.3125rem; /* 21px */
     --fs-body-lg: 1.0625rem; /* 17px */
     --fs-body: 0.9375rem; /* 15px */
   }
