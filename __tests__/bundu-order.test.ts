@@ -4,13 +4,23 @@
  * and page layout uses multiples of 7. `lib/tokens/roles.source.ts` (THE NUMBER RULE) is the record.
  *
  * This holds the token sources: the spacing ladder (canon and the CSS renderer, which must agree), the radii, every
- * size role and its desktop step, and the page-margin scale 17 / 28 / 35 / 42. Component class names (Tailwind's
- * 4px steps) are not covered yet; that is the next stage (mzizi-registry#829).
+ * size role and its desktop step, and the page-margin scale 17 / 28 / 35 / 42. Stage two (2026-12-22, #838): the type
+ * scale and its density steps, content widths and chrome lengths (in 7s), shadow offsets and the component tokens.
+ * Component class names (Tailwind's 4px steps) are stage three.
  */
 import { describe, expect, it } from "vitest";
 import { brandMeta, spacing } from "../lib/tokens/brand.source";
 import { DESKTOP_SIZES, ROLES } from "../lib/tokens/roles.source";
-import { SPACING } from "../scripts/render-globals-css";
+import { componentTokens } from "../lib/tokens/index";
+import { typography } from "../lib/tokens/brand.source";
+import {
+  CHROME,
+  CONTAINERS,
+  SHADOW,
+  SPACING,
+  TYPE,
+  TYPE_STEPS,
+} from "../scripts/render-globals-css";
 
 const isPrime = (n: number) => {
   if (n < 2) return false;
@@ -81,5 +91,45 @@ describe("the Bundu Order", () => {
         "spacing-page-x-xl",
       ].map(px),
     ).toEqual([17, 28, 35, 42]);
+  });
+
+  it("puts every type size and density step on the Order (stage two, 2026-12-22)", () => {
+    for (const [name, rem, px] of TYPE) {
+      expect(onOrder(px), `--fs-${name} is ${px}px`).toBe(true);
+      expect(parseFloat(rem) * 16, `--fs-${name} rem`).toBe(px);
+    }
+    for (const [layer, steps] of Object.entries(TYPE_STEPS))
+      for (const [name, [rem, px]] of Object.entries(steps)) {
+        expect(onOrder(px), `${layer} --fs-${name} is ${px}px`).toBe(true);
+        expect(parseFloat(rem) * 16, `${layer} --fs-${name} rem`).toBe(px);
+      }
+    for (const t of typography)
+      for (const v of [t.sizePx, t.fluidMinPx, t.fluidMaxPx])
+        if (typeof v === "number")
+          expect(onOrder(v), `typography ${t.name} has ${v}px`).toBe(true);
+  });
+
+  it("puts the content widths and chrome lengths in 7s", () => {
+    for (const [name, v] of [...CONTAINERS.map(([n, w]) => [n, w] as const), ...CHROME.filter(([, v]) => v.endsWith("rem") && !v.startsWith("-"))]) {
+      const px = parseFloat(v) * 16;
+      expect(px % 7, `${name} is ${px}px, page layout`).toBe(0);
+    }
+  });
+
+  it("puts every shadow offset and blur on the Order", () => {
+    for (const [name, v] of SHADOW)
+      for (const m of v.matchAll(/(\d+(?:\.\d+)?)px/g))
+        expect(Number(m[1]) === 1 || onOrder(Number(m[1])), `--elevation-${name} has ${m[1]}px`).toBe(true); // 1px: the hairline exception
+  });
+
+  it("puts every px length in the component tokens on the Order", () => {
+    const walk = (o: unknown, path: string) => {
+      if (typeof o === "string")
+        for (const m of o.matchAll(/(\d+(?:\.\d+)?)px/g))
+          expect(Number(m[1]) === 1 || onOrder(Number(m[1])), `${path} has ${m[1]}px`).toBe(true);
+      else if (o && typeof o === "object")
+        for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
+    };
+    walk(componentTokens, "componentTokens");
   });
 });

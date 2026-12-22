@@ -60,7 +60,7 @@ There are three groups of seven, and each colour works in both themes.
 - `sans` is **Noto Sans**, for all body text and UI. It was chosen for its coverage of African languages and diacritics.
 - `serif` is **Noto Serif**, for page titles, heroes and display.
 - `mono` is **JetBrains Mono**, for code, terminal output, and status labels in uppercase.
-- The scale is given as phone / desktop, in px. Serif, with tight negative tracking: `display` 40 / 48, `display-small` 34 / 40, `h1` 34 / 32, `h2` 28 / 24, `h3` 22 / 20. Sans semibold: `h4` 20 / 18, `h5` 17, `h6` 17.
+- The scale is given as phone / desktop, in px. Serif, with tight negative tracking: `display` 42 / 48, `display-small` 35 / 41, `h1` 35 / 33, `h2` 28 / 24, `h3` 23 / 21. Sans semibold: `h4` 21 / 18, `h5` 17, `h6` 17.
 - Body sizes: `body-large` 18 / 17, `body` 17 / 15, `body-small` 14, `caption` 14 (+0.02em) and `code` 14 (tabular nums). **Nothing readable is smaller than 14px**, and body text has a line height of at least 1.5.
 - "Desktop" means a mouse or trackpad on a window at least 64rem wide. Everything else takes the phone sizes, except that the two display sizes already take the desktop value on a tablet.
 - Weights: 400 for body text, 500 (`label`) for nav, form labels, table headers and buttons, 600 for headings, and 700 for display.
@@ -73,7 +73,7 @@ There are three groups of seven, and each colour works in both themes.
 
 ### Spacing and density
 
-- **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The spacing scale, corner radii, page margins and control heights already follow it; some type sizes, page widths and shadows are still moving to it, so use those tokens as given.
+- **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. A few parts inside components, such as the switch track, are still moving to it, so use the component as given.
 - **Page margins:** `space-page-x` (17px) on a phone, `space-page-x-wide` (28px) on a tablet, `space-page-x-lg` (35px) on a desktop and `space-page-x-xl` (42px) on a wide desktop. Leave `space-section` (49px) between sections.
 - **Cards** pad with `space-lg` (24px), or `space-base` (17px) when compact. Leave `space-card-gap` (14px) between cards. Dialogs, sheets and panels pad with `space-container` (28px).
 - **Controls:** buttons pad with `space-control-x` (17px). Leave `space-control-between` (9px) between neighbouring controls and `space-label-gap` (7px) from a label to its field.
