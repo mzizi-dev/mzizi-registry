@@ -2,10 +2,14 @@ import { existsSync, readdirSync, readFileSync } from "fs"
 import { join } from "path"
 import { describe, expect, it } from "vitest"
 import { CONTRAST_FLAGS, buildTokens } from "../scripts/generate-design-system"
+import { brandMeta } from "../lib/tokens/brand.source"
 import { heritageColors, minerals } from "../lib/tokens/palette.source"
 
 const ROOT = process.cwd()
-const tokens = buildTokens(readFileSync(join(ROOT, "styles/globals.css"), "utf8"))
+const tokens = buildTokens(
+  readFileSync(join(ROOT, "styles/globals.css"), "utf8"),
+  readFileSync(join(ROOT, "components/registry/n1-tokens/mzizi-tokens-globals.css"), "utf8"),
+)
 const byName = new Map(tokens.color.tokens.map((t) => [t.name, t.value]))
 
 function luminance(hex: string): number {
@@ -67,6 +71,30 @@ describe("design-system/tokens.json", () => {
     }
   })
 
+  it("gives control heights as the button spec draws them on touch", () => {
+    const button = brandMeta.componentSpecs.find((s) => s.name === "button")!.heights as Record<string, number>
+    const size = new Map(tokens.size.tokens.map((t) => [t.name, t.value]))
+    for (const [name, key] of [["size-control", "default"], ["size-control-sm", "sm"], ["size-control-lg", "lg"], ["size-control-xl", "xl"]])
+      expect(size.get(name), name).toBe(`${button[key]}px`)
+  })
+
+  it("uses each token name once outside the type styles", () => {
+    const names = [tokens.color, tokens.spacing, tokens.radius, tokens.size, tokens.shadow, tokens.aspect].flatMap((f) =>
+      f.tokens.map((t) => t.name),
+    )
+    expect(names.length).toBe(new Set(names).size)
+  })
+
+  it("draws the renditions at the shipped control heights, touch and desktop", () => {
+    const css = readFileSync(join(ROOT, "design-system/components/bundle.css"), "utf8")
+    for (const [variable, token] of [["control", "size-control"], ["control-sm", "size-control-sm"], ["control-lg", "size-control-lg"], ["field", "size-field"]]) {
+      const usage = tokens.size.tokens.find((t) => t.name === token)!.usage
+      const [, touch, desktop] = /(\d+)px on touch, (\d+)px on a desktop/.exec(usage)!
+      expect(css).toContain(`--mz-${variable}: var(--${token}, ${touch}px);`)
+      expect(css.split(`--mz-${variable}: ${desktop}px;`).length - 1, `${variable} desktop`).toBe(2)
+    }
+  })
+
   it("ties every component rendition to a registry source file that exists", () => {
     const dir = join(ROOT, "design-system/components")
     for (const comp of readdirSync(dir, { withFileTypes: true })) {
@@ -80,7 +108,7 @@ describe("design-system/tokens.json", () => {
 
   it("keeps the design-system index's title and mzizi mark records", () => {
     const index = JSON.parse(readFileSync(join(ROOT, "design-system/design-system.json"), "utf8"))
-    expect(index.title).toBe("mzizi")
+    expect(index.title).toBe("Mzizi")
     expect(index.createdOnFiles ?? index.convertedFrom).toBeDefined()
     expect(Object.keys(index.assetGroups.Logos.files)).toContain("mzizi-mark-light.svg")
   })
