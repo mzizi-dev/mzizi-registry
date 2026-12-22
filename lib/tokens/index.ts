@@ -99,22 +99,22 @@ export const primitives = {
   // ─── SPACING SCALE (canonical) ───────────────
   spacing: {
     "0": { value: "0px" },
-    xs: { value: "4px", description: "Tight gaps, icon padding" },
-    sm: { value: "8px", description: "Compact spacing, inline gaps" },
+    xs: { value: "5px", description: "Tight gaps, icon padding" },
+    sm: { value: "9px", description: "Compact spacing, inline gaps" },
     md: { value: "12px", description: "Default component padding" },
-    base: { value: "16px", description: "Standard spacing" },
+    base: { value: "17px", description: "Standard spacing" },
     lg: { value: "24px", description: "Section padding, card gaps" },
-    xl: { value: "32px", description: "Page margins, large gaps" },
-    "2xl": { value: "48px", description: "Section margins" },
-    "3xl": { value: "64px", description: "Page section spacing" },
+    xl: { value: "35px", description: "Page margins, large gaps" },
+    "2xl": { value: "49px", description: "Section margins" },
+    "3xl": { value: "70px", description: "Page section spacing" },
   },
 
   // ─── BORDER RADIUS (canonical) ──────────────
-  // Base unit: 7px (--radius-unit). Ecosystem numbers: 4, 7, 12, 14, 17.
+  // Base unit: 7px (--radius-unit). Ecosystem numbers: 5, 7, 12, 14, 17, all on the Bundu Order.
   // Buttons are ALWAYS pill (rounded-full, 9999px).
   radius: {
     none: { value: "0px" },
-    xs: { value: "4px", description: "Unit less 3. The smallest marks: legend swatches, kbd keys, inline tags" },
+    xs: { value: "5px", description: "5px, a prime (owner 2026-12-22; was 4). The smallest marks: legend swatches, kbd keys, inline tags" },
     sm: { value: "7px", description: "Subtle rounding, checkboxes, small elements" },
     md: { value: "12px", description: "Cards, inputs, containers" },
     lg: { value: "14px", description: "Default radius, medium containers" },
@@ -783,11 +783,11 @@ export const componentTokens = {
   bottomNav: { height: "80px", fabSize: "52px", fabRise: "24px" },
   sidebar: { width: "256px", collapsedWidth: "64px" },
   avatar: { sm: "32px", md: "40px", lg: "64px", xl: "80px", xxl: "120px" },
-  badge: { height: "24px", padding: "0 8px", fontSize: "14px" },
+  badge: { height: "24px", padding: "0 9px", fontSize: "14px" },
   input: { height: "49px" },
   button: { height: "49px", heightSm: "49px", heightLg: "56px" },
-  card: { padding: "16px", gap: "14px" },
-  page: { maxWidth: "1280px", margin: "20px" },
+  card: { padding: "21px", gap: "14px" },
+  page: { maxWidth: "1280px", margin: "17px" },
   focusRing: { width: "2px", offset: "2px", color: "var(--ring)" },
   // GLOBAL CSS RULE (add to globals.css):
   // :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

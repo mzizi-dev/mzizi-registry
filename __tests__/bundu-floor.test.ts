@@ -137,13 +137,13 @@ describe("BUNDU_FLOOR: the one definition", () => {
         String(spec.name),
       ).toBe(BUNDU_FLOOR.hitAreaPx);
   });
-  it("leaves the radius order exactly as it was: 4/7/12/14/17 and a pill", () => {
+  it("keeps the radius order 5/7/12/14/17 and a pill (5 since 2026-12-22, owner; was 4)", () => {
     const px = Object.entries(brandMeta.radii)
       .map(([, v]) => parseFloat(v as string))
       .filter((n) => n < 1000)
       .sort((x, y) => x - y);
     expect([...new Set(px)]).toEqual(
-      expect.arrayContaining([4, 7, 12, 14, 17]),
+      expect.arrayContaining([5, 7, 12, 14, 17]),
     );
     expect(brandMeta.radii.full).toBeDefined();
   });

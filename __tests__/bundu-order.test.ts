@@ -1,0 +1,85 @@
+/**
+ * The Bundu Order's number rule (owner, 2026-11-19; restated 2026-12-22: "The Bundu order and mzizi need to align",
+ * "all of mzizi needs to adopt it"): every Mzizi spacing or size value is a multiple of 3, a multiple of 7 or a prime,
+ * and page layout uses multiples of 7. `lib/tokens/roles.source.ts` (THE NUMBER RULE) is the record.
+ *
+ * This holds the token sources: the spacing ladder (canon and the CSS renderer, which must agree), the radii, every
+ * size role and its desktop step, and the page-margin scale 17 / 28 / 35 / 42. Component class names (Tailwind's
+ * 4px steps) are not covered yet; that is the next stage (mzizi-registry#829).
+ */
+import { describe, expect, it } from "vitest";
+import { brandMeta, spacing } from "../lib/tokens/brand.source";
+import { DESKTOP_SIZES, ROLES } from "../lib/tokens/roles.source";
+import { SPACING } from "../scripts/render-globals-css";
+
+const isPrime = (n: number) => {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+};
+/** On the Bundu Order: 0, a multiple of 3, a multiple of 7, or a prime. */
+/** A size role's default in px, when it has one. */
+const pxOf = (d: unknown) =>
+  d && typeof d === "object" && "px" in d && typeof (d as { px: unknown }).px === "number"
+    ? (d as { px: number }).px
+    : undefined;
+const onOrder = (n: number) =>
+  n === 0 || n % 3 === 0 || n % 7 === 0 || isPrime(n);
+
+describe("the Bundu Order", () => {
+  it("knows its own numbers", () => {
+    expect([2, 5, 9, 11, 17, 21, 35, 45].every(onOrder)).toBe(true);
+    expect([4, 8, 10, 16, 20, 32, 40, 64, 80, 128].some(onOrder)).toBe(false);
+  });
+
+  it("puts every rung of the spacing ladder on the Order, page rungs in 7s", () => {
+    for (const [name, rem, px] of SPACING) {
+      expect(onOrder(px), `--space-${name} is ${px}px`).toBe(true);
+      expect(parseFloat(rem) * 16, `--space-${name} rem`).toBe(px);
+    }
+    // xl and up are page layout ("Page margins", "Section margins", hero spacing): multiples of 7.
+    const page = SPACING.slice(SPACING.findIndex(([n]) => n === "xl"));
+    for (const [name, , px] of page)
+      expect(px % 7, `--space-${name} is ${px}px, page layout`).toBe(0);
+  });
+
+  it("keeps the ladder rising, and canon and the CSS renderer on one ladder", () => {
+    const px = SPACING.map(([, , p]) => p);
+    expect([...px].sort((a, b) => a - b)).toEqual(px);
+    expect(new Set(px).size).toBe(px.length);
+    expect(spacing.map((s) => [s.name, s.px])).toEqual(
+      SPACING.map(([n, , p]) => [n, p]),
+    );
+  });
+
+  it("puts every radius on the Order (5/7/12/14/17 and a pill)", () => {
+    for (const [name, v] of Object.entries(brandMeta.radii)) {
+      if (typeof v !== "string" || !v.endsWith("px")) continue;
+      const px = parseFloat(v);
+      if (px >= 1000) continue; // the pill
+      expect(onOrder(px), `radius ${name} is ${px}px`).toBe(true);
+    }
+  });
+
+  it("puts every size role, and its desktop step, on the Order", () => {
+    for (const r of ROLES) {
+      const px = pxOf(r.default);
+      if (r.kind !== "size" || px === undefined) continue;
+      expect(onOrder(px), `${r.name} is ${px}px`).toBe(true);
+    }
+    for (const [name, px] of Object.entries(DESKTOP_SIZES))
+      expect(onOrder(px), `${name} on a desktop is ${px}px`).toBe(true);
+  });
+
+  it("has one page-margin scale, 17 / 28 / 35 / 42", () => {
+    const px = (n: string) => pxOf(ROLES.find((r) => r.name === n)?.default);
+    expect(
+      [
+        "spacing-page-x",
+        "spacing-page-x-wide",
+        "spacing-page-x-lg",
+        "spacing-page-x-xl",
+      ].map(px),
+    ).toEqual([17, 28, 35, 42]);
+  });
+});

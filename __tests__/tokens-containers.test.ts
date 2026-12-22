@@ -58,32 +58,35 @@ describe("mzizi-tokens-globals.css containers", () => {
     expect(CONTAINER_UTILITIES.map(([n]) => n)).toEqual(["container-custom", "container-narrow", "container-prose"])
   })
 
-  it("renders @bundu/ui 0.5.0's boxes on the spacing ladder", async () => {
+  it("renders the boxes on the page-margin scale, 17 / 28 / 35 / 42 (owner 2026-12-22)", async () => {
     const out = await build(["container-custom", "container-narrow", "container-prose"])
 
     const custom = rule(out, "container-custom")
     expect(custom).toMatch(/max-width: var\(--container-wide\);/)
     expect(custom).toMatch(/margin-inline: auto;/)
-    expect(custom).toMatch(/^\s*padding-inline: var\(--space-lg\);/m)
-    expect(custom).toMatch(/@media \(width >= 40rem\) \{\s*padding-inline: var\(--space-xl\);/)
-    expect(custom).toMatch(/@media \(width >= 64rem\) \{\s*padding-inline: var\(--space-xl-plus\);/)
+    expect(custom).toMatch(/^\s*padding-inline: var\(--space-page-x\);/m)
+    expect(custom).toMatch(/@media \(width >= 40rem\) \{\s*padding-inline: var\(--space-page-x-wide\);/)
+    expect(custom).toMatch(/@media \(width >= 64rem\) \{\s*padding-inline: var\(--space-page-x-lg\);/)
+    expect(custom).toMatch(/@media \(width >= 80rem\) \{\s*padding-inline: var\(--space-page-x-xl\);/)
 
     for (const [name, width] of [["container-narrow", "narrow"], ["container-prose", "prose"]] as const) {
       const body = rule(out, name)
       expect(body, name).toContain(`max-width: var(--container-${width});`)
       expect(body, name).toMatch(/margin-inline: auto;/)
-      expect(body, name).toMatch(/^\s*padding-inline: var\(--space-lg\);/m)
-      expect(body, name).toMatch(/@media \(width >= 40rem\) \{\s*padding-inline: var\(--space-xl\);/)
-      expect(body, name).not.toMatch(/64rem/)
+      expect(body, name).toMatch(/^\s*padding-inline: var\(--space-page-x\);/m)
+      expect(body, name).toMatch(/@media \(width >= 40rem\) \{\s*padding-inline: var\(--space-page-x-wide\);/)
+      expect(body, name).toMatch(/@media \(width >= 64rem\) \{\s*padding-inline: var\(--space-page-x-lg\);/)
+      expect(body, name).not.toMatch(/80rem/)
     }
 
-    // The values the utilities read resolve to the widths @bundu/ui renders.
+    // The values the utilities read: the widths, and the four page margins.
     expect(out).toMatch(/--container-wide: 80rem;/)
     expect(out).toMatch(/--container-narrow: 42rem;/)
     expect(out).toMatch(/--container-prose: 48rem;/)
-    expect(out).toMatch(/--space-lg: 1\.5rem;/)
-    expect(out).toMatch(/--space-xl: 2rem;/)
-    expect(out).toMatch(/--space-xl-plus: 2\.5rem;/)
+    expect(out).toMatch(/--space-page-x: 1\.0625rem;/)
+    expect(out).toMatch(/--space-page-x-wide: 1\.75rem;/)
+    expect(out).toMatch(/--space-page-x-lg: 2\.1875rem;/)
+    expect(out).toMatch(/--space-page-x-xl: 2\.625rem;/)
   })
 
   it("adds max-w-narrow / max-w-wide and leaves Tailwind's max-w-prose at 65ch", async () => {

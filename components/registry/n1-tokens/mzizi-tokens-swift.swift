@@ -61,16 +61,16 @@ public extension Color {
 }
 
 public struct MziziSpacing {
-    public static let xs: CGFloat = 4
-    public static let sm: CGFloat = 8
+    public static let xs: CGFloat = 5
+    public static let sm: CGFloat = 9
     public static let md: CGFloat = 12
-    public static let base: CGFloat = 16
+    public static let base: CGFloat = 17
     public static let lg: CGFloat = 24
-    public static let xl: CGFloat = 32
+    public static let xl: CGFloat = 35
 }
 
 public struct MziziRadius {
-    public static let xs: CGFloat = 4
+    public static let xs: CGFloat = 5
     public static let sm: CGFloat = 7
     public static let md: CGFloat = 12
     public static let lg: CGFloat = 14
@@ -433,6 +433,8 @@ public struct MziziRoles {
     public static let spacingGapFloor: CGFloat = 7
     public static let spacingPageX: CGFloat = 17
     public static let spacingPageXWide: CGFloat = 28
+    public static let spacingPageXLg: CGFloat = 35
+    public static let spacingPageXXl: CGFloat = 42
     public static let spacingPageXWideDense: CGFloat = 21
     public static let spacingSection: CGFloat = 49
     public static let spacingSectionDense: CGFloat = 28

@@ -212,26 +212,26 @@ impl Palette {
 pub struct Spacing;
 
 impl Spacing {
-    /// 4px.
-    pub const XS: u32 = 4;
-    /// 8px.
-    pub const SM: u32 = 8;
+    /// 5px.
+    pub const XS: u32 = 5;
+    /// 9px.
+    pub const SM: u32 = 9;
     /// 12px.
     pub const MD: u32 = 12;
-    /// 16px.
-    pub const BASE: u32 = 16;
+    /// 17px.
+    pub const BASE: u32 = 17;
     /// 24px.
     pub const LG: u32 = 24;
-    /// 32px.
-    pub const XL: u32 = 32;
+    /// 35px.
+    pub const XL: u32 = 35;
 }
 
 /// Radius scale, in pixels. Every value derives from the 7px unit.
 pub struct Radius;
 
 impl Radius {
-    /// 4px.
-    pub const XS: u32 = 4;
+    /// 5px.
+    pub const XS: u32 = 5;
     /// 7px.
     pub const SM: u32 = 7;
     /// 12px.
@@ -1411,6 +1411,10 @@ impl Roles {
     pub const SPACING_PAGE_X: u32 = 17;
     /// 28px. Layer: Layout (page edge, medium and expanded). Default 28px (7 x 4); reference: M3 medium and expanded 24. The default-density floor. Owner 2026-11-19.
     pub const SPACING_PAGE_X_WIDE: u32 = 28;
+    /// 35px. Layer: Layout (page edge, desktop, from 64rem). 35px (7 x 5), on the Bundu Order. One step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22: "Use from 17-42 all option are variables").
+    pub const SPACING_PAGE_X_LG: u32 = 35;
+    /// 42px. Layer: Layout (page edge, wide desktop, from 80rem). 42px (7 x 6), on the Bundu Order. The widest step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22).
+    pub const SPACING_PAGE_X_XL: u32 = 42;
     /// 21px. Layer: Layout (page edge, medium and expanded). Dense 21px (7 x 3); reference: 16 to 24. The absolute floor: nothing goes below it. Owner 2026-11-19.
     pub const SPACING_PAGE_X_WIDE_DENSE: u32 = 21;
     /// 49px. Layer: Layout (gap between sections). Default 49px (7 x 7); reference: 48. The default-density floor. Owner 2026-11-19.

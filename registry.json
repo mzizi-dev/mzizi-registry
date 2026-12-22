@@ -17037,7 +17037,7 @@
           "radius-sm": "var(--radius-unit)",
           "radius-unit": "7px",
           "radius-xl": "calc(var(--radius-unit) + 10px)",
-          "radius-xs": "calc(var(--radius-unit) - 3px)"
+          "radius-xs": "calc(var(--radius-unit) - 2px)"
         }
       },
       "dependencies": [],
