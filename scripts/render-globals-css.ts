@@ -311,12 +311,12 @@ export const SPACING = [
 export const TYPE = [
   // Phone / coarse pointer: Apple HIG Typography, iOS/iPadOS "Large (default)" text styles
   // (developer.apple.com/design/human-interface-guidelines/typography, read 2026-11-01).
-  ["display", "2.5rem", 40, "1.1", 700, "serif"],
-  ["display-sm", "2.125rem", 34, "1.1", 700, "serif"],
-  ["h1", "2.125rem", 34, "1.15", 700, "serif"], // Large Title (leading comes from --lh-*)
+  ["display", "2.625rem", 42, "1.1", 700, "serif"], // 40 -> 42 (Bundu Order, 2026-12-22)
+  ["display-sm", "2.1875rem", 35, "1.1", 700, "serif"], // 34 -> 35 (Bundu Order)
+  ["h1", "2.1875rem", 35, "1.15", 700, "serif"], // Large Title 34 -> 35 (Bundu Order) (leading comes from --lh-*)
   ["h2", "1.75rem", 28, "1.2", 600, "serif"], // Title 1 (leading comes from --lh-*)
-  ["h3", "1.375rem", 22, "1.25", 600, "serif"], // Title 2 (leading comes from --lh-*)
-  ["h4", "1.25rem", 20, "1.3", 600, "sans"], // Title 3 (leading comes from --lh-*)
+  ["h3", "1.4375rem", 23, "1.25", 600, "serif"], // Title 2 22 -> 23 (Bundu Order) (leading comes from --lh-*)
+  ["h4", "1.3125rem", 21, "1.3", 600, "sans"], // Title 3 20 -> 21 (Bundu Order) (leading comes from --lh-*)
   ["h5", "1.0625rem", 17, "1.4", 600, "sans"], // Headline (leading comes from --lh-*)
   ["h6", "1.0625rem", 17, "1.4", 600, "sans"], // Callout 16 raised to the Bundu body floor, 17 (leading comes from --lh-*)
   ["body-lg", "1.125rem", 18, "1.6", 400, "sans"], // no Apple style between Body 17 and Title 3 20; unchanged
@@ -337,14 +337,14 @@ export const TYPE = [
 export const TYPE_STEPS = {
   tablet: {
     display: ["3rem", 48],
-    "display-sm": ["2.5rem", 40],
+    "display-sm": ["2.5625rem", 41],
   },
   desktop: {
     display: ["3rem", 48],
-    "display-sm": ["2.5rem", 40],
-    h1: ["2rem", 32],
+    "display-sm": ["2.5625rem", 41],
+    h1: ["2.0625rem", 33],
     h2: ["1.5rem", 24],
-    h3: ["1.25rem", 20],
+    h3: ["1.3125rem", 21],
     h4: ["1.125rem", 18],
     "body-lg": ["1.0625rem", 17],
     body: ["0.9375rem", 15],
@@ -381,11 +381,11 @@ export const SHADOW = [
   ["none", "none"],
   ["xs", "0 1px 2px rgba(20, 20, 19, 0.04)"],
   ["sm", "0 1px 2px rgba(0, 0, 0, 0.15)"],
-  ["md", "0 4px 12px rgba(0, 0, 0, 0.2)"],
-  ["lg", "0 8px 24px rgba(0, 0, 0, 0.25)"],
-  ["xl", "0 20px 60px rgba(0, 0, 0, 0.4)"],
-  ["inner", "inset 0 2px 4px rgba(20, 20, 19, 0.06)"],
-  ["focus-ring", "0 0 0 2px var(--background), 0 0 0 4px var(--ring)"],
+  ["md", "0 5px 12px rgba(0, 0, 0, 0.2)"],
+  ["lg", "0 9px 24px rgba(0, 0, 0, 0.25)"],
+  ["xl", "0 21px 60px rgba(0, 0, 0, 0.4)"],
+  ["inner", "inset 0 2px 5px rgba(20, 20, 19, 0.06)"],
+  ["focus-ring", "0 0 0 2px var(--background), 0 0 0 5px var(--ring)"],
 ] as const;
 
 /** Motion — four durations, four easings, three staggers. Dual-named. */
@@ -428,9 +428,9 @@ export const CHROME = [
   ["border-width-strong", "2px"],
   ["ring-width", "3px"],
   ["ring-offset", "3px"],
-  ["measure", "52rem"],
-  ["column-min", "16rem"],
-  ["label-column", "9rem"],
+  ["measure", "52.0625rem"], // 833px, 7 x 119 (Bundu Order, 2026-12-22; was 832)
+  ["column-min", "16.1875rem"], // 259px, 7 x 37 (was 256)
+  ["label-column", "9.1875rem"], // 147px, 7 x 21 (was 144)
   ["tracking-eyebrow", "0.14em"],
   ["offscreen", "-100vh"],
 ] as const;
@@ -458,10 +458,10 @@ export const CONTAINERS = [
   ["narrow", "42rem", "672px — the editorial column (.container-narrow)"],
   [
     "prose",
-    "48rem",
-    "768px — the reading column (.container-prose); max-w-prose stays 65ch",
+    "48.125rem",
+    "770px, 7 x 110 (Bundu Order; was 768) — the reading column (.container-prose); max-w-prose stays 65ch",
   ],
-  ["wide", "80rem", "1280px — the wide grid column (.container-custom)"],
+  ["wide", "80.0625rem", "1281px, 7 x 183 (Bundu Order; was 1280) — the wide grid column (.container-custom)"],
 ] as const;
 
 /**

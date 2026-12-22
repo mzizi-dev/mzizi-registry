@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Bundu Order stage two: type sizes, content widths, shadows and component tokens (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "Cover everything" and "The order should be moved and mzizi updated that happens now". Every size is rounded up to a multiple of 3, a multiple of 7 or a prime, page layout to a multiple of 7. `__tests__/bundu-order.test.ts` now holds all of these. **Visible:** headings 1px larger at most steps, reading and wide columns 1 to 3px wider, shadows 1px deeper; body text and captions do not move.
+
+- **Type (`--fs-*`, `/v1/brand` typography):** touch display 40 → 42, display-sm 34 → 35, h1 34 → 35, h3 22 → 23, h4 20 → 21; tablet and desktop display-sm 40 → 41; desktop h1 32 → 33, h3 20 → 21. `/v1/brand`: Display fluid minimum 40 → 42, H1 fluid minimum 32 → 33, H5 20 → 21. Body 17 / 15, captions 14 and the legacy opt-out are unchanged.
+- **Widths, in 7s:** `--container-wide` 1280 → 1281px (80.0625rem), `--container-prose` 768 → 770px (48.125rem), `--measure` 832 → 833px, `--column-min` 256 → 259px, `--label-column` 144 → 147px. `--container-narrow` 672px was already in 7s. Breakpoints are not changed.
+- **Shadows (`--elevation-*`):** md offset 4 → 5, lg 8 → 9, xl 20 → 21, inner blur 4 → 5, focus ring 4 → 5. 1px offsets stay (the hairline exception).
+- **Component tokens (`componentTokens`):** sidebar 256 / 64 → 259 / 70, avatars 32 / 40 / 64 / 80 → 33 / 41 / 66 / 81, bottom nav 80 → 84, FAB 52 → 53, page max width 1280 → 1281, mineral strip 4 → 5px.
+
 ### Changed — control size set 42 / 45 / 49 / 56 on touch: extra-large 56px added, desktop large 41 → 42px (2026-12-22, #838)
 
 Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.

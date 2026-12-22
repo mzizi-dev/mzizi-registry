@@ -780,14 +780,14 @@ export const brandIndustryCategories: Record<string, Record<string, IndustryCate
 
 export const componentTokens = {
   header: { height: "56px", zIndex: "50" },
-  bottomNav: { height: "80px", fabSize: "52px", fabRise: "24px" },
-  sidebar: { width: "256px", collapsedWidth: "64px" },
-  avatar: { sm: "32px", md: "40px", lg: "64px", xl: "80px", xxl: "120px" },
+  bottomNav: { height: "84px", fabSize: "53px", fabRise: "24px" },
+  sidebar: { width: "259px", collapsedWidth: "70px" },
+  avatar: { sm: "33px", md: "41px", lg: "66px", xl: "81px", xxl: "120px" },
   badge: { height: "24px", padding: "0 9px", fontSize: "14px" },
   input: { height: "45px" },
   button: { height: "42px", heightSm: "42px", heightLg: "49px", heightXl: "56px" },
   card: { padding: "21px", gap: "14px" },
-  page: { maxWidth: "1280px", margin: "17px" },
+  page: { maxWidth: "1281px", margin: "17px" },
   focusRing: { width: "2px", offset: "2px", color: "var(--ring)" },
   // GLOBAL CSS RULE (add to globals.css):
   // :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
@@ -795,7 +795,7 @@ export const componentTokens = {
   // input:focus-visible, select:focus-visible, textarea:focus-visible {
   //   outline: 2px solid var(--ring); outline-offset: 2px;
   // }
-  mineralStrip: { width: "4px", position: "left", direction: "vertical" },
+  mineralStrip: { width: "5px", position: "left", direction: "vertical" },
   listingImage: {
     aspectRatio: "1/1",
     description: "Always square — events, products, articles, places",

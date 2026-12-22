@@ -321,12 +321,12 @@
   --font-family-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
   --font-family-serif: "Noto Serif", ui-serif, Georgia, serif;
   --font-family-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --fs-display: 2.5rem;
-  --fs-display-sm: 2.125rem;
-  --fs-h1: 2.125rem;
+  --fs-display: 2.625rem;
+  --fs-display-sm: 2.1875rem;
+  --fs-h1: 2.1875rem;
   --fs-h2: 1.75rem;
-  --fs-h3: 1.375rem;
-  --fs-h4: 1.25rem;
+  --fs-h3: 1.4375rem;
+  --fs-h4: 1.3125rem;
   --fs-h5: 1.0625rem;
   --fs-h6: 1.0625rem;
   --fs-body-lg: 1.125rem;
@@ -379,11 +379,11 @@
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
   --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
-  --elevation-md: 0 4px 12px rgba(0, 0, 0, 0.2);
-  --elevation-lg: 0 8px 24px rgba(0, 0, 0, 0.25);
-  --elevation-xl: 0 20px 60px rgba(0, 0, 0, 0.4);
-  --elevation-inner: inset 0 2px 4px rgba(20, 20, 19, 0.06);
-  --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  --elevation-md: 0 5px 12px rgba(0, 0, 0, 0.2);
+  --elevation-lg: 0 9px 24px rgba(0, 0, 0, 0.25);
+  --elevation-xl: 0 21px 60px rgba(0, 0, 0, 0.4);
+  --elevation-inner: inset 0 2px 5px rgba(20, 20, 19, 0.06);
+  --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
   --touch-target-lg: 45px;
   --touch-target: 45px;
   --touch-target-sm: 41px;
@@ -451,9 +451,9 @@
   --border-width-strong: 2px;
   --ring-width: 3px;
   --ring-offset: 3px;
-  --measure: 52rem;
-  --column-min: 16rem;
-  --label-column: 9rem;
+  --measure: 52.0625rem;
+  --column-min: 16.1875rem;
+  --label-column: 9.1875rem;
   --tracking-eyebrow: 0.14em;
   --offscreen: -100vh;
 }
@@ -1014,7 +1014,7 @@
 @media (min-width: 48rem) {
   :root {
     --fs-display: 3rem;
-    --fs-display-sm: 2.5rem;
+    --fs-display-sm: 2.5625rem;
   }
 }
 @media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
@@ -1036,10 +1036,10 @@
     --size-field: 2.25rem;
     --size-field-sm: 2.0625rem;
     --fs-display: 3rem;
-    --fs-display-sm: 2.5rem;
-    --fs-h1: 2rem;
+    --fs-display-sm: 2.5625rem;
+    --fs-h1: 2.0625rem;
     --fs-h2: 1.5rem;
-    --fs-h3: 1.25rem;
+    --fs-h3: 1.3125rem;
     --fs-h4: 1.125rem;
     --fs-body-lg: 1.0625rem;
     --fs-body: 0.9375rem;
