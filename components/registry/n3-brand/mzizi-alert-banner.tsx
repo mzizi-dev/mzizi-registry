@@ -64,9 +64,8 @@ export function MziziWeatherAlert({
       data-slot="mzizi-alert-banner"
       data-portal="https://mzizi.dev/components/mzizi-alert-banner"
       role="alert"
-      className={cn("space-y-2 rounded-[var(--radius-lg,14px)] border-l-[3px] p-4", className)}
+      className={cn("space-y-2 rounded-[var(--radius-lg,14px)] border border-border p-4", className)}
       style={{
-        borderLeftColor: config.mineral,
         backgroundColor: `color-mix(in srgb, ${config.bg} 8%, var(--card))`,
       }}
     >

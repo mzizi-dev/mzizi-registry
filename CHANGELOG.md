@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
+
+The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
+
+- **`mzizi-listing-card`** (`row` variant): no 4px mineral left border. The `mineralAccents` map is gone; the card keeps its `ring-1 ring-foreground/10` outline, the mineral shows in the category badge, and the row insets `px-3.5 py-3` (was `py-3 pr-4 pl-3`).
+- **`mzizi-place-card`** (`row` variant): no 4px left border and no inline `border-left-color` style. The icon tile keeps the mineral accent; the row insets `px-3.5 py-3`.
+- **`mzizi-alert-banner`** (`.tsx` and `.rs`, and the generated copy in `mzizi-brand`): the 3px mineral left border is a full 1px `border border-border`, and the inline `border-left-color` is gone. The tinted background, the coloured severity label and the details-button fill stay. The Rust contract test no longer allows a `border-left-color` inline style.
+- Not breaking: no prop, variant, slot or API field changed. Other components that still draw a side stripe are not changed here.
+
 ### Added — seven more icons of Mzizi's own (2026-12-22, #839)
 
 Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew

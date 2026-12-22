@@ -21,14 +21,6 @@ import { useMziziHarness } from "@/lib/harness"
    npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-listing-card
    ═══════════════════════════════════════════════════════════════ */
 
-const mineralAccents = {
-  cobalt: "border-l-[var(--color-cobalt)]",
-  tanzanite: "border-l-[var(--color-tanzanite)]",
-  malachite: "border-l-[var(--color-malachite)]",
-  gold: "border-l-[var(--color-gold)]",
-  terracotta: "border-l-[var(--color-terracotta)]",
-} as const
-
 const mineralBadgeBg = {
   cobalt: "bg-[var(--color-cobalt)]/15 text-cobalt-text",
   tanzanite: "bg-[var(--color-tanzanite)]/15 text-tanzanite-text",
@@ -42,7 +34,7 @@ const listingCardVariants = cva(
   {
     variants: {
       variant: {
-        row: "flex items-center gap-3 rounded-[var(--radius-card,14px)] border-l-4 py-3 pr-4 pl-3",
+        row: "flex items-center gap-3 rounded-[var(--radius-card,14px)] px-3.5 py-3",
         compact: "flex flex-col overflow-hidden rounded-[var(--radius-card,14px)]",
         hero: "relative flex flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] min-h-[201px] p-5",
       },
@@ -51,7 +43,7 @@ const listingCardVariants = cva(
   }
 )
 
-type Mineral = keyof typeof mineralAccents
+type Mineral = keyof typeof mineralBadgeBg
 
 interface MukokoListingMeta {
   icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>
@@ -290,7 +282,6 @@ function MziziListingCard({
 
   const classes = cn(
     listingCardVariants({ variant }),
-    isRow && mineralAccents[mineral],
     (href || onClick) && "cursor-pointer",
     className
   )
