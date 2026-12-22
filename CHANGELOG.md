@@ -14,8 +14,8 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.
 
-- **Added, `spacing-control-xl`** (`--size-control-xl`, `h-control-xl`, `componentSpecs.button.heights.xl`, `button.heightXl`): 56px on touch, 47px on a desktop (prime, on the Order, above the 42px large size). Floored at 45px like `control-lg`. A variable only; 49px (`control-lg`) stays the hero and call-to-action size.
-- **Changed, desktop `control-lg`:** 41 → 42px. The desktop set is 28 dense, 33 small, 36 standard, 42 large, 47 extra large.
+- **Added, `spacing-control-xl`** (`--size-control-xl`, `h-control-xl`, `componentSpecs.button.heights.xl`, `button.heightXl`): 56px on touch, 49px on a desktop: the touch hero size, so phone and desktop share numbers (changed from 47 before release, 2026-12-22). Floored at 45px like `control-lg`. A variable only; 49px (`control-lg`) stays the hero and call-to-action size.
+- **Changed, desktop `control-lg`:** 41 → 42px. The desktop set is 28 dense, 33 small, 36 standard, 42 large, 49 extra large.
 - The contract evaluators' role tables and the segmented control's small-segment density row follow.
 
 ### Changed — touch controls drawn at 42px, 49px only for hero buttons and calls to action, fields 45px (2026-12-22, #838)

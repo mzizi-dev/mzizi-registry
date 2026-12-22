@@ -1999,7 +1999,7 @@ export const ROLES: readonly Role[] = [
     kind: "size",
     required: true,
     description:
-      "Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 47px (prime) on a desktop. A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: \"42, 45, 49 and 56 these are the variables\").",
+      "Extra-large control height. componentSpecs.button.heights.xl. 56px on touch, 49px on a desktop (the touch hero size, so phone and desktop share numbers). A variable only: no component uses it by default, 49 (control-lg) stays the hero and call-to-action size (owner 2026-12-22: \"42, 45, 49 and 56 these are the variables\").",
     default: { px: spec("button").heights.xl },
     floor: true,
     block: "invariant",
@@ -2266,7 +2266,7 @@ export const DESKTOP_SIZES: Readonly<Record<string, number>> = {
   "spacing-control": 36,
   "spacing-control-sm": 33,
   "spacing-control-lg": 42,
-  "spacing-control-xl": 47,
+  "spacing-control-xl": 49,
   "spacing-control-icon": 36,
   "spacing-control-dense": 28,
   "spacing-field": 36,

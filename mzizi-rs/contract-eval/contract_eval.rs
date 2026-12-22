@@ -321,7 +321,7 @@ pub const ROLE_HEIGHTS: &[(&str, u32, u32)] = &[
     ("control", 42, 36),
     ("control-sm", 42, 33),
     ("control-lg", 49, 42),
-    ("control-xl", 56, 47),
+    ("control-xl", 56, 49),
     ("control-icon", 42, 36),
     ("control-dense", 33, 28),
     ("field", 45, 36),
