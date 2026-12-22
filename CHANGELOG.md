@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.26.0: wordmarks take an initial capital (2026-12-22, #832)
+
+Closes #832. `@nyuchi/mzizi-skills` 0.26.0 carries the owner's 2026-11-23 ruling into the agent instructions.
+
+- **Changed:** the dependency is `^0.26.0`; `lib/skills.generated.ts`, `plugin/skills/*` (`mzizi-design`, `mukoko-design`) and `plugin-dev/skills/digital-hygiene` follow. `mzizi-design` now says every wordmark takes an initial capital (Nyuchi, Mukoko, Shamwari, Bundu, Kweli), and `mukoko-design` says the wordmark is Mukoko while its lockup files stay byte for byte from mukoko-news. The plugin descriptions name 0.26.0.
+- **Changed, plugin versions:** `mzizi` 1.11.0 (was 1.10.0) and `mzizi-dev` 0.2.0 (was 0.1.0), so installed copies update. The plugins carry no token files: their components and tokens come live from the Mzizi MCP, which serves registry 4.51.0.
+- **Not changed:** the skills text itself (authored in mzizi-dev/agent-tools).
+
 ### Security — `parse5` 8.1.1 so Security Audit passes (2026-12-22)
 
 A `pnpm.overrides` entry holds `parse5` at `>=8.1.1`, clearing GHSA-wp8c-jm64-5g84 (high, denial of service). It comes in through `jsdom`, a test dependency; the patched release stays on major 8.
