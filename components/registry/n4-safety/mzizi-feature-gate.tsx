@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Zap } from "@/lib/icons"
 
 interface FeatureFlag {
   key: string
@@ -73,19 +74,7 @@ export function MziziFeatureGate({
       )}
     >
       <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--status-info,#3B82F6)]/15">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--status-info, #3B82F6)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-        </svg>
+        <Zap size={20} color="var(--status-info, #3B82F6)" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">Coming Soon</p>

@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Loader2, Shield } from "@/lib/icons"
 
 type ModerationStatus = "approved" | "pending" | "reviewing" | "flagged" | "rejected"
 
@@ -94,34 +95,9 @@ export function MziziModerationGate({
         style={{ backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)` }}
       >
         {status === "reviewing" || status === "pending" ? (
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={config.color}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="animate-spin"
-          >
-            <path d="M21 12a9 9 0 11-6.219-8.56" />
-          </svg>
+          <Loader2 className="animate-spin" size={24} color={config.color} />
         ) : (
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={config.color}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
+          <Shield size={24} color={config.color} />
         )}
       </div>
       <p className="text-sm font-semibold" style={{ color: config.color }}>

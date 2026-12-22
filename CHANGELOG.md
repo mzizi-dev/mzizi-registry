@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — icons drawn inside components now come from Mzizi's own set (2026-12-22, #839)
+
+Step 2 of #839. 34 components carried their own inline 24px icons, copied from other sets; they now draw Mzizi's.
+
+- **Changed:** the N4 gates, the N5 resilience banners, the page templates and the N7 shell import their icons from `@/lib/icons`, at the size and colour each had; lines are 1.75 wide. `native-select.astro` and `address-private-row.astro` read the paths from `site-icons`. The components declare `mzizi-icons`, so installing one brings its icons.
+- **Fixed:** five of the old drawings were cut off or incomplete: "sensitive content" in `mzizi-content-gate`, "revoked" in `mzizi-did-gate`, "sync error" and "offline" in `mzizi-sync-status`, and "offline" in `offline-banner`. The verified badge in `org-profile-page` had an unreadable tick.
+- **Added:** `__tests__/icons.test.tsx` fails if a component draws an icon by hand. Other companies' marks (X, LinkedIn, GitHub, Google) stay as they are.
+
 ### Changed — tokens on the Bundu Order: spacing ladder, smallest radius 5px, page margins 17 / 28 / 35 / 42 (#829)
 
 Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "all of mzizi needs to adopt it". The number rule in `lib/tokens/roles.source.ts` (every spacing or size value a multiple of 3, a multiple of 7 or a prime, page layout in 7s) now holds for the token sources, and `__tests__/bundu-order.test.ts` fails when one breaks it. Stage one of the Order audit; the components, type sizes, page widths and shadows follow in their own pull requests. **Visible:** spacing on every site that reads these tokens moves by 1 to 5px.

@@ -12,6 +12,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { BadgeCheck } from "@/lib/icons"
 // COMPOSITION: Uses MziziCoverHeader from @/components/brand/mzizi-cover-header
 // import { MziziCoverHeader } from "@/components/brand/mzizi-cover-header"
 
@@ -107,15 +108,12 @@ export function OrgProfilePage({
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold">{org?.name}</h1>
             {org?.verified && (
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="var(--status-warning, var(--color-gold, #FFD740))"
+              <BadgeCheck
+                size={18}
+                color="var(--status-warning, var(--color-gold, #FFD740))"
+                role="img"
                 aria-label="Verified"
-              >
-                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              />
             )}
           </div>
           {org?.category && <p className="text-sm text-muted-foreground">{org.category}</p>}
