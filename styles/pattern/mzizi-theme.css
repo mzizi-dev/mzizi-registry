@@ -35,8 +35,8 @@
   user-select: none;
 
   svg:not([class*="size-"]) {
-    width: 1rem;
-    height: 1rem;
+    width: 1.0625rem; /* 17px, size-4 on the Bundu Order */
+    height: 1.0625rem;
   }
   svg {
     flex-shrink: 0;
