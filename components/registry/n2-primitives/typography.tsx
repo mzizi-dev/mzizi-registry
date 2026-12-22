@@ -73,7 +73,7 @@ function TypographyInlineCode({ className, ...props }: React.ComponentProps<"cod
     <code
       data-slot="typography-inline-code"
       className={cn(
-        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+        "relative rounded bg-muted px-[0.3125rem] py-[0.3125rem] font-mono text-sm font-semibold",
         className
       )}
       {...props}

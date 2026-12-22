@@ -91,7 +91,7 @@ export function MziziHeader({
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {showBack ? (
           <button onClick={onBack} className="flex items-center p-0" aria-label="Go back">
-            <ChevronLeft className="size-[22px] text-muted-foreground" />
+            <ChevronLeft className="size-[23px] text-muted-foreground" />
           </button>
         ) : (
           <SidebarTrigger className="md:hidden" />

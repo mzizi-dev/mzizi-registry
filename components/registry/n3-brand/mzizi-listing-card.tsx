@@ -44,7 +44,7 @@ const listingCardVariants = cva(
       variant: {
         row: "flex items-center gap-3 rounded-[var(--radius-card,14px)] border-l-4 py-3 pr-4 pl-3",
         compact: "flex flex-col overflow-hidden rounded-[var(--radius-card,14px)]",
-        hero: "relative flex flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] min-h-[200px] p-5",
+        hero: "relative flex flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] min-h-[201px] p-5",
       },
     },
     defaultVariants: { variant: "row" },

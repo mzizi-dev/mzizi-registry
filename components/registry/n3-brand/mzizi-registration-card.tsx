@@ -149,7 +149,7 @@ function MziziRegistrationCard({
           <Ticket className="size-4" strokeWidth={2.2} />
         </span>
         <div className="min-w-0">
-          <div className="text-[16px] leading-none font-semibold text-foreground">{label}</div>
+          <div className="text-[17px] leading-none font-semibold text-foreground">{label}</div>
           {helper && <div className="mt-1 text-sm text-muted-foreground">{helper}</div>}
         </div>
       </div>
@@ -223,7 +223,7 @@ function MziziRegistrationCard({
           >
             <Minus className="size-4" aria-hidden />
           </button>
-          <span className="w-10 text-center text-[16px] font-semibold text-foreground tabular-nums">
+          <span className="w-10 text-center text-[17px] font-semibold text-foreground tabular-nums">
             {qty}
           </span>
           <button
@@ -243,7 +243,7 @@ function MziziRegistrationCard({
         type="button"
         onClick={() => onSubmit?.({ tierId: selected, quantity: qty })}
         disabled={disabled || loading || selected === null}
-        className="flex h-[52px] min-h-[48px] w-full items-center justify-center gap-2 rounded-full text-[16px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-50"
+        className="flex h-[53px] min-h-[48px] w-full items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-50"
         style={{
           backgroundColor: accent,
           color: "var(--brand-accent-foreground, var(--primary-foreground, #fff))",

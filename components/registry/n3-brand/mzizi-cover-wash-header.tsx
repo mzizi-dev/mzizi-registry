@@ -135,7 +135,7 @@ function MziziCoverWashHeader({
       className={cn("overflow-hidden rounded-[var(--radius-card,14px)] border", className)}
     >
       {/* Full-bleed cover with legibility scrim + overlaid content */}
-      <div className="relative min-h-[13rem] w-full">
+      <div className="relative min-h-[13.125rem] w-full">
         {coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -161,7 +161,7 @@ function MziziCoverWashHeader({
           aria-hidden
         />
 
-        <div className="relative flex min-h-[13rem] flex-col justify-end gap-3 p-4 sm:p-6">
+        <div className="relative flex min-h-[13.125rem] flex-col justify-end gap-3 p-4 sm:p-6">
           <div className="min-w-0">
             {kicker && (
               <div
