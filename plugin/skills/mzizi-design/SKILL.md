@@ -62,7 +62,7 @@ Do not "fix" them to seven to match the colour families.
 - **Registry entry:** `bundu` in `/v1/brand` `.ecosystem` (meaning _wilderness_, Shona) · **URL:** <https://bundu.org>
 - **Voice:** visionary, grounded, inclusive
 - **Role:** the ecosystem — the layer that holds the whole, the commons, governance, philosophy
-- **Wordmark:** `Mzizi`, capitalised, Noto Serif 600. (The other wordmarks stay lowercase.)
+- **Wordmark:** `Mzizi`, capitalised, Noto Serif 600. Every other wordmark takes an initial capital too (see the rules below).
 - **No standalone ecosystem-level logo mark is registered in the registry yet** — that's an open identity
   item. Until one exists, ecosystem-level materials use the wordmark in copper, optionally with
   Mukoko's Swarm mark (the `mukoko-design` skill) when the subject is the product family. Don't invent an ecosystem mark ad hoc.
@@ -149,8 +149,8 @@ when the feature or message genuinely embodies it.
 
 ### Rules for ecosystem-level work
 
-- **Wordmarks:** `Mzizi` is capitalised. Every other wordmark is lowercase: `nyuchi`, `mukoko`,
-  `shamwari`, `bundu` and every Mukoko app.
+- **Wordmarks:** every wordmark takes an initial capital: Mzizi, Nyuchi, Mukoko, Shamwari, Bundu,
+  Kweli and every Mukoko app (owner ruling, 2026-11-23). Code identifiers keep their own spelling.
 - **Copper accents** signal "this is the ecosystem speaking" (parent-level pages, governance,
   commons, manifesto-register material).
 - **Cross-brand layouts:** lead with the brand that owns the message; bring in the constellation
@@ -193,7 +193,7 @@ page: the artifact is republished from registry `main` after a merge that touche
 
 ### Rules that are non-negotiable
 
-- **Wordmarks** — `Mzizi` is capitalised. `mukoko`, `nyuchi`, `bundu`, `shamwari`, `bushtrade` are lowercase, always. (Product names such as Mukoko Events are written as names, not wordmarks.)
+- **Wordmarks** — every wordmark takes an initial capital: Mzizi, Mukoko, Nyuchi, Bundu, Shamwari, Kweli, and every Mukoko app's name as `/v1/brand` gives it (owner ruling, 2026-11-23). Never write them in lowercase (`nyuchi`) or in capitals (`NYUCHI`). A product name is written as the canon gives it, such as Mukoko Events or Nyuchi Events. Code identifiers (package names, repository names, domains, slugs) keep their own lowercase spelling.
 - **The palette is 21 families: seven Minerals + seven Heritage + the Experimental Seven.** Any interface that uses only the minerals is using a third of the system. Do not describe it as "the seven-colour palette".
 - **Seven African Minerals** (geological, the core palette). The custom properties are `--color-<mineral>`, `--color-<mineral>-container`, `--color-<mineral>-on-container` — those are the names the design system defines. (`--container-<mineral>` / `--on-container-<mineral>` appeared in earlier revisions of this skill and are defined nowhere upstream; `tokens-update.css` now ships them as aliases so existing work keeps rendering, but do not reach for them in new code.)
   - `cobalt` — primary blue, links, CTAs · digital future, trust
