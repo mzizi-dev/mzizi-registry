@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Check } from "@/lib/icons"
 type BookingStep = "select" | "schedule" | "provider" | "confirm" | "booked"
 interface BookingPageProps {
   step?: BookingStep
@@ -52,17 +53,7 @@ export function BookingPage({
       {step === "booked" ? (
         <div className="flex flex-col items-center gap-4 py-12">
           <div className="flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15">
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M5 12l5 5L20 7" />
-            </svg>
+            <Check size={32} />
           </div>
           <p className="text-xl font-bold">Booking Confirmed</p>
           {serviceName && <p className="text-sm text-muted-foreground">{serviceName}</p>}

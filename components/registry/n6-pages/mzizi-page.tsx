@@ -5,6 +5,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { ArrowLeft } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PAGE — Layer 6 Page Composition
@@ -140,18 +141,7 @@ export function MziziPage({
               aria-label="Go back"
               className="mt-1 flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
+              <ArrowLeft size={20} />
             </button>
           )}
           <div>

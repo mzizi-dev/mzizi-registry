@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { useMziziHarness } from "@/lib/harness"
+import { Loader2, Shield, TriangleAlert, type LucideIcon } from "@/lib/icons"
 
 type CryptoFallbackState = "pqc-active" | "pqc-loading" | "classical-fallback" | "no-crypto"
 
@@ -13,26 +14,29 @@ interface MziziCryptoFallbackProps {
   className?: string
 }
 
-const STATE_CONFIG: Record<CryptoFallbackState, { color: string; label: string; icon: string }> = {
+const STATE_CONFIG: Record<
+  CryptoFallbackState,
+  { color: string; label: string; icon: LucideIcon }
+> = {
   "pqc-active": {
     color: "var(--crypto-quantum-safe, #22C55E)",
     label: "Quantum-Safe",
-    icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+    icon: Shield,
   },
   "pqc-loading": {
     color: "var(--status-info, #3B82F6)",
     label: "Loading PQC...",
-    icon: "M21 12a9 9 0 11-6.219-8.56",
+    icon: Loader2,
   },
   "classical-fallback": {
     color: "var(--crypto-classical, var(--crypto-classical, #3B82F6))",
     label: "Standard Security",
-    icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+    icon: Shield,
   },
   "no-crypto": {
     color: "var(--crypto-none, #EF4444)",
     label: "Unverified",
-    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z",
+    icon: TriangleAlert,
   },
 }
 
@@ -66,20 +70,7 @@ export function MziziCryptoFallback({
           className="mt-2 flex items-center gap-2 text-xs"
           style={{ color: config.color }}
         >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={state === "pqc-loading" ? "animate-spin" : ""}
-            aria-hidden="true"
-          >
-            <path d={config.icon} />
-          </svg>
+          <config.icon className={state === "pqc-loading" ? "animate-spin" : ""} size={12} />
           <span>
             {config.label}
             {state === "classical-fallback" ? ` (${classicalAlgorithm})` : ""}

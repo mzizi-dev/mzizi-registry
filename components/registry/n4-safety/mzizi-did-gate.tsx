@@ -2,6 +2,15 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import {
+  Ban,
+  CircleAlert,
+  CircleCheck,
+  Clock,
+  FileText,
+  RefreshCw,
+  type LucideIcon,
+} from "@/lib/icons"
 
 type DIDStatus = "verified" | "locally-verified" | "expired" | "revoked" | "missing" | "checking"
 
@@ -23,36 +32,36 @@ interface MziziDIDGateProps {
   className?: string
 }
 
-const STATUS_CONFIG: Record<DIDStatus, { color: string; label: string; icon: string }> = {
+const STATUS_CONFIG: Record<DIDStatus, { color: string; label: string; icon: LucideIcon }> = {
   verified: {
     color: "var(--status-success, #22C55E)",
     label: "Verified",
-    icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+    icon: CircleCheck,
   },
   "locally-verified": {
     color: "var(--status-warning, #F59E0B)",
     label: "Locally Verified — awaiting server confirmation",
-    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    icon: Clock,
   },
   expired: {
     color: "var(--status-warning, #F59E0B)",
     label: "Credential Expired",
-    icon: "M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+    icon: CircleAlert,
   },
   revoked: {
     color: "var(--status-error, #EF4444)",
     label: "Credential Revoked",
-    icon: "M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636",
+    icon: Ban,
   },
   missing: {
     color: "var(--color-muted-foreground, #6B6B66)",
     label: "No Credential Found",
-    icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+    icon: FileText,
   },
   checking: {
     color: "var(--status-info, #3B82F6)",
     label: "Checking credential...",
-    icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+    icon: RefreshCw,
   },
 }
 
@@ -110,20 +119,11 @@ export function MziziDIDGate({
         className="flex size-14 items-center justify-center rounded-full"
         style={{ backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)` }}
       >
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={config.color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <config.icon
           className={status === "checking" ? "animate-spin" : ""}
-        >
-          <path d={config.icon} />
-        </svg>
+          size={28}
+          color={config.color}
+        />
       </div>
       <div>
         <p
