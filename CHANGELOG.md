@@ -10,6 +10,11 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the Button pattern's default icon is 17px, like `size-4` everywhere else (2026-12-22, #838)
+
+- `styles/pattern/mzizi-theme.css` drew an icon without a size class at 16px; it is now 17px, on the Bundu Order and the
+  same as an icon in a tab or a menu item.
+
 ### Fixed — the default Switch thumb sits inside its track (2026-12-22, #838)
 
 - With the Order's 17px thumb, the 18.4px track left the thumb 1px past the end when on. The track is now 19px high and the thumb travels 14px, which leaves 1px all round.
