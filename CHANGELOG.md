@@ -22,6 +22,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 - App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
   The sizes are in `design-system/tokens.json` as `siteHeadings`.
 
+### Changed — `design-system/`: the icon in a button is 17px (2026-12-22, #838)
+
+Refs #838. The button rendition, its note and the brand book follow the Button pattern (#854). The README no longer names a component size that is off the Bundu Order.
+
 ### Fixed — `max-w-sm`, `max-w-lg`, `max-w-2xl` and the other container widths are wide again (2026-12-22, #838)
 
 - The spacing ladder was registered as `--spacing-xs` to `--spacing-6xl`. Tailwind v4 reads `max-w-*` and `w-*` from
