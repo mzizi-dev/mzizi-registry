@@ -17,6 +17,20 @@ Refs #838. The owner (2026-12-22): "The order should be moved and mzizi updated 
 - `scripts/render-globals-css.ts`: `TAILWIND_STEPS`, emitted as `--spacing-<step>` in the `@theme inline` block; `SHADOW` gains `2xl`.
 - `__tests__/bundu-order.test.ts`: each named step is on the Order and the nearest one above, and every Tailwind step up to 96 is either on the Order or named.
 
+### Changed — `design-system/`: rebuilt on the shipped sizes, and published to the Design System artifact (2026-12-22, #808, #838)
+
+Refs #808, #838. The design system on claude.ai was still the 4.2.0 copy, and this folder had fallen behind the components it describes. It is rebuilt here and published. The stage-two sizes (#848) came after that publish: they are in this folder and reach the artifact with the next one.
+
+- **Changed, the generator:** `scripts/generate-design-system.ts` now reads type sizes, control heights, layer spacing, page widths and elevation from the shipped stylesheet (`mzizi-tokens-globals.css`), phone and desktop, instead of the type scale in `brand.source.ts`, which disagrees with what ships (display 72 against 42 / 48). New tokens: the `space-*` layers and page margins, `size-control` 42 / 36, `-sm` 42 / 33, `-lg` 49 / 42, `-xl` 56 / 49, `-dense`, `size-field` 45 / 36, the container widths, `measure`, `column-min` and `elevation-*`.
+- **Changed, the brand book:** sizes follow the Bundu Order and the page margins 17 / 28 / 35 / 42; the large button is only for hero buttons and calls to action; the mark is the tree.
+- **Changed, the renditions:** `bundle.css`, the component notes and previews draw what the primitives ship on touch and on a desktop (`data-density="desktop"` forces the desktop size), keep the 45px tap area, and use Mzizi's own glyphs.
+- **Changed, the title:** `Mzizi`, with an initial capital (owner, 2026-11-23); `__tests__/design-system.test.ts` pins it.
+- **Not moved:** the artifact stays at the address in `design-system/PUBLISHING.md`. It is live, so #808 needs no new address.
+
+### Fixed — the Mzizi mark is the tree, not the seven-node network (Refs #808)
+
+The registry's `mzizi-mark-{light,dark}` still drew the old network of seven nodes, while mzizi-site has carried the current mark (a tree whose roots mirror its crown) since 2026-11-04. Both SVGs are now generated from the site's master `public/brand/mzizi-mark.svg` with a fixed hematite per theme, and their PNGs re-rendered at 500px. File names and the shadcn install URLs are unchanged. `mzizi-badge.svg`/`.png` (the icon on a hematite disc) join `components/registry/assets/` and the design system's Logos group. The Logos notes, the two registry items' accessibility notes ("Strokes clear 4.5:1") and the design-system cover, which drew the node network as its pattern, now follow the tree.
+
 ## [4.53.0] - 2026-12-22
 
 Releases the changes merged since 4.52.0 as the next minor (nyuchi/.github#80). Spacing, corners, page margins, headings, content widths and shadows follow the Bundu Order; on touch a standard control is drawn at 42px inside its 45px hit region, and 49px is for hero buttons and calls to action; the large desktop control is 42px; the components draw Mzizi's own icons; and the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin.

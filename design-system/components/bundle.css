@@ -1,6 +1,35 @@
-/* mzizi — static renditions of the N2 primitives, hand-written from
-   components/registry/n2-primitives/*.tsx (Tailwind classes translated 1:1). */
+/* Static renditions of the Mzizi N2 primitives, for previews and mock-ups.
+   Numbers come from components/registry/n2-primitives/*.tsx, styles/pattern/mzizi-theme.css
+   and mzizi-tokens-globals.css. The tokens hold the touch size; the block below steps them down
+   for a desktop, by the same query the registry uses. */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --mz-control: var(--size-control, 42px);
+  --mz-control-sm: var(--size-control-sm, 42px);
+  --mz-control-lg: var(--size-control-lg, 49px);
+  --mz-field: var(--size-field, 45px);
+  --mz-hit: var(--touch-min, 45px);
+  --mz-body: 17px;
+}
+@media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
+  :root {
+    --mz-control: 36px;
+    --mz-control-sm: 33px;
+    --mz-control-lg: 42px;
+    --mz-field: 36px;
+    --mz-hit: 24px;
+    --mz-body: 15px;
+  }
+}
+[data-density="desktop"] {
+  --mz-hit: 24px;
+  --mz-control: 36px;
+  --mz-control-sm: 33px;
+  --mz-control-lg: 42px;
+  --mz-field: 36px;
+  --mz-body: 15px;
+}
 
 body {
   margin: 0;
@@ -10,10 +39,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .mz-stage {
-  padding: 20px;
+  padding: 21px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
 }
 .mz-stage.col {
@@ -26,28 +55,56 @@ body {
   background-position: -1px -1px;
 }
 
-/* Button — pill always; h-14 default, h-12 sm */
+/* Icon: Mzizi's own glyphs, 1.75 strokes on a 24px grid, round caps and joins */
+.mz-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Button: always a pill; 42/36 default, 42/33 sm, 49/42 lg (touch/desktop). lg is only for hero
+   buttons and calls to action. ::after keeps the tap area at 45px where the button is drawn smaller. */
 .mz-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 56px;
-  padding: 0 20px;
+  flex-shrink: 0;
+  gap: var(--space-control-gap, 9px);
+  height: var(--mz-control);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--space-control-x, 17px);
   border-radius: 9999px;
   border: 1px solid transparent;
   background-clip: padding-box;
-  font: 500 14px/1 inherit;
   font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s;
   outline: none;
-  background: var(--primary);
+  background-color: var(--primary);
   color: var(--primary-foreground);
 }
+.mz-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--mz-hit));
+  height: max(100%, var(--mz-hit));
+  transform: translate(-50%, -50%);
+}
 .mz-btn:hover {
-  background: color-mix(in oklab, var(--primary) 80%, transparent);
+  background-color: color-mix(in oklab, var(--primary) 80%, transparent);
 }
 .mz-btn:focus-visible {
   border-color: var(--ring);
@@ -57,51 +114,50 @@ body {
   opacity: 0.5;
   pointer-events: none;
 }
-.mz-btn svg {
-  width: 16px;
-  height: 16px;
-}
 .mz-btn.sm {
-  height: 48px;
-  padding: 0 16px;
-  gap: 6px;
+  height: var(--mz-control-sm);
+  padding: 0 var(--space-control-x-dense, 12px);
+  gap: var(--space-control-gap-dense, 7px);
 }
 .mz-btn.lg {
-  height: 56px;
-  padding: 0 24px;
+  height: var(--mz-control-lg);
 }
 .mz-btn.icon {
-  width: 56px;
+  width: var(--mz-control);
   padding: 0;
+}
+.mz-btn.icon.sm {
+  width: var(--mz-control-sm);
 }
 .mz-btn.outline {
   border-color: var(--border);
-  background: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
   color: var(--foreground);
 }
 .mz-btn.outline:hover {
-  background: color-mix(in oklab, var(--input) 50%, transparent);
+  background-color: color-mix(in oklab, var(--input) 50%, transparent);
 }
 .mz-btn.secondary {
-  background: var(--secondary);
+  background-color: var(--secondary);
   color: var(--secondary-foreground);
 }
 .mz-btn.ghost {
-  background: transparent;
+  background-color: transparent;
   color: var(--foreground);
 }
 .mz-btn.ghost:hover {
-  background: var(--muted);
+  background-color: var(--muted);
 }
 .mz-btn.destructive {
-  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
   color: var(--destructive);
 }
-.mz-btn.destructive:hover {
-  background: color-mix(in oklab, var(--destructive) 20%, transparent);
+.mz-btn.destructive:hover,
+[data-theme="dark"] .mz-btn.destructive {
+  background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
 }
 .mz-btn.link {
-  background: transparent;
+  background-color: transparent;
   color: var(--primary);
   text-underline-offset: 4px;
 }
@@ -109,27 +165,36 @@ body {
   text-decoration: underline;
 }
 .mz-btn.brand {
-  background: var(--brand-accent);
+  background-color: var(--brand-accent);
   color: var(--brand-accent-foreground);
 }
 
-/* Input — pill, h-12 */
+/* Input: pill, 45/36. Body size on a phone (stops iOS zoom), 14px from 48rem up */
 .mz-input {
   box-sizing: border-box;
-  height: 48px;
+  height: var(--mz-field);
   width: 100%;
   min-width: 0;
   border-radius: 9999px;
   border: 1px solid var(--input);
   background: color-mix(in oklab, var(--input) 30%, transparent);
   padding: 4px 16px;
-  font: 400 14px/1.4 inherit;
   font-family: inherit;
+  font-size: var(--mz-body);
+  line-height: 1.5;
   color: var(--foreground);
   outline: none;
   transition:
     color 0.15s,
     border-color 0.15s;
+}
+@media (min-width: 48rem) {
+  .mz-input {
+    font-size: 14px;
+  }
+}
+[data-density="desktop"] .mz-input {
+  font-size: 14px;
 }
 .mz-input::placeholder {
   color: var(--muted-foreground);
@@ -148,62 +213,75 @@ body {
   cursor: not-allowed;
 }
 .mz-label {
-  font: 500 14px/1.5 inherit;
-  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--foreground);
 }
 .mz-field {
   display: grid;
-  gap: 8px;
+  gap: var(--space-label-gap, 7px);
   width: 320px;
+  max-width: 100%;
 }
 
-/* Badge — rounded-md (as the primitive ships), h-5, text-xs */
+/* Badge: 24px tall, 14px text, radius-md as the primitive ships */
 .mz-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 20px;
+  justify-content: center;
+  gap: 8px;
+  height: 24px;
   box-sizing: border-box;
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 2px 14px;
+  border-radius: var(--radius-md, 12px);
   border: 1px solid transparent;
-  font: 500 12px/1 inherit;
-  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
-  background: var(--primary);
+  background-color: var(--primary);
   color: var(--primary-foreground);
 }
+.mz-badge .mz-icon {
+  width: 12px;
+  height: 12px;
+}
 .mz-badge.secondary {
-  background: var(--secondary);
+  background-color: var(--secondary);
   color: var(--secondary-foreground);
 }
 .mz-badge.destructive {
-  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
   color: var(--destructive);
+}
+[data-theme="dark"] .mz-badge.destructive {
+  background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
 }
 .mz-badge.outline {
   border-color: var(--border);
   color: var(--foreground);
-  background: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
 }
 .mz-badge.mineral {
   border-radius: 9999px;
 }
 
-/* Card — radius-lg 14px, 1px ring of foreground/10, py-6 px-6 */
+/* Card: radius-lg, a 1px ring of foreground at 10%, 24px padding and gaps (16px for sm) */
 .mz-card {
   display: flex;
   flex-direction: column;
   gap: 24px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-lg, 14px);
   background: var(--card);
   color: var(--card-foreground);
   padding: 24px 0;
   font-size: 14px;
+  line-height: 1.5;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
   width: 340px;
+  max-width: 100%;
 }
 .mz-card.sm {
   gap: 16px;
@@ -221,11 +299,10 @@ body {
   padding: 0 16px;
 }
 .mz-card-title {
-  font-size: 16px;
+  font-size: var(--mz-body);
   font-weight: 500;
 }
 .mz-card-description {
-  font-size: 14px;
   color: var(--muted-foreground);
   grid-column: 1;
 }
@@ -235,20 +312,20 @@ body {
 }
 .mz-card-content {
   padding: 0 24px;
-  line-height: 1.5;
 }
 .mz-card-footer {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-control-between, 9px);
   padding: 0 24px;
 }
 
-/* Switch — 32×18.4, pill */
+/* Switch: 32×18.4, a pill, thumb 16px */
 .mz-switch {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex: none;
   width: 32px;
   height: 18.4px;
   box-sizing: border-box;
@@ -277,7 +354,7 @@ body {
   background: var(--primary);
 }
 .mz-switch.on::before {
-  transform: translateX(calc(100% - 2px));
+  transform: translateX(14px);
 }
 [data-theme="dark"] .mz-switch.on::before {
   background: var(--primary-foreground);
@@ -287,16 +364,17 @@ body {
   cursor: not-allowed;
 }
 
-/* Checkbox — 16px, radius-sm 7px */
+/* Checkbox: 16px box, radius-sm */
 .mz-check {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 16px;
   height: 16px;
   box-sizing: border-box;
-  border-radius: 7px;
+  border-radius: var(--radius-sm, 7px);
   border: 1px solid var(--input);
   color: var(--primary-foreground);
 }
@@ -307,9 +385,10 @@ body {
   border-color: var(--primary);
   background: var(--primary);
 }
-.mz-check svg {
+.mz-check .mz-icon {
   width: 14px;
   height: 14px;
+  stroke-width: 2.5;
 }
 .mz-row {
   display: inline-flex;
@@ -318,10 +397,11 @@ body {
   font-size: 14px;
 }
 
-/* Tabs — pill list h-14 on muted, active trigger on background */
+/* Tabs: a 56px pill list on muted, active trigger on background */
 .mz-tabs-list {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-card-gap-dense, 7px);
   height: 56px;
   box-sizing: border-box;
   padding: 4px;
@@ -333,12 +413,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: calc(100% - 2px);
+  box-sizing: border-box;
   padding: 8px 16px;
   border-radius: 9999px;
   border: 1px solid transparent;
-  font: 500 14px/1 inherit;
-  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
   color: color-mix(in oklab, var(--foreground) 60%, transparent);
 }
@@ -357,7 +440,7 @@ body {
 .mz-tabs-list.line {
   background: transparent;
   border-radius: 0;
-  gap: 4px;
+  gap: 8px;
 }
 .mz-tabs-list.line .mz-tab {
   position: relative;
@@ -374,16 +457,20 @@ body {
   background: var(--foreground);
 }
 
-/* StatusBadge — pill, mono 10px uppercase, mineral at 10% (status-badge.tsx) */
+/* StatusBadge: a Badge as a pill, 14px mono uppercase, its mineral at 10% */
 .mz-status {
   display: inline-flex;
   align-items: center;
-  height: 20px;
+  justify-content: center;
+  height: 24px;
   box-sizing: border-box;
-  padding: 2px 8px;
+  padding: 2px 14px;
   border-radius: 9999px;
   border: 1px solid transparent;
-  font: 500 10px/1 var(--font-mono, "JetBrains Mono", monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.025em;
   text-transform: uppercase;
   white-space: nowrap;

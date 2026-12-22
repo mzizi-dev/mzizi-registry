@@ -28,6 +28,8 @@ export const REGISTRY_FILES: readonly string[] = [
   "assets/mukoko-icon-light.png",
   "assets/mukoko-mark-dark.png",
   "assets/mukoko-mark-light.png",
+  "assets/mzizi-badge.png",
+  "assets/mzizi-badge.svg",
   "assets/mzizi-mark-dark.png",
   "assets/mzizi-mark-dark.svg",
   "assets/mzizi-mark-light.png",

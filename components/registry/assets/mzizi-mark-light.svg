@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" role="img" aria-label="mzizi">
-  <title>mzizi</title>
-  <!-- The mzizi mark: seven nodes, a hub and six roots, in hematite (light value #546e7a). Edges at 55%. -->
-  <g stroke="#546e7a" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"><line x1="150" y1="125" x2="350" y2="150"/><line x1="150" y1="125" x2="250" y2="275"/><line x1="150" y1="125" x2="125" y2="325"/><line x1="350" y1="150" x2="250" y2="275"/><line x1="350" y1="150" x2="400" y2="325"/><line x1="250" y1="275" x2="125" y2="325"/><line x1="250" y1="275" x2="400" y2="325"/><line x1="250" y1="275" x2="225" y2="412"/><line x1="250" y1="275" x2="300" y2="412"/><line x1="125" y1="325" x2="225" y2="412"/><line x1="400" y1="325" x2="300" y2="412"/></g>
-  <g fill="#546e7a"><circle cx="150" cy="125" r="20"/><circle cx="350" cy="150" r="20"/><circle cx="250" cy="275" r="22"/><circle cx="125" cy="325" r="20"/><circle cx="400" cy="325" r="20"/><circle cx="225" cy="412" r="20"/><circle cx="300" cy="412" r="20"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Mzizi">
+  <title>Mzizi</title>
+  <!-- The Mzizi mark: a tree whose roots mirror its crown, in hematite (light value #546e7a).
+       Generated from mzizi-dev/mzizi-site public/brand/mzizi-mark.svg, the source; do not edit by hand. -->
+  <defs>
+    <g id="mzizi-mark-half" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M256 122 C256 98 236 82 230 54" />
+      <path d="M256 240 C240 200 196 150 184 60" />
+      <path d="M218 170 C190 146 150 126 98 122" />
+      <path d="M78 352 L156 352 Q192 352 192 316 L192 274 C192 238 150 212 58 210" />
+      <path d="M171 236 C150 200 118 172 80 154" />
+      <path d="M192 292 C160 290 110 296 62 312" />
+      <path d="M112 352 C130 352 124 382 108 402" />
+      <path d="M134 352 C160 352 164 400 156 434" />
+      <path d="M256 356 C256 394 214 412 206 454" />
+    </g>
+  </defs>
+  <g class="m" style="color: #546e7a">
+    <line x1="256" y1="52" x2="256" y2="460" stroke="currentColor" stroke-width="14" />
+    <use href="#mzizi-mark-half" />
+    <use href="#mzizi-mark-half" transform="translate(512 0) scale(-1 1)" />
+  </g>
 </svg>
