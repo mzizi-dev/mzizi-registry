@@ -20,6 +20,6 @@ Hand-written from `components/registry/n2-primitives/button.tsx` and `styles/pat
 - `lg` is only for hero buttons and calls to action, such as the main button on a landing page. Everywhere else use `default`.
 - The hit area never drops below `touch-min`: 45px on touch, 24px on a desktop. On touch the button is drawn at 42px and an invisible area around it makes up the rest, so never clip it with `overflow: hidden`.
 - Leave 9px (`space-control-between`) between neighbouring buttons.
-- Icons come from Mzizi's own set (`@/lib/icons`), 16px, with a text label or an `aria-label`.
+- Icons come from Mzizi's own set (`@/lib/icons`), 17px, with a text label or an `aria-label`.
 - Focus: `ring` border plus a 3px `ring` halo at 50%.
 - Disabled: 50% opacity, no pointer events.

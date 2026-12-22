@@ -73,7 +73,7 @@ There are three groups of seven, and each colour works in both themes.
 
 ### Spacing and density
 
-- **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. So do the sizes inside the components, apart from the 16px icon in a button.
+- **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. So do the sizes inside the components.
 - **Page margins:** `space-page-x` (17px) on a phone, `space-page-x-wide` (28px) on a tablet, `space-page-x-lg` (35px) on a desktop and `space-page-x-xl` (42px) on a wide desktop. Leave `space-section` (49px) between sections.
 - **Cards** pad with `space-lg` (24px), or `space-base` (17px) when compact. Leave `space-card-gap` (14px) between cards. Dialogs, sheets and panels pad with `space-container` (28px).
 - **Controls:** buttons pad with `space-control-x` (17px). Leave `space-control-between` (9px) between neighbouring controls and `space-label-gap` (7px) from a label to its field.
@@ -92,7 +92,7 @@ There are three groups of seven, and each colour works in both themes.
 ## Iconography
 
 - Use **Mzizi's own icons**: soft, rounded glyphs on a 24px grid at 1.75 weight, drawn once in `site-icons.ts` for Astro, React and Rust. In React, import them from `@/lib/icons` under the names Lucide uses (`Bell`, `ChevronDown`), never from `lucide-react`. Lucide answers only for a name Mzizi has not drawn; add the missing glyph to `site-icons.ts` rather than relying on that. Another company's logo is that company's own mark, not an icon to redraw.
-- Icons are 16px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
+- Icons are 17px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
 - Don't use emoji as icons.
 - The marks are in the **Logos** (Mzizi) and **Ecosystem** (Bundu, Nyuchi, Mukoko) asset groups, each with a light and a dark version. Use the one that matches the theme, and never redraw or recolour a mark:
   - **Mzizi**: a tree whose roots mirror its crown, drawn in `hematite`, Mzizi's mineral: `#546e7a` on light grounds, `#90a4ae` on dark. Never gold; gold is Nyuchi's.

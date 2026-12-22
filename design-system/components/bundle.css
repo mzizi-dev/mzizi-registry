@@ -57,8 +57,8 @@ body {
 
 /* Icon: Mzizi's own glyphs, 1.75 strokes on a 24px grid, round caps and joins */
 .mz-icon {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -424,10 +424,6 @@ body {
   line-height: 1.5;
   white-space: nowrap;
   color: color-mix(in oklab, var(--foreground) 60%, transparent);
-}
-.mz-tab .mz-icon {
-  width: 17px;
-  height: 17px;
 }
 [data-theme="dark"] .mz-tab {
   color: var(--muted-foreground);
