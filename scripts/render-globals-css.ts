@@ -317,6 +317,9 @@ export const SPACING = [
  * 12 = 48, 14 = 56, 18 = 72, 24 = 96, 28 = 112, 36 = 144, 48 = 192, 56 = 224, 60 = 240, 72 = 288, 96 = 384) keep the
  * multiplier. `[step, px]`; a `.5` step is written `2_5` in the theme key, which Tailwind reads for `p-2.5`.
  */
+/** Tailwind's container size names; a spacing rung with one of these names is never registered as `--spacing-*`. */
+export const CONTAINER_NAMES = new Set(["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl"]);
+
 export const TAILWIND_STEPS = [
   ["1", 5],
   ["2", 9],
@@ -2099,7 +2102,11 @@ function themeBlock(
     out.push(`  --${r.name}: var(${roleVar(r)});`);
   out.push("");
   out.push(box("SPACING / RADIUS / TYPE / SHADOW / EASING"));
-  for (const [n] of SPACING) out.push(`  --spacing-${n}: var(--space-${n});`);
+  // Only rungs whose names Tailwind's container scale does not use: Tailwind v4 reads `max-w-xl`, `w-md`, `max-w-2xl`
+  // ... from `--spacing-*` BEFORE `--container-*`, so a `--spacing-xl` drew every `max-w-xl` box at 35px. The other
+  // rungs stay `--space-*` values (`p-(--space-xl)`).
+  for (const [n] of SPACING)
+    if (!CONTAINER_NAMES.has(n)) out.push(`  --spacing-${n}: var(--space-${n});`);
   // Tailwind's numeric steps, raised onto the Bundu Order (TAILWIND_STEPS).
   for (const [step, px] of TAILWIND_STEPS)
     out.push(

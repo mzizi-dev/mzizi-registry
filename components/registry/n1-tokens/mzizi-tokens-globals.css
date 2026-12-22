@@ -424,22 +424,12 @@
 
   /* ── SPACING / RADIUS / TYPE / SHADOW / EASING ───────────────────────────── */
   --spacing-xxs: var(--space-xxs);
-  --spacing-xs: var(--space-xs);
   --spacing-xs-plus: var(--space-xs-plus);
-  --spacing-sm: var(--space-sm);
   --spacing-sm-plus: var(--space-sm-plus);
-  --spacing-md: var(--space-md);
   --spacing-base: var(--space-base);
   --spacing-base-plus: var(--space-base-plus);
-  --spacing-lg: var(--space-lg);
-  --spacing-xl: var(--space-xl);
   --spacing-xl-plus: var(--space-xl-plus);
-  --spacing-2xl: var(--space-2xl);
   --spacing-2xl-plus: var(--space-2xl-plus);
-  --spacing-3xl: var(--space-3xl);
-  --spacing-4xl: var(--space-4xl);
-  --spacing-5xl: var(--space-5xl);
-  --spacing-6xl: var(--space-6xl);
   --spacing-1: 0.3125rem; /* 5px, Tailwind 1 (4px) on the Bundu Order */
   --spacing-2: 0.5625rem; /* 9px, Tailwind 2 (8px) on the Bundu Order */
   --spacing-2_5: 0.6875rem; /* 11px, Tailwind 2.5 (10px) on the Bundu Order */

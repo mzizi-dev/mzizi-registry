@@ -147,3 +147,14 @@ describe("the Bundu Order", () => {
       expect(onOrder(s * 4) || named.has(s), `Tailwind ${s} (${s * 4}px)`).toBe(true);
   });
 });
+
+describe("spacing rungs and Tailwind's container sizes", () => {
+  it("never registers a rung under a container size name, which would shrink max-w-* boxes", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("components/registry/n1-tokens/mzizi-tokens-globals.css", "utf8");
+    for (const n of ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"]) {
+      expect(css).not.toMatch(new RegExp(`--spacing-${n}:`));
+      expect(css).toMatch(new RegExp(`--space-${n}:`));
+    }
+  });
+});

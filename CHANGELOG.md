@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — `max-w-sm`, `max-w-lg`, `max-w-2xl` and the other container widths are wide again (2026-12-22, #838)
+
+- The spacing ladder was registered as `--spacing-xs` to `--spacing-6xl`. Tailwind v4 reads `max-w-*` and `w-*` from
+  `--spacing-*` before `--container-*`, so `max-w-sm` drew at 9px, `max-w-lg` at 24px and `max-w-2xl` at 49px in any
+  app using this stylesheet (the drawer, empty state, data table and reader among them). Rungs that share a name with a
+  container size now stay `--space-*` values only; `xxs`, `xs-plus`, `sm-plus`, `base`, `base-plus`, `xl-plus`,
+  `2xl-plus` and the numeric steps are still utilities. A test keeps the clash out.
+
 ### Fixed — the Button pattern's default icon is 17px, like `size-4` everywhere else (2026-12-22, #838)
 
 - `styles/pattern/mzizi-theme.css` drew an icon without a size class at 16px; it is now 17px, on the Bundu Order and the
