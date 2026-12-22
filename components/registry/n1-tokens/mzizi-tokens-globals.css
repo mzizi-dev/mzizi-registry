@@ -396,22 +396,13 @@
   --spacing-pill-gap-dense: 0.1875rem; /* a literal: fixed, no brand can move it */
   --spacing-label-gap: 0.4375rem; /* a literal: fixed, no brand can move it */
   --spacing-label-gap-dense: 0.3125rem; /* a literal: fixed, no brand can move it */
-  --spacing-control: max(
-    var(--size-control),
-    var(--control-floor)
-  ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
-  --spacing-control-sm: max(
-    var(--size-control-sm),
-    var(--control-floor)
-  ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
+  --spacing-control: var(--size-control);
+  --spacing-control-sm: var(--size-control-sm);
   --spacing-control-lg: max(
     var(--size-control-lg),
     var(--control-floor)
   ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
-  --spacing-control-icon: max(
-    var(--size-control-icon),
-    var(--control-floor)
-  ); /* never under the control floor: 45px on touch, or 28px drawn at desktop density */
+  --spacing-control-icon: var(--size-control-icon);
   --spacing-control-dense: var(--size-control-dense);
   --spacing-field: max(
     var(--size-field),
@@ -982,9 +973,9 @@
   --touch-target-lg: 45px; /* Default touch target — /v1/brand defaultTouchTarget */
   --touch-target: 45px; /* Minimum touch target — /v1/brand minTouchTarget */
   --touch-target-sm: 41px; /* Dense secondary actions: drawn at 41px (prime; owner 2026-11-19; was 40), the 45px hit region kept by the hit-area pseudo-element; not for primary controls */
-  --h-button-default: 3.0625rem; /* 49px — componentSpecs.button.heights.default */
-  --h-button-sm: 3.0625rem; /* 49px — componentSpecs.button.heights.sm */
-  --h-input: 3.0625rem; /* 49px — inputs match the default button */
+  --h-button-default: 2.625rem; /* 42px — componentSpecs.button.heights.default */
+  --h-button-sm: 2.625rem; /* 42px — componentSpecs.button.heights.sm */
+  --h-input: 2.8125rem; /* 45px — the native field holds its own 45px tap region */
   --target-floor: 2.8125rem; /* 45px — the Bundu hit region (3 x 15) on touch. The desktop density block lowers it to 24px; nothing else does. */
   --inset-floor: 0.875rem; /* 14px — the fallback padding between text and the edge of its container, for a component with no known layer. Density never lowers it. */
   --gap-floor: 0.4375rem; /* 7px — the fallback gap for a component with no known layer (the 7px unit). Gaps between controls are 9px. */
@@ -1031,13 +1022,13 @@
   --space-pill-gap-dense: 0.1875rem; /* 3px — Layer: Pills and badges gap. Dense 3px (prime and 3 x 1); reference: 2. The absolute floor: nothing goes below it. Owner 2026-11-19. */
   --space-label-gap: 0.4375rem; /* 7px — Layer: Controls, gap between a label and its field. Default 7px (7); reference: label to field 6 to 8. The default-density floor. Derived from the number rule; confirmed by the owner (2026-11-20). */
   --space-label-gap-dense: 0.3125rem; /* 5px — Layer: Controls, gap between a label and its field. Dense 5px (prime); reference: M3 4. The absolute floor: nothing goes below it. Derived from the number rule; confirmed by the owner (2026-11-20). */
-  --size-control: 3.0625rem; /* 49px — Default control height. componentSpecs.button.heights.default. */
-  --size-control-sm: 3.0625rem; /* 49px — Small control height. componentSpecs.button.heights.sm. */
-  --size-control-lg: 3.5rem; /* 56px — Large control height. componentSpecs.button.heights.lg. */
-  --size-control-icon: 3.0625rem; /* 49px — Icon-button size. componentSpecs.button.heights.icon. */
+  --size-control: 2.625rem; /* 42px — Default control height. componentSpecs.button.heights.default. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
+  --size-control-sm: 2.625rem; /* 42px — Small control height. componentSpecs.button.heights.sm. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
+  --size-control-lg: 3.0625rem; /* 49px — Large control height. componentSpecs.button.heights.lg. For hero buttons and calls to action only (owner 2026-12-22). */
+  --size-control-icon: 2.625rem; /* 42px — Icon-button size. componentSpecs.button.heights.icon. On touch it is drawn below the 45px hit-area floor on purpose; the `hit-area` pseudo-element keeps the tap region at 45px (owner 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"). */
   --size-control-dense: 2.0625rem; /* 33px — Dense control height for a fine pointer only (`pointer-fine:h-control-dense`); drawn below the hit-area floor on purpose (#484 §2a), its 45px hit region kept by the `hit-area` pseudo-element; 28px under desktop density. 33px (3 x 11), rounded up from 32 by the number rule (owner 2026-11-19). */
-  --size-field: 3.0625rem; /* 49px — Input height. componentSpecs.input.heights.default. */
-  --size-field-sm: 3.0625rem; /* 49px — Small input height. componentSpecs.input.heights.sm. */
+  --size-field: 2.8125rem; /* 45px — Input height. componentSpecs.input.heights.default. */
+  --size-field-sm: 2.8125rem; /* 45px — Small input height. componentSpecs.input.heights.sm. */
 
   /* ── Z-INDEX ─────────────────────────────────────────────────────────────── */
   --z-base: 0;
@@ -1452,10 +1443,13 @@
      min-height instead (below), and a calendar day ([data-day]) is a grid cell, left as drawn;
    - an element that clips its overflow (overflow-hidden), which would clip the pseudo-element too: add
      the wrapper-level hit-area, or size it at the floor.
+   A link drawn as a button ([data-slot="button"], Button with an href) is covered too, since touch controls are
+   drawn at 42px, under the floor (owner 2026-12-22).
    Inline links in running text are exempt, as in WCAG 2.5.8; add `hit-area` to any other target. */
 @layer base {
   :where(
     button,
+    [data-slot="button"],
     [role="button"],
     [role="tab"],
     [role="switch"],
@@ -1466,6 +1460,7 @@
   }
   :where(
       button,
+      [data-slot="button"],
       [role="button"],
       [role="tab"],
       [role="switch"],

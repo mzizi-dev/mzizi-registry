@@ -1296,12 +1296,12 @@ export const brandMeta: BrandMeta = {
   componentSpecs: [
     {
       name: "button",
-      note: "Buttons are ALWAYS pill-shaped (rounded-full). Brand identity decision.",
+      note: "Buttons are ALWAYS pill-shaped (rounded-full). Brand identity decision. On touch the default, small and icon sizes draw at 42px, below the 45px hit area on purpose: the hit-area pseudo-element keeps the tap region at 45px. 49px (lg) is for hero buttons and calls to action only (owner 2026-12-22).",
       heights: {
-        lg: 56,
-        sm: 49,
-        icon: 49,
-        default: 49,
+        lg: 49,
+        sm: 42,
+        icon: 42,
+        default: 42,
       },
       padding: "px-control-x (sm, 17), px-5 (default), px-6 (lg)",
       variants: ["default", "destructive", "outline", "secondary", "ghost", "link"],
@@ -1310,10 +1310,10 @@ export const brandMeta: BrandMeta = {
     },
     {
       name: "input",
-      note: "Inputs are pill-shaped to match buttons.",
+      note: "Inputs are pill-shaped to match buttons. A native field cannot carry the hit-area pseudo-element, so its drawn box is its tap region: 45px on touch, the Bundu floor (owner 2026-12-22 lowered controls from 49).",
       heights: {
-        sm: 49,
-        default: 49,
+        sm: 45,
+        default: 45,
       },
       padding: "px-field-x (17)",
       variants: ["default", "error"],
@@ -1389,9 +1389,9 @@ export const brandMeta: BrandMeta = {
     },
     {
       name: "tabs",
-      note: "Tab triggers use --radius-xl (17px).",
+      note: "Tab triggers use --radius-xl (17px). 42px on touch, the hit-area pseudo-element keeping the 45px tap region (owner 2026-12-22).",
       heights: {
-        default: 49,
+        default: 42,
       },
       padding: "px-control-x (17)",
       variants: ["default", "underline"],

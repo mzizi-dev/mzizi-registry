@@ -120,13 +120,13 @@
       "part": "field",
       "select": "input[type=\"search\"]",
       "fine": 36,
-      "coarse": 49
+      "coarse": 45
     },
     {
       "part": "submit",
       "select": "button[type=\"submit\"]",
       "fine": 36,
-      "coarse": 49
+      "coarse": 42
     }
   ],
   "theming": {

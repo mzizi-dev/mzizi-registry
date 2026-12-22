@@ -235,10 +235,11 @@ describe("hit region: 45px on touch, 24px on a desktop, on every interactive con
     expect(DENSITY_DESKTOP_QUERY).toContain("(hover: hover)");
     expect(DENSITY_DESKTOP_QUERY).toContain("(not (any-pointer: coarse))");
   });
-  it("floored size roles are clamped to the control floor, which stays 49px except where a control is drawn smaller", () => {
+  it("floored size roles are clamped to the control floor; the default control draws at 42px under it, its hit region kept by the pseudo-element", () => {
     expect(normalised).toMatch(
-      /--spacing-control: max\( ?var\(--size-control\), var\(--control-floor\) ?\)/,
+      /--spacing-control-lg: max\( ?var\(--size-control-lg\), var\(--control-floor\) ?\)/,
     );
+    expect(normalised).toMatch(/--spacing-control: var\(--size-control\);/);
     expect(normalised).toMatch(
       /--spacing-touch-min: var\( ?--target-floor ?\)/,
     );
@@ -276,6 +277,7 @@ describe("hit region: 45px on touch, 24px on a desktop, on every interactive con
     expect(NATIVE_HIT_ROLES).toEqual(["spacing-field", "spacing-field-sm"]);
   });
   it("the contract runner's role table agrees", () => {
+    const HIT_AREA_DRAWN = ["control", "control-sm", "control-icon"];
     for (const [suffix, [coarse, fine]] of Object.entries(ROLE_HEIGHTS)) {
       const name = `spacing-${suffix}`;
       if (suffix === "control-dense") continue; // fine pointer only; the hit region comes from the rule
@@ -285,9 +287,19 @@ describe("hit region: 45px on touch, 24px on a desktop, on every interactive con
         expect(fine, "touch-min fine").toBe(BUNDU_FLOOR.pointerFine.hitAreaPx);
         continue;
       }
-      expect(coarse, `${suffix} coarse`).toBeGreaterThanOrEqual(
-        BUNDU_FLOOR.hitAreaPx,
-      );
+      if (HIT_AREA_DRAWN.includes(suffix)) {
+        // drawn at 42px on touch on purpose (owner 2026-12-22); the
+        // `hit-area` pseudo-element carries the 45px tap region
+        expect(coarse, `${suffix} coarse drawn`).toBeGreaterThanOrEqual(
+          BUNDU_FLOOR.visibleControlMinPx,
+        );
+        expect(coarse, `${suffix} coarse drawn`).toBeLessThan(
+          BUNDU_FLOOR.hitAreaPx,
+        );
+      } else
+        expect(coarse, `${suffix} coarse`).toBeGreaterThanOrEqual(
+          BUNDU_FLOOR.hitAreaPx,
+        );
       if (NATIVE_HIT_ROLES.includes(name))
         expect(fine, `${suffix} fine (native)`).toBeGreaterThanOrEqual(
           BUNDU_FLOOR.pointerFine.hitAreaPx,
@@ -337,6 +349,9 @@ describe("the hit-area rule steps aside where it would collide", () => {
   it("excludes elements that draw their own after: pseudo-element, and calendar days", () => {
     expect(rule).toContain(':not([class*="after:"], [data-day])');
     expect(rule).toContain(selectors.replace(/ \)$/, ""));
+  });
+  it("covers a link drawn as a button, since touch controls draw at 42px under the 45px floor", () => {
+    expect(rule).toContain('button, [data-slot="button"], [role="button"]');
   });
   it("covers neither menu rows nor listbox options with a pseudo-element; they take min-height", () => {
     expect(rule).not.toMatch(/\[role="(menuitem|option)"\][^{]*::after/);
