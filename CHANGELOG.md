@@ -10,13 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — bigger headings on a desktop, for reading outdoors (2026-12-22, #838)
+### Added — website headings, `data-mzizi-headings="site"` (2026-12-22, #838)
 
-- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable". On a desktop, headings now take the
-  website sizes in the brand canon instead of stepping down: display 48 → 57, display-sm 41 → 48, h1 33 → 48,
-  h2 24 → 36, h3 21 → 30, h4 18 → 24, h5 17 → 21px. All on the Bundu Order, and the same as bundu.org shows today.
-- Phones and tablets keep their sizes (display 42, h1 35, h2 28, h3 23, h4 21), and body text, captions, controls and
-  spacing do not move.
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable. Something's also some things don't have
+  to move". A page or a subtree with `data-mzizi-headings="site"` takes bigger headings, and nothing else changes:
+  on a phone display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px (39, not 42, so a long word
+  still fits a 320px screen); from a tablet up the brand canon's website sizes,
+  display 57, display-sm 48, h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order.
+- None is smaller than bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0, so the wordmarks beside the
+  logos (h4 and h5) keep their size. `__tests__/bundu-order.test.ts` holds both.
+- App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
+  The sizes are in `design-system/tokens.json` as `siteHeadings`.
 
 ### Fixed — `max-w-sm`, `max-w-lg`, `max-w-2xl` and the other container widths are wide again (2026-12-22, #838)
 

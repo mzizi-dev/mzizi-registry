@@ -1036,13 +1036,12 @@
     --size-control-dense: 1.75rem;
     --size-field: 2.25rem;
     --size-field-sm: 2.0625rem;
-    --fs-display: 3.5625rem;
-    --fs-display-sm: 3rem;
-    --fs-h1: 3rem;
-    --fs-h2: 2.25rem;
-    --fs-h3: 1.875rem;
-    --fs-h4: 1.5rem;
-    --fs-h5: 1.3125rem;
+    --fs-display: 3rem;
+    --fs-display-sm: 2.5625rem;
+    --fs-h1: 2.0625rem;
+    --fs-h2: 1.5rem;
+    --fs-h3: 1.3125rem;
+    --fs-h4: 1.125rem;
     --fs-body-lg: 1.0625rem;
     --fs-body: 0.9375rem;
   }
