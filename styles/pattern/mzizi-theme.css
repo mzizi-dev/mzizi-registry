@@ -18,7 +18,7 @@
   justify-content: center;
   flex-shrink: 0;
   margin: 0;
-  padding: 0;
+  padding: 0; /* mzizi-spacing-exempt: the native button reset; each size sets its inline inset */
   border: 1px solid transparent;
   border-radius: var(--r-full);
   background-color: transparent;
@@ -55,37 +55,39 @@
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Sizes: the heights are the size roles; the padding is the Mzizi rhythm. */
+  /* Sizes: the heights are the size roles; the padding and the icon gap are the control
+     layer's spacing tokens (--space-control-x, --space-control-gap and their dense steps),
+     so a button follows the Bundu floor on touch and on a desktop (mzizi-registry#806). */
   &[data-size="default"] {
-    gap: 0.5rem;
+    gap: var(--space-control-gap);
     height: var(--size-control);
-    padding-inline: 1.25rem;
-    &:has([data-icon="inline-start"]) { padding-left: 1rem; }
-    &:has([data-icon="inline-end"]) { padding-right: 1rem; }
+    padding-inline: var(--space-control-x);
+    &:has([data-icon="inline-start"]) { padding-left: var(--space-control-x-dense); }
+    &:has([data-icon="inline-end"]) { padding-right: var(--space-control-x-dense); }
   }
   &[data-size="sm"] {
-    gap: 0.5rem;
+    gap: var(--space-control-gap-dense);
     height: var(--size-control-sm);
-    padding-inline: 1rem;
-    &:has([data-icon="inline-start"]) { padding-left: 0.875rem; }
-    &:has([data-icon="inline-end"]) { padding-right: 0.875rem; }
+    padding-inline: var(--space-control-x-dense);
+    &:has([data-icon="inline-start"]) { padding-left: var(--space-chip-x-dense); }
+    &:has([data-icon="inline-end"]) { padding-right: var(--space-chip-x-dense); }
   }
   &[data-size="lg"] {
-    gap: 0.5rem;
+    gap: var(--space-control-gap);
     height: var(--size-control-lg);
-    padding-inline: 1.5rem;
-    &:has([data-icon="inline-start"]) { padding-left: 1.25rem; }
-    &:has([data-icon="inline-end"]) { padding-right: 1.25rem; }
+    padding-inline: var(--space-control-x);
+    &:has([data-icon="inline-start"]) { padding-left: var(--space-control-x); }
+    &:has([data-icon="inline-end"]) { padding-right: var(--space-control-x); }
   }
   &[data-size="icon"] {
     width: var(--size-control-icon);
     height: var(--size-control-icon);
-    padding: 0;
+    padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
   }
   &[data-size="icon-sm"] {
     width: var(--size-control-sm);
     height: var(--size-control-sm);
-    padding: 0;
+    padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
   }
 
   /* Variants */
