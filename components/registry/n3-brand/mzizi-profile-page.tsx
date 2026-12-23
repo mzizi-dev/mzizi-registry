@@ -180,7 +180,7 @@ function ProfilePage({ loading = false }: { loading?: boolean } = {}) {
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
                   <p>
                     Software engineer passionate about building technology that serves African
-                    communities. Contributor to mukoko and several open-source projects.
+                    communities. Contributor to Mukoko and several open-source projects.
                   </p>
                   <Separator />
                   <div className="flex flex-wrap gap-2">

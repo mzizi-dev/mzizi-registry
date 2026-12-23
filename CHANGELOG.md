@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the last lowercase wordmarks in components take a capital (2026-12-23, #861)
+
+The owner ruled on 2026-11-23 that every brand wordmark takes an initial capital. A recheck found 28 components and three contract examples still showing the name in lowercase text.
+
+- **Visible:** the sidebar, login, signup, splash, auth-layout, onboarding, profile, search and dashboard demos show `Mukoko` (was `mukoko`); `sidebar-15` shows `Bundu`; `ai-chat` says "Shamwari is thinking…", "How can Shamwari help you?" and "Ask Shamwari anything…".
+- **Contracts:** the `workspace-switcher` example mark is `Nyuchi console` (the muted suffix stays lowercase, as `BrandMark` draws it), the `discover-shell` example brand is `Mukoko Circles`, and two `brand-mark` clauses say "the Mukoko icon".
+- Not breaking: ids, props, `app-switcher`'s `name` values and the Mukoko lockup SVGs keep their spelling.
+
 ### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
 
 The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
