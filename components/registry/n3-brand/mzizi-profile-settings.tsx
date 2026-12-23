@@ -184,7 +184,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
                   {
                     id: "notif-updates",
                     label: "Product updates",
-                    desc: "News about mukoko features and releases",
+                    desc: "News about Mukoko features and releases",
                   },
                 ].map((item) => (
                   <div key={item.id} className="flex items-center justify-between">

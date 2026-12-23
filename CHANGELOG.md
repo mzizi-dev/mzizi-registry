@@ -22,6 +22,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 - The owner chose "Sites only" (2026-12-23). App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
   The sizes are in `design-system/tokens.json` as `siteHeadings`.
 
+### Fixed — the last lowercase wordmarks in components take a capital (2026-12-23, #861)
+
+The owner ruled on 2026-11-23 that every brand wordmark takes an initial capital. A recheck found 28 components and three contract examples still showing the name in lowercase text.
+
+- **Visible:** the sidebar, login, signup, splash, auth-layout, onboarding, profile, search and dashboard demos show `Mukoko` (was `mukoko`); `sidebar-15` shows `Bundu`; `ai-chat` says "Shamwari is thinking…", "How can Shamwari help you?" and "Ask Shamwari anything…".
+- **Contracts and docs:** the `discover-shell` doc comment's example home label is "Mukoko Circles, home"; the `workspace-switcher` example mark is `Nyuchi console` (the muted suffix stays lowercase, as `BrandMark` draws it), the `discover-shell` example brand is `Mukoko Circles`, and two `brand-mark` clauses say "the Mukoko icon".
+- Not breaking: ids, props, `app-switcher`'s `name` values and the Mukoko lockup SVGs keep their spelling.
+
 ### Security — domutils, es-toolkit and postcss-selector-parser at their patched versions (2026-12-23, #838)
 
 Advisories published on 2026-12-23 failed the Security Audit on every branch. No component, token or API response changes.

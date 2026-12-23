@@ -24,7 +24,7 @@ function Sidebar08() {
       <div className="flex h-14 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <Zap className="size-5 text-cobalt" />
-          <span className="font-serif text-lg font-semibold text-foreground">mukoko</span>
+          <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
         </div>
       </div>
       <Separator />

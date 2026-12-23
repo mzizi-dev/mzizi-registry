@@ -78,7 +78,7 @@ export function MziziAuthLayout({
       {showLogo && (
         <div className="mb-8" style={animStyle}>
           <p className="text-2xl font-bold tracking-tight">
-            <span className="text-foreground">mukoko</span>
+            <span className="text-foreground">Mukoko</span>
           </p>
         </div>
       )}

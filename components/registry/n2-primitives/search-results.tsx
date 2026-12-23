@@ -42,7 +42,7 @@ const results = [
     title: "Harare Tech Community Meetup Recap",
     href: "#",
     excerpt:
-      "Over 200 developers gathered at the Harare Innovation Hub for the monthly tech meetup. Highlights include talks on Flutter, AI safety, and the mukoko ecosystem...",
+      "Over 200 developers gathered at the Harare Innovation Hub for the monthly tech meetup. Highlights include talks on Flutter, AI safety, and the Mukoko ecosystem...",
     tags: ["Technology", "Events"],
     author: "Tendai M.",
     date: "Mar 15, 2026",

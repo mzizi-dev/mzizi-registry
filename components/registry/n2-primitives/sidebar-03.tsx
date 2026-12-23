@@ -23,7 +23,7 @@ function Sidebar03() {
     >
       <div className="flex h-14 items-center gap-2 px-4">
         <Zap className="size-5 text-cobalt" />
-        <span className="font-serif text-lg font-semibold text-foreground">mukoko</span>
+        <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
       </div>
       <div className="px-3 pb-2">
         <div className="relative">
