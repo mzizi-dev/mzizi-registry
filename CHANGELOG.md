@@ -10,6 +10,20 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.55.0] - 2026-12-23
+
+Releases the changes merged since 4.54.0 as the next minor (nyuchi/.github#80). Websites can opt in to bigger headings, seven more icons are Mzizi's own, the listing, place and alert cards lose their side stripe, and brand names in the demos take a capital.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.31.0 (2026-12-23, #838)
+
+Refs #838. The design skill tells an agent to put `data-mzizi-headings="site"` on a website and to leave app screens alone, and counts 212 icons.
+
+- **Changed:** the dependency is `^0.31.0`; `lib/skills.generated.ts`, the copies under `plugin/skills/` and `plugin-dev/skills/`, and the manifests that name the skills version follow.
+
+### Changed — `mzizi-rs` crates 0.15.0: the new icons and the alert banner (2026-12-23, #838)
+
+Every crate moves from 0.14.0 to 0.15.0, so `cargo add mzizi-roots` draws the 212-icon set and the alert banner without its side stripe.
+
 ### Added — website headings, `data-mzizi-headings="site"` (2026-12-22, #838)
 
 - The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable. Something's also some things don't have

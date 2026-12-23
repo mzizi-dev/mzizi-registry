@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.55.0",
+    title: "v4.55.0 — Bigger headings for websites, and seven more icons",
+    description:
+      "Releases the changes merged since v4.54.0 as the next minor (nyuchi/.github#80). Added: a website opts in to bigger headings with data-mzizi-headings=\"site\", 39px down to 17px on a phone and 57px down to 21px from a tablet up; app screens keep today's (#838, #857). Seven more icons are Mzizi's own, 212 in all: brain, chef hat, chip, DNA, flask, ruler and scale (#839, #858). Changed: the listing, place and alert cards draw a full 1px outline in place of a coloured side stripe (#841); the Button pattern's icon is 17px; brand names in 28 demo screens take an initial capital (#861, #862); agent skills regenerated from @nyuchi/mzizi-skills 0.31.0; crates 0.15.0 carry the icons and the alert banner. Fixed: max-w-sm, max-w-lg, max-w-2xl and the other container widths are wide again (#838, #854). Security: domutils, es-toolkit and postcss-selector-parser are at their patched versions (#863). Nothing is breaking.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 55,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-23T13:20:00.000+00:00",
+    created_at: "2026-12-23T13:20:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.54.0",
     title: "v4.54.0 — Tailwind's steps and component sizes on the Bundu Order",
     description:
