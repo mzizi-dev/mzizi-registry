@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — domutils, es-toolkit and postcss-selector-parser at their patched versions (2026-12-23, #838)
+
+Advisories published on 2026-12-23 failed the Security Audit on every branch. No component, token or API response changes.
+
+- **domutils:** `css-select` 6 pins domutils 3, which is flagged and has no patched 3.x. It moves to 7.0.0, on domutils 4.1.2, for the contract runner and, by an override, for `svgo` (a build dependency of `astro`). `htmlparser2` 12 and `domhandler` 6 move with it, so one copy of each is installed. svgo's output is the same on css-select 6 and 7 for the 30 SVG files checked.
+- **es-toolkit** 1.54.0 (through `recharts`; fixed in 1.53.1) and **postcss-selector-parser** 7.2.1 (through `shadcn`; fixed in 7.1.8), both inside the range their parent asks for.
+
 ### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
 
 The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
