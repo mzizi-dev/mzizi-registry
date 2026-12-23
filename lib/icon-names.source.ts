@@ -221,4 +221,11 @@ export const ICON_EXPORTS: Record<IconName, readonly [string, ...string[]]> = {
   fuel: ["Fuel"],
   waves: ["Waves", "WavesHorizontal"],
   landmark: ["Landmark"],
+  brain: ["Brain"],
+  "chef-hat": ["ChefHat"],
+  cpu: ["Cpu"],
+  dna: ["Dna"],
+  flask: ["FlaskConical"],
+  ruler: ["Ruler"],
+  scale: ["Scale"],
 };

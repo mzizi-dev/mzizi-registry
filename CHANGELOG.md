@@ -19,8 +19,25 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
   display 57, display-sm 48, h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order.
 - None is smaller than bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0, so the wordmarks beside the
   logos (h4 and h5) keep their size. `__tests__/bundu-order.test.ts` holds both.
-- App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
+- The owner chose "Sites only" (2026-12-23). App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
   The sizes are in `design-system/tokens.json` as `siteHeadings`.
+
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
+
+The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
+
+- **`mzizi-listing-card`** (`row` variant): no 4px mineral left border. The `mineralAccents` map is gone; the card keeps its `ring-1 ring-foreground/10` outline, the mineral shows in the category badge, and the row insets `px-3.5 py-3` (was `py-3 pr-4 pl-3`).
+- **`mzizi-place-card`** (`row` variant): no 4px left border and no inline `border-left-color` style. The icon tile keeps the mineral accent; the row insets `px-3.5 py-3`.
+- **`mzizi-alert-banner`** (`.tsx` and `.rs`, and the generated copy in `mzizi-brand`): the 3px mineral left border is a full 1px `border border-border`, and the inline `border-left-color` is gone. The tinted background, the coloured severity label and the details-button fill stay. The Rust contract test no longer allows a `border-left-color` inline style.
+- Not breaking: no prop, variant, slot or API field changed. Other components that still draw a side stripe are not changed here.
+
+### Added — seven more icons of Mzizi's own (2026-12-22, #839)
+
+Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew
+Lucide's until now; docs.mzizi.dev uses all seven.
+
+- **Visible:** an app that imports one of those names from `@/lib/icons` draws Mzizi's icon from this release.
+- **By name:** `brain`, `chef-hat`, `cpu`, `dna`, `flask`, `ruler` and `scale` in the Astro, React and Rust `Icon`.
 
 ### Changed — `design-system/`: the icon in a button is 17px (2026-12-22, #838)
 

@@ -319,10 +319,10 @@ function MziziPlaceCard({
   return render(
     cn(
       focusRing,
-      "block rounded-[var(--radius-card,14px)] border-l-4 bg-card py-3 pr-4 pl-3 ring-1 ring-foreground/10",
+      "block rounded-[var(--radius-card,14px)] bg-card px-3.5 py-3 ring-1 ring-foreground/10",
       interactive && "cursor-pointer transition-shadow hover:shadow-md"
     ),
-    { borderLeftColor: accent },
+    undefined,
     <>
       <div className="flex items-center gap-3">
         {image ? (
