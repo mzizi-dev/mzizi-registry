@@ -26,7 +26,7 @@ import {
 } from "@/lib/icons"
 
 const workspaces = [
-  { id: "mukoko", label: "mukoko", color: "bg-cobalt" },
+  { id: "mukoko", label: "Mukoko", color: "bg-cobalt" },
   { id: "events", label: "Mukoko Events", color: "bg-malachite" },
 ]
 
