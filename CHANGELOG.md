@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — website headings, `data-mzizi-headings="site"` (2026-12-22, #838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable. Something's also some things don't have
+  to move". A page or a subtree with `data-mzizi-headings="site"` takes bigger headings, and nothing else changes:
+  on a phone display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px (39, not 42, so a long word
+  still fits a 320px screen); from a tablet up the brand canon's website sizes,
+  display 57, display-sm 48, h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order.
+- None is smaller than bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0, so the wordmarks beside the
+  logos (h4 and h5) keep their size. `__tests__/bundu-order.test.ts` holds both.
+- The owner chose "Sites only" (2026-12-23). App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
+  The sizes are in `design-system/tokens.json` as `siteHeadings`.
+
 ### Fixed — the last lowercase wordmarks in components take a capital (2026-12-23, #861)
 
 The owner ruled on 2026-11-23 that every brand wordmark takes an initial capital. A recheck found 28 components and three contract examples still showing the name in lowercase text.

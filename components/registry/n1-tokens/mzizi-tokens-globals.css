@@ -1634,6 +1634,30 @@
   }
 }
 
+/* Website headings: opt in with data-mzizi-headings="site" on <html> or any element (see SITE_HEADINGS). The
+   heading utilities read --fs-* through @theme inline, so the scope reaches every heading inside it. */
+[data-mzizi-headings="site"] {
+  --fs-display: 2.4375rem; /* 39px */
+  --fs-display-sm: 2.1875rem; /* 35px */
+  --fs-h1: 2.1875rem; /* 35px */
+  --fs-h2: 1.875rem; /* 30px */
+  --fs-h3: 1.6875rem; /* 27px */
+  --fs-h4: 1.5rem; /* 24px */
+  --fs-h5: 1.3125rem; /* 21px */
+  --fs-h6: 1.0625rem; /* 17px */
+}
+@media (min-width: 48rem) {
+  [data-mzizi-headings="site"] {
+    --fs-display: 3.5625rem; /* 57px */
+    --fs-display-sm: 3rem; /* 48px */
+    --fs-h1: 3rem; /* 48px */
+    --fs-h2: 2.25rem; /* 36px */
+    --fs-h3: 1.875rem; /* 30px */
+    --fs-h4: 1.5rem; /* 24px */
+    --fs-h5: 1.3125rem; /* 21px */
+  }
+}
+
 /* Opt out until you have migrated: the sizes consumers pinned before 2026-11-01. It restores the old sizes (and so
    steps OUT of the Bundu floor: 16px body, 12px captions, 48px targets); remove it to take the floor. */
 :root[data-mzizi-sizes="legacy"] {

@@ -19,6 +19,7 @@ import {
   SHADOW,
   SPACING,
   TAILWIND_STEPS,
+  SITE_HEADINGS,
   TYPE,
   TYPE_STEPS,
 } from "../scripts/render-globals-css";
@@ -108,6 +109,22 @@ describe("the Bundu Order", () => {
       for (const v of [t.sizePx, t.fluidMinPx, t.fluidMaxPx])
         if (typeof v === "number")
           expect(onOrder(v), `typography ${t.name} has ${v}px`).toBe(true);
+  });
+
+  it("keeps the website headings on the Order and never smaller than the sites drew before (owner 2026-12-22)", () => {
+    // What bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0: the smallest step of each clamp() on a
+    // phone, and its largest from a tablet up. The wordmarks are h4 (nyuchi.com) and h5 (bundu.org, mukoko.com).
+    const before = {
+      phone: { display: 32, "display-sm": 30, h1: 32, h2: 28, h3: 24, h4: 24, h5: 20, h6: 16 },
+      tablet: { display: 56, "display-sm": 48, h1: 48, h2: 36, h3: 30, h4: 24, h5: 20 },
+    } as const;
+    for (const [layer, steps] of Object.entries(SITE_HEADINGS))
+      for (const [name, [rem, px]] of Object.entries(steps)) {
+        expect(onOrder(px), `site ${layer} --fs-${name} is ${px}px`).toBe(true);
+        expect(parseFloat(rem) * 16, `site ${layer} --fs-${name} rem`).toBe(px);
+        const was = (before[layer as keyof typeof before] as Record<string, number>)[name];
+        expect(px, `site ${layer} --fs-${name} shrank from ${was}px`).toBeGreaterThanOrEqual(was);
+      }
   });
 
   it("puts the content widths and chrome lengths in 7s", () => {
