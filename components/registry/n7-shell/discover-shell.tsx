@@ -24,7 +24,7 @@ export interface DiscoverShellLink {
 }
 
 export interface DiscoverShellProps {
-  /** The home link's accessible name, e.g. "mukoko circles, home". */
+  /** The home link's accessible name, e.g. "Mukoko Circles, home". */
   homeLabel: string;
   homeHref?: string;
   nav?: DiscoverShellLink[];
