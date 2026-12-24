@@ -1,0 +1,126 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-tv-settings.css: the Mzizi look of Settings on a television.
+ *
+ * It targets the attributes that mzizi-tv-settings emits, and reads values only
+ * from tokens.css. Load it once in the app's global stylesheet, beside
+ * mzizi-theme.css and mzizi-profile.css. It is drawn for a screen of 960 by 540,
+ * which most TVs report, and zoomed on one that reports more, so that everything
+ * in it reads the same from a sofa.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --card --card-foreground --font-family-serif
+ *   --foreground --muted --muted-foreground --ring --z-overlay
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="mzizi-tv-settings"] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 30%) minmax(0, 1fr);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  & :is(h1, h2) {
+    font-family: var(--font-family-serif);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  & h1 { font-size: 1.5em; }
+  & h2 { font-size: 1.75em; }
+}
+@media (min-width: 80rem) and (min-height: 45rem) {
+  [data-slot="mzizi-tv-settings"] { zoom: 1.333; }
+}
+@media (min-width: 120rem) and (min-height: 67.5rem) {
+  [data-slot="mzizi-tv-settings"] { zoom: 2; }
+}
+@media (min-width: 240rem) and (min-height: 135rem) {
+  [data-slot="mzizi-tv-settings"] { zoom: 4; }
+}
+/* In a layer, so that what an app puts in a section keeps the app's own margins. */
+@layer components {
+  [data-slot="mzizi-tv-settings"] :is(h1, h2) { margin: 0; }
+}
+
+/* Some TVs cut off the outer 5% of the picture. */
+[data-slot="tv-settings-side"],
+[data-slot="tv-settings-content"] {
+  min-height: 0;
+  overflow-y: auto;
+  padding-block: 1.75rem;
+  scroll-padding-block: 1.75rem;
+}
+
+[data-slot="tv-settings-side"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3125rem;
+  padding-inline: 2.1875rem 1.3125rem;
+  border-inline-end: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  & ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5625rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: the rows carry the inset */
+    list-style: none;
+  }
+}
+
+[data-slot="tv-settings-header"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding-inline-start: 1.3125rem;
+}
+
+[data-slot="tv-settings-section"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.0625rem;
+  padding: 0.4em 1.3125rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  & > svg { flex-shrink: 0; width: 1.4em; height: 1.4em; }
+  &[aria-current="page"] { background-color: var(--muted); }
+}
+/* Every focus, not only :focus-visible: some TV browsers never match that. */
+[data-slot="mzizi-tv-settings"] :is(a, button, [tabindex="0"]):focus,
+[data-slot="mzizi-tv-settings"] label:has(> :is([type="radio"], [type="checkbox"]):focus) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="tv-settings-section"]:focus {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+[data-slot="tv-settings-content"] {
+  padding-inline: 2.625rem 3.0625rem;
+  & > section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 42em;
+  }
+}
+[data-slot="tv-settings-description"] {
+  margin-top: 0.4375rem;
+  color: var(--muted-foreground);
+  & > p { margin: 0; }
+}

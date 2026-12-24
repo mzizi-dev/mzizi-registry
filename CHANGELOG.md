@@ -10,6 +10,40 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.59.0] - 2026-12-24
+
+Releases the changes merged since 4.58.0 as the next minor (nyuchi/.github#80). Settings gets a page made for the TV remote.
+
+### Added — `mzizi-tv-settings`: Settings on a television, for a remote (2026-12-24, #866)
+
+Refs #866. It comes from the Bundu Family app. The sections stand down the side and the open one is beside them, in place of the tabs that a phone has. Up and down show each section, right goes into it, left comes back, and Back closes it. Load `styles/pattern/mzizi-tv-settings.css` once.
+
+- **`mzizi-profile-parts`:** the rows of the parts are marked for a remote, so theme, devices, organizations, interests and apps work inside it as they are.
+- **`use-remote-navigation`:** a row around other rows no longer counts as a step of its own, so an app that had wrapped a part keeps working.
+
+### Added — a short name beside the mark (2026-12-24, #866)
+
+Refs #866. `mzizi-header` and `mzizi-sidebar` take `shortName`, for an app whose mark already says the rest: Bundu Family shows "Family" beside the wild dog. The home link keeps the full `appName` for screen readers, and on a phone under 384 px the header shows the mark alone. An app that does not pass it sees no change.
+
+### Changed — one button and one heading in the interest and activity tabs (2026-12-24, #866)
+
+Refs #866. "Sign in", "Add an interest" and "Try again" took the app's own button, so they were 36 px high in Mukoko Events and 56 px in Mukoko Weather. `mzizi-profile.css` now draws them, 45 px high and in the chips' text size, and sets the heading above each group of activities. The text size is still the app's `--fs-body`: an app that wants the same size as the others uses Mzizi's value.
+
+### Fixed — five sections fit the floating menu, and one key opens one sidebar (2026-12-24, #866)
+
+Refs #866. Found while Mukoko Events took the shared header and sidebar.
+
+- **`mzizi-bottom-nav`:** five sections with longer names, such as "My events", fit on a 390 px phone. A name that still does not fit is cut with an ellipsis and stays inside its button.
+- **`sidebar`:** Ctrl or Cmd and B no longer opens an outer sidebar as well when one is inside another.
+
+### Fixed — three faults in the identity parts (2026-12-24, #866)
+
+Refs #866. Found in review of the npm package that will carry them.
+
+- **`WelcomeStep`:** a photo that the browser cannot open is not sent, and the page says so. Before, it was sent while the page still showed the old one.
+- **`WelcomeStep`:** a name that arrives after the page has drawn is filled in, unless the person has started typing.
+- **`MziziProfileTabs`:** with an address that names no tab, the arrow keys move on from the first tab, which has the focus.
+
 ## [4.58.0] - 2026-12-24
 
 Releases the changes merged since 4.57.0 as the next minor (nyuchi/.github#80). Television gets a menu made for a remote, and reading pages get one layout.

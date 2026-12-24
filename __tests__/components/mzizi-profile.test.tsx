@@ -18,6 +18,7 @@ import {
   ActivityPicker,
   InterestPicker,
   ThemeChoice,
+  WelcomeStep,
 } from "@/components/registry/n13-identity/mzizi-profile-parts";
 import { MziziProfileTabs } from "@/components/registry/n13-identity/mzizi-profile-tabs";
 import { MziziProfilePageLayout } from "@/components/registry/n13-identity/mzizi-profile-page-layout";
@@ -425,4 +426,64 @@ describe("MziziProfilePageLayout", () => {
     expect(box.querySelectorAll("h1")).toHaveLength(1);
     expect(box.querySelectorAll('[role="tab"]')).toHaveLength(3);
   });
+});
+
+describe("the welcome step", () => {
+  const field = (box: Element) =>
+    box.querySelector<HTMLInputElement>('input[autocomplete="name"]')!;
+
+  it("fills in a name that arrives late, but not over what is being typed", () => {
+    const { box, rerender } = render(<WelcomeStep onDone={() => {}} />);
+    rerender(<WelcomeStep name="Tariro" onDone={() => {}} />);
+    expect(field(box).value).toBe("Tariro");
+    act(() => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!.call(field(box), "Tariro M");
+      field(box).dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    rerender(<WelcomeStep name="Tariro Moyo" onDone={() => {}} />);
+    expect(field(box).value).toBe("Tariro M");
+  });
+
+  it("says when a photo cannot be opened, and does not send it", async () => {
+    vi.stubGlobal("createImageBitmap", () => Promise.reject(new Error("HEIC")));
+    const onDone = vi.fn();
+    const { box } = render(<WelcomeStep name="Tariro" onDone={onDone} />);
+    const file = box.querySelector<HTMLInputElement>('input[type="file"]')!;
+    Object.defineProperty(file, "files", {
+      value: [new File(["x"], "a.heic")],
+    });
+    await act(async () => {
+      file.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(box.querySelector('[role="alert"]')!.textContent).toContain(
+      "could not be opened",
+    );
+    await act(async () => box.querySelector("form")!.requestSubmit());
+    expect(onDone).toHaveBeenCalledWith({ name: "Tariro", photo: undefined });
+    vi.unstubAllGlobals();
+  });
+});
+
+it("moves along the tabs from the first one when the address names none", () => {
+  const onTabChange = vi.fn();
+  const { box } = render(
+    <MziziProfileTabs
+      tabs={["a", "b", "c"].map((id) => ({ id, label: id }))}
+      activeTab="nothing"
+      onTabChange={onTabChange}
+    />,
+  );
+  const first = box.querySelector<HTMLElement>('[role="tab"]')!;
+  first.focus();
+  for (const key of ["ArrowRight", "ArrowLeft"])
+    act(
+      () =>
+        void first.dispatchEvent(
+          new KeyboardEvent("keydown", { key, bubbles: true }),
+        ),
+    );
+  expect(onTabChange.mock.calls).toEqual([["b"], ["c"]]);
 });

@@ -80,6 +80,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n13-identity/mzizi-profile-settings.tsx",
   "n13-identity/mzizi-profile-tabs.tsx",
   "n13-identity/mzizi-settings-page.tsx",
+  "n13-identity/mzizi-tv-settings.tsx",
   "n2-primitives/accordion.tsx",
   "n2-primitives/activity-feed.tsx",
   "n2-primitives/address-code.astro",

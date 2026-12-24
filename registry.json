@@ -17733,6 +17733,50 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity"],
+      "dependencies": [],
+      "description": "A person's Settings on a television, for a remote: the sections stand down the side and the open one is beside them. It takes the place of the tabs there and holds the same parts, such as theme, devices and organizations.",
+      "docs": "Use it for: Settings in a Google TV or Apple TV web view, Settings on signage and always-on displays.\nIncludes: Up and down show each section, right goes into it and left comes back, Back closes it, and focus goes back to where it was, OK also works on the theme previews and on tick boxes, The parts of mzizi-profile-parts go inside it as they are, No styling class: the look is in styles/pattern/mzizi-tv-settings.css.\nAccessibility: A dialog named by its title, The section shown carries aria-current, The focused section is a full pill in the text colour with a ring, Focus is never lost.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-tv-settings",
+      "files": [
+        {
+          "path": "components/registry/n13-identity/mzizi-tv-settings.tsx",
+          "target": "components/ui/mzizi-tv-settings.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A dialog named by its title",
+          "The section shown carries aria-current",
+          "The focused section is a full pill in the text colour with a ring",
+          "Focus is never lost"
+        ],
+        "collection": "identity",
+        "features": [
+          "Up and down show each section, right goes into it and left comes back",
+          "Back closes it, and focus goes back to where it was",
+          "OK also works on the theme previews and on tick boxes",
+          "The parts of mzizi-profile-parts go inside it as they are",
+          "No styling class: the look is in styles/pattern/mzizi-tv-settings.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Settings in a Google TV or Apple TV web view",
+          "Settings on signage and always-on displays"
+        ]
+      },
+      "name": "mzizi-tv-settings",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/use-remote-navigation"
+      ],
+      "title": "Mzizi Tv Settings",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
       "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible, with a one-row compact badge and an optional force-update for critical patches.",

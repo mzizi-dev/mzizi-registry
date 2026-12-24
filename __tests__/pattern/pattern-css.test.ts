@@ -7,7 +7,7 @@
  *                  colour, radius, font, padding or identity-bearing value.
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
- *                  tokens.css variables. mzizi-tv-nav.css and mzizi-reading-page.css do the same.
+ *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css and mzizi-reading-page.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -160,6 +160,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
 
 describe.each([
   ["mzizi-tv-nav.css", "n7-shell/mzizi-tv-nav.tsx", ["tv-nav-item"]],
+  ["mzizi-tv-settings.css", "n13-identity/mzizi-tv-settings.tsx", ["tv-settings-section"]],
   ["mzizi-reading-page.css", "n6-pages/mzizi-reading-page.tsx", ["page-body-back"]],
 ])("%s draws its component", (sheet, component, controls) => {
   const css = read(sheet)
@@ -231,7 +232,7 @@ describe("the Bundu floor, resolved from tokens.css", () => {
 })
 
 describe("the tokens a page's stylesheet needs", () => {
-  test.each(["mzizi-profile", "mzizi-tv-nav", "mzizi-reading-page"])(
+  test.each(["mzizi-profile", "mzizi-tv-nav", "mzizi-tv-settings", "mzizi-reading-page"])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
       const css = read(`${name}.css`)

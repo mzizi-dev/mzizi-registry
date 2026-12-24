@@ -8450,6 +8450,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "shortName",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "brand",
       "type": "BrandName",
       "required": false
@@ -10869,6 +10874,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "shortName",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "brand",
       "type": "BrandName",
       "required": false
@@ -11388,6 +11398,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onIdleChange",
       "type": "(idle: boolean) => void",
+      "required": false
+    }
+  ],
+  "mzizi-tv-settings": [
+    {
+      "name": "sections",
+      "type": "TvSettingsSection[]",
+      "required": true
+    },
+    {
+      "name": "activeSection",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "onSectionChange",
+      "type": "(id: string) => void",
+      "required": true
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
       "required": false
     }
   ],

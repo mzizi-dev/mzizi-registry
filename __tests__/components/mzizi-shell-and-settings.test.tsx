@@ -11,6 +11,10 @@ import {
   SettingsSection,
   SettingsSwitchRow,
 } from "@/components/registry/n2-primitives/settings-layout";
+import {
+  SidebarProvider,
+  useSidebar,
+} from "@/components/registry/n2-primitives/sidebar";
 import { DashboardLayout } from "@/components/registry/n6-pages/mzizi-dashboard-layout";
 import { MziziBottomNav } from "@/components/registry/n7-shell/mzizi-bottom-nav";
 import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header";
@@ -100,6 +104,22 @@ describe("MziziHeader", () => {
     expect(box.querySelector('[data-slot="mineral-strip"]')).toBeNull();
     rerender(<MziziHeader sidebarTrigger="never" mineralStrip />);
     expect(box.querySelector('[data-slot="mineral-strip"]')).not.toBeNull();
+  });
+
+  it("shows the short name, and keeps the whole name on the home link", () => {
+    const { box, rerender } = render(
+      <MziziHeader
+        appName="Bundu Family"
+        shortName="Family"
+        sidebarTrigger="never"
+      />,
+    );
+    const home = box.querySelector("a")!;
+    expect(home.textContent).toBe("Family");
+    expect(home.getAttribute("aria-label")).toBe("Bundu Family home");
+    rerender(<MziziHeader appName="Events" sidebarTrigger="never" />);
+    expect(home.textContent).toBe("Events");
+    expect(home.hasAttribute("aria-label")).toBe(false);
   });
 
   it("takes the page's surface once the page has scrolled", () => {
@@ -201,6 +221,34 @@ describe("brand and sidebar", () => {
     path = "/today";
     rerender(layout({ sidebar: "over", version: "2" }));
     expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
+  });
+
+  it("lets only the inner of two sidebars answer the shortcut, every time", () => {
+    const State = ({ id }: { id: string }) => (
+      <i id={id}>{String(useSidebar().open)}</i>
+    );
+    render(
+      <SidebarProvider>
+        <State id="outer" />
+        <SidebarProvider>
+          <State id="inner" />
+        </SidebarProvider>
+      </SidebarProvider>,
+    );
+    const read = () =>
+      ["outer", "inner"].map((id) => document.getElementById(id)!.textContent);
+    for (const inner of ["false", "true", "false"]) {
+      act(() => {
+        window.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "b",
+            ctrlKey: true,
+            cancelable: true,
+          }),
+        );
+      });
+      expect(read()).toEqual(["true", inner]);
+    }
   });
 
   it("has a close button when it is over the page", () => {

@@ -92,17 +92,24 @@ function SidebarProvider({
   }, [isMobile, setOpen, setOpenMobile])
 
   // Adds a keyboard shortcut to toggle the sidebar.
+  // The listener is added once: a sidebar inside another one then always answers first.
+  const toggleRef = React.useRef(toggleSidebar)
+  React.useEffect(() => {
+    toggleRef.current = toggleSidebar
+  })
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // A sidebar inside another one may have answered already.
+      if (event.defaultPrevented) return
       if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
-        toggleSidebar()
+        toggleRef.current()
       }
     }
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [toggleSidebar])
+  }, [])
 
   // We add a state so that we can do data-state="expanded" or "collapsed".
   // This makes it easier to style the sidebar with Tailwind classes.
