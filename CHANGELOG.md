@@ -10,6 +10,21 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.60.0] - 2026-12-24
+
+Releases the changes merged since 4.59.0 as the next minor (nyuchi/.github#80). Mukoko Events can draw all its icons from Mzizi.
+
+### Added — 18 icons for events, voting and places to go (2026-12-24, #866)
+
+Refs #866. Mukoko Events still took these from Lucide: `radio-tower`, `arrow-up-circle`, `cloud-upload`, `trophy`, `shield-alert`, `message-warning`, `calendar-range`, `calendar-plus`, `calendar-clock`, `image-plus`, `rows-3`, `accessibility`, `mountain`, `vote`, `utensils`, `lightbulb`, `shuffle` and `corner-down-left`. Each is Mzizi's own drawing, and `@/lib/icons` exports it under the names that Lucide uses, aliases included. The crates move to 0.19.0, because `mzizi-roots` carries the icons.
+
+### Fixed — a photo and an address that are still on their way (2026-12-24, #866)
+
+Refs #866. Found in the review of `@bundu/identity`.
+
+- **`mzizi-profile-card`:** opening the name editor while a photo uploads no longer hides "Saving" and frees the camera button, so a second photo cannot overtake the first. The pencil waits until the photo is up.
+- **`AddressForm`:** when the app tidies the address it was sent and gives back a new one, the field shows that, and Save goes away.
+
 ## [4.59.0] - 2026-12-24
 
 Releases the changes merged since 4.58.0 as the next minor (nyuchi/.github#80). Settings gets a page made for the TV remote.

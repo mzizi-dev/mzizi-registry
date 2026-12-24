@@ -465,12 +465,18 @@ export function AddressForm({
   const id = React.useId()
   const [draft, setDraft] = React.useState(value)
   const [saved, setSaved] = React.useState(value)
+  const [sent, setSent] = React.useState<{ text: string; before: string }>()
   const [finding, setFinding] = React.useState(false)
   const { progress, saving, run, clear } = useSaveProgress()
   // Follow the app's value when it changes, without losing what is being typed.
   if (saved !== value) {
     setSaved(value)
     if (draft === saved) setDraft(value)
+  }
+  // An app may tidy the address: once it is saved, the first new value takes the place of what was sent.
+  if (sent && sent.before !== value) {
+    setSent(undefined)
+    if (draft.trim() === sent.text) setDraft(value)
   }
   const clean = draft.trim()
   const busy = saving || finding
@@ -482,8 +488,10 @@ export function AddressForm({
         className={className}
         onSubmit={(event) => {
           event.preventDefault()
-          if (clean && clean !== value && !busy)
-            void run(() => onSave(clean), "Saved", "The address was not saved. Try again.")
+          if (!clean || clean === value || busy) return
+          void run(() => onSave(clean), "Saved", "The address was not saved. Try again.").then(
+            (ok) => ok && setSent({ text: clean, before: value })
+          )
         }}
       >
         <label htmlFor={id}>{label}</label>
