@@ -217,7 +217,7 @@ describe("one definition, every copy agrees", () => {
       /default: \{ value: `\$\{BUNDU_FLOOR\.hitAreaPx\}px`, description: "Default interactive element height/,
     );
     expect(idx).toMatch(
-      /button: \{ height: "49px", heightSm: "49px", heightLg: "56px" \}/,
+      /button: \{ height: "42px", heightSm: "42px", heightLg: "49px", heightXl: "56px" \}/,
     );
     const minTouch = ROLES.find((r) => r.name === "spacing-touch-min")!
       .default as { px: number };

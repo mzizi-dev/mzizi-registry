@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Link } from "@/lib/icons"
 
 type ChainStatus =
   "connected" | "reconnecting" | "rpc-error" | "chain-reorg" | "wallet-disconnected"
@@ -82,21 +83,11 @@ export function MziziChainResilience({
         className="flex size-10 shrink-0 items-center justify-center rounded-full"
         style={{ backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)` }}
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={config.color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <Link
           className={status === "reconnecting" ? "animate-spin" : ""}
-        >
-          <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
-          <path d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-        </svg>
+          size={20}
+          color={config.color}
+        />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium" style={{ color: config.color }}>

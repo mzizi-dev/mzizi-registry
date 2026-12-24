@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { WifiOff } from "@/lib/icons"
 
 type ConnectivityRequirement = "none" | "cached" | "edge" | "cloud"
 type ConnectivityState = "online" | "edge-only" | "cached-only" | "offline"
@@ -87,19 +88,7 @@ export function MziziOfflineGate({
         className="flex size-10 shrink-0 items-center justify-center rounded-full"
         style={{ backgroundColor: `color-mix(in srgb, ${stateConfig.color} 15%, transparent)` }}
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={stateConfig.color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01" />
-        </svg>
+        <WifiOff size={20} color={stateConfig.color} />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">{featureName} requires a connection</p>

@@ -50,7 +50,7 @@ export function OpenInApp({
   return (
     <div className="flex flex-col items-start gap-2" data-slot="open-in-app">
       <div className="flex flex-wrap items-center gap-3">
-        <a href={url} className={buttonVariants({ variant, size: "md" })} data-variant={variant}>
+        <a href={url} className={`${buttonVariants({ variant, size: "md" })} pointer-coarse:h-control-lg`} data-variant={variant}>
           {label}
         </a>
         {children}

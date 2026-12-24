@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Clock, EyeOff, MapPin, TriangleAlert, type LucideIcon } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CONTENT GATE — Layer 4 Safety & Trust
@@ -34,13 +35,11 @@ interface MziziContentGateProps {
   className?: string
 }
 
-const GATE_ICONS: Record<GateType, string> = {
-  age: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
-  location: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z",
-  sensitivity:
-    "M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243",
-  custom:
-    "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z",
+const GATE_ICONS: Record<GateType, LucideIcon> = {
+  age: Clock,
+  location: MapPin,
+  sensitivity: EyeOff,
+  custom: TriangleAlert,
 }
 
 const GATE_LABELS: Record<GateType, string> = {
@@ -91,7 +90,7 @@ export function MziziContentGate({
   if (!failedCheck) return <>{children}</>
   if (fallback) return <>{fallback}</>
 
-  const icon = GATE_ICONS[failedCheck.type]
+  const GateIcon = GATE_ICONS[failedCheck.type]
   const label = GATE_LABELS[failedCheck.type]
 
   return (
@@ -106,19 +105,7 @@ export function MziziContentGate({
       )}
     >
       <div className="flex size-14 items-center justify-center rounded-full bg-[var(--status-warning,#F59E0B)]/15">
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--status-warning, #F59E0B)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d={icon} />
-        </svg>
+        <GateIcon size={28} color="var(--status-warning, #F59E0B)" />
       </div>
       <div>
         <p

@@ -500,11 +500,11 @@
     {
       "name": "site/icon",
       "title": "Icon",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "site/icon.contract.json",
       "astro": "site-icon",
       "tsx": "site-icon",
-      "rs": null
+      "rs": "site-icon"
     },
     {
       "name": "site/mineral-strip",

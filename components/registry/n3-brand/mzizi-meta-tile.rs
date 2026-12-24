@@ -98,9 +98,9 @@ pub fn MziziMetaTile(props: MziziMetaTileProps) -> Element {
         CHIP_SURFACE
     };
     let primary_class = if props.caption.is_some() {
-        "truncate text-[16px] leading-[1.25] font-semibold text-foreground mt-1"
+        "truncate text-[17px] leading-[1.25] font-semibold text-foreground mt-1"
     } else {
-        "truncate text-[16px] leading-[1.25] font-semibold text-foreground"
+        "truncate text-[17px] leading-[1.25] font-semibold text-foreground"
     };
     rsx! {
         div {

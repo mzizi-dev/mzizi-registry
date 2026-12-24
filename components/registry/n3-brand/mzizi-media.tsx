@@ -511,7 +511,7 @@ export function MziziStoryRing({
           </div>
         </div>
       </div>
-      <span className="max-w-[64px] truncate text-sm text-muted-foreground">
+      <span className="max-w-[66px] truncate text-sm text-muted-foreground">
         {name.split(" ")[0]}
       </span>
     </button>

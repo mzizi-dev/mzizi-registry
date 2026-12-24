@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Link } from "@/lib/icons"
 
 type ChainId =
   "nyuchi-mainnet" | "nyuchi-testnet" | "polygon" | "polygon-amoy" | "ethereum" | "unknown"
@@ -70,20 +71,7 @@ export function MziziChainGate({
       )}
     >
       <div className="flex size-14 items-center justify-center rounded-full bg-[var(--status-info,#3B82F6)]/15">
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--status-info, #3B82F6)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
-          <path d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-        </svg>
+        <Link size={28} color="var(--status-info, #3B82F6)" />
       </div>
       <div>
         <p

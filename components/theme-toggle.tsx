@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/registry/n2-primitives/button"
-import { Sun, Moon, Monitor } from "lucide-react"
+import { Sun, Moon, Monitor } from "@/lib/icons"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()

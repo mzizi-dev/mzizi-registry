@@ -2,6 +2,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useMziziHarness } from "@/lib/harness";
+import { Wallet } from "@/lib/icons";
 
 type WalletStatus =
   "disconnected" | "connecting" | "connected" | "wrong-network";
@@ -107,21 +108,7 @@ export function MziziWalletGate({
       )}
     >
       <div className="flex size-14 items-center justify-center rounded-full bg-[var(--color-tanzanite,#B388FF)]/15">
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--color-tanzanite, #B388FF)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="2" y="6" width="20" height="14" rx="2" />
-          <path d="M16 14h.01" />
-          <path d="M2 10h20" />
-        </svg>
+        <Wallet size={28} color="var(--color-tanzanite, #B388FF)" />
       </div>
       <div>
         <p

@@ -205,19 +205,26 @@ describe("the public plugin carries the published skills", () => {
     );
   });
 
-  it("is installable from this repository's marketplace", () => {
+  it("sends installs made from this repository to mzizi-dev/mzizi-plugin", () => {
+    // People installed `mzizi@mzizi` from here before the plugins moved (2026-12-22). These
+    // names and this file keep their copies updating.
     const market = JSON.parse(
       fs.readFileSync(
         path.join(root, ".claude-plugin/marketplace.json"),
         "utf-8",
       ),
     );
+    expect(market.name).toBe("mzizi");
     expect(market.plugins.map((p: { name: string }) => p.name)).toEqual([
-      manifest().name,
-      manifestOf("plugin-dev").name,
+      "mzizi",
+      "mzizi-dev",
     ]);
-    expect(market.plugins[0].source).toBe("./plugin");
-    expect(market.plugins[1].source).toBe("./plugin-dev");
+    for (const p of market.plugins)
+      expect(p.source).toEqual({
+        source: "git-subdir",
+        url: "https://github.com/mzizi-dev/mzizi-plugin.git",
+        path: `plugins/${p.name}`,
+      });
   });
 
   it("gives the dev plugin the hooks module and the scripts", () => {
@@ -355,8 +362,10 @@ describe("the portable manifest is the same plugin", () => {
     expect(market.plugins).toHaveLength(1);
     expect(market.plugins[0].name).toBe(portable().name);
     expect(market.plugins[0].source).toEqual({
-      source: "local",
-      path: "./plugin",
+      source: "git-subdir",
+      url: "https://github.com/mzizi-dev/mzizi-plugin.git",
+      path: "./plugins/mzizi",
+      ref: "main",
     });
     expect(market.plugins[0].policy.installation).toBe("AVAILABLE");
   });

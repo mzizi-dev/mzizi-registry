@@ -173,7 +173,7 @@ export function MziziRoutePlanner({
                         : "bg-muted-foreground/30"
                   )}
                 />
-                {i < stops.length - 1 && <div className="min-h-[16px] w-px flex-1 bg-border" />}
+                {i < stops.length - 1 && <div className="min-h-[17px] w-px flex-1 bg-border" />}
               </div>
               <div className="min-w-0 flex-1">
                 <p

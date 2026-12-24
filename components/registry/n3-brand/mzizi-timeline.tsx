@@ -111,7 +111,7 @@ function TimelineRow({ item, index }: { item: TimelineItem; index: number }) {
           )}
           {item.category && <span className="truncate">{item.category}</span>}
         </div>
-        <h3 className="mt-1 truncate text-[16px] leading-[1.25] font-semibold text-foreground">
+        <h3 className="mt-1 truncate text-[17px] leading-[1.25] font-semibold text-foreground">
           {item.title}
         </h3>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
@@ -189,7 +189,7 @@ function MziziTimeline({ items, loading = false, emptyState, className }: MziziT
               {Array.from({ length: 2 }).map((_, ri) => (
                 <div
                   key={ri}
-                  className="h-[76px] animate-pulse rounded-[var(--radius-card,14px)] border bg-card"
+                  className="h-[77px] animate-pulse rounded-[var(--radius-card,14px)] border bg-card"
                 />
               ))}
             </div>

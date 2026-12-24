@@ -7,10 +7,18 @@
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! NYUCHI UPDATE PROMPT — N7 shell, Dioxus.
+//! MZIZI UPDATE PROMPT — N7 shell, Dioxus.
 //!
-//! The Rust sibling of `mzizi-update-prompt.tsx`: a bottom-sheet asking the user to refresh
-//! for a new version, sharing its contract — same `data-slot`, same critical/optional split.
+//! The Rust sibling of `mzizi-update-prompt.tsx`: tells people a new version is ready and
+//! lets them choose when to take it, sharing its contract: same `data-slot`, same
+//! critical/optional split, same `compact` badge.
+//!
+//! # Accessibility
+//!
+//! An optional update is a status message (WCAG 4.1.3): announced politely, never taking
+//! focus. The live region stays mounted while the prompt is hidden, because a region that
+//! arrives together with its text is often not announced. A critical update asks for a
+//! decision, so it alone is an `alertdialog`, with focus on "Update".
 //!
 //! # The harness's motion preference is a parameter, not a dependency
 //!
@@ -22,9 +30,34 @@
 
 use dioxus::prelude::*;
 
-const ROOT: &str = "fixed right-4 bottom-20 left-4 z-50 mx-auto max-w-sm rounded-[var(--radius-xl,17px)] border border-border bg-card p-4 shadow-2xl";
+const POSITION: &str =
+    "fixed right-4 bottom-20 left-4 z-50 mx-auto border border-border bg-card shadow-2xl";
+const CARD: &str = "max-w-sm rounded-[var(--radius-xl,17px)] p-4";
+const BADGE: &str =
+    "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4";
 const UPDATE_BUTTON: &str = "min-h-[48px] flex-1 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const DISMISS_BUTTON: &str = "min-h-[48px] rounded-full bg-muted px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted/80";
+const DISMISS_BUTTON: &str = "min-h-[48px] rounded-full bg-muted px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const BADGE_UPDATE_BUTTON: &str = "min-h-[45px] rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const BADGE_DISMISS_BUTTON: &str = "min-h-[45px] rounded-full px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+/// Names the body for a critical update's `aria-describedby`; an app shows one prompt.
+const BODY_ID: &str = "mzizi-update-prompt-body";
+
+/// How much room the prompt takes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum UpdatePromptSize {
+    /// The full card.
+    #[default]
+    Default,
+    /// The one-row badge. A critical update always draws the full card.
+    Compact,
+}
+
+/// Whether the badge is drawn: asked for, and not a critical update.
+#[must_use]
+pub fn is_compact(size: UpdatePromptSize, is_critical: bool) -> bool {
+    size == UpdatePromptSize::Compact && !is_critical
+}
 
 /// Join a base class string with a consumer's extra classes.
 fn join(base: &str, extra: &str) -> String {
@@ -74,6 +107,9 @@ pub struct UpdatePromptProps {
     /// Whether declining is not an option — hides the dismiss button.
     #[props(default = false)]
     pub is_critical: bool,
+    /// The full card or the one-row badge.
+    #[props(default)]
+    pub size: UpdatePromptSize,
     /// Called when the user chooses to update.
     #[props(default)]
     pub on_update: Option<EventHandler<()>>,
@@ -98,19 +134,37 @@ pub struct UpdatePromptProps {
     pub attributes: Vec<Attribute>,
 }
 
-/// A bottom-sheet prompting the user to refresh for a new version.
+/// Tells people a new version is ready, as a card or a one-row badge.
 #[component]
 pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
-    if !props.visible {
-        return rsx! {};
-    }
-
+    let compact = is_compact(props.size, props.is_critical);
     let heading = if props.is_critical {
         "Critical update required"
     } else {
         "Update available"
     };
-    let body = body_text(props.version.as_deref(), props.is_critical);
+    let body = if compact {
+        props.version.as_deref().map(|v| format!("Version {v}"))
+    } else {
+        Some(body_text(props.version.as_deref(), props.is_critical))
+    };
+    // The live region stays mounted while hidden: see the module docs.
+    let class = if props.visible {
+        let surface = format!("{POSITION} {}", if compact { BADGE } else { CARD });
+        join(&surface, &props.class)
+    } else {
+        "sr-only".to_owned()
+    };
+    let role = match (props.visible, props.is_critical) {
+        (false, _) => None,
+        (true, true) => Some("alertdialog"),
+        (true, false) => Some("group"),
+    };
+    let (update_class, dismiss_class) = if compact {
+        (BADGE_UPDATE_BUTTON, BADGE_DISMISS_BUTTON)
+    } else {
+        (UPDATE_BUTTON, DISMISS_BUTTON)
+    };
     let style = entrance_style(
         props.prefers_reduced_motion,
         props.enter_duration_ms,
@@ -122,29 +176,50 @@ pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
         div {
             "data-slot": "mzizi-update-prompt",
             "data-portal": "https://mzizi.dev/components/mzizi-update-prompt",
-            role: "alertdialog",
-            "aria-label": "Update available",
-            style: "{style}",
-            class: join(ROOT, &props.class),
+            "data-state": if props.visible { "open" } else { "closed" },
+            "data-size": if compact { "compact" } else { "default" },
+            role,
+            "aria-label": if props.visible { Some(heading) } else { None },
+            "aria-describedby": if props.visible && props.is_critical { Some(BODY_ID) } else { None },
+            style: if props.visible { Some(style) } else { None },
+            class,
             ..props.attributes,
 
-            p { class: "text-sm font-semibold", "{heading}" }
-            p { class: "mt-1 text-xs text-muted-foreground", "{body}" }
-            div { class: "mt-3 flex gap-2",
-                button {
-                    class: UPDATE_BUTTON,
-                    onclick: move |_| {
-                        if let Some(h) = props.on_update { h.call(()) }
-                    },
-                    "Update"
+            div {
+                role: if props.is_critical { None } else { Some("status") },
+                class: "min-w-0",
+                if props.visible {
+                    p { class: "text-sm font-semibold", "{heading}" }
+                    if let Some(body) = body {
+                        p {
+                            id: BODY_ID,
+                            class: if compact { "text-xs text-muted-foreground" } else { "mt-1 text-xs text-muted-foreground" },
+                            "{body}"
+                        }
+                    }
                 }
-                if show_dismiss {
+            }
+            if props.visible {
+                div {
+                    class: if compact { "flex shrink-0 items-center gap-2" } else { "mt-3 flex gap-2" },
                     button {
-                        class: DISMISS_BUTTON,
+                        r#type: "button",
+                        autofocus: props.is_critical,
+                        class: update_class,
                         onclick: move |_| {
-                            if let Some(h) = props.on_dismiss { h.call(()) }
+                            if let Some(h) = props.on_update { h.call(()) }
                         },
-                        "Later"
+                        "Update"
+                    }
+                    if show_dismiss {
+                        button {
+                            r#type: "button",
+                            class: dismiss_class,
+                            onclick: move |_| {
+                                if let Some(h) = props.on_dismiss { h.call(()) }
+                            },
+                            "Later"
+                        }
                     }
                 }
             }
@@ -189,5 +264,14 @@ mod tests {
     fn the_update_button_meets_the_touch_floor() {
         assert!(UPDATE_BUTTON.contains("min-h-[48px]"));
         assert!(DISMISS_BUTTON.contains("min-h-[48px]"));
+        assert!(BADGE_UPDATE_BUTTON.contains("min-h-[45px]"));
+        assert!(BADGE_DISMISS_BUTTON.contains("min-h-[45px]"));
+    }
+
+    #[test]
+    fn a_critical_update_never_shrinks_to_the_badge() {
+        assert!(is_compact(UpdatePromptSize::Compact, false));
+        assert!(!is_compact(UpdatePromptSize::Compact, true));
+        assert!(!is_compact(UpdatePromptSize::Default, false));
     }
 }

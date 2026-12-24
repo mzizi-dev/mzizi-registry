@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { X } from "@/lib/icons"
 
 interface Notification {
   id: string
@@ -85,17 +86,7 @@ export function MziziNotificationCenter({
               aria-label="Close"
               className="flex size-control-sm pointer-coarse:size-touch-min items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
+              <X size={16} />
             </button>
           </div>
         </header>
@@ -142,17 +133,7 @@ export function MziziNotificationCenter({
                     aria-label="Dismiss"
                     className="flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center self-start text-muted-foreground/40 hover:text-muted-foreground"
                   >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                    >
-                      <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
+                    <X size={12} />
                   </button>
                 )}
               </div>

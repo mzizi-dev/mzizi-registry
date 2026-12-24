@@ -494,6 +494,52 @@ bash hygiene.sh sweep --exclude "${TMPDIR:-/tmp}/<your-task>" --apply  # then ac
 Report the result: what was freed, how many clones were deleted, and every `KEEP` with its
 reason.
 
+## The long-lived workspace (`~/GitHub`)
+
+Everything above is about clones an agent makes for a task. The owner's own workspace, the
+folder that holds the real clones (usually `~/GitHub/<org>/<repo>`), fills up the same way when
+nobody owns the cleanup. On 2026-12-15 one such tree held about 230 repositories: roughly 90
+were extra worktrees and scratch clones of repos that already had a primary clone, build output
+had been committed in several repos (a Rust `target/` of 1,063 files, a 2,620-file fuzz
+`target/`), and work-in-progress sat uncommitted for weeks. A scan for "unpushed" branches also
+flagged about 40 branches whose pull requests were long merged, because GitHub deletes the
+remote branch on merge and the local one stays behind. Nothing was lost, but nobody could tell
+real unsaved work from leftovers.
+
+The rules for that folder:
+
+1. **One primary clone per repository, and nothing else.** A worktree or a second clone for a
+   task goes under `${TMPDIR:-/tmp}` (`hygiene.sh worktree`, `hygiene.sh clone`), never beside the
+   primary clone. Names such as `<repo>-wt-<x>`, `_scratch` or `_work` are a sign it was made in
+   the wrong place.
+2. **Commit early, push early.** Work in progress goes to a branch and to the remote at least
+   once a day, and always before a worktree or clone is closed. A `wip/<date>` branch is fine:
+   `git switch -c wip/$(date +%F) && git add -A && git commit -m "wip: <what>" && git push -u origin HEAD`.
+   Unpushed work is lost work the day the disk fails or the folder is cleaned.
+3. **Look for gone branches, not "unpushed" ones.** After `git fetch --prune`, a local branch
+   whose upstream shows `[gone]` (`git branch -vv | grep ': gone]'`) had its remote branch
+   deleted. Look up its pull request (`gh pr list --head <branch> --state all`). If the PR is
+   merged or closed, delete the local branch. If there is no PR, it is real unpublished work:
+   push it.
+4. **Never commit build output.** `target/`, `dist/`, `node_modules/`, `.DS_Store` and fuzz
+   corpora belong in `.gitignore`. If a repo already tracks them, remove them from the index
+   (`git rm -r --cached`) in a PR of their own.
+5. **Sweep monthly, and before a large fan-out.** List repos with uncommitted changes, unpushed
+   commits that have no pull request, stashes, or no remote. A repo untouched for six months
+   is deleted and re-cloned when it is needed again.
+
+A sweep of the workspace is read-only until you say otherwise:
+
+```bash
+find ~/GitHub -maxdepth 3 -name .git \( -type d -o -type f \) | while read g; do d="${g%/.git}"
+  git -C "$d" fetch -q --prune 2>/dev/null
+  n=$(git -C "$d" status --porcelain | wc -l | tr -d ' ')
+  gone=$(git -C "$d" branch -vv | grep -c ': gone]')
+  s=$(git -C "$d" stash list | wc -l | tr -d ' ')
+  [ "$n$s" != 00 ] || [ "$gone" != 0 ] && echo "$d  changed=$n gone-branches=$gone stashes=$s"
+done
+```
+
 ## Safety rules (all of the above)
 
 - **Never `rm -rf` a path built from an unchecked variable.** If `$DIR` is empty or unset,
@@ -553,3 +599,6 @@ reason.
 - [ ] Your own clone deleted, or your worktree removed with `git worktree remove`, nobody
       else's, and the amount freed reported.
 - [ ] `hygiene.sh tmp` run after test runs; orphaned tool temp folders removed.
+- [ ] In the long-lived workspace (`~/GitHub`): one clone per repo, no worktrees or scratch
+      folders beside it, work-in-progress pushed to a branch daily, `[gone]` branches checked
+      against their pull request, and no build output tracked.

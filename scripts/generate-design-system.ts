@@ -14,9 +14,16 @@
  *                        included (those are written by `pnpm tokens:sync`)
  *   - colour notes       lib/tokens/palette.source.ts (minerals, heritage) and
  *                        the role notes below for the semantic surfaces
- *   - type, spacing      lib/tokens/brand.source.ts (`typography`, `spacing`)
+ *   - type names, notes  lib/tokens/brand.source.ts (`typography`)
+ *   - spacing scale      lib/tokens/brand.source.ts (`spacing`)
  *   - radii, targets     lib/tokens/brand.source.ts (`brandMeta.radii`,
  *                        `brandMeta.accessibility`)
+ *   - drawn sizes        components/registry/n1-tokens/mzizi-tokens-globals.css, the
+ *                        stylesheet consumers install: type sizes, control heights, the
+ *                        spacing layers, page widths and elevation, in `:root` (touch)
+ *                        and in the desktop density block, and the website headings in the
+ *                        `data-mzizi-headings="site"` block. They are read there, not from
+ *                        `typography`, whose px scale is not what the stylesheet draws.
  *   - media aspects      styles/globals.css `@theme` (`--aspect-*`)
  *
  * The output shape is the Design System artifact format: every family is a LIST of
@@ -37,6 +44,7 @@ import { brandMeta, spacing, typography } from "../lib/tokens/brand.source"
 
 const ROOT = process.cwd()
 const CSS_PATH = join(ROOT, "styles/globals.css")
+const SHIPPED_PATH = join(ROOT, "components/registry/n1-tokens/mzizi-tokens-globals.css")
 const OUT_PATH = join(ROOT, "design-system/tokens.json")
 
 type Theme = "light" | "dark"
@@ -104,7 +112,7 @@ const SEMANTIC: [string, string][] = [
   ["sidebar-ring", "Focus ring inside the sidebar."],
   [
     "brand-accent",
-    "Per-brand saturated accent for CTAs and highlights. The registry default is gold (deep amber in light, honey in dark); mukoko maps it to tanzanite, bundu to copper — consumer apps override it.",
+    "Per-brand saturated accent for CTAs and highlights. The registry default is gold (deep amber in light, honey in dark); Mukoko maps it to tanzanite, Bundu to copper — consumer apps override it.",
   ],
   ["brand-accent-foreground", "Text on brand-accent."],
   ["success", "Success / positive state (malachite). Also --status-success."],
@@ -132,7 +140,88 @@ export const CONTRAST_FLAGS: Record<string, string> = {
     " Contrast: 3.73:1 on card in dark — large text and marks only in dark; body text uses sodalite-on-container on sodalite-container.",
 }
 
-export function buildTokens(css: string) {
+/** The stylesheet's desktop density block: a mouse or trackpad on a window of 64rem or more. */
+const DESKTOP_BLOCK = "@media (min-width: 64rem) and (pointer: fine)"
+
+/** The stylesheet's opt-in block for websites: bigger headings, on a phone and from a tablet up. */
+const SITE_HEADINGS = '[data-mzizi-headings="site"]'
+const SITE_TABLET_BLOCK = `@media (min-width: 48rem) {\n  ${SITE_HEADINGS} {`
+
+/** The shipped sizes, in px: `touch` from `:root`, `desktop` where the density block changes it. */
+function shippedSizes(css: string) {
+  const touch = declarations(block(css, ":root"))
+  const at = css.indexOf(DESKTOP_BLOCK)
+  if (at < 0) throw new Error("mzizi-tokens-globals.css has no desktop density block")
+  const desktop = declarations(css.slice(at, css.indexOf("\n}", at)))
+  const site = declarations(block(css, SITE_HEADINGS))
+  const siteAt = css.indexOf(SITE_TABLET_BLOCK)
+  if (siteAt < 0) throw new Error("mzizi-tokens-globals.css has no tablet block for the website headings")
+  const siteTablet = declarations(css.slice(siteAt, css.indexOf("\n}", siteAt)))
+  const toPx = (name: string, value: string | undefined) => {
+    const m = /^([\d.]+)(rem|px)$/.exec(value ?? "")
+    if (!m) throw new Error(`mzizi-tokens-globals.css --${name} is not a plain rem or px length: ${value}`)
+    return Number(m[1]) * (m[2] === "rem" ? 16 : 1)
+  }
+  return {
+    has: (name: string) => touch.has(name),
+    raw: (name: string) => {
+      const v = touch.get(name)
+      if (v === undefined) throw new Error(`mzizi-tokens-globals.css :root does not declare --${name}`)
+      return v.replace(/\s+/g, " ")
+    },
+    touch: (name: string) => toPx(name, touch.get(name)),
+    desktop: (name: string) => toPx(name, desktop.get(name) ?? touch.get(name)),
+    site: (name: string) => toPx(name, site.get(name)),
+    siteTablet: (name: string) => toPx(name, siteTablet.get(name) ?? site.get(name)),
+  }
+}
+
+/** Type style name to its `--fs-*` variable, where the two differ. */
+const FS_NAME: Record<string, string> = { "display-small": "display-sm", "body-large": "body-lg", "body-small": "small" }
+
+/** One token per spacing layer (`--space-<name>`), listed beside the scale. */
+const SPACING_LAYERS: [string, string][] = [
+  ["page-x", "Page side margin on a phone."],
+  ["page-x-wide", "Page side margin on a tablet and wider."],
+  ["page-x-lg", "Page side margin on a desktop (from 64rem)."],
+  ["page-x-xl", "Page side margin on a wide desktop (from 80rem)."],
+  ["section", "Gap between page sections."],
+  ["container", "Padding of dialogs, sheets and panels."],
+  ["container-gap", "Gap between the parts of a dialog, sheet or panel."],
+  ["card", "Card layer floor: padding of cards, list items and tiles. The Card component itself pads with space-lg."],
+  ["card-gap", "Gap between cards or list items."],
+  ["card-stack", "Gap from a card title to its text."],
+  ["control-x", "Side padding of buttons."],
+  ["field-x", "Side padding floor of text fields."],
+  ["control-gap", "Gap from an icon to its label inside a control."],
+  ["control-between", "Gap between neighbouring controls."],
+  ["label-gap", "Gap from a label to its field."],
+  ["chip-x", "Side padding of chips."],
+  ["pill-x", "Side padding floor of pills and badges."],
+  ["pill-gap", "Gap inside a pill."],
+]
+
+/** Drawn heights (`--size-<name>`), touch then desktop. */
+const DRAWN_HEIGHTS: [string, string][] = [
+  ["control", "Drawn height of default buttons and icon buttons"],
+  ["control-sm", "Drawn height of small buttons"],
+  ["control-lg", "Drawn height of large buttons, only for hero buttons and calls to action"],
+  ["control-xl", "Extra-large drawn height. No component uses it by default"],
+  ["control-dense", "Drawn height of dense controls, for a mouse or trackpad only"],
+  ["field", "Drawn height of text fields and selects"],
+]
+
+const ELEVATION: [string, string][] = [
+  ["xs", "Resting controls."],
+  ["sm", "Raised chips and thumbs."],
+  ["md", "Popovers and menus."],
+  ["lg", "Sheets and toasts."],
+  ["xl", "Dialogs over a scrim."],
+  ["inner", "Inset wells."],
+]
+
+export function buildTokens(css: string, shippedCss: string) {
+  const shipped = shippedSizes(shippedCss)
   const light = declarations(block(css, ":root"))
   const dark = declarations(block(css, ".dark"))
   const theme = declarations(css.slice(css.indexOf("@theme inline {"), css.indexOf("\n}", css.indexOf("@theme inline {"))))
@@ -166,16 +255,34 @@ export function buildTokens(css: string) {
 
   const scale = typography.filter((t) => t.entryType === "scale")
   const style = (t: (typeof typography)[number]) => {
-    let usage = t.usage
-    if (t.fluidMinPx) usage += ` Fluid ${t.fluidMinPx}–${t.fluidMaxPx}px.`
-    if (t.fontFeatures) usage += ` Font features: ${t.fontFeatures}.`
+    const name = t.name.toLowerCase().replace(/\s+/g, "-")
+    const fs = `fs-${FS_NAME[name] ?? name}`
+    const [touch, desktop] = [shipped.touch(fs), shipped.desktop(fs)]
+    let usage = t.usage + (t.fontFeatures ? ` Font features: ${t.fontFeatures}.` : "")
+    usage = usage.replace(/\.$/, "") + "."
+    if (touch !== desktop) usage += ` ${touch}px on a phone, ${desktop}px on a desktop.`
+    else if (["body-small", "caption", "code"].includes(name))
+      usage += " The same on every screen; nothing readable is smaller."
     return {
-      name: t.name.toLowerCase().replace(/\s+/g, "-"),
-      fontSize: `${t.sizePx}px`,
+      name,
+      fontSize: `${touch}px`,
       lineHeight: t.lineHeight,
       fontWeight: t.weight,
       ...(t.letterSpacing && t.letterSpacing !== "normal" ? { letterSpacing: t.letterSpacing } : {}),
       usage,
+    }
+  }
+  /** The same heading on a website: its weight, line height and tracking, with the sizes of the opt-in block. */
+  const siteStyle = (t: (typeof typography)[number]) => {
+    const app = style(t)
+    const fs = `fs-${FS_NAME[app.name] ?? app.name}`
+    const [phone, tablet] = [shipped.site(fs), shipped.siteTablet(fs)]
+    return {
+      ...app,
+      name: `site-${app.name}`,
+      ...(t.font === "serif" ? {} : { family: t.font }),
+      fontSize: `${phone}px`,
+      usage: `${app.name} on a website. ${phone === tablet ? `${phone}px on every screen.` : `${phone}px on a phone, ${tablet}px on a tablet and wider.`}`,
     }
   }
   const medium = typography.find((t) => t.entryType === "weight" && t.weight === 500)
@@ -183,6 +290,11 @@ export function buildTokens(css: string) {
 
   const radii = brandMeta.radii as Record<string, string>
   const access = brandMeta.accessibility as Record<string, number>
+  const containerPx = (name: string) => {
+    const m = new RegExp(`--container-${name}: ([\\d.]+)rem;`).exec(shippedCss)
+    if (!m) throw new Error(`mzizi-tokens-globals.css does not declare --container-${name}`)
+    return `${Number(m[1]) * 16}px`
+  }
   const dotPitch = /background-size:\s*(\d+px)/.exec(css)?.[1]
   if (!dotPitch) throw new Error("styles/globals.css has no body background-size for the dot grid")
 
@@ -194,7 +306,12 @@ export function buildTokens(css: string) {
       repo: "mzizi-dev/mzizi-registry",
       generator: "scripts/generate-design-system.ts",
       paths: {
-        tokens: ["styles/globals.css", "lib/tokens/palette.source.ts", "lib/tokens/brand.source.ts"],
+        tokens: [
+          "styles/globals.css",
+          "lib/tokens/palette.source.ts",
+          "lib/tokens/brand.source.ts",
+          "components/registry/n1-tokens/mzizi-tokens-globals.css",
+        ],
         assets: ["components/registry/assets/"],
         docs: ["design-system/README.md"],
       },
@@ -217,12 +334,26 @@ export function buildTokens(css: string) {
             ...(medium ? [{ name: "label", fontSize: "14px", lineHeight: "1.5", fontWeight: 500, usage: `${medium.usage}. ${medium.reason}` }] : []),
           ],
         },
+        {
+          name: "Website headings",
+          family: "serif",
+          styles: scale.filter((t) => /^(display|h[1-6])/i.test(t.name)).map(siteStyle),
+        },
         { name: "Code", family: "mono", styles: scale.filter((t) => t.font === "mono").map(style) },
       ],
     },
     spacing: {
-      note: "Ecosystem spacing scale. Default component padding is space-base; comfortable is space-base-plus.",
-      tokens: spacing.map((s) => ({ name: `space-${s.name}`, value: `${s.px}px`, usage: s.usage })),
+      note: "The space-* scale, then one token per layer (page, section, container, card, control, chip, pill). Use the layer token where one fits. Dense is the floor nothing goes below.",
+      tokens: [
+        ...spacing.map((s) => ({ name: `space-${s.name}`, value: `${s.px}px`, usage: s.usage })),
+        ...SPACING_LAYERS.map(([name, usage]) => ({
+          name: `space-${name}`,
+          value: `${shipped.touch(`space-${name}`)}px`,
+          usage: shipped.has(`space-${name}-dense`)
+            ? `${usage} Dense floor ${shipped.touch(`space-${name}-dense`)}px.`
+            : usage,
+        })),
+      ],
     },
     radius: {
       note: radii.system,
@@ -236,13 +367,39 @@ export function buildTokens(css: string) {
       ],
     },
     size: {
-      note: `Touch targets and control heights (${brandMeta.accessibility.standard}).`,
+      note: "Hit areas, drawn control heights and page widths. Values are for touch; the desktop value is in each note.",
       tokens: [
-        { name: "touch-min", value: `${access.minTouchTarget}px`, usage: "Minimum touch target — small buttons, inputs, icon-sm buttons." },
-        { name: "touch-default", value: `${access.defaultTouchTarget}px`, usage: "Default touch target — default and large buttons, horizontal tab lists." },
+        {
+          name: "touch-min",
+          value: `${access.minTouchTarget}px`,
+          usage: `Hit area of every control on touch, also where the control is drawn smaller. On a desktop (mouse or trackpad, 64rem and wider) it is ${shipped.desktop("target-floor")}px.`,
+        },
+        {
+          name: "touch-default",
+          value: `${access.defaultTouchTarget}px`,
+          usage: "Default hit area, the same as touch-min. For the drawn height, see size-control.",
+        },
+        ...DRAWN_HEIGHTS.map(([name, usage]) => ({
+          name: `size-${name}`,
+          value: `${shipped.touch(`size-${name}`)}px`,
+          usage: `${usage}: ${shipped.touch(`size-${name}`)}px on touch, ${shipped.desktop(`size-${name}`)}px on a desktop.`,
+        })),
+        { name: "container-narrow", value: containerPx("narrow"), usage: "Width of the editorial column." },
+        { name: "container-prose", value: containerPx("prose"), usage: "Width of the reading column." },
+        { name: "container-wide", value: containerPx("wide"), usage: "Width of the wide page grid." },
+        { name: "measure", value: `${shipped.touch("measure")}px`, usage: "Longest line of body text." },
+        { name: "column-min", value: `${shipped.touch("column-min")}px`, usage: "Narrowest column in an auto-fitting grid." },
         { name: "focus-ring", value: "3px", usage: "Focus-visible ring width, drawn in ring at 50% (focus-visible:ring-[3px] in the N2 primitives)." },
         { name: "dot-pitch", value: dotPitch, usage: "Body dot-grid pitch (1px dots in dot-color)." },
       ],
+    },
+    shadow: {
+      note: "Borders separate surfaces first. Use elevation only for things that float above the page.",
+      tokens: ELEVATION.map(([name, usage]) => ({
+        name: `elevation-${name}`,
+        value: shipped.raw(`elevation-${name}`),
+        usage,
+      })),
     },
     aspect: {
       note: "Media aspect ratios. Square is the default.",
@@ -256,7 +413,7 @@ export function buildTokens(css: string) {
 }
 
 async function render(): Promise<string> {
-  const json = JSON.stringify(buildTokens(readFileSync(CSS_PATH, "utf8")), null, 2) + "\n"
+  const json = JSON.stringify(buildTokens(readFileSync(CSS_PATH, "utf8"), readFileSync(SHIPPED_PATH, "utf8")), null, 2) + "\n"
   const config = await prettier.resolveConfig(OUT_PATH)
   return prettier.format(json, { ...config, filepath: OUT_PATH })
 }

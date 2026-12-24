@@ -1,6 +1,6 @@
 ---
 name: mukoko-design
-description: "Use this skill whenever you create, apply or export Mukoko's brand identity, or anything that must carry it. That covers the Seed of Life mark (the Swarm), the app icon, favicons, the lockup, the splash screen, social and launch assets, and honeycomb backgrounds. It ships the canonical files byte for byte as mukoko-dev/mukoko-news serves them: the full-palette mark (light and dark), the app icon on deep tanzanite, the paper icon, the favicon set and the lowercase serif lockup. It also carries the honeycomb backgrounds and the 1080×1920 splash, the seven minerals of the mark with their meanings, and the rules. The full-palette mark is the only icon at every size, with no mono or single-colour reduction. Never recolour, reorder, add a gradient or shadow, or redraw it. The wordmark is always lowercase \"mukoko\". For the wider palette, tokens and UI use mzizi-design, and for app structure use mzizi-architecture."
+description: "Use this skill whenever you create, apply or export Mukoko's brand identity, or anything that must carry it. That covers the Seed of Life mark (the Swarm), the app icon, favicons, the lockup, the splash screen, social and launch assets, and honeycomb backgrounds. It ships the canonical files byte for byte as mukoko-dev/mukoko-news serves them: the full-palette mark (light and dark), the app icon on deep tanzanite, the paper icon, the favicon set and the serif lockup. It also carries the honeycomb backgrounds and the 1080×1920 splash, the seven minerals of the mark with their meanings, and the rules. The full-palette mark is the only icon at every size, with no mono or single-colour reduction. Never recolour, reorder, add a gradient or shadow, or redraw it. The wordmark takes an initial capital: \"Mukoko\", in running text and UI alike. For the wider palette, tokens and UI use mzizi-design, and for app structure use mzizi-architecture."
 ---
 
 # mukoko design: the Swarm
@@ -62,7 +62,8 @@ mark/         mukoko-mark-full-light.svg, mukoko-mark-full-dark.svg
               The bare full-palette mark on a transparent ground. Light minerals on light
               surfaces, dark minerals on dark ones.
 lockup/       mukoko-lockup-light.svg, mukoko-lockup-dark.svg
-              The mark plus the lowercase `mukoko` wordmark in Noto Serif 600.
+              The mark plus the wordmark in Noto Serif 600. These files still set it
+              lowercase, byte for byte from mukoko-news, until mukoko-news ships capitalised lockups.
 app-icon/     mukoko-appicon.png        the app icon: the full mark on the deep tanzanite
                                         ground (`#1A0033`). The favicons are downscaled from it.
               mukoko-appicon-paper.png  the full mark on a paper ground, for light stores and surfaces
@@ -99,8 +100,10 @@ override every earlier version of this skill.
 - **Never** add gradients, shadows, glows or outlines. Never recolour a cell, reorder the ring,
   or rotate, stretch or rearrange the cells.
 - **Clear space** is one cell-radius on all sides. Nothing else goes inside it.
-- **The wordmark is always lowercase**: `mukoko`, never `Mukoko` or `MUKOKO`. It is set in Noto
-  Serif 600. UI text is Noto Sans; code and labels are JetBrains Mono. Product names are names,
+- **The wordmark takes an initial capital**: Mukoko, never `mukoko` or `MUKOKO` (owner ruling,
+  2026-11-23). It is set in Noto Serif 600. The lockup SVGs and the splash in this skill still set
+  `mukoko` because they are copied byte for byte from mukoko-news; use them as they are and do not
+  edit them here. When you set the wordmark yourself, write Mukoko. UI text is Noto Sans; code and labels are JetBrains Mono. Product names are names,
   not wordmarks ("Mukoko Events", "Mukoko News").
 - **Use the files.** Scale the SVGs freely. Export other PNG sizes from `mukoko-appicon.png` or
   the SVGs. Never trace or redraw the mark.
