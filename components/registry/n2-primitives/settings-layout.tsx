@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { Switch } from "@/components/ui/switch"
+import { Check, ChevronRight } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -162,35 +163,57 @@ function SettingsNavItem({
 function SettingsSection({
   className,
   title,
+  hideTitle = false,
   description,
+  quiet = false,
   rows = false,
   children,
   ...props
 }: Omit<React.ComponentProps<"section">, "title"> & {
   title: string
-  description?: string
+  /** Keep the title for screen readers only, when the tab or page already says it. */
+  hideTitle?: boolean
+  description?: React.ReactNode
+  /** A small, quiet title close to its card, for the profile and settings pages. The page spaces them. */
+  quiet?: boolean
   /** The children are SettingsRow or SettingsSwitchRow: draw them edge to edge, with a line between. */
   rows?: boolean
 }) {
   const id = React.useId()
+  // An app leaves out the rows it has no use for: with none left, there is no empty card.
+  if (React.Children.toArray(children).length === 0) return null
   return (
     <section
       data-slot="settings-section"
       aria-labelledby={id}
-      className={cn("flex flex-col gap-3.5 not-first:mt-[35px]", className)}
+      className={cn(
+        "flex min-w-0 flex-col",
+        quiet || hideTitle ? "gap-2" : "gap-3.5 not-first:mt-[35px]",
+        className
+      )}
       {...props}
     >
       <div className="flex flex-col gap-2">
-        <h2 id={id} className="text-lg font-semibold tracking-tight">
+        <h2
+          id={id}
+          className={cn(
+            quiet
+              ? "px-1 text-sm font-semibold text-muted-foreground"
+              : "text-lg font-semibold tracking-tight",
+            hideTitle && "sr-only"
+          )}
+        >
           {title}
         </h2>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        {description && (
+          <p className={cn("text-sm text-muted-foreground", quiet && "px-1")}>{description}</p>
+        )}
       </div>
       <div
         data-slot="settings-section-card"
         className={cn(
           "rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10",
-          rows ? "divide-y divide-border" : "p-5"
+          rows ? "divide-y divide-border overflow-hidden" : "p-5"
         )}
       >
         {children}
@@ -288,8 +311,158 @@ function SettingsSwitchRow({
   )
 }
 
+const iconSize = "shrink-0 [&_svg:not([class*='size-'])]:size-[21px]"
+
+interface SettingsLinkRowProps extends Omit<React.ComponentProps<"a">, "title"> {
+  label: React.ReactNode
+  /** What it is set to now. Drawn under the label, so a long value never squeezes it. */
+  value?: React.ReactNode
+  icon?: React.ReactNode
+  /** Draw the value in the product's colour, for something new. */
+  highlight?: boolean
+  /** "danger" for signing out or removing something. */
+  tone?: "default" | "danger"
+  /** The arrow says the row opens something. Off for "danger" unless set. */
+  chevron?: boolean
+  disabled?: boolean
+}
+
+/** A row that opens something: a link when it has an `href`, otherwise a button. */
+function SettingsLinkRow({
+  className,
+  label,
+  value,
+  icon,
+  highlight = false,
+  tone = "default",
+  chevron = tone === "default",
+  href,
+  disabled,
+  ...props
+}: SettingsLinkRowProps) {
+  const shared = {
+    "data-slot": "settings-link-row",
+    "data-tone": tone,
+    className: cn(
+      "flex min-h-[63px] w-full items-center gap-3 px-3.5 py-2 text-left transition-colors hover:bg-muted disabled:opacity-50",
+      "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+      tone === "danger" ? "text-destructive" : "text-foreground",
+      className
+    ),
+  }
+  const inner = (
+    <>
+      {icon && (
+        <span aria-hidden="true" className={iconSize}>
+          {icon}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+        <span className="text-base leading-snug break-words">{label}</span>
+        {value != null && value !== "" && (
+          <span
+            data-slot="settings-link-row-value"
+            className={cn(
+              "text-sm leading-snug break-words",
+              highlight ? "font-semibold text-primary" : "text-muted-foreground"
+            )}
+          >
+            {value}
+          </span>
+        )}
+      </span>
+      {chevron && <ChevronRight aria-hidden="true" className="size-[17px] shrink-0" />}
+    </>
+  )
+  if (href !== undefined && !disabled)
+    return (
+      <a {...shared} href={href} {...props}>
+        {inner}
+      </a>
+    )
+  return (
+    <button
+      type="button"
+      {...shared}
+      disabled={disabled}
+      {...(props as React.ComponentProps<"button">)}
+    >
+      {inner}
+    </button>
+  )
+}
+
+interface SettingsChoiceOption {
+  value: string
+  label: React.ReactNode
+  description?: React.ReactNode
+}
+
+/** One choice from a short list, as rows. Arrow keys move between them, as in any set of radio buttons. */
+function SettingsChoice({
+  className,
+  label,
+  options,
+  value,
+  onValueChange,
+  disabled,
+  ...props
+}: Omit<React.ComponentProps<"div">, "onChange"> & {
+  /** The group's name, for screen readers: the section's title is already on the screen. */
+  label: string
+  options: SettingsChoiceOption[]
+  value?: string
+  onValueChange?: (value: string) => void
+  disabled?: boolean
+}) {
+  const name = React.useId()
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      data-slot="settings-choice"
+      className={cn("divide-y divide-border", className)}
+      {...props}
+    >
+      {options.map((option) => (
+        <label
+          key={option.value}
+          className={cn(
+            "flex min-h-[56px] items-center gap-3 px-3.5 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring",
+            disabled ? "cursor-default opacity-50" : "cursor-pointer hover:bg-muted"
+          )}
+        >
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onValueChange?.(option.value)}
+            disabled={disabled}
+            className="peer sr-only"
+          />
+          <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+            <span className="text-base leading-snug">{option.label}</span>
+            {option.description && (
+              <span className="text-sm leading-snug text-muted-foreground">
+                {option.description}
+              </span>
+            )}
+          </span>
+          <Check
+            aria-hidden="true"
+            className="invisible size-[21px] shrink-0 text-primary peer-checked:visible"
+          />
+        </label>
+      ))}
+    </div>
+  )
+}
+
 export {
+  SettingsChoice,
   SettingsLayout,
+  SettingsLinkRow,
   SettingsNav,
   SettingsNavGroup,
   SettingsNavItem,

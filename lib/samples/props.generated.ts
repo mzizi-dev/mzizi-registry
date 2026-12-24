@@ -9953,6 +9953,98 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-profile-card": [
+    {
+      "name": "view",
+      "type": "\"profile\" | \"settings\"",
+      "required": false
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "photo",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "detail",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "detailIcon",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "handle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "badge",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "switchHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onSwitch",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "switchLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onPhotoChange",
+      "type": "(file: File) => void | Promise<unknown>",
+      "required": false
+    },
+    {
+      "name": "onNameSave",
+      "type": "(name: string) => void | Promise<unknown>",
+      "required": false
+    },
+    {
+      "name": "nameSavedText",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    }
+  ],
   "mzizi-profile-header": [
     {
       "name": "loading",
@@ -9999,41 +10091,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "mzizi-profile-page-layout": [
     {
-      "name": "coverUrl",
-      "type": "string",
-      "required": false
-    },
-    {
-      "name": "avatarUrl",
-      "type": "string",
-      "required": false
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "required": true
-    },
-    {
-      "name": "subtitle",
-      "type": "string",
-      "required": false
-    },
-    {
-      "name": "verified",
-      "type": "boolean",
-      "required": false
-    },
-    {
-      "name": "verificationTier",
-      "type": "0 | 1 | 2 | 3 | 4",
-      "required": false
-    },
-    {
-      "name": "stats",
-      "type": "ProfileStat[]",
-      "required": false
-    },
-    {
       "name": "tabs",
       "type": "ProfileTab[]",
       "required": true
@@ -10049,24 +10106,73 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "primaryAction",
-      "type": "{ label: string; onClick: () => void }",
+      "name": "tabsLabel",
+      "type": "string",
       "required": false
     },
     {
-      "name": "secondaryAction",
-      "type": "{ label: string; onClick: () => void }",
+      "name": "section",
+      "type": "ProfileOpenSection",
       "required": false
     },
     {
-      "name": "onBack",
-      "type": "() => void",
+      "name": "columns",
+      "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-profile-parts": [
+    {
+      "name": "what",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "empty",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
       "required": false
     }
   ],
   "mzizi-profile-settings": [
     {
       "name": "loading",
+      "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-profile-tabs": [
+    {
+      "name": "tabs",
+      "type": "ProfileTab[]",
+      "required": true
+    },
+    {
+      "name": "activeTab",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "onTabChange",
+      "type": "(id: string) => void",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "section",
+      "type": "ProfileOpenSection",
+      "required": false
+    },
+    {
+      "name": "columns",
       "type": "boolean",
       "required": false
     }
@@ -13195,12 +13301,37 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "settings-layout": [
     {
-      "name": "sidebar",
+      "name": "label",
       "type": "React.ReactNode",
       "required": true
     },
     {
-      "name": "landmark",
+      "name": "value",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "highlight",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
+      "required": false
+    },
+    {
+      "name": "chevron",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "disabled",
       "type": "boolean",
       "required": false
     }

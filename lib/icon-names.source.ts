@@ -230,6 +230,7 @@ export const ICON_EXPORTS: Record<IconName, readonly [string, ...string[]]> = {
   scale: ["Scale"],
   "cloud-rain": ["CloudRain"],
   "cloud-drizzle": ["CloudDrizzle"],
+  briefcase: ["Briefcase"],
   "cloud-snow": ["CloudSnow"],
   "cloud-lightning": ["CloudLightning"],
   "cloud-fog": ["CloudFog"],

@@ -5,11 +5,12 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import {
-  CloudSunIcon,
-  NewspaperIcon,
   CalendarIcon,
-  LayoutGridIcon,
+  CloudSunIcon,
   GlobeIcon,
+  LayoutGridIcon,
+  NewspaperIcon,
+  Users,
   type LucideIcon,
 } from "@/lib/icons"
 import { cn } from "@/lib/utils"
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button"
    APP SWITCHER — Brand Shell Component (Enterprise)
    
    The ecosystem navigation hub. Lets users switch between
-   ecosystem products (Mukoko Events, Bush Trade, Shamwari, etc.)
+   Bundu apps, from the list below.
    
    ✅ L1 TOKENS — Active state uses brand accent tokens
    ✅ L2 MOTION — Grid items stagger on popover open
@@ -31,11 +32,14 @@ import { Button } from "@/components/ui/button"
    ═══════════════════════════════════════════════════════════════ */
 
 interface AppItem {
+  id?: string
   name: string
   icon?: LucideIcon
   href: string
   active?: boolean
-  /** Mineral accent color for this app */
+  /** The palette tone of its icon when it is the current app. */
+  tone?: string
+  /** Mineral accent color for this app. Prefer `tone`. */
   mineral?: "malachite" | "cobalt" | "gold" | "tanzanite" | "terracotta"
 }
 
@@ -45,13 +49,65 @@ interface AppSwitcherProps {
   className?: string
 }
 
-const DEFAULT_APPS: AppItem[] = [
-  { name: "mukoko", icon: LayoutGridIcon, href: "https://mukoko.com", mineral: "malachite" },
-  { name: "weather", icon: CloudSunIcon, href: "https://weather.mukoko.com", mineral: "cobalt" },
-  { name: "news", icon: NewspaperIcon, href: "https://news.mukoko.com", mineral: "tanzanite" },
-  { name: "events", icon: CalendarIcon, href: "https://events.mukoko.com", mineral: "malachite" },
-  { name: "registry", icon: GlobeIcon, href: "https://mzizi.dev", mineral: "gold" },
+/** A Bundu app a person can move to. */
+export interface BunduApp {
+  id: string
+  /** The product's name, as it is written. */
+  name: string
+  href: string
+  icon: LucideIcon
+  /** The palette tone behind its icon. */
+  tone: "cobalt" | "tanzanite" | "malachite" | "baobab"
+  /** "invited" for an app people join only when they are asked in. */
+  audience: "everyone" | "invited"
+}
+
+/**
+ * The one list of Bundu apps, read by the switcher and by `AppList` on the profile page, so that an
+ * app is named and coloured the same everywhere. Mzizi is not in it: this list is for the people who
+ * use the apps, and Mzizi is not an app.
+ */
+export const BUNDU_APPS: readonly BunduApp[] = [
+  {
+    id: "news",
+    name: "Mukoko News",
+    href: "https://news.mukoko.com",
+    icon: NewspaperIcon,
+    tone: "tanzanite",
+    audience: "everyone",
+  },
+  {
+    id: "weather",
+    name: "Mukoko Weather",
+    href: "https://weather.mukoko.com",
+    icon: CloudSunIcon,
+    tone: "cobalt",
+    audience: "everyone",
+  },
+  {
+    id: "events",
+    name: "Mukoko Events",
+    href: "https://events.mukoko.com",
+    icon: CalendarIcon,
+    tone: "malachite",
+    audience: "everyone",
+  },
+  {
+    id: "bundu-family",
+    name: "Bundu Family",
+    href: "https://home.bundu.family",
+    icon: Users,
+    tone: "baobab",
+    audience: "invited",
+  },
 ]
+
+/** The apps to show: everyone's, and the invited ones this person belongs to. */
+export function bunduAppsFor(memberOf: readonly string[] = []): BunduApp[] {
+  return BUNDU_APPS.filter((app) => app.audience === "everyone" || memberOf.includes(app.id))
+}
+
+const DEFAULT_APPS: AppItem[] = bunduAppsFor()
 
 function AppSwitcher({ apps = DEFAULT_APPS, currentApp, className }: AppSwitcherProps) {
   // ── L4: HARNESS — Observability + motion + a11y ──
@@ -65,7 +121,7 @@ function AppSwitcher({ apps = DEFAULT_APPS, currentApp, className }: AppSwitcher
           data-portal="https://mzizi.dev/components/app-switcher"
           variant="ghost"
           size="icon"
-          aria-label="Switch between ecosystem apps"
+          aria-label="Bundu apps"
           className={cn(
             /* L3: A11Y — Min touch target + focus ring tokens */
             "min-h-[48px] min-w-touch-min",
@@ -82,13 +138,13 @@ function AppSwitcher({ apps = DEFAULT_APPS, currentApp, className }: AppSwitcher
       <PopoverContent className="w-56 rounded-[var(--radius-card,14px)] p-2" align="end">
         {LiveRegion}
 
-        <div className="mb-2 px-2 text-xs font-medium text-muted-foreground">Mukoko Ecosystem</div>
+        <div className="mb-2 px-2 text-xs font-medium text-muted-foreground">Bundu apps</div>
 
-        <div className="grid grid-cols-3 gap-2" role="menu" aria-label="ecosystem apps">
+        <div className="grid grid-cols-3 gap-2" role="menu" aria-label="Bundu apps">
           {/* L5: RESILIENCE — Guard against empty/undefined apps */}
           {(apps ?? []).map((app, index) => {
             const Icon = app.icon ?? GlobeIcon
-            const isCurrent = app.name === currentApp
+            const isCurrent = !!currentApp && (app.id === currentApp || app.name === currentApp)
 
             // ── L2: MOTION — Stagger animation per grid item ──
             const itemStyle = motion.prefersReduced
@@ -123,10 +179,12 @@ function AppSwitcher({ apps = DEFAULT_APPS, currentApp, className }: AppSwitcher
                   className="size-5"
                   style={{
                     /* L1: TOKENS — Active icon uses mineral accent */
-                    color: isCurrent ? `var(--color-${app.mineral || "malachite"})` : undefined,
+                    color: isCurrent
+                      ? `var(--color-${app.tone ?? app.mineral ?? "malachite"})`
+                      : undefined,
                   }}
                 />
-                <span className="truncate">{app.name}</span>
+                <span className="text-center text-balance">{app.name}</span>
               </a>
             )
           })}

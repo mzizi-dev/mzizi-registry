@@ -10,6 +10,42 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.56.0] - 2026-12-24
+
+Releases the changes merged since 4.55.0 as the next minor (nyuchi/.github#80). Every Bundu app gets the same header, floating menu, sidebar, and Profile and Settings pages, and Bundu Family is a brand of its own.
+
+### Changed — `mzizi-rs` crates 0.16.0: the floating menu, the brand marks and the icons (2026-12-24, #866)
+
+Every crate moves from 0.15.0 to 0.16.0.
+
+### Added — one Profile and one Settings page for every Bundu app (2026-12-24, #866)
+
+Refs #866.
+
+- **`mzizi-profile-card`:** the top of both pages. The person's photo and name on a band of the seven minerals, a camera and a pencil to change them, and one button in the same corner to move between Profile and Settings. `view="settings"` draws the same card, shorter.
+- **`mzizi-profile-tabs`:** the tab bar under it, the same on both pages: You, Interests, Activities and the app's own tab, or General, Notifications, Privacy and Security. Arrow keys, Home and End move between tabs. A row can open its section in place, with a way back, and focus returns to the row.
+- **`mzizi-profile-parts`:** what goes inside: `ThemeChoice`, `DeviceList`, `OrganizationList`, `InterestPicker`, `ActivityPicker`, `AddressForm`, `AppList` and `WelcomeStep`. Each says in words when it is loading, saving, saved or failed.
+- **Load the look:** these three carry no styling class. Load `styles/pattern/mzizi-profile.css` once in the app's global stylesheet, as with `mzizi-theme.css`. Without it they are plain.
+- **`settings-layout`:** `SettingsLinkRow` (a row that opens something, with its value under the name) and `SettingsChoice` (one choice from a short list). `SettingsSection` gains `quiet` and `hideTitle`.
+- **`app-switcher`:** `BUNDU_APPS` and `bunduAppsFor()` are the one list of apps, with their names and colours. Bundu Family shows only to people who belong to it.
+- **`briefcase` icon**, for a work address.
+- There is no Rust build of the new pages yet.
+
+### Changed — `mzizi-profile-page-layout` takes the new card and tabs (2026-12-24, #866)
+
+Pass `card` for a person's own profile. Without it the layout is still the public profile, now with the same tab bar and `mzizi-verified-badge`.
+
+### Deprecated — `mzizi-profile-settings` (2026-12-24, #866)
+
+It carries sample names and its own copy of each setting. Use `mzizi-profile-tabs` with `mzizi-profile-parts` and `settings-layout`.
+
+### Fixed — the phone sidebar can be closed, and the switch keeps its shape (2026-12-24, #866)
+
+- `mzizi-sidebar`: a Close button on phones, where a person using a keyboard or a screen reader had only Escape.
+- `switch`: the theme's inset for controls no longer squeezes the thumb.
+- `mzizi-bottom-nav`: five items fit inside the floating bar on a 360px phone.
+- `mzizi-header`: the product's name stays on one line on a phone, a little smaller, and ends in "…" where it cannot fit.
+
 ### Changed — one header, one floating menu and one app shell for every product (2026-12-24, #866)
 
 Refs #866, #487.

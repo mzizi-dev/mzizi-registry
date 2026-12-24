@@ -21,6 +21,10 @@ const sections = [
   { id: "privacy", label: "Privacy", icon: Lock },
 ]
 
+/**
+ * @deprecated A sample with made-up data. Use `mzizi-profile-page-layout` with `mzizi-profile-card`,
+ * `mzizi-profile-parts` and `settings-layout`.
+ */
 function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
   const [active, setActive] = React.useState("account")
 
