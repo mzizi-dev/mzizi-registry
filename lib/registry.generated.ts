@@ -13,6 +13,10 @@
  */
 
 export const REGISTRY_FILES: readonly string[] = [
+  "assets/bundu-family-icon-dark.png",
+  "assets/bundu-family-icon-light.png",
+  "assets/bundu-icon-dark.png",
+  "assets/bundu-icon-light.png",
   "assets/bundu-mark-dark.png",
   "assets/bundu-mark-light.png",
   "assets/kweli-apple-touch-icon.png",

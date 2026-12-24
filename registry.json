@@ -11613,8 +11613,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
-      "description": "Mobile-only bottom navigation bar for Nyuchi ecosystem apps. Supports a center FAB (floating action button) — a raised button in the app mineral accent colour with a glow shadow. The center FAB is the primary creation entry point, making the \"create\" action instantly recognizable across all apps.",
-      "docs": "Use it for: Mobile primary navigation across all Nyuchi apps, Bottom-tab navigation with center FAB, Mobile-first app shells, Tablet bottom navigation, Thumb-friendly nav with primary create action.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
+      "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: a 70px pill 17px in from the sides and 21px off the bottom, with the page fading out behind it. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it.",
+      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area).\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-bottom-nav.tsx",
@@ -11624,29 +11624,31 @@
       ],
       "meta": {
         "a11y": [
-          "Focus-visible ring on interactive elements",
-          "ARIA attributes"
+          "aria-current=\"page\" on the current item",
+          "A named nav landmark",
+          "Focus-visible ring",
+          "Items at least 49px tall"
         ],
         "collection": "shell",
         "features": [
-          "App shell infrastructure",
-          "Cross-layer wiring (L7→L8→L9)",
-          "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "Labels can be hidden (showLabels) and stay the accessible names",
+          "A middle slot for the page's own controls",
+          "hideFrom sets the width where a sidebar takes over",
+          "BOTTOM_NAV_CLEARANCE keeps the last row clear",
+          "Clears the home indicator (safe area)"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": [
-          "Mobile primary navigation across all Nyuchi apps",
-          "Bottom-tab navigation with center FAB",
-          "Mobile-first app shells",
-          "Tablet bottom navigation",
-          "Thumb-friendly nav with primary create action"
+          "Main menu of an app on a phone",
+          "Up to five top-level pages",
+          "A centre button for the one thing people create",
+          "The page's own controls in the bar (middle), such as a place switcher"
         ],
-        "variants": ["default"]
+        "variants": ["floating", "docked"]
       },
       "name": "mzizi-bottom-nav",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Bottom Nav",
       "type": "registry:ui"
     },
@@ -12397,8 +12399,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Full app shell composing MziziHeader, MziziSidebar, and MziziBottomNav into a responsive dashboard layout.",
-      "docs": "Use it for: Full app shell for Nyuchi ecosystem apps, Standard dashboard composition with header, sidebar, bottom nav, Responsive app layout across mobile and desktop, Primary app page structure, Base layout for admin, analytics, and dashboard apps.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-dashboard-layout",
+      "description": "The whole shell of a signed-in product: the mineral strip, a sidebar, the Bundu header and, on a phone, the floating bottom menu, around the page's content.",
+      "docs": "Use it for: Full app shell for Nyuchi ecosystem apps, Standard dashboard composition with header, sidebar, bottom nav, Responsive app layout across mobile and desktop, Primary app page structure, Base layout for admin, analytics, and dashboard apps.\nVariants: default.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: One main landmark, with a skip target (#main-content), The product's name appears once on a screen, The page's last row stays clear of the bottom menu.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-dashboard-layout",
       "files": [
         {
           "path": "components/registry/n6-pages/mzizi-dashboard-layout.tsx",
@@ -12408,10 +12410,9 @@
       ],
       "meta": {
         "a11y": [
-          "role=main",
-          "aria-label",
-          "Loading state with skeleton",
-          "Focus management"
+          "One main landmark, with a skip target (#main-content)",
+          "The product's name appears once on a screen",
+          "The page's last row stays clear of the bottom menu"
         ],
         "collection": "pages",
         "features": [
@@ -12429,7 +12430,7 @@
           "Primary app page structure",
           "Base layout for admin, analytics, and dashboard apps"
         ],
-        "variants": ["default", "loading"]
+        "variants": ["default"]
       },
       "name": "mzizi-dashboard-layout",
       "registryDependencies": [
@@ -12437,7 +12438,9 @@
         "https://api.mzizi.dev/v1/ui/mzizi-header",
         "https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
         "https://api.mzizi.dev/v1/ui/sidebar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/tooltip",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark"
       ],
       "title": "Mzizi Dashboard Layout",
       "type": "registry:ui"
@@ -13649,9 +13652,9 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
-      "dependencies": [],
-      "description": "Standardized sticky header for all Nyuchi ecosystem apps. Supports desktop nav links and mobile pill action group — a capsule-shaped container with 2–3 icon buttons in the brand accent color (dynamic per mini-app). The pill group is the primary brand identity marker in the header.",
-      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
+      "dependencies": ["next"],
+      "description": "The Bundu header every product opens with: the seven-mineral strip down the left edge, the button that opens the sidebar, the product's mark and name in the serif, its sections, and an icon group in the brand accent that always holds search, the product's own action and profile, in that order. 63px tall on a phone and 70px from the md breakpoint, plus the safe area. Notifications and the app switcher live in the profile, so its button carries the unread mark.",
+      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: Fixed icon group: search, the product's own action, profile, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-header.tsx",
@@ -13661,15 +13664,18 @@
       ],
       "meta": {
         "a11y": [
-          "Focus-visible ring on interactive elements",
-          "ARIA attributes"
+          "Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring",
+          "aria-current on the current section and icon",
+          "The unread count is read out with the profile button's name",
+          "External links say they open in a new tab"
         ],
         "collection": "shell",
         "features": [
-          "App shell infrastructure",
-          "Cross-layer wiring (L7→L8→L9)",
-          "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "Fixed icon group: search, the product's own action, profile",
+          "Mineral strip down the left edge (mineralStrip)",
+          "Takes the page's surface once the page has scrolled",
+          "Unread mark on the profile button",
+          "No built-in links: the product passes its own sections"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -13680,14 +13686,18 @@
           "Shared navigation bar with per-app accent colour",
           "Sticky header with brand-aware controls"
         ],
-        "variants": ["default"]
+        "variants": [
+          "with sidebar button",
+          "with back button",
+          "brand on phone only"
+        ]
       },
       "name": "mzizi-header",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/sidebar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/site-mineral-strip",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -16141,8 +16151,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
-      "description": "Standardized sidebar for all Nyuchi ecosystem apps with mineral accent strip and section-based navigation.",
-      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
+      "description": "The sidebar of a product with sections: its mark and name, grouped links with icons and badges, and a foot with the theme button and an optional version. The mineral strip runs across the top unless the page draws it down its left edge.",
+      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, A named nav landmark per section, aria-current=\"page\" on the current item.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-sidebar.tsx",
@@ -16153,8 +16163,8 @@
       "meta": {
         "a11y": [
           "Focus-visible ring on interactive elements",
-          "ARIA role",
-          "ARIA attributes"
+          "A named nav landmark per section",
+          "aria-current=\"page\" on the current item"
         ],
         "collection": "shell",
         "features": [
@@ -16180,7 +16190,10 @@
         "https://api.mzizi.dev/v1/ui/separator",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/tooltip",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark",
+        "https://api.mzizi.dev/v1/ui/site-mineral-strip"
       ],
       "title": "Mzizi Sidebar",
       "type": "registry:ui"
@@ -21128,8 +21141,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Two-column settings page layout with sticky sidebar navigation.",
-      "docs": "Use it for: Standard settings page layout, Account preferences pages, Admin configuration surfaces, Multi-section preference management, User profile edit pages.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/settings-layout",
+      "description": "The parts of a settings screen: a two-column layout with a menu (SettingsNav, SettingsNavGroup, SettingsNavItem), titled sections (SettingsSection), and rows (SettingsRow for any control, SettingsSwitchRow for on and off).",
+      "docs": "Use it for: Standard settings page layout, Account preferences pages, Admin configuration surfaces, Multi-section preference management, User profile edit pages.\nVariants: menu as a row or a list on a phone, section with rows.\nIncludes: The whole switch row can be pressed, A note says in words why a setting is as it is, The current menu item scrolls into view on a phone, Menu items are links with href, buttons without.\nAccessibility: aria-current=\"page\" on the current item, Named nav landmark and groups, Switches are named by their label and described by their text, 45px touch targets.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/settings-layout",
       "files": [
         {
           "path": "components/registry/n2-primitives/settings-layout.tsx",
@@ -21138,9 +21151,19 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": [
+          "aria-current=\"page\" on the current item",
+          "Named nav landmark and groups",
+          "Switches are named by their label and described by their text",
+          "45px touch targets"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "The whole switch row can be pressed",
+          "A note says in words why a setting is as it is",
+          "The current menu item scrolls into view on a phone",
+          "Menu items are links with href, buttons without"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -21150,10 +21173,10 @@
           "Multi-section preference management",
           "User profile edit pages"
         ],
-        "variants": ["default"]
+        "variants": ["menu as a row or a list on a phone", "section with rows"]
       },
       "name": "settings-layout",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/switch"],
       "title": "Settings Layout",
       "type": "registry:ui"
     },

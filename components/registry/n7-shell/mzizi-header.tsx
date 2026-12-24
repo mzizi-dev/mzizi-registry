@@ -1,27 +1,35 @@
 "use client"
 
-// ── INFRASTRUCTURE HARNESS (auto-wired) ──
-// Every brand component participates in observability, motion, a11y,
-// and health monitoring via the harness. Zero manual config.
-
 import * as React from "react"
-import { cn } from "@/lib/utils"
-import { NyuchiLogo } from "@/components/brand/nyuchi-logo"
+import { usePathname } from "next/navigation"
+
+import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { SidebarTrigger } from "@/components/ui/sidebar"
-import { ChevronLeft, ExternalLink } from "@/lib/icons"
+import { MineralStrip } from "@/components/ui/site-mineral-strip"
+import { ChevronLeft, ExternalLink, Search, User } from "@/lib/icons"
+import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI HEADER — Brand Shell Component
-   
-   Two modes:
-   1. Desktop: Logo + nav links + actions area (traditional)
-   2. Mobile / App: Logo + pill action group (brand identity)
-   
-   The pill action group is a capsule-shaped container (9999px
-   radius) in the brand accent color with 2-3 circular icon
-   buttons inside. This is the brand identity — recognizable
-   across Mukoko Events, bushtrade, shamwari, and all ecosystem apps.
+   MZIZI HEADER — N7 shell: the Bundu header
+
+   The one header every Bundu product opens with, left to right:
+
+   - the seven-mineral strip down the left edge (`mineralStrip`),
+   - the button that opens and closes the sidebar, or a back button,
+   - the product's mark and its name in the serif,
+   - the product's own sections, centred, from the md breakpoint,
+   - the icon group: a capsule in the brand accent that holds the same
+     three places in the same order in every product: search, the
+     product's own action, profile. Notifications and the app switcher
+     live in the profile, so its button carries the unread mark.
+
+   63px tall on a phone and 70px from the md breakpoint, plus the
+   status bar's height where there is one. It is clear at the top of a
+   page and takes the page's surface once the page has scrolled.
+
+   Everything in it is a link or a button in reading order with a
+   visible focus ring, so a keyboard or a TV remote can walk through it.
    ═══════════════════════════════════════════════════════════════ */
 
 export interface NavItem {
@@ -30,138 +38,290 @@ export interface NavItem {
   external?: boolean
 }
 
-export interface PillAction {
-  /** Lucide icon component */
-  icon: React.ComponentType<{ className?: string }>
-  /** Accessible label */
-  label: string
-  /** Click handler or route */
-  onClick?: () => void
+/** Where one of the icon group's buttons leads. */
+export interface HeaderAction {
   href?: string
+  onClick?: () => void
+  /** Its accessible name. "Search" and "Profile" when left out. */
+  label?: string
+  /** Marks the button for the page being shown. */
+  active?: boolean
 }
 
-interface MziziHeaderProps {
-  /** App name displayed after the ecosystem logo */
+/** The icon group: always these three, always in this order. */
+export interface HeaderIcons {
+  search: HeaderAction
+  /** The product's own action: create in Events, Bytes in News, share in Weather. */
+  action: HeaderAction & {
+    /** An icon from `@/lib/icons`. */
+    icon: React.ComponentType<{ className?: string }>
+    label: string
+  }
+  /** The person's profile, or sign-in. */
+  profile: HeaderAction & {
+    /** Their picture, in place of the icon. */
+    avatarUrl?: string
+    /** Draws the unread mark, and is read out with the button's name. */
+    unread?: number
+  }
+}
+
+export interface PillAction {
+  /** An icon from `@/lib/icons`. */
+  icon: React.ComponentType<{ className?: string }>
+  /** What it does, for assistive technology. */
+  label: string
+  onClick?: () => void
+  href?: string
+  /** Marks the button for the page being shown. */
+  active?: boolean
+  avatarUrl?: string
+  unread?: number
+}
+
+export interface MziziHeaderProps {
+  /** The product's name, in the serif beside the mark. */
   appName?: string
-  /** Desktop navigation items */
+  /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
+  brand?: BrandName
+  /** A mark of the product's own, 28px square, in place of the brand's. */
+  logo?: React.ReactNode
+  /** Where the mark and name lead. */
+  homeHref?: string
+  /** The product's sections. None are drawn when left out. */
   navItems?: NavItem[]
-  /** Right-side action slot (desktop) */
-  actions?: React.ReactNode
-  /** Pill action buttons (mobile app identity pattern) */
+  /** The section shown, by its href. Read from the address when left out. */
+  activeHref?: string
+  /** The sections' accessible name. */
+  navLabel?: string
+  /** The icon group: search, the product's own action, profile. */
+  icons?: HeaderIcons
+  /** @deprecated A free list of buttons. Use `icons`. */
   pillActions?: PillAction[]
-  /** Whether header has scrolled (enables blur background) */
+  /** Anything else at the end, before the icon group: a status, a second button. */
+  actions?: React.ReactNode
+  /** The light and dark button. Drawn when there is no icon group, unless set. */
+  themeToggle?: boolean
+  /** When to draw the sidebar's button. Every product has a sidebar; "never" is for a page outside the app, and only it works without a SidebarProvider. */
+  sidebarTrigger?: "phone" | "always" | "never"
+  /** Where the mark and name show: "phone" when a sidebar carries them from the md breakpoint. */
+  showBrand?: "always" | "phone"
+  /** Draw the seven-mineral strip down the left edge. Leave off where the page draws it already. */
+  mineralStrip?: boolean
+  /** Whether the page has scrolled under the header. The header watches the window when left out. */
   scrolled?: boolean
-  /** Custom page title shown when scrolled */
+  /** Takes the name's place once the page has scrolled. */
   scrollTitle?: string
-  /** Show back button instead of sidebar trigger */
+  /** A back button in place of the sidebar's. */
   showBack?: boolean
   onBack?: () => void
   className?: string
 }
 
-const DEFAULT_NAV_ITEMS: NavItem[] = [
-  { label: "Components", href: "/components" },
-  { label: "Brand", href: "/brand" },
-  { label: "Architecture", href: "/architecture" },
-  { label: "API", href: "/api-docs" },
-]
+const FOCUS =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+
+/** True once the window has scrolled. Follows `given` instead when there is one. */
+function useScrolled(given?: boolean) {
+  const [scrolled, setScrolled] = React.useState(false)
+  React.useEffect(() => {
+    if (given !== undefined) return
+    const read = () => setScrolled(window.scrollY > 7)
+    read()
+    window.addEventListener("scroll", read, { passive: true })
+    return () => window.removeEventListener("scroll", read)
+  }, [given])
+  return given ?? scrolled
+}
+
+function IconGroup({ actions }: { actions: PillAction[] }) {
+  return (
+    <div
+      data-slot="mzizi-header-icons"
+      className="flex shrink-0 items-center gap-[3px] rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))] p-[3px]"
+    >
+      {actions.map((action) => {
+        const Icon = action.icon
+        const shared = {
+          "aria-label": action.unread ? `${action.label}, ${action.unread} unread` : action.label,
+          title: action.label,
+          "aria-current": action.active ? ("page" as const) : undefined,
+          className: cn(
+            "relative flex size-[45px] cursor-pointer items-center justify-center rounded-full text-background transition-colors",
+            action.active ? "bg-background/25" : "bg-background/10 hover:bg-background/20",
+            FOCUS
+          ),
+        }
+        const glyph = (
+          <>
+            {action.avatarUrl ? (
+              <img
+                src={action.avatarUrl}
+                alt=""
+                className="size-[35px] rounded-full object-cover"
+              />
+            ) : (
+              <Icon className="size-[21px]" />
+            )}
+            {!!action.unread && (
+              <span
+                aria-hidden="true"
+                data-slot="mzizi-header-unread"
+                className="absolute top-[7px] right-[7px] size-[11px] rounded-full border-2 border-[var(--brand-accent,var(--color-primary,#00B0FF))] bg-background"
+              />
+            )}
+          </>
+        )
+        return action.href ? (
+          <a key={action.label} href={action.href} onClick={action.onClick} {...shared}>
+            {glyph}
+          </a>
+        ) : (
+          <button key={action.label} type="button" onClick={action.onClick} {...shared}>
+            {glyph}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 export function MziziHeader({
   appName,
-  navItems = DEFAULT_NAV_ITEMS,
+  logo,
+  homeHref = "/",
+  navItems = [],
+  activeHref,
+  navLabel = "Sections",
+  icons,
+  pillActions = [],
   actions,
-  pillActions,
-  scrolled = false,
+  themeToggle,
+  sidebarTrigger = "always",
+  brand = "nyuchi",
+  showBrand = "always",
+  mineralStrip = false,
+  scrolled: scrolledProp,
   scrollTitle,
   showBack = false,
   onBack,
   className,
 }: MziziHeaderProps) {
+  const pathname = usePathname()
+  const scrolled = useScrolled(scrolledProp)
+  const group: PillAction[] = icons
+    ? [
+        { ...icons.search, icon: Search, label: icons.search.label ?? "Search" },
+        icons.action,
+        { ...icons.profile, icon: User, label: icons.profile.label ?? "Profile" },
+      ]
+    : pillActions
+  const name = scrolled && scrollTitle ? scrollTitle : appName
+
+  function isActive(item: NavItem) {
+    if (activeHref !== undefined) return item.href === activeHref
+    if (item.external || !pathname) return false
+    if (item.href === "/") return pathname === "/"
+    return pathname === item.href || pathname.startsWith(item.href + "/")
+  }
+
   return (
-    <header
-      data-slot="mzizi-header"
-      data-portal="https://mzizi.dev/components/mzizi-header"
-      className={cn(
-        "sticky top-0 z-50 flex h-14 items-center gap-2 px-5 transition-all duration-300",
-        scrolled ? "border-b border-border/50 bg-background/80 backdrop-blur-xl" : "bg-transparent",
-        className
-      )}
-    >
-      {/* Left: sidebar trigger / back button + logo */}
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        {showBack ? (
-          <button onClick={onBack} className="flex items-center p-0" aria-label="Go back">
-            <ChevronLeft className="size-[23px] text-muted-foreground" />
-          </button>
-        ) : (
-          <SidebarTrigger className="md:hidden" />
+    <>
+      {mineralStrip && <MineralStrip />}
+      <header
+        data-slot="mzizi-header"
+        data-portal="https://mzizi.dev/components/mzizi-header"
+        data-scrolled={scrolled || undefined}
+        className={cn(
+          "sticky top-0 z-40 border-b pt-[env(safe-area-inset-top,0px)] transition-colors duration-300 motion-reduce:transition-none",
+          scrolled ? "border-border bg-background/95 backdrop-blur-xl" : "border-transparent",
+          className
         )}
-
-        {/* App icon — rounded-lg square with border (brand marker) */}
-        <a href="/" className="flex items-center gap-3">
-          <NyuchiLogo size={24} suffix={appName} />
-        </a>
-
-        {/* Scroll title override */}
-        {scrolled && scrollTitle && (
-          <span className="truncate text-lg font-bold text-foreground transition-opacity">
-            {scrollTitle}
-          </span>
-        )}
-      </div>
-
-      {/* Desktop navigation */}
-      <nav className="ml-6 hidden items-center gap-2 md:flex">
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            target={item.external ? "_blank" : undefined}
-            rel={item.external ? "noopener noreferrer" : undefined}
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {item.label}
-            {item.external && <ExternalLink className="size-3 opacity-50" />}
-          </a>
-        ))}
-      </nav>
-
-      {/* Spacer */}
-      <div className="flex-1" />
-
-      {/* ── PILL ACTION GROUP (brand identity pattern) ──────── */}
-      {pillActions && pillActions.length > 0 && (
-        <div
-          data-slot="pill-actions"
-          className="flex items-center gap-2 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))] p-1"
-        >
-          {pillActions.map((action, i) => {
-            const Icon = action.icon
-            const shared = cn(
-              "flex size-10 items-center justify-center rounded-full",
-              "bg-black/10 transition-colors hover:bg-black/20"
-            )
-            if (action.href) {
-              return (
-                <a key={i} href={action.href} aria-label={action.label} className={shared}>
-                  <Icon className="size-5 text-background" />
-                </a>
-              )
-            }
-            return (
-              <button key={i} onClick={action.onClick} aria-label={action.label} className={shared}>
-                <Icon className="size-5 text-background" />
+      >
+        <div className="flex h-[63px] items-center gap-3 px-4 md:h-[70px] md:px-7">
+          <div className="flex min-w-0 flex-1 items-center">
+            {showBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Go back"
+                className={cn(
+                  // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
+                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground hover:bg-muted",
+                  FOCUS
+                )}
+              >
+                <ChevronLeft className="size-[23px]" />
               </button>
-            )
-          })}
-        </div>
-      )}
+            ) : (
+              sidebarTrigger !== "never" && (
+                <SidebarTrigger
+                  className={cn(
+                    // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
+                    "-ml-2 md:pointer-fine:size-[45px]",
+                    sidebarTrigger === "phone" && "md:hidden"
+                  )}
+                />
+              )
+            )}
+            <a
+              href={homeHref}
+              className={cn(
+                "flex min-h-[45px] min-w-0 items-center gap-2 rounded-full",
+                showBrand === "phone" && "md:hidden",
+                FOCUS
+              )}
+            >
+              <span data-slot="mzizi-header-logo" className="flex shrink-0 items-center">
+                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              </span>
+              {name && (
+                <span className="line-clamp-2 min-w-0 font-serif text-base leading-tight font-semibold text-foreground md:line-clamp-1 md:text-xl">
+                  {name}
+                </span>
+              )}
+            </a>
+          </div>
 
-      {/* Desktop actions area */}
-      <div className="flex items-center gap-2">
-        {actions}
-        {!pillActions && <ThemeToggle />}
-      </div>
-    </header>
+          {navItems.length > 0 && (
+            <nav aria-label={navLabel} className="hidden shrink-0 items-center gap-2 md:flex">
+              {navItems.map((item) => {
+                const active = isActive(item)
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "inline-flex min-h-[45px] items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors md:pointer-fine:min-h-[33px]",
+                      active
+                        ? "bg-muted text-foreground"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                      FOCUS
+                    )}
+                  >
+                    {item.label}
+                    {item.external && (
+                      <>
+                        <ExternalLink aria-hidden="true" className="size-3" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </>
+                    )}
+                  </a>
+                )
+              })}
+            </nav>
+          )}
+
+          <div className="flex shrink-0 items-center justify-end gap-2 md:flex-1">
+            {actions}
+            {(themeToggle ?? group.length === 0) && <ThemeToggle />}
+            {group.length > 0 && <IconGroup actions={group} />}
+          </div>
+        </div>
+      </header>
+    </>
   )
 }

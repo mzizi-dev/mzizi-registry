@@ -10,18 +10,26 @@ import { cn } from "@/lib/utils"
 import { Plus } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI BOTTOM NAV — Brand Shell Component
-   
-   5-item bottom navigation with an optional center FAB.
-   The center FAB is raised above the bar with a malachite
-   background and glow shadow — this is the universal "create"
-   entry point across all ecosystem apps.
-   
-   Brand identity markers:
-   - Active item has top accent bar (2.5px malachite line)
-   - 10px labels, Noto Sans
-   - FAB rises 24px above the bar with accent glow
-   - Blur background with border-top
+   MZIZI BOTTOM NAV — N7 shell
+
+   An app's main menu on a phone: up to five items, with an optional
+   raised centre button for the one thing people create.
+
+   - `docked`: a full-width bar on the bottom edge, the current item
+     under a short accent bar.
+   - `floating` (default): a pill 17px in from the sides and 21px off the
+     bottom, 70px tall and at most 448px wide, as Mukoko Weather and
+     Mukoko News draw it. The current item sits on a tint, and
+     `middle` holds the page's own controls between the first item and
+     the rest. The page fades out behind it, so rows never show
+     through or past the bar.
+
+   The current item carries aria-current="page", so it is never told by
+   colour alone. Every item keeps its label for assistive technology
+   when `showLabels` is off.
+
+   The bar is fixed over the page: put `BOTTOM_NAV_CLEARANCE` on the
+   page's own scroll area, so its last row is never underneath.
    ═══════════════════════════════════════════════════════════════ */
 
 export interface BottomNavItem {
@@ -41,15 +49,47 @@ export interface BottomNavItem {
   onFabClick?: () => void
 }
 
-interface MziziBottomNavProps {
+export interface MziziBottomNavProps {
   items: BottomNavItem[]
   /** Override active detection (useful for client-side routing) */
   activeId?: string
+  /** The menu's accessible name. */
+  label?: string
+  variant?: "docked" | "floating"
+  /** Print each item's label under its icon. */
+  showLabels?: boolean
+  /** `floating` only: the page's own controls, between the first item and the rest. */
+  middle?: React.ReactNode
+  /** The width from which the menu is hidden, because a sidebar takes over. */
+  hideFrom?: "sm" | "md" | "never"
   className?: string
 }
 
-export function MziziBottomNav({ items, activeId, className }: MziziBottomNavProps) {
+/** Bottom padding that keeps a page's last row clear of the menu, on a phone. */
+export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(6.5625rem+env(safe-area-inset-bottom,0px))]"
+
+const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
+const FOCUS =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+const VARIANT = {
+  docked:
+    "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]",
+  floating:
+    "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg",
+}
+
+export function MziziBottomNav({
+  items,
+  activeId,
+  label = "Main menu",
+  variant = "floating",
+  showLabels = true,
+  middle,
+  hideFrom = "md",
+  className,
+}: MziziBottomNavProps) {
   const pathname = usePathname()
+  const floating = variant === "floating"
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
@@ -57,61 +97,104 @@ export function MziziBottomNav({ items, activeId, className }: MziziBottomNavPro
     return pathname === item.href || pathname.startsWith(item.href + "/")
   }
 
-  return (
+  function slot(item: BottomNavItem) {
+    /* ── Centre button ──────────────────────────────────── */
+    if (item.isFab) {
+      return (
+        <button
+          key={item.id}
+          type="button"
+          onClick={item.onFabClick}
+          aria-label={item.label}
+          className={cn(
+            "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full",
+            !floating && "-translate-y-6",
+            "bg-[var(--brand-accent,var(--color-primary,#00B0FF))] shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))]",
+            "transition-transform active:scale-95",
+            FOCUS
+          )}
+        >
+          <Plus className="size-[27px] text-background" strokeWidth={2.5} />
+        </button>
+      )
+    }
+
+    /* ── Item ───────────────────────────────────────────── */
+    const active = isActive(item)
+    const Icon = active && item.activeIcon ? item.activeIcon : item.icon
+    return (
+      <a
+        key={item.id}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        aria-label={showLabels ? undefined : item.label}
+        className={cn(
+          "relative flex min-h-[49px] min-w-[56px] flex-col items-center justify-center gap-[3px] py-1",
+          "text-sm font-medium transition-colors",
+          floating ? "rounded-full px-3" : "rounded-[var(--radius-md,12px)]",
+          floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
+          active
+            ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+            : "text-muted-foreground",
+          FOCUS
+        )}
+      >
+        {/* Docked: a short accent bar over the current item */}
+        {active && !floating && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+          />
+        )}
+        <Icon className={cn("size-[21px]", active ? "stroke-[2.2]" : "stroke-[1.8]")} />
+        {showLabels && <span>{item.label}</span>}
+      </a>
+    )
+  }
+
+  const slots = items.map(slot)
+
+  const bar = (
     <nav
       data-slot="mzizi-bottom-nav"
       data-portal="https://mzizi.dev/components/mzizi-bottom-nav"
+      data-variant={variant}
+      aria-label={label}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-50 flex h-20 items-center justify-around",
-        "border-t border-border bg-card/90 backdrop-blur-xl",
-        "pb-[env(safe-area-inset-bottom)] md:hidden [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-primary [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-primary",
+        "fixed z-50 flex items-center border-border",
+        VARIANT[variant],
+        HIDE[hideFrom],
         className
       )}
     >
-      {items.map((item) => {
-        const active = isActive(item)
-
-        /* ── Center FAB ─────────────────────────────────────── */
-        if (item.isFab) {
-          return (
-            <button
-              key={item.id}
-              onClick={item.onFabClick}
-              aria-label={item.label}
-              className={cn(
-                "flex size-[53px] -translate-y-6 items-center justify-center rounded-full",
-                "bg-[var(--brand-accent,var(--color-primary,#00B0FF))] shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))]",
-                "transition-transform active:scale-95"
-              )}
-            >
-              <Plus className="size-[27px] text-background" strokeWidth={2.5} />
-            </button>
-          )
-        }
-
-        /* ── Standard nav item ──────────────────────────────── */
-        const Icon = active && item.activeIcon ? item.activeIcon : item.icon
-        return (
-          <a
-            key={item.id}
-            href={item.href}
-            className={cn(
-              "relative flex min-w-[56px] flex-col items-center gap-[3px] py-1",
-              "text-sm font-medium transition-colors",
-              active
-                ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
-                : "text-muted-foreground"
-            )}
+      {floating && middle != null ? (
+        <>
+          {slots[0]}
+          <div
+            data-slot="mzizi-bottom-nav-middle"
+            className="flex min-w-0 flex-1 items-center justify-center gap-2"
           >
-            {/* Active top accent bar — brand identity marker */}
-            {active && (
-              <span className="absolute -top-[9px] h-[2.5px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]" />
-            )}
-            <Icon className={cn("size-[21px]", active ? "stroke-[2.2]" : "stroke-[1.8]")} />
-            <span>{item.label}</span>
-          </a>
-        )
-      })}
+            {middle}
+          </div>
+          {slots.slice(1)}
+        </>
+      ) : (
+        slots
+      )}
     </nav>
+  )
+  if (!floating) return bar
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        data-slot="mzizi-bottom-nav-fade"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% to-transparent",
+          HIDE[hideFrom]
+        )}
+      />
+      {bar}
+    </>
   )
 }

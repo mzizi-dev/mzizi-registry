@@ -200,8 +200,5 @@
   },
   "components/registry/n6-pages/report-page.tsx": {
     "padZero": 1
-  },
-  "components/registry/n7-shell/mzizi-header.tsx": {
-    "padZero": 1
   }
 }

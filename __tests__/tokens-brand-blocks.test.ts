@@ -84,6 +84,11 @@ describe("mzizi-tokens-globals.css brand blocks", () => {
     expect(primaries).toEqual([aaVar("hematite")])
   })
 
+  it("maps bundu-family to baobab, a heritage tone, by owner decision", () => {
+    expect(ecosystem.find((b) => b.name === "bundu-family")?.mineral).toBe("baobab")
+    expect(blockPrimary("bundu-family")).toBe("--heritage-baobab-aa")
+  })
+
   // Owner decisions, 2026-10-04 (mzizi-registry#404).
   it("records the 2026-10-04 brand mineral decisions in canon", () => {
     const mineralOf = (brand: string) => ecosystem.find((b) => b.name === brand)?.mineral

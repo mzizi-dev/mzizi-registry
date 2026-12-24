@@ -29,6 +29,10 @@
  * `tagline` sets a muted line under the wordmark, for a mini-app's lockup:
  * Kweli's is "Mukoko · Africa". It shows only with the wordmark.
  */
+import bunduDark from "./assets/bundu-icon-dark.png";
+import bunduLight from "./assets/bundu-icon-light.png";
+import bunduFamilyDark from "./assets/bundu-family-icon-dark.png";
+import bunduFamilyLight from "./assets/bundu-family-icon-light.png";
 import mukokoDark from "./assets/mukoko-icon-dark.png";
 import mukokoLight from "./assets/mukoko-icon-light.png";
 import kweliDark from "./assets/kweli-mark-dark.png";
@@ -40,6 +44,8 @@ const MARKS = {
   nyuchi: { name: "Nyuchi", light: nyuchiLight, dark: nyuchiDark },
   mukoko: { name: "Mukoko", light: mukokoLight, dark: mukokoDark },
   kweli: { name: "Kweli", light: kweliLight, dark: kweliDark },
+  bundu: { name: "Bundu Foundation", light: bunduLight, dark: bunduDark },
+  "bundu-family": { name: "Bundu Family", light: bunduFamilyLight, dark: bunduFamilyDark },
 } as const;
 
 export type BrandName = keyof typeof MARKS;

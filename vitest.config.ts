@@ -109,7 +109,7 @@ export default defineConfig({
     ],
   },
   resolve: {
-    alias: [...registryUiAliases, ...registryLibAliases, { find: "@", replacement: path.resolve(__dirname, ".") }],
+    alias: [...registryUiAliases, ...registryLibAliases, { find: "@/components/brand", replacement: path.resolve(__dirname, "components/layout") }, { find: "@", replacement: path.resolve(__dirname, ".") }],
     conditions: ["development", "module", "browser", "default"],
   },
 })

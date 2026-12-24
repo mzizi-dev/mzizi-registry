@@ -1099,6 +1099,21 @@ export const ecosystem: BrandEcosystemEntry[] = [
       "Mukoko Weather: forecasts and severity-graded weather alerts for African places.",
     adopterType: "ecosystem_brand",
   },
+  // Owner decision, 2026-12-24 (mzizi-registry#866): Bundu Family is baobab, a
+  // heritage tone, and its mark is the wild dog.
+  {
+    url: "https://home.bundu.family",
+    name: "bundu-family",
+    displayName: "Bundu Family",
+    role: "Family home app",
+    voice: "Warm, plain, close",
+    meaning: "Family",
+    mineral: "baobab",
+    language: "English",
+    sortOrder: 22,
+    description: "Bundu Family: a home screen, messages and calls for a family, on its TVs, tablets and phones.",
+    adopterType: "ecosystem_brand",
+  },
 ]
 
 /**
@@ -1116,9 +1131,9 @@ export function resolveEcosystemName(name: string): string {
 
 /** Brand identity, philosophy, voice, accessibility posture and component specs. */
 export const brandMeta: BrandMeta = {
-  version: "4.1.0",
+  version: "4.2.0",
   name: "The Mzizi Brand System",
-  lastUpdated: "2026-12-17",
+  lastUpdated: "2026-12-24",
   homepage: "https://mzizi.dev/brand",
   radii: {
     xs: "5px",
