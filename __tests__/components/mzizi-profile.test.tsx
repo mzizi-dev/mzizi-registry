@@ -11,8 +11,10 @@ import {
 import {
   MziziProfileCard,
   profileInitials,
+  useSaveProgress,
 } from "@/components/registry/n13-identity/mzizi-profile-card";
 import {
+  AddressForm,
   AppList,
   DeviceList,
   ActivityPicker,
@@ -486,4 +488,41 @@ it("moves along the tabs from the first one when the address names none", () => 
         ),
     );
   expect(onTabChange.mock.calls).toEqual([["b"], ["c"]]);
+});
+
+it("keeps saying that a change is on its way until it is done", async () => {
+  let done = () => {};
+  let hook!: ReturnType<typeof useSaveProgress>;
+  const Probe = () => {
+    hook = useSaveProgress();
+    return null;
+  };
+  render(<Probe />);
+  act(() => {
+    void hook.run(() => new Promise<void>((ok) => (done = ok)), "Saved", "Not");
+  });
+  act(() => hook.clear());
+  expect(hook.saving).toBe(true);
+  await act(async () => done());
+  expect(hook.progress?.text).toBe("Saved");
+  act(() => hook.clear());
+  expect(hook.progress).toBeUndefined();
+});
+
+it("shows the address as the app kept it, and offers no second save", async () => {
+  const onSave = vi.fn();
+  const form = (value: string) => (
+    <AddressForm label="Home address" value={value} onSave={onSave} />
+  );
+  const { box, rerender } = render(form(""));
+  const input = box.querySelector("input")!;
+  type(input, "12 Foo");
+  await press(button(box, "Save"));
+  expect(onSave).toHaveBeenCalledWith("12 Foo");
+  rerender(form("12 Foo, Harare"));
+  expect(input.value).toBe("12 Foo, Harare");
+  expect(button(box, "Save")).toBeUndefined();
+  type(input, "34 Bar");
+  rerender(form("56 Baz"));
+  expect(input.value).toBe("34 Bar");
 });

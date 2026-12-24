@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.60.0",
+    title: "v4.60.0 — Icons for events and places",
+    description:
+      "Releases the changes merged since v4.59.0 as the next minor (nyuchi/.github#80). Added: 18 icons for Mukoko Events and the apps like it (radio-tower, arrow-up-circle, cloud-upload, trophy, shield-alert, message-warning, calendar-range, calendar-plus, calendar-clock, image-plus, rows-3, accessibility, mountain, vote, utensils, lightbulb, shuffle, corner-down-left), each under the names that Lucide gives it. Fixed in the identity node: the profile card keeps saying Saving until a photo is up, so a second one cannot overtake it, and AddressForm shows the address as the app kept it after a save. The Rust crates are 0.19.0, because mzizi-roots carries the icons.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 60,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-24T17:30:00.000+00:00",
+    created_at: "2026-12-24T17:30:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.59.0",
     title: "v4.59.0 — Settings for the TV remote",
     description:
