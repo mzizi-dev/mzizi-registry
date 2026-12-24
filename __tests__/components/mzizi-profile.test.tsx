@@ -65,6 +65,48 @@ describe("MziziProfileCard", () => {
     expect(profileInitials("")).toBe("");
   });
 
+  it("offers sign-in instead of a person when nobody is signed in", async () => {
+    const go = vi.fn();
+    const { box, rerender } = render(
+      <MziziProfileCard
+        name="Guest"
+        photo="/someone.jpg"
+        onNameSave={vi.fn()}
+        onPhotoChange={vi.fn()}
+        signIn={{ onSignIn: go }}
+      />,
+    );
+    expect(box.querySelector("h1")!.textContent).toBe("You are not signed in");
+    expect(box.textContent).not.toContain("Guest");
+    expect(box.querySelector("img, input")).toBeNull();
+    expect(button(box, "Change your name")).toBeUndefined();
+    await press(button(box, "Sign in"));
+    expect(go).toHaveBeenCalledOnce();
+
+    rerender(
+      <MziziProfileCard view="settings" signIn={{ href: "/sign-in" }} />,
+    );
+    expect(box.querySelector("h1")!.textContent).toBe("Settings");
+    expect(box.querySelector('a[href="/sign-in"]')!.textContent).toBe(
+      "Sign in",
+    );
+
+    rerender(<MziziProfileCard loading signIn={{ href: "/sign-in" }} />);
+    expect(box.querySelector('a[href="/sign-in"]')).toBeNull();
+  });
+
+  it("forgets a half typed name when someone signs out", async () => {
+    const { box, rerender } = render(
+      <MziziProfileCard name="Rudo Moyo" onNameSave={vi.fn()} />,
+    );
+    await press(button(box, "Change your name"));
+    type(box.querySelector("input")!, "Rudo Dube");
+    rerender(<MziziProfileCard signIn={{ href: "/sign-in" }} />);
+    rerender(<MziziProfileCard name="Tariro Ncube" onNameSave={vi.fn()} />);
+    expect(box.querySelector("input")).toBeNull();
+    expect(box.querySelector("h1")!.textContent).toBe("Tariro Ncube");
+  });
+
   it("saves a changed name, and keeps the form open when that fails", async () => {
     const save = vi.fn().mockRejectedValueOnce(new Error("offline"));
     const { box } = render(

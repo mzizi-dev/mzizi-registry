@@ -1,0 +1,93 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-reading-page.css: the Mzizi look of a page that is read or filled in
+ * from top to bottom.
+ *
+ * It targets the attributes that mzizi-reading-page emits, and reads values
+ * only from tokens.css. Load it once in the app's global stylesheet.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --font-family-serif --foreground --fs-body-lg --muted
+ *   --muted-foreground --primary --ring --space-page-x
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="mzizi-reading-page"] {
+  min-height: 100dvh;
+  background-color: var(--background);
+  color: var(--foreground);
+  & > main:focus { outline: none; }
+  /* Clear of the floating menu, on a phone where it shows. */
+  &[data-nav] [data-slot="mzizi-page-body"] {
+    @media (max-width: 47.99rem) {
+      padding-bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+[data-slot="mzizi-page-body"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2.625rem;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1.75rem var(--space-page-x) 3.0625rem;
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  & :is(h1, h2) {
+    font-family: var(--font-family-serif);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  & h1 { font-size: 1.9em; }
+  & h2 { font-size: 1.4em; }
+  &[data-spacing="cards"] { gap: 1.3125rem; }
+  /* The text grows with the screen, so it reads the same from a sofa. */
+  &[data-screen="tv"] {
+    max-width: 42em;
+    font-size: clamp(1.0625rem, 3vmin, 2.5rem);
+  }
+}
+
+/* In a layer, so that an app's own classes can still set a margin. */
+@layer components {
+  [data-slot="mzizi-page-body"] :is(h1, h2) { margin: 0; }
+}
+
+[data-slot="page-body-header"],
+[data-slot="page-body-section"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.0625rem;
+}
+
+[data-slot="page-body-intro"] {
+  color: var(--muted-foreground);
+  & > p { margin: 0; }
+}
+
+[data-slot="page-body-back"] {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4375rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.3125rem 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  & > svg { flex-shrink: 0; width: 1.4em; height: 1.4em; }
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+@media (hover: hover) {
+  [data-slot="page-body-back"]:hover { background-color: var(--muted); }
+}

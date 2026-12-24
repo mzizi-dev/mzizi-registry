@@ -10,6 +10,41 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.58.0] - 2026-12-24
+
+Releases the changes merged since 4.57.0 as the next minor (nyuchi/.github#80). Television gets a menu made for a remote, and reading pages get one layout.
+
+### Added — a TV menu and arrow-key navigation (2026-12-24, #866)
+
+Refs #866. Both come from the Bundu Family app, where they are in use.
+
+- **`mzizi-tv-nav`:** a floating bar with the main sections, and a sidebar with everything past its left end. Left past the start of the bar opens the sidebar; right or Back closes it. The bar fades after ten seconds, and the first key then only brings it back, OK included, so nobody opens something they could not see. The screen goes inside it as children, and `paused` hands the remote to a dialog. Load `styles/pattern/mzizi-tv-nav.css` once.
+- **`use-remote-navigation`:** moves focus with the arrow keys between rows, columns and grids that the page marks with data attributes. Text fields, sliders and selects keep the arrows they need, and right-to-left pages swap left and right.
+
+### Added — `mzizi-reading-page`: one layout for pages that are read or filled in (2026-12-24, #866)
+
+Refs #866. One title, one way back (a link or an action) and one reading width, with room for the app's header and menu. `MziziPageBody` is the content alone, for a page inside a shell, and `screen="tv"` sets the text for a sofa's distance. Load `styles/pattern/mzizi-reading-page.css` once.
+
+### Added — a signed-out profile card, and the icons `log-in` and `laptop` (2026-12-24, #866)
+
+Refs #866. Found while Mukoko Weather became the first app on the identity node.
+
+- **`mzizi-profile-card`:** pass `signIn={{ href }}` or `signIn={{ onSignIn }}` when nobody is signed in. The card then says so and offers a Sign in button, in the profile and the settings view, and `name` can be left out. It draws no photo, name or pencil in that state.
+- **Icons:** `log-in` and `laptop`.
+- **`mzizi-profile.css`, `mzizi-tv-nav.css` and `mzizi-reading-page.css`** each open with the list of tokens they read, for an app that has its own token file. A test keeps the lists true.
+
+### Fixed — `switch` keeps its shape beside a minimum touch height (2026-12-24, #866)
+
+Refs #866. An app that gives every button a minimum height stretched the switch into a tall pill. The track now ignores that height; the touch area around it is unchanged.
+
+### Fixed — an app's own content keeps its spacing inside the profile tabs (2026-12-24, #866)
+
+Refs #866. `mzizi-profile.css` cleared the margins of every heading, paragraph and list inside the tabs, the app's own included. That one rule is now in `@layer components`, so an app's classes win.
+
+### Changed — `mzizi-rs` crates 0.18.0: the icons `log-in` and `laptop` (2026-12-24, #866)
+
+Every crate moves from 0.17.0 to 0.18.0.
+
 ## [4.57.0] - 2026-12-24
 
 Releases the changes merged since 4.56.0 as the next minor (nyuchi/.github#80). Identity becomes a node of its own, Interests and Activities behave the same in every app, and the keyboard focus ring shows again.

@@ -216,6 +216,14 @@ const ChevronsUpDownGlyph = /* @__PURE__ */ glyph(
   "chevrons-up-down",
   "M8 9l4-4 4 4M8 15l4 4 4-4"
 )
+const LogInGlyph = /* @__PURE__ */ glyph(
+  "log-in",
+  "M15 4h2a2 2 0 012 2v12a2 2 0 01-2 2h-2M10 8l4 4-4 4M14 12H4"
+)
+const LaptopGlyph = /* @__PURE__ */ glyph(
+  "laptop",
+  "M6 5h12a1.5 1.5 0 011.5 1.5V16h-15V6.5A1.5 1.5 0 016 5zM2.5 19h19"
+)
 const LogOutGlyph = /* @__PURE__ */ glyph(
   "log-out",
   "M9 4H7a2 2 0 00-2 2v12a2 2 0 002 2h2M15 8l4 4-4 4M19 12H9"
@@ -1084,6 +1092,10 @@ export {
   PanelLeftGlyph as SidebarIcon,
   ChevronsUpDownGlyph as ChevronsUpDown,
   ChevronsUpDownGlyph as ChevronsUpDownIcon,
+  LogInGlyph as LogIn,
+  LogInGlyph as LogInIcon,
+  LaptopGlyph as Laptop,
+  LaptopGlyph as LaptopIcon,
   LogOutGlyph as LogOut,
   LogOutGlyph as LogOutIcon,
   BookGlyph as Book,

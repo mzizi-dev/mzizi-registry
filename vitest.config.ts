@@ -54,6 +54,15 @@ const registryLibAliases = REGISTRY_UI_ROOTS.flatMap((root) =>
     }))
 )
 
+/** `@/hooks/<name>` for a registry hook with no copy under the repo's own `hooks/`, as tsconfig.json has it. */
+const HOOKS_ROOT = path.resolve(__dirname, "components/registry/n2-primitives")
+const registryHookAliases = readdirSync(HOOKS_ROOT)
+  .filter((file) => /^use-.*\.ts$/.test(file) && !existsSync(path.resolve(__dirname, "hooks", file)))
+  .map((file) => ({
+    find: `@/hooks/${file.replace(/\.ts$/, "")}`,
+    replacement: path.resolve(HOOKS_ROOT, file),
+  }))
+
 /**
  * A registry component imports a brand asset as `./assets/<file>`, the way it installs
  * (`assets/` beside the component); on disk the assets live once, in
@@ -109,7 +118,7 @@ export default defineConfig({
     ],
   },
   resolve: {
-    alias: [...registryUiAliases, ...registryLibAliases, { find: "@/components/brand", replacement: path.resolve(__dirname, "components/layout") }, { find: "@", replacement: path.resolve(__dirname, ".") }],
+    alias: [...registryUiAliases, ...registryLibAliases, ...registryHookAliases, { find: "@/components/brand", replacement: path.resolve(__dirname, "components/layout") }, { find: "@", replacement: path.resolve(__dirname, ".") }],
     conditions: ["development", "module", "browser", "default"],
   },
 })

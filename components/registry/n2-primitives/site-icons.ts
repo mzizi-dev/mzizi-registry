@@ -62,6 +62,8 @@ export const ICON_PATHS = {
   "panel-left":
     "M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zM9 4v16",
   "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4",
+  "log-in": "M15 4h2a2 2 0 012 2v12a2 2 0 01-2 2h-2M10 8l4 4-4 4M14 12H4",
+  laptop: "M6 5h12a1.5 1.5 0 011.5 1.5V16h-15V6.5A1.5 1.5 0 016 5zM2.5 19h19",
   "log-out": "M9 4H7a2 2 0 00-2 2v12a2 2 0 002 2h2M15 8l4 4-4 4M19 12H9",
   book: "M4 5a2 2 0 012-2h11a2 2 0 012 2v12H6a2 2 0 00-2 2V5zM4 19a2 2 0 002 2h11a2 2 0 002-2v-2",
   inbox:

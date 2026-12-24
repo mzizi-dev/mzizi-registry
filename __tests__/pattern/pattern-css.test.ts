@@ -7,7 +7,7 @@
  *                  colour, radius, font, padding or identity-bearing value.
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
- *                  tokens.css variables.
+ *                  tokens.css variables. mzizi-tv-nav.css and mzizi-reading-page.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -158,6 +158,33 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
   })
 })
 
+describe.each([
+  ["mzizi-tv-nav.css", "n7-shell/mzizi-tv-nav.tsx", ["tv-nav-item"]],
+  ["mzizi-reading-page.css", "n6-pages/mzizi-reading-page.tsx", ["page-body-back"]],
+])("%s draws its component", (sheet, component, controls) => {
+  const css = read(sheet)
+  const source = readFileSync(path.join(DIR, "../../components/registry", component), "utf8")
+
+  test("every slot it targets is one that the component emits", () => {
+    const slots = new Set([...css.matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1]!))
+    expect(slots.size).toBeGreaterThan(3)
+    expect([...slots].filter((slot) => !source.includes(`"${slot}"`))).toEqual([])
+  })
+
+  test("it reads only custom properties that tokens.css defines, and carries no hex colour", () => {
+    const TOKENS = defined(tokens)
+    expect([...css.matchAll(/var\((--[\w-]+)/g)].map((v) => v[1]!).filter((v) => !TOKENS.has(v))).toEqual([])
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i)
+  })
+
+  test("its own controls are 45px or more", () => {
+    for (const slot of controls) {
+      const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(css)![1]!
+      expect(Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
+    }
+  })
+})
+
 /** A token's px value from tokens.css at a given tier: the root block, or the named media block. */
 function px(name: string, tier: "touch" | "desktop"): number {
   const scan = (css: string): string | undefined => {
@@ -201,4 +228,17 @@ describe("the Bundu floor, resolved from tokens.css", () => {
     }
     expect(theme).toMatch(/height:\s*var\(--size-control\)/)
   })
+})
+
+describe("the tokens a page's stylesheet needs", () => {
+  test.each(["mzizi-profile", "mzizi-tv-nav", "mzizi-reading-page"])(
+    "%s.css lists every token it reads, and tokens.css defines each",
+    (name) => {
+      const css = read(`${name}.css`)
+      const used = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]))].sort()
+      const list = css.slice(css.indexOf("Tokens an app must define"), css.indexOf("*/"))
+      expect([...list.matchAll(/--[a-z][a-z0-9-]*/g)].map((m) => m[0])).toEqual(used)
+      for (const token of used) expect(tokens, token).toContain(`${token}:`)
+    }
+  )
 })
