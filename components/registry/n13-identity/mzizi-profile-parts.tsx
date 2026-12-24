@@ -661,6 +661,7 @@ export function WelcomeStep({
   const [chosen, setChosen] = React.useState<File>()
   const [preview, setPreview] = React.useState<string>()
   const [unreadable, setUnreadable] = React.useState(false)
+  const [reading, setReading] = React.useState(false)
   const { progress, saving, run, clear } = useSaveProgress()
   // A name that arrives late is filled in, without losing what is being typed.
   if (known !== name) {
@@ -674,13 +675,18 @@ export function WelcomeStep({
     let stale = false
     // Only the picture's pixels are drawn, never the file itself.
     pictureOf(chosen).then(
-      (picture) => !stale && setPreview(picture),
+      (picture) => {
+        if (stale) return
+        setPreview(picture)
+        setReading(false)
+      },
       () => {
         if (stale) return
         // A picture that cannot be shown here is not sent either.
         setChosen(undefined)
         setPreview(undefined)
         setUnreadable(true)
+        setReading(false)
       }
     )
     return () => {
@@ -694,7 +700,7 @@ export function WelcomeStep({
       className={className}
       onSubmit={(event) => {
         event.preventDefault()
-        if (clean && !saving)
+        if (clean && !saving && !reading)
           void run(
             () => onDone({ name: clean, photo: chosen }),
             "Saved",
@@ -727,6 +733,7 @@ export function WelcomeStep({
               const next = event.target.files?.[0]
               event.target.value = ""
               if (!next) return
+              if (next !== chosen) setReading(true)
               setUnreadable(false)
               setChosen(next)
             }}
@@ -752,7 +759,7 @@ export function WelcomeStep({
           }}
         />
       </div>
-      <Button type="submit" size="lg" disabled={!clean || saving}>
+      <Button type="submit" size="lg" disabled={!clean || saving || reading}>
         {submitLabel}
       </Button>
       <SaveStatus progress={progress} />

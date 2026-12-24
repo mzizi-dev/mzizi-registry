@@ -6927,6 +6927,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "hideFrom",
       "type": "\"sm\" | \"md\" | \"never\"",
       "required": false
+    },
+    {
+      "name": "inFlow",
+      "type": "boolean",
+      "required": false
     }
   ],
   "mzizi-calendar": [

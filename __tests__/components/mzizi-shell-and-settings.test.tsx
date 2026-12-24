@@ -17,6 +17,8 @@ import {
 } from "@/components/registry/n2-primitives/sidebar";
 import { DashboardLayout } from "@/components/registry/n6-pages/mzizi-dashboard-layout";
 import { MziziBottomNav } from "@/components/registry/n7-shell/mzizi-bottom-nav";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { MziziSidebar } from "@/components/registry/n7-shell/mzizi-sidebar";
 import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header";
 import { Calendar, House } from "@/lib/icons";
 
@@ -155,6 +157,14 @@ describe("MziziBottomNav", () => {
     expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
   });
 
+  it("stands in the page's flow when asked, with no fade over the page", () => {
+    const { box } = render(<MziziBottomNav items={items} inFlow />);
+    const nav = box.querySelector("nav")!;
+    expect(nav.classList.contains("fixed")).toBe(false);
+    expect(nav.classList.contains("relative")).toBe(true);
+    expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
+  });
+
   it("keeps each item's name when its label is hidden", () => {
     const { box } = render(
       <MziziBottomNav
@@ -249,6 +259,35 @@ describe("brand and sidebar", () => {
       });
       expect(read()).toEqual(["true", inner]);
     }
+  });
+
+  it("stays open when it is first loaded by opening the menu", () => {
+    path = "/events";
+    const Late = () => {
+      const { openMobile, setOpenMobile } = useSidebar();
+      return (
+        <>
+          <button onClick={() => setOpenMobile(true)}>Menu</button>
+          {openMobile && (
+            <TooltipProvider>
+              <MziziSidebar sections={sections} />
+            </TooltipProvider>
+          )}
+        </>
+      );
+    };
+    const page = (key: number) => (
+      <SidebarProvider data-key={key}>
+        <Late />
+      </SidebarProvider>
+    );
+    vi.stubGlobal("innerWidth", 390);
+    const { box, rerender } = render(page(1));
+    press(byText(box, "button", "Menu"));
+    expect(drawer()!.textContent).toContain("Today");
+    path = "/today";
+    rerender(page(2));
+    expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
   });
 
   it("has a close button when it is over the page", () => {

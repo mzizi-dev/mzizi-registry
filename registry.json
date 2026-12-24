@@ -11615,7 +11615,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
-      "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: a 70px pill 17px in from the sides and 21px off the bottom, with the page fading out behind it. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it.",
+      "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: a 70px pill 17px in from the sides and 21px off the bottom, with the page fading out behind it. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
       "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area).\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
       "files": [
         {
