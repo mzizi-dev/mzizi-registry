@@ -10,6 +10,30 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — one header, one floating menu and one app shell for every product (2026-12-24, #866)
+
+Refs #866, #487.
+
+- **`mzizi-header`:** draws the product's mark and name, the mineral strip (`mineralStrip`) and the sidebar button, with the sections in the middle and the one shown marked (`activeHref`). The icon group is now fixed: `icons={{ search, action, profile }}` always draws search, the product's own action, then profile, and `profile.unread` puts a mark on the profile button and reads it out. `pillActions` still works and is deprecated.
+- **What an app will notice:** mzizi.dev's own four links no longer appear when `navItems` is left out. Pass the product's sections.
+- **`mzizi-bottom-nav`:** floats by default, solid, over a fade that hides the page behind it. `variant="docked"` keeps the bar against the edge. New: `middle`, `showLabels`, `hideFrom`, `label`, and `BOTTOM_NAV_CLEARANCE` to keep the last row clear. The current item carries `aria-current="page"`. The Rust build matches.
+- **`mzizi-sidebar`:** shows the product's name and `logo`, and `version` only when given (it printed `v4.0.1` in every product).
+- **`mzizi-dashboard-layout`:** takes `logo`, `icons` and `version`, has one main landmark, brings its own `TooltipProvider`, and keeps the last row clear of the menu.
+
+### Added — setting rows in `settings-layout` (2026-12-24, #866)
+
+`SettingsRow` and `SettingsSwitchRow` draw a setting with its name, description and note, and one control. A switch row changes from anywhere on the row and is named by its label. `SettingsNavGroup` gives neighbouring sections a quiet label.
+
+### Added — thirteen icons (2026-12-24, #866)
+
+`cloud-rain`, `cloud-drizzle`, `cloud-snow`, `cloud-lightning`, `cloud-fog`, `cloud-moon`, `mic-off`, `camera-off`, `phone-off`, `pin`, `arrow-down-right`, `circle` and `circle-user`, drawn once for React, Astro and Rust.
+
+### Fixed — an off switch can be seen, and only the current item looks current (2026-12-24, #866)
+
+- `switch`: the off track is a grey that shows on a card. It was nearly the card's own colour.
+- `sidebar`, `pagination`, `input-otp`: an item that is not current no longer carries `data-active="false"`, which the `data-active` styles also matched.
+- `SidebarTrigger`: draws its own round, centred button. Its `data-slot` had taken it out of the theme's button rule, so it had no hover, focus ring or centring.
+
 ### Added — `mzizi-beta`: beta.mzizi.dev, a live test bed built in Rust (#804)
 
 A new unpublished crate, `mzizi-rs/crates/mzizi-beta`, writes beta.mzizi.dev with the Mzizi Roots element tree and components inside the Roots docs shell, with no framework and no client script. It shows the Roots components in their states, the identity (mark, wordmark, mineral strip, icons) and the tokens, and checks every build: the Bundu floor and contrast from `tokens.css`, the pill rule, the shell and identity on every page (a failing page fails the build), which Roots components still lack the Mzizi look in Rust, and the Roots tests and `mz floor`. It deploys as the static-assets Worker `mzizi-beta` through Workers Builds: `main` to beta.mzizi.dev, other branches to preview URLs.

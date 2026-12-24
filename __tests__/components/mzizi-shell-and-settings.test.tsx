@@ -1,0 +1,210 @@
+import * as React from "react";
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/events/42" }));
+
+import {
+  SettingsRow,
+  SettingsSection,
+  SettingsSwitchRow,
+} from "@/components/registry/n2-primitives/settings-layout";
+import { DashboardLayout } from "@/components/registry/n6-pages/mzizi-dashboard-layout";
+import { MziziBottomNav } from "@/components/registry/n7-shell/mzizi-bottom-nav";
+import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header";
+import { Calendar, House } from "@/lib/icons";
+
+const mounted: Root[] = [];
+
+function render(ui: React.ReactElement) {
+  const box = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(box);
+  mounted.push(root);
+  act(() => root.render(ui));
+  return {
+    box,
+    rerender: (next: React.ReactElement) => act(() => root.render(next)),
+  };
+}
+const press = (el: Element) => act(() => (el as HTMLElement).click());
+const byText = (box: Element, tag: string, text: string) =>
+  [...box.querySelectorAll(tag)].find((e) => e.textContent === text)!;
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  }));
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
+afterEach(() => {
+  for (const root of mounted.splice(0)) act(() => root.unmount());
+  vi.unstubAllGlobals();
+  document.body.innerHTML = "";
+});
+
+const icons = {
+  search: { href: "/search" },
+  action: { icon: Calendar, label: "Create event", href: "/new" },
+  profile: { href: "/me", unread: 3 },
+};
+const items = [
+  { id: "home", label: "Home", href: "/", icon: House },
+  { id: "events", label: "Events", href: "/events", icon: Calendar },
+];
+
+describe("MziziHeader", () => {
+  it("draws search, the product's own action and profile, in that order", () => {
+    const { box } = render(
+      <MziziHeader appName="Events" sidebarTrigger="never" icons={icons} />,
+    );
+    const group = box.querySelector('[data-slot="mzizi-header-icons"]')!;
+    expect(
+      [...group.children].map((e) => e.getAttribute("aria-label")),
+    ).toEqual(["Search", "Create event", "Profile, 3 unread"]);
+    expect(
+      group.querySelectorAll('[data-slot="mzizi-header-unread"]'),
+    ).toHaveLength(1);
+  });
+
+  it("has no built-in sections, and marks the one shown", () => {
+    const { box, rerender } = render(
+      <MziziHeader appName="Events" sidebarTrigger="never" />,
+    );
+    expect(box.querySelector("nav")).toBeNull();
+    rerender(
+      <MziziHeader
+        sidebarTrigger="never"
+        navItems={[
+          { label: "Home", href: "/" },
+          { label: "Events", href: "/events" },
+        ]}
+      />,
+    );
+    const current = box.querySelectorAll('[aria-current="page"]');
+    expect([...current].map((e) => e.textContent)).toEqual(["Events"]);
+  });
+
+  it("draws the mineral strip only when asked", () => {
+    const { box, rerender } = render(<MziziHeader sidebarTrigger="never" />);
+    expect(box.querySelector('[data-slot="mineral-strip"]')).toBeNull();
+    rerender(<MziziHeader sidebarTrigger="never" mineralStrip />);
+    expect(box.querySelector('[data-slot="mineral-strip"]')).not.toBeNull();
+  });
+
+  it("takes the page's surface once the page has scrolled", () => {
+    const { box } = render(
+      <MziziHeader
+        appName="Events"
+        scrollTitle="Today"
+        sidebarTrigger="never"
+      />,
+    );
+    const header = box.querySelector("header")!;
+    expect(header.dataset.scrolled).toBeUndefined();
+    vi.stubGlobal("scrollY", 100);
+    act(() => void window.dispatchEvent(new Event("scroll")));
+    expect(header.dataset.scrolled).toBe("true");
+    expect(header.textContent).toContain("Today");
+  });
+});
+
+describe("MziziBottomNav", () => {
+  it("floats by default, over a fade, and marks the current page", () => {
+    const { box, rerender } = render(<MziziBottomNav items={items} />);
+    const nav = () => box.querySelector("nav")!;
+    expect(nav().dataset.variant).toBe("floating");
+    expect(
+      box.querySelector('[data-slot="mzizi-bottom-nav-fade"]'),
+    ).not.toBeNull();
+    expect(nav().querySelector('[aria-current="page"]')!.textContent).toBe(
+      "Events",
+    );
+    rerender(<MziziBottomNav items={items} variant="docked" />);
+    expect(nav().dataset.variant).toBe("docked");
+    expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
+  });
+
+  it("keeps each item's name when its label is hidden", () => {
+    const { box } = render(
+      <MziziBottomNav
+        items={items}
+        showLabels={false}
+        middle={<b>Harare</b>}
+      />,
+    );
+    const nav = box.querySelector("nav")!;
+    expect(
+      [...nav.querySelectorAll("a")].map((a) => a.getAttribute("aria-label")),
+    ).toEqual(["Home", "Events"]);
+    expect(nav.children[1].textContent).toBe("Harare");
+  });
+});
+
+describe("DashboardLayout", () => {
+  it("has one main landmark, and keeps the page clear of the bottom menu", () => {
+    const { box } = render(
+      <DashboardLayout
+        appName="Events"
+        icons={icons}
+        bottomNav={items}
+        sidebarSections={[{ label: "Your day", items }]}
+      >
+        <p>Page</p>
+      </DashboardLayout>,
+    );
+    expect(box.querySelectorAll("main, [role=main]")).toHaveLength(1);
+    const target = box.querySelector("#main-content")!;
+    expect(box.querySelector("main")!.contains(target)).toBe(true);
+    expect(target.className).toContain("6.5625rem");
+    expect(box.textContent).not.toContain("v4.0.1");
+  });
+});
+
+describe("settings rows", () => {
+  it("names a switch by its label, describes it, and changes from anywhere on the row", () => {
+    const onCheckedChange = vi.fn();
+    const { box } = render(
+      <SettingsSection title="Alerts" rows>
+        <SettingsSwitchRow
+          label="Storms"
+          description="Near you."
+          note="Always on"
+          onCheckedChange={onCheckedChange}
+        />
+      </SettingsSection>,
+    );
+    const control = box.querySelector('[role="switch"]')!;
+    const words = (ids: string | null) =>
+      ids!.split(" ").map((id) => document.getElementById(id)!.textContent);
+    expect(words(control.getAttribute("aria-labelledby"))).toEqual(["Storms"]);
+    expect(words(control.getAttribute("aria-describedby"))).toEqual([
+      "Near you.",
+      "Always on",
+    ]);
+    press(byText(box, "span", "Near you."));
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("groups a row's control under the setting's name", () => {
+    const { box } = render(
+      <SettingsRow label="Quiet hours">
+        <button type="button">Change</button>
+      </SettingsRow>,
+    );
+    const row = box.querySelector('[role="group"]')!;
+    expect(
+      document.getElementById(row.getAttribute("aria-labelledby")!)!
+        .textContent,
+    ).toBe("Quiet hours");
+  });
+});

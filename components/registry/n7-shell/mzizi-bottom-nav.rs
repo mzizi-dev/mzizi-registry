@@ -30,13 +30,60 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
     pathname == item.href || pathname.starts_with(&format!("{}/", item.href))
 }
 
-const FAB: &str = "flex size-[53px] -translate-y-6 items-center justify-center rounded-full \
+const FAB: &str =
+    "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full \
      bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
-     transition-transform active:scale-95";
+     transition-transform active:scale-95 outline-none focus-visible:outline-2 \
+     focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-const NAV_ITEM: &str = "relative flex min-w-[56px] flex-col items-center gap-[3px] py-1 \
-     text-sm font-medium transition-colors";
+const NAV: &str = "fixed z-50 flex items-center border-border md:hidden";
+
+const DOCKED: &str = "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl \
+     pb-[env(safe-area-inset-bottom)]";
+
+const FLOATING: &str =
+    "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto \
+     h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg";
+
+/// Behind the floating bar the page fades out, so rows never show through or past it.
+const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
+     h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% \
+     to-transparent md:hidden";
+
+const NAV_ITEM: &str = "relative flex min-h-[49px] min-w-[56px] flex-col items-center \
+     justify-center gap-[3px] py-1 text-sm font-medium transition-colors outline-none \
+     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+/// Where the menu sits.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum BottomNavVariant {
+    /// A full-width bar on the bottom edge.
+    Docked,
+    /// A pill lifted off the edge, 70px tall, with the page fading out behind it.
+    #[default]
+    Floating,
+}
+
+/// An item's classes: its shape follows the variant, its colour whether it is the current page.
+#[must_use]
+pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
+    let shape = match variant {
+        BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)]",
+        BottomNavVariant::Floating => "rounded-full px-3",
+    };
+    let tint = if active && variant == BottomNavVariant::Floating {
+        " bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10"
+    } else {
+        ""
+    };
+    let colour = if active {
+        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+    } else {
+        "text-muted-foreground"
+    };
+    format!("{NAV_ITEM} {shape}{tint} {colour}")
+}
 
 /// Props for [`MziziBottomNav`].
 #[derive(Props, Clone, PartialEq)]
@@ -47,39 +94,87 @@ pub struct MziziBottomNavProps {
     pub active_id: Option<String>,
     /// The current route, used for active detection when `active_id` is absent.
     pub pathname: String,
+    /// The menu's accessible name.
+    #[props(default = "Main menu".to_owned())]
+    pub label: String,
+    /// The docked bar or the floating island.
+    #[props(default)]
+    pub variant: BottomNavVariant,
+    /// Print each item's label; without it the label is still the item's accessible name.
+    #[props(default = true)]
+    pub show_labels: bool,
+    /// Floating only: the page's own controls, between the first item and the rest.
+    #[props(default)]
+    pub middle: Option<Element>,
     /// Fired when the center FAB is pressed.
     #[props(default)]
     pub on_fab_click: EventHandler<()>,
 }
 
-/// Fixed bottom navigation bar with an optional raised center FAB.
+/// Fixed bottom navigation with an optional centre FAB, docked or floating.
 #[component]
 pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
+    let floating = props.variant == BottomNavVariant::Floating;
+    let surface = if floating { FLOATING } else { DOCKED };
+    let fab = if floating {
+        FAB.to_owned()
+    } else {
+        format!("{FAB} -translate-y-6")
+    };
     rsx! {
+        if floating {
+            div {
+                "aria-hidden": "true",
+                "data-slot": "mzizi-bottom-nav-fade",
+                class: FADE,
+            }
+        }
         nav {
             "data-slot": "mzizi-bottom-nav",
             "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
-            class: "fixed inset-x-0 bottom-0 z-50 flex h-20 items-center justify-around \
-                     border-t border-border bg-card/90 backdrop-blur-xl \
-                     pb-[env(safe-area-inset-bottom)] md:hidden",
-            for item in props.items.iter() {
+            "data-variant": if floating { "floating" } else { "docked" },
+            "aria-label": "{props.label}",
+            class: "{NAV} {surface}",
+            for (index, item) in props.items.iter().enumerate() {
+                if index == 1 && floating {
+                    if let Some(middle) = props.middle.clone() {
+                        div {
+                            "data-slot": "mzizi-bottom-nav-middle",
+                            class: "flex min-w-0 flex-1 items-center justify-center gap-2",
+                            {middle}
+                        }
+                    }
+                }
                 if item.is_fab {
                     button {
                         key: "{item.id}",
+                        r#type: "button",
                         "aria-label": "{item.label}",
-                        class: "{FAB}",
+                        class: "{fab}",
                         onclick: move |_| props.on_fab_click.call(()),
                         "+"
                     }
                 } else {
-                    a {
-                        key: "{item.id}",
-                        href: "{item.href}",
-                        class: "{NAV_ITEM}",
-                        if is_active(item, props.active_id.as_deref(), &props.pathname) {
-                            span { class: "absolute -top-[9px] h-[2.5px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]" }
+                    {
+                        let active = is_active(item, props.active_id.as_deref(), &props.pathname);
+                        rsx! {
+                            a {
+                                key: "{item.id}",
+                                href: "{item.href}",
+                                "aria-current": if active { Some("page") } else { None },
+                                "aria-label": if props.show_labels { None } else { Some(item.label.clone()) },
+                                class: item_class(props.variant, active),
+                                if active && !floating {
+                                    span {
+                                        "aria-hidden": "true",
+                                        class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+                                    }
+                                }
+                                if props.show_labels {
+                                    span { "{item.label}" }
+                                }
+                            }
                         }
-                        span { "{item.label}" }
                     }
                 }
             }
@@ -120,5 +215,19 @@ mod tests {
         let feed = item("feed", "/feed");
         assert!(is_active(&feed, Some("feed"), "/somewhere-else"));
         assert!(!is_active(&feed, Some("other"), "/feed"));
+    }
+
+    #[test]
+    fn the_current_item_is_tinted_only_on_the_island() {
+        let tint = "/10";
+        assert!(item_class(BottomNavVariant::Floating, true).contains(tint));
+        assert!(!item_class(BottomNavVariant::Floating, false).contains(tint));
+        assert!(!item_class(BottomNavVariant::Docked, true).contains(tint));
+    }
+
+    #[test]
+    fn every_item_meets_the_touch_floor() {
+        assert!(NAV_ITEM.contains("min-h-[49px]"));
+        assert!(FAB.contains("size-[53px]"));
     }
 }

@@ -6902,6 +6902,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "activeId",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "variant",
+      "type": "\"docked\" | \"floating\"",
+      "required": false
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "middle",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "hideFrom",
+      "type": "\"sm\" | \"md\" | \"never\"",
+      "required": false
     }
   ],
   "mzizi-calendar": [
@@ -7557,6 +7582,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "logo",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
       "name": "sidebarSections",
       "type": "SidebarSection[]",
       "required": true
@@ -7567,8 +7597,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "icons",
+      "type": "HeaderIcons",
+      "required": false
+    },
+    {
       "name": "headerActions",
       "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "version",
+      "type": "string",
       "required": false
     },
     {
@@ -8400,8 +8440,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "logo",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "navItems",
       "type": "NavItem[]",
+      "required": false
+    },
+    {
+      "name": "activeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "navLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "icons",
+      "type": "HeaderIcons",
+      "required": false
+    },
+    {
+      "name": "pillActions",
+      "type": "PillAction[]",
       "required": false
     },
     {
@@ -8410,8 +8480,23 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "pillActions",
-      "type": "PillAction[]",
+      "name": "themeToggle",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "sidebarTrigger",
+      "type": "\"phone\" | \"always\" | \"never\"",
+      "required": false
+    },
+    {
+      "name": "brand",
+      "type": "\"always\" | \"phone\"",
+      "required": false
+    },
+    {
+      "name": "mineralStrip",
+      "type": "boolean",
       "required": false
     },
     {
@@ -10631,6 +10716,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "logo",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
       "name": "header",
       "type": "React.ReactNode",
       "required": false
@@ -10638,6 +10728,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "footer",
       "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "mineralStrip",
+      "type": "boolean",
       "required": false
     },
     {
@@ -13078,6 +13178,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "sidebar",
       "type": "React.ReactNode",
       "required": true
+    },
+    {
+      "name": "landmark",
+      "type": "boolean",
+      "required": false
     }
   ],
   "severity-badge": [

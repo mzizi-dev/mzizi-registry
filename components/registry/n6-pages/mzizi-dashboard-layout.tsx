@@ -5,10 +5,15 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { MziziSidebar, type SidebarSection } from "@/components/ui/mzizi-sidebar"
-import { MziziHeader, type NavItem } from "@/components/ui/mzizi-header"
-import { MziziBottomNav, type BottomNavItem } from "@/components/ui/mzizi-bottom-nav"
+import { MziziHeader, type HeaderIcons, type NavItem } from "@/components/ui/mzizi-header"
+import {
+  BOTTOM_NAV_CLEARANCE,
+  MziziBottomNav,
+  type BottomNavItem,
+} from "@/components/ui/mzizi-bottom-nav"
 
 /* ═══════════════════════════════════════════════════════════════
    DASHBOARD LAYOUT — Brand Shell Composition (Enterprise)
@@ -18,7 +23,7 @@ import { MziziBottomNav, type BottomNavItem } from "@/components/ui/mzizi-bottom
    
    ✅ L1 TOKENS — Spacing uses design tokens
    ✅ L2 MOTION — Main content fade-in on route change
-   ✅ L3 A11Y — Main landmark, skip-to-content support
+   ✅ L3 A11Y — One main landmark (SidebarInset), skip-to-content target
    ✅ L4 OBSERVABILITY — useMziziHarness, page render timing
    ✅ L5 RESILIENCE — Wraps children, guards missing props
    ✅ L7 PLATFORM — data-slot for CSS targeting
@@ -26,9 +31,15 @@ import { MziziBottomNav, type BottomNavItem } from "@/components/ui/mzizi-bottom
 
 interface DashboardLayoutProps {
   appName?: string
+  /** The product's mark, 28px square. */
+  logo?: React.ReactNode
   sidebarSections: SidebarSection[]
   navItems?: NavItem[]
+  /** The header's icon group: search, the product's own action, profile. */
+  icons?: HeaderIcons
   headerActions?: React.ReactNode
+  /** The product's version, at the foot of the sidebar. */
+  version?: string
   bottomNav?: BottomNavItem[]
   children: React.ReactNode
   className?: string
@@ -36,9 +47,12 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({
   appName,
+  logo,
   sidebarSections,
   navItems,
+  icons,
   headerActions,
+  version,
   bottomNav,
   children,
   className,
@@ -55,29 +69,52 @@ export function DashboardLayout({
   }, [motion])
 
   return (
-    <SidebarProvider>
-      {/* L5: RESILIENCE — Guard against undefined sidebarSections */}
-      <MziziSidebar sections={sidebarSections ?? []} appName={appName} collapsible="icon" />
-      <SidebarInset>
-        <MziziHeader appName={appName} navItems={navItems} actions={headerActions} />
+    <TooltipProvider>
+      <SidebarProvider>
+        {/* L5: RESILIENCE — Guard against undefined sidebarSections */}
+        <MziziSidebar
+          sections={sidebarSections ?? []}
+          appName={appName}
+          logo={logo}
+          version={version}
+          mineralStrip={false}
+          collapsible="icon"
+        />
+        <SidebarInset>
+          {/* One name on the screen: the sidebar carries it from the md breakpoint. */}
+          <MziziHeader
+            appName={appName}
+            logo={logo}
+            brand="phone"
+            sidebarTrigger="always"
+            mineralStrip
+            navItems={navItems}
+            icons={icons}
+            actions={headerActions}
+          />
 
-        {/* L3: A11Y — Main landmark with skip target */}
-        <main
-          id="main-content"
-          data-slot="dashboard-layout"
-          data-portal="https://mzizi.dev/components/dashboard-layout"
-          role="main"
-          aria-label="Dashboard"
-          className={cn("flex-1 p-4 sm:p-6", className)}
-          style={contentAnimStyle}
-        >
-          {LiveRegion}
-          {children}
-        </main>
-      </SidebarInset>
+          {/* L3: A11Y — SidebarInset is the page's <main>; this is the skip target inside it */}
+          <div
+            id="main-content"
+            tabIndex={-1}
+            data-slot="dashboard-layout"
+            data-portal="https://mzizi.dev/components/dashboard-layout"
+            className={cn(
+              "flex-1 px-4 py-5 outline-none sm:p-7",
+              // The bottom nav is fixed over the page on a phone: leave its height free at the foot.
+              bottomNav?.length && BOTTOM_NAV_CLEARANCE,
+              className
+            )}
+            style={contentAnimStyle}
+          >
+            {LiveRegion}
+            {children}
+          </div>
+        </SidebarInset>
 
-      {/* L5: RESILIENCE — Only render bottom nav if items exist */}
-      {bottomNav && bottomNav.length > 0 && <MziziBottomNav items={bottomNav} />}
-    </SidebarProvider>
+        {/* L5: RESILIENCE — Only render bottom nav if items exist */}
+        {bottomNav && bottomNav.length > 0 && <MziziBottomNav items={bottomNav} />}
+      </SidebarProvider>
+    </TooltipProvider>
   )
 }

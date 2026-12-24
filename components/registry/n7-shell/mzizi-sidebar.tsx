@@ -62,8 +62,14 @@ export interface SidebarSection {
 interface MziziSidebarProps {
   sections: SidebarSection[]
   appName?: string
+  /** The product's mark, 28px square. The Nyuchi bee when left out. */
+  logo?: React.ReactNode
   header?: React.ReactNode
   footer?: React.ReactNode
+  /** The product's version, at the foot. */
+  version?: string
+  /** The mineral strip across the top. Leave off where the page draws it down its left edge. */
+  mineralStrip?: boolean
   collapsible?: "offcanvas" | "icon" | "none"
   variant?: "sidebar" | "floating" | "inset"
   className?: string
@@ -72,8 +78,11 @@ interface MziziSidebarProps {
 export function MziziSidebar({
   sections,
   appName,
+  logo,
   header,
   footer,
+  version,
+  mineralStrip = true,
   collapsible = "icon",
   variant = "sidebar",
   className,
@@ -112,25 +121,34 @@ export function MziziSidebar({
       {LiveRegion}
 
       {/* L1: TOKENS — Mineral accent strip using brand colors */}
-      <div className="flex h-1 w-full">
-        <MineralStrip className="h-1 w-full flex-row rounded-none" />
-      </div>
+      {mineralStrip && (
+        <div className="flex h-1 w-full">
+          <MineralStrip className="h-1 w-full flex-row rounded-none" />
+        </div>
+      )}
 
       <SidebarHeader>
         {header ?? (
           <a
             href="/"
             className={cn(
-              "flex items-center gap-2 px-2 py-1.5",
+              "flex min-h-[45px] min-w-0 items-center gap-2 px-2",
+              // spacing-floor: exception the collapsed rail shows only the mark, centred, with no text.
+              "group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
               /* L3: A11y — Focus ring using design tokens */
               "focus-visible:outline-[length:var(--focusRing-width,2px)]",
               "focus-visible:outline-[var(--color-primary)]",
               "focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
               "rounded-[var(--radius-inner,7px)]"
             )}
-            aria-label={appName ? `${appName} home` : "Mukoko home"}
+            aria-label={appName ? `${appName} home` : "Home"}
           >
-            <NyuchiLogo size={22} suffix={appName} />
+            <span className="flex shrink-0 items-center">{logo ?? <NyuchiLogo size={28} />}</span>
+            {appName && (
+              <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">
+                {appName}
+              </span>
+            )}
           </a>
         )}
       </SidebarHeader>
@@ -143,79 +161,81 @@ export function MziziSidebar({
           <SidebarGroup key={section.label ?? sectionIdx}>
             {section.label && <SidebarGroupLabel>{section.label}</SidebarGroupLabel>}
             <SidebarGroupContent>
-              <SidebarMenu role="navigation" aria-label={section.label || "Navigation"}>
-                {(section.items ?? []).map((item, itemIdx) => {
-                  const active = item.active ?? isActive(item.href)
-                  const Icon = item.icon
+              <nav aria-label={section.label || "Navigation"}>
+                <SidebarMenu>
+                  {(section.items ?? []).map((item, itemIdx) => {
+                    const active = item.active ?? isActive(item.href)
+                    const Icon = item.icon
 
-                  return (
-                    <SidebarMenuItem
-                      key={item.href}
-                      /* L2: MOTION — Stagger animation per item */
-                      style={itemAnimStyle(sectionIdx * 10 + itemIdx)}
-                    >
-                      <SidebarMenuButton
-                        asChild
-                        isActive={active}
-                        tooltip={item.label}
-                        className={cn(
-                          /* L1: TOKENS — Active state uses brand accent */
-                          active &&
-                            "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
-                          /* L3: A11y — Focus ring tokens + min touch target */
-                          "min-h-[48px]",
-                          "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                          "focus-visible:outline-[var(--color-primary)]",
-                          "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
-                        )}
+                    return (
+                      <SidebarMenuItem
+                        key={item.href}
+                        /* L2: MOTION — Stagger animation per item */
+                        style={itemAnimStyle(sectionIdx * 10 + itemIdx)}
                       >
-                        <a href={item.href} aria-current={active ? "page" : undefined}>
-                          {Icon && <Icon className="size-4" />}
-                          <span>{item.label}</span>
-                        </a>
-                      </SidebarMenuButton>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={active}
+                          tooltip={item.label}
+                          className={cn(
+                            /* L1: TOKENS — Active state uses brand accent */
+                            active &&
+                              "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                            /* L3: A11y — Focus ring tokens + min touch target */
+                            "min-h-[45px] md:pointer-fine:min-h-[33px]",
+                            "focus-visible:outline-[length:var(--focusRing-width,2px)]",
+                            "focus-visible:outline-[var(--color-primary)]",
+                            "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
+                          )}
+                        >
+                          <a href={item.href} aria-current={active ? "page" : undefined}>
+                            {Icon && <Icon className="size-4" />}
+                            <span>{item.label}</span>
+                          </a>
+                        </SidebarMenuButton>
 
-                      {/* L1: TOKENS — Badge uses mineral accent */}
-                      {item.badge != null && (
-                        <SidebarMenuBadge className="bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]">
-                          {item.badge}
-                        </SidebarMenuBadge>
-                      )}
+                        {/* L1: TOKENS — Badge uses mineral accent */}
+                        {item.badge != null && (
+                          <SidebarMenuBadge className="bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]">
+                            {item.badge}
+                          </SidebarMenuBadge>
+                        )}
 
-                      {/* L5: RESILIENCE — Guard against undefined children */}
-                      {item.children && item.children.length > 0 && (
-                        <SidebarMenuSub>
-                          {item.children.map((child) => {
-                            const childActive = child.active ?? isActive(child.href)
-                            return (
-                              <SidebarMenuSubItem key={child.href}>
-                                <SidebarMenuSubButton
-                                  asChild
-                                  isActive={childActive}
-                                  className={cn(
-                                    childActive &&
-                                      "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
-                                    "min-h-[48px]",
-                                    "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                                    "focus-visible:outline-[var(--color-primary)]"
-                                  )}
-                                >
-                                  <a
-                                    href={child.href}
-                                    aria-current={childActive ? "page" : undefined}
+                        {/* L5: RESILIENCE — Guard against undefined children */}
+                        {item.children && item.children.length > 0 && (
+                          <SidebarMenuSub>
+                            {item.children.map((child) => {
+                              const childActive = child.active ?? isActive(child.href)
+                              return (
+                                <SidebarMenuSubItem key={child.href}>
+                                  <SidebarMenuSubButton
+                                    asChild
+                                    isActive={childActive}
+                                    className={cn(
+                                      childActive &&
+                                        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                                      "min-h-[45px] md:pointer-fine:min-h-[33px]",
+                                      "focus-visible:outline-[length:var(--focusRing-width,2px)]",
+                                      "focus-visible:outline-[var(--color-primary)]"
+                                    )}
                                   >
-                                    <span>{child.label}</span>
-                                  </a>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            )
-                          })}
-                        </SidebarMenuSub>
-                      )}
-                    </SidebarMenuItem>
-                  )
-                })}
-              </SidebarMenu>
+                                    <a
+                                      href={child.href}
+                                      aria-current={childActive ? "page" : undefined}
+                                    >
+                                      <span>{child.label}</span>
+                                    </a>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                              )
+                            })}
+                          </SidebarMenuSub>
+                        )}
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              </nav>
             </SidebarGroupContent>
           </SidebarGroup>
         ))}
@@ -225,7 +245,11 @@ export function MziziSidebar({
         {footer ?? (
           <div className="flex items-center justify-between px-2 py-1">
             <ThemeToggle />
-            <span className="font-mono text-sm text-muted-foreground">v4.0.1</span>
+            {version && (
+              <span className="font-mono text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
+                {version}
+              </span>
+            )}
           </div>
         )}
       </SidebarFooter>
