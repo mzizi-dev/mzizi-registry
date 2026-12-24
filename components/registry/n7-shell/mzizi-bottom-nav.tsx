@@ -129,9 +129,11 @@ export function MziziBottomNav({
         aria-current={active ? "page" : undefined}
         aria-label={showLabels ? undefined : item.label}
         className={cn(
-          "relative flex min-h-[49px] min-w-[56px] flex-col items-center justify-center gap-[3px] py-1",
+          "relative flex min-h-[49px] flex-col items-center justify-center gap-[3px] py-1",
           "text-sm font-medium transition-colors",
-          floating ? "rounded-full px-3" : "rounded-[var(--radius-md,12px)]",
+          floating
+            ? "min-w-[45px] rounded-full px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
+            : "min-w-[56px] rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"

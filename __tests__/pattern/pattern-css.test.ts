@@ -6,6 +6,8 @@
  *   floor.css      the identity-neutral minimums. Reads only tokens.css variables, sets no
  *                  colour, radius, font, padding or identity-bearing value.
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
+ *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
+ *                  tokens.css variables.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -60,6 +62,7 @@ function declarations(body: string): { prop: string; value: string }[] {
 const tokens = read("tokens.css")
 const floor = read("floor.css")
 const theme = read("mzizi-theme.css")
+const profile = read("mzizi-profile.css")
 
 describe("tokens.css is values only", () => {
   test("every rule is :root, [data-theme=dark], or a colour-scheme or size query of :root", () => {
@@ -127,6 +130,31 @@ describe("mzizi-theme.css targets the button's attributes", () => {
   test("it reads only custom properties that tokens.css defines", () => {
     const TOKENS = defined(tokens)
     for (const v of theme.matchAll(/var\((--[\w-]+)/g)) expect(TOKENS.has(v[1]!), v[1]).toBe(true)
+  })
+})
+
+describe("mzizi-profile.css draws the profile and settings pages", () => {
+  const COMPONENTS = ["mzizi-profile-card", "mzizi-profile-tabs", "mzizi-profile-parts"]
+    .map((name) => readFileSync(path.join(DIR, `../../components/registry/n3-brand/${name}.tsx`), "utf8"))
+    .join("\n")
+
+  test("every slot it targets is one that the components emit", () => {
+    const slots = new Set([...profile.matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1]!))
+    expect(slots.size).toBeGreaterThan(20)
+    expect([...slots].filter((slot) => !COMPONENTS.includes(`"${slot}"`))).toEqual([])
+  })
+
+  test("it reads only custom properties that tokens.css defines, and carries no hex colour", () => {
+    const TOKENS = defined(tokens)
+    expect([...profile.matchAll(/var\((--[\w-]+)/g)].map((v) => v[1]!).filter((v) => !TOKENS.has(v))).toEqual([])
+    expect(profile).not.toMatch(/#[0-9a-f]{3,8}\b/i)
+  })
+
+  test("its own controls are 45px or more", () => {
+    for (const slot of ["profile-tab", "profile-chip", "profile-card-switch", "profile-section-back", "profile-row"]) {
+      const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(profile)![1]!
+      expect(Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
+    }
   })
 })
 

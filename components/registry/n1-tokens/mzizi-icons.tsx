@@ -928,6 +928,10 @@ const ScaleGlyph = /* @__PURE__ */ glyph(
   "scale",
   "M12 3.5v17M8 20.5h8M5.5 7c2.4 0 4.4-0.3 6.5-1.3 2.1 1 4.1 1.3 6.5 1.3M5.5 7l-3 6.5h6L5.5 7zM18.5 7l-3 6.5h6L18.5 7zM2.5 13.5a3 3 0 0 0 6 0M15.5 13.5a3 3 0 0 0 6 0"
 )
+const BriefcaseGlyph = /* @__PURE__ */ glyph(
+  "briefcase",
+  "M5.5 7.5h13a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2zM8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12.8h17M12 11.5v2.6"
+)
 const CloudRainGlyph = /* @__PURE__ */ glyph(
   "cloud-rain",
   "M7.5 14.5a3.8 3.8 0 0 1-0.4-7.6 5.7 5.7 0 0 1 10.9-1 4.3 4.3 0 0 1-0.5 8.6h-10zM8 17.5l-1 3M12.5 17.5l-1 3M17 17.5l-1 3"
@@ -1512,6 +1516,8 @@ export {
   RulerGlyph as RulerIcon,
   ScaleGlyph as Scale,
   ScaleGlyph as ScaleIcon,
+  BriefcaseGlyph as Briefcase,
+  BriefcaseGlyph as BriefcaseIcon,
   CloudRainGlyph as CloudRain,
   CloudRainGlyph as CloudRainIcon,
   CloudDrizzleGlyph as CloudDrizzle,

@@ -203,6 +203,13 @@ describe("brand and sidebar", () => {
     expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
   });
 
+  it("has a close button when it is over the page", () => {
+    const { box } = render(layout({ sidebar: "over" }));
+    press(box.querySelector('[data-slot="sidebar-trigger"]')!);
+    press(drawer()!.querySelector('[aria-label="Close menu"]')!);
+    expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
+  });
+
   it("closes when the place chosen is the page already shown", () => {
     path = "/today";
     const { box } = render(layout({ sidebar: "over" }));

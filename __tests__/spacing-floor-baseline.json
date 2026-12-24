@@ -192,8 +192,7 @@
     "negMargin": 1
   },
   "components/registry/n6-pages/mzizi-profile-page-layout.tsx": {
-    "negMargin": 1,
-    "gap": 1
+    "negMargin": 1
   },
   "components/registry/n6-pages/org-profile-page.tsx": {
     "negMargin": 1

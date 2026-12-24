@@ -9,6 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -161,6 +162,16 @@ export function MziziSidebar({
               </span>
             )}
           </a>
+        )}
+        {isMobile && (
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setOpenMobile(false)}
+            className="absolute top-2 right-2 flex size-[45px] cursor-pointer items-center justify-center rounded-full bg-sidebar outline-none hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <X aria-hidden="true" className="size-[21px]" />
+          </button>
         )}
       </SidebarHeader>
 

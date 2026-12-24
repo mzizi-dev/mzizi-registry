@@ -1895,7 +1895,7 @@
       "categories": ["shell"],
       "dependencies": ["radix-ui"],
       "description": "Ecosystem app selector popover with grid of Nyuchi app icons.",
-      "docs": "Use it for: Ecosystem app navigation (Bundu/Mukoko/Nyuchi/Shamwari/Mukoko Events), Cross-app launcher in shared header, Quick app-switching in multi-product suites, Mini-app grid in unified platform shell, Nyuchi super-app navigation surface.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-switcher",
+      "docs": "Use it for: Ecosystem app navigation (Bundu/Mukoko/Nyuchi/Shamwari/Mukoko Events), Cross-app launcher in shared header, Quick app-switching in multi-product suites, Mini-app grid in unified platform shell, Nyuchi super-app navigation surface.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the profile page.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-switcher",
       "files": [
         {
           "path": "components/registry/n7-shell/app-switcher.tsx",
@@ -1914,7 +1914,8 @@
           "App shell infrastructure",
           "Cross-layer wiring (L7→L8→L9)",
           "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "Harness integration",
+          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the profile page"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15304,6 +15305,53 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
+      "description": "The top of a person's own Profile and Settings pages: a band of hexagons in the seven mineral colours, a large round photo or initials, the name with its pencil, one useful line and the email. The settings view is the same card, shorter, and one button in the corner moves between the two. It reads and saves nothing: the app passes values in and gets a callback, which may return a promise.",
+      "docs": "Use it for: The top of a person's profile page, The top of the settings page, The first screen after signing in.\nVariants: profile, settings.\nIncludes: Name edited in place, with saving, saved and not saved, Photo picker shown only when the app takes a photo, Initials from the first and last word when there is no photo, A photo that fails to load falls back to initials, Loading and failed states, No styling class: the look is in styles/pattern/mzizi-profile.css.\nAccessibility: The page's h1 is the name, or the settings title, The photo and the pencil are 45px buttons with names, Save results are announced in a status region, Focus returns to the pencil when the name closes, The hexagons are decorative and carry no text.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-card",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-profile-card.tsx",
+          "target": "components/ui/mzizi-profile-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The page's h1 is the name, or the settings title",
+          "The photo and the pencil are 45px buttons with names",
+          "Save results are announced in a status region",
+          "Focus returns to the pencil when the name closes",
+          "The hexagons are decorative and carry no text"
+        ],
+        "collection": "brand",
+        "features": [
+          "Name edited in place, with saving, saved and not saved",
+          "Photo picker shown only when the app takes a photo",
+          "Initials from the first and last word when there is no photo",
+          "A photo that fails to load falls back to initials",
+          "Loading and failed states",
+          "No styling class: the look is in styles/pattern/mzizi-profile.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "The top of a person's profile page",
+          "The top of the settings page",
+          "The first screen after signing in"
+        ],
+        "variants": ["profile", "settings"]
+      },
+      "name": "mzizi-profile-card",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/input"
+      ],
+      "title": "Mzizi Profile Card",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
       "description": "Full-width profile banner with avatar, name, bio, stats, and actions.",
       "docs": "Use it for: Full user profile page header, Cover image with profile overlay, Full-bleed identity presentation, Social profile page heroes, Profile page top section.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-header",
       "files": [
@@ -15396,8 +15444,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Standard profile page orchestrator with cover image, avatar, name/verification display, stat counters, tab navigation, and content area. Every user, business, organisation, and group profile uses this layout across the ecosystem. The developer provides the tab content as children.",
-      "docs": "Use it for: pulse, campfire, bytes, circles, novels.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-page-layout",
+      "description": "The page around a profile. Pass card (mzizi-profile-card) for a person's own Profile and Settings pages: the card, the tab bar and the tab's sections, inside mzizi-dashboard-layout. Without card it is somebody else's page, a business or a group, with a cover, a picture, numbers and buttons above the same tab bar.",
+      "docs": "Use it for: A person's own profile page, A person's settings page, The public page of a person, business or group.\nVariants: own (with card), public.\nIncludes: One tab bar for the profile, the settings and a public page, A section can open in place of the tab's page, with a way back, Active tab controlled by the app, or kept by the page when it is not, Two columns of sections on a wide screen.\nAccessibility: Tabs with roles, arrow keys and a focus ring, The verified badge says its level in words, 45px touch targets.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-page-layout",
       "files": [
         {
           "path": "components/registry/n6-pages/mzizi-profile-page-layout.tsx",
@@ -15407,30 +15455,30 @@
       ],
       "meta": {
         "a11y": [
-          "role=main",
-          "aria-label",
-          "Loading state with skeleton",
-          "Focus management"
+          "Tabs with roles, arrow keys and a focus ring",
+          "The verified badge says its level in words",
+          "45px touch targets"
         ],
         "collection": "pages",
         "features": [
-          "X-axis page composition",
-          "Pure composition — no inline UI",
-          "Semantic CSS vars only",
-          "Children/slots for content"
+          "One tab bar for the profile, the settings and a public page",
+          "A section can open in place of the tab's page, with a way back",
+          "Active tab controlled by the app, or kept by the page when it is not",
+          "Two columns of sections on a wide screen"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
-        "useCases": ["pulse", "campfire", "bytes", "circles", "novels"],
-        "variants": ["default", "loading"]
+        "useCases": [
+          "A person's own profile page",
+          "A person's settings page",
+          "The public page of a person, business or group"
+        ],
+        "variants": ["own (with card)", "public"]
       },
       "name": "mzizi-profile-page-layout",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-block",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/tabs",
-        "https://api.mzizi.dev/v1/ui/avatar"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-tabs",
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
       ],
       "title": "Mzizi Profile Page Layout",
       "type": "registry:ui"
@@ -15439,8 +15487,55 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Standard settings page with sidebar navigation and content sections.",
-      "docs": "Use it for: Profile settings pages, Account preferences, Notification settings, Privacy and security settings, User preference management.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-settings",
+      "description": "What goes inside the profile and settings tabs: ThemeChoice, DeviceList, OrganizationList, InterestPicker, ActivityPicker, AddressForm, AppList and WelcomeStep. Every part takes values and gives back a callback, and none carries sample names. A part that shows something fetched takes loading, failed and onRetry, and a failed read never says that there is none.",
+      "docs": "Use it for: Theme, signed-in devices and organizations in settings, Interests, activities and addresses on a profile, A list of the Bundu apps to move to, The first screen after signing in.\nIncludes: Theme choice as three previews, Signed-in devices with sign-out for the others, Activities grouped by the interests chosen, An address as one field, with Save only once it changed, Loading, failed and empty states, No styling class: the look is in styles/pattern/mzizi-profile.css.\nAccessibility: The theme choice is a set of radio buttons, Chips say whether they are chosen with aria-pressed, Every sign-out button names its device, Save results are announced in a status region.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-parts",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-profile-parts.tsx",
+          "target": "components/ui/mzizi-profile-parts.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The theme choice is a set of radio buttons",
+          "Chips say whether they are chosen with aria-pressed",
+          "Every sign-out button names its device",
+          "Save results are announced in a status region"
+        ],
+        "collection": "brand",
+        "features": [
+          "Theme choice as three previews",
+          "Signed-in devices with sign-out for the others",
+          "Activities grouped by the interests chosen",
+          "An address as one field, with Save only once it changed",
+          "Loading, failed and empty states",
+          "No styling class: the look is in styles/pattern/mzizi-profile.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Theme, signed-in devices and organizations in settings",
+          "Interests, activities and addresses on a profile",
+          "A list of the Bundu apps to move to",
+          "The first screen after signing in"
+        ]
+      },
+      "name": "mzizi-profile-parts",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-card"
+      ],
+      "title": "Mzizi Profile Parts",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "Deprecated: use mzizi-profile-page-layout with mzizi-profile-card, mzizi-profile-parts and settings-layout. A sample settings page with made-up data and no props, kept so that copies already installed still resolve.",
+      "docs": "Use it for: Only as a sample. For a real settings page use mzizi-profile-page-layout.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-settings",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-profile-settings.tsx",
@@ -15465,11 +15560,7 @@
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": [
-          "Profile settings pages",
-          "Account preferences",
-          "Notification settings",
-          "Privacy and security settings",
-          "User preference management"
+          "Only as a sample. For a real settings page use mzizi-profile-page-layout"
         ],
         "variants": ["default", "compact", "hero"]
       },
@@ -15487,6 +15578,46 @@
       ],
       "title": "Mzizi Profile Settings",
       "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "The tab bar under mzizi-profile-card and the page shown in it, the same for Profile and Settings. The app holds the active tab and the open section, so both can live in the address. A row can open its section in place of the tab's page, with a way back.",
+      "docs": "Use it for: Profile and settings pages with up to four tabs, A page whose rows open a section in place.\nIncludes: Active tab and open section controlled by the app, Four tabs fit on a phone 360px wide, A section opens in place, with a way back, Two columns of sections on a wide screen, No styling class: the look is in styles/pattern/mzizi-profile.css.\nAccessibility: tablist, tab and tabpanel roles with aria-selected, Left, right, Home and End move between tabs and down goes into the page, Focus goes to a section's title when it opens and back to its row when it closes, 49px tabs.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-tabs",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-profile-tabs.tsx",
+          "target": "components/ui/mzizi-profile-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "tablist, tab and tabpanel roles with aria-selected",
+          "Left, right, Home and End move between tabs and down goes into the page",
+          "Focus goes to a section's title when it opens and back to its row when it closes",
+          "49px tabs"
+        ],
+        "collection": "brand",
+        "features": [
+          "Active tab and open section controlled by the app",
+          "Four tabs fit on a phone 360px wide",
+          "A section opens in place, with a way back",
+          "Two columns of sections on a wide screen",
+          "No styling class: the look is in styles/pattern/mzizi-profile.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Profile and settings pages with up to four tabs",
+          "A page whose rows open a section in place"
+        ]
+      },
+      "name": "mzizi-profile-tabs",
+      "registryDependencies": [],
+      "title": "Mzizi Profile Tabs",
+      "type": "registry:ui"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -21141,8 +21272,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "The parts of a settings screen: a two-column layout with a menu (SettingsNav, SettingsNavGroup, SettingsNavItem), titled sections (SettingsSection), and rows (SettingsRow for any control, SettingsSwitchRow for on and off).",
-      "docs": "Use it for: Standard settings page layout, Account preferences pages, Admin configuration surfaces, Multi-section preference management, User profile edit pages.\nVariants: menu as a row or a list on a phone, section with rows.\nIncludes: The whole switch row can be pressed, A note says in words why a setting is as it is, The current menu item scrolls into view on a phone, Menu items are links with href, buttons without.\nAccessibility: aria-current=\"page\" on the current item, Named nav landmark and groups, Switches are named by their label and described by their text, 45px touch targets.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/settings-layout",
+      "description": "The parts of a settings screen: a two-column layout with a menu (SettingsNav, SettingsNavGroup, SettingsNavItem), titled sections (SettingsSection), and rows (SettingsRow for any control, SettingsSwitchRow for on and off, SettingsLinkRow for a row that opens something, SettingsChoice for one choice from a short list).",
+      "docs": "Use it for: Standard settings page layout, Account preferences pages, Admin configuration surfaces, Multi-section preference management, User profile edit pages.\nVariants: menu as a row or a list on a phone, section with rows.\nIncludes: The whole switch row can be pressed, A note says in words why a setting is as it is, The current menu item scrolls into view on a phone, Menu items are links with href, buttons without, A row that opens something shows its value under its label, quiet makes a small section title for the profile and settings pages.\nAccessibility: aria-current=\"page\" on the current item, Named nav landmark and groups, Switches are named by their label and described by their text, 45px touch targets, SettingsChoice is a set of radio buttons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/settings-layout",
       "files": [
         {
           "path": "components/registry/n2-primitives/settings-layout.tsx",
@@ -21155,14 +21286,17 @@
           "aria-current=\"page\" on the current item",
           "Named nav landmark and groups",
           "Switches are named by their label and described by their text",
-          "45px touch targets"
+          "45px touch targets",
+          "SettingsChoice is a set of radio buttons"
         ],
         "collection": "primitives",
         "features": [
           "The whole switch row can be pressed",
           "A note says in words why a setting is as it is",
           "The current menu item scrolls into view on a phone",
-          "Menu items are links with href, buttons without"
+          "Menu items are links with href, buttons without",
+          "A row that opens something shows its value under its label",
+          "quiet makes a small section title for the profile and settings pages"
         ],
         "hasDemo": true,
         "owner": "mzizi",
