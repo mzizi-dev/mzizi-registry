@@ -100,9 +100,10 @@ export function DashboardLayout({
             data-slot="dashboard-layout"
             data-portal="https://mzizi.dev/components/dashboard-layout"
             className={cn(
-              "flex-1 px-4 py-5 outline-none sm:p-7",
+              "flex-1 px-4 pt-5 outline-none sm:px-7 sm:pt-7 md:pb-7",
               // The bottom nav is fixed over the page on a phone: leave its height free at the foot.
-              bottomNav?.length && BOTTOM_NAV_CLEARANCE,
+              // Nothing else may set the foot below md, or it wins over the clearance.
+              bottomNav?.length ? BOTTOM_NAV_CLEARANCE : "max-md:pb-5",
               className
             )}
             style={contentAnimStyle}

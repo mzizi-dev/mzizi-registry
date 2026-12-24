@@ -273,7 +273,7 @@ export function MziziHeader({
                 {logo ?? <NyuchiLogo size={28} />}
               </span>
               {name && (
-                <span className="truncate font-serif text-base font-semibold text-foreground md:text-xl">
+                <span className="line-clamp-2 min-w-0 font-serif text-base leading-tight font-semibold text-foreground md:line-clamp-1 md:text-xl">
                   {name}
                 </span>
               )}

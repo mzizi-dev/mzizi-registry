@@ -13651,7 +13651,7 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
-      "dependencies": [],
+      "dependencies": ["next"],
       "description": "The Bundu header every product opens with: the seven-mineral strip down the left edge, the button that opens the sidebar, the product's mark and name in the serif, its sections, and an icon group in the brand accent that always holds search, the product's own action and profile, in that order. 63px tall on a phone and 70px from the md breakpoint, plus the safe area. Notifications and the app switcher live in the profile, so its button carries the unread mark.",
       "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: Fixed icon group: search, the product's own action, profile, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
       "files": [

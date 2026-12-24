@@ -111,6 +111,19 @@ pub struct MziziBottomNavProps {
     pub on_fab_click: EventHandler<()>,
 }
 
+/// The page's own controls, or nothing.
+fn middle_slot(middle: Option<Element>) -> Element {
+    rsx! {
+        if let Some(middle) = middle {
+            div {
+                "data-slot": "mzizi-bottom-nav-middle",
+                class: "flex min-w-0 flex-1 items-center justify-center gap-2",
+                {middle}
+            }
+        }
+    }
+}
+
 /// Fixed bottom navigation with an optional centre FAB, docked or floating.
 #[component]
 pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
@@ -137,13 +150,7 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
             class: "{NAV} {surface}",
             for (index, item) in props.items.iter().enumerate() {
                 if index == 1 && floating {
-                    if let Some(middle) = props.middle.clone() {
-                        div {
-                            "data-slot": "mzizi-bottom-nav-middle",
-                            class: "flex min-w-0 flex-1 items-center justify-center gap-2",
-                            {middle}
-                        }
-                    }
+                    {middle_slot(props.middle.clone())}
                 }
                 if item.is_fab {
                     button {
@@ -177,6 +184,9 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                         }
                     }
                 }
+            }
+            if props.items.len() < 2 && floating {
+                {middle_slot(props.middle.clone())}
             }
         }
     }
