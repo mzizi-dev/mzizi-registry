@@ -43,7 +43,7 @@ function ErrorPage({ code = 404, title, description }: ErrorPageProps) {
         </div>
 
         {/* Error code */}
-        <p className="text-[8rem] leading-none font-bold text-muted-foreground/20 sm:text-[12rem]">
+        <p className="text-[8.0625rem] leading-none font-bold text-muted-foreground/20 sm:text-[12rem]">
           {code}
         </p>
 

@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Plus } from "@/lib/icons"
 
 interface SocialFeedPageProps {
   stories?: React.ReactNode
@@ -76,16 +77,7 @@ export function SocialFeedPage({
           aria-label="Create post"
           className="fixed right-4 bottom-20 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
+          <Plus size={24} />
         </button>
       )}
     </main>

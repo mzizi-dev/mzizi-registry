@@ -59,16 +59,16 @@ export const MziziColors = {
 } as const
 
 export const MziziSpacing = {
-    xs: 4,
-    sm: 8,
+    xs: 5,
+    sm: 9,
     md: 12,
-    base: 16,
+    base: 17,
     lg: 24,
-    xl: 32,
+    xl: 35,
 } as const
 
 export const MziziRadius = {
-    xs: 4,
+    xs: 5,
     sm: 7,
     md: 12,
     lg: 14,
@@ -430,6 +430,8 @@ export const MziziRoles = {
         spacingGapFloor: 7,
         spacingPageX: 17,
         spacingPageXWide: 28,
+        spacingPageXLg: 35,
+        spacingPageXXl: 42,
         spacingPageXWideDense: 21,
         spacingSection: 49,
         spacingSectionDense: 28,
@@ -459,13 +461,14 @@ export const MziziRoles = {
         spacingPillGapDense: 3,
         spacingLabelGap: 7,
         spacingLabelGapDense: 5,
-        spacingControl: 49,
-        spacingControlSm: 49,
-        spacingControlLg: 56,
-        spacingControlIcon: 49,
+        spacingControl: 42,
+        spacingControlSm: 42,
+        spacingControlLg: 49,
+        spacingControlXl: 56,
+        spacingControlIcon: 42,
         spacingControlDense: 33,
-        spacingField: 49,
-        spacingFieldSm: 49,
+        spacingField: 45,
+        spacingFieldSm: 45,
     },
     radius: {
         radiusControl: 9999,

@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Check } from "@/lib/icons"
 
 type PaymentStep = "amount" | "recipient" | "method" | "confirm" | "processing" | "complete"
 
@@ -87,17 +88,7 @@ export function PaymentPage({
       {step === "complete" && (
         <div className="flex flex-col items-center gap-4 py-16">
           <div className="flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15">
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--status-success, var(--color-malachite, #64FFDA))"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M5 12l5 5L20 7" />
-            </svg>
+            <Check size={32} color="var(--status-success, var(--color-malachite, #64FFDA))" />
           </div>
           <p className="text-lg font-semibold">Payment Sent</p>
           {amount && (

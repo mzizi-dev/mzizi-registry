@@ -70,13 +70,13 @@ function TransactionReceipt({
         {from && (
           <div className="flex justify-between">
             <span className="text-muted-foreground">From</span>
-            <span className="ml-2 max-w-[200px] truncate font-mono">{from}</span>
+            <span className="ml-2 max-w-[201px] truncate font-mono">{from}</span>
           </div>
         )}
         {to && (
           <div className="flex justify-between">
             <span className="text-muted-foreground">To</span>
-            <span className="ml-2 max-w-[200px] truncate font-mono">{to}</span>
+            <span className="ml-2 max-w-[201px] truncate font-mono">{to}</span>
           </div>
         )}
         <div className="flex justify-between">
@@ -87,7 +87,7 @@ function TransactionReceipt({
         </div>
         <div className="flex justify-between">
           <span className="text-muted-foreground">Transaction ID</span>
-          <span className="ml-2 max-w-[160px] truncate font-mono text-sm">{txId}</span>
+          <span className="ml-2 max-w-[161px] truncate font-mono text-sm">{txId}</span>
         </div>
         {memo && (
           <div className="flex justify-between">

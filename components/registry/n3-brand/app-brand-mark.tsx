@@ -8,10 +8,11 @@
  * the page and CSS shows the one that fits the theme (`[data-theme="dark"]`,
  * `.dark`, or the system setting), so it needs no script.
  *
- * The wordmark is the brand name in lower case in the serif face, with an
- * optional muted suffix ("console"). The mark alone carries the brand's name
+ * The wordmark is the brand name with an initial capital in the serif face
+ * (Nyuchi, Mukoko, Kweli: the owner's ruling of 2026-11-23), with an optional
+ * muted suffix ("console"). The mark alone carries the brand's name
  * as its alt text unless `decorative` or with the wordmark. `tagline` sets a
- * muted line under the wordmark for a mini-app lockup (Kweli: "mukoko · Africa").
+ * muted line under the wordmark for a mini-app lockup (Kweli: "Mukoko · Africa").
  *
  * The PNGs are module imports relative to this file, as in the Astro build:
  * a bundler yields a URL string (Vite) or a `{ src }` object (Next), and both
@@ -29,9 +30,9 @@ import nyuchiLight from "./assets/nyuchi-mark-light.png"
 type ImageImport = string | { src: string }
 
 const MARKS = {
-  nyuchi: { name: "nyuchi", light: nyuchiLight as ImageImport, dark: nyuchiDark as ImageImport },
-  mukoko: { name: "mukoko", light: mukokoLight as ImageImport, dark: mukokoDark as ImageImport },
-  kweli: { name: "kweli", light: kweliLight as ImageImport, dark: kweliDark as ImageImport },
+  nyuchi: { name: "Nyuchi", light: nyuchiLight as ImageImport, dark: nyuchiDark as ImageImport },
+  mukoko: { name: "Mukoko", light: mukokoLight as ImageImport, dark: mukokoDark as ImageImport },
+  kweli: { name: "Kweli", light: kweliLight as ImageImport, dark: kweliDark as ImageImport },
 } as const
 
 type BrandName = keyof typeof MARKS
@@ -42,7 +43,7 @@ interface BrandMarkProps {
   size?: number
   wordmark?: boolean
   suffix?: string
-  /** A muted line under the wordmark (a mini-app lockup: "mukoko · Africa"). Needs `wordmark`. */
+  /** A muted line under the wordmark (a mini-app lockup: "Mukoko · Africa"). Needs `wordmark`. */
   tagline?: string
   decorative?: boolean
   /**
@@ -84,7 +85,7 @@ function BrandMark({ brand = "nyuchi", size = 28, wordmark = false, suffix, tagl
   const mark = MARKS[brand]
   const alt = decorative || wordmark ? "" : mark.name
   const word = (
-    <span data-slot="brand-wordmark" className="truncate font-serif text-body font-semibold tracking-tight lowercase">
+    <span data-slot="brand-wordmark" className="truncate font-serif text-body font-semibold tracking-tight">
       {mark.name}
       {suffix && <span className="font-normal text-muted-foreground">{` ${suffix}`}</span>}
     </span>

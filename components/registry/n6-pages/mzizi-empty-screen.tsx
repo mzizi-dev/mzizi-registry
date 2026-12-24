@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { LayoutDashboard } from "@/lib/icons"
 
 interface MziziEmptyScreenProps {
   title?: string
@@ -38,22 +39,7 @@ export function MziziEmptyScreen({
       className={cn("flex flex-col items-center justify-center px-6 py-16 text-center", className)}
     >
       <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-        {icon || (
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--color-muted-foreground)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <path d="M3 9h18M9 21V9" />
-          </svg>
-        )}
+        {icon || <LayoutDashboard size={32} color="var(--color-muted-foreground)" />}
       </div>
       <h2 className="mt-4 text-lg font-semibold text-foreground">{title}</h2>
       <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>

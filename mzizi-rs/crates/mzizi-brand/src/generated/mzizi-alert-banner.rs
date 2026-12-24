@@ -57,7 +57,7 @@ impl AlertSeverity {
     /// Every severity, for exhaustive checks.
     pub const ALL: [Self; 3] = [Self::Watch, Self::Moderate, Self::Severe];
 
-    /// The mineral: left border, label colour and details-button fill.
+    /// The mineral: label colour and details-button fill.
     #[must_use]
     pub const fn mineral(self) -> &'static str {
         match self {
@@ -183,8 +183,8 @@ pub fn MziziAlertBanner(props: MziziAlertBannerProps) -> Element {
             "data-portal": "https://mzizi.dev/components/mzizi-alert-banner",
             "data-severity": severity.slug(),
             role: "alert",
-            class: join("space-y-2 rounded-[var(--radius-lg,14px)] border-l-[3px] p-4", &props.class),
-            style: "border-left-color: {mineral}; background-color: color-mix(in srgb, {surface} 8%, var(--card));",
+            class: join("space-y-2 rounded-[var(--radius-lg,14px)] border border-border p-4", &props.class),
+            style: "background-color: color-mix(in srgb, {surface} 8%, var(--card));",
             div { class: "flex items-start justify-between gap-2",
                 div { class: "flex items-center gap-2",
                     span { {severity.icon()} }

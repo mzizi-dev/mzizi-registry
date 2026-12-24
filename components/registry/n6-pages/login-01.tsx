@@ -62,7 +62,7 @@ function Login01() {
         </div>
         <CardHeader className="text-center">
           <CardTitle className="font-serif text-xl">Welcome back</CardTitle>
-          <CardDescription>Sign in to your mukoko account</CardDescription>
+          <CardDescription>Sign in to your Mukoko account</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

@@ -98,7 +98,7 @@ function MziziArticleCard({
         onClick={onClick}
         className={cn(
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-          "relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] p-5",
+          "relative flex min-h-[201px] flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] p-5",
           onClick && "cursor-pointer",
           className
         )}

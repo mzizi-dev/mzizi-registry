@@ -152,12 +152,8 @@ fn alert_banner() -> Case {
             ),
         ],
         // A recorded CSP gap (#481): only these inline style properties.
-        allowed_styles: &[
-            "border-left-color",
-            "background-color",
-            "color",
-            "font-family",
-        ],
+        // No `border-left-color`: the banner draws no coloured side stripe (2026-12-22).
+        allowed_styles: &["background-color", "color", "font-family"],
     }
 }
 
@@ -622,6 +618,39 @@ fn alert_banner_details_button_is_raised_to_the_touch_floor() {
     assert!(
         ts.contains("h-control pointer-coarse:h-touch-min rounded-full px-4"),
         "the .tsx no longer ships the 45px touch details button — remove this divergence"
+    );
+}
+
+#[test]
+fn alert_banner_draws_a_full_border_and_no_side_stripe() {
+    // Owner, 2026-12-22: a thick coloured side stripe is not Mzizi styling. Both builds draw
+    // a full 1px border in the border colour, and the mineral stays in the label and button.
+    let ts = tsx("mzizi-alert-banner");
+    assert!(
+        !ts.contains("border-l-"),
+        "the .tsx draws a side stripe again"
+    );
+    assert!(
+        !ts.contains("borderLeftColor"),
+        "the .tsx colours the left border again"
+    );
+    let root = render(|| {
+        rsx! { MziziAlertBanner { r#type: "Thunderstorm", severity: AlertSeverity::Watch, headline: "Storms" } }
+    });
+    let banner = root.root();
+    let class = banner.attr("class").unwrap_or_default();
+    assert!(
+        class.split_whitespace().any(|c| c == "border"),
+        "no full border: {class}"
+    );
+    assert!(
+        !class.contains("border-l-"),
+        "side stripe in the class: {class}"
+    );
+    let style = banner.attr("style").unwrap_or_default();
+    assert!(
+        !style.contains("border-left"),
+        "side stripe in the style: {style}"
     );
 }
 

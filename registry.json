@@ -221,7 +221,7 @@
         ]
       },
       "name": "address-private-row",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Address Private Row",
       "type": "registry:ui"
     },
@@ -919,8 +919,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "brand"],
       "dependencies": [],
-      "description": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its lower-case serif wordmark when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme. Both images load lazily (loading, default \"lazy\"; \"eager\" for an LCP mark) and decode asynchronously.",
-      "docs": "Use it for: An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its lower-case serif wordmark when asked (Mzizi Dashboard Standard).\nIncludes: The marks are the registry's canonical icon pair, never redrawn., Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script., The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\"., loading: lazy by default, eager on request; decoding=async.\nAccessibility: alt is the brand name, or empty when text names it..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-brand-mark",
+      "description": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme. Both images load lazily (loading, default \"lazy\"; \"eager\" for an LCP mark) and decode asynchronously.",
+      "docs": "Use it for: An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked (Mzizi Dashboard Standard).\nIncludes: The marks are the registry's canonical icon pair, never redrawn., Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script., The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\"., loading: lazy by default, eager on request; decoding=async.\nAccessibility: alt is the brand name, or empty when text names it..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-brand-mark",
       "files": [
         {
           "path": "components/registry/n3-brand/app-brand-mark.tsx",
@@ -942,7 +942,7 @@
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
         "useCases": [
-          "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its lower-case serif wordmark when asked (Mzizi Dashboard Standard)"
+          "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked (Mzizi Dashboard Standard)"
         ]
       },
       "name": "app-brand-mark",
@@ -2730,7 +2730,7 @@
         "variants": ["default", "loading"]
       },
       "name": "billing-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Billing Page",
       "type": "registry:ui"
     },
@@ -2829,7 +2829,7 @@
         "variants": ["default", "loading"]
       },
       "name": "booking-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Booking Page",
       "type": "registry:ui"
     },
@@ -6015,7 +6015,7 @@
         "variants": ["default", "loading"]
       },
       "name": "chat-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Chat Page",
       "type": "registry:ui"
     },
@@ -6122,7 +6122,7 @@
         "variants": ["default", "loading"]
       },
       "name": "checkout-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Checkout Page",
       "type": "registry:ui"
     },
@@ -11723,7 +11723,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-chain-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Chain Gate",
       "type": "registry:ui"
     },
@@ -11757,7 +11757,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-chain-resilience",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Chain Resilience",
       "type": "registry:ui"
     },
@@ -11874,7 +11874,7 @@
         ]
       },
       "name": "mzizi-command-palette",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Command Palette",
       "type": "registry:ui"
     },
@@ -12058,7 +12058,8 @@
       "name": "mzizi-content-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Content Gate",
       "type": "registry:ui"
@@ -12353,7 +12354,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-crypto-fallback",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Crypto Fallback",
       "type": "registry:ui"
     },
@@ -12388,7 +12389,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-crypto-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Crypto Gate",
       "type": "registry:ui"
     },
@@ -12669,7 +12670,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-did-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Did Gate",
       "type": "registry:ui"
     },
@@ -12855,7 +12856,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-empty-screen",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Empty Screen",
       "type": "registry:ui"
     },
@@ -13055,7 +13056,7 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
-      "dependencies": ["lucide-react"],
+      "dependencies": [],
       "description": "DEPRECATED: Use mzizi-ticket-card instead. This was an early pre-brand event card without harness, motion, or ARIA integration. Kweli still uses it, so it takes optional price (or free, shown as \"Free\" or freeLabel), description (two lines) and share slots, and all seven minerals: cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper.",
       "docs": "Use it for: Event listings in Mukoko Events (meetups, gatherings, ceremonies), Upcoming shows and performances, Calendar agenda items with location, RSVP-driven community events, Ticketed events with date and price.\nVariants: default, compact, hero, agenda-row.\nIncludes: Date and time display with locale formatting, Location with map link, RSVP button slot, Mineral accent per event category, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced, price / free, description and share slots, All seven minerals (cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper).\nAccessibility: role=article, aria-label with event title and date, Focus-visible ring, 45px minimum touch target, Screen reader announces title, date, location, RSVP count, Time elements use datetime attribute for assistive tech.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-event-card",
       "files": [
@@ -13097,7 +13098,7 @@
         "variants": ["default", "compact", "hero", "agenda-row"]
       },
       "name": "mzizi-event-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Event Card",
       "type": "registry:ui"
     },
@@ -13132,7 +13133,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-feature-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Feature Gate",
       "type": "registry:ui"
     },
@@ -13490,7 +13491,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-geo-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Geo Gate",
       "type": "registry:ui"
     },
@@ -13685,7 +13686,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/sidebar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -13776,9 +13778,9 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
-      "dependencies": [],
-      "description": "Central icon registry for Mzizi. Installs to lib/icons/index.tsx, the `@/lib/icons` every registry component imports from, and re-exports every Lucide icon under its own name besides the semantic aliases. The module is server-safe (no \"use client\": it only re-exports and defines stateless components), so Server Components and client components can both import it; Next rejects `export *` inside a client boundary imported from a server module. A project with a hand-written lib/icons/index.ts must delete it before installing: shadcn writes index.tsx beside it, and the bundler resolves the .ts file first, shadowing the registry module. Maps semantic icon names to Lucide React icons. All components should import icons from this registry, not directly from lucide-react. Provides: consistent sizing (16/20/24/32), brand icon overrides, semantic naming (icon-success vs CheckCircle), tree-shaking optimization, and custom Nyuchi icons. N1 infrastructure — consumed by all layers above. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
-      "docs": "Use it for: Central icon registry for all components, Semantic icon naming (icon-success vs CheckCircle), Custom brand icons (MukokoLogo, MineralStrip), Size system: xs(16), sm(20), md(24), lg(32), xl(40).\nSizes: xs, sm, md, lg, xl.\nIncludes: 120+ Lucide re-exports, Semantic aliases, Icon component with name prop, MukokoLogo brand mark, MineralStrip color bar, Tree-shaking optimized.\nAccessibility: aria-hidden on decorative icons, role=img with aria-label on meaningful icons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-icons",
+      "dependencies": ["lucide-react"],
+      "description": "Mzizi's own icon set for React: soft, rounded stroke icons on a 24px grid at 1.75 weight, exported under the Lucide names every component already imports (`Bell`, `BellIcon`). Installs to lib/icons/index.tsx, the `@/lib/icons` every registry component imports from. The glyphs are drawn once, in site-icons, which the Astro and Rust builds read too. A name outside the set still answers with Lucide's icon, and a `Lucide`-prefixed name (`LucideBell`) is always Lucide's. The module is server-safe (no \"use client\": it only exports and defines stateless components), so Server Components and client components can both import it; Next rejects `export *` inside a client boundary imported from a server module. A project with a hand-written lib/icons/index.ts must delete it before installing: shadcn writes index.tsx beside it, and the bundler resolves the .ts file first, shadowing the registry module. Also maps semantic names (success, warning, wallet) to icons, with an `Icon` component and size presets. All components import icons from here, never directly from lucide-react. Each icon carries its own path, so a bundler keeps only the ones an app uses. N1 infrastructure — consumed by all layers above. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
+      "docs": "Use it for: Central icon registry for all components, Semantic icon naming (icon-success vs CheckCircle), Custom brand icons (MukokoLogo, MineralStrip), Size system: xs(16), sm(20), md(24), lg(32), xl(40).\nSizes: xs, sm, md, lg, xl.\nIncludes: Mzizi's own icon set, under Lucide's names, Semantic aliases, Icon component with name prop, MukokoLogo brand mark, MineralStrip color bar, Tree-shaking optimized.\nAccessibility: aria-hidden on decorative icons, role=img with aria-label on meaningful icons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-icons",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-icons.tsx",
@@ -13793,7 +13795,7 @@
         ],
         "collection": "styling-libs",
         "features": [
-          "120+ Lucide re-exports",
+          "Mzizi's own icon set, under Lucide's names",
           "Semantic aliases",
           "Icon component with name prop",
           "MukokoLogo brand mark",
@@ -14131,8 +14133,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The mzizi mark for dark grounds: seven nodes, a hub and six roots, joined into one network, drawn in hematite (mzizi's mineral, #90a4ae) with the edges at 55%. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The mzizi logo on dark grounds, App icons and favicons, Headers, footers and docs pages.\nIncludes: Vector SVG master, Hematite, mzizi's ecosystem mineral, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"mzizi\", Nodes clear 4.5:1 on their dark ground.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-mark-dark",
+      "description": "The Mzizi mark for dark grounds: a tree whose roots mirror its crown, drawn as open strokes in hematite (Mzizi's mineral, #90a4ae). A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
+      "docs": "Use it for: The mzizi logo on dark grounds, App icons and favicons, Headers, footers and docs pages.\nIncludes: Vector SVG master, Hematite, mzizi's ecosystem mineral, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"Mzizi\", Strokes clear 4.5:1 on their dark ground.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-mark-dark",
       "files": [
         {
           "path": "components/registry/assets/mzizi-mark-dark.svg",
@@ -14142,8 +14144,8 @@
       ],
       "meta": {
         "a11y": [
-          "role=\"img\" and aria-label=\"mzizi\"",
-          "Nodes clear 4.5:1 on their dark ground"
+          "role=\"img\" and aria-label=\"Mzizi\"",
+          "Strokes clear 4.5:1 on their dark ground"
         ],
         "collection": "assets",
         "features": [
@@ -14167,8 +14169,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The mzizi mark for light grounds (background, card): seven nodes, a hub and six roots, joined into one network, drawn in hematite (mzizi's mineral, #546e7a) with the edges at 55%. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The mzizi logo on light grounds (background, card), App icons and favicons, Headers, footers and docs pages.\nIncludes: Vector SVG master, Hematite, mzizi's ecosystem mineral, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"mzizi\", Nodes clear 4.5:1 on their light ground.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-mark-light",
+      "description": "The Mzizi mark for light grounds (background, card): a tree whose roots mirror its crown, drawn as open strokes in hematite (Mzizi's mineral, #546e7a). A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
+      "docs": "Use it for: The mzizi logo on light grounds (background, card), App icons and favicons, Headers, footers and docs pages.\nIncludes: Vector SVG master, Hematite, mzizi's ecosystem mineral, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"Mzizi\", Strokes clear 4.5:1 on their light ground.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-mark-light",
       "files": [
         {
           "path": "components/registry/assets/mzizi-mark-light.svg",
@@ -14178,8 +14180,8 @@
       ],
       "meta": {
         "a11y": [
-          "role=\"img\" and aria-label=\"mzizi\"",
-          "Nodes clear 4.5:1 on their light ground"
+          "role=\"img\" and aria-label=\"Mzizi\"",
+          "Strokes clear 4.5:1 on their light ground"
         ],
         "collection": "assets",
         "features": [
@@ -14435,7 +14437,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-moderation-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Moderation Gate",
       "type": "registry:ui"
     },
@@ -14506,7 +14508,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-notification-center",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Notification Center",
       "type": "registry:ui"
     },
@@ -14629,7 +14631,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-offline-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Offline Gate",
       "type": "registry:ui"
     },
@@ -14745,7 +14747,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Page",
       "type": "registry:ui"
     },
@@ -14904,7 +14906,8 @@
       "name": "mzizi-permission-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Permission Gate",
       "type": "registry:ui"
@@ -14941,7 +14944,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-persistent-player",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Persistent Player",
       "type": "registry:ui"
     },
@@ -15592,7 +15595,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-rate-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Rate Gate",
       "type": "registry:ui"
     },
@@ -16427,7 +16430,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-success-screen",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Success Screen",
       "type": "registry:ui"
     },
@@ -16500,7 +16503,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-sync-status",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Sync Status",
       "type": "registry:ui"
     },
@@ -16700,7 +16703,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-toast-provider",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Toast Provider",
       "type": "registry:ui"
     },
@@ -17037,7 +17040,7 @@
           "radius-sm": "var(--radius-unit)",
           "radius-unit": "7px",
           "radius-xl": "calc(var(--radius-unit) + 10px)",
-          "radius-xs": "calc(var(--radius-unit) - 3px)"
+          "radius-xs": "calc(var(--radius-unit) - 2px)"
         }
       },
       "dependencies": [],
@@ -17335,7 +17338,8 @@
       "name": "mzizi-trust-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Trust Gate",
       "type": "registry:ui"
@@ -17424,7 +17428,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "The Mukoko trust model for React, server-safe: ASSURANCE_CONFIG and ATTESTATION_CONFIG (the assurance levels and attestations of nyuchi-api assurance.py, each with its Lucide icon and fg/bg CSS values), legacyTierToAssurance, legacyTier and normalizeAttestations, and the legacy TIER_CONFIG (the five-rung ladder), STATUS_OVERLAY, the VerificationTier and PlatformStatus types and computeTrustScore. Built from the framework-free mzizi-trust-tier-data, which holds the labels, levels and tokens once. No \"use client\", hooks or browser globals. mzizi-verified-badge re-exports it.",
+      "description": "The Mukoko trust model for React, server-safe: ASSURANCE_CONFIG and ATTESTATION_CONFIG (the assurance levels and attestations of nyuchi-api assurance.py, each with its icon and fg/bg CSS values), legacyTierToAssurance, legacyTier and normalizeAttestations, and the legacy TIER_CONFIG (the five-rung ladder), STATUS_OVERLAY, the VerificationTier and PlatformStatus types and computeTrustScore. Built from the framework-free mzizi-trust-tier-data, which holds the labels, levels and tokens once. No \"use client\", hooks or browser globals. mzizi-verified-badge re-exports it.",
       "docs": "Use it for: Reading the tier ladder on the server, Computing a trust score outside a client component.\nIncludes: TIER_CONFIG, STATUS_OVERLAY and computeTrustScore, server-safe.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-trust-tiers",
       "files": [
         {
@@ -17458,8 +17462,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
-      "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible with optional force-update for critical patches.",
-      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
+      "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible, with a one-row compact badge and an optional force-update for critical patches.",
+      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default, compact.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, Polite live region for an optional update, Alert dialog for a critical update.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-update-prompt.tsx",
@@ -17470,8 +17474,8 @@
       "meta": {
         "a11y": [
           "Focus-visible ring on interactive elements",
-          "ARIA role",
-          "ARIA attributes"
+          "Polite live region for an optional update",
+          "Alert dialog for a critical update"
         ],
         "collection": "shell",
         "features": [
@@ -17483,7 +17487,7 @@
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": ["pulse", "shamwari", "campfire", "circles", "bytes"],
-        "variants": ["default"]
+        "variants": ["default", "compact"]
       },
       "name": "mzizi-update-prompt",
       "registryDependencies": [],
@@ -17668,7 +17672,7 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-wallet-gate",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Wallet Gate",
       "type": "registry:ui"
     },
@@ -18231,7 +18235,8 @@
       "name": "offline-banner",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Offline Banner",
       "type": "registry:ui"
@@ -18396,7 +18401,7 @@
         "variants": ["default", "loading"]
       },
       "name": "org-profile-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Org Profile Page",
       "type": "registry:ui"
     },
@@ -18565,7 +18570,7 @@
         "variants": ["default", "loading"]
       },
       "name": "payment-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Payment Page",
       "type": "registry:ui"
     },
@@ -22238,6 +22243,44 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["site", "pages"],
       "dependencies": [],
+      "description": "The <head> tags every marketing page needs: canonical link, title, description, robots, Open Graph, Twitter card, article metadata, feed links, and the site's Organization and WebSite JSON-LD plus per-page JSON-LD.",
+      "docs": "Use it for: The <head> metadata of a marketing page: SEO, social cards and JSON-LD (marketing-site family).\nIncludes: Renders, in order: the canonical link; the RSS and JSON Feed alternate links when `brand` names them; <title>; the description and robots metas; the og:* metas; the article:* metas when `ogType` is article; the twitter:* metas; then the Organization, WebSite and each extra JSON-LD script., Robots is `index, follow, max-image-preview:large`, or `noindex, nofollow` with `noIndex`., og:locale is `brand.ogLocale`, else en_US. The image alt tags render only with `ogImageAlt`., JSON-LD is serialised with every `<` escaped as \\u003c, so a string in it cannot close the script element., It renders no element of its own around the tags and no favicon, font, analytics or executable script: those stay in the layout..\nAccessibility: None: it renders metadata only. `fullTitle` is the page title screen readers announce..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/site-head-meta",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/site-head-meta.tsx",
+          "target": "components/ui/site-head-meta.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "None: it renders metadata only. `fullTitle` is the page title screen readers announce."
+        ],
+        "collection": "site",
+        "contract": "site/head-meta",
+        "features": [
+          "Renders, in order: the canonical link; the RSS and JSON Feed alternate links when `brand` names them; <title>; the description and robots metas; the og:* metas; the article:* metas when `ogType` is article; the twitter:* metas; then the Organization, WebSite and each extra JSON-LD script.",
+          "Robots is `index, follow, max-image-preview:large`, or `noindex, nofollow` with `noIndex`.",
+          "og:locale is `brand.ogLocale`, else en_US. The image alt tags render only with `ogImageAlt`.",
+          "JSON-LD is serialised with every `<` escaped as \\u003c, so a string in it cannot close the script element.",
+          "It renders no element of its own around the tags and no favicon, font, analytics or executable script: those stay in the layout."
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The <head> metadata of a marketing page: SEO, social cards and JSON-LD (marketing-site family)"
+        ]
+      },
+      "name": "site-head-meta",
+      "registryDependencies": [],
+      "title": "Site Head Meta",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["site", "pages"],
+      "dependencies": [],
       "description": "The top band of a marketing page: an optional status badge and eyebrow, the page's one serif <h1>, a lead, and at most two pill calls to action, with an optional media region beside (split) or below (stack) the text.",
       "docs": "Use it for: The top band of a marketing page: an optional status badge and eyebrow, the page's one serif <h1>, a lead, and at most two pill calls to action, with an optional media region beside (split) or below (stack) the text (marketing-site family).\nIncludes: The title is the hero's only <h1>., With no media, no split layout, no badge and a variant other than showcase, the markup is the 0.1.x template exactly (the legacy branch): no data-layout, no data-slot on the text column., Otherwise the root carries data-layout, the text column is data-slot=\"hero-text\", the badge is data-slot=\"hero-badge\" and the media region data-slot=\"hero-media\"., The calls to action are CtaButton links (data-slot=\"button\"): the primary is the primary pill, the secondary the ghost pill with an aria-hidden arrow. An external one has target=\"_blank\" and rel=\"noopener noreferrer\"..\nAccessibility: The media region is role=\"group\" with aria-label only when mediaLabel is given., The badge dot and the secondary call to action's arrow are aria-hidden..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/site-hero",
       "files": [
@@ -22615,7 +22658,7 @@
         "variants": ["default", "loading"]
       },
       "name": "social-feed-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Social Feed Page",
       "type": "registry:ui"
     },
@@ -24561,7 +24604,7 @@
         "variants": ["default", "loading"]
       },
       "name": "verification-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Verification Page",
       "type": "registry:ui"
     },

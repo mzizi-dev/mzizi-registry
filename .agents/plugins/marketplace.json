@@ -7,8 +7,10 @@
     {
       "name": "mzizi",
       "source": {
-        "source": "local",
-        "path": "./plugin"
+        "source": "git-subdir",
+        "url": "https://github.com/mzizi-dev/mzizi-plugin.git",
+        "path": "./plugins/mzizi",
+        "ref": "main"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -113,7 +113,7 @@ export function ChartBarInteractive({
         </div>
       </CardHeader>
       <CardContent className="px-2 sm:p-6">
-        <ChartContainer config={config} loading={loading} className="aspect-auto h-[250px] w-full">
+        <ChartContainer config={config} loading={loading} className="aspect-auto h-[251px] w-full">
           <BarChart data={DEFAULT_DATA}>
             <CartesianGrid vertical={false} />
             <XAxis

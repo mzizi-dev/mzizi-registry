@@ -25,7 +25,7 @@ function Sidebar14() {
     >
       <div className="flex h-14 items-center gap-2 px-4">
         <Zap className="size-5 text-cobalt" />
-        <span className="font-serif text-lg font-semibold text-foreground">mukoko</span>
+        <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
       </div>
       <Separator />
       <nav className="flex-1 space-y-2 p-3">

@@ -303,7 +303,7 @@
       "state": "team",
       "select": "td[data-slot=\"row-actions\"] > form > button",
       "fine": 33,
-      "coarse": 49
+      "coarse": 42
     }
   ],
   "theming": {

@@ -10,7 +10,7 @@ implementation_rules:
 - "Skills are authored in git as mzizi-skills/skills/<name>/SKILL.md in mzizi-dev/agent-tools and published as the public npm package @nyuchi/mzizi-skills."
 - "pnpm skills:validate is the offline pre-publish gate: index.json and package.json version lockstep, frontmatter name matching the index, no unlisted skill directory."
 - "There is no database projection. The registry generates lib/skills.generated.ts and plugin/skills/ from the npm package (pnpm skills:generate, pnpm plugin:skills), each with a --check gate in CI; mcp.mzizi.dev bundles the same files at build time. A skills release reaches the API when the registry's dependency is bumped and the gateway re-pinned."
-- "api.mzizi.dev serves skills at /v1/skills* and mcp.mzizi.dev as mzizi_get_skills; consumers install with npm i -D @nyuchi/mzizi-skills and npx skills experimental_sync, or the public plugin (/plugin marketplace add mzizi-dev/mzizi-registry, /plugin install mzizi@mzizi)."
+- "api.mzizi.dev serves skills at /v1/skills* and mcp.mzizi.dev as mzizi_get_skills; consumers install with npm i -D @nyuchi/mzizi-skills and npx skills experimental_sync, or the public plugin (/plugin marketplace add mzizi-dev/mzizi-plugin, /plugin install mzizi@mzizi)."
 kind: "architecture"
 model: "mzizi-dna-helix"
 node: 12

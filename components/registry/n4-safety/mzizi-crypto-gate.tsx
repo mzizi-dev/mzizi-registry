@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Lock } from "@/lib/icons"
 
 type CryptoLevel = "quantum-safe" | "classical" | "weak" | "none" | "checking"
 
@@ -107,20 +108,7 @@ export function MziziCryptoGate({
         className="flex size-14 items-center justify-center rounded-full"
         style={{ backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)` }}
       >
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={config.color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0110 0v4" />
-        </svg>
+        <Lock size={28} color={config.color} />
       </div>
       <div>
         <p

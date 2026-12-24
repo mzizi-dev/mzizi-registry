@@ -627,6 +627,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "site-breadcrumbs": "n6",
   "site-container": "n6",
   "site-cta-button": "n2",
+  "site-head-meta": "n6",
   "site-hero": "n6",
   "site-icon": "n2",
   "site-icons": "n2",

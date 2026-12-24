@@ -6,6 +6,6 @@ Hand-written from `components/registry/n2-primitives/status-badge.tsx` (`.mz-sta
 
 ## Rules
 
-- Statuses map to minerals: stable → `malachite`, beta → `cobalt`, alpha → `gold`, deprecated → `terracotta`, struck through. Each uses its mineral at 10% as the fill and the full mineral as the text, in 10px mono uppercase.
+- Statuses map to minerals: stable → `malachite`, beta → `cobalt`, alpha → `gold`, deprecated → `terracotta`, struck through. Each uses its mineral at 10% as the fill and the full mineral as the text, in 14px mono uppercase, 24px tall.
 - The word is always shown, so status never depends on colour alone.
 - It is not interactive. Wrapped in a link, it inherits the link's hit area.

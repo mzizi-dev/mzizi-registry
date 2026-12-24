@@ -81,7 +81,7 @@ export function Switch({
         <span
           className={cn(
             "h-5 w-5 rounded-full bg-background shadow-sm transition-transform",
-            isOn ? "translate-x-[22px]" : "translate-x-0.5",
+            isOn ? "translate-x-[23px]" : "translate-x-0.5",
           )}
         />
       </span>
