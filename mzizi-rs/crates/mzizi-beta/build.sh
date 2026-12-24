@@ -45,7 +45,8 @@ suite() {
   local log="$logs/$slug.txt"
   if "$@" >"$log" 2>&1; then
     local passed
-    passed="$(grep -oE '[0-9]+ passed' "$log" | awk '{s += $1} END {print s + 0}')"
+    # `|| true`: a log without "N passed" (mz floor's) is not an error under pipefail.
+    passed="$({ grep -oE '[0-9]+ passed' "$log" || true; } | awk '{s += $1} END {print s + 0}')"
     if [ "$passed" -gt 0 ]; then
       printf '%s\tpass\t%s tests passed\tlogs/%s.txt\n' "$name" "$passed" "$slug" >>"$results"
     else
