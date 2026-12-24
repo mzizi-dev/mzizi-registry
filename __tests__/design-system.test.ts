@@ -78,6 +78,22 @@ describe("design-system/tokens.json", () => {
       expect(size.get(name), name).toBe(`${button[key]}px`)
   })
 
+  it("gives every heading its website size, on the Bundu Order, as the README states it", () => {
+    const onOrder = (n: number) => n % 3 === 0 || n % 7 === 0 || [2, 5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53].includes(n)
+    const styles = tokens.type.groups.find((g) => g.name === "Website headings")!.styles
+    expect(styles.map((s) => s.name)).toEqual(
+      ["display", "display-small", "h1", "h2", "h3", "h4", "h5", "h6"].map((n) => `site-${n}`),
+    )
+    const readme = readFileSync(join(ROOT, "design-system/README.md"), "utf8")
+    for (const s of styles) {
+      const phone = parseInt(s.fontSize)
+      const tablet = Number(/(\d+)px on a tablet/.exec(s.usage)?.[1] ?? phone)
+      expect(tablet, s.name).toBeGreaterThanOrEqual(phone)
+      expect([phone, tablet].every(onOrder), `${s.name} ${phone}/${tablet}`).toBe(true)
+      expect(readme).toContain(`\`${s.name}\` ${phone === tablet ? phone : `${phone} / ${tablet}`}`)
+    }
+  })
+
   it("uses each token name once outside the type styles", () => {
     const names = [tokens.color, tokens.spacing, tokens.radius, tokens.size, tokens.shadow, tokens.aspect].flatMap((f) =>
       f.tokens.map((t) => t.name),

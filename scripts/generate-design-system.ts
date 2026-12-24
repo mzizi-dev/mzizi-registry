@@ -21,7 +21,8 @@
  *   - drawn sizes        components/registry/n1-tokens/mzizi-tokens-globals.css, the
  *                        stylesheet consumers install: type sizes, control heights, the
  *                        spacing layers, page widths and elevation, in `:root` (touch)
- *                        and in the desktop density block. They are read there, not from
+ *                        and in the desktop density block, and the website headings in the
+ *                        `data-mzizi-headings="site"` block. They are read there, not from
  *                        `typography`, whose px scale is not what the stylesheet draws.
  *   - media aspects      styles/globals.css `@theme` (`--aspect-*`)
  *
@@ -142,12 +143,20 @@ export const CONTRAST_FLAGS: Record<string, string> = {
 /** The stylesheet's desktop density block: a mouse or trackpad on a window of 64rem or more. */
 const DESKTOP_BLOCK = "@media (min-width: 64rem) and (pointer: fine)"
 
+/** The stylesheet's opt-in block for websites: bigger headings, on a phone and from a tablet up. */
+const SITE_HEADINGS = '[data-mzizi-headings="site"]'
+const SITE_TABLET_BLOCK = `@media (min-width: 48rem) {\n  ${SITE_HEADINGS} {`
+
 /** The shipped sizes, in px: `touch` from `:root`, `desktop` where the density block changes it. */
 function shippedSizes(css: string) {
   const touch = declarations(block(css, ":root"))
   const at = css.indexOf(DESKTOP_BLOCK)
   if (at < 0) throw new Error("mzizi-tokens-globals.css has no desktop density block")
   const desktop = declarations(css.slice(at, css.indexOf("\n}", at)))
+  const site = declarations(block(css, SITE_HEADINGS))
+  const siteAt = css.indexOf(SITE_TABLET_BLOCK)
+  if (siteAt < 0) throw new Error("mzizi-tokens-globals.css has no tablet block for the website headings")
+  const siteTablet = declarations(css.slice(siteAt, css.indexOf("\n}", siteAt)))
   const toPx = (name: string, value: string | undefined) => {
     const m = /^([\d.]+)(rem|px)$/.exec(value ?? "")
     if (!m) throw new Error(`mzizi-tokens-globals.css --${name} is not a plain rem or px length: ${value}`)
@@ -162,6 +171,8 @@ function shippedSizes(css: string) {
     },
     touch: (name: string) => toPx(name, touch.get(name)),
     desktop: (name: string) => toPx(name, desktop.get(name) ?? touch.get(name)),
+    site: (name: string) => toPx(name, site.get(name)),
+    siteTablet: (name: string) => toPx(name, siteTablet.get(name) ?? site.get(name)),
   }
 }
 
@@ -261,6 +272,19 @@ export function buildTokens(css: string, shippedCss: string) {
       usage,
     }
   }
+  /** The same heading on a website: its weight, line height and tracking, with the sizes of the opt-in block. */
+  const siteStyle = (t: (typeof typography)[number]) => {
+    const app = style(t)
+    const fs = `fs-${FS_NAME[app.name] ?? app.name}`
+    const [phone, tablet] = [shipped.site(fs), shipped.siteTablet(fs)]
+    return {
+      ...app,
+      name: `site-${app.name}`,
+      ...(t.font === "serif" ? {} : { family: t.font }),
+      fontSize: `${phone}px`,
+      usage: `${app.name} on a website. ${phone === tablet ? `${phone}px on every screen.` : `${phone}px on a phone, ${tablet}px on a tablet and wider.`}`,
+    }
+  }
   const medium = typography.find((t) => t.entryType === "weight" && t.weight === 500)
   const family = (name: string) => typography.find((t) => t.entryType === "font" && t.name === name)?.family
 
@@ -309,6 +333,11 @@ export function buildTokens(css: string, shippedCss: string) {
             ...scale.filter((t) => t.font === "sans").map(style),
             ...(medium ? [{ name: "label", fontSize: "14px", lineHeight: "1.5", fontWeight: 500, usage: `${medium.usage}. ${medium.reason}` }] : []),
           ],
+        },
+        {
+          name: "Website headings",
+          family: "serif",
+          styles: scale.filter((t) => /^(display|h[1-6])/i.test(t.name)).map(siteStyle),
         },
         { name: "Code", family: "mono", styles: scale.filter((t) => t.font === "mono").map(style) },
       ],
