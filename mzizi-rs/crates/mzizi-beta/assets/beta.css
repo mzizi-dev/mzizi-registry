@@ -149,8 +149,9 @@ body {
     background: var(--surface-qr);
   }
 
+  /* Always the dark surface: --text-primary turns pale in the dark theme. */
   &[data-surface="dark"] {
-    background: var(--text-primary);
+    background: #141413;
   }
 
   & img {

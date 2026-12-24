@@ -270,6 +270,25 @@ pub fn floor_checks(tokens: &str) -> Vec<Check> {
     out
 }
 
+/// The inside of a rule whose opening `{` has just been read, up to the `}` that closes it, nested
+/// rules included. `None` when it never closes.
+fn rule_body(rest: &str) -> Option<&str> {
+    let mut depth = 1_usize;
+    for (at, c) in rest.char_indices() {
+        match c {
+            '{' => depth += 1,
+            '}' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(&rest[..at]);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
 /// Buttons are always pills: `[data-slot="button"]` in `mzizi-theme.css` takes `--r-full`, and
 /// the radius tokens a control reads resolve to a full radius.
 #[must_use]
@@ -280,7 +299,8 @@ pub fn pill_checks(tokens: &str, theme_css: &str) -> Vec<Check> {
     let declared = theme_css
         .split("[data-slot=\"button\"] {")
         .nth(1)
-        .and_then(|rest| rest.split("border-radius:").nth(1))
+        .and_then(rule_body)
+        .and_then(|rule| rule.split("border-radius:").nth(1))
         .and_then(|rest| rest.split(';').next())
         .map(str::trim)
         .map(str::to_owned);
@@ -430,5 +450,19 @@ mod tests {
             .find(|c| c.name == "One mineral strip")
             .unwrap();
         assert_eq!(strip.outcome, Outcome::Fail);
+    }
+
+    #[test]
+    fn a_button_rule_with_no_radius_does_not_borrow_the_next_rules() {
+        let tokens = ":root { --r-full: 9999px; }";
+        let sheet = |button: &str| {
+            format!(
+                "[data-slot=\"button\"] {{ &:hover {{ opacity: 1; }} {button} }}\n\
+                 [data-slot=\"badge\"] {{ border-radius: var(--r-full); }}"
+            )
+        };
+        assert_eq!(pill_checks(tokens, &sheet(""))[0].outcome, Outcome::Fail);
+        let with = sheet("border-radius: var(--r-full);");
+        assert_eq!(pill_checks(tokens, &with)[0].outcome, Outcome::Pass);
     }
 }

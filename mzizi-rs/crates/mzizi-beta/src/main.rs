@@ -1049,11 +1049,14 @@ impl Site {
         let vars = css::block_vars(&self.tokens, ":root");
         for (name, value) in &vars {
             let token = &name[2..];
-            let colour = css::resolve(value, &vars).is_some_and(|v| css::hex(&v).is_some());
-            if colour && token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+            // The light value the caption states, not `var()`, which follows the visitor's theme.
+            let Some(shown) = css::resolve(value, &vars).filter(|v| css::hex(v).is_some()) else {
+                continue;
+            };
+            if token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
                 let _ = writeln!(
                     out,
-                    "[data-slot=\"beta-swatch\"][data-token=\"{token}\"] {{ background: var({name}); }}"
+                    "[data-slot=\"beta-swatch\"][data-token=\"{token}\"] {{ background: {shown}; }}"
                 );
             }
         }
