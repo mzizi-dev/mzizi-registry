@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.56.0] - 2026-12-24
+
+Releases the changes merged since 4.55.0 as the next minor (nyuchi/.github#80). Every Bundu app gets the same header, floating menu, sidebar, and Profile and Settings pages, and Bundu Family is a brand of its own.
+
+### Changed — `mzizi-rs` crates 0.16.0: the floating menu, the brand marks and the icons (2026-12-24, #866)
+
+Every crate moves from 0.15.0 to 0.16.0.
+
 ### Added — one Profile and one Settings page for every Bundu app (2026-12-24, #866)
 
 Refs #866.

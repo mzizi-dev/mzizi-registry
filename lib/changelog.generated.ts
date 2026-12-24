@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.56.0",
+    title:
+      "v4.56.0 — One header, one menu, and one Profile and Settings page for every Bundu app",
+    description:
+      "Releases the changes merged since v4.55.0 as the next minor (nyuchi/.github#80). Changed: one header with a fixed icon group (search, the app's own action, profile), each brand's own mark, a bottom menu that floats by default, a sidebar in every product, and one app shell (#866, #868). Added: one Profile and one Settings page for every Bundu app, with the same card and tab bar; these three components need styles/pattern/mzizi-profile.css loaded once (#866). Bundu Family is a brand of its own, in baobab. Fourteen more icons. Setting rows, link rows and choices in settings-layout; a small badge for the update prompt (#859). Fixed: /v1/brand serves ink primary and ring and a gold default brand-accent (#813); input, select and textarea radii match the registry spec (#790); an off switch can be seen. Deprecated: mzizi-profile-settings, and pillActions on the header. What an app will notice: the header no longer draws mzizi.dev's own links when navItems is left out, and the bottom menu floats unless variant is docked. Crates 0.16.0 carry the floating menu, the marks and the icons.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 56,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-24T15:20:00.000+00:00",
+    created_at: "2026-12-24T15:20:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.55.0",
     title: "v4.55.0 — Bigger headings for websites, and seven more icons",
     description:
