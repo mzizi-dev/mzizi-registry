@@ -28,7 +28,7 @@ export function MziziSplashScreen({
     >
       {showLogo && (
         <div className="animate-pulse">
-          <p className="text-3xl font-bold tracking-tight text-foreground">mukoko</p>
+          <p className="text-3xl font-bold tracking-tight text-foreground">Mukoko</p>
         </div>
       )}
       <div className="flex flex-col items-center gap-3">

@@ -51,7 +51,7 @@ function Signup01() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="font-serif text-xl">Create your account</CardTitle>
-          <CardDescription>Get started with mukoko in seconds</CardDescription>
+          <CardDescription>Get started with Mukoko in seconds</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-3">

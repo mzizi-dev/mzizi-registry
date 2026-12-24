@@ -97,7 +97,8 @@ Each arrow is a PR on `staging` of the receiving repo, then a release of that re
    compares that copy, though nothing installs it.
    The API serves skills through the registry's dependency and its pin, and the MCP bundles them
    from agent-tools at build time. The plugins for Claude Code and Codex need no hand work:
-   `mzizi-dev/mzizi-plugin` opens and merges its own update when npm has a new version. A skills
+   `mzizi-dev/mzizi-plugin` opens and merges its own update when npm has a new version, and
+   takes the commands and the fundi agent from the same package (`mzizi-skills/plugin/`). A skills
    release is done only when npm, the MCP, the API and the plugin all serve it.
 6. **Site** (mzizi-site, base `staging`). It builds from the live API, so its counts move
    when the API changes and the rendered gate fails on every branch until they are updated:

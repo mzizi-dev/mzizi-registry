@@ -16,6 +16,64 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 - **Accessibility:** an update that can wait is announced politely and never takes focus. Only a critical update is an `alertdialog`, now described by its text, with focus on "Update".
 - **Behaviour:** while hidden, the component renders an empty, visually hidden live region where it rendered nothing, so that showing it is announced. The React build's entrance is a class, not an inline style.
 
+### Added — `design-system/`: the website headings, and no side stripe (2026-12-24, #838)
+
+Refs #838. The design system saved in Claude follows registry 4.55.0.
+
+- **Tokens:** `design-system/tokens.json` has a "Website headings" group, `site-display` to `site-h6`. The generator reads the sizes from the `data-mzizi-headings="site"` block of the shipped stylesheet, on a phone and from a tablet up. The app type styles are unchanged.
+- **Brand book:** when to use the website headings, and that listing rows, place rows and the alert banner draw a full outline instead of a side stripe, as #841 ships them.
+- `__tests__/design-system.test.ts` holds every website heading to the Bundu Order and to the numbers in the README.
+
+## [4.55.0] - 2026-12-23
+
+Releases the changes merged since 4.54.0 as the next minor (nyuchi/.github#80). Websites can opt in to bigger headings, seven more icons are Mzizi's own, the listing, place and alert cards lose their side stripe, and brand names in the demos take a capital.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.31.0 (2026-12-23, #838)
+
+Refs #838. The design skill tells an agent to put `data-mzizi-headings="site"` on a website and to leave app screens alone, and counts 212 icons.
+
+- **Changed:** the dependency is `^0.31.0`; `lib/skills.generated.ts`, the copies under `plugin/skills/` and `plugin-dev/skills/`, and the manifests that name the skills version follow.
+
+### Changed — `mzizi-rs` crates 0.15.0: the new icons and the alert banner (2026-12-23, #838)
+
+Every crate moves from 0.14.0 to 0.15.0, so `cargo add mzizi-roots` draws the 212-icon set and the alert banner without its side stripe.
+
+### Added — website headings, `data-mzizi-headings="site"` (2026-12-22, #838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable. Something's also some things don't have
+  to move". A page or a subtree with `data-mzizi-headings="site"` takes bigger headings, and nothing else changes:
+  on a phone display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px (39, not 42, so a long word
+  still fits a 320px screen); from a tablet up the brand canon's website sizes,
+  display 57, display-sm 48, h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order.
+- None is smaller than bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0, so the wordmarks beside the
+  logos (h4 and h5) keep their size. `__tests__/bundu-order.test.ts` holds both.
+- The owner chose "Sites only" (2026-12-23). App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
+  The sizes are in `design-system/tokens.json` as `siteHeadings`.
+
+### Fixed — the last lowercase wordmarks in components take a capital (2026-12-23, #861)
+
+The owner ruled on 2026-11-23 that every brand wordmark takes an initial capital. A recheck found 28 components and three contract examples still showing the name in lowercase text.
+
+- **Visible:** the sidebar, login, signup, splash, auth-layout, onboarding, profile, search and dashboard demos show `Mukoko` (was `mukoko`); `sidebar-15` shows `Bundu`; `ai-chat` says "Shamwari is thinking…", "How can Shamwari help you?" and "Ask Shamwari anything…".
+- **Contracts and docs:** the `discover-shell` doc comment's example home label is "Mukoko Circles, home"; the `workspace-switcher` example mark is `Nyuchi console` (the muted suffix stays lowercase, as `BrandMark` draws it), the `discover-shell` example brand is `Mukoko Circles`, and two `brand-mark` clauses say "the Mukoko icon".
+- Not breaking: ids, props, `app-switcher`'s `name` values and the Mukoko lockup SVGs keep their spelling.
+
+### Security — domutils, es-toolkit and postcss-selector-parser at their patched versions (2026-12-23, #838)
+
+Advisories published on 2026-12-23 failed the Security Audit on every branch. No component, token or API response changes.
+
+- **domutils:** `css-select` 6 pins domutils 3, which is flagged and has no patched 3.x. It moves to 7.0.0, on domutils 4.1.2, for the contract runner and, by an override, for `svgo` (a build dependency of `astro`). `htmlparser2` 12 and `domhandler` 6 move with it, so one copy of each is installed. svgo's output is the same on css-select 6 and 7 for the 30 SVG files checked.
+- **es-toolkit** 1.54.0 (through `recharts`; fixed in 1.53.1) and **postcss-selector-parser** 7.2.1 (through `shadcn`; fixed in 7.1.8), both inside the range their parent asks for.
+
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
+
+The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
+
+- **`mzizi-listing-card`** (`row` variant): no 4px mineral left border. The `mineralAccents` map is gone; the card keeps its `ring-1 ring-foreground/10` outline, the mineral shows in the category badge, and the row insets `px-3.5 py-3` (was `py-3 pr-4 pl-3`).
+- **`mzizi-place-card`** (`row` variant): no 4px left border and no inline `border-left-color` style. The icon tile keeps the mineral accent; the row insets `px-3.5 py-3`.
+- **`mzizi-alert-banner`** (`.tsx` and `.rs`, and the generated copy in `mzizi-brand`): the 3px mineral left border is a full 1px `border border-border`, and the inline `border-left-color` is gone. The tinted background, the coloured severity label and the details-button fill stay. The Rust contract test no longer allows a `border-left-color` inline style.
+- Not breaking: no prop, variant, slot or API field changed. Other components that still draw a side stripe are not changed here.
+
 ### Added — seven more icons of Mzizi's own (2026-12-22, #839)
 
 Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew

@@ -89,7 +89,7 @@
         ]
       },
       "slots": {
-        "mark": "<span>nyuchi console</span>"
+        "mark": "<span>Nyuchi console</span>"
       }
     },
     "single": {
@@ -99,7 +99,7 @@
         "href": "/home"
       },
       "slots": {
-        "mark": "<span>nyuchi console</span>"
+        "mark": "<span>Nyuchi console</span>"
       }
     }
   },

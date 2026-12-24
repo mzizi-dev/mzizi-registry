@@ -388,6 +388,37 @@ export const TYPE_STEPS = {
 } as const satisfies Record<string, Record<string, readonly [string, number]>>;
 
 /**
+ * Website headings (owner 2026-12-22: "Headings need to be a bit bigger outdoor readable. Something's also some
+ * things don't have to move"). A page or a subtree opts in with `data-mzizi-headings="site"`; app screens keep the
+ * steps above. Only headings move: body, captions, controls and spacing keep their sizes. Every size is on the Bundu
+ * Order and none is smaller than the sites drew before (bundu.org, nyuchi.com, mukoko.com on @bundu/ui 0.20.0):
+ * on a phone the wordmarks (h4, h5) and h3 keep or gain size, and from a tablet up the brand canon's website sizes
+ * apply, so the clamp()ed headings never step down as a window narrows past 48rem.
+ */
+export const SITE_HEADINGS = {
+  phone: {
+    // 39, not the app's 42: at 320px wide a long word ("infrastructure" on nyuchi.com) runs past the margin at 42.
+    display: ["2.4375rem", 39],
+    "display-sm": ["2.1875rem", 35],
+    h1: ["2.1875rem", 35],
+    h2: ["1.875rem", 30],
+    h3: ["1.6875rem", 27],
+    h4: ["1.5rem", 24],
+    h5: ["1.3125rem", 21],
+    h6: ["1.0625rem", 17],
+  },
+  tablet: {
+    display: ["3.5625rem", 57],
+    "display-sm": ["3rem", 48],
+    h1: ["3rem", 48],
+    h2: ["2.25rem", 36],
+    h3: ["1.875rem", 30],
+    h4: ["1.5rem", 24],
+    h5: ["1.3125rem", 21],
+  },
+} as const satisfies Record<string, Record<string, readonly [string, number]>>;
+
+/**
  * Utility names for a size in TYPE under another name — not new sizes.
  *
  * `text-body-sm` is the name the registry's own components use for the 14px body
@@ -1953,6 +1984,17 @@ ${typeLines(TYPE_STEPS.desktop).join("\n")}
   }
 }
 
+/* Website headings: opt in with data-mzizi-headings="site" on <html> or any element (see SITE_HEADINGS). The
+   heading utilities read --fs-* through @theme inline, so the scope reaches every heading inside it. */
+[data-mzizi-headings="site"] {
+${typeLines(SITE_HEADINGS.phone).join("\n").replace(/^    /gm, "  ")}
+}
+@media ${DENSITY_TABLET_QUERY} {
+  [data-mzizi-headings="site"] {
+${typeLines(SITE_HEADINGS.tablet).join("\n")}
+  }
+}
+
 /* Opt out until you have migrated: the sizes consumers pinned before 2026-11-01. It restores the old sizes (and so
    steps OUT of the Bundu floor: 16px body, 12px captions, 48px targets); remove it to take the floor. */
 :root[data-mzizi-sizes="legacy"] {
@@ -2819,6 +2861,7 @@ export function renderGlobalsJson(
         desktopPx: { ...DESKTOP_SIZES },
         legacyPx: { ...LEGACY_SIZES, floor: LEGACY_FLOOR_PX },
         typeSteps: TYPE_STEPS,
+        siteHeadings: SITE_HEADINGS,
         apple: {
           buttons:
             "https://developer.apple.com/design/human-interface-guidelines/buttons: a hit region of at least 44x44 pt (Bundu keeps 45 on touch, owner 2026-11-19)",

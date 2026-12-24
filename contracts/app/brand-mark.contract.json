@@ -197,13 +197,13 @@
       }
     },
     {
-      "say": "Mukoko's light-surface image is the mukoko icon.",
+      "say": "Mukoko's light-surface image is the Mukoko icon.",
       "state": "mukoko",
       "select": "img.brand-mark-light[src*=\"mukoko-icon-light\"]",
       "count": 1
     },
     {
-      "say": "Mukoko's dark-surface image is the mukoko icon.",
+      "say": "Mukoko's dark-surface image is the Mukoko icon.",
       "state": "mukoko",
       "select": "img.brand-mark-dark[src*=\"mukoko-icon-dark\"]",
       "count": 1

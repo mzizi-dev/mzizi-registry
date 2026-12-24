@@ -48,7 +48,7 @@ function Login02() {
           <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-cobalt/10">
             <span className="font-serif text-2xl font-bold text-cobalt">m</span>
           </div>
-          <h2 className="font-serif text-2xl font-semibold text-foreground">mukoko</h2>
+          <h2 className="font-serif text-2xl font-semibold text-foreground">Mukoko</h2>
           <p className="max-w-xs text-sm text-muted-foreground">
             The pan-African platform connecting communities through technology, culture, and shared
             purpose.

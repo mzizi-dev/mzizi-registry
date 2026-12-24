@@ -59,7 +59,7 @@ function StreamingIndicator() {
       </Avatar>
       <div className="flex items-center gap-2 rounded-[var(--radius-lg,14px)] rounded-bl-[var(--radius-sm,7px)] bg-muted px-4 py-3 text-sm text-muted-foreground">
         <Loader2 className="size-4 animate-spin" />
-        <span>shamwari is thinking...</span>
+        <span>Shamwari is thinking...</span>
       </div>
     </div>
   )
@@ -98,7 +98,7 @@ function AiChat({
             <div className="flex flex-1 flex-col items-center justify-center gap-4 py-12">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Bot className="size-5 text-tanzanite" />
-                <span className="text-sm font-medium">How can shamwari help you?</span>
+                <span className="text-sm font-medium">How can Shamwari help you?</span>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
                 {suggestedPrompts.map((prompt) => (
@@ -128,7 +128,7 @@ function AiChat({
           onSend={onSend}
           onStop={() => {}}
           isStreaming={isStreaming}
-          placeholder="Ask shamwari anything..."
+          placeholder="Ask Shamwari anything..."
         />
       </div>
     </div>
