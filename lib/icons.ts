@@ -1,7 +1,6 @@
 /**
- * Central icon re-export — the registry's brand components import
- * Lucide icons via `@/lib/icons` so consumers can swap in a different
- * icon set without touching every component. For the portal, we just
- * pass Lucide through unchanged.
+ * `@/lib/icons`, the path every registry component imports icons from. In a consumer's project
+ * `mzizi-icons` installs here; in this repo it is that same module, so tests and samples draw what
+ * a consumer gets.
  */
-export * from "lucide-react"
+export * from "@/components/registry/n1-tokens/mzizi-icons"

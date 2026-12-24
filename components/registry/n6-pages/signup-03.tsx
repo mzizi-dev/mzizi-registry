@@ -51,7 +51,7 @@ function Signup03() {
       {/* Left — features */}
       <div className="hidden flex-1 flex-col justify-center bg-card p-12 lg:flex">
         <h2 className="mb-2 font-serif text-3xl font-semibold text-foreground">
-          Build faster with mukoko
+          Build faster with Mukoko
         </h2>
         <p className="mb-8 max-w-md text-sm text-muted-foreground">
           Join thousands of developers building pan-African products with our design system.

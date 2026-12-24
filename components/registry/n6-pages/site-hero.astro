@@ -107,7 +107,7 @@ const legacy = !hasMedia && !split && !badge && variant !== "showcase";
               ]}
             >
               {primaryCTA && (
-                <Button href={primaryCTA.href} external={primaryCTA.external}>
+                <Button href={primaryCTA.href} external={primaryCTA.external} class="pointer-coarse:h-control-lg">
                   {primaryCTA.text}
                 </Button>
               )}
@@ -117,6 +117,7 @@ const legacy = !hasMedia && !split && !badge && variant !== "showcase";
                   external={secondaryCTA.external}
                   variant="ghost"
                   arrow
+                  class="pointer-coarse:h-control-lg"
                 >
                   {secondaryCTA.text}
                 </Button>
@@ -194,7 +195,7 @@ const legacy = !hasMedia && !split && !badge && variant !== "showcase";
               ]}
             >
               {primaryCTA && (
-                <Button href={primaryCTA.href} external={primaryCTA.external}>
+                <Button href={primaryCTA.href} external={primaryCTA.external} class="pointer-coarse:h-control-lg">
                   {primaryCTA.text}
                 </Button>
               )}
@@ -204,6 +205,7 @@ const legacy = !hasMedia && !split && !badge && variant !== "showcase";
                   external={secondaryCTA.external}
                   variant="ghost"
                   arrow
+                  class="pointer-coarse:h-control-lg"
                 >
                   {secondaryCTA.text}
                 </Button>

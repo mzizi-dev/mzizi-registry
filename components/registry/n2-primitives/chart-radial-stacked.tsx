@@ -32,7 +32,7 @@ export function ChartRadialStacked({ loading = false }: { loading?: boolean } = 
         <ChartContainer
           config={config}
           loading={loading}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[251px]"
         >
           <RadialBarChart data={DEFAULT_DATA} endAngle={180} innerRadius={80} outerRadius={130}>
             <ChartTooltip content={<ChartTooltipContent />} />

@@ -15,7 +15,11 @@
 
 [data-slot="docs-shell"] {
   --docs-accent: var(--primary);
-  --docs-header-height: calc(var(--target-floor) + 2 * var(--space-sm));
+  /* The header is as tall as its tallest child, the pill action group: one drawn control
+     (--size-control) plus the group's padding and border. Drawn sizes read --size-control,
+     never --target-floor: the hit-region floor drops to 24px on a desktop, which is a hit
+     region, not a size to draw (mzizi-registry#806). */
+  --docs-header-height: calc(var(--size-control) + 2 * (var(--gap-floor) + var(--border-width)));
   --docs-sidebar-width: 17rem;
   --docs-strip-width: 6px;
 
@@ -31,9 +35,9 @@
   [data-slot="sr-only"] {
     position: absolute;
     width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
+    height: 1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
+    margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
+    padding: 0; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
@@ -83,8 +87,8 @@
   transform: translateY(-200%);
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-floor);
-  padding: 0 var(--space-control-x);
+  min-height: max(var(--target-floor), var(--control-floor));
+  padding-inline: var(--space-control-x);
   border-radius: var(--r-full);
   background-color: var(--docs-accent);
   color: var(--primary-foreground);
@@ -141,7 +145,7 @@
   align-items: center;
   gap: var(--space-control-between);
   min-height: var(--docs-header-height);
-  padding: 0 var(--space-page-x);
+  padding-inline: var(--space-page-x);
   border-bottom: 1px solid var(--border);
   background-color: var(--background);
 }
@@ -150,7 +154,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-control-between);
-  min-height: var(--target-floor);
+  min-height: max(var(--target-floor), var(--control-floor));
   font-weight: 600;
   text-decoration: none;
 }
@@ -168,10 +172,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--target-floor);
-  height: var(--target-floor);
+  width: var(--size-control-icon);
+  height: var(--size-control-icon);
   margin: 0;
-  padding: 0;
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
   border: 1px solid var(--border);
   border-radius: var(--r-full);
   background-color: transparent;
@@ -197,7 +201,7 @@
     display: flex;
     gap: var(--space-control-between);
     margin: 0;
-    padding: 0;
+    padding: 0; /* mzizi-spacing-exempt: a list reset; the items carry the inset */
     list-style: none;
   }
 }
@@ -205,8 +209,8 @@
 [data-slot="header-link"] {
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-floor);
-  padding: 0 var(--space-control-x);
+  min-height: max(var(--target-floor), var(--control-floor));
+  padding-inline: var(--space-control-x);
   border-radius: var(--r-full);
   color: var(--muted-foreground);
   text-decoration: none;
@@ -262,7 +266,7 @@
 
   ul {
     margin: 0;
-    padding: 0;
+    padding: 0; /* mzizi-spacing-exempt: a list reset; the items carry the inset */
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -282,7 +286,7 @@
 
 [data-slot="sidebar-group-label"] {
   margin: 0 0 var(--gap-floor);
-  padding: 0 var(--space-control-x);
+  padding-inline: var(--space-control-x);
   color: var(--muted-foreground);
   font-size: var(--fs-small);
   font-weight: 600;
@@ -292,8 +296,8 @@
   :is([data-slot="sidebar-item"], [data-slot="sidebar-sub-label"]) {
   display: flex;
   align-items: center;
-  min-height: var(--target-floor);
-  padding: 0 var(--space-control-x);
+  min-height: max(var(--target-floor), var(--control-floor));
+  padding-inline: var(--space-control-x);
   border-radius: var(--r-full);
   text-decoration: none;
   cursor: pointer;
@@ -341,7 +345,7 @@
 
   ul {
     margin: 0;
-    padding: 0;
+    padding: 0; /* mzizi-spacing-exempt: a list reset; the items carry the inset */
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -380,7 +384,7 @@
 [data-slot="footer-link"] {
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-floor);
+  min-height: max(var(--target-floor), var(--control-floor));
   color: var(--muted-foreground);
   text-decoration: none;
 
@@ -423,12 +427,35 @@
     inset: auto;
   }
 
+  /* The page margins step up the Mzizi page-margin scale, 17 / 28 / 35 / 42
+     (owner 2026-12-22): the header, the main column and the footer share one edge. */
+  [data-slot="docs-header"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-wide);
+  }
+
   [data-slot="docs-main"] {
     padding: var(--space-lg) var(--space-page-x-wide);
   }
 
   [data-slot="footer-grid"] {
     grid-template-columns: minmax(12rem, 1fr) 3fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-slot="docs-header"],
+  [data-slot="docs-main"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  [data-slot="docs-header"],
+  [data-slot="docs-main"],
+  [data-slot="footer-inner"] {
+    padding-inline: var(--space-page-x-xl);
   }
 }
 

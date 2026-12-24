@@ -193,13 +193,14 @@ export const ROLE_HEIGHTS: Readonly<Record<string, readonly [number, number]>> =
   {
     touch: [45, 36],
     "touch-min": [45, 24],
-    control: [49, 36],
-    "control-sm": [49, 33],
-    "control-lg": [56, 41],
-    "control-icon": [49, 36],
+    control: [42, 36],
+    "control-sm": [42, 33],
+    "control-lg": [49, 42],
+    "control-xl": [56, 49],
+    "control-icon": [42, 36],
     "control-dense": [33, 28],
-    field: [49, 36],
-    "field-sm": [49, 33],
+    field: [45, 36],
+    "field-sm": [45, 33],
   };
 
 /**
@@ -247,6 +248,8 @@ export function carriesHitArea(el: Element): boolean {
   if (hasOwnAfter(el) || el.attribs["data-day"] !== undefined) return false;
   if (el.name === "button" || el.name === "summary") return true;
   if (HIT_AREA_ROLES.has(el.attribs.role ?? "")) return true;
+  // A link drawn as a button (owner 2026-12-22: touch controls draw at 42px, under the floor).
+  if (el.attribs["data-slot"] === "button") return true;
   return classOf(el).split(/\s+/).includes("hit-area");
 }
 
@@ -506,11 +509,14 @@ function evaluateClause(clause: string, rendered: Rendered): Outcome {
         // The Bundu hit area (45px) is judged on a coarse pointer here; a fine pointer's hit region is
         // held by the density rows (`evaluateDensity`) and __tests__/density.test.ts.
         const cls = el.attribs.class ?? "";
-        const px = heightOf(cls, "pointer-coarse:") ?? heightOf(cls);
-        if (px === null)
+        const drawn = heightOf(cls, "pointer-coarse:") ?? heightOf(cls);
+        if (drawn === null)
           return fail(
             `<${tag}> "${want}" in "${name}" declares no height a runner can read`,
           );
+        // Judged as the tap region: a button-like control drawn at 42px keeps 45px through the
+        // hit-area pseudo-element (owner 2026-12-22); a native field or a bare link is its box.
+        const px = hitRegion(el, drawn);
         if (px < Number(n))
           return fail(`<${tag}> "${want}" in "${name}" is ${px}px, below ${n}`);
       }

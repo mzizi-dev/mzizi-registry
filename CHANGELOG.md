@@ -10,9 +10,262 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Fixed — `/v1/brand` serves ink `primary` and `ring` and a gold default `brand-accent` (Refs #812)
+### Fixed — `/v1/brand` serves ink `primary` and `ring` and a gold default `brand-accent` (2026-12-24, #813)
 
 The brand canon (`lib/tokens/brand.source.ts`) still gave `primary` and `brand-accent` as tanzanite and `ring` as cobalt, while the stylesheet and the design system ship ink and gold. `/api/v1/brand` and the Mzizi MCP's `get_tokens` serve the canon, so agents were told the wrong primary colour. The three rows now carry the stylesheet's values (`primary` and `ring` `#141413` / `#F5F5F4`, high contrast `#000000` / `#FFFFFF`; `brand-accent` `#7A5C00` / `#FFD740`, no high-contrast value) and usage notes, `accessibility.focusIndicator` describes the ink ring the components draw, and the brand is version 4.1.0, updated 2026-12-17. No CSS changes: only the status rows of `semanticColors` feed the stylesheet. `accent`, `border` and `input` still differ from the stylesheet and are left for #484.
+
+### Fixed — React input, select and textarea radii match the registry spec (2026-12-24, #790)
+
+`inputClasses` and `selectClasses` were `rounded-lg` (14px) and `textareaClasses` was `rounded-lg` too, while `componentSpecs.input` is a pill (9999), the select trigger is `rounded-full` and the textarea is `radius-xl` (17px). The React primitives now match the Astro input and the registry sources. The `react-button` and `react-input` comments name the 45px touch floor, not a 48px minimum.
+
+### Added — `mzizi-update-prompt` has a small badge, `size="compact"` (2026-12-22, #859)
+
+- One row: "Update available", the version, "Update" and "Later". The card stays the default, and a critical update always draws it.
+- **Accessibility:** an update that can wait is announced politely and never takes focus. Only a critical update is an `alertdialog`, now described by its text, with focus on "Update".
+- **Behaviour:** while hidden, the component renders an empty, visually hidden live region where it rendered nothing, so that showing it is announced. The React build's entrance is a class, not an inline style.
+
+### Added — `design-system/`: the website headings, and no side stripe (2026-12-24, #838)
+
+Refs #838. The design system saved in Claude follows registry 4.55.0.
+
+- **Tokens:** `design-system/tokens.json` has a "Website headings" group, `site-display` to `site-h6`. The generator reads the sizes from the `data-mzizi-headings="site"` block of the shipped stylesheet, on a phone and from a tablet up. The app type styles are unchanged.
+- **Brand book:** when to use the website headings, and that listing rows, place rows and the alert banner draw a full outline instead of a side stripe, as #841 ships them.
+- `__tests__/design-system.test.ts` holds every website heading to the Bundu Order and to the numbers in the README.
+
+## [4.55.0] - 2026-12-23
+
+Releases the changes merged since 4.54.0 as the next minor (nyuchi/.github#80). Websites can opt in to bigger headings, seven more icons are Mzizi's own, the listing, place and alert cards lose their side stripe, and brand names in the demos take a capital.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.31.0 (2026-12-23, #838)
+
+Refs #838. The design skill tells an agent to put `data-mzizi-headings="site"` on a website and to leave app screens alone, and counts 212 icons.
+
+- **Changed:** the dependency is `^0.31.0`; `lib/skills.generated.ts`, the copies under `plugin/skills/` and `plugin-dev/skills/`, and the manifests that name the skills version follow.
+
+### Changed — `mzizi-rs` crates 0.15.0: the new icons and the alert banner (2026-12-23, #838)
+
+Every crate moves from 0.14.0 to 0.15.0, so `cargo add mzizi-roots` draws the 212-icon set and the alert banner without its side stripe.
+
+### Added — website headings, `data-mzizi-headings="site"` (2026-12-22, #838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable. Something's also some things don't have
+  to move". A page or a subtree with `data-mzizi-headings="site"` takes bigger headings, and nothing else changes:
+  on a phone display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px (39, not 42, so a long word
+  still fits a 320px screen); from a tablet up the brand canon's website sizes,
+  display 57, display-sm 48, h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order.
+- None is smaller than bundu.org, nyuchi.com and mukoko.com drew on @bundu/ui 0.20.0, so the wordmarks beside the
+  logos (h4 and h5) keep their size. `__tests__/bundu-order.test.ts` holds both.
+- The owner chose "Sites only" (2026-12-23). App screens without the attribute keep today's headings, and body text, captions, controls and spacing do not move.
+  The sizes are in `design-system/tokens.json` as `siteHeadings`.
+
+### Fixed — the last lowercase wordmarks in components take a capital (2026-12-23, #861)
+
+The owner ruled on 2026-11-23 that every brand wordmark takes an initial capital. A recheck found 28 components and three contract examples still showing the name in lowercase text.
+
+- **Visible:** the sidebar, login, signup, splash, auth-layout, onboarding, profile, search and dashboard demos show `Mukoko` (was `mukoko`); `sidebar-15` shows `Bundu`; `ai-chat` says "Shamwari is thinking…", "How can Shamwari help you?" and "Ask Shamwari anything…".
+- **Contracts and docs:** the `discover-shell` doc comment's example home label is "Mukoko Circles, home"; the `workspace-switcher` example mark is `Nyuchi console` (the muted suffix stays lowercase, as `BrandMark` draws it), the `discover-shell` example brand is `Mukoko Circles`, and two `brand-mark` clauses say "the Mukoko icon".
+- Not breaking: ids, props, `app-switcher`'s `name` values and the Mukoko lockup SVGs keep their spelling.
+
+### Security — domutils, es-toolkit and postcss-selector-parser at their patched versions (2026-12-23, #838)
+
+Advisories published on 2026-12-23 failed the Security Audit on every branch. No component, token or API response changes.
+
+- **domutils:** `css-select` 6 pins domutils 3, which is flagged and has no patched 3.x. It moves to 7.0.0, on domutils 4.1.2, for the contract runner and, by an override, for `svgo` (a build dependency of `astro`). `htmlparser2` 12 and `domhandler` 6 move with it, so one copy of each is installed. svgo's output is the same on css-select 6 and 7 for the 30 SVG files checked.
+- **es-toolkit** 1.54.0 (through `recharts`; fixed in 1.53.1) and **postcss-selector-parser** 7.2.1 (through `shadcn`; fixed in 7.1.8), both inside the range their parent asks for.
+
+### Changed — listing, place and alert cards drop the coloured side stripe (2026-12-22, #841)
+
+The owner ruled on 2026-12-22 that a thick coloured stripe down one side of a row is not Mzizi styling. Three components drew one; they now draw quiet rows with a full 1px outline, as `mzizi-timeline` already does, and keep the mineral where it was already shown.
+
+- **`mzizi-listing-card`** (`row` variant): no 4px mineral left border. The `mineralAccents` map is gone; the card keeps its `ring-1 ring-foreground/10` outline, the mineral shows in the category badge, and the row insets `px-3.5 py-3` (was `py-3 pr-4 pl-3`).
+- **`mzizi-place-card`** (`row` variant): no 4px left border and no inline `border-left-color` style. The icon tile keeps the mineral accent; the row insets `px-3.5 py-3`.
+- **`mzizi-alert-banner`** (`.tsx` and `.rs`, and the generated copy in `mzizi-brand`): the 3px mineral left border is a full 1px `border border-border`, and the inline `border-left-color` is gone. The tinted background, the coloured severity label and the details-button fill stay. The Rust contract test no longer allows a `border-left-color` inline style.
+- Not breaking: no prop, variant, slot or API field changed. Other components that still draw a side stripe are not changed here.
+
+### Added — seven more icons of Mzizi's own (2026-12-22, #839)
+
+Refs #839. The set is 212 glyphs, from 205. `Brain`, `ChefHat`, `Cpu`, `Dna`, `FlaskConical`, `Ruler` and `Scale` drew
+Lucide's until now; docs.mzizi.dev uses all seven.
+
+- **Visible:** an app that imports one of those names from `@/lib/icons` draws Mzizi's icon from this release.
+- **By name:** `brain`, `chef-hat`, `cpu`, `dna`, `flask`, `ruler` and `scale` in the Astro, React and Rust `Icon`.
+
+### Changed — `design-system/`: the icon in a button is 17px (2026-12-22, #838)
+
+Refs #838. The button rendition, its note and the brand book follow the Button pattern (#854). The README no longer names a component size that is off the Bundu Order.
+
+### Fixed — `max-w-sm`, `max-w-lg`, `max-w-2xl` and the other container widths are wide again (2026-12-22, #838)
+
+- The spacing ladder was registered as `--spacing-xs` to `--spacing-6xl`. Tailwind v4 reads `max-w-*` and `w-*` from
+  `--spacing-*` before `--container-*`, so `max-w-sm` drew at 9px, `max-w-lg` at 24px and `max-w-2xl` at 49px in any
+  app using this stylesheet (the drawer, empty state, data table and reader among them). Rungs that share a name with a
+  container size now stay `--space-*` values only; `xxs`, `xs-plus`, `sm-plus`, `base`, `base-plus`, `xl-plus`,
+  `2xl-plus` and the numeric steps are still utilities. A test keeps the clash out.
+
+### Fixed — the Button pattern's default icon is 17px, like `size-4` everywhere else (2026-12-22, #838)
+
+- `styles/pattern/mzizi-theme.css` drew an icon without a size class at 16px; it is now 17px, on the Bundu Order and the
+  same as an icon in a tab or a menu item.
+
+## [4.54.0] - 2026-12-22
+
+Releases the changes merged since 4.53.0 as the next minor (nyuchi/.github#80). Stage three of the Bundu Order: Tailwind's numbered steps and the components' own sizes follow it, the default Switch thumb sits inside its track, and the design system and the Mzizi mark are current.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.29.0 (2026-12-22, #838)
+
+Refs #838. The skills give the phone page title as 35px, say what each Tailwind step is from this release (`gap-4` is 17px), and install the plugins from mzizi-dev/mzizi-plugin.
+
+- **Changed:** the dependency is `^0.29.0`; `lib/skills.generated.ts`, the copies under `plugin/skills/` and `plugin-dev/skills/`, and the manifests that name the skills version follow.
+
+### Changed — `mzizi-rs` crates 0.14.0: the meta tile and bottom nav on the Bundu Order (2026-12-22, #838)
+
+Every crate moves from 0.13.0 to 0.14.0, so `cargo add mzizi-roots` draws the same meta tile and bottom nav as the registry's React and Astro builds.
+
+### Changed — `design-system/`: component renditions follow stage three of the Bundu Order (2026-12-22, #838)
+
+Refs #838. The renditions still drew the sizes from before #850 and #851. **Visible:** gaps and padding inside the renditions grow by about 1px.
+
+- **Changed, `bundle.css` and the component notes:** gaps 8 → 9px, side padding 16 → 17px, inner padding 4 → 5px, compact card 16 → 17px, checkbox 16 → 17px, tab icon 16 → 17px, switch 32 × 18.4 → 33 × 19px with a 17px thumb (as #852 ships it).
+- **Published:** the artifact takes these and the stage-two sizes (#848) in one publish.
+
+### Fixed — the default Switch thumb sits inside its track (2026-12-22, #838)
+
+- With the Order's 17px thumb, the 18.4px track left the thumb 1px past the end when on. The track is now 19px high and the thumb travels 14px, which leaves 1px all round.
+
+### Changed — Bundu Order stage three, part two: component sizes on the Order (2026-12-22, #838)
+
+- 62 components under `components/registry` drop their off-Order bracketed sizes for the next Order value up:
+  16→17, 20→21, 22→23, 26→27, 32→33, 52→53, 64→66, 76→77, 80→81, 100→101, 160→161, 200→201, 220→222, 250→251
+  and 400→401 px, and the rem sizes 0.2 and 0.3→0.3125, 8→8.0625, 13→13.125, 32→32.0625 and -0.15→-0.1875.
+- `lib/registry-source.generated.json` and the generated Rust tiles for the meta tile and bottom nav follow.
+- Hairlines (1px), breakpoints and body and caption text stay as they are.
+
+### Changed — Bundu Order stage three, part one: Tailwind's spacing steps on the Order (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "The order should be moved and mzizi updated that happens now". Tailwind draws every spacing utility (`p-*`, `m-*`, `gap-*`, `space-*`, `w-*`, `h-*`, `size-*`, `inset-*`, `translate-*`) from a 4px step unless the theme names that step. The theme now names each step whose value is off the Order, rounded up to the next Order value, so the 4,000-odd component classes move without a file changing: 1 → 5px, 2 → 9, 2.5 → 11, 4 → 17, 5 → 21, 8 → 33, 9.5 → 39, 10 → 41, 11 → 45, 13 → 53, 15 → 61, 16 → 66, 20 → 81, 32 → 129, 40 → 161, 44 → 177, 50 → 201, 52 → 210, 64 → 257, 80 → 321. Steps already on the Order keep the multiplier. `shadow-2xl` is named too (offset 27, blur 51). **Visible:** most gaps and paddings grow by 1px, 16px icons draw at 17, 32px avatars at 33. Arbitrary values in brackets (`w-[...]`) and px literals are part two.
+
+- `scripts/render-globals-css.ts`: `TAILWIND_STEPS`, emitted as `--spacing-<step>` in the `@theme inline` block; `SHADOW` gains `2xl`.
+- `__tests__/bundu-order.test.ts`: each named step is on the Order and the nearest one above, and every Tailwind step up to 96 is either on the Order or named.
+
+### Changed — `design-system/`: rebuilt on the shipped sizes, and published to the Design System artifact (2026-12-22, #808, #838)
+
+Refs #808, #838. The design system on claude.ai was still the 4.2.0 copy, and this folder had fallen behind the components it describes. It is rebuilt here and published. The stage-two sizes (#848) came after that publish: they are in this folder and reach the artifact with the next one.
+
+- **Changed, the generator:** `scripts/generate-design-system.ts` now reads type sizes, control heights, layer spacing, page widths and elevation from the shipped stylesheet (`mzizi-tokens-globals.css`), phone and desktop, instead of the type scale in `brand.source.ts`, which disagrees with what ships (display 72 against 42 / 48). New tokens: the `space-*` layers and page margins, `size-control` 42 / 36, `-sm` 42 / 33, `-lg` 49 / 42, `-xl` 56 / 49, `-dense`, `size-field` 45 / 36, the container widths, `measure`, `column-min` and `elevation-*`.
+- **Changed, the brand book:** sizes follow the Bundu Order and the page margins 17 / 28 / 35 / 42; the large button is only for hero buttons and calls to action; the mark is the tree.
+- **Changed, the renditions:** `bundle.css`, the component notes and previews draw what the primitives ship on touch and on a desktop (`data-density="desktop"` forces the desktop size), keep the 45px tap area, and use Mzizi's own glyphs.
+- **Changed, the title:** `Mzizi`, with an initial capital (owner, 2026-11-23); `__tests__/design-system.test.ts` pins it.
+- **Not moved:** the artifact stays at the address in `design-system/PUBLISHING.md`. It is live, so #808 needs no new address.
+
+### Fixed — the Mzizi mark is the tree, not the seven-node network (Refs #808)
+
+The registry's `mzizi-mark-{light,dark}` still drew the old network of seven nodes, while mzizi-site has carried the current mark (a tree whose roots mirror its crown) since 2026-11-04. Both SVGs are now generated from the site's master `public/brand/mzizi-mark.svg` with a fixed hematite per theme, and their PNGs re-rendered at 500px. File names and the shadcn install URLs are unchanged. `mzizi-badge.svg`/`.png` (the icon on a hematite disc) join `components/registry/assets/` and the design system's Logos group. The Logos notes, the two registry items' accessibility notes ("Strokes clear 4.5:1") and the design-system cover, which drew the node network as its pattern, now follow the tree.
+
+## [4.53.0] - 2026-12-22
+
+Releases the changes merged since 4.52.0 as the next minor (nyuchi/.github#80). Spacing, corners, page margins, headings, content widths and shadows follow the Bundu Order; on touch a standard control is drawn at 42px inside its 45px hit region, and 49px is for hero buttons and calls to action; the large desktop control is 42px; the components draw Mzizi's own icons; and the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.27.0: Bundu Order sizes, 42px touch controls, own icons (2026-12-22, #838)
+
+Refs #838. Agents reading the skills stop generating 49px and 56px buttons, a 4px corner and Lucide icons.
+
+- **Changed:** the dependency is `^0.27.0`; `lib/skills.generated.ts` and the committed copies under `plugin/skills/` (`mzizi-design`, `mzizi-roots`, `mzizi-architecture`) follow, and the manifests that name the skills version say 0.27.0.
+- **Fixed, `docs/sizes-and-density.md`:** the control heights table still said 49 / 49 / 56px on touch and 49px fields. It now lists 42 standard, 45 fields, 49 hero and call to action, and 56 extra large, with 28 / 33 / 36 / 42 / 49px on a desktop, and the 35px and 42px page margins.
+
+### Changed — `mzizi-rs` crates 0.13.0: Mzizi's own icons in Rust, Bundu Order tokens (2026-12-22, #838, #839)
+
+Every crate moves from 0.12.0 to 0.13.0, so `cargo add mzizi-roots` gets today's changes: `mzizi_roots::components::site_icon` draws one of Mzizi's 205 own glyphs, and `mzizi-tokens` carries the Bundu Order spacing, the 5px smallest radius and the 42 / 45 / 49 / 56px control sizes.
+
+### Changed — Bundu Order stage two: type sizes, content widths, shadows and component tokens (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "Cover everything" and "The order should be moved and mzizi updated that happens now". Every size is rounded up to a multiple of 3, a multiple of 7 or a prime, page layout to a multiple of 7. `__tests__/bundu-order.test.ts` now holds all of these. **Visible:** headings 1px larger at most steps, reading and wide columns 1 to 3px wider, shadows 1px deeper; body text and captions do not move.
+
+- **Type (`--fs-*`, `/v1/brand` typography):** touch display 40 → 42, display-sm 34 → 35, h1 34 → 35, h3 22 → 23, h4 20 → 21; tablet and desktop display-sm 40 → 41; desktop h1 32 → 33, h3 20 → 21. `/v1/brand`: Display fluid minimum 40 → 42, H1 fluid minimum 32 → 33, H5 20 → 21. Body 17 / 15, captions 14 and the legacy opt-out are unchanged.
+- **Widths, in 7s:** `--container-wide` 1280 → 1281px (80.0625rem), `--container-prose` 768 → 770px (48.125rem), `--measure` 832 → 833px, `--column-min` 256 → 259px, `--label-column` 144 → 147px. `--container-narrow` 672px was already in 7s. Breakpoints are not changed.
+- **Shadows (`--elevation-*`):** md offset 4 → 5, lg 8 → 9, xl 20 → 21, inner blur 4 → 5, focus ring 4 → 5. 1px offsets stay (the hairline exception).
+- **Component tokens (`componentTokens`):** sidebar 256 / 64 → 259 / 70, avatars 32 / 40 / 64 / 80 → 33 / 41 / 66 / 81, bottom nav 80 → 84, FAB 52 → 53, page max width 1280 → 1281, mineral strip 4 → 5px.
+
+### Changed — control size set 42 / 45 / 49 / 56 on touch: extra-large 56px added, desktop large 41 → 42px (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "42, 45, 49 and 56 these are the variables" and "Yes, 42 for both" (the desktop large control matches the touch standard control). **Visible:** large controls on a desktop grow by 1px; nothing else moves, since no component uses the new size by default.
+
+- **Added, `spacing-control-xl`** (`--size-control-xl`, `h-control-xl`, `componentSpecs.button.heights.xl`, `button.heightXl`): 56px on touch, 49px on a desktop: the touch hero size, so phone and desktop share numbers (changed from 47 before release, 2026-12-22). Floored at 45px like `control-lg`. A variable only; 49px (`control-lg`) stays the hero and call-to-action size.
+- **Changed, desktop `control-lg`:** 41 → 42px. The desktop set is 28 dense, 33 small, 36 standard, 42 large, 49 extra large.
+- The contract evaluators' role tables and the segmented control's small-segment density row follow.
+
+### Changed — touch controls drawn at 42px, 49px only for hero buttons and calls to action, fields 45px (2026-12-22, #838)
+
+Refs #838. The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA". On a touch screen the default, small and icon controls (`--size-control`, `-sm`, `-icon`) are now drawn at 42px, down from 49; the large size (`--size-control-lg`) is 49px, down from 56, and is for hero buttons and calls to action only. The tap region stays at the 45px Bundu floor: the `hit-area` pseudo-element now also covers `[data-slot="button"]`, so a link drawn as a button keeps it, and `buttonVariants` and `appButtonVariants` carry `hit-area`. Native fields and selects have no pseudo-element, so their box is their tap region and they draw at 45px. Desktop sizes are unchanged (36 / 33 / 41). **Visible:** buttons, tabs, inputs and selects on phones are 4 to 7px shorter; the site hero and the "Open in Mukoko" link stay at 49px.
+
+- **Changed, the size roles:** `spacing-control`, `-sm` and `-icon` are no longer clamped to the 45px floor (the `hit-area` rule carries it); `spacing-control-lg`, `spacing-field`, `spacing-field-sm` and `spacing-touch` still are.
+- **Changed, component specs** (`/v1/brand` `componentSpecs`, `lib/tokens`): button heights 42 / 42 / 42 / 49 (default, sm, icon, lg), input 45, tabs 42.
+- **Changed, the contract evaluators** (`contracts/runner.ts`, `mzizi-rs/contract-eval`): the role table follows, and `min_height` judges the tap region where an element carries `hit-area`. Density rows for buttons and links read 42 on touch, fields and selects 45, the hero and open-in-app calls to action 49.
+
+### Changed — icons drawn inside components now come from Mzizi's own set (2026-12-22, #839)
+
+Step 2 of #839. 34 components carried their own inline 24px icons, copied from other sets; they now draw Mzizi's.
+
+- **Changed:** the N4 gates, the N5 resilience banners, the page templates and the N7 shell import their icons from `@/lib/icons`, at the size and colour each had; lines are 1.75 wide. `native-select.astro` and `address-private-row.astro` read the paths from `site-icons`. The components declare `mzizi-icons`, so installing one brings its icons.
+- **Fixed:** five of the old drawings were cut off or incomplete: "sensitive content" in `mzizi-content-gate`, "revoked" in `mzizi-did-gate`, "sync error" and "offline" in `mzizi-sync-status`, and "offline" in `offline-banner`. The verified badge in `org-profile-page` had an unreadable tick.
+- **Added:** `__tests__/icons.test.tsx` fails if a component draws an icon by hand. Other companies' marks (X, LinkedIn, GitHub, Google) stay as they are.
+
+### Changed — tokens on the Bundu Order: spacing ladder, smallest radius 5px, page margins 17 / 28 / 35 / 42 (#829)
+
+Refs #829. The owner (2026-12-22): "The Bundu order and mzizi need to align", "all of mzizi needs to adopt it". The number rule in `lib/tokens/roles.source.ts` (every spacing or size value a multiple of 3, a multiple of 7 or a prime, page layout in 7s) now holds for the token sources, and `__tests__/bundu-order.test.ts` fails when one breaks it. Stage one of the Order audit; the components, type sizes, page widths and shadows follow in their own pull requests. **Visible:** spacing on every site that reads these tokens moves by 1 to 5px.
+
+- **Changed, the spacing ladder** (`--space-*`, `/v1/brand` `spacing`, every platform file): `xs` 4 → 5, `sm` 8 → 9, `sm-plus` 10 → 11, `base` 16 → 17, `base-plus` 20 → 21; the page rungs to multiples of 7: `xl` 32 → 35, `xl-plus` 40 → 42, `2xl` 48 → 49, `3xl` 64 → 70, `4xl` 80 → 84, `5xl` 96 → 98, `6xl` 128 → 133. `xxs` 2, `xs-plus` 6, `md` 12, `lg` 24 and `2xl-plus` 56 were already on the Order.
+- **Changed, the smallest radius:** `--radius-xs` 4 → 5px (owner: "Make it 5"); the radii are 5 / 7 / 12 / 14 / 17 and a pill. `brandMeta.radii`, `Radius::XS` in Rust and the Swift, Kotlin, ArkTS, Python and React Native files follow; `styles/globals.css` derives it as `calc(var(--radius-unit) - 2px)`.
+- **Added, the page-margin scale:** `--space-page-x-lg` 35px and `--space-page-x-xl` 42px beside `--space-page-x` 17 and `--space-page-x-wide` 28 (owner: "Use from 17-42 all option are variables"). The existing two keep their meaning.
+- **Changed, the containers:** `.container-custom` is 17 / 28 / 35 / 42px at 0 / 40 / 64 / 80rem (was 24 / 32 / 40), and `.container-narrow` and `.container-prose` 17 / 28 / 35. The `docs-shell` header, main column and footer step up the same scale.
+- **Changed, `lib/tokens` component tokens:** page margin 20 → 17 (`--space-page-x`), card padding 16 → 21 (the cards layer), badge padding 8 → 9 (`--space-pill-x`).
+- **Not changed:** the `data-mzizi-sizes="legacy"` block, which restores pre-2026-11-01 sizes on purpose; the agent skills text, which is authored in mzizi-dev/agent-tools and still says 4px for `xs`.
+
+### Changed — the Claude Code and Codex plugins live in mzizi-dev/mzizi-plugin (2026-12-22, #843)
+
+Owner request, 2026-12-22. The `mzizi` and `mzizi-dev` plugins have a repository of their own, [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin), which takes each `@nyuchi/mzizi-skills` release by itself.
+
+- **Changed:** install with `/plugin marketplace add mzizi-dev/mzizi-plugin`, or `codex plugin marketplace add mzizi-dev/mzizi-plugin`. The plugin names are the same.
+- **Changed, existing installs:** `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` point at the new repository, so a plugin installed from here updates to `mzizi` 1.12.0 and `mzizi-dev` 0.3.0 with nothing to do. Checked in Claude Code 2.1.354 and Codex 0.179.0.
+- **Changed:** the README and the two AI instruction documents give the new address.
+- **Not changed yet:** `plugin/` and `plugin-dev/` stay, though nothing installs them, because the Claude plugin directory's submission reads `plugin/`.
+- **Site/docs/skills impact:** docs.mzizi.dev (toolchain/skills, toolchain/connect), mzizi.dev (skills page, llms.txt) and the next `@nyuchi/mzizi-skills` follow.
+
+### Changed — `@/lib/icons` draws Mzizi's own icons, not Lucide's (2026-12-22, #839)
+
+Owner, 2026-12-22: "We need to use our own when ever we can and add any that are missing atm". Every icon a registry component imports is now Mzizi's own drawing: soft, rounded, on a 24px grid at 1.75 weight (Lucide draws at 2, so icons read slightly lighter).
+
+- **Added:** 136 glyphs in `site-icons`, 205 in all, for the Astro and React `Icon` and for `@/lib/icons`.
+- **Changed, `mzizi-icons`:** exports the set under the names Lucide uses, aliases and `…Icon` forms included, so `import { Bell } from "@/lib/icons"` needs no edit. The props are the same. A name Mzizi has not drawn still answers with Lucide's icon, and a `Lucide`-prefixed name (`LucideBell`) is always Lucide's. Each icon carries `data-icon="<glyph>"`; it no longer carries Lucide's `lucide lucide-<name>` classes, so a stylesheet that selected those must select `data-icon`.
+- **Changed, twelve existing glyphs redrawn:** `search`, `external`, `code`, `workflow`, `trending-up` and `history` matched an open-source set too closely to call our own; `more` has larger dots; `wallet` was a payment card, which is now `credit-card`, and is drawn as a wallet. `heart` and `sparkle` now fill the box like their neighbours, `sparkle` and `layers` sit on centre, and `log-out` points out to the right instead of back to the left.
+- **Added, Rust:** `mzizi_roots::components::site_icon` renders one glyph and `site_icons` holds the set. The `site/icon` contract is 1.1.0: it names the Rust build, and its class clauses say `contains`.
+- **Added:** `pnpm icons:sync` (and `:check`) writes the React and Rust builds from `site-icons.ts`, with the React names in `lib/icon-names.source.ts`. `__tests__/icons.test.tsx` fails if a component imports `lucide-react` or an icon Mzizi has not drawn.
+- **Fixed:** `mzizi-event-card` imported from `lucide-react` directly; it now installs `mzizi-icons`. `mzizi-icons` declares the `lucide-react` it falls back to.
+
+## [4.52.0] - 2026-12-22
+
+Releases the changes merged since 4.51.0 as the next minor (nyuchi/.github#80). The headline fixes: desktop controls are drawn at their size roles instead of the hit-region floor (#829, #806); `BrandMark` and `nyuchi-logo` write Nyuchi, Mukoko and Kweli with an initial capital, and the agent skills say the same (`@nyuchi/mzizi-skills` 0.26.0, plugin 1.11.0); `site-icons` box glyphs get rounded corners; and `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` are added. Nothing is breaking.
+
+### Changed — agent skills regenerated from `@nyuchi/mzizi-skills` 0.26.0: wordmarks take an initial capital (2026-12-22, #832)
+
+Closes #832. `@nyuchi/mzizi-skills` 0.26.0 carries the owner's 2026-11-23 ruling into the agent instructions.
+
+- **Changed:** the dependency is `^0.26.0`; `lib/skills.generated.ts`, `plugin/skills/*` (`mzizi-design`, `mukoko-design`) and `plugin-dev/skills/digital-hygiene` follow. `mzizi-design` now says every wordmark takes an initial capital (Nyuchi, Mukoko, Shamwari, Bundu, Kweli), and `mukoko-design` says the wordmark is Mukoko while its lockup files stay byte for byte from mukoko-news. The plugin descriptions name 0.26.0.
+- **Changed, plugin versions:** `mzizi` 1.11.0 (was 1.10.0) and `mzizi-dev` 0.2.0 (was 0.1.0), so installed copies update. The plugins carry no token files: their components and tokens come live from the Mzizi MCP, which is still pinned to registry commit `5a9c960` (2026-11-28), so the 2026-12-22 desktop control-height fix reaches plugin users only when that pin moves (mzizi-dev/agent-tools `mzizi-mcp/registry.pin.json`).
+- **Not changed:** the skills text itself (authored in mzizi-dev/agent-tools).
+
+### Security — `parse5` 8.1.1 so Security Audit passes (2026-12-22)
+
+A `pnpm.overrides` entry holds `parse5` at `>=8.1.1`, clearing GHSA-wp8c-jm64-5g84 (high, denial of service). It comes in through `jsdom`, a test dependency; the patched release stays on major 8.
+
+### Fixed — desktop layouts: drawn sizes off the hit-region floor, button and docs-shell spacing on the layer tokens (2026-12-22, #829, #806)
+
+- `docs-shell.css`: the header height, menu trigger and the brand, header, sidebar, footer and skip links drew at `--target-floor`, which the desktop density block lowers to 24px (a hit region, not a size). They now read `--size-control`, `--size-control-icon` and `max(var(--target-floor), var(--control-floor))`, so nothing is drawn under 28px on a desktop and the header holds its pill action group.
+- `mzizi-theme.css`: the button's padding and icon gap read `--space-control-x`, `--space-control-gap` and their dense steps instead of raw rem; resets carry `mzizi-spacing-exempt` comments. `docs-shell.css`: the `padding: 0 var(--space-*)` shorthands are `padding-inline`, and the list and screen-reader resets carry exemptions. Clears the 14 `mz floor` findings of #806.
+- `discover-shell` (astro, tsx): the keyboard-help keys inset with the pill layer (`px-pill-x`), not the 17px page edge.
+
+### Changed — Nyuchi site link is the www host (2026-12-04, #772)
+
+Closes #772. Public links to the bare nyuchi.com host (the README, the sample data and the brand source url) now point at <https://www.nyuchi.com>, the primary site. Documentation and link metadata only: no change to any API response, token value or published package behaviour.
 
 ### Changed — December Dependabot batch: Radix UI, Base UI, Tailwind, Wrangler and tooling (2026-12-21)
 

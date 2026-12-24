@@ -265,7 +265,7 @@
       "part": "app link",
       "select": "[data-slot=\"discover-card-app\"]",
       "fine": 33,
-      "coarse": 49
+      "coarse": 42
     }
   ],
   "theming": {

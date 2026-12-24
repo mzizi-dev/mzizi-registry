@@ -201,7 +201,7 @@ function TierStatus({
         <span
           aria-hidden="true"
           className={cn(
-            "inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[20px]",
+            "inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[21px]",
             data.classes.container,
             data.classes.onContainer,
           )}

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Clock, MapPin } from "lucide-react"
+import { Clock, MapPin } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 

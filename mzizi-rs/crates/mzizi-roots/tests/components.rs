@@ -10,7 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator,
+    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator, site_icon,
+    site_icons,
 };
 use mzizi_roots::node::Node;
 
@@ -449,6 +450,27 @@ fn separator_cases() -> Vec<Case> {
     ]
 }
 
+fn site_icon_cases() -> Vec<Case> {
+    let s = |title: Option<&str>, class: &str| site_icon::RenderProps {
+        name: "search".to_owned(),
+        title: title.map(str::to_owned),
+        class: class.to_owned(),
+    };
+    vec![
+        case("site-icon", "default", site_icon::render(&s(None, ""))),
+        case(
+            "site-icon",
+            "titled",
+            site_icon::render(&s(Some("Search"), "")),
+        ),
+        case(
+            "site-icon",
+            "escaped",
+            site_icon::render(&s(Some(PROBE), PROBE)),
+        ),
+    ]
+}
+
 fn docs_shell_cases() -> Vec<Case> {
     use mzizi_roots::components::docs_shell::render;
     vec![
@@ -471,6 +493,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());
+    all.extend(site_icon_cases());
     all
 }
 
@@ -610,4 +633,18 @@ fn safe_area_bands_match_the_typescript_numbers() {
     // A favicon never collapses below 6px a side.
     let f = safe_area_bands(32, 4, [0, 0, 0, 0], 56);
     assert_eq!((f.width, f.height), (56, 7));
+}
+
+#[test]
+fn every_icon_is_found_by_name_and_an_unknown_one_renders_nothing() {
+    // `icon_path` is a binary search, so the generated table must be sorted.
+    assert!(site_icons::ICON_PATHS.is_sorted_by_key(|&(name, _)| name));
+    for &(name, path) in site_icons::ICON_PATHS {
+        assert_eq!(site_icons::icon_path(name), Some(path), "{name}");
+    }
+    let unknown = site_icon::RenderProps {
+        name: "no-such-icon".to_owned(),
+        ..site_icon::RenderProps::default()
+    };
+    assert_eq!(site_icon::render(&unknown), "");
 }

@@ -6,9 +6,9 @@ import { Separator } from "@/components/ui/separator"
 import { Home, BarChart3, Users, FileText, Settings, ChevronsUpDown, Check } from "@/lib/icons"
 
 const workspaces = [
-  { id: "mukoko", label: "mukoko", color: "bg-cobalt" },
+  { id: "mukoko", label: "Mukoko", color: "bg-cobalt" },
   { id: "events", label: "Mukoko Events", color: "bg-malachite" },
-  { id: "bundu", label: "bundu", color: "bg-malachite" },
+  { id: "bundu", label: "Bundu", color: "bg-malachite" },
 ]
 
 const navItems = [

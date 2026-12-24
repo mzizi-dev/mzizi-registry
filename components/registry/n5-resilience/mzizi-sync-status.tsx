@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Ban, Check, RefreshCw, Save, TriangleAlert, WifiOff, type LucideIcon } from "@/lib/icons"
 
 type SyncState = "synced" | "syncing" | "conflicts" | "error" | "queued" | "offline"
 
@@ -21,32 +22,32 @@ interface MziziSyncStatusProps {
   className?: string
 }
 
-const STATE_CONFIG: Record<SyncState, { color: string; label: string; icon: string }> = {
-  synced: { color: "var(--connection-online, #22C55E)", label: "Synced", icon: "M5 12l5 5L20 7" },
+const STATE_CONFIG: Record<SyncState, { color: string; label: string; icon: LucideIcon }> = {
+  synced: { color: "var(--connection-online, #22C55E)", label: "Synced", icon: Check },
   syncing: {
     color: "var(--connection-syncing, #3B82F6)",
     label: "Syncing",
-    icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+    icon: RefreshCw,
   },
   conflicts: {
     color: "var(--status-warning, #F59E0B)",
     label: "Conflicts",
-    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z",
+    icon: TriangleAlert,
   },
   error: {
     color: "var(--status-error, #EF4444)",
     label: "Sync Error",
-    icon: "M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636",
+    icon: Ban,
   },
   queued: {
     color: "var(--status-info, #3B82F6)",
     label: "Changes Queued",
-    icon: "M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z",
+    icon: Save,
   },
   offline: {
     color: "var(--connection-offline, #EF4444)",
     label: "Offline",
-    icon: "M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39",
+    icon: WifiOff,
   },
 }
 
@@ -87,20 +88,11 @@ export function MziziSyncStatus({
         className
       )}
     >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={config.color}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
+      <config.icon
         className={sync.state === "syncing" ? "animate-spin" : ""}
-      >
-        <path d={config.icon} />
-      </svg>
+        size={18}
+        color={config.color}
+      />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium" style={{ color: config.color }}>
           {config.label}

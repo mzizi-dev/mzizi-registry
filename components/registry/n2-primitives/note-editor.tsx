@@ -67,7 +67,7 @@ function NoteEditor({
         value={content}
         onChange={(e) => onContentChange?.(e.target.value)}
         placeholder={placeholder}
-        className="min-h-[200px] flex-1 resize-none bg-transparent px-5 py-4 text-sm leading-relaxed outline-none placeholder:text-muted-foreground"
+        className="min-h-[201px] flex-1 resize-none bg-transparent px-5 py-4 text-sm leading-relaxed outline-none placeholder:text-muted-foreground"
       />
 
       {/* Tags + status bar */}

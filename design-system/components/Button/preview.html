@@ -1,21 +1,49 @@
-<!-- @dsCard group="Actions" height=200 -->
+<!-- @dsCard group="Actions" height=340 subtitle="Touch size, then desktop size" -->
 <div class="mz-stage">
   <button class="mz-btn">Publish</button>
   <button class="mz-btn secondary">Save draft</button>
-  <button class="mz-btn outline">Share</button>
+  <button class="mz-btn outline">
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 12c4.2 0 2.8-6 7-6M8.5 12c4.2 0 2.8 6 7 6" />
+    </svg>Share
+  </button>
   <button class="mz-btn ghost">Cancel</button>
-  <button class="mz-btn destructive">Delete</button>
+  <button class="mz-btn destructive">
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l.87 12.14A2 2 0 008.86 21h6.28a2 2 0 001.99-1.86L18 7M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2" />
+    </svg>Delete
+  </button>
   <button class="mz-btn link">Read the docs</button>
-  <button class="mz-btn brand">Join nyuchi</button>
-  <button class="mz-btn sm">Small · 48px</button>
+  <button class="mz-btn brand">Join Nyuchi</button>
+  <button class="mz-btn sm">Small</button>
+  <button class="mz-btn lg">Get started</button>
   <button class="mz-btn icon" aria-label="Add">
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-    >
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+  <button class="mz-btn" disabled>Disabled</button>
+</div>
+<div class="mz-stage" data-density="desktop">
+  <button class="mz-btn">Publish</button>
+  <button class="mz-btn secondary">Save draft</button>
+  <button class="mz-btn outline">
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 12c4.2 0 2.8-6 7-6M8.5 12c4.2 0 2.8 6 7 6" />
+    </svg>Share
+  </button>
+  <button class="mz-btn ghost">Cancel</button>
+  <button class="mz-btn destructive">
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l.87 12.14A2 2 0 008.86 21h6.28a2 2 0 001.99-1.86L18 7M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2" />
+    </svg>Delete
+  </button>
+  <button class="mz-btn link">Read the docs</button>
+  <button class="mz-btn brand">Join Nyuchi</button>
+  <button class="mz-btn sm">Small</button>
+  <button class="mz-btn lg">Get started</button>
+  <button class="mz-btn icon" aria-label="Add">
+    <svg class="mz-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 5v14M5 12h14" />
     </svg>
   </button>

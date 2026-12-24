@@ -51,7 +51,7 @@ function ListingSkeleton({
     return (
       <div
         className={cn(
-          "min-h-[200px] animate-pulse rounded-[var(--radius-card,14px)] bg-foreground/[0.04] p-5",
+          "min-h-[201px] animate-pulse rounded-[var(--radius-card,14px)] bg-foreground/[0.04] p-5",
           className
         )}
       >
@@ -212,7 +212,7 @@ function DetailSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn("animate-pulse", className)}>
       {/* Hero area */}
-      <Bone className="min-h-[220px] rounded-none" />
+      <Bone className="min-h-[222px] rounded-none" />
       {/* Info card */}
       <div className="p-5">
         <div className="flex flex-col gap-3 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10">

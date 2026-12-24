@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Search } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI COMMAND PALETTE — Layer 7 App Shell
@@ -114,19 +115,7 @@ export function MziziCommandPalette({
       >
         {/* Search input */}
         <div className="flex items-center border-b border-border px-4">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="shrink-0 text-muted-foreground"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="M21 21l-4.3-4.3" />
-          </svg>
+          <Search className="shrink-0 text-muted-foreground" size={16} />
           <input
             ref={inputRef}
             value={query}
