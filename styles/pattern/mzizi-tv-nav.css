@@ -16,13 +16,20 @@
 [data-slot="mzizi-tv-nav"] {
   position: relative;
   overflow: hidden;
-  min-height: 100dvh;
+  height: 100dvh;
   color: var(--foreground);
   & nav ul {
     margin: 0;
     padding: 0; /* mzizi-spacing-exempt: the items carry the inset */
     list-style: none;
   }
+}
+
+/* The screen scrolls, and the bar stays on the picture. */
+[data-slot="tv-nav-screen"] {
+  height: 100%;
+  overflow-y: auto;
+  scroll-padding-block: 5% 20%;
 }
 
 [data-slot="tv-nav-item"] {
@@ -80,7 +87,6 @@
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 1.3125rem;
   width: max(24.0625rem, 30vw);
   max-width: 90%;
@@ -93,6 +99,9 @@
   transition: transform var(--motion-standard) var(--easing-standard);
   &:dir(rtl) { transform: translateX(100%); }
   &[data-state="open"] { transform: none; }
+  /* In the middle, and from the top when there is more than fits: centring would hide the first items. */
+  & > :first-child { margin-block-start: auto; }
+  & > :last-child { margin-block-end: auto; }
   & > ul { display: flex; flex-direction: column; gap: 0.5625rem; }
 }
 [data-slot="tv-nav-sidebar-header"] { padding-inline: 1.3125rem; }

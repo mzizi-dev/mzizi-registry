@@ -326,6 +326,29 @@ describe("moveFocus", () => {
     expect(document.activeElement?.id).toBe("b");
   });
 
+  it("goes on from a list whose placeholder cannot be chosen", () => {
+    const box = panel(
+      `<button id="b" data-remote-row></button><select id="a" data-remote-row><option disabled>Choose<option selected>1<option>2</select>`,
+    );
+    focus(box, "a");
+    expect(moveFocus(box, "ArrowUp")).toBe(true);
+    expect(document.activeElement?.id).toBe("b");
+  });
+
+  it("follows the text's own direction in a field", () => {
+    const box = panel(
+      `<div data-remote-row><input id="a" value="سلام"><button id="b"></button></div>`,
+    );
+    box.style.direction = "rtl";
+    focus(box, "a");
+    const field = box.querySelector("input")!;
+    field.setSelectionRange(0, 0);
+    expect(moveFocus(box, "ArrowLeft")).toBe(false);
+    field.setSelectionRange(4, 4);
+    expect(moveFocus(box, "ArrowLeft")).toBe(true);
+    expect(document.activeElement?.id).toBe("b");
+  });
+
   it("passes over a control that is not drawn", () => {
     const box =
       panel(`<div data-remote-row><button id="a"></button><input type="file" hidden><button id="b"></button></div>

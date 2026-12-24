@@ -205,7 +205,12 @@ export interface MziziProfileCardProps extends Omit<React.ComponentProps<"sectio
   onRetry?: () => void
 }
 
-export function MziziProfileCard({
+/** Starts again when someone signs in or out, so that nothing half typed passes to the next person. */
+export function MziziProfileCard(props: MziziProfileCardProps) {
+  return <Card key={props.signIn ? "signed-out" : "signed-in"} {...props} />
+}
+
+function Card({
   view = "profile",
   name = "",
   photo,

@@ -21,6 +21,8 @@ import { PanelLeft } from "@/lib/icons"
    - The screen's own controls join in with `data-remote-row`, as
      `use-remote-navigation` describes, columns included. Down past its last
      row leads to the bar, and up from the bar leads back.
+   - It fills the television, and the screen scrolls inside it. A screen that
+     scrolls leaves room at its foot for the bar.
    - The look is in `styles/pattern/mzizi-tv-nav.css`.
    ═══════════════════════════════════════════════════════════════ */
 

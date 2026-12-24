@@ -76,12 +76,24 @@ function hasTextLeft(box: Element, back: boolean) {
 
 /** True where the arrow keys belong to what is typed or chosen in the control. */
 function keepsKey(control: Element | null, key: string) {
-  const back = key === "ArrowLeft" || key === "ArrowUp"
+  if (!control) return false
   const vertical = key === "ArrowUp" || key === "ArrowDown"
+  const rtl = getComputedStyle(control).direction === "rtl"
+  const back = vertical ? key === "ArrowUp" : (key === "ArrowLeft") !== rtl
   // A list keeps up and down until its first or last choice, and then lets the remote go on.
-  if (control instanceof HTMLSelectElement)
-    return vertical && control.selectedIndex !== (back ? 0 : control.options.length - 1)
-  if (control?.matches(EDITABLE)) return hasTextLeft(control, back)
+  if (control instanceof HTMLSelectElement) {
+    const at = control.selectedIndex
+    return (
+      vertical &&
+      Array.from(control.options).some(
+        (option, index) =>
+          (back ? index < at : index > at) &&
+          !option.disabled &&
+          !option.closest("optgroup[disabled]")
+      )
+    )
+  }
+  if (control.matches(EDITABLE)) return hasTextLeft(control, back)
   const area = control instanceof HTMLTextAreaElement
   if (!area && !(control instanceof HTMLInputElement)) return false
   if (!area && (vertical || PRESSED.includes(control.type))) return false
