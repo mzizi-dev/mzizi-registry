@@ -5,6 +5,9 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Camera, Pencil, Settings, User } from "@/lib/icons"
+import { profileInitials } from "@/lib/mzizi-identity"
+
+export { profileInitials }
 
 /* ═══════════════════════════════════════════════════════════════
    MZIZI PROFILE CARD: the top of a person's own pages.
@@ -60,16 +63,6 @@ function MineralHexagons() {
       ))}
     </svg>
   )
-}
-
-/** Up to two initials: the first letter of the first word and of the last. */
-export function profileInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean)
-  const letters = words.length > 1 ? [words[0], words[words.length - 1]] : words
-  return letters
-    .map((word) => Array.from(word)[0])
-    .join("")
-    .toLocaleUpperCase()
 }
 
 /** A person's round photo, or their initials on the product's own colour. */

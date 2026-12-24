@@ -132,6 +132,11 @@ pub fn current_nodes() -> Vec<NodeEntry> {
             "Skills",
             "What the system knows how to do, authored in git.",
         ),
+        NodeEntry::new(
+            13,
+            "Identity",
+            "A person's own pages and the rules behind them.",
+        ),
     ]
 }
 

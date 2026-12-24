@@ -238,6 +238,7 @@ export const ICON_EXPORTS: Record<IconName, readonly [string, ...string[]]> = {
   "mic-off": ["MicOff"],
   "camera-off": ["CameraOff"],
   "phone-off": ["PhoneOff"],
+  "video-off": ["VideoOff"],
   pin: ["Pin"],
   "arrow-down-right": ["ArrowDownRight"],
   circle: ["Circle"],

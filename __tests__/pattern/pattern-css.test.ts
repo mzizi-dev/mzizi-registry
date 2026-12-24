@@ -135,7 +135,7 @@ describe("mzizi-theme.css targets the button's attributes", () => {
 
 describe("mzizi-profile.css draws the profile and settings pages", () => {
   const COMPONENTS = ["mzizi-profile-card", "mzizi-profile-tabs", "mzizi-profile-parts"]
-    .map((name) => readFileSync(path.join(DIR, `../../components/registry/n3-brand/${name}.tsx`), "utf8"))
+    .map((name) => readFileSync(path.join(DIR, `../../components/registry/n13-identity/${name}.tsx`), "utf8"))
     .join("\n")
 
   test("every slot it targets is one that the components emit", () => {

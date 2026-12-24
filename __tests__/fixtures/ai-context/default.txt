@@ -21,6 +21,7 @@ is the last one.
   N10  Documentation  — Self-describing. The system explains itself.
   N11  Discovery      — Machine visibility. Metadata and structured data.
   N12  Skills         — What the system knows how to do, authored in git.
+  N13  Identity       — A person's own pages and the rules behind them.
 
 
 ## Rules (non-negotiable)

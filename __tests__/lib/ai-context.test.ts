@@ -40,6 +40,7 @@ describe("mzizi-ai-context renders the golden output the Rust build renders", ()
     expect(full).toContain("# Mzizi Design System")
     expect(full).toContain("Source: https://mzizi.dev | GitHub: mzizi-dev/mzizi-registry")
     expect(full).toContain("N12  Skills")
+    expect(full).toContain("N13  Identity")
     expect(full).not.toMatch(RETIRED)
     for (const retired of ["horizontal", "vertical", "outlier", "depth"]) {
       expect(full).not.toContain(retired)

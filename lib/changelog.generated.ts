@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.57.0",
+    title: "v4.57.0 — Identity is a node, and the keyboard focus ring is back",
+    description:
+      'Releases the changes merged since v4.56.0 as the next minor (nyuchi/.github#80). Added: N13 identity, the rung for a person\'s own pages (Profile, Interests, Activities and Settings) and the rules behind them, with the covenant "A person is the same person in every app, and what others see is theirs to choose." The new mzizi-identity component carries the rules as plain functions: the one name every app shows, who can see a profile, a child\'s profile is never public, and one press changes one choice. The profile components and mzizi-settings-page moved to it with the same names and install addresses. Changed: ActivityPicker takes the chosen interests, leaves out empty headings and keeps leftover activities under "Other activities you chose"; both pickers take signIn. Fixed: the keyboard and TV remote focus ring was never drawn in mzizi-header, mzizi-bottom-nav, mzizi-sidebar, sidebar, settings-layout and mzizi-user-menu; reinstall these if you took them from 4.56.0. Added: a video-off icon. Crates 0.17.0.',
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 57,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-24T15:45:00.000+00:00",
+    created_at: "2026-12-24T15:45:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.56.0",
     title:
       "v4.56.0 — One header, one menu, and one Profile and Settings page for every Bundu app",

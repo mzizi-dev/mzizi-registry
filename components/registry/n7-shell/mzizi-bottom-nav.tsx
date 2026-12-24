@@ -69,8 +69,7 @@ export interface MziziBottomNavProps {
 export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(6.5625rem+env(safe-area-inset-bottom,0px))]"
 
 const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
-const FOCUS =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 const VARIANT = {
   docked:
     "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]",

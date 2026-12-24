@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ProfilePhoto, SaveStatus, useSaveProgress } from "@/components/ui/mzizi-profile-card"
 import { Camera, Check, ChevronRight, Plus, Smartphone, type LucideIcon } from "@/lib/icons"
+import { activityGroups } from "@/lib/mzizi-identity"
 
 /* ═══════════════════════════════════════════════════════════════
    MZIZI PROFILE PARTS: what goes inside the profile and settings tabs.
@@ -280,12 +281,39 @@ function Chips({
   )
 }
 
+export interface ProfileSignIn {
+  /** Where "Sign in" goes. Give this or `onSignIn`. */
+  href?: string
+  onSignIn?: () => void
+  /** The line before the button. Keep the default, so that every app says the same. */
+  text?: string
+}
+
+/** For someone who is signed out: their choices work, and this says how to keep them. */
+function SignInLine({ href, onSignIn, text }: ProfileSignIn) {
+  return (
+    <div data-slot="profile-sign-in">
+      <p>{text ?? "Sign in to keep these in News, Events and Weather"}</p>
+      {href !== undefined ? (
+        <Button asChild variant="outline">
+          <a href={href}>Sign in</a>
+        </Button>
+      ) : (
+        <Button type="button" variant="outline" onClick={onSignIn}>
+          Sign in
+        </Button>
+      )}
+    </div>
+  )
+}
+
 /** The interests, as chips. The app keeps which are chosen and hears about each change. */
 export function InterestPicker({
   interests = [],
   selected = [],
   onToggle,
   label = "Interests",
+  signIn,
   className,
   ...state
 }: ProfilePartState & {
@@ -293,6 +321,8 @@ export function InterestPicker({
   selected?: readonly string[]
   onToggle?: Toggle
   label?: string
+  /** Give this while the person is signed out: draws "Sign in to keep these" above the chips. */
+  signIn?: ProfileSignIn
   className?: string
 }) {
   const { progress, run } = useSaveProgress()
@@ -304,6 +334,7 @@ export function InterestPicker({
       emptyText="There are no interests to choose from yet."
     >
       <div data-slot="interest-picker" className={className}>
+        {signIn && <SignInLine {...signIn} />}
         <Chips
           label={label}
           options={interests}
@@ -324,30 +355,55 @@ export interface ActivityGroup extends ProfileOption {
   activities: ProfileOption[]
 }
 
-/** The activities under each interest the person chose, with a way back to choose another interest. */
+/**
+ * The activities under each interest the person chose, with a way back to choose another interest.
+ * Pass the whole list in `groups` and the chosen interests in `interests`: headings with nothing
+ * under them are left out, and activities still chosen under an interest that no longer is come
+ * last, so that they can be removed.
+ */
 export function ActivityPicker({
   groups = [],
+  interests,
   selected = [],
   onToggle,
   onAddInterest,
+  signIn,
   className,
   ...state
 }: ProfilePartState & {
-  /** Only the interests the person chose. */
+  /** Every interest with its activities. Without `interests`, only those the person chose. */
   groups?: ActivityGroup[]
+  /** The ids of the interests the person chose. */
+  interests?: readonly string[]
   selected?: readonly string[]
   onToggle?: Toggle
   onAddInterest?: () => void
+  /** Give this while the person is signed out: draws "Sign in to keep these" above the chips. */
+  signIn?: ProfileSignIn
   className?: string
 }) {
   const { progress, run } = useSaveProgress()
+  const heading = React.useId()
+  const chosen = interests ?? groups.map((group) => group.id)
+  const shown = activityGroups(groups, chosen, selected)
+  const sections = shown.others.length
+    ? [
+        ...shown.groups,
+        { id: `${heading}-others`, label: "Other activities you chose", activities: shown.others },
+      ]
+    : shown.groups
   return (
     <PartState {...state} what="Your activities">
       <div data-slot="activity-picker" className={className}>
-        {!groups.length && (
-          <p data-slot="profile-hint">Choose an interest first. Its activities show here.</p>
+        {signIn && <SignInLine {...signIn} />}
+        {!shown.groups.length && (
+          <p data-slot="profile-hint">
+            {chosen.length
+              ? "The interests you chose have no activities yet. Add another to see more."
+              : "Choose an interest first. Its activities show here."}
+          </p>
         )}
-        {groups.map((group) => (
+        {sections.map((group) => (
           <div key={group.id} data-slot="activity-group">
             <h3>{group.label}</h3>
             <Chips

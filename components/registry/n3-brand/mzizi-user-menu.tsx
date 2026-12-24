@@ -83,7 +83,7 @@ function UserMenu({
           role="menu"
           aria-label="User menu"
           className={cn(
-            "flex min-h-[48px] items-center gap-2 rounded-lg p-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+            "flex min-h-[48px] items-center gap-2 rounded-lg p-1.5 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
             className
           )}
         >
