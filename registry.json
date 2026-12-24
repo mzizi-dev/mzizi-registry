@@ -15784,6 +15784,48 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["pages"],
+      "dependencies": [],
+      "description": "The page behind everything that is read or filled in from top to bottom, such as a guide, support, privacy or a form: one title, one way back, one reading width, with room for the app's header and menu. The body can also be used alone inside a shell.",
+      "docs": "Use it for: Guides and help, Privacy and terms, Support and install pages, Forms on a page of their own.\nIncludes: A way back that is a link or an action, MziziPageBody for a page inside a shell, MziziPageSection for titled parts, Larger text on a television with screen=tv, No styling class: the look is in styles/pattern/mzizi-reading-page.css.\nAccessibility: One h1 and a main landmark, Sections named by their headings, 45px way back, Clear of the floating menu on a phone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-reading-page",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-reading-page.tsx",
+          "target": "components/ui/mzizi-reading-page.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "One h1 and a main landmark",
+          "Sections named by their headings",
+          "45px way back",
+          "Clear of the floating menu on a phone"
+        ],
+        "collection": "pages",
+        "features": [
+          "A way back that is a link or an action",
+          "MziziPageBody for a page inside a shell",
+          "MziziPageSection for titled parts",
+          "Larger text on a television with screen=tv",
+          "No styling class: the look is in styles/pattern/mzizi-reading-page.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Guides and help",
+          "Privacy and terms",
+          "Support and install pages",
+          "Forms on a page of their own"
+        ]
+      },
+      "name": "mzizi-reading-page",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "title": "Mzizi Reading Page",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Ticket registration panel — a labelled header, a selectable ticket-tier list, a clamped quantity stepper, and one saturated accent CTA. Tiers render as radios (role=radio / aria-checked) showing name + USD-formatted price (Free for 0) and disable with a Sold out label; the Minus/Plus stepper uses 48px pill targets and clamps to [min, max]. The accent CTA (pill, --brand-accent) shows the running total and a loading spinner. Harness-wired: tier and quantity changes are announced through the live region. Accent defaults to --brand-accent so each app swaps its own mineral.",
@@ -17643,6 +17685,51 @@
       ],
       "title": "Mzizi Trust Tiers",
       "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["shell"],
+      "dependencies": [],
+      "description": "An app's menu on a television, for a remote: a floating bar with the main sections, and a sidebar with everything past its left end. The bar fades when the TV is left alone, and the first key then only brings it back. The screen goes inside it as children.",
+      "docs": "Use it for: Google TV and Apple TV web views, Signage and always-on displays, Any screen used with a remote.\nIncludes: Left past the start of the bar opens the sidebar and right or Back closes it, The bar fades after ten seconds and the first key only brings it back, OK included, Focus goes back to the current section when the bar fades, paused hands the remote to a dialog, No styling class: the look is in styles/pattern/mzizi-tv-nav.css.\nAccessibility: The focused item is a full pill in the text colour with a ring, The current section carries aria-current, Focus is never lost, Someone typing is never interrupted, No movement with reduced motion.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-tv-nav",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/mzizi-tv-nav.tsx",
+          "target": "components/ui/mzizi-tv-nav.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The focused item is a full pill in the text colour with a ring",
+          "The current section carries aria-current",
+          "Focus is never lost",
+          "Someone typing is never interrupted",
+          "No movement with reduced motion"
+        ],
+        "collection": "shell",
+        "features": [
+          "Left past the start of the bar opens the sidebar and right or Back closes it",
+          "The bar fades after ten seconds and the first key only brings it back, OK included",
+          "Focus goes back to the current section when the bar fades",
+          "paused hands the remote to a dialog",
+          "No styling class: the look is in styles/pattern/mzizi-tv-nav.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Google TV and Apple TV web views",
+          "Signage and always-on displays",
+          "Any screen used with a remote"
+        ]
+      },
+      "name": "mzizi-tv-nav",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/use-remote-navigation"
+      ],
+      "title": "Mzizi Tv Nav",
+      "type": "registry:ui"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -24642,6 +24729,44 @@
       "name": "use-mobile",
       "registryDependencies": [],
       "title": "Use Mobile",
+      "type": "registry:hook"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "Moves focus with the arrow keys, the way a TV remote expects: up and down between rows, left and right inside one, and across columns. The page marks its rows with data attributes, so any screen can take part.",
+      "docs": "Use it for: Television apps, Dialogs and panels opened with a remote, Screens used with arrow keys alone.\nIncludes: Rows, columns and grids marked with data attributes, Lands on the chosen control of a row, Text fields, sliders and selects keep the arrow keys they need, moveFocus for an app with its own key handling.\nAccessibility: Every control can be reached with four arrows and OK, Right-to-left pages swap left and right.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/use-remote-navigation",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/use-remote-navigation.ts",
+          "target": "hooks/use-remote-navigation.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Every control can be reached with four arrows and OK",
+          "Right-to-left pages swap left and right"
+        ],
+        "collection": "primitives",
+        "features": [
+          "Rows, columns and grids marked with data attributes",
+          "Lands on the chosen control of a row",
+          "Text fields, sliders and selects keep the arrow keys they need",
+          "moveFocus for an app with its own key handling"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Television apps",
+          "Dialogs and panels opened with a remote",
+          "Screens used with arrow keys alone"
+        ]
+      },
+      "name": "use-remote-navigation",
+      "registryDependencies": [],
+      "title": "Use Remote Navigation",
       "type": "registry:hook"
     },
     {

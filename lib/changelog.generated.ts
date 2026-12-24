@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.58.0",
+    title:
+      "v4.58.0 — A menu made for the TV remote, and one layout for reading pages",
+    description:
+      "Releases the changes merged since v4.57.0 as the next minor (nyuchi/.github#80). Added: mzizi-tv-nav, a television menu for a remote, with a floating bar, a sidebar past its left end, and a bar that fades after ten seconds and is only brought back by the first key; it needs styles/pattern/mzizi-tv-nav.css loaded once. Added: use-remote-navigation, which moves focus with the arrow keys between rows, columns and grids. Added: mzizi-reading-page, one layout for pages that are read or filled in, with one title, one way back and one width; it needs styles/pattern/mzizi-reading-page.css loaded once. All three come from the Bundu Family app. Nothing that exists changes.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 58,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-24T16:04:00.000+00:00",
+    created_at: "2026-12-24T16:04:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.57.0",
     title: "v4.57.0 — Identity is a node, and the keyboard focus ring is back",
     description:

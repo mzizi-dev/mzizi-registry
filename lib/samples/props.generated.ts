@@ -10333,6 +10333,33 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-reading-page": [
+    {
+      "name": "title",
+      "type": "React.ReactNode",
+      "required": true
+    },
+    {
+      "name": "intro",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "back",
+      "type": "ReadingPageBack",
+      "required": false
+    },
+    {
+      "name": "screen",
+      "type": "\"tv\"",
+      "required": false
+    },
+    {
+      "name": "spacing",
+      "type": "\"sections\" | \"cards\"",
+      "required": false
+    }
+  ],
   "mzizi-registration-card": [
     {
       "name": "tiers",
@@ -11314,6 +11341,48 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "showScore",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-tv-nav": [
+    {
+      "name": "items",
+      "type": "TvNavItem[]",
+      "required": true
+    },
+    {
+      "name": "sidebarItems",
+      "type": "TvNavItem[]",
+      "required": true
+    },
+    {
+      "name": "activeId",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "sidebarHeader",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "hideAfter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "onSidebarChange",
+      "type": "(open: boolean) => void",
+      "required": false
+    },
+    {
+      "name": "onIdleChange",
+      "type": "(idle: boolean) => void",
       "required": false
     }
   ],

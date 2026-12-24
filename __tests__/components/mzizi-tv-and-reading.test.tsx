@@ -1,0 +1,316 @@
+/**
+ * The TV menu, the arrow keys under it, and the reading page. A remote has four arrows, OK and Back, so
+ * these tests press nothing else.
+ */
+import * as React from "react";
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { moveFocus } from "@/components/registry/n2-primitives/use-remote-navigation";
+import {
+  MziziPageSection,
+  MziziReadingPage,
+} from "@/components/registry/n6-pages/mzizi-reading-page";
+import {
+  MziziTvNav,
+  type MziziTvNavProps,
+} from "@/components/registry/n7-shell/mzizi-tv-nav";
+
+const mounted: Root[] = [];
+function render(ui: React.ReactElement) {
+  const box = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(box);
+  mounted.push(root);
+  act(() => root.render(ui));
+  return {
+    box,
+    rerender: (next: React.ReactElement) => act(() => root.render(next)),
+  };
+}
+/** One press of a key. OK on a control that nothing held back is a click, as in a browser. */
+function press(key: string) {
+  const at = document.activeElement ?? document.body;
+  const down = new KeyboardEvent("keydown", {
+    key,
+    bubbles: true,
+    cancelable: true,
+  });
+  act(() => {
+    at.dispatchEvent(down);
+    if (key === "Enter" && !down.defaultPrevented) (at as HTMLElement).click();
+    at.dispatchEvent(
+      new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }),
+    );
+  });
+  return down;
+}
+const here = () => document.activeElement?.textContent;
+const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => {
+  for (const root of mounted.splice(0)) act(() => root.unmount());
+  document.body.innerHTML = "";
+  vi.useRealTimers();
+});
+
+const Dot = () => <svg />;
+const item = (id: string, onSelect?: () => void) => ({
+  id: id.toLowerCase(),
+  label: id,
+  icon: Dot,
+  onSelect,
+});
+function tv(props: Partial<MziziTvNavProps> = {}) {
+  return (
+    <MziziTvNav
+      items={[item("Home"), item("Family"), item("Call")]}
+      sidebarItems={[item("Profile"), item("Home"), item("Help")]}
+      activeId="home"
+      {...props}
+    />
+  );
+}
+const nav = (box: Element) =>
+  box.querySelector<HTMLElement>('[data-slot="mzizi-tv-nav"]')!;
+const sidebar = (box: Element) =>
+  box.querySelector<HTMLElement>('[data-slot="tv-nav-sidebar"]')!;
+
+describe("mzizi-tv-nav", () => {
+  it("starts on the current section and moves along the bar", () => {
+    render(tv());
+    expect(here()).toBe("Home");
+    press("ArrowRight");
+    expect(here()).toBe("Family");
+    press("ArrowRight");
+    press("ArrowRight");
+    expect(here()).toBe("Call");
+  });
+
+  it("opens the sidebar past the left end, on the current section, and right closes it", () => {
+    const onSidebarChange = vi.fn();
+    const { box } = render(tv({ onSidebarChange }));
+    expect(sidebar(box).dataset.state).toBe("closed");
+    press("ArrowLeft");
+    expect(sidebar(box).dataset.state).toBe("open");
+    expect(sidebar(box).contains(document.activeElement)).toBe(true);
+    expect(here()).toBe("Home");
+    press("ArrowUp");
+    expect(here()).toBe("Profile");
+    press("ArrowRight");
+    expect(sidebar(box).dataset.state).toBe("closed");
+    expect(here()).toBe("Home");
+    expect(onSidebarChange.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("closes the sidebar with Back, and leaves Back alone when it is closed", () => {
+    const { box } = render(tv());
+    press("ArrowLeft");
+    expect(press("GoBack").defaultPrevented).toBe(true);
+    expect(sidebar(box).dataset.state).toBe("closed");
+    expect(press("GoBack").defaultPrevented).toBe(false);
+  });
+
+  it.each(["Enter", "ArrowRight", "Escape"])(
+    "fades after ten seconds, and %s then only brings the bar back",
+    (key) => {
+      const open = vi.fn();
+      const seen = vi.fn();
+      const { box } = render(
+        tv({ items: [item("Home", open), item("Family")] }),
+      );
+      window.addEventListener("keydown", seen);
+      wait(9_999);
+      expect(nav(box).dataset.idle).toBeUndefined();
+      wait(1);
+      expect(nav(box).dataset.idle).toBe("true");
+      press(key);
+      expect(nav(box).dataset.idle).toBeUndefined();
+      expect(open).not.toHaveBeenCalled();
+      expect(seen).not.toHaveBeenCalled();
+      expect(here()).toBe("Home");
+      press("Enter");
+      expect(open).toHaveBeenCalledTimes(1);
+      window.removeEventListener("keydown", seen);
+    },
+  );
+
+  it("counts the ten seconds from the last key, and goes back to the current section", () => {
+    const onIdleChange = vi.fn();
+    const { box } = render(tv({ onIdleChange }));
+    wait(8_000);
+    press("ArrowRight");
+    wait(8_000);
+    expect(nav(box).dataset.idle).toBeUndefined();
+    expect(here()).toBe("Family");
+    wait(2_000);
+    expect(nav(box).dataset.idle).toBe("true");
+    expect(here()).toBe("Home");
+    expect(onIdleChange.mock.calls).toEqual([[true]]);
+  });
+
+  it("closes an open sidebar when it fades", () => {
+    const { box } = render(tv());
+    press("ArrowLeft");
+    wait(10_000);
+    expect(sidebar(box).dataset.state).toBe("closed");
+  });
+
+  it("does not fade while someone types, and keeps their keys", () => {
+    const { box } = render(
+      tv({
+        children: (
+          <div data-remote-row="">
+            <input defaultValue="Harare" />
+          </div>
+        ),
+      }),
+    );
+    const input = box.querySelector("input")!;
+    act(() => input.focus());
+    input.setSelectionRange(3, 3);
+    expect(press("ArrowLeft").defaultPrevented).toBe(false);
+    wait(60_000);
+    expect(nav(box).dataset.idle).toBeUndefined();
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("goes between the screen's own rows and the bar", () => {
+    render(tv({ children: <button data-remote-row="">Play</button> }));
+    press("ArrowUp");
+    expect(here()).toBe("Play");
+    press("ArrowDown");
+    expect(here()).toBe("Home");
+  });
+
+  it("gives the remote away while paused, and takes it back after", () => {
+    const { box, rerender } = render(tv({ paused: true }));
+    expect(document.activeElement).toBe(document.body);
+    expect(press("ArrowRight").defaultPrevented).toBe(false);
+    wait(60_000);
+    expect(nav(box).dataset.idle).toBeUndefined();
+    rerender(tv());
+    expect(here()).toBe("Home");
+  });
+
+  it("lets a control on the screen use the arrows first", () => {
+    render(
+      tv({
+        children: (
+          <button data-remote-row="" onKeyDown={(e) => e.preventDefault()}>
+            Tabs
+          </button>
+        ),
+      }),
+    );
+    press("ArrowUp");
+    expect(here()).toBe("Tabs");
+    press("ArrowDown");
+    expect(here()).toBe("Tabs");
+  });
+
+  it("never leaves the remote with no place", () => {
+    render(tv());
+    act(() => (document.activeElement as HTMLElement).blur());
+    press("ArrowRight");
+    expect(here()).toBe("Home");
+  });
+
+  it("keeps the bar when hideAfter is 0", () => {
+    const { box } = render(tv({ hideAfter: 0 }));
+    wait(600_000);
+    expect(nav(box).dataset.idle).toBeUndefined();
+  });
+});
+
+describe("moveFocus", () => {
+  function panel(html: string) {
+    const box = document.body.appendChild(document.createElement("div"));
+    box.innerHTML = html;
+    return box;
+  }
+  const focus = (box: Element, id: string) =>
+    box.querySelector<HTMLElement>(`#${id}`)!.focus();
+
+  it("keeps to the same spot in a grid, and to the end of a shorter row", () => {
+    const box = panel(`<div data-remote-grid>
+      <div data-remote-row><button id="a1"></button><button id="a2"></button><button id="a3"></button></div>
+      <div data-remote-row><button id="b1"></button><button id="b2"></button></div></div>`);
+    focus(box, "a2");
+    moveFocus(box, "ArrowDown");
+    expect(document.activeElement?.id).toBe("b2");
+    focus(box, "a3");
+    moveFocus(box, "ArrowDown");
+    expect(document.activeElement?.id).toBe("b2");
+  });
+
+  it("lands on the chosen control of a row, and skips a row with nothing to press", () => {
+    const box = panel(`<button id="a" data-remote-row></button>
+      <div data-remote-row><button disabled></button></div>
+      <div data-remote-row><button id="c"></button><button id="d" aria-pressed="true"></button></div>`);
+    focus(box, "a");
+    moveFocus(box, "ArrowDown");
+    expect(document.activeElement?.id).toBe("d");
+  });
+
+  it("swaps left and right on a right-to-left page", () => {
+    const box = panel(
+      `<div data-remote-row><button id="a"></button><button id="b"></button></div>`,
+    );
+    box.style.direction = "rtl";
+    focus(box, "a");
+    moveFocus(box, "ArrowLeft");
+    expect(document.activeElement?.id).toBe("b");
+  });
+
+  it("leaves a slider its arrows, and every other key alone", () => {
+    const box = panel(`<input id="a" type="range" data-remote-row>`);
+    focus(box, "a");
+    expect(moveFocus(box, "ArrowRight")).toBe(false);
+    expect(moveFocus(box, "a")).toBe(false);
+  });
+});
+
+describe("mzizi-reading-page", () => {
+  it("has one title, a way back that is a link, and named sections", () => {
+    const { box } = render(
+      <MziziReadingPage
+        title="Install the app"
+        intro={<p>Two steps.</p>}
+        back={{ label: "Help", href: "/help" }}
+        header={<div>Header</div>}
+        nav={<nav>Menu</nav>}
+      >
+        <MziziPageSection title="On a phone">Open the shop.</MziziPageSection>
+      </MziziReadingPage>,
+    );
+    expect(box.querySelectorAll("h1")).toHaveLength(1);
+    expect(box.querySelector("main h1")!.textContent).toBe("Install the app");
+    expect(
+      box.querySelector('[data-slot="page-body-back"]')!.getAttribute("href"),
+    ).toBe("/help");
+    const section = box.querySelector("section")!;
+    expect(
+      box.querySelector(`[id="${section.getAttribute("aria-labelledby")}"]`)!
+        .textContent,
+    ).toBe("On a phone");
+    expect(
+      box.querySelector('[data-slot="mzizi-reading-page"][data-nav]'),
+    ).not.toBeNull();
+  });
+
+  it("can go back with an action, and leaves room for no menu when there is none", () => {
+    const onSelect = vi.fn();
+    const { box } = render(
+      <MziziReadingPage title="Privacy" back={{ label: "Back", onSelect }} />,
+    );
+    act(() =>
+      box
+        .querySelector<HTMLElement>('button[data-slot="page-body-back"]')!
+        .click(),
+    );
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(box.querySelector("[data-nav]")).toBeNull();
+  });
+});
