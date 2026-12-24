@@ -17462,8 +17462,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
-      "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible with optional force-update for critical patches.",
-      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
+      "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible, with a one-row compact badge and an optional force-update for critical patches.",
+      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default, compact.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, Polite live region for an optional update, Alert dialog for a critical update.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-update-prompt.tsx",
@@ -17474,8 +17474,8 @@
       "meta": {
         "a11y": [
           "Focus-visible ring on interactive elements",
-          "ARIA role",
-          "ARIA attributes"
+          "Polite live region for an optional update",
+          "Alert dialog for a critical update"
         ],
         "collection": "shell",
         "features": [
@@ -17487,7 +17487,7 @@
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": ["pulse", "shamwari", "campfire", "circles", "bytes"],
-        "variants": ["default"]
+        "variants": ["default", "compact"]
       },
       "name": "mzizi-update-prompt",
       "registryDependencies": [],
