@@ -25,6 +25,10 @@ Refs #866. It comes from the Bundu Family app. The sections stand down the side 
 
 Refs #866. `mzizi-header` and `mzizi-sidebar` take `shortName`, for an app whose mark already says the rest: Bundu Family shows "Family" beside the wild dog. The home link keeps the full `appName` for screen readers, and on a phone under 384 px the header shows the mark alone. An app that does not pass it sees no change.
 
+### Changed — one button and one heading in the interest and activity tabs (2026-12-24, #866)
+
+Refs #866. "Sign in", "Add an interest" and "Try again" took the app's own button, so they were 36 px high in Mukoko Events and 56 px in Mukoko Weather. `mzizi-profile.css` now draws them, 45 px high and in the chips' text size, and sets the heading above each group of activities. The text size is still the app's `--fs-body`: an app that wants the same size as the others uses Mzizi's value.
+
 ### Fixed — five sections fit the floating menu, and one key opens one sidebar (2026-12-24, #866)
 
 Refs #866. Found while Mukoko Events took the shared header and sidebar.
