@@ -9,8 +9,8 @@ import { buttonVariants } from "@/lib/ui-variants";
  * built on), mapped onto the Five-African-Minerals semantic tokens.
  *
  * Astro adaptation: renders an <a> when `href` is set, otherwise a
- * <button>. Touch targets follow the Bundu floor — `h-control` 49px,
- * `h-control-lg` 56px, never below a 45px hit region on touch.
+ * <button>. Touch targets follow the Bundu floor — `h-control` 42px,
+ * `h-control-lg` 49px on touch, never below a 45px hit region.
  */
 
 const ArrowRight = () => (

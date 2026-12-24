@@ -11,7 +11,7 @@ import { inputClasses } from "@/lib/ui-variants";
  *
  * Forwards every standard input prop (type, name, id, placeholder,
  * required, value, defaultValue, autocomplete, inputmode, …) via
- * `...props`. `h-field` (49px on touch) keeps the 45px Bundu hit-region
+ * `...props`. `h-field` (45px on touch) is the Bundu hit-region
  * floor for outdoor, all-ages use.
  */
 
