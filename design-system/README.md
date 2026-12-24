@@ -21,6 +21,7 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
 - Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows.** The `elevation-*` tokens are only for things that float above the page: menus, sheets, toasts and dialogs.
+- Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.
 
 ### Ink and accent
 
@@ -61,6 +62,7 @@ There are three groups of seven, and each colour works in both themes.
 - `serif` is **Noto Serif**, for page titles, heroes and display.
 - `mono` is **JetBrains Mono**, for code, terminal output, and status labels in uppercase.
 - The scale is given as phone / desktop, in px. Serif, with tight negative tracking: `display` 42 / 48, `display-small` 35 / 41, `h1` 35 / 33, `h2` 28 / 24, `h3` 23 / 21. Sans semibold: `h4` 21 / 18, `h5` 17, `h6` 17.
+- **Websites draw bigger headings**, so they read outdoors. Put `data-mzizi-headings="site"` on `<html>`, or on the part of a page that is website content, and the headings take the `site-*` sizes, given as phone / tablet and wider: `site-display` 39 / 57, `site-display-small` 35 / 48, `site-h1` 35 / 48, `site-h2` 30 / 36, `site-h3` 27 / 30, `site-h4` 24, `site-h5` 21, `site-h6` 17. Only headings change; body text, captions, controls and spacing stay the same. App screens never take these sizes. In a page that doesn't load Mzizi's stylesheet, use the `site-*` styles and set the second size yourself from 48rem wide.
 - Body sizes: `body-large` 18 / 17, `body` 17 / 15, `body-small` 14, `caption` 14 (+0.02em) and `code` 14 (tabular nums). **Nothing readable is smaller than 14px**, and body text has a line height of at least 1.5.
 - "Desktop" means a mouse or trackpad on a window at least 64rem wide. Everything else takes the phone sizes, except that the two display sizes already take the desktop value on a tablet.
 - Weights: 400 for body text, 500 (`label`) for nav, form labels, table headers and buttons, 600 for headings, and 700 for display.

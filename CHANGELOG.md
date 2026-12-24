@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `design-system/`: the website headings, and no side stripe (2026-12-24, #838)
+
+Refs #838. The design system saved in Claude follows registry 4.55.0.
+
+- **Tokens:** `design-system/tokens.json` has a "Website headings" group, `site-display` to `site-h6`. The generator reads the sizes from the `data-mzizi-headings="site"` block of the shipped stylesheet, on a phone and from a tablet up. The app type styles are unchanged.
+- **Brand book:** when to use the website headings, and that listing rows, place rows and the alert banner draw a full outline instead of a side stripe, as #841 ships them.
+- `__tests__/design-system.test.ts` holds every website heading to the Bundu Order and to the numbers in the README.
+
 ## [4.55.0] - 2026-12-23
 
 Releases the changes merged since 4.54.0 as the next minor (nyuchi/.github#80). Websites can opt in to bigger headings, seven more icons are Mzizi's own, the listing, place and alert cards lose their side stripe, and brand names in the demos take a capital.
