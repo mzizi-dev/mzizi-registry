@@ -96,6 +96,10 @@ export function MziziSidebar({
 
   // Over the page, choosing a place closes it: the page behind is the one just asked for.
   React.useEffect(() => setOpenMobile(false), [pathname, setOpenMobile])
+  // A link to the page already shown, or to another part of it, leaves the pathname as it was.
+  const closeOnLink = (event: React.MouseEvent) => {
+    if ((event.target as Element).closest("a")) setOpenMobile(false)
+  }
 
   // ── L4: HARNESS — Connect to observability + motion + a11y ──
   const { motion, LiveRegion } = useMziziHarness("sidebar")
@@ -132,7 +136,7 @@ export function MziziSidebar({
       {(mineralStrip || isMobile) && <MineralStrip />}
 
       {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
-      <SidebarHeader className="pl-[15px] group-data-[collapsible=icon]:pl-2">
+      <SidebarHeader onClick={closeOnLink} className="pl-[15px] group-data-[collapsible=icon]:pl-2">
         {header ?? (
           <a
             href="/"
@@ -163,7 +167,7 @@ export function MziziSidebar({
       <SidebarSeparator />
 
       {/* spacing-floor: exception the collapsed rail centres its icons, so it takes no edge padding. */}
-      <SidebarContent className="pl-[6px] group-data-[collapsible=icon]:pl-0">
+      <SidebarContent onClick={closeOnLink} className="pl-[6px] group-data-[collapsible=icon]:pl-0">
         {/* L5: RESILIENCE — Guard against empty/undefined sections */}
         {(sections ?? []).map((section, sectionIdx) => (
           <SidebarGroup key={section.label ?? sectionIdx}>

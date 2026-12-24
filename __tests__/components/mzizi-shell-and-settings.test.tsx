@@ -202,6 +202,16 @@ describe("brand and sidebar", () => {
     rerender(layout({ sidebar: "over", version: "2" }));
     expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
   });
+
+  it("closes when the place chosen is the page already shown", () => {
+    path = "/today";
+    const { box } = render(layout({ sidebar: "over" }));
+    press(box.querySelector('[data-slot="sidebar-trigger"]')!);
+    const link = byText(drawer()!, "a", "Today");
+    link.addEventListener("click", (event) => event.preventDefault());
+    press(link);
+    expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
+  });
 });
 
 describe("settings rows", () => {
