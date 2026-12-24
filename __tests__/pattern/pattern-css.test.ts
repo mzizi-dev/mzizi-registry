@@ -229,3 +229,16 @@ describe("the Bundu floor, resolved from tokens.css", () => {
     expect(theme).toMatch(/height:\s*var\(--size-control\)/)
   })
 })
+
+describe("the tokens a page's stylesheet needs", () => {
+  test.each(["mzizi-profile", "mzizi-tv-nav", "mzizi-reading-page"])(
+    "%s.css lists every token it reads, and tokens.css defines each",
+    (name) => {
+      const css = read(`${name}.css`)
+      const used = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]))].sort()
+      const list = css.slice(css.indexOf("Tokens an app must define"), css.indexOf("*/"))
+      expect([...list.matchAll(/--[a-z][a-z0-9-]*/g)].map((m) => m[0])).toEqual(used)
+      for (const token of used) expect(tokens, token).toContain(`${token}:`)
+    }
+  )
+})

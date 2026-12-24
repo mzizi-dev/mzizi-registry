@@ -5,6 +5,12 @@
  * tokens.css. Load it once in the app's global stylesheet. A TV is seen from
  * across a room, so the item that the remote is on is a full pill in the text
  * colour, near-white on a dark screen, and never only a thin outline.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --card --card-foreground --easing-standard
+ *   --foreground --motion-standard --muted --muted-foreground --ring
+ *   --z-overlay --z-sticky
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="mzizi-tv-nav"] {

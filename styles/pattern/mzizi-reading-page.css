@@ -4,6 +4,11 @@
  *
  * It targets the attributes that mzizi-reading-page emits, and reads values
  * only from tokens.css. Load it once in the app's global stylesheet.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --font-family-serif --foreground --fs-body-lg --muted
+ *   --muted-foreground --primary --ring --space-page-x
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="mzizi-reading-page"] {

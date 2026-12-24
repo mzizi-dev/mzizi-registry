@@ -25,6 +25,22 @@ Refs #866. Both come from the Bundu Family app, where they are in use.
 
 Refs #866. One title, one way back (a link or an action) and one reading width, with room for the app's header and menu. `MziziPageBody` is the content alone, for a page inside a shell, and `screen="tv"` sets the text for a sofa's distance. Load `styles/pattern/mzizi-reading-page.css` once.
 
+### Added — a signed-out profile card, and the icons `log-in` and `laptop` (2026-12-24, #866)
+
+Refs #866. Found while Mukoko Weather became the first app on the identity node.
+
+- **`mzizi-profile-card`:** pass `signIn={{ href }}` or `signIn={{ onSignIn }}` when nobody is signed in. The card then says so and offers a Sign in button, in the profile and the settings view, and `name` can be left out. It draws no photo, name or pencil in that state.
+- **Icons:** `log-in` and `laptop`.
+- **`mzizi-profile.css`, `mzizi-tv-nav.css` and `mzizi-reading-page.css`** each open with the list of tokens they read, for an app that has its own token file. A test keeps the lists true.
+
+### Fixed — `switch` keeps its shape beside a minimum touch height (2026-12-24, #866)
+
+Refs #866. An app that gives every button a minimum height stretched the switch into a tall pill. The track now ignores that height; the touch area around it is unchanged.
+
+### Changed — `mzizi-rs` crates 0.18.0: the icons `log-in` and `laptop` (2026-12-24, #866)
+
+Every crate moves from 0.17.0 to 0.18.0.
+
 ## [4.57.0] - 2026-12-24
 
 Releases the changes merged since 4.56.0 as the next minor (nyuchi/.github#80). Identity becomes a node of its own, Interests and Activities behave the same in every app, and the keyboard focus ring shows again.

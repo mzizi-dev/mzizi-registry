@@ -9962,7 +9962,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "name",
       "type": "string",
-      "required": true
+      "required": false
     },
     {
       "name": "photo",
@@ -10027,6 +10027,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "nameSavedText",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "signIn",
+      "type": "ProfileSignIn",
       "required": false
     },
     {

@@ -6,6 +6,16 @@
  * in the app's global stylesheet, beside mzizi-theme.css (the button's look).
  * Those three components carry no class of their own, so without this sheet
  * they are plain.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --card --destructive
+ *   --font-family-serif --foreground --fs-body --fs-small --heritage-baobab
+ *   --mineral-cobalt-light --mineral-copper-light --mineral-gold-light
+ *   --mineral-malachite-light --mineral-sodalite-light
+ *   --mineral-tanzanite-light --mineral-terracotta-light --muted
+ *   --muted-foreground --primary --primary-foreground --radius-unit --ring
+ *   --space-card-dense --space-control-gap
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── Shared ───────────────────────────────────────────────────────────────── */
@@ -56,6 +66,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-control-gap);
+}
+
+[data-slot="profile-card-text"] > [data-slot="profile-actions"] {
+  justify-content: center;
+  margin-top: 0.5625rem;
 }
 
 [data-slot="profile-loading"],
@@ -268,6 +283,7 @@
   & [data-slot="profile-card-text"] { padding-top: 0.3125rem; }
   & [data-slot="profile-loading"],
   & [data-slot="profile-failed"] { align-items: flex-start; }
+  & [data-slot="profile-card-text"] > [data-slot="profile-actions"] { justify-content: flex-start; }
 }
 
 @media (min-width: 48rem) {
@@ -287,6 +303,7 @@
     & [data-slot="profile-failed"] { align-items: flex-start; }
   }
   [data-slot="profile-card-name"],
+  [data-slot="profile-card-text"] > [data-slot="profile-actions"],
   [data-slot="profile-card-detail"] { justify-content: flex-start; }
   [data-slot="profile-card-pencil"] { margin-right: 0; }
   [data-slot="profile-card-form"] { margin-inline: 0; }

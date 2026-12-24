@@ -18,9 +18,9 @@ export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
     version: "4.58.0",
     title:
-      "v4.58.0 — A menu made for the TV remote, and one layout for reading pages",
+      "v4.58.0 — A menu made for the TV remote, one layout for reading pages, and a signed-out profile",
     description:
-      "Releases the changes merged since v4.57.0 as the next minor (nyuchi/.github#80). Added: mzizi-tv-nav, a television menu for a remote, with a floating bar, a sidebar past its left end, and a bar that fades after ten seconds and is only brought back by the first key; it needs styles/pattern/mzizi-tv-nav.css loaded once. Added: use-remote-navigation, which moves focus with the arrow keys between rows, columns and grids. Added: mzizi-reading-page, one layout for pages that are read or filled in, with one title, one way back and one width; it needs styles/pattern/mzizi-reading-page.css loaded once. All three come from the Bundu Family app. Nothing that exists changes.",
+      "Releases the changes merged since v4.57.0 as the next minor (nyuchi/.github#80). Added: mzizi-tv-nav, a television menu for a remote, with a floating bar, a sidebar past its left end, and a bar that fades after ten seconds and is only brought back by the first key; it needs styles/pattern/mzizi-tv-nav.css loaded once. Added: use-remote-navigation, which moves focus with the arrow keys between rows, columns and grids. Added: mzizi-reading-page, one layout for pages that are read or filled in, with one title, one way back and one width; it needs styles/pattern/mzizi-reading-page.css loaded once. All three come from the Bundu Family app. Added to the identity node: MziziProfileCard takes signIn, and then says that nobody is signed in and offers the button, so no app invents a guest. Added: the icons log-in and laptop, also in mzizi-rs crates 0.18.0. Fixed: Switch keeps its shape in an app that gives every button a minimum touch height. Each new stylesheet now lists the tokens it needs.",
     line: "public",
     line_rank: 1,
     major: 4,

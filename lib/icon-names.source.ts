@@ -45,6 +45,8 @@ export const ICON_EXPORTS: Record<IconName, readonly [string, ...string[]]> = {
   warning: ["AlertTriangle", "TriangleAlert", "TriangleExclamationPoint"],
   "panel-left": ["PanelLeft", "Sidebar"],
   "chevrons-up-down": ["ChevronsUpDown"],
+  "log-in": ["LogIn"],
+  laptop: ["Laptop"],
   "log-out": ["LogOut"],
   book: ["Book"],
   "book-open": ["BookOpen"],
