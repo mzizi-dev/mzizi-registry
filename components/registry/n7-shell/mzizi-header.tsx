@@ -291,7 +291,8 @@ export function MziziHeader({
                 <span
                   className={cn(
                     "min-w-0 truncate font-serif text-sm leading-normal font-semibold text-foreground min-[420px]:text-base md:text-xl",
-                    isShort && "max-[383.98px]:hidden"
+                    // On the smallest phones a long name is only a few letters: the mark stands for it.
+                    isShort ? "max-[383.98px]:hidden" : !title && "max-[359.98px]:sr-only"
                   )}
                 >
                   {name}

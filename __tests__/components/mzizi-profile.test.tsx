@@ -449,6 +449,27 @@ describe("the welcome step", () => {
     expect(field(box).value).toBe("Tariro M");
   });
 
+  it("waits for a photo to open before it can be sent", async () => {
+    let fail = () => {};
+    vi.stubGlobal(
+      "createImageBitmap",
+      () => new Promise((_, no) => (fail = () => no(new Error("HEIC")))),
+    );
+    const onDone = vi.fn();
+    const { box } = render(<WelcomeStep name="Tariro" onDone={onDone} />);
+    const file = box.querySelector<HTMLInputElement>('input[type="file"]')!;
+    Object.defineProperty(file, "files", {
+      value: [new File(["x"], "a.heic")],
+    });
+    await act(async () => {
+      file.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(button(box, "Continue").disabled).toBe(true);
+    await act(async () => fail());
+    expect(button(box, "Continue").disabled).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
   it("says when a photo cannot be opened, and does not send it", async () => {
     vi.stubGlobal("createImageBitmap", () => Promise.reject(new Error("HEIC")));
     const onDone = vi.fn();

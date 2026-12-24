@@ -214,7 +214,8 @@
   & > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 }
 
-/* The pencil hangs off the name, so the name itself stays centred. */
+/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. */
+[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 2.8125rem; }
 [data-slot="profile-card-pencil"] {
   display: flex;
   flex-shrink: 0;
@@ -312,6 +313,7 @@
   [data-slot="profile-card-text"] > [data-slot="profile-actions"],
   [data-slot="profile-card-detail"] { justify-content: flex-start; }
   [data-slot="profile-card-pencil"] { margin-right: 0; }
+  [data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 0; } /* mzizi-spacing-exempt: the card's body carries the inset */
   [data-slot="profile-card-form"] { margin-inline: 0; }
   [data-slot="mzizi-profile-card"][data-view="settings"] {
     & [data-slot="profile-band"] { height: 6rem; }
@@ -588,6 +590,10 @@
   &[data-mineral="cobalt"] { background-color: var(--mineral-cobalt-light); }
   &[data-mineral="tanzanite"] { background-color: var(--mineral-tanzanite-light); }
   &[data-mineral="malachite"] { background-color: var(--mineral-malachite-light); }
+  &[data-mineral="gold"] { background-color: var(--mineral-gold-light); }
+  &[data-mineral="terracotta"] { background-color: var(--mineral-terracotta-light); }
+  &[data-mineral="sodalite"] { background-color: var(--mineral-sodalite-light); }
+  &[data-mineral="copper"] { background-color: var(--mineral-copper-light); }
   &[data-mineral="baobab"] { background-color: var(--heritage-baobab); }
 }
 

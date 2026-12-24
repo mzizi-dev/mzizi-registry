@@ -29,7 +29,9 @@ import { Plus } from "@/lib/icons"
    when `showLabels` is off.
 
    The bar is fixed over the page: put `BOTTOM_NAV_CLEARANCE` on the
-   page's own scroll area, so its last row is never underneath.
+   page's own scroll area, so its last row is never underneath. With
+   `inFlow` it stands where it is placed instead, for a page such as a
+   chat that fills the screen and has its own field at the foot.
    ═══════════════════════════════════════════════════════════════ */
 
 export interface BottomNavItem {
@@ -62,6 +64,8 @@ export interface MziziBottomNavProps {
   middle?: React.ReactNode
   /** The width from which the menu is hidden, because a sidebar takes over. */
   hideFrom?: "sm" | "md" | "never"
+  /** Stands below the page, in the normal flow, in place of over it. No fade is drawn. */
+  inFlow?: boolean
   className?: string
 }
 
@@ -72,9 +76,17 @@ const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 const VARIANT = {
   docked:
-    "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]",
+    "h-20 justify-around border-t bg-card/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]",
+  floating: "h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg",
+}
+const OVER = {
+  docked: "fixed inset-x-0 bottom-0",
+  floating: "fixed inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto",
+}
+const IN_FLOW = {
+  docked: "relative w-full shrink-0",
   floating:
-    "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg",
+    "relative mx-auto mt-[9px] mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)] w-[calc(100%-2.125rem)] shrink-0",
 }
 
 export function MziziBottomNav({
@@ -85,6 +97,7 @@ export function MziziBottomNav({
   showLabels = true,
   middle,
   hideFrom = "md",
+  inFlow = false,
   className,
 }: MziziBottomNavProps) {
   const pathname = usePathname()
@@ -167,8 +180,9 @@ export function MziziBottomNav({
       data-variant={variant}
       aria-label={label}
       className={cn(
-        "fixed z-50 flex items-center border-border",
+        "z-50 flex items-center border-border",
         VARIANT[variant],
+        (inFlow ? IN_FLOW : OVER)[variant],
         HIDE[hideFrom],
         className
       )}
@@ -189,7 +203,7 @@ export function MziziBottomNav({
       )}
     </nav>
   )
-  if (!floating) return bar
+  if (!floating || inFlow) return bar
   return (
     <>
       <div

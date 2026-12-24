@@ -10,6 +10,24 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.61.0] - 2026-12-24
+
+Releases the changes merged since 4.60.0 as the next minor (nyuchi/.github#80). The phone menu can stand below the page, and a long name keeps its pencil.
+
+### Added — a phone menu below the page (2026-12-24, #866)
+
+Refs #866. `mzizi-bottom-nav` takes `inFlow`. It then stands where it is placed, with the same look and no fade, in place of over the page. The Bundu Family chat needs it, because it fills the screen and has its own field at the foot. Without `inFlow` nothing changes.
+
+### Fixed — the first opening of the menu, long names, the app list and a slow photo (2026-12-24, #866)
+
+Refs #866. Found in the review of `@bundu/identity`, and in News, Events and Weather.
+
+- **`mzizi-sidebar`:** an app that loads it when the menu is first opened sees it open; it closed itself on its first render. The line under its header no longer sticks out past the panel; `sidebar`'s own separator had the fault.
+- **`mzizi-header`:** on a phone under 360 px the mark stands alone, where the name was cut to a few letters. Screen readers still hear the name.
+- **`mzizi-profile-card`:** on a phone, the pencil beside a long name was cut off by the card's edge. The name now wraps and leaves room for it.
+- **`AppList`:** an app with the tone `gold`, `terracotta`, `sodalite` or `copper` fell back to the product's own colour. It gets its own.
+- **`WelcomeStep`:** Continue waits until a chosen photo has opened, so one that cannot be opened is never sent.
+
 ## [4.60.0] - 2026-12-24
 
 Releases the changes merged since 4.59.0 as the next minor (nyuchi/.github#80). Mukoko Events can draw all its icons from Mzizi.
