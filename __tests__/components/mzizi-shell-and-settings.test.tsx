@@ -3,7 +3,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/events/42" }));
+let path = "/events/42";
+vi.mock("next/navigation", () => ({ usePathname: () => path }));
 
 import {
   SettingsRow,
@@ -167,6 +168,39 @@ describe("DashboardLayout", () => {
     expect(box.querySelector("main")!.contains(target)).toBe(true);
     expect(target.className).toContain("6.5625rem");
     expect(box.textContent).not.toContain("v4.0.1");
+  });
+});
+
+describe("brand and sidebar", () => {
+  const sections = [
+    { label: "Main", items: [{ label: "Today", href: "/today", icon: House }] },
+  ];
+  const layout = (extra = {}) => (
+    <DashboardLayout appName="News" sidebarSections={sections} {...extra}>
+      Hello
+    </DashboardLayout>
+  );
+  const drawer = () => document.querySelector('[data-mobile="true"]');
+
+  it("draws the brand's own mark in the header and the sidebar", () => {
+    const { box } = render(layout({ brand: "mukoko" }));
+    for (const slot of ["mzizi-header-logo", "mzizi-sidebar-logo"]) {
+      const src = box
+        .querySelector(`[data-slot="${slot}"] img`)!
+        .getAttribute("src");
+      expect(src).toContain("mukoko-icon");
+    }
+  });
+
+  it("slides over the page when asked, and closes on moving to another page", () => {
+    path = "/events";
+    const { box, rerender } = render(layout({ sidebar: "over" }));
+    expect(drawer()).toBeNull();
+    press(box.querySelector('[data-slot="sidebar-trigger"]')!);
+    expect(drawer()!.textContent).toContain("Today");
+    path = "/today";
+    rerender(layout({ sidebar: "over", version: "2" }));
+    expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
   });
 });
 

@@ -6,6 +6,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import type { BrandName } from "@/components/ui/app-brand-mark"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { MziziSidebar, type SidebarSection } from "@/components/ui/mzizi-sidebar"
 import { MziziHeader, type HeaderIcons, type NavItem } from "@/components/ui/mzizi-header"
@@ -31,9 +32,13 @@ import {
 
 interface DashboardLayoutProps {
   appName?: string
-  /** The product's mark, 28px square. */
+  /** Whose mark is drawn beside the name: Mukoko's apps pass "mukoko", and each other brand its own. */
+  brand?: BrandName
+  /** A mark of the product's own, 28px square, in place of the brand's. */
   logo?: React.ReactNode
   sidebarSections: SidebarSection[]
+  /** "over" slides the sidebar over the page at every size, for a page that needs its full width. */
+  sidebar?: "beside" | "over"
   navItems?: NavItem[]
   /** The header's icon group: search, the product's own action, profile. */
   icons?: HeaderIcons
@@ -47,8 +52,10 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({
   appName,
+  brand,
   logo,
   sidebarSections,
+  sidebar = "beside",
   navItems,
   icons,
   headerActions,
@@ -70,11 +77,12 @@ export function DashboardLayout({
 
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider overlay={sidebar === "over"}>
         {/* L5: RESILIENCE — Guard against undefined sidebarSections */}
         <MziziSidebar
           sections={sidebarSections ?? []}
           appName={appName}
+          brand={brand}
           logo={logo}
           version={version}
           mineralStrip={false}
@@ -84,9 +92,9 @@ export function DashboardLayout({
           {/* One name on the screen: the sidebar carries it from the md breakpoint. */}
           <MziziHeader
             appName={appName}
+            brand={brand}
             logo={logo}
-            brand="phone"
-            sidebarTrigger="always"
+            showBrand={sidebar === "over" ? "always" : "phone"}
             mineralStrip
             navItems={navItems}
             icons={icons}

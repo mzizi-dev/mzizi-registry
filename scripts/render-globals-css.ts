@@ -1510,6 +1510,11 @@ export const BRANDS: ReadonlyArray<readonly [string, string, string]> = [
     ecosystemMineral("circles"),
     "/v1/brand ecosystem[name=circles].mineral, Mukoko Circles; accent from ecosystem[name=circles].accent (owner decision, 2026-10-06)",
   ],
+  [
+    "bundu-family",
+    ecosystemMineral("bundu-family"),
+    "/v1/brand ecosystem[name=bundu-family].mineral, a heritage tone (owner decision, 2026-12-24)",
+  ],
 ];
 
 /** A brand's accent family (`--brand-accent`), when its canon row names one. */

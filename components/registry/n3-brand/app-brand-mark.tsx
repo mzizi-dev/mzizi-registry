@@ -3,14 +3,16 @@
  * when asked. The images are the official bundu-ecosystem-icons pair
  * (./assets/nyuchi-mark-{light,dark}.png, ./assets/mukoko-icon-{light,dark}.png;
  * Kweli, which has no bundu-ecosystem-icons pair, uses its own shipped mark,
- * ./assets/kweli-mark-{light,dark}.png, mono in malachite),
+ * ./assets/kweli-mark-{light,dark}.png, mono in malachite;
+ * the Bundu Foundation its round mark, ./assets/bundu-icon-{light,dark}.png;
+ * Bundu Family its wild dog, ./assets/bundu-family-icon-{light,dark}.png, in baobab),
  * scaled to 128px and never redrawn: both marks are in
  * the page and CSS shows the one that fits the theme (`[data-theme="dark"]`,
  * `.dark`, or the system setting), so it needs no script.
  *
  * The wordmark is the brand name with an initial capital in the serif face
- * (Nyuchi, Mukoko, Kweli: the owner's ruling of 2026-11-23), with an optional
- * muted suffix ("console"). The mark alone carries the brand's name
+ * (Nyuchi, Mukoko, Kweli, Bundu Foundation, Bundu Family: the owner's ruling of 2026-11-23), with an
+ * optional muted suffix ("console"). The mark alone carries the brand's name
  * as its alt text unless `decorative` or with the wordmark. `tagline` sets a
  * muted line under the wordmark for a mini-app lockup (Kweli: "Mukoko · Africa").
  *
@@ -20,6 +22,10 @@
  *
  * Implements contract `app/brand-mark` beside `app-brand-mark.astro`.
  */
+import bunduDark from "./assets/bundu-icon-dark.png"
+import bunduLight from "./assets/bundu-icon-light.png"
+import bunduFamilyDark from "./assets/bundu-family-icon-dark.png"
+import bunduFamilyLight from "./assets/bundu-family-icon-light.png"
 import mukokoDark from "./assets/mukoko-icon-dark.png"
 import mukokoLight from "./assets/mukoko-icon-light.png"
 import kweliDark from "./assets/kweli-mark-dark.png"
@@ -33,6 +39,16 @@ const MARKS = {
   nyuchi: { name: "Nyuchi", light: nyuchiLight as ImageImport, dark: nyuchiDark as ImageImport },
   mukoko: { name: "Mukoko", light: mukokoLight as ImageImport, dark: mukokoDark as ImageImport },
   kweli: { name: "Kweli", light: kweliLight as ImageImport, dark: kweliDark as ImageImport },
+  bundu: {
+    name: "Bundu Foundation",
+    light: bunduLight as ImageImport,
+    dark: bunduDark as ImageImport,
+  },
+  "bundu-family": {
+    name: "Bundu Family",
+    light: bunduFamilyLight as ImageImport,
+    dark: bunduFamilyDark as ImageImport,
+  },
 } as const
 
 type BrandName = keyof typeof MARKS
@@ -77,31 +93,70 @@ const CSS = `
 
 const src = (m: ImageImport) => (typeof m === "string" ? m : m.src)
 
-function BrandMark({ brand = "nyuchi", size = 28, wordmark = false, suffix, tagline, decorative = false, loading = "lazy", className }: BrandMarkProps) {
+function BrandMark({
+  brand = "nyuchi",
+  size = 28,
+  wordmark = false,
+  suffix,
+  tagline,
+  decorative = false,
+  loading = "lazy",
+  className,
+}: BrandMarkProps) {
   // An unknown brand (from untyped data, or one whose icon pair has not shipped) is an error
   // that names it, never another brand's mark in its place.
   if (!Object.prototype.hasOwnProperty.call(MARKS, brand))
-    throw new Error(`BrandMark: unknown brand ${JSON.stringify(brand)}; expected one of ${Object.keys(MARKS).map((b) => JSON.stringify(b)).join(", ")}`)
+    throw new Error(
+      `BrandMark: unknown brand ${JSON.stringify(brand)}; expected one of ${Object.keys(MARKS)
+        .map((b) => JSON.stringify(b))
+        .join(", ")}`
+    )
   const mark = MARKS[brand]
   const alt = decorative || wordmark ? "" : mark.name
   const word = (
-    <span data-slot="brand-wordmark" className="truncate font-serif text-body font-semibold tracking-tight">
+    <span
+      data-slot="brand-wordmark"
+      className="truncate font-serif text-body font-semibold tracking-tight"
+    >
       {mark.name}
       {suffix && <span className="font-normal text-muted-foreground">{` ${suffix}`}</span>}
     </span>
   )
   return (
-    <span className={["inline-flex min-w-0 items-center gap-2", className].filter(Boolean).join(" ")} data-slot="brand-mark" data-brand={brand}>
+    <span
+      className={["inline-flex min-w-0 items-center gap-2", className].filter(Boolean).join(" ")}
+      data-slot="brand-mark"
+      data-brand={brand}
+    >
       <style href="mzizi-app-brand-mark" precedence="default">
         {CSS}
       </style>
-      <img src={src(mark.light)} alt={alt} width={size} height={size} loading={loading} decoding="async" className="brand-mark-light block shrink-0" />
-      <img src={src(mark.dark)} alt={alt} width={size} height={size} loading={loading} decoding="async" className="brand-mark-dark hidden shrink-0" />
+      <img
+        src={src(mark.light)}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding="async"
+        className="brand-mark-light block shrink-0"
+      />
+      <img
+        src={src(mark.dark)}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding="async"
+        className="brand-mark-dark hidden shrink-0"
+      />
       {wordmark && !tagline && word}
       {wordmark && tagline && (
         <span data-slot="brand-lockup" className="flex min-w-0 flex-col gap-2 leading-none">
           {word}
-          <span data-slot="brand-tagline" className="truncate text-caption tracking-wide text-muted-foreground">
+          <span
+            data-slot="brand-tagline"
+            className="truncate text-caption tracking-wide text-muted-foreground"
+          >
             {tagline}
           </span>
         </span>

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { usePathname } from "next/navigation"
 
-import { NyuchiLogo } from "@/components/brand/nyuchi-logo"
+import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
@@ -82,7 +82,9 @@ export interface PillAction {
 export interface MziziHeaderProps {
   /** The product's name, in the serif beside the mark. */
   appName?: string
-  /** The product's mark, 28px square. The Nyuchi bee when left out. */
+  /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
+  brand?: BrandName
+  /** A mark of the product's own, 28px square, in place of the brand's. */
   logo?: React.ReactNode
   /** Where the mark and name lead. */
   homeHref?: string
@@ -100,10 +102,10 @@ export interface MziziHeaderProps {
   actions?: React.ReactNode
   /** The light and dark button. Drawn when there is no icon group, unless set. */
   themeToggle?: boolean
-  /** When to draw the sidebar's button. Anything but "never" needs a SidebarProvider around the header. */
+  /** When to draw the sidebar's button. Every product has a sidebar; "never" is for a page outside the app, and only it works without a SidebarProvider. */
   sidebarTrigger?: "phone" | "always" | "never"
-  /** Where to draw the mark and name: "phone" when a sidebar carries them from the md breakpoint. */
-  brand?: "always" | "phone"
+  /** Where the mark and name show: "phone" when a sidebar carries them from the md breakpoint. */
+  showBrand?: "always" | "phone"
   /** Draw the seven-mineral strip down the left edge. Leave off where the page draws it already. */
   mineralStrip?: boolean
   /** Whether the page has scrolled under the header. The header watches the window when left out. */
@@ -195,8 +197,9 @@ export function MziziHeader({
   pillActions = [],
   actions,
   themeToggle,
-  sidebarTrigger = "phone",
-  brand = "always",
+  sidebarTrigger = "always",
+  brand = "nyuchi",
+  showBrand = "always",
   mineralStrip = false,
   scrolled: scrolledProp,
   scrollTitle,
@@ -265,12 +268,12 @@ export function MziziHeader({
               href={homeHref}
               className={cn(
                 "flex min-h-[45px] min-w-0 items-center gap-2 rounded-full",
-                brand === "phone" && "md:hidden",
+                showBrand === "phone" && "md:hidden",
                 FOCUS
               )}
             >
               <span data-slot="mzizi-header-logo" className="flex shrink-0 items-center">
-                {logo ?? <NyuchiLogo size={28} />}
+                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
               </span>
               {name && (
                 <span className="line-clamp-2 min-w-0 font-serif text-base leading-tight font-semibold text-foreground md:line-clamp-1 md:text-xl">

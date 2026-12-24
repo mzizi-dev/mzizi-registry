@@ -7582,6 +7582,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "brand",
+      "type": "BrandName",
+      "required": false
+    },
+    {
       "name": "logo",
       "type": "React.ReactNode",
       "required": false
@@ -7590,6 +7595,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "sidebarSections",
       "type": "SidebarSection[]",
       "required": true
+    },
+    {
+      "name": "sidebar",
+      "type": "\"beside\" | \"over\"",
+      "required": false
     },
     {
       "name": "navItems",
@@ -8440,6 +8450,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "brand",
+      "type": "BrandName",
+      "required": false
+    },
+    {
       "name": "logo",
       "type": "React.ReactNode",
       "required": false
@@ -8490,7 +8505,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "brand",
+      "name": "showBrand",
       "type": "\"always\" | \"phone\"",
       "required": false
     },
@@ -10713,6 +10728,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "appName",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "brand",
+      "type": "BrandName",
       "required": false
     },
     {

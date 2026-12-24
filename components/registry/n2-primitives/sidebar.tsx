@@ -52,6 +52,7 @@ function SidebarProvider({
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
+  overlay = false,
   className,
   style,
   children,
@@ -60,8 +61,10 @@ function SidebarProvider({
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  /** Slide over the page at every size, as on a phone, for a page that needs its full width. */
+  overlay?: boolean
 }) {
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile() || overlay
   const [openMobile, setOpenMobile] = React.useState(false)
 
   // This is the internal state of the sidebar.

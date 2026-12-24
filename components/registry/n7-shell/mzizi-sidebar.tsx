@@ -9,8 +9,8 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { NyuchiLogo } from "@/components/brand/nyuchi-logo"
-import { MineralStrip } from "@/components/brand/mineral-strip"
+import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
+import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
   Sidebar,
@@ -29,6 +29,7 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
   SidebarSeparator,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -62,13 +63,15 @@ export interface SidebarSection {
 interface MziziSidebarProps {
   sections: SidebarSection[]
   appName?: string
-  /** The product's mark, 28px square. The Nyuchi bee when left out. */
+  /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
+  brand?: BrandName
+  /** A mark of the product's own, 28px square, in place of the brand's. */
   logo?: React.ReactNode
   header?: React.ReactNode
   footer?: React.ReactNode
   /** The product's version, at the foot. */
   version?: string
-  /** The mineral strip across the top. Leave off where the page draws it down its left edge. */
+  /** The mineral strip down the left edge. Leave off where the page draws it. Over the page it is always drawn. */
   mineralStrip?: boolean
   collapsible?: "offcanvas" | "icon" | "none"
   variant?: "sidebar" | "floating" | "inset"
@@ -78,16 +81,21 @@ interface MziziSidebarProps {
 export function MziziSidebar({
   sections,
   appName,
+  brand = "nyuchi",
   logo,
   header,
   footer,
   version,
-  mineralStrip = true,
+  mineralStrip = false,
   collapsible = "icon",
   variant = "sidebar",
   className,
 }: MziziSidebarProps) {
   const pathname = usePathname()
+  const { isMobile, setOpenMobile } = useSidebar()
+
+  // Over the page, choosing a place closes it: the page behind is the one just asked for.
+  React.useEffect(() => setOpenMobile(false), [pathname, setOpenMobile])
 
   // ── L4: HARNESS — Connect to observability + motion + a11y ──
   const { motion, LiveRegion } = useMziziHarness("sidebar")
@@ -120,14 +128,11 @@ export function MziziSidebar({
       {/* L3: A11y — LiveRegion for dynamic announcements */}
       {LiveRegion}
 
-      {/* L1: TOKENS — Mineral accent strip using brand colors */}
-      {mineralStrip && (
-        <div className="flex h-1 w-full">
-          <MineralStrip className="h-1 w-full flex-row rounded-none" />
-        </div>
-      )}
+      {/* Over the page the sidebar covers the page's strip, so it draws its own at the same edge. */}
+      {(mineralStrip || isMobile) && <MineralStrip />}
 
-      <SidebarHeader>
+      {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
+      <SidebarHeader className="pl-[15px] group-data-[collapsible=icon]:pl-2">
         {header ?? (
           <a
             href="/"
@@ -143,7 +148,9 @@ export function MziziSidebar({
             )}
             aria-label={appName ? `${appName} home` : "Home"}
           >
-            <span className="flex shrink-0 items-center">{logo ?? <NyuchiLogo size={28} />}</span>
+            <span data-slot="mzizi-sidebar-logo" className="flex shrink-0 items-center">
+              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!appName} />}
+            </span>
             {appName && (
               <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">
                 {appName}
@@ -155,7 +162,8 @@ export function MziziSidebar({
 
       <SidebarSeparator />
 
-      <SidebarContent>
+      {/* spacing-floor: exception the collapsed rail centres its icons, so it takes no edge padding. */}
+      <SidebarContent className="pl-[6px] group-data-[collapsible=icon]:pl-0">
         {/* L5: RESILIENCE — Guard against empty/undefined sections */}
         {(sections ?? []).map((section, sectionIdx) => (
           <SidebarGroup key={section.label ?? sectionIdx}>

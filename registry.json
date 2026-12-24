@@ -12439,7 +12439,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
         "https://api.mzizi.dev/v1/ui/sidebar",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/tooltip"
+        "https://api.mzizi.dev/v1/ui/tooltip",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark"
       ],
       "title": "Mzizi Dashboard Layout",
       "type": "registry:ui"
@@ -13695,7 +13696,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/sidebar",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/site-mineral-strip"
+        "https://api.mzizi.dev/v1/ui/site-mineral-strip",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -16189,7 +16191,9 @@
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/tooltip",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-brand-mark",
+        "https://api.mzizi.dev/v1/ui/site-mineral-strip"
       ],
       "title": "Mzizi Sidebar",
       "type": "registry:ui"

@@ -11,7 +11,7 @@ type Component = Parameters<AstroContainer["renderToString"]>[0]
 const BrandMark = Object.values(mods)[0]?.default as Component
 
 describe("BrandMark (Astro)", () => {
-  it.each(["bundu", "Nyuchi", "", "toString", "constructor", "__proto__"])(
+  it.each(["shamwari", "Nyuchi", "", "toString", "constructor", "__proto__"])(
     "an unknown brand %j is an error that names it and the brands that ship",
     async (brand) => {
       const container = await AstroContainer.create()

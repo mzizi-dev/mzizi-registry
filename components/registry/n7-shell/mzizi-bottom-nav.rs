@@ -30,8 +30,7 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
     pathname == item.href || pathname.starts_with(&format!("{}/", item.href))
 }
 
-const FAB: &str =
-    "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full \
+const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full \
      bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
      transition-transform active:scale-95 outline-none focus-visible:outline-2 \
@@ -42,8 +41,7 @@ const NAV: &str = "fixed z-50 flex items-center border-border md:hidden";
 const DOCKED: &str = "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl \
      pb-[env(safe-area-inset-bottom)]";
 
-const FLOATING: &str =
-    "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto \
+const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto \
      h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg";
 
 /// Behind the floating bar the page fades out, so rows never show through or past it.

@@ -1803,6 +1803,13 @@
   --brand-accent: var(--mineral-terracotta-aa);
 }
 
+/* bundu-family — baobab.
+ * /v1/brand ecosystem[name=bundu-family].mineral, a heritage tone (owner decision, 2026-12-24) */
+[data-brand="bundu-family"] {
+  --primary: var(--heritage-baobab-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
 /* ════════════════════════════════════════════════════════════════════════════
  * LOCAL OVERRIDES — the only block a consuming repo edits.
  *

@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest"
 import { BrandMark, type BrandName } from "@/components/registry/n3-brand/app-brand-mark"
 
 describe("BrandMark (React)", () => {
-  it.each(["bundu", "Nyuchi", "", "toString", "constructor", "__proto__"])(
+  it.each(["shamwari", "Nyuchi", "", "toString", "constructor", "__proto__"])(
     "an unknown brand %j is an error that names it and the brands that ship",
     (brand) => {
       expect(() => renderToStaticMarkup(<BrandMark brand={brand as BrandName} />)).toThrow(

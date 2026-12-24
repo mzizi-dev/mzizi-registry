@@ -14,11 +14,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Refs #866, #487.
 
+- **The main icon follows the brand:** `brand="nyuchi" | "mukoko" | "kweli" | "bundu" | "bundu-family"` on the header, sidebar and dashboard layout draws that brand's official mark, light or dark, through `app-brand-mark`, which gains the Bundu Foundation's round mark and Bundu Family's wild dog. `logo` still replaces it with a product's own.
 - **`mzizi-header`:** draws the product's mark and name, the mineral strip (`mineralStrip`) and the sidebar button, with the sections in the middle and the one shown marked (`activeHref`). The icon group is now fixed: `icons={{ search, action, profile }}` always draws search, the product's own action, then profile, and `profile.unread` puts a mark on the profile button and reads it out. `pillActions` still works and is deprecated.
 - **What an app will notice:** mzizi.dev's own four links no longer appear when `navItems` is left out. Pass the product's sections.
 - **`mzizi-bottom-nav`:** floats by default, solid, over a fade that hides the page behind it. `variant="docked"` keeps the bar against the edge. New: `middle`, `showLabels`, `hideFrom`, `label`, and `BOTTOM_NAV_CLEARANCE` to keep the last row clear. The current item carries `aria-current="page"`. The Rust build matches.
-- **`mzizi-sidebar`:** shows the product's name and `logo`, and `version` only when given (it printed `v4.0.1` in every product).
+- **`mzizi-sidebar`:** shows the product's name and `logo`, and `version` only when given (it printed `v4.0.1` in every product). Every product has one: the header's button is always drawn (`sidebarTrigger`). On a phone it slides over the page and closes when the person moves to another page; `sidebar="over"` on the layout, or `SidebarProvider overlay`, does the same at every size.
 - **`mzizi-dashboard-layout`:** takes `logo`, `icons` and `version`, has one main landmark, brings its own `TooltipProvider`, and keeps the last row clear of the menu.
+
+### Added — Bundu Family, in baobab (2026-12-24, #866)
+
+`bundu-family` is a brand of its own in `/v1/brand` and in the stylesheet: `data-brand="bundu-family"` makes baobab, from the heritage palette, the primary. The mark is baobab itself (`#4E342E` on light, `#A1887F` on dark); buttons and text use its readable tone, `#4E342E` on light and `#D9CFCC` on dark. It is the second brand after `mzizi` to wear a heritage tone. The brand is version 4.2.0.
 
 ### Added — setting rows in `settings-layout` (2026-12-24, #866)
 

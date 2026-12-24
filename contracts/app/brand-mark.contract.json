@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/brand-mark",
   "title": "BrandMark",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "node": 3,
   "kind": "primitive",
-  "summary": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, or, for a brand with no pair, its own shipped mark, never redrawn), with its serif wordmark in an initial capital (Nyuchi, Mukoko, Kweli) and an optional tagline when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme.",
+  "summary": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, or, for a brand with no pair, its own shipped mark, never redrawn), with its serif wordmark in an initial capital (Nyuchi, Mukoko, Kweli, Bundu Foundation, Bundu Family) and an optional tagline when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme.",
   "implementations": {
     "astro": {
       "registry": "app-brand-mark",
@@ -26,7 +26,7 @@
       "type": "BrandName",
       "required": false,
       "default": "nyuchi",
-      "values": ["nyuchi", "mukoko", "kweli"],
+      "values": ["nyuchi", "mukoko", "kweli", "bundu", "bundu-family"],
       "description": "Which brand. The set grows by adding the brand's mark pair (128px PNG, light and dark surface)."
     },
     {
@@ -79,7 +79,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "The marks are the registry's canonical pair, never redrawn: the bundu-ecosystem-icons pair for nyuchi and mukoko, and Kweli's own shipped mark (a shield with a tick, mono in malachite) for kweli.",
+    "The marks are the registry's canonical pair, never redrawn: the bundu-ecosystem-icons pair for nyuchi and mukoko, and Kweli's own shipped mark (a shield with a tick, mono in malachite) for kweli, the round mark for bundu (the Bundu Foundation), and the wild dog in baobab for bundu-family.",
     "Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script.",
     "The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\".",
     "A brand outside `values` (from untyped data, or one whose icon pair has not shipped) is an error at render that names it and the brands that ship; no other brand's mark is shown in its place.",
