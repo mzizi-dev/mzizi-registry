@@ -1514,6 +1514,21 @@ export const semanticIcons = {
   settings: SettingsGlyph,
   profile: UserGlyph,
   favorite: StarGlyph,
+
+  // Economy: the topics of a national economy dashboard
+  growth: TrendingUpGlyph,
+  money: BanknoteGlyph,
+  markets: CandlestickGlyph,
+  trade: ArrowsLeftRightGlyph,
+  mining: PickaxeGlyph,
+  minerals: GemGlyph,
+  farming: WheatGlyph,
+  tobacco: LeafGlyph,
+  fuel: FuelGlyph,
+  power: ZapGlyph,
+  water: WavesGlyph,
+  costOfLiving: BasketGlyph,
+  government: LandmarkGlyph,
 } as const
 
 export type SemanticIconName = keyof typeof semanticIcons

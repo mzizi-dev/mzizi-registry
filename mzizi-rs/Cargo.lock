@@ -1005,6 +1005,13 @@ name = "mzizi-assurance"
 version = "0.15.0"
 
 [[package]]
+name = "mzizi-beta"
+version = "0.15.0"
+dependencies = [
+ "mzizi-roots",
+]
+
+[[package]]
 name = "mzizi-brand"
 version = "0.15.0"
 dependencies = [

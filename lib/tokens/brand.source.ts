@@ -167,12 +167,12 @@ export const semanticColors: BrandColorToken[] = [
   {
     name: "brand-accent",
     usage:
-      "Per-app/per-context saturated brand mineral for accent fills and CTAs. Defaults to tanzanite — the Mukoko/Nyuchi brand mineral. Swappable per app or per-event/category (Mukoko Events). Distinct from the semantic --accent (a pale container for hover/selected states).",
+      "The one saturated brand fill per product, for accent fills and CTAs, with --brand-accent-foreground on it. The registry default is gold; each product sets it to its own ecosystem mineral (see `ecosystem`: tanzanite for Mukoko, gold for Nyuchi, sodalite for Shamwari, copper for Bundu). Distinct from the semantic --accent (a pale fill for hover/selected states).",
     colorType: "semantic",
-    darkValue: "#B388FF",
-    lightValue: "#4B0082",
-    hcDarkValue: "#D0A8FF",
-    hcLightValue: "#2E004D",
+    darkValue: "#FFD740",
+    lightValue: "#7A5C00",
+    hcDarkValue: null,
+    hcLightValue: null,
   },
   {
     name: "destructive-container",
@@ -231,21 +231,21 @@ export const semanticColors: BrandColorToken[] = [
   {
     name: "primary",
     usage:
-      "Primary brand action color — tanzanite (the Mukoko/Nyuchi brand mineral). Maps to --color-tanzanite. Cobalt is the exceptional mineral for links/info only (see the info token) — do not use it as --primary.",
+      "Ink: near-black in light, near-white in dark. The default button, checked controls and active states use it, so the UI is ink-first and colour is kept for meaning. A product's saturated colour is --brand-accent, not --primary. Cobalt is for links and info only (see the info token).",
     colorType: "semantic",
-    darkValue: "#B388FF",
-    lightValue: "#4B0082",
-    hcDarkValue: "#D0A8FF",
-    hcLightValue: "#2E004D",
+    darkValue: "#F5F5F4",
+    lightValue: "#141413",
+    hcDarkValue: "#FFFFFF",
+    hcLightValue: "#000000",
   },
   {
     name: "ring",
-    usage: "Focus ring color — cobalt. 2px width, 2px offset (see brand_meta.accessibility).",
+    usage: "Focus ring colour — ink, so it contrasts with every surface. On focus-visible the element's border turns --ring and a 3px --ring halo at 50% appears (see brand_meta.accessibility).",
     colorType: "semantic",
-    darkValue: "#00B0FF",
-    lightValue: "#0047AB",
-    hcDarkValue: "#66CCFF",
-    hcLightValue: "#003380",
+    darkValue: "#F5F5F4",
+    lightValue: "#141413",
+    hcDarkValue: "#FFFFFF",
+    hcLightValue: "#000000",
   },
   {
     name: "success",
@@ -1116,9 +1116,9 @@ export function resolveEcosystemName(name: string): string {
 
 /** Brand identity, philosophy, voice, accessibility posture and component specs. */
 export const brandMeta: BrandMeta = {
-  version: "4.0.31",
+  version: "4.1.0",
   name: "The Mzizi Brand System",
-  lastUpdated: "2026-07-13",
+  lastUpdated: "2026-12-17",
   homepage: "https://mzizi.dev/brand",
   radii: {
     xs: "5px",
@@ -1269,7 +1269,7 @@ export const brandMeta: BrandMeta = {
     standard:
       "APCA 3.0 AAA, with WCAG 2 minimums: body text 7:1, non-body text 4.5:1, UI parts 3:1",
     screenReaders: "Semantic HTML with ARIA attributes where needed",
-    focusIndicator: "2px ring with ring-offset-2, using --ring token",
+    focusIndicator: "On focus-visible the border turns --ring and a 3px --ring halo at 50% appears; --ring is ink",
     minTouchTarget: 45,
     defaultTouchTarget: 45,
     // The pointer-aware tier (owner, 2026-11-12; hit region lowered to 24 by the owner, 2026-11-19): on a desktop with a

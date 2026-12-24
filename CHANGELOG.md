@@ -10,6 +10,25 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-beta`: beta.mzizi.dev, a live test bed built in Rust (#804)
+
+A new unpublished crate, `mzizi-rs/crates/mzizi-beta`, writes beta.mzizi.dev with the Mzizi Roots element tree and components inside the Roots docs shell, with no framework and no client script. It shows the Roots components in their states, the identity (mark, wordmark, mineral strip, icons) and the tokens, and checks every build: the Bundu floor and contrast from `tokens.css`, the pill rule, the shell and identity on every page (a failing page fails the build), which Roots components still lack the Mzizi look in Rust, and the Roots tests and `mz floor`. It deploys as the static-assets Worker `mzizi-beta` through Workers Builds: `main` to beta.mzizi.dev, other branches to preview URLs.
+
+### Added — economy topics in `semanticIcons` (2026-12-14, #796)
+
+Thirteen semantic names for the topics of an economy page, so `<Icon name="mining" />` works and a later change of glyph happens here once (#797):
+
+- **Economy group:** `growth`, `money`, `markets`, `trade`, `mining`, `minerals`, `farming`, `tobacco`, `fuel`, `power`, `water`, `costOfLiving` and `government`.
+- **No new glyphs:** each name draws Mzizi's own icon from the set, so the group stays in one style. First user: the Zim Economy dashboard (economy.travel-info.co.zw).
+
+### Fixed — `/v1/brand` serves ink `primary` and `ring` and a gold default `brand-accent` (2026-12-24, #813)
+
+The brand canon (`lib/tokens/brand.source.ts`) still gave `primary` and `brand-accent` as tanzanite and `ring` as cobalt, while the stylesheet and the design system ship ink and gold. `/api/v1/brand` and the Mzizi MCP's `get_tokens` serve the canon, so agents were told the wrong primary colour. The three rows now carry the stylesheet's values (`primary` and `ring` `#141413` / `#F5F5F4`, high contrast `#000000` / `#FFFFFF`; `brand-accent` `#7A5C00` / `#FFD740`, no high-contrast value) and usage notes, `accessibility.focusIndicator` describes the ink ring the components draw, and the brand is version 4.1.0, updated 2026-12-17. No CSS changes: only the status rows of `semanticColors` feed the stylesheet. `accent`, `border` and `input` still differ from the stylesheet and are left for #484.
+
+### Fixed — React input, select and textarea radii match the registry spec (2026-12-24, #790)
+
+`inputClasses` and `selectClasses` were `rounded-lg` (14px) and `textareaClasses` was `rounded-lg` too, while `componentSpecs.input` is a pill (9999), the select trigger is `rounded-full` and the textarea is `radius-xl` (17px). The React primitives now match the Astro input and the registry sources. The `react-button` and `react-input` comments name the 45px touch floor, not a 48px minimum.
+
 ### Added — `mzizi-update-prompt` has a small badge, `size="compact"` (2026-12-22, #859)
 
 - One row: "Update available", the version, "Update" and "Later". The card stays the default, and a critical update always draws it.
