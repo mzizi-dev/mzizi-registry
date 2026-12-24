@@ -549,6 +549,19 @@ export function AppList({
 
 /* ── Welcome ───────────────────────────────────────────────── */
 
+/** A small square copy of a chosen picture, cut from its middle. Fails for a file the browser cannot draw. */
+async function pictureOf(file: File): Promise<string> {
+  const picture = await createImageBitmap(file)
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = 270
+  const side = Math.min(picture.width, picture.height)
+  const left = (picture.width - side) / 2
+  const top = (picture.height - side) / 2
+  canvas.getContext("2d")?.drawImage(picture, left, top, side, side, 0, 0, 270, 270)
+  picture.close()
+  return canvas.toDataURL()
+}
+
 /** One screen after the first sign-in: the name, and a picture if the person wants one. Never on a TV. */
 export function WelcomeStep({
   name = "",
@@ -580,9 +593,15 @@ export function WelcomeStep({
 
   React.useEffect(() => {
     if (!chosen) return
-    const url = URL.createObjectURL(chosen)
-    setPreview(url)
-    return () => URL.revokeObjectURL(url)
+    let stale = false
+    // Only the picture's pixels are drawn, never the file itself.
+    pictureOf(chosen).then(
+      (picture) => !stale && setPreview(picture),
+      () => !stale && setPreview(undefined)
+    )
+    return () => {
+      stale = true
+    }
   }, [chosen])
 
   return (
