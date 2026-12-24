@@ -1,0 +1,198 @@
+---
+/**
+ * MziziHeader (Astro) — the one header every product opens with, left to
+ * right: the strip down the left edge (`strip`), the button that opens or
+ * collapses the sidebar, the mark and the name in the serif, the product's
+ * own sections, and the icon group: a capsule that always holds search, the
+ * product's own action and profile, in that order. Notifications and the app
+ * switcher live in the profile, so its button carries the unread mark.
+ *
+ * Put it in AppShell's `header` slot: below 64rem its button opens the
+ * shell's drawer (Popover API), and from 64rem up it is the shell's collapse
+ * checkbox. On a page with no AppShell pass `sidebar={false}`.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-shell.css`, which
+ * an app loads once. It works with no script; one small script marks the
+ * header once the page has scrolled under it.
+ */
+import BrandMark from "./app-brand-mark.astro";
+import Icon from "./site-icon.astro";
+import MineralStrip from "./site-mineral-strip.astro";
+import { currentHref } from "./app-nav";
+import type { ComponentProps } from "astro/types";
+import type { IconName } from "./site-icons";
+
+type Brand = ComponentProps<typeof BrandMark>["brand"];
+
+export interface HeaderSection {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+/** Where one of the icon group's buttons leads: a page, or a popover on this one. */
+export interface HeaderAction {
+  href?: string;
+  /** The id of a popover it opens, for a button with no `href`. */
+  popovertarget?: string;
+  /** Its accessible name. "Search" and "Profile" when left out. */
+  label?: string;
+  /** Marks the button for the page being shown. */
+  active?: boolean;
+}
+export interface HeaderIcons {
+  search: HeaderAction;
+  /** The product's own action: create, share, or what it is there for. */
+  action: HeaderAction & { icon: IconName; label: string };
+  /** The person's profile, or sign-in. */
+  profile: HeaderAction & {
+    /** Their picture, in place of the icon. */
+    avatarUrl?: string;
+    /** Draws the unread mark, and is read out with the button's name. */
+    unread?: number;
+  };
+}
+interface Props {
+  /** The product's name, in the serif beside the mark. */
+  appName?: string;
+  /** The word beside the mark, where the mark already says the rest. `appName` stays the home link's name. */
+  shortName?: string;
+  /** Whose mark is drawn. */
+  brand?: Brand;
+  /** Where the mark and name lead. */
+  homeHref?: string;
+  /** Where the mark and name show: "phone" when the sidebar carries them from 64rem. With no sidebar they always show. */
+  showBrand?: "always" | "phone";
+  /** The product's sections, from 48rem. */
+  sections?: HeaderSection[];
+  /** The sections' accessible name. */
+  sectionsLabel?: string;
+  /** The section shown, by its href. Read from the page's address when left out. */
+  current?: string;
+  /** The icon group: search, the product's own action, profile. */
+  icons?: HeaderIcons;
+  /** Draw the strip down the page's left edge. */
+  strip?: boolean;
+  /** Draw the button that opens and collapses AppShell's sidebar. */
+  sidebar?: boolean;
+  /** AppShell's `id`. */
+  shellId?: string;
+  /** AppShell's `navLabel`: the noun in the button's name. */
+  navLabel?: string;
+  /** Render with the sidebar collapsed (from the app's preference cookie). */
+  collapsed?: boolean;
+}
+const {
+  appName,
+  shortName,
+  brand,
+  homeHref = "/",
+  showBrand = "phone",
+  sections = [],
+  sectionsLabel = "Sections",
+  current: currentProp,
+  icons,
+  strip = true,
+  sidebar = true,
+  shellId = "app",
+  navLabel = "Navigation",
+  collapsed = false,
+} = Astro.props;
+const noun = navLabel.toLowerCase();
+const name = shortName || appName;
+const own = sections.filter((s) => !s.external);
+const current = currentProp ?? currentHref(Astro.url.pathname, [{ items: own }]);
+const group = icons
+  ? [
+      { ...icons.search, icon: "search" as IconName, label: icons.search.label ?? "Search", avatarUrl: undefined, unread: 0 },
+      { ...icons.action, avatarUrl: undefined, unread: 0 },
+      { ...icons.profile, icon: "user" as IconName, label: icons.profile.label ?? "Profile", unread: icons.profile.unread ?? 0 },
+    ]
+  : [];
+---
+
+<header data-slot="mzizi-header" data-look="shell" data-show-brand={sidebar ? showBrand : "always"}>
+  <div data-slot="header-row">
+    <div data-slot="header-start">
+      {
+        sidebar && (
+          <Fragment>
+            <button type="button" popovertarget={`${shellId}-sidebar`} data-slot="header-menu" aria-label={`Open ${noun}`}>
+              <Icon name="panel-left" />
+            </button>
+            <input type="checkbox" id={`${shellId}-collapse`} data-shell-collapse data-slot="header-collapse" checked={collapsed} />
+            <label for={`${shellId}-collapse`} data-slot="header-collapse-label" title={`Collapse ${noun}`}>
+              <Icon name="panel-left" />
+              <span data-slot="header-hidden">Collapse {noun}</span>
+            </label>
+          </Fragment>
+        )
+      }
+      <a href={homeHref} data-slot="header-home" data-short={shortName ? "" : undefined} aria-label={name ? `${appName ?? name} home` : "Home"}>
+        <BrandMark brand={brand} loading="eager" decorative />
+        {name && <span data-slot="header-name">{name}</span>}
+      </a>
+    </div>
+    {
+      sections.length > 0 && (
+        <nav aria-label={sectionsLabel} data-slot="header-sections">
+          {sections.map((s) => (
+            <a
+              href={s.href}
+              target={s.external ? "_blank" : undefined}
+              rel={s.external ? "noopener noreferrer" : undefined}
+              aria-current={!s.external && s.href === current ? "page" : undefined}
+              data-slot="header-section"
+            >
+              {s.label}
+              {s.external && (
+                <Fragment>
+                  <Icon name="external" />
+                  <span data-slot="header-hidden">(opens in a new tab)</span>
+                </Fragment>
+              )}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    <div data-slot="header-end">
+      <slot name="actions" />
+      {
+        group.length > 0 && (
+          <div data-slot="header-icons">
+            {group.map((a) => {
+              const Tag = a.href ? "a" : "button";
+              return (
+                <Tag
+                  href={a.href}
+                  type={a.href ? undefined : "button"}
+                  popovertarget={a.href ? undefined : a.popovertarget}
+                  aria-label={a.unread ? `${a.label}, ${a.unread} unread` : a.label}
+                  title={a.label}
+                  aria-current={a.active ? "page" : undefined}
+                  data-slot="header-icon"
+                >
+                  {a.avatarUrl ? <img src={a.avatarUrl} alt="" data-slot="header-avatar" /> : <Icon name={a.icon} />}
+                  {a.unread > 0 && <span aria-hidden="true" data-slot="header-unread" />}
+                </Tag>
+              );
+            })}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+{/* Beside the header, not in it: a scrolled header blurs what is behind it, and would hold a fixed child. */}
+{strip && <MineralStrip />}
+
+<script>
+  function read(): void {
+    for (const h of document.querySelectorAll('[data-slot="mzizi-header"][data-look]')) {
+      h.toggleAttribute("data-scrolled", window.scrollY > 7);
+    }
+  }
+  read();
+  window.addEventListener("scroll", read, { passive: true });
+  document.addEventListener("astro:page-load", read);
+</script>

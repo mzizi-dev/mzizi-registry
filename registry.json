@@ -11616,7 +11616,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: a 70px pill 17px in from the sides and 21px off the bottom, with the page fading out behind it. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
-      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area).\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
+      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-bottom-nav.tsx",
@@ -11637,7 +11637,8 @@
           "A middle slot for the page's own controls",
           "hideFrom sets the width where a sidebar takes over",
           "BOTTOM_NAV_CLEARANCE keeps the last row clear",
-          "Clears the home indicator (safe area)"
+          "Clears the home indicator (safe area)",
+          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -13656,7 +13657,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The Bundu header every product opens with: the seven-mineral strip down the left edge, the button that opens the sidebar, the product's mark and name in the serif, its sections, and an icon group in the brand accent that always holds search, the product's own action and profile, in that order. 63px tall on a phone and 70px from the md breakpoint, plus the safe area. Notifications and the app switcher live in the profile, so its button carries the unread mark.",
-      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: Fixed icon group: search, the product's own action, profile, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
+      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: Fixed icon group: search, the product's own action, profile, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections, An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-header.tsx",
@@ -13677,7 +13678,8 @@
           "Mineral strip down the left edge (mineralStrip)",
           "Takes the page's surface once the page has scrolled",
           "Unread mark on the profile button",
-          "No built-in links: the product passes its own sections"
+          "No built-in links: the product passes its own sections",
+          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell"
         ],
         "hasDemo": true,
         "owner": "nyuchi",

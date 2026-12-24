@@ -1273,6 +1273,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "header",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
       "name": "overlay",
       "type": "ReactNode",
       "required": false

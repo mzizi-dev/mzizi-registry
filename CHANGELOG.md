@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the header and phone menu for Astro (2026-12-25, #866)
+
+Refs #866. A site with no React, such as the Nyuchi Console, can now have the same header and menus as the other products.
+
+- **`mzizi-header` and `mzizi-bottom-nav`** have an Astro build. They carry no class: `styles/pattern/mzizi-shell.css` draws them, and an app loads it once. They work with no script. Contracts `app/header` and `app/bottom-nav`.
+- **`app-shell`** takes a `header`. It then stands in place of the top bar, carries the menu button and the collapse toggle, and the sidebar takes the look that goes with it. A shell with no `header` looks the same as before. Contract `app/app-shell` 1.2.0.
+- **`app-shell`, collapsed:** its icons had no name for a screen reader, because their words were taken away. The words now leave the eye only.
+
 ## [4.62.0] - 2026-12-24
 
 Releases the changes merged since 4.61.0 as the next minor (nyuchi/.github#80). The phone menu shows five names in full on the smallest phones.

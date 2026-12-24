@@ -85,7 +85,7 @@ designed and waits for the Phase 0 gate (see
 [`docs/roots/RFC-roots.md`](docs/roots/RFC-roots.md) §2.2).
 
 `contracts/` holds a versioned, machine-readable contract for each `@bundu/ui` app
-component of the Mzizi Dashboard Standard: 35 in `contracts/app/`, in the format
+component of the Mzizi Dashboard Standard: 37 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`.
 [`contracts/README.md`](./contracts/README.md) has the coverage table; see
 [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts).

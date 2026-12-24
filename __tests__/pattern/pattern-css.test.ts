@@ -77,7 +77,10 @@ describe("tokens.css is values only", () => {
       }
       expect(sel, `unexpected rule ${sel}`).toMatch(/^@media \(/)
       const inner = rules(r.body)
-      expect(inner.map((x) => x.prelude), `inside ${sel}`).toEqual([":root"])
+      expect(
+        inner.map((x) => x.prelude),
+        `inside ${sel}`
+      ).toEqual([":root"])
     }
   })
 
@@ -102,7 +105,19 @@ function defined(css: string): Set<string> {
 
 describe("floor.css reads only tokens.css and sets no identity", () => {
   const TOKENS = defined(tokens)
-  const ALLOWED = new Set(["position", "min-height", "content", "top", "left", "width", "height", "transform", "outline", "outline-offset", "transition"])
+  const ALLOWED = new Set([
+    "position",
+    "min-height",
+    "content",
+    "top",
+    "left",
+    "width",
+    "height",
+    "transform",
+    "outline",
+    "outline-offset",
+    "transition",
+  ])
 
   test("only the minimums are declared", () => {
     const props = new Set<string>()
@@ -186,6 +201,60 @@ describe.each([
   })
 })
 
+describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () => {
+  const css = read("mzizi-shell.css")
+  const emitted = ["n7-shell/mzizi-header.astro", "n7-shell/mzizi-bottom-nav.astro", "n7-shell/app-shell.astro", "n3-brand/app-brand-mark.astro"]
+    .map((f) => readFileSync(path.join(DIR, "../../components/registry", f), "utf8"))
+    .join("\n")
+
+  test("every slot it targets is one that they emit", () => {
+    const slots = new Set([...css.matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1]!))
+    expect(slots.size).toBeGreaterThan(15)
+    expect([...slots].filter((slot) => !emitted.includes(`"${slot}"`))).toEqual([])
+  })
+
+  test("it reads the tokens it lists, the strip's seven colours and its own accent, and carries no hex colour", () => {
+    const used = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!))]
+    const tokens7 = used.filter((v) => !v.startsWith("--color-") && v !== "--shell-accent").sort()
+    const list = css.slice(css.indexOf("Tokens an app must define"), css.indexOf("*/"))
+    expect([...list.matchAll(/--[a-z][a-z0-9-]*/g)].map((m) => m[0])).toEqual(tokens7)
+    for (const token of tokens7) expect(tokens, token).toContain(`${token}:`)
+    expect(used.filter((v) => v.startsWith("--color-"))).toHaveLength(7)
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i)
+  })
+
+  test("its own controls are 45px or more on touch", () => {
+    for (const [slot, prop] of [
+      ["header-collapse-label", "height"],
+      ["header-home", "min-height"],
+      ["header-section", "min-height"],
+      ["bottom-nav-item", "min-height"],
+    ]) {
+      const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(css)![1]!
+      expect(Number(new RegExp(`(?:^|\\s)${prop}: ([\\d.]+)rem`).exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
+    }
+  })
+
+  test("its reset carries no weight, so that the header's icons keep their own ink", () => {
+    expect(css).toMatch(/:where\(\[data-slot="mzizi-header"\]\[data-look="shell"\]\) :where\(a, button, label\) \{\s+color: inherit;/)
+    expect(css).not.toMatch(/& a, & button/)
+  })
+
+  test("a collapsed AppShell keeps every row's name for a screen reader", () => {
+    for (const f of ["app-shell.astro", "app-shell.tsx"]) {
+      const shell = readFileSync(path.join(DIR, "../../components/registry/n7-shell", f), "utf8")
+      const hidden = /:is\(([^{]*)\)\s*\{\s*display: none !important/.exec(shell)![1]!
+      expect(hidden, f).not.toMatch(/(^|,)\s*\[data-nav-text\]/)
+      expect(hidden, f).not.toContain("brand-wordmark")
+    }
+  })
+
+  test("the React builds, which draw themselves, never carry the attribute it is scoped to", () => {
+    for (const f of ["mzizi-header.tsx", "mzizi-bottom-nav.tsx"])
+      expect(readFileSync(path.join(DIR, "../../components/registry/n7-shell", f), "utf8")).not.toContain("data-look")
+  })
+})
+
 /** A token's px value from tokens.css at a given tier: the root block, or the named media block. */
 function px(name: string, tier: "touch" | "desktop"): number {
   const scan = (css: string): string | undefined => {
@@ -220,7 +289,9 @@ describe("the Bundu floor, resolved from tokens.css", () => {
   })
 
   test("the theme sizes the button from those tokens, never from a literal height", () => {
-    const sized = rules(theme).flatMap((r) => rules(r.body)).filter((r) => r.prelude.includes("data-size"))
+    const sized = rules(theme)
+      .flatMap((r) => rules(r.body))
+      .filter((r) => r.prelude.includes("data-size"))
     expect(sized.length).toBeGreaterThan(0)
     for (const r of sized) {
       for (const d of declarations(r.body)) {
