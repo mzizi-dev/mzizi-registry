@@ -1,0 +1,324 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/header",
+  "title": "Header",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "The one header every product opens with: the strip down the left edge, the button that opens or collapses AppShell's sidebar, the mark and name, the product's sections, and a capsule that always holds search, the product's own action and profile, in that order.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-header",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/Header.astro",
+      "since": "1.0.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-header", "mzizi-sidebar", "app-top-bar-action"]
+  },
+  "props": [
+    {
+      "name": "appName",
+      "type": "string",
+      "required": false,
+      "description": "The product's name, in the serif beside the mark."
+    },
+    {
+      "name": "shortName",
+      "type": "string",
+      "required": false,
+      "description": "The word beside the mark, where the mark already says the rest. `appName` stays the home link's name."
+    },
+    {
+      "name": "brand",
+      "type": "string",
+      "required": false,
+      "description": "Whose mark is drawn: a BrandMark `brand`."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false,
+      "default": "/",
+      "description": "Where the mark and name lead."
+    },
+    {
+      "name": "showBrand",
+      "type": "\"always\" | \"phone\"",
+      "required": false,
+      "default": "phone",
+      "values": ["always", "phone"],
+      "description": "\"phone\" when the sidebar carries the mark and name from 64rem. With no sidebar they always show."
+    },
+    {
+      "name": "sections",
+      "type": "{ label: string; href: string; external?: boolean }[]",
+      "required": false,
+      "default": [],
+      "description": "The product's sections, shown from 48rem."
+    },
+    {
+      "name": "sectionsLabel",
+      "type": "string",
+      "required": false,
+      "default": "Sections",
+      "description": "The sections' accessible name."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The section shown, by its href. The longest match for the page's address when left out."
+    },
+    {
+      "name": "icons",
+      "type": "HeaderIcons",
+      "required": false,
+      "description": "The icon group: `search`, `action` and `profile`, always drawn in that order. `profile` takes `avatarUrl` and `unread`."
+    },
+    {
+      "name": "strip",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Draw the seven-colour strip down the page's left edge."
+    },
+    {
+      "name": "sidebar",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Draw the button that opens and collapses AppShell's sidebar."
+    },
+    {
+      "name": "shellId",
+      "type": "string",
+      "required": false,
+      "default": "app",
+      "description": "AppShell's `id`."
+    },
+    {
+      "name": "navLabel",
+      "type": "string",
+      "required": false,
+      "default": "Navigation",
+      "description": "AppShell's `navLabel`: the noun in the button's name."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Render with the sidebar collapsed, from the app's preference cookie."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "Anything else at the end, before the icon group: a status, a second button."
+    }
+  ],
+  "behaviour": [
+    "Below 64rem its button opens AppShell's drawer (Popover API). From 64rem it is the shell's collapse checkbox.",
+    "The icon group is always search, the product's own action, profile. Each is a link with `href`, otherwise a type=\"button\" button that can open a popover.",
+    "`unread` draws a mark on the profile button and is read out with its name.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "description": "In AppShell, with sections and the icon group.",
+      "props": {
+        "appName": "Console",
+        "homeHref": "/home",
+        "shellId": "c",
+        "navLabel": "Menu",
+        "current": "/a",
+        "sections": [
+          {
+            "label": "A",
+            "href": "/a"
+          },
+          {
+            "label": "Docs",
+            "href": "https://docs.example",
+            "external": true
+          }
+        ],
+        "icons": {
+          "search": {
+            "href": "/search"
+          },
+          "action": {
+            "icon": "sparkles",
+            "label": "Ask AI",
+            "href": "/ai"
+          },
+          "profile": {
+            "href": "/me",
+            "unread": 2
+          }
+        }
+      }
+    },
+    "collapsed": {
+      "description": "Rendered collapsed from the preference cookie.",
+      "props": {
+        "appName": "Console",
+        "shellId": "c",
+        "collapsed": true
+      }
+    },
+    "plain": {
+      "description": "A page with no sidebar and no strip; the action opens a popover.",
+      "props": {
+        "appName": "Console Home",
+        "shortName": "Home",
+        "sidebar": false,
+        "strip": false,
+        "icons": {
+          "search": {
+            "popovertarget": "cmdk"
+          },
+          "action": {
+            "icon": "plus",
+            "label": "Create",
+            "popovertarget": "new"
+          },
+          "profile": {
+            "href": "/me",
+            "active": true
+          }
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["banner", "navigation (the sections)"],
+    "keyboard": [
+      "Every control is a link, a button or a checkbox, in reading order."
+    ],
+    "focus": [
+      "`--ring` focus ring; on the capsule the ring takes the colour of its icons."
+    ],
+    "aria": [
+      "The menu button and checkbox are named \"Open <navLabel>\" and \"Collapse <navLabel>\".",
+      "aria-current=\"page\" on the current section and icon.",
+      "The profile button is named \"Profile, 2 unread\".",
+      "An external section says that it opens in a new tab."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "2.4.4", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--foreground",
+      "--border",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The capsule takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Nothing else changes: layout, spacing and type are the same in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Everything: the drawer, the collapse toggle and every link.",
+    "with": "The header takes an edge and a blur once the page has scrolled under it."
+  },
+  "responsive": [
+    "63px tall on a phone and 70px from 48rem, plus the status bar's height.",
+    "The sections show from 48rem.",
+    "Under 360px the mark stands alone; its link keeps the full name."
+  ],
+  "contract": "contract\n  slot is \"mzizi-header\"\n  uses header-icons\n  when default shows a \"Console home\"\n  when default shows a \"Search\"\n  when default shows a \"Ask AI\"\n  when default shows a \"Profile, 2 unread\"\n  when default shows button \"Open menu\"\n  when default shows label \"Collapse menu\"\n  when plain shows button \"Create\"\nend",
+  "checks": [
+    {
+      "say": "The menu button opens the shell's drawer.",
+      "select": "button[popovertarget=\"c-sidebar\"][aria-label=\"Open menu\"]",
+      "count": 1
+    },
+    {
+      "say": "Collapse is the shell's checkbox, unchecked by default.",
+      "select": "input[type=\"checkbox\"][data-shell-collapse]",
+      "count": 1,
+      "attr": {
+        "checked": false,
+        "id": "c-collapse"
+      }
+    },
+    {
+      "say": "`collapsed` checks it on the server.",
+      "state": "collapsed",
+      "select": "input[type=\"checkbox\"][data-shell-collapse]",
+      "count": 1,
+      "attr": {
+        "checked": true
+      }
+    },
+    {
+      "say": "The icon group holds three.",
+      "select": "[data-slot=\"header-icons\"] > [data-slot=\"header-icon\"]",
+      "count": 3
+    },
+    {
+      "say": "Search is first.",
+      "select": "[data-slot=\"header-icon\"]:first-child",
+      "count": 1,
+      "attr": {
+        "aria-label": "Search",
+        "href": "/search"
+      }
+    },
+    {
+      "say": "Profile is last and carries the unread mark.",
+      "select": "[data-slot=\"header-icon\"]:last-child [data-slot=\"header-unread\"]",
+      "count": 1
+    },
+    {
+      "say": "The current section is marked.",
+      "select": "[data-slot=\"header-section\"][aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/a"
+      }
+    },
+    {
+      "say": "An external section opens safely.",
+      "select": "[data-slot=\"header-section\"][target=\"_blank\"]",
+      "count": 1,
+      "attr": {
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
+      "say": "No icon group without `icons`.",
+      "state": "collapsed",
+      "select": "[data-slot=\"header-icons\"]",
+      "absent": true
+    },
+    {
+      "say": "With no sidebar there is no menu button.",
+      "state": "plain",
+      "select": "[data-slot=\"header-menu\"]",
+      "absent": true
+    },
+    {
+      "say": "No strip when it is turned off.",
+      "state": "plain",
+      "select": "[data-slot=\"mineral-strip\"]",
+      "absent": true
+    },
+    {
+      "say": "With a popover in place of a page it is a button.",
+      "state": "plain",
+      "select": "button[data-slot=\"header-icon\"][popovertarget=\"new\"]",
+      "count": 1,
+      "attr": {
+        "type": "button"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * MziziBottomNav (Astro) — a product's main menu on a phone: up to five
+ * places in a pill that floats over the foot of the page, with the page
+ * fading out behind it. The current place carries aria-current="page" and
+ * sits on a tint, so it is never told by colour alone.
+ *
+ * Put it in AppShell's `overlay` slot: the shell's main column then keeps
+ * its last row clear of the bar. Outside AppShell, leave room at the foot
+ * of the page.
+ *
+ * It carries no class and no script: the look is in
+ * `styles/pattern/mzizi-shell.css`, which an app loads once.
+ */
+import Icon from "./site-icon.astro";
+import { currentHref, type NavItem } from "./app-nav";
+
+interface Props {
+  /** Up to five places. */
+  items: NavItem[];
+  /** The menu's accessible name. */
+  label?: string;
+  /** The current place, by its href. Read from the page's address when left out. */
+  current?: string;
+  /** The width from which it is hidden, because the sidebar takes over: 48rem or 64rem. */
+  hideFrom?: "md" | "lg" | "never";
+}
+const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
+const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
+---
+
+<nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom} data-crowded={items.length > 4 ? "" : undefined}>
+  {
+    items.map((item) => (
+      <a href={item.href} aria-current={item.href === current ? "page" : undefined} data-slot="bottom-nav-item">
+        {item.icon && <Icon name={item.icon} />}
+        <span data-slot="bottom-nav-label">{item.label}</span>
+      </a>
+    ))
+  }
+</nav>
+<div aria-hidden="true" data-slot="bottom-nav-fade" data-hide-from={hideFrom}></div>

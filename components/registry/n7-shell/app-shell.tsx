@@ -11,7 +11,9 @@
  * `sidebarFooter`. Main column: a thin top bar (`brand` on phones, then
  * `actions`, e.g. TopBarAction, and `account`, e.g. AccountMenu), the page
  * (children) in <main id="main">, and a quiet footer (`footerLinks`,
- * `footer`). Put a CommandPalette in `overlay`.
+ * `footer`). Put a CommandPalette in `overlay`. A `header` takes the top
+ * bar's place and carries the menu button and the collapse toggle itself, and
+ * `styles/pattern/mzizi-shell.css` gives the sidebar the look beside it.
  *
  * Below 64rem the sidebar is an off-canvas drawer (a Popover API popover
  * opened by the top bar's menu button, no script). Collapse is a real
@@ -36,7 +38,7 @@ type Accent = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta" | "so
 interface AppShellProps {
   /** Accessible name of the drawer button and the collapse toggle's noun. */
   navLabel?: string
-  /** Render with the sidebar collapsed (from the app's preference cookie). */
+  /** Render with the sidebar collapsed (from the app's preference cookie). With a `header`, give it to the header instead. */
   collapsed?: boolean
   /** Cookie the collapse choice is saved to ("collapsed" or "expanded"). */
   persist?: string
@@ -57,6 +59,12 @@ interface AppShellProps {
   actions?: ReactNode
   account?: ReactNode
   footer?: ReactNode
+  /**
+   * In place of the top bar. It draws two controls itself: a button with
+   * `popoverTarget={`${id}-sidebar`}`, and a checkbox with `data-shell-collapse`.
+   * The React MziziHeader draws neither: it goes with MziziSidebar, not here.
+   */
+  header?: ReactNode
   overlay?: ReactNode
 }
 
@@ -122,16 +130,23 @@ ${ACCENTS.map(
     --app-sidebar-w: 3.5rem;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
-      [data-nav-text],
+      [data-slot="sidebar-foot"] [data-nav-text],
       [data-slot="nav-group-label"],
       [data-slot="nav-branch"],
       [data-ws-name],
-      [data-slot="brand-wordmark"],
       [data-qs-text],
       [data-qs-kbd],
       [data-slot="workspace-switcher"] [data-icon="chevrons-up-down"]
     ) {
     display: none !important;
+  }
+  /* These are a link's name, so they leave the eye only. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row] [data-nav-text], [data-slot="brand-wordmark"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-rail-link"] {
     display: flex;
@@ -181,12 +196,14 @@ function AppShell({
   actions,
   account,
   footer,
+  header,
   overlay,
 }: AppShellProps) {
   const ref = useRef<HTMLDivElement>(null)
   const drawerId = `${id}-sidebar`
   const collapseId = `${id}-collapse`
   const noun = navLabel.toLowerCase()
+  const hasHeader = has(header)
   const hasFooter = footerLinks.length > 0 || has(footer)
 
   useEffect(() => {
@@ -215,7 +232,7 @@ function AppShell({
   }, [persist])
 
   return (
-    <div ref={ref} data-slot="app-shell" data-persist={persist} data-accent={accent}>
+    <div ref={ref} data-slot="app-shell" data-persist={persist} data-accent={accent} data-look={hasHeader ? "shell" : undefined}>
       <style href="mzizi-app-shell" precedence="default">
         {CSS}
       </style>
@@ -240,41 +257,51 @@ function AppShell({
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
           {nav}
         </div>
-        <div className="hidden items-center gap-control-between border-t border-border px-2 py-1.5 lg:flex" data-slot="sidebar-foot">
-          <input type="checkbox" id={collapseId} data-shell-collapse defaultChecked={collapsed} className="peer sr-only" />
-          <label
-            htmlFor={collapseId}
-            title={`Collapse ${noun}`}
-            className="inline-flex size-control-sm pointer-coarse:size-touch-min cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
-          >
-            <Icon name="panel-left" className="h-4 w-4" />
-            <span className="sr-only">{`Collapse ${noun}`}</span>
-          </label>
-          <div className="min-w-0 flex-1" data-nav-text>
-            {sidebarFooter}
+        {(!hasHeader || has(sidebarFooter)) && (
+          <div className="hidden items-center gap-control-between border-t border-border px-2 py-1.5 lg:flex" data-slot="sidebar-foot">
+            {!hasHeader && (
+              <>
+                <input type="checkbox" id={collapseId} data-shell-collapse defaultChecked={collapsed} className="peer sr-only" />
+                <label
+                  htmlFor={collapseId}
+                  title={`Collapse ${noun}`}
+                  className="inline-flex size-control-sm pointer-coarse:size-touch-min cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+                >
+                  <Icon name="panel-left" className="h-4 w-4" />
+                  <span className="sr-only">{`Collapse ${noun}`}</span>
+                </label>
+              </>
+            )}
+            <div className="min-w-0 flex-1" data-nav-text>
+              {sidebarFooter}
+            </div>
           </div>
-        </div>
+        )}
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
-        <header
-          className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6"
-          data-slot="app-topbar"
-        >
-          <button
-            type="button"
-            popoverTarget={drawerId}
-            className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
-            aria-label={`Open ${noun}`}
+        {hasHeader ? (
+          header
+        ) : (
+          <header
+            className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6"
+            data-slot="app-topbar"
           >
-            <Icon name="menu" className="h-5 w-5" />
-          </button>
-          <div className="min-w-0 lg:hidden">{brand}</div>
-          <div className="ml-auto flex min-w-0 items-center gap-control-between">
-            {actions}
-            {account}
-          </div>
-        </header>
+            <button
+              type="button"
+              popoverTarget={drawerId}
+              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
+              aria-label={`Open ${noun}`}
+            >
+              <Icon name="menu" className="h-5 w-5" />
+            </button>
+            <div className="min-w-0 lg:hidden">{brand}</div>
+            <div className="ml-auto flex min-w-0 items-center gap-control-between">
+              {actions}
+              {account}
+            </div>
+          </header>
+        )}
 
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6">
           <div className="grid min-w-0 gap-5">{children}</div>

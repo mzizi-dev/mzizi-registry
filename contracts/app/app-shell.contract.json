@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -13,7 +13,10 @@
       "export": "@bundu/ui/app/AppShell.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-shell", "identity": "contract" },
+    "tsx": {
+      "registry": "app-shell",
+      "identity": "contract"
+    },
     "rs": null,
     "related": ["mzizi-sidebar", "mzizi-dashboard-layout", "sidebar"]
   },
@@ -30,7 +33,7 @@
       "type": "boolean",
       "required": false,
       "default": false,
-      "description": "Render with the sidebar collapsed to the icon rail, from the app's preference cookie."
+      "description": "Render with the sidebar collapsed to the icon rail, from the app's preference cookie. With a `header`, give it to the header, which draws the toggle."
     },
     {
       "name": "persist",
@@ -96,6 +99,11 @@
       "description": "Beside the collapse toggle at the foot of the sidebar."
     },
     {
+      "name": "header",
+      "expects": "Header",
+      "description": "In place of the top bar. It carries the menu button and the collapse toggle itself, and `styles/pattern/mzizi-shell.css` gives the sidebar the look beside it. `brand`, `actions` and `account` are then not drawn."
+    },
+    {
       "name": "brand",
       "expects": "BrandMark",
       "description": "The mark in the top bar below 64rem, where the sidebar is a drawer."
@@ -130,7 +138,8 @@
     "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
-    "The footer renders only when there are `footerLinks` or a `footer` slot."
+    "The footer renders only when there are `footerLinks` or a `footer` slot.",
+    "With a `header` the shell draws no top bar and no collapse toggle of its own, and carries data-look=\"shell\"."
   ],
   "states": {
     "default": {
@@ -195,6 +204,18 @@
       "description": "Only a page: no footer.",
       "props": {},
       "slots": {
+        "default": "<h1>Page</h1>"
+      }
+    },
+    "header": {
+      "description": "A Header in place of the top bar.",
+      "props": {
+        "id": "c"
+      },
+      "slots": {
+        "header": "<header>Header</header>",
+        "workspace": "<a href='/'>Workspace</a>",
+        "nav": "<nav aria-label='Sections'><a href='/a'>A</a></nav>",
         "default": "<h1>Page</h1>"
       }
     }
@@ -375,6 +396,35 @@
       "say": "Footer links are a list.",
       "select": "footer ul[role=\"list\"] a[href=\"https://status.example\"]",
       "count": 1
+    },
+    {
+      "say": "A header takes the top bar's place.",
+      "state": "header",
+      "select": "[data-slot=\"app-topbar\"]",
+      "absent": true
+    },
+    {
+      "say": "And carries the collapse toggle itself.",
+      "state": "header",
+      "select": "[data-shell-collapse]",
+      "absent": true
+    },
+    {
+      "say": "The shell names the look.",
+      "state": "header",
+      "select": "[data-slot=\"app-shell\"]",
+      "count": 1,
+      "attr": {
+        "data-look": "shell"
+      }
+    },
+    {
+      "say": "Without one the shell is as it was.",
+      "select": "[data-slot=\"app-shell\"]",
+      "count": 1,
+      "attr": {
+        "data-look": false
+      }
     }
   ],
   "gaps": [

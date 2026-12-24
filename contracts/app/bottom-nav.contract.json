@@ -1,0 +1,172 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/bottom-nav",
+  "title": "BottomNav",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "A product's main menu on a phone: up to five places in a pill that floats over the foot of the page, with the page fading out behind it.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-bottom-nav",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/BottomNav.astro",
+      "since": "1.0.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-bottom-nav", "app-side-nav"]
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "NavItem[]",
+      "required": true,
+      "description": "Up to five places."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Main menu",
+      "description": "The menu's accessible name."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The current place, by its href. The longest match for the page's address when left out."
+    },
+    {
+      "name": "hideFrom",
+      "type": "\"md\" | \"lg\" | \"never\"",
+      "required": false,
+      "default": "lg",
+      "values": ["md", "lg", "never"],
+      "description": "The width from which it is hidden, because the sidebar takes over: 48rem or 64rem."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Put it in AppShell's `overlay` slot: the main column then keeps its last row clear of the bar.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/news",
+            "label": "News",
+            "icon": "newspaper"
+          },
+          {
+            "href": "/me",
+            "label": "Profile",
+            "icon": "user"
+          }
+        ],
+        "current": "/news"
+      }
+    },
+    "crowded": {
+      "description": "Five places: the room goes to the names.",
+      "props": {
+        "label": "Menu",
+        "hideFrom": "md",
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/news",
+            "label": "News",
+            "icon": "newspaper"
+          },
+          {
+            "href": "/me",
+            "label": "Profile",
+            "icon": "user"
+          },
+          {
+            "href": "/x",
+            "label": "Events",
+            "icon": "calendar"
+          },
+          {
+            "href": "/y",
+            "label": "Themes",
+            "icon": "palette"
+          }
+        ]
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["navigation"],
+    "keyboard": ["Tab reaches each place in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "aria-current=\"page\" on the current place.",
+      "The fade is aria-hidden."
+    ],
+    "wcag": ["1.4.1", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--card",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The current place takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Nothing else changes.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["Shown below 64rem (`hideFrom`).", "Five names fit at 320px."],
+  "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
+  "checks": [
+    {
+      "say": "Only the current place is marked.",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/news"
+      }
+    },
+    {
+      "say": "Each place is a link.",
+      "state": "crowded",
+      "select": "nav > a[href]",
+      "count": 5
+    },
+    {
+      "say": "Five places are drawn closer.",
+      "state": "crowded",
+      "select": "nav[data-crowded]",
+      "count": 1
+    },
+    {
+      "say": "The fade is not read out.",
+      "state": "*",
+      "select": "[data-slot=\"bottom-nav-fade\"]",
+      "count": 1,
+      "attr": {
+        "aria-hidden": "true"
+      }
+    }
+  ]
+}

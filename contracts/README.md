@@ -4,7 +4,7 @@ Owner decision, 2026-10-04: "the components should also be updated, same as the 
 
 Four families, all in one format. Astro is the default web UI, so every contract has an Astro build in this registry, and where builds disagree, the Astro design is the contract unless the owner decides otherwise. React and Rust builds are the same component for consumers that do not use Astro. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
 
-- `app/`: the 35 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
+- `app/`: the 37 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
 - `site/`: the marketing-site components (hero, sections, container, breadcrumb, head metadata, icons, the mineral strip).
 - `lib/`: the non-visual libraries (N5 resilience: circuit breaker, retry, bulkhead, rate limiter, fallback chain, deadline; N8: the chaos engine), in their own format (`schema/lib-contract.schema.json`): config, operations, and named invariants each held by a test in the implementing crate, plus the shared vectors in `__tests__/fixtures/resilience/`. `mzizi-rs/crates/mzizi-resilience/tests/contract.rs` fails if a contract names a test or fixture that does not exist. **Every new build starts from its contract**, library or component (owner, 2026-10-31).
@@ -51,7 +51,9 @@ Every format that exists is tested against the contract, here:
 
 | Contract                 | Component         | Node | Version | Astro `.astro`           | React `.tsx`                        | Rust `.rs`              |
 | ------------------------ | ----------------- | ---- | ------- | ------------------------ | ----------------------------------- | ----------------------- |
-| `app/app-shell`          | AppShell          | N7   | 1.1.0   | `app-shell`              | `app-shell` (contract)              | —                       |
+| `app/app-shell`          | AppShell          | N7   | 1.2.0   | `app-shell`              | `app-shell` (contract)              | —                       |
+| `app/header`             | Header            | N7   | 1.0.0   | `mzizi-header`           | —                                   | —                       |
+| `app/bottom-nav`         | BottomNav         | N7   | 1.0.0   | `mzizi-bottom-nav`       | —                                   | —                       |
 | `app/side-nav`           | SideNav           | N7   | 1.0.0   | `app-side-nav`           | `app-side-nav` (contract)           | —                       |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher` | `app-workspace-switcher` (contract) | —                       |
 | `app/quick-search`       | QuickSearch       | N7   | 1.0.0   | `app-quick-search`       | `app-quick-search` (contract)       | —                       |

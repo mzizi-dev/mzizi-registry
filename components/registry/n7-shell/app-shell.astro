@@ -14,6 +14,12 @@
  * <main id="main">, and a quiet footer (`footerLinks`, `footer` slot).
  * Put a CommandPalette in the `overlay` slot.
  *
+ * With a MziziHeader in the `header` slot that header takes the top bar's
+ * place and carries the menu button and the collapse toggle, and
+ * `styles/pattern/mzizi-shell.css` gives the sidebar the look that goes with
+ * it. The `brand`, `actions` and `account` slots are then not drawn. Put a
+ * MziziBottomNav in `overlay`.
+ *
  * Below 64rem the sidebar is an off-canvas drawer: the same element, a
  * Popover API popover opened by the top bar's menu button, so Escape and a
  * click outside close it and it needs no script. From 64rem up it is always
@@ -31,7 +37,7 @@ export interface FooterLink {
 interface Props {
   /** Accessible name of the drawer button and the collapse toggle's noun. */
   navLabel?: string;
-  /** Render with the sidebar collapsed (from the app's preference cookie). */
+  /** Render with the sidebar collapsed (from the app's preference cookie). With a `header`, give it to the header instead. */
   collapsed?: boolean;
   /** Cookie the collapse choice is saved to ("collapsed" or "expanded"). */
   persist?: string;
@@ -52,10 +58,11 @@ interface Props {
 const { navLabel = "Navigation", sidebarLabel = "Sidebar", collapsed = false, persist, footerLinks = [], accent, id = "app" } = Astro.props;
 const drawerId = `${id}-sidebar`;
 const collapseId = `${id}-collapse`;
+const hasHeader = Astro.slots.has("header");
 const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 ---
 
-<div data-slot="app-shell" data-persist={persist} data-accent={accent}>
+<div data-slot="app-shell" data-persist={persist} data-accent={accent} data-look={hasHeader ? "shell" : undefined}>
   <aside id={drawerId} popover aria-label={sidebarLabel} data-slot="app-sidebar">
     <div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
       <div class="min-w-0 flex-1"><slot name="workspace" /></div>
@@ -67,27 +74,41 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
       <slot name="nav" />
     </div>
-    <div class="hidden items-center gap-control-between border-t border-border px-2 py-1.5 lg:flex" data-slot="sidebar-foot">
-      <input type="checkbox" id={collapseId} data-shell-collapse checked={collapsed} class="peer sr-only" />
-      <label for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="inline-flex size-control-sm pointer-coarse:size-touch-min cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
-        <Icon name="panel-left" class="h-4 w-4" />
-        <span class="sr-only">Collapse {navLabel.toLowerCase()}</span>
-      </label>
-      <div class="min-w-0 flex-1" data-nav-text><slot name="sidebar-footer" /></div>
-    </div>
+    {
+      (!hasHeader || Astro.slots.has("sidebar-footer")) && (
+        <div class="hidden items-center gap-control-between border-t border-border px-2 py-1.5 lg:flex" data-slot="sidebar-foot">
+          {!hasHeader && (
+            <Fragment>
+              <input type="checkbox" id={collapseId} data-shell-collapse checked={collapsed} class="peer sr-only" />
+              <label for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="inline-flex size-control-sm pointer-coarse:size-touch-min cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                <Icon name="panel-left" class="h-4 w-4" />
+                <span class="sr-only">Collapse {navLabel.toLowerCase()}</span>
+              </label>
+            </Fragment>
+          )}
+          <div class="min-w-0 flex-1" data-nav-text><slot name="sidebar-footer" /></div>
+        </div>
+      )
+    }
   </aside>
 
   <div class="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
-    <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
-      <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" aria-label={`Open ${navLabel.toLowerCase()}`}>
-        <Icon name="menu" class="h-5 w-5" />
-      </button>
-      <div class="min-w-0 lg:hidden"><slot name="brand" /></div>
-      <div class="ml-auto flex min-w-0 items-center gap-control-between">
-        <slot name="actions" />
-        <slot name="account" />
-      </div>
-    </header>
+    {
+      hasHeader ? (
+        <slot name="header" />
+      ) : (
+        <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
+          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" aria-label={`Open ${navLabel.toLowerCase()}`}>
+            <Icon name="menu" class="h-5 w-5" />
+          </button>
+          <div class="min-w-0 lg:hidden"><slot name="brand" /></div>
+          <div class="ml-auto flex min-w-0 items-center gap-control-between">
+            <slot name="actions" />
+            <slot name="account" />
+          </div>
+        </header>
+      )
+    }
 
     <main id="main" tabindex="-1" class="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6">
       <div class="grid min-w-0 gap-5">
@@ -211,16 +232,23 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       --app-sidebar-w: 3.5rem;
     }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
-        [data-nav-text],
+        [data-slot="sidebar-foot"] [data-nav-text],
         [data-slot="nav-group-label"],
         [data-slot="nav-branch"],
         [data-ws-name],
-        [data-slot="brand-wordmark"],
         [data-qs-text],
         [data-qs-kbd],
         [data-slot="workspace-switcher"] [data-icon="chevrons-up-down"]
       ) {
       display: none !important;
+    }
+    /* These are a link's name, so they leave the eye only. */
+    [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row] [data-nav-text], [data-slot="brand-wordmark"]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-rail-link"] {
       display: flex;
