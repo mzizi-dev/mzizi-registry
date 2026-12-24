@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.62.0] - 2026-12-24
+
+Releases the changes merged since 4.61.0 as the next minor (nyuchi/.github#80). The phone menu shows five names in full on the smallest phones.
+
+### Fixed — the phone menu at 320 px and with no address (2026-12-24, #866)
+
+Refs #866. Found by the Bundu Family website.
+
+- **`mzizi-bottom-nav`:** with five items on a phone under 390 px, the names had too little room and were cut short. The gaps between them are smaller there; each item keeps its 45 px target.
+- **`mzizi-bottom-nav` and `mzizi-sidebar`:** a page with no address yet (`usePathname()` gives `null`) stopped with an error. Now no item is marked as the current one.
+
 ## [4.61.0] - 2026-12-24
 
 Releases the changes merged since 4.60.0 as the next minor (nyuchi/.github#80). The phone menu can stand below the page, and a long name keeps its pencil.

@@ -107,6 +107,8 @@ export function MziziBottomNav({
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
+    // There is no address yet while an app starts, or in one without a router.
+    if (!pathname) return false
     if (item.href === "/") return pathname === "/"
     return pathname === item.href || pathname.startsWith(item.href + "/")
   }
@@ -182,6 +184,8 @@ export function MziziBottomNav({
       className={cn(
         "z-50 flex items-center border-border",
         VARIANT[variant],
+        // spacing-floor: exception five names on a small phone; each is its own 45px target.
+        crowded && "max-[389.98px]:gap-[2px] max-[389.98px]:px-[6px]",
         (inFlow ? IN_FLOW : OVER)[variant],
         HIDE[hideFrom],
         className

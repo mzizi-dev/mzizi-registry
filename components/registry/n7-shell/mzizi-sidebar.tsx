@@ -119,6 +119,7 @@ export function MziziSidebar({
   const { motion, LiveRegion } = useMziziHarness("sidebar")
 
   function isActive(href: string): boolean {
+    if (!pathname) return false
     if (href === "/") return pathname === "/"
     return pathname === href || pathname.startsWith(href + "/")
   }
