@@ -137,7 +137,7 @@
       "part": "segment (sm)",
       "state": "small",
       "select": "[data-slot=\"segmented-control-segment\"]",
-      "fine": 41,
+      "fine": 42,
       "coarse": 45
     }
   ],

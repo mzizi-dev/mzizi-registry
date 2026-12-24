@@ -11108,6 +11108,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "size",
+      "type": "\"default\" | \"compact\"",
+      "required": false
+    },
+    {
       "name": "onUpdate",
       "type": "() => void",
       "required": false

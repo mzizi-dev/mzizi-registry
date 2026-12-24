@@ -17,6 +17,9 @@ pub mod card;
 #[path = "generated/chart.rs"]
 pub mod chart;
 
+#[path = "generated/docs-shell.rs"]
+pub mod docs_shell;
+
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
@@ -29,10 +32,17 @@ pub mod safe_area_frame;
 #[path = "generated/separator.rs"]
 pub mod separator;
 
+#[path = "generated/site-icon.rs"]
+pub mod site_icon;
+
+#[path = "generated/site-icons.rs"]
+pub mod site_icons;
+
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("card", card::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("site-icon", site_icon::CONTRACT),
 ];

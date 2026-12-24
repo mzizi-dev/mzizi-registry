@@ -68,7 +68,7 @@ function Dashboard01() {
       <aside className="hidden w-60 flex-col border-r border-border bg-card p-4 md:flex">
         <div className="mb-6 flex items-center gap-2 px-2">
           <Zap className="size-5 text-cobalt" />
-          <span className="font-serif text-lg font-semibold text-foreground">mukoko</span>
+          <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
         </div>
         <nav data-slot="dashboard-01" role="main" className="flex flex-1 flex-col gap-2">
           {navItems.map((item) => (

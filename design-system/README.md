@@ -20,7 +20,8 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 - Content sits on `card` (white in light; darker than the page in dark). Popovers use `popover`, and modals and sheets use `overlay` over a `scrim`.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
-- Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows**; the system defines no shadow tokens.
+- Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows.** The `elevation-*` tokens are only for things that float above the page: menus, sheets, toasts and dialogs.
+- Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.
 
 ### Ink and accent
 
@@ -60,19 +61,27 @@ There are three groups of seven, and each colour works in both themes.
 - `sans` is **Noto Sans**, for all body text and UI. It was chosen for its coverage of African languages and diacritics.
 - `serif` is **Noto Serif**, for page titles, heroes and display.
 - `mono` is **JetBrains Mono**, for code, terminal output, and status labels in uppercase.
-- The scale: `display` 72 → `display-small` 60 → `h1` 48 → `h2` 36 → `h3` 30 (all serif, with tight negative tracking), then `h4` 24 → `h5` 20 → `h6` 16 (sans semibold). Body sizes are `body-large` 18, `body` 16 and `body-small` 14, plus `caption` 12 (+0.02em) and `code` 14 (tabular nums). Headings from h1 up are fluid down to their minimum.
+- The scale is given as phone / desktop, in px. Serif, with tight negative tracking: `display` 42 / 48, `display-small` 35 / 41, `h1` 35 / 33, `h2` 28 / 24, `h3` 23 / 21. Sans semibold: `h4` 21 / 18, `h5` 17, `h6` 17.
+- **Websites draw bigger headings**, so they read outdoors. Put `data-mzizi-headings="site"` on `<html>`, or on the part of a page that is website content, and the headings take the `site-*` sizes, given as phone / tablet and wider: `site-display` 39 / 57, `site-display-small` 35 / 48, `site-h1` 35 / 48, `site-h2` 30 / 36, `site-h3` 27 / 30, `site-h4` 24, `site-h5` 21, `site-h6` 17. Only headings change; body text, captions, controls and spacing stay the same. App screens never take these sizes. In a page that doesn't load Mzizi's stylesheet, use the `site-*` styles and set the second size yourself from 48rem wide.
+- Body sizes: `body-large` 18 / 17, `body` 17 / 15, `body-small` 14, `caption` 14 (+0.02em) and `code` 14 (tabular nums). **Nothing readable is smaller than 14px**, and body text has a line height of at least 1.5.
+- "Desktop" means a mouse or trackpad on a window at least 64rem wide. Everything else takes the phone sizes, except that the two display sizes already take the desktop value on a tablet.
 - Weights: 400 for body text, 500 (`label`) for nav, form labels, table headers and buttons, 600 for headings, and 700 for display.
 
 ### Shape
 
 - **Every button, input, switch and horizontal tab list is a pill** (`radius-full`). This is a brand identity decision.
-- Other radii come from a 7px unit, giving the ecosystem numbers 4 / 7 / 12 / 14 / 17: `radius-xs` for the smallest marks (legend swatches, kbd keys), `radius-sm` for checkboxes, `radius-md` for inner corners, `radius-lg` for cards, `radius-xl` for dialogs and vertical tabs.
+- Other radii come from a 7px unit, giving the ecosystem numbers 5 / 7 / 12 / 14 / 17: `radius-xs` for the smallest marks (legend swatches, kbd keys), `radius-sm` for checkboxes, `radius-md` for inner corners, `radius-lg` for cards, `radius-xl` for dialogs and vertical tabs.
 - Media is square by default (`aspect-media`). Use `aspect-media-wide` only for footage that is really 16:9.
 
 ### Spacing and density
 
-- Use the `space-*` scale from 2px to 128px. Component padding defaults to `space-base` (16px); `space-base-plus` (20px) gives a comfortable layout. Cards pad with `space-lg` (24px), or `space-base` when compact. Use `space-xl` for page margins and `space-3xl`…`space-6xl` between sections.
-- **Touch targets:** 45px on touch and 24px on a desktop (`touch-min`), and 56px by default (`touch-default`). Controls extend their hit area invisibly when they are drawn smaller.
+- **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. So do the sizes inside the components.
+- **Page margins:** `space-page-x` (17px) on a phone, `space-page-x-wide` (28px) on a tablet, `space-page-x-lg` (35px) on a desktop and `space-page-x-xl` (42px) on a wide desktop. Leave `space-section` (49px) between sections.
+- **Cards** pad with `space-lg` (24px), or `space-base` (17px) when compact. Leave `space-card-gap` (14px) between cards. Dialogs, sheets and panels pad with `space-container` (28px).
+- **Controls:** buttons pad with `space-control-x` (17px). Leave `space-control-between` (9px) between neighbouring controls and `space-label-gap` (7px) from a label to its field.
+- For anything without a layer of its own, use the `space-*` scale, from 2px to 133px.
+- **Hit areas:** every control can be pressed over at least 45px on touch and 24px on a desktop (`touch-min`). A button drawn smaller than that carries an invisible area around it that makes up the difference.
+- **Drawn heights** (touch / desktop): buttons 42 / 36px, small buttons 42 / 33px, text fields and selects 45 / 36px. The large button, 49 / 42px, is only for hero buttons and calls to action. `size-control-xl`, 56 / 49px, is there when a page needs a bigger control; nothing uses it by default. Never draw a desktop control under 28px.
 
 ### States and accessibility
 
@@ -84,14 +93,15 @@ There are three groups of seven, and each colour works in both themes.
 
 ## Iconography
 
-- Use **Lucide** (`lucide-react`), re-exported through `@/lib/icons` so a consumer can swap the set. Icons are 16px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
+- Use **Mzizi's own icons**: soft, rounded glyphs on a 24px grid at 1.75 weight, drawn once in `site-icons.ts` for Astro, React and Rust. In React, import them from `@/lib/icons` under the names Lucide uses (`Bell`, `ChevronDown`), never from `lucide-react`. Lucide answers only for a name Mzizi has not drawn; add the missing glyph to `site-icons.ts` rather than relying on that. Another company's logo is that company's own mark, not an icon to redraw.
+- Icons are 17px inside buttons and 12px inside badges, drawn as strokes in `currentColor`.
 - Don't use emoji as icons.
 - The marks are in the **Logos** (Mzizi) and **Ecosystem** (Bundu, Nyuchi, Mukoko) asset groups, each with a light and a dark version. Use the one that matches the theme, and never redraw or recolour a mark:
-  - **Mzizi**: a seven-node network drawn in `hematite`, Mzizi's mineral: `#546e7a` on light grounds, `#90a4ae` on dark. Never gold; gold is Nyuchi's.
+  - **Mzizi**: a tree whose roots mirror its crown, drawn in `hematite`, Mzizi's mineral: `#546e7a` on light grounds, `#90a4ae` on dark. Never gold; gold is Nyuchi's.
   - **Bundu**: a copper ring around a root-shaped field.
   - **Nyuchi**: the bee.
   - **Mukoko**: a honeycomb of the seven minerals.
 
 ## Components
 
-The previews render the N2 primitives Button, Input, Badge, StatusBadge, Card, Switch, Checkbox and Tabs as static HTML, styled by `components/bundle.css` (classes `.mz-*`). The production React components live in the registry and install with `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`, and use the same token names as CSS custom properties.
+The previews render the N2 primitives Button, Input, Badge, StatusBadge, Card, Switch, Checkbox and Tabs as static HTML, styled by `components/bundle.css` (classes `.mz-*`). They draw at touch size, and at desktop size with a mouse or trackpad on a wide window; put `data-density="desktop"` on a parent to force the desktop size. The production React components live in the registry and install with `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`, and use the same token names as CSS custom properties.

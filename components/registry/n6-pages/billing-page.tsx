@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { Check } from "@/lib/icons"
 interface BillingPlan {
   name: string
   price: string
@@ -101,16 +102,7 @@ export function BillingPage({
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {plan.features.map((f, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--status-success,var(--color-malachite,#64FFDA))"
-                      strokeWidth="2"
-                    >
-                      <path d="M5 12l5 5L20 7" />
-                    </svg>
+                    <Check size={12} color="var(--status-success,var(--color-malachite,#64FFDA))" />
                     {f}
                   </li>
                 ))}

@@ -1,4 +1,4 @@
-A small label for counts, categories and metadata — 20px tall, 12px medium text.
+A small label for counts, categories and metadata, 24px tall with 14px medium text.
 
 Hand-written from `components/registry/n2-primitives/badge.tsx` (`.mz-badge`).
 

@@ -318,13 +318,14 @@ fn allows(allowed: &str, property: &str) -> bool {
 pub const ROLE_HEIGHTS: &[(&str, u32, u32)] = &[
     ("touch", 45, 36),
     ("touch-min", 45, 24),
-    ("control", 49, 36),
-    ("control-sm", 49, 33),
-    ("control-lg", 56, 41),
-    ("control-icon", 49, 36),
+    ("control", 42, 36),
+    ("control-sm", 42, 33),
+    ("control-lg", 49, 42),
+    ("control-xl", 56, 49),
+    ("control-icon", 42, 36),
     ("control-dense", 33, 28),
-    ("field", 49, 36),
-    ("field-sm", 49, 33),
+    ("field", 45, 36),
+    ("field-sm", 45, 33),
 ];
 
 /// THE BUNDU FLOOR (owner ruling 2026-11-02), a copy of `BUNDU_FLOOR` in `lib/tokens/roles.source.ts`:
@@ -380,6 +381,10 @@ pub fn carries_hit_area(node: &Node) -> bool {
         return true;
     }
     if ["button", "tab", "switch"].contains(&node.attr("role").unwrap_or("")) {
+        return true;
+    }
+    // A link drawn as a button (owner 2026-12-22: touch controls draw at 42px, under the floor).
+    if node.attr("data-slot") == Some("button") {
         return true;
     }
     class_of(node).split_whitespace().any(|c| c == "hit-area")
@@ -1092,7 +1097,10 @@ impl Case {
                             .collect::<Vec<_>>()
                             .join(" ");
                         let h = declared_height_at(&coarse, true)
-                            .or_else(|| declared_height_at(classes, true));
+                            .or_else(|| declared_height_at(classes, true))
+                            // Judged as the tap region: a button-like control drawn at 42px keeps
+                            // 45px through the hit-area pseudo-element (owner 2026-12-22).
+                            .map(|h| hit_region(e, h, HIT_AREA_PX));
                         if h.is_none_or(|h| h < n) {
                             return Ok(false);
                         }

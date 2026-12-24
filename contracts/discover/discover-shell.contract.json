@@ -127,7 +127,7 @@
         "footerNote": "Part of the Bundu ecosystem, built by Nyuchi Africa."
       },
       "slots": {
-        "brand": "<span>mukoko circles</span>",
+        "brand": "<span>Mukoko Circles</span>",
         "action": "<a href='/create'>Create a circle</a>",
         "default": "<h1>Circles</h1>",
         "footer": "<p>Get the app</p>"

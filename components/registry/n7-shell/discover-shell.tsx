@@ -24,7 +24,7 @@ export interface DiscoverShellLink {
 }
 
 export interface DiscoverShellProps {
-  /** The home link's accessible name, e.g. "mukoko circles, home". */
+  /** The home link's accessible name, e.g. "Mukoko Circles, home". */
   homeLabel: string;
   homeHref?: string;
   nav?: DiscoverShellLink[];
@@ -136,19 +136,19 @@ export function DiscoverShell({
             className="text-body-sm text-muted-foreground md:col-span-3"
           >
             Every page works with a keyboard alone:{" "}
-            <kbd className="rounded-sm border border-border px-page-x font-sans text-caption">
+            <kbd className="rounded-sm border border-border px-pill-x font-sans text-caption">
               Tab
             </kbd>{" "}
             moves forward,{" "}
-            <kbd className="rounded-sm border border-border px-page-x font-sans text-caption">
+            <kbd className="rounded-sm border border-border px-pill-x font-sans text-caption">
               Shift
             </kbd>
             +
-            <kbd className="rounded-sm border border-border px-page-x font-sans text-caption">
+            <kbd className="rounded-sm border border-border px-pill-x font-sans text-caption">
               Tab
             </kbd>{" "}
             moves back,{" "}
-            <kbd className="rounded-sm border border-border px-page-x font-sans text-caption">
+            <kbd className="rounded-sm border border-border px-pill-x font-sans text-caption">
               Enter
             </kbd>{" "}
             follows a link. Read the{" "}

@@ -81,7 +81,7 @@ function MapMarker({
 
       {/* Label */}
       {label && (
-        <span className="mt-0.5 max-w-[80px] truncate text-center text-sm font-medium whitespace-nowrap text-foreground drop-shadow-sm">
+        <span className="mt-0.5 max-w-[81px] truncate text-center text-sm font-medium whitespace-nowrap text-foreground drop-shadow-sm">
           {label}
         </span>
       )}

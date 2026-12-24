@@ -71,18 +71,18 @@ class MziziExperimental:
 @dataclass(frozen=True)
 class MziziSpacing:
     """Spacing scale, in pixels."""
-    XS: int = 4
-    SM: int = 8
+    XS: int = 5
+    SM: int = 9
     MD: int = 12
-    BASE: int = 16
+    BASE: int = 17
     LG: int = 24
-    XL: int = 32
+    XL: int = 35
 
 
 @dataclass(frozen=True)
 class MziziRadius:
     """Radius scale, in pixels. Derived from the 7px unit."""
-    XS: int = 4
+    XS: int = 5
     SM: int = 7
     MD: int = 12
     LG: int = 14
@@ -445,6 +445,8 @@ class MziziRoleMetrics:
     SPACING_GAP_FLOOR: int = 7
     SPACING_PAGE_X: int = 17
     SPACING_PAGE_X_WIDE: int = 28
+    SPACING_PAGE_X_LG: int = 35
+    SPACING_PAGE_X_XL: int = 42
     SPACING_PAGE_X_WIDE_DENSE: int = 21
     SPACING_SECTION: int = 49
     SPACING_SECTION_DENSE: int = 28
@@ -474,13 +476,14 @@ class MziziRoleMetrics:
     SPACING_PILL_GAP_DENSE: int = 3
     SPACING_LABEL_GAP: int = 7
     SPACING_LABEL_GAP_DENSE: int = 5
-    SPACING_CONTROL: int = 49
-    SPACING_CONTROL_SM: int = 49
-    SPACING_CONTROL_LG: int = 56
-    SPACING_CONTROL_ICON: int = 49
+    SPACING_CONTROL: int = 42
+    SPACING_CONTROL_SM: int = 42
+    SPACING_CONTROL_LG: int = 49
+    SPACING_CONTROL_XL: int = 56
+    SPACING_CONTROL_ICON: int = 42
     SPACING_CONTROL_DENSE: int = 33
-    SPACING_FIELD: int = 49
-    SPACING_FIELD_SM: int = 49
+    SPACING_FIELD: int = 45
+    SPACING_FIELD_SM: int = 45
     RADIUS_CONTROL: int = 9999
     RADIUS_FIELD: int = 9999
     RADIUS_BADGE: int = 9999

@@ -100,7 +100,7 @@ function OnboardingFlow() {
                 <div className="flex-1 bg-gold" />
                 <div className="flex-1 bg-terracotta" />
               </div>
-              <CardTitle className="font-serif text-2xl">Welcome to mukoko</CardTitle>
+              <CardTitle className="font-serif text-2xl">Welcome to Mukoko</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Your gateway to the African digital ecosystem. Let us set up your experience in a
                 few quick steps.
@@ -176,7 +176,7 @@ function OnboardingFlow() {
               </div>
               <CardTitle className="font-serif text-2xl">You are all set!</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Welcome to the mukoko ecosystem. Start exploring and connecting with your community.
+                Welcome to the Mukoko ecosystem. Start exploring and connecting with your community.
               </p>
               <div className="mx-auto flex h-1 w-32 overflow-hidden rounded-full">
                 <div className="flex-1 bg-cobalt" />

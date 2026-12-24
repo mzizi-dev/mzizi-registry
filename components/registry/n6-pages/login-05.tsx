@@ -53,7 +53,7 @@ function Login05() {
       {/* Left — brand showcase */}
       <div className="hidden flex-1 flex-col justify-between bg-card p-10 lg:flex">
         <div>
-          <span className="font-serif text-xl font-semibold text-foreground">mukoko</span>
+          <span className="font-serif text-xl font-semibold text-foreground">Mukoko</span>
           <Badge variant="secondary" className="ml-2">
             ecosystem
           </Badge>
@@ -112,7 +112,7 @@ function Login05() {
           </div>
           <Separator />
           <p className="text-center text-sm text-muted-foreground">
-            New to mukoko?{" "}
+            New to Mukoko?{" "}
             <a href="#" className="font-medium text-foreground hover:underline">
               Create an account
             </a>

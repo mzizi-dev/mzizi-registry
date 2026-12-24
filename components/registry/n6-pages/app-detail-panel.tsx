@@ -96,7 +96,7 @@ function DetailPanel({
             <summary className="min-h-control-sm cursor-pointer py-1.5 text-body-sm font-medium pointer-coarse:min-h-touch-min">
               Full record
             </summary>
-            <pre className="mt-3 max-h-[32rem] overflow-auto rounded-md bg-muted p-container-dense font-mono text-body-sm whitespace-pre-wrap break-all">
+            <pre className="mt-3 max-h-[32.0625rem] overflow-auto rounded-md bg-muted p-container-dense font-mono text-body-sm whitespace-pre-wrap break-all">
               {JSON.stringify(record, null, 2)}
             </pre>
           </details>
