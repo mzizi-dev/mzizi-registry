@@ -118,8 +118,11 @@ export interface MziziHeaderProps {
   className?: string
 }
 
-const FOCUS =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+
+/** On the capsule the ring takes the colour of its icons: the page's ring disappears on it. */
+const CAPSULE_FOCUS =
+  "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-background"
 
 /** True once the window has scrolled. Follows `given` instead when there is one. */
 function useScrolled(given?: boolean) {
@@ -149,7 +152,7 @@ function IconGroup({ actions }: { actions: PillAction[] }) {
           className: cn(
             "relative flex size-[45px] cursor-pointer items-center justify-center rounded-full text-background transition-colors",
             action.active ? "bg-background/25" : "bg-background/10 hover:bg-background/20",
-            FOCUS
+            CAPSULE_FOCUS
           ),
         }
         const glyph = (

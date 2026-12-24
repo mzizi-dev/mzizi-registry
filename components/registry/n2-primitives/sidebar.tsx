@@ -258,7 +258,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       size="icon-sm"
       // Its own data-slot takes it out of the theme's button rule, so it carries its own look.
       className={cn(
-        "inline-flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:pointer-fine:size-[33px] [&_svg]:size-[21px]",
+        "inline-flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:pointer-fine:size-[33px] [&_svg]:size-[21px]",
         className
       )}
       onClick={(event) => {

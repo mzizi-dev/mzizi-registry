@@ -42,7 +42,7 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
 const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full \
      bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
-     transition-transform active:scale-95 outline-none focus-visible:outline-2 \
+     transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const NAV: &str = "fixed z-50 flex items-center border-border md:hidden";
@@ -59,7 +59,7 @@ const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
      to-transparent md:hidden";
 
 const NAV_ITEM: &str = "relative flex min-h-[49px] min-w-[56px] flex-col items-center \
-     justify-center gap-[3px] py-1 text-sm font-medium transition-colors outline-none \
+     justify-center gap-[3px] py-1 text-sm font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /// Where the menu sits.

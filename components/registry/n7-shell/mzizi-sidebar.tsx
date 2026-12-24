@@ -168,7 +168,7 @@ export function MziziSidebar({
             type="button"
             aria-label="Close menu"
             onClick={() => setOpenMobile(false)}
-            className="absolute top-2 right-2 flex size-[45px] cursor-pointer items-center justify-center rounded-full bg-sidebar outline-none hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-ring"
+            className="absolute top-2 right-2 flex size-[45px] cursor-pointer items-center justify-center rounded-full bg-sidebar hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-ring"
           >
             <X aria-hidden="true" className="size-[21px]" />
           </button>

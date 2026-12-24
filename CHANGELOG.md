@@ -18,6 +18,16 @@ Refs #866.
 - **`mzizi-identity`:** the rules as plain functions with no screen in them. `personName`, `profileInitials`, `isChild`, `profileVisibility` (a child's profile is never public; a value it does not know is private), `canSeeProfile`, `withChoice` and `activityGroups`.
 - **What moved:** `mzizi-profile-card`, `-tabs`, `-parts`, `-page`, `-page-layout`, `-block`, `-header`, `-settings` and `mzizi-settings-page` now live in `components/registry/n13-identity/`. Their names, install addresses and installed paths are the same, so an app changes nothing. Their node reads 13, and `ui.mzizi.dev` still serves them.
 
+### Fixed — the focus ring shows again in the header, menu, sidebar and settings rows (2026-12-24, #866)
+
+- `outline-none` beside `focus-visible:outline-2` turned the ring off in every state, so someone using a keyboard or a TV remote could not see where they were. Fixed in `mzizi-header`, `mzizi-bottom-nav` (React and Rust), `mzizi-sidebar`, `sidebar`, `settings-layout` and `mzizi-user-menu`. **Reinstall these from 4.57.0 if you took them from 4.56.0.**
+- In the header's icon group the ring takes the colour of the icons, because the page's ring disappears on the brand colour.
+- A test now refuses the combination.
+
+### Added — `video-off` icon (2026-12-24, #866)
+
+`VideoOff` in `mzizi-icons`, for a call with the camera off.
+
 ### Changed — Interests and Activities behave the same in every app (2026-12-24, #866)
 
 - **`ActivityPicker`** takes `interests`, the ids a person chose, and then the whole list in `groups`. It leaves out an interest with no activities, and puts activities still chosen under an interest that no longer is last, under "Other activities you chose", so that they can be removed. Without `interests` it draws the groups given, but no longer an empty one.
