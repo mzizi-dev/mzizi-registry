@@ -157,6 +157,13 @@ describe("MziziBottomNav", () => {
     expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
   });
 
+  it("marks no item while the page has no address yet", () => {
+    path = null as unknown as string;
+    const { box } = render(<MziziBottomNav items={items} />);
+    expect(box.querySelectorAll("nav a")).toHaveLength(items.length);
+    expect(box.querySelector("[aria-current]")).toBeNull();
+  });
+
   it("stands in the page's flow when asked, with no fade over the page", () => {
     const { box } = render(<MziziBottomNav items={items} inFlow />);
     const nav = box.querySelector("nav")!;
