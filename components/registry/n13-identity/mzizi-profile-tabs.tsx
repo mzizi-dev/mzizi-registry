@@ -94,7 +94,7 @@ export function MziziProfileTabs({
       }
       return
     }
-    const at = tabs.findIndex((tab) => tab.id === activeTab)
+    const at = tabs.findIndex((tab) => tab.id === reachable)
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
     const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key]
     const to =

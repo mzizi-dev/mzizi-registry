@@ -26,6 +26,8 @@ export type { ProfileSignIn }
    Every part that shows something the app has to fetch takes `loading`,
    `failed` and `onRetry`. A read that failed never says "none".
 
+   The rows are marked for a TV remote, as `use-remote-navigation` describes.
+
    The look is in `styles/pattern/mzizi-profile.css`.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -61,7 +63,7 @@ function PartState({
     )
   if (failed)
     return (
-      <div role="alert" data-slot="profile-failed">
+      <div role="alert" data-slot="profile-failed" data-remote-row="">
         <p>{what} did not load.</p>
         {onRetry && (
           <Button type="button" variant="outline" onClick={onRetry}>
@@ -101,7 +103,13 @@ export function ThemeChoice({
 }) {
   const name = React.useId()
   return (
-    <div role="radiogroup" aria-label={label} data-slot="theme-choice" className={className}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      data-slot="theme-choice"
+      data-remote-row=""
+      className={className}
+    >
       {THEMES.map((theme) => (
         <label key={theme.value} data-slot="theme-choice-option">
           <input
@@ -155,7 +163,7 @@ export function DeviceList({
     >
       <ul data-slot="device-list" className={className}>
         {devices.map((device) => (
-          <li key={device.id} data-slot="profile-row">
+          <li key={device.id} data-slot="profile-row" data-remote-row="">
             <span aria-hidden="true" data-slot="profile-row-icon">
               {device.icon ?? <Smartphone />}
             </span>
@@ -207,7 +215,10 @@ export function OrganizationList({
   organizations = [],
   className,
   ...state
-}: ProfilePartState & { organizations?: ProfileOrganization[]; className?: string }) {
+}: ProfilePartState & {
+  organizations?: ProfileOrganization[]
+  className?: string
+}) {
   return (
     <PartState
       {...state}
@@ -231,7 +242,7 @@ export function OrganizationList({
             </>
           )
           return (
-            <li key={organization.id}>
+            <li key={organization.id} data-remote-row="">
               {organization.href !== undefined ? (
                 <a href={organization.href} data-slot="profile-row">
                   {inner}
@@ -268,7 +279,7 @@ function Chips({
   onToggle?: Toggle
 }) {
   return (
-    <div role="group" aria-label={label} data-slot="profile-chips">
+    <div role="group" aria-label={label} data-slot="profile-chips" data-remote-row="">
       {options.map((option) => {
         const on = selected.includes(option.id)
         return (
@@ -381,7 +392,11 @@ export function ActivityPicker({
   const sections = shown.others.length
     ? [
         ...shown.groups,
-        { id: `${heading}-others`, label: "Other activities you chose", activities: shown.others },
+        {
+          id: `${heading}-others`,
+          label: "Other activities you chose",
+          activities: shown.others,
+        },
       ]
     : shown.groups
   return (
@@ -578,7 +593,7 @@ export function AppList({
           </>
         )
         return (
-          <li key={app.id}>
+          <li key={app.id} data-remote-row="">
             {here ? (
               <span aria-current="true" data-slot="profile-row">
                 {inner}
@@ -634,9 +649,16 @@ export function WelcomeStep({
   const id = React.useId()
   const file = React.useRef<HTMLInputElement>(null)
   const [draft, setDraft] = React.useState(name)
+  const [known, setKnown] = React.useState(name)
   const [chosen, setChosen] = React.useState<File>()
   const [preview, setPreview] = React.useState<string>()
+  const [unreadable, setUnreadable] = React.useState(false)
   const { progress, saving, run, clear } = useSaveProgress()
+  // A name that arrives late is filled in, without losing what is being typed.
+  if (known !== name) {
+    setKnown(name)
+    if (draft === known) setDraft(name)
+  }
   const clean = draft.trim().replace(/\s+/g, " ")
 
   React.useEffect(() => {
@@ -645,7 +667,13 @@ export function WelcomeStep({
     // Only the picture's pixels are drawn, never the file itself.
     pictureOf(chosen).then(
       (picture) => !stale && setPreview(picture),
-      () => !stale && setPreview(undefined)
+      () => {
+        if (stale) return
+        // A picture that cannot be shown here is not sent either.
+        setChosen(undefined)
+        setPreview(undefined)
+        setUnreadable(true)
+      }
     )
     return () => {
       stale = true
@@ -690,9 +718,16 @@ export function WelcomeStep({
             onChange={(event) => {
               const next = event.target.files?.[0]
               event.target.value = ""
-              if (next) setChosen(next)
+              if (!next) return
+              setUnreadable(false)
+              setChosen(next)
             }}
           />
+          {unreadable && (
+            <p role="alert" data-slot="profile-hint">
+              That photo could not be opened. Try another one.
+            </p>
+          )}
         </>
       )}
       <div data-slot="welcome-step-field">

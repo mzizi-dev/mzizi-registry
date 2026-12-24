@@ -89,6 +89,8 @@ export function MziziBottomNav({
 }: MziziBottomNavProps) {
   const pathname = usePathname()
   const floating = variant === "floating"
+  // Five names side by side on a small phone: the room goes to the words.
+  const crowded = floating && items.length > 4
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
@@ -131,7 +133,10 @@ export function MziziBottomNav({
           "relative flex min-h-[49px] flex-col items-center justify-center gap-[3px] py-1",
           "text-sm font-medium transition-colors",
           floating
-            ? "min-w-[45px] rounded-full px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
+            ? cn(
+                "min-w-[45px] rounded-full",
+                crowded ? "px-[3px]" : "px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
+              )
             : "min-w-[56px] rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
           active
@@ -148,7 +153,7 @@ export function MziziBottomNav({
           />
         )}
         <Icon className={cn("size-[21px]", active ? "stroke-[2.2]" : "stroke-[1.8]")} />
-        {showLabels && <span>{item.label}</span>}
+        {showLabels && <span className="max-w-full truncate">{item.label}</span>}
       </a>
     )
   }

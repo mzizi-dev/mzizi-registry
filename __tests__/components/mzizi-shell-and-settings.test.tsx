@@ -102,6 +102,22 @@ describe("MziziHeader", () => {
     expect(box.querySelector('[data-slot="mineral-strip"]')).not.toBeNull();
   });
 
+  it("shows the short name, and keeps the whole name on the home link", () => {
+    const { box, rerender } = render(
+      <MziziHeader
+        appName="Bundu Family"
+        shortName="Family"
+        sidebarTrigger="never"
+      />,
+    );
+    const home = box.querySelector("a")!;
+    expect(home.textContent).toBe("Family");
+    expect(home.getAttribute("aria-label")).toBe("Bundu Family home");
+    rerender(<MziziHeader appName="Events" sidebarTrigger="never" />);
+    expect(home.textContent).toBe("Events");
+    expect(home.hasAttribute("aria-label")).toBe(false);
+  });
+
   it("takes the page's surface once the page has scrolled", () => {
     const { box } = render(
       <MziziHeader

@@ -82,6 +82,11 @@ export interface PillAction {
 export interface MziziHeaderProps {
   /** The product's name, in the serif beside the mark. */
   appName?: string
+  /**
+   * The word beside the mark, where the mark already says the rest: "Family" for Bundu Family.
+   * `appName` stays the home link's name for screen readers. On a phone under 384px the mark stands alone.
+   */
+  shortName?: string
   /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
   brand?: BrandName
   /** A mark of the product's own, 28px square, in place of the brand's. */
@@ -191,6 +196,7 @@ function IconGroup({ actions }: { actions: PillAction[] }) {
 
 export function MziziHeader({
   appName,
+  shortName,
   logo,
   homeHref = "/",
   navItems = [],
@@ -219,7 +225,9 @@ export function MziziHeader({
         { ...icons.profile, icon: User, label: icons.profile.label ?? "Profile" },
       ]
     : pillActions
-  const name = scrolled && scrollTitle ? scrollTitle : appName
+  const title = scrolled ? scrollTitle : undefined
+  const name = title || shortName || appName
+  const isShort = !title && !!shortName
 
   function isActive(item: NavItem) {
     if (activeHref !== undefined) return item.href === activeHref
@@ -269,6 +277,7 @@ export function MziziHeader({
             )}
             <a
               href={homeHref}
+              aria-label={isShort ? `${appName ?? shortName} home` : undefined}
               className={cn(
                 "flex min-h-[45px] min-w-0 items-center gap-2 rounded-full",
                 showBrand === "phone" && "md:hidden",
@@ -279,7 +288,12 @@ export function MziziHeader({
                 {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
               </span>
               {name && (
-                <span className="min-w-0 truncate font-serif text-sm leading-normal font-semibold text-foreground min-[420px]:text-base md:text-xl">
+                <span
+                  className={cn(
+                    "min-w-0 truncate font-serif text-sm leading-normal font-semibold text-foreground min-[420px]:text-base md:text-xl",
+                    isShort && "max-[383.98px]:hidden"
+                  )}
+                >
                   {name}
                 </span>
               )}

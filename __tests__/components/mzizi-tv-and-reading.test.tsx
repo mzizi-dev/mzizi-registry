@@ -1,5 +1,5 @@
 /**
- * The TV menu, the arrow keys under it, and the reading page. A remote has four arrows, OK and Back, so
+ * The TV menu, Settings on a TV, the arrow keys under both, and the reading page. A remote has four arrows, OK and Back, so
  * these tests press nothing else.
  */
 import * as React from "react";
@@ -12,6 +12,12 @@ import {
   MziziPageSection,
   MziziReadingPage,
 } from "@/components/registry/n6-pages/mzizi-reading-page";
+import {
+  DeviceList,
+  InterestPicker,
+  ThemeChoice,
+} from "@/components/registry/n13-identity/mzizi-profile-parts";
+import { MziziTvSettings } from "@/components/registry/n13-identity/mzizi-tv-settings";
 import {
   MziziTvNav,
   type MziziTvNavProps,
@@ -422,5 +428,148 @@ describe("mzizi-reading-page", () => {
     );
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(box.querySelector("[data-nav]")).toBeNull();
+  });
+});
+
+describe("mzizi-tv-settings", () => {
+  const onClose = vi.fn();
+  const onTheme = vi.fn();
+  function Settings({ start = "theme" }: { start?: string }) {
+    const [section, setSection] = React.useState(start);
+    return (
+      <MziziTvSettings
+        sections={[
+          { id: "theme", label: "Theme", icon: Dot, description: "On this TV" },
+          { id: "devices", label: "Devices", icon: Dot },
+          { id: "interests", label: "Interests", icon: Dot },
+        ]}
+        activeSection={section}
+        onSectionChange={setSection}
+        onClose={onClose}
+      >
+        {section === "theme" && (
+          <ThemeChoice value="light" onValueChange={onTheme} />
+        )}
+        {section === "devices" && (
+          <DeviceList
+            devices={[
+              { id: "tv", name: "This TV", current: true },
+              { id: "phone", name: "Phone" },
+              { id: "tablet", name: "Tablet" },
+            ]}
+            onSignOut={() => {}}
+          />
+        )}
+        {section === "interests" && (
+          <div data-remote-row="">
+            <InterestPicker
+              interests={[
+                { id: "a", label: "Farming" },
+                { id: "b", label: "Music" },
+              ]}
+              onToggle={() => {}}
+            />
+            <button type="button">Done</button>
+          </div>
+        )}
+      </MziziTvSettings>
+    );
+  }
+  beforeEach(() => {
+    onClose.mockClear();
+    onTheme.mockClear();
+  });
+  const heading = (box: Element) => box.querySelector("h2")?.textContent;
+  const label = () =>
+    document.activeElement?.getAttribute("aria-label") ?? here();
+
+  it("starts on the section shown, and shows each one on the way past it", () => {
+    const { box } = render(<Settings start="devices" />);
+    expect(here()).toBe("Devices");
+    press("ArrowUp");
+    expect(heading(box)).toBe("Theme");
+    expect(box.textContent).toContain("On this TV");
+    press("ArrowDown");
+    press("ArrowDown");
+    expect(heading(box)).toBe("Interests");
+  });
+
+  it("goes into a section row by row, and comes back to its name", () => {
+    render(<Settings start="devices" />);
+    press("ArrowRight");
+    expect(label()).toBe("Sign out Phone");
+    press("ArrowDown");
+    expect(label()).toBe("Sign out Tablet");
+    press("ArrowLeft");
+    expect(here()).toBe("Devices");
+  });
+
+  it("reaches Close above the first section", () => {
+    render(<Settings />);
+    press("ArrowUp");
+    expect(here()).toBe("Close");
+    press("Enter");
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("chooses a theme with OK, which a browser does not do for a radio button", () => {
+    render(<Settings />);
+    press("ArrowRight");
+    expect((document.activeElement as HTMLInputElement).value).toBe("light");
+    press("ArrowRight");
+    press("Enter");
+    expect(onTheme.mock.calls).toEqual([["dark"]]);
+  });
+
+  it("closes with Back, and focus goes back to where it was", () => {
+    const { rerender, box } = render(<button type="button">Open</button>);
+    box.querySelector("button")!.focus();
+    const page = render(<Settings />);
+    expect(press("GoBack").defaultPrevented).toBe(true);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    page.rerender(<></>);
+    expect(here()).toBe("Open");
+    rerender(<></>);
+  });
+
+  it("leaves the keys to a dialog that is open over it", () => {
+    render(<Settings />);
+    const { box } = render(<button type="button">Sure?</button>);
+    box.querySelector("button")!.focus();
+    press("GoBack");
+    press("ArrowDown");
+    expect(onClose).not.toHaveBeenCalled();
+    expect(here()).toBe("Sure?");
+  });
+
+  it("shows the first section for an address that names none", () => {
+    const { box } = render(<Settings start="nothing" />);
+    expect(heading(box)).toBe("Theme");
+    expect(here()).toBe("Theme");
+  });
+
+  it("is not held by a row that an app put around a part's own rows", () => {
+    const { box } = render(
+      <div>
+        <div data-remote-row="">
+          <DeviceList
+            devices={[
+              { id: "a", name: "A" },
+              { id: "b", name: "B" },
+            ]}
+            onSignOut={() => {}}
+          />
+        </div>
+        <button type="button" data-remote-row="">
+          After
+        </button>
+      </div>,
+    );
+    const panel = box.firstElementChild as HTMLElement;
+    panel.querySelector("button")!.focus();
+    act(() => void moveFocus(panel, "ArrowDown"));
+    expect(label()).toBe("Sign out B");
+    act(() => void moveFocus(panel, "ArrowDown"));
+    expect(here()).toBe("After");
   });
 });

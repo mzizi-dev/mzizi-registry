@@ -64,6 +64,11 @@ export interface SidebarSection {
 interface MziziSidebarProps {
   sections: SidebarSection[]
   appName?: string
+  /**
+   * The word beside the mark, where the mark already says the rest: "Family" for Bundu Family.
+   * `appName` stays the home link's name for screen readers.
+   */
+  shortName?: string
   /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
   brand?: BrandName
   /** A mark of the product's own, 28px square, in place of the brand's. */
@@ -82,6 +87,7 @@ interface MziziSidebarProps {
 export function MziziSidebar({
   sections,
   appName,
+  shortName,
   brand = "nyuchi",
   logo,
   header,
@@ -92,6 +98,7 @@ export function MziziSidebar({
   variant = "sidebar",
   className,
 }: MziziSidebarProps) {
+  const name = shortName || appName
   const pathname = usePathname()
   const { isMobile, setOpenMobile } = useSidebar()
 
@@ -151,14 +158,14 @@ export function MziziSidebar({
               "focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
               "rounded-[var(--radius-inner,7px)]"
             )}
-            aria-label={appName ? `${appName} home` : "Home"}
+            aria-label={appName || shortName ? `${appName ?? shortName} home` : "Home"}
           >
             <span data-slot="mzizi-sidebar-logo" className="flex shrink-0 items-center">
-              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!appName} />}
+              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
             </span>
-            {appName && (
+            {name && (
               <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">
-                {appName}
+                {name}
               </span>
             )}
           </a>

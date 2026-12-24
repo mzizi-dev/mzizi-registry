@@ -495,6 +495,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-trust-tier-data": "n3",
   "mzizi-trust-tiers": "n3",
   "mzizi-tv-nav": "n7",
+  "mzizi-tv-settings": "n13",
   "mzizi-update-prompt": "n7",
   "mzizi-user-card": "n3",
   "mzizi-user-menu": "n3",

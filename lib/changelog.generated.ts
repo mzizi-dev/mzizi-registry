@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.59.0",
+    title: "v4.59.0 — Settings for the TV remote",
+    description:
+      "Releases the changes merged since v4.58.0 as the next minor (nyuchi/.github#80). Added: mzizi-tv-settings, a person's Settings on a television, with the sections down the side and the open one beside them; it needs styles/pattern/mzizi-tv-settings.css loaded once. It comes from the Bundu Family app. The parts of mzizi-profile-parts are marked for a remote, so they work inside it as they are, and use-remote-navigation no longer counts a row around other rows as a step. Added: mzizi-header and mzizi-sidebar take shortName, the word beside the mark when the mark already says the rest. Fixed in the identity node: WelcomeStep does not send a photo that the browser cannot open and says so, and fills in a name that arrives late; MziziProfileTabs moves on from the first tab when the address names none. Fixed: five longer names fit the floating mzizi-bottom-nav on a 390 px phone, and Ctrl or Cmd and B no longer opens a sidebar around the one that answered.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 59,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-24T17:00:00.000+00:00",
+    created_at: "2026-12-24T17:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.58.0",
     title:
       "v4.58.0 — A menu made for the TV remote, one layout for reading pages, and a signed-out profile",

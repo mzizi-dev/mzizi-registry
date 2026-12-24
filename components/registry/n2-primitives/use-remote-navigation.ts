@@ -21,7 +21,7 @@ import { useEffect, type RefObject } from "react"
    and down go on to the next row, so that no field holds the remote.
 
    Moving into a row lands on its chosen control (`aria-current`,
-   `aria-pressed`, `aria-checked` or `aria-selected`), else its first one.
+   `aria-pressed`, `aria-checked`, `aria-selected` or `checked`), else its first one.
    ═══════════════════════════════════════════════════════════════ */
 
 const EDITABLE = '[contenteditable]:not([contenteditable="false"])'
@@ -39,6 +39,7 @@ const CHOSEN = [
   '[aria-pressed="true"]',
   '[aria-checked="true"]',
   '[aria-selected="true"]',
+  "input:checked",
 ].join(",")
 const ROW = "[data-remote-row]"
 const COLUMN = "[data-remote-column]"
@@ -129,6 +130,9 @@ export function moveFocus(panel: HTMLElement, key: string): boolean {
   const here = columns[inColumn] ?? columns.find((column) => !isAlone(column))
   const rows = Array.from(panel.querySelectorAll<HTMLElement>(ROW)).filter((row) => {
     if (controlsIn(row).length === 0) return false
+    // A row around other rows: each of those is one step.
+    if (Array.from(row.querySelectorAll<HTMLElement>(ROW)).some((one) => controlsIn(one).length))
+      return false
     const column = row.closest<HTMLElement>(COLUMN)
     return column && panel.contains(column) ? column === here : !isAlone(here)
   })
