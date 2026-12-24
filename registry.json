@@ -1932,7 +1932,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/popover",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "App Switcher",
       "type": "registry:ui"
@@ -15343,7 +15344,8 @@
       "name": "mzizi-profile-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/input"
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Profile Card",
       "type": "registry:ui"
@@ -15525,7 +15527,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-card"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-card",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Profile Parts",
       "type": "registry:ui"
@@ -15615,7 +15618,7 @@
         ]
       },
       "name": "mzizi-profile-tabs",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mzizi Profile Tabs",
       "type": "registry:ui"
     },
@@ -21310,7 +21313,10 @@
         "variants": ["menu as a row or a list on a phone", "section with rows"]
       },
       "name": "settings-layout",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/switch"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/switch",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Settings Layout",
       "type": "registry:ui"
     },

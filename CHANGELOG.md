@@ -36,6 +36,7 @@ It carries sample names and its own copy of each setting. Use `mzizi-profile-tab
 - `mzizi-sidebar`: a Close button on phones, where a person using a keyboard or a screen reader had only Escape.
 - `switch`: the theme's inset for controls no longer squeezes the thumb.
 - `mzizi-bottom-nav`: five items fit inside the floating bar on a 360px phone.
+- `mzizi-header`: the product's name stays on one line on a phone, a little smaller, and ends in "…" where it cannot fit.
 
 ### Changed — one header, one floating menu and one app shell for every product (2026-12-24, #866)
 

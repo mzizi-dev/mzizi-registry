@@ -17,10 +17,11 @@
   & :is(h1, h2, h3, p, ul) { margin: 0; }
   & ul { padding: 0; list-style: none; } /* mzizi-spacing-exempt: the rows carry the inset */
   & svg { flex-shrink: 0; }
-  & :is(button, a):focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
+}
+/* Low specificity, so that a control clipped by its container can draw the ring inside. */
+:is(button, a):where([data-slot^="profile-"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 [data-slot="profile-spoken"],

@@ -59,6 +59,8 @@ export function MziziProfileTabs({
   ...props
 }: MziziProfileTabsProps) {
   const base = React.useId()
+  // An address can name a tab that is not there: the first one then takes the keyboard's place in the bar.
+  const reachable = tabs.some((tab) => tab.id === activeTab) ? activeTab : tabs[0]?.id
   const list = React.useRef<HTMLDivElement>(null)
   const panel = React.useRef<HTMLDivElement>(null)
   const heading = React.useRef<HTMLHeadingElement>(null)
@@ -130,7 +132,7 @@ export function MziziProfileTabs({
               id={`${base}-${tab.id}`}
               aria-selected={active}
               aria-controls={`${base}-panel`}
-              tabIndex={active ? 0 : -1}
+              tabIndex={tab.id === reachable ? 0 : -1}
               onClick={() => onTabChange(tab.id)}
             >
               {tab.label}

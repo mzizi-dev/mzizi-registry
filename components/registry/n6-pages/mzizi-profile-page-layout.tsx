@@ -72,10 +72,10 @@ const TIERS = ["unverified", "community", "otp", "government", "licensed"] as co
 
 export function MziziProfilePageLayout(props: MziziProfilePageLayoutProps) {
   // Without `activeTab` the page keeps the tab itself, as it always has.
-  const [own, setOwn] = React.useState(props.tabs[0]?.id ?? "")
+  const [own, setOwn] = React.useState<string>()
   const tabs = {
     tabs: props.tabs,
-    activeTab: props.activeTab ?? own,
+    activeTab: props.activeTab ?? own ?? props.tabs[0]?.id ?? "",
     onTabChange: (id: string) => {
       setOwn(id)
       props.onTabChange?.(id)

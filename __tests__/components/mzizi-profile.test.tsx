@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   SettingsChoice,
   SettingsLinkRow,
+  SettingsSection,
 } from "@/components/registry/n2-primitives/settings-layout";
 import {
   MziziProfileCard,
@@ -179,6 +180,13 @@ describe("MziziProfileTabs", () => {
   });
 });
 
+it("keeps the tab bar reachable when the address names a tab that is not there", () => {
+  const { box } = render(
+    <MziziProfileTabs tabs={TABS} activeTab="gone" onTabChange={() => {}} />,
+  );
+  expect(box.querySelector('[tabindex="0"]')!.textContent).toBe("You");
+});
+
 describe("the parts", () => {
   it("says that a list is loading or did not load, never that it is empty", () => {
     const { box, rerender } = render(<DeviceList loading />);
@@ -225,6 +233,43 @@ describe("the parts", () => {
       ["sport", false],
       ["music", true],
     ]);
+  });
+
+  it("still says that a change failed when a later one is saved", async () => {
+    let refuse = () => {};
+    const toggle = vi
+      .fn()
+      .mockImplementationOnce(
+        () => new Promise((_, reject) => (refuse = () => reject(new Error()))),
+      );
+    const { box } = render(
+      <InterestPicker
+        interests={[
+          { id: "sport", label: "Sport" },
+          { id: "music", label: "Music" },
+        ]}
+        onToggle={toggle}
+      />,
+    );
+    await press(button(box, "Sport"));
+    await press(button(box, "Music"));
+    expect(said(box)).toBe("Saving");
+    await act(async () => refuse());
+    expect(said(box)).toBe("That change was not saved. Try again.");
+  });
+
+  it("leaves out a section with no rows, and does not follow a disabled link", () => {
+    const { box } = render(
+      <>
+        <SettingsSection title="Language" rows>
+          {false}
+        </SettingsSection>
+        <SettingsLinkRow label="Help" href="/help" disabled />
+      </>,
+    );
+    expect(box.querySelector("section")).toBeNull();
+    expect(box.querySelector("a")).toBeNull();
+    expect(box.querySelector("button")!.disabled).toBe(true);
   });
 
   it("offers one theme and one choice at a time", async () => {

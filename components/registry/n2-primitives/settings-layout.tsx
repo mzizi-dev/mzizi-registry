@@ -180,6 +180,8 @@ function SettingsSection({
   rows?: boolean
 }) {
   const id = React.useId()
+  // An app leaves out the rows it has no use for: with none left, there is no empty card.
+  if (React.Children.toArray(children).length === 0) return null
   return (
     <section
       data-slot="settings-section"
@@ -372,7 +374,7 @@ function SettingsLinkRow({
       {chevron && <ChevronRight aria-hidden="true" className="size-[17px] shrink-0" />}
     </>
   )
-  if (href !== undefined)
+  if (href !== undefined && !disabled)
     return (
       <a {...shared} href={href} {...props}>
         {inner}

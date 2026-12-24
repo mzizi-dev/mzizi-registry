@@ -112,16 +112,26 @@ export interface SaveProgress {
 /** Runs what the app does with a change and keeps the words for it: saving, saved, or not saved. */
 export function useSaveProgress() {
   const [progress, setProgress] = React.useState<SaveProgress>()
+  const pending = React.useRef(0)
+  const failure = React.useRef<string>(undefined)
   const run = async (work: () => unknown, saved: string, unsaved: string): Promise<boolean> => {
+    if (!pending.current) failure.current = undefined
+    pending.current += 1
     setProgress({ kind: "saving", text: "Saving" })
+    let ok = true
     try {
       await work()
-      setProgress({ kind: "saved", text: saved })
-      return true
     } catch {
-      setProgress({ kind: "failed", text: unsaved })
-      return false
+      ok = false
+      failure.current = unsaved
     }
+    pending.current -= 1
+    // Changes can overlap: speak once all are done, and never let a later "Saved" hide one that failed.
+    if (!pending.current)
+      setProgress(
+        failure.current ? { kind: "failed", text: failure.current } : { kind: "saved", text: saved }
+      )
+    return ok
   }
   return {
     progress,

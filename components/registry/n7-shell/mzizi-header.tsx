@@ -276,7 +276,7 @@ export function MziziHeader({
                 {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
               </span>
               {name && (
-                <span className="line-clamp-2 min-w-0 font-serif text-base leading-tight font-semibold text-foreground md:line-clamp-1 md:text-xl">
+                <span className="min-w-0 truncate font-serif text-sm leading-normal font-semibold text-foreground min-[420px]:text-base md:text-xl">
                   {name}
                 </span>
               )}
