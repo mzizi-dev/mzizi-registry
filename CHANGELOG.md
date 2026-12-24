@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.57.0] - 2026-12-24
+
+Releases the changes merged since 4.56.0 as the next minor (nyuchi/.github#80). Identity becomes a node of its own, Interests and Activities behave the same in every app, and the keyboard focus ring shows again.
+
+### Changed — `mzizi-rs` crates 0.17.0: the menu's focus ring, the identity node and `video-off` (2026-12-24, #866)
+
+Every crate moves from 0.16.0 to 0.17.0.
+
 ### Added — N13 identity: a person's own pages are a node of the helix (2026-12-24, #866)
 
 Refs #866.
