@@ -36,7 +36,6 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
   & :is(h1, h2) {
-    margin: 0;
     font-family: var(--font-family-serif);
     font-weight: 600;
     line-height: 1.25;
@@ -49,6 +48,11 @@
     max-width: 42em;
     font-size: clamp(1.0625rem, 3vmin, 2.5rem);
   }
+}
+
+/* In a layer, so that an app's own classes can still set a margin. */
+@layer components {
+  [data-slot="mzizi-page-body"] :is(h1, h2) { margin: 0; }
 }
 
 [data-slot="page-body-header"],

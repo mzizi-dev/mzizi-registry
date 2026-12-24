@@ -184,6 +184,38 @@ describe("mzizi-tv-nav", () => {
     expect(here()).toBe("Home");
   });
 
+  it("reaches the bar and the sidebar past a screen with columns of its own", () => {
+    const { box } = render(
+      tv({
+        children: (
+          <>
+            <div data-remote-column="alone">
+              <button data-remote-row="">Side</button>
+            </div>
+            <div data-remote-column="">
+              <button data-remote-row="">Top</button>
+              <button data-remote-row="">Low</button>
+            </div>
+          </>
+        ),
+      }),
+    );
+    press("ArrowUp");
+    expect(here()).toBe("Low");
+    press("ArrowLeft");
+    expect(here()).toBe("Side");
+    press("ArrowRight");
+    expect(here()).toBe("Top");
+    press("ArrowDown");
+    press("ArrowDown");
+    expect(here()).toBe("Home");
+    press("ArrowLeft");
+    expect(sidebar(box).dataset.state).toBe("open");
+    press("ArrowRight");
+    expect(sidebar(box).dataset.state).toBe("closed");
+    expect(here()).toBe("Home");
+  });
+
   it("gives the remote away while paused, and takes it back after", () => {
     const { box, rerender } = render(tv({ paused: true }));
     expect(document.activeElement).toBe(document.body);
@@ -261,6 +293,61 @@ describe("moveFocus", () => {
     box.style.direction = "rtl";
     focus(box, "a");
     moveFocus(box, "ArrowLeft");
+    expect(document.activeElement?.id).toBe("b");
+  });
+
+  it("never holds the remote in a field: up and down go on", () => {
+    for (const field of [
+      "email",
+      "number",
+      "date",
+      "text",
+      "submit",
+      "range",
+    ]) {
+      const box = panel(
+        `<input id="a" type="${field}" data-remote-row><button id="b" data-remote-row></button>`,
+      );
+      focus(box, "a");
+      expect(moveFocus(box, "ArrowDown")).toBe(true);
+      expect(document.activeElement?.id, field).toBe("b");
+      box.remove();
+    }
+  });
+
+  it("goes on from a list once its last choice is reached", () => {
+    const box = panel(
+      `<select id="a" data-remote-row><option>1<option>2</select><button id="b" data-remote-row></button>`,
+    );
+    focus(box, "a");
+    expect(moveFocus(box, "ArrowDown")).toBe(false);
+    box.querySelector("select")!.selectedIndex = 1;
+    expect(moveFocus(box, "ArrowDown")).toBe(true);
+    expect(document.activeElement?.id).toBe("b");
+  });
+
+  it("passes over a control that is not drawn", () => {
+    const box =
+      panel(`<div data-remote-row><button id="a"></button><input type="file" hidden><button id="b"></button></div>
+      <div data-remote-row style="display:none"><button></button></div>
+      <button id="c" data-remote-row></button>`);
+    focus(box, "a");
+    moveFocus(box, "ArrowRight");
+    expect(document.activeElement?.id).toBe("b");
+    moveFocus(box, "ArrowDown");
+    expect(document.activeElement?.id).toBe("c");
+  });
+
+  it("moves the cursor in an editable text first, and leaves at its end", () => {
+    const box = panel(
+      `<div data-remote-row><div id="a" contenteditable="true" tabindex="0">Mhoro</div><button id="b"></button></div>`,
+    );
+    focus(box, "a");
+    const text = box.querySelector("#a")!.firstChild!;
+    getSelection()!.collapse(text, 2);
+    expect(moveFocus(box, "ArrowRight")).toBe(false);
+    getSelection()!.collapse(text, 5);
+    expect(moveFocus(box, "ArrowRight")).toBe(true);
     expect(document.activeElement?.id).toBe("b");
   });
 

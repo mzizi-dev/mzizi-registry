@@ -37,6 +37,10 @@ Refs #866. Found while Mukoko Weather became the first app on the identity node.
 
 Refs #866. An app that gives every button a minimum height stretched the switch into a tall pill. The track now ignores that height; the touch area around it is unchanged.
 
+### Fixed — an app's own content keeps its spacing inside the profile tabs (2026-12-24, #866)
+
+Refs #866. `mzizi-profile.css` cleared the margins of every heading, paragraph and list inside the tabs, the app's own included. That one rule is now in `@layer components`, so an app's classes win.
+
 ### Changed — `mzizi-rs` crates 0.18.0: the icons `log-in` and `laptop` (2026-12-24, #866)
 
 Every crate moves from 0.17.0 to 0.18.0.

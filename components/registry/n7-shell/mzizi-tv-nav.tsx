@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { moveFocus } from "@/hooks/use-remote-navigation"
+import { landingIn, moveFocus } from "@/hooks/use-remote-navigation"
 import { PanelLeft } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -19,7 +19,8 @@ import { PanelLeft } from "@/lib/icons"
    - Focus always has a place to be, and goes back to the current section
      when the bar fades.
    - The screen's own controls join in with `data-remote-row`, as
-     `use-remote-navigation` describes.
+     `use-remote-navigation` describes, columns included. Down past its last
+     row leads to the bar, and up from the bar leads back.
    - The look is in `styles/pattern/mzizi-tv-nav.css`.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -54,11 +55,18 @@ export interface MziziTvNavProps extends React.ComponentProps<"div"> {
 /** Back on a remote: Escape in a browser, and the names that TV browsers send. */
 const BACK = new Set(["Escape", "GoBack", "BrowserBack", "XF86Back"])
 
+const TYPED = [
+  "textarea",
+  "select",
+  '[contenteditable]:not([contenteditable="false"])',
+  "input" +
+    ["checkbox", "radio", "button", "submit", "reset", "image", "file", "range"]
+      .map((type) => `:not([type="${type}"])`)
+      .join(""),
+].join(",")
+
 /** Someone in the middle of typing keeps the bar and the place they are in. */
-const isTyping = () =>
-  !!document.activeElement?.matches(
-    'textarea,select,[contenteditable="true"],input:not([type="checkbox"]):not([type="radio"]):not([type="button"])'
-  )
+const isTyping = () => !!document.activeElement?.matches(TYPED)
 
 function Item({ item, current }: { item: TvNavItem; current: boolean }) {
   const { icon: Icon } = item
@@ -98,6 +106,7 @@ export function MziziTvNav({
   ...props
 }: MziziTvNavProps) {
   const root = React.useRef<HTMLDivElement>(null)
+  const screen = React.useRef<HTMLDivElement>(null)
   const bar = React.useRef<HTMLElement>(null)
   const sidebar = React.useRef<HTMLElement>(null)
   const [idle, setIdle] = React.useState(false)
@@ -111,6 +120,37 @@ export function MziziTvNav({
     const at = bar.current?.querySelector<HTMLElement>('[aria-current="page"]')
     ;(at ?? bar.current?.querySelector<HTMLElement>('[data-slot="tv-nav-item"]'))?.focus()
   }, [])
+
+  /** One arrow press. The sidebar, the screen and the bar each keep to themselves, and meet only here. */
+  const move = React.useCallback(
+    (key: string): boolean => {
+      const from = document.activeElement
+      const place = [sidebar, screen, bar].find((part) => part.current?.contains(from))
+      if (!place?.current) return false
+      const rtl = getComputedStyle(place.current).direction === "rtl"
+      if (place === sidebar && key === (rtl ? "ArrowLeft" : "ArrowRight")) {
+        focusCurrent()
+        return true
+      }
+      if (!moveFocus(place.current, key)) return false
+      if (document.activeElement !== from) return true
+      // Nothing further that way in this part.
+      if (place === screen && key === "ArrowDown") focusCurrent()
+      if (place === bar && key === (rtl ? "ArrowRight" : "ArrowLeft") && sidebar.current)
+        landingIn(sidebar.current)?.focus()
+      if (place === bar && key === "ArrowUp") {
+        const rows = screen.current?.querySelectorAll<HTMLElement>("[data-remote-row]") ?? []
+        Array.from(rows)
+          .filter((row) => !row.closest('[data-remote-column="alone"]'))
+          .map(landingIn)
+          .filter(Boolean)
+          .pop()
+          ?.focus()
+      }
+      return true
+    },
+    [focusCurrent]
+  )
 
   // The remote always has a place to start from, also once a dialog has closed.
   React.useEffect(() => {
@@ -170,9 +210,7 @@ export function MziziTvNav({
         if (!active || active === document.body) {
           event.preventDefault()
           focusCurrent()
-        } else if (root.current?.contains(active) && moveFocus(root.current, key)) {
-          event.preventDefault()
-        }
+        } else if (move(key)) event.preventDefault()
       }
     }
     const onKeyUp = (event: KeyboardEvent) => {
@@ -201,7 +239,7 @@ export function MziziTvNav({
       window.removeEventListener("pointermove", onPointer, true)
       window.removeEventListener("pointerdown", onPointer, true)
     }
-  }, [paused, hideAfter, focusCurrent])
+  }, [paused, hideAfter, focusCurrent, move])
 
   const changeSidebar = (next: boolean) => {
     if (next === open) return
@@ -218,13 +256,11 @@ export function MziziTvNav({
       className={className}
       {...props}
     >
-      {/* Before the bar, because left leads to the column before it. */}
       <nav
         ref={sidebar}
         aria-label="Everything in the app"
         data-slot="tv-nav-sidebar"
         data-state={open ? "open" : "closed"}
-        data-remote-column="alone"
         onFocus={() => changeSidebar(true)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) changeSidebar(false)
@@ -239,8 +275,10 @@ export function MziziTvNav({
           ))}
         </ul>
       </nav>
-      <div data-slot="tv-nav-screen">{children}</div>
-      <nav ref={bar} aria-label="Main" data-slot="tv-nav-bar" data-remote-column="">
+      <div ref={screen} data-slot="tv-nav-screen">
+        {children}
+      </div>
+      <nav ref={bar} aria-label="Main" data-slot="tv-nav-bar">
         {/* Shows that there is more to the left. */}
         <PanelLeft aria-hidden="true" />
         <ul data-remote-row="">

@@ -17,10 +17,14 @@ import { useEffect, type RefObject } from "react"
      down stay in it, and left and right cross to the next one. The value
      "alone" keeps up and down outside it from leading in.
 
+   Typing keeps its keys: left and right move the cursor in a field, and up
+   and down go on to the next row, so that no field holds the remote.
+
    Moving into a row lands on its chosen control (`aria-current`,
    `aria-pressed`, `aria-checked` or `aria-selected`), else its first one.
    ═══════════════════════════════════════════════════════════════ */
 
+const EDITABLE = '[contenteditable]:not([contenteditable="false"])'
 const CONTROLS = [
   "button:not([disabled])",
   'input:not([disabled]):not([type="hidden"])',
@@ -28,6 +32,7 @@ const CONTROLS = [
   "textarea:not([disabled])",
   "a[href]",
   '[tabindex="0"]',
+  EDITABLE,
 ].join(",")
 const CHOSEN = [
   '[aria-current]:not([aria-current="false"])',
@@ -39,27 +44,55 @@ const ROW = "[data-remote-row]"
 const COLUMN = "[data-remote-column]"
 const GRID = "[data-remote-grid]"
 
+/** Focus does nothing on a control that is not drawn, such as the file input behind a button. */
+function isShown(control: HTMLElement) {
+  if (getComputedStyle(control).visibility === "hidden") return false
+  for (let at: Element | null = control; at; at = at.parentElement)
+    if (getComputedStyle(at).display === "none") return false
+  return true
+}
+
 const controlsIn = (row: HTMLElement) =>
-  row.matches(CONTROLS) ? [row] : Array.from(row.querySelectorAll<HTMLElement>(CONTROLS))
+  (row.matches(CONTROLS) ? [row] : Array.from(row.querySelectorAll<HTMLElement>(CONTROLS))).filter(
+    isShown
+  )
 
 const isAlone = (column?: HTMLElement) => column?.dataset.remoteColumn === "alone"
 
+/** Inputs that are pressed, not typed in. */
+const PRESSED = ["checkbox", "radio", "button", "submit", "reset", "image", "file"]
+
+/** True while there is text between the cursor and the side of the box that the key points at. */
+function hasTextLeft(box: Element, back: boolean) {
+  const selection = getSelection()
+  if (!selection?.rangeCount || !selection.isCollapsed) return true
+  const cursor = selection.getRangeAt(0)
+  const rest = document.createRange()
+  rest.selectNodeContents(box)
+  if (back) rest.setEnd(cursor.startContainer, cursor.startOffset)
+  else rest.setStart(cursor.endContainer, cursor.endOffset)
+  return rest.toString() !== ""
+}
+
 /** True where the arrow keys belong to what is typed or chosen in the control. */
 function keepsKey(control: Element | null, key: string) {
-  if (control instanceof HTMLSelectElement) return key === "ArrowUp" || key === "ArrowDown"
+  const back = key === "ArrowLeft" || key === "ArrowUp"
+  const vertical = key === "ArrowUp" || key === "ArrowDown"
+  // A list keeps up and down until its first or last choice, and then lets the remote go on.
+  if (control instanceof HTMLSelectElement)
+    return vertical && control.selectedIndex !== (back ? 0 : control.options.length - 1)
+  if (control?.matches(EDITABLE)) return hasTextLeft(control, back)
   const area = control instanceof HTMLTextAreaElement
   if (!area && !(control instanceof HTMLInputElement)) return false
-  // A slider, a date and the like have no cursor, and use the arrows themselves.
-  if (control.selectionStart === null)
-    return !["checkbox", "radio", "button"].includes(control.type)
-  const back = key === "ArrowLeft" || key === "ArrowUp"
-  if (!area && (key === "ArrowUp" || key === "ArrowDown")) return false
+  if (!area && (vertical || PRESSED.includes(control.type))) return false
+  // A slider, a number and the like do not say where the cursor is, so left and right stay theirs.
+  if (control.selectionStart === null) return true
   const edge = back ? 0 : control.value.length
   return control.selectionStart !== edge || control.selectionEnd !== edge
 }
 
 /** The chosen control of a row or column, or its first one. */
-function landingIn(place: HTMLElement) {
+export function landingIn(place: HTMLElement) {
   const controls = controlsIn(place)
   return controls.find((control) => control.matches(CHOSEN)) ?? controls[0]
 }

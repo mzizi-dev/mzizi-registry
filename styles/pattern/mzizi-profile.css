@@ -24,9 +24,14 @@
 [data-slot="mzizi-profile-tabs"],
 [data-slot="welcome-step"] {
   color: var(--foreground);
-  & :is(h1, h2, h3, p, ul) { margin: 0; }
-  & ul { padding: 0; list-style: none; } /* mzizi-spacing-exempt: the rows carry the inset */
   & svg { flex-shrink: 0; }
+}
+/* In a layer, so that what an app puts inside the tabs keeps the app's own margins and lists. */
+@layer components {
+  :is([data-slot="mzizi-profile-card"], [data-slot="mzizi-profile-tabs"], [data-slot="welcome-step"]) {
+    & :is(h1, h2, h3, p, ul) { margin: 0; }
+    & ul { padding: 0; list-style: none; } /* mzizi-spacing-exempt: the rows carry the inset */
+  }
 }
 /* Low specificity, so that a control clipped by its container can draw the ring inside. */
 :is(button, a):where([data-slot^="profile-"]):focus-visible {
