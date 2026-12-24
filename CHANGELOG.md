@@ -22,8 +22,8 @@ Refs #866. Mukoko Events still took these from Lucide: `radio-tower`, `arrow-up-
 
 Refs #866. Found in the review of `@bundu/identity`.
 
-- **`mzizi-profile-card`:** opening the name editor while a photo uploads no longer hides "Saving" and frees the camera button, so a second photo cannot overtake the first.
-- **`AddressForm`:** when the app tidies the address it was sent, the field shows what the app kept, and Save goes away.
+- **`mzizi-profile-card`:** opening the name editor while a photo uploads no longer hides "Saving" and frees the camera button, so a second photo cannot overtake the first. The pencil waits until the photo is up.
+- **`AddressForm`:** when the app tidies the address it was sent and gives back a new one, the field shows that, and Save goes away.
 
 ## [4.59.0] - 2026-12-24
 

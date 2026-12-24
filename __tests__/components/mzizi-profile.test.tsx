@@ -526,3 +526,16 @@ it("shows the address as the app kept it, and offers no second save", async () =
   rerender(form("56 Baz"));
   expect(input.value).toBe("34 Bar");
 });
+
+it("keeps an address that was not saved when the app's value changes", async () => {
+  const onSave = vi.fn(() => Promise.reject(new Error("offline")));
+  const form = (value: string) => (
+    <AddressForm label="Home address" value={value} onSave={onSave} />
+  );
+  const { box, rerender } = render(form("1 Old"));
+  const input = box.querySelector("input")!;
+  type(input, "12 Foo");
+  await press(button(box, "Save"));
+  rerender(form("2 Other"));
+  expect(input.value).toBe("12 Foo");
+});

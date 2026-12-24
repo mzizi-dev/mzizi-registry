@@ -229,6 +229,7 @@
   background-color: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
+  &:disabled { opacity: 0.5; cursor: default; }
   & > svg { width: 1.3125rem; height: 1.3125rem; }
 }
 

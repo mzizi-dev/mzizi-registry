@@ -351,6 +351,7 @@ function Card({
                 type="button"
                 data-slot="profile-card-pencil"
                 aria-label="Change your name"
+                disabled={saving}
                 onClick={() => {
                   clear()
                   setDraft(name)
