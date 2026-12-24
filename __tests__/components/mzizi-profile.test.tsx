@@ -11,15 +11,16 @@ import {
 import {
   MziziProfileCard,
   profileInitials,
-} from "@/components/registry/n3-brand/mzizi-profile-card";
+} from "@/components/registry/n13-identity/mzizi-profile-card";
 import {
   AppList,
   DeviceList,
+  ActivityPicker,
   InterestPicker,
   ThemeChoice,
-} from "@/components/registry/n3-brand/mzizi-profile-parts";
-import { MziziProfileTabs } from "@/components/registry/n3-brand/mzizi-profile-tabs";
-import { MziziProfilePageLayout } from "@/components/registry/n6-pages/mzizi-profile-page-layout";
+} from "@/components/registry/n13-identity/mzizi-profile-parts";
+import { MziziProfileTabs } from "@/components/registry/n13-identity/mzizi-profile-tabs";
+import { MziziProfilePageLayout } from "@/components/registry/n13-identity/mzizi-profile-page-layout";
 import { bunduAppsFor } from "@/components/registry/n7-shell/app-switcher";
 
 const mounted: Root[] = [];
@@ -233,6 +234,67 @@ describe("the parts", () => {
       ["sport", false],
       ["music", true],
     ]);
+  });
+
+  const LIST = [
+    {
+      id: "sport",
+      label: "Sport",
+      activities: [{ id: "football", label: "Football" }],
+    },
+    {
+      id: "music",
+      label: "Music",
+      activities: [
+        { id: "choir", label: "Choir" },
+        { id: "marimba", label: "Marimba" },
+      ],
+    },
+    { id: "news", label: "News", activities: [] },
+  ];
+
+  it("groups activities by chosen interest, and keeps those left over last so they can be removed", async () => {
+    const toggle = vi.fn();
+    const { box } = render(
+      <ActivityPicker
+        groups={LIST}
+        interests={["sport", "news"]}
+        selected={["choir"]}
+        onToggle={toggle}
+      />,
+    );
+    expect([...box.querySelectorAll("h3")].map((h) => h.textContent)).toEqual([
+      "Sport",
+      "Other activities you chose",
+    ]);
+    expect(box.textContent).not.toContain("Marimba");
+    await press(button(box, "Choir"));
+    expect(toggle.mock.calls).toEqual([["choir", false]]);
+  });
+
+  it("says what to do when no interest is chosen, or none has activities", () => {
+    const { box, rerender } = render(
+      <ActivityPicker groups={LIST} interests={[]} />,
+    );
+    expect(box.textContent).toContain("Choose an interest first.");
+    rerender(<ActivityPicker groups={LIST} interests={["news"]} />);
+    expect(box.textContent).toContain("have no activities yet");
+    // Without `interests`, the groups given are the chosen ones, as in 4.56.0.
+    rerender(<ActivityPicker groups={LIST} />);
+    expect(box.querySelectorAll("h3")).toHaveLength(2);
+  });
+
+  it("offers sign-in above the chips, the same in both tabs, only when asked", () => {
+    const { box, rerender } = render(
+      <InterestPicker interests={LIST} signIn={{ href: "/sign-in" }} />,
+    );
+    const line = "Sign in to keep these in News, Events and Weather";
+    expect(box.textContent).toContain(line);
+    expect(box.querySelector("a")!.getAttribute("href")).toBe("/sign-in");
+    rerender(<ActivityPicker groups={LIST} signIn={{ href: "/sign-in" }} />);
+    expect(box.textContent).toContain(line);
+    rerender(<InterestPicker interests={LIST} />);
+    expect(box.textContent).not.toContain(line);
   });
 
   it("still says that a change failed when a later one is saved", async () => {

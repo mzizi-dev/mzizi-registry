@@ -26,7 +26,7 @@
 //! entry touching the discovery rung renders with a confident wrong colour and a tooltip
 //! admitting it does not know.
 //!
-//! So [`NodeStyle`] rows are a parameter. [`default_node_styles`] covers N1–N12 and is a
+//! So [`NodeStyle`] rows are a parameter. [`default_node_styles`] covers N1–N13 and is a
 //! DEFAULT, not a definition — a caller reading `/api/v1/architecture` gets one that cannot
 //! go stale.
 //!
@@ -95,7 +95,7 @@ impl NodeStyle {
 
 /// The node set as it stands. A DEFAULT — see the module docs.
 ///
-/// N1–N10 keep exactly the colours the `.tsx` gave them. N11 and N12 are added because the
+/// N1–N10 keep exactly the colours the `.tsx` gave them. N11 to N13 are added because the
 /// `.tsx` rendered them as "Unknown" in a horizontal-axis colour it had not been asked for.
 #[must_use]
 pub fn default_node_styles() -> Vec<NodeStyle> {
@@ -112,6 +112,7 @@ pub fn default_node_styles() -> Vec<NodeStyle> {
         NodeStyle::new(10, "Documentation", NodeAccent::Gold),
         NodeStyle::new(11, "Discovery", NodeAccent::Gold),
         NodeStyle::new(12, "Skills", NodeAccent::Gold),
+        NodeStyle::new(13, "Identity", NodeAccent::Gold),
     ]
 }
 
@@ -291,7 +292,7 @@ mod tests {
     #[test]
     fn every_default_node_has_a_label_and_no_duplicates() {
         let styles = default_node_styles();
-        assert_eq!(styles.len(), 12);
+        assert_eq!(styles.len(), 13);
         for s in &styles {
             assert!(!s.label.is_empty());
         }

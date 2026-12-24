@@ -479,6 +479,15 @@
   & > label { font-weight: 600; }
 }
 
+[data-slot="profile-sign-in"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  font-size: var(--fs-body);
+}
+[data-slot="interest-picker"] > [data-slot="profile-sign-in"] { margin-bottom: 0.5625rem; }
+
 [data-slot="profile-chips"] {
   display: flex;
   flex-wrap: wrap;

@@ -10,6 +10,19 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — N13 identity: a person's own pages are a node of the helix (2026-12-24, #866)
+
+Refs #866.
+
+- **The rung.** N13 identity holds Profile, with its Interests and Activities tabs, and Settings, and the rules behind them. Its covenant: "A person is the same person in every app, and what others see is theirs to choose." `/v1/architecture` now lists 8 nodes and 5 rungs. It holds no sign-in secret and no person's data.
+- **`mzizi-identity`:** the rules as plain functions with no screen in them. `personName`, `profileInitials`, `isChild`, `profileVisibility` (a child's profile is never public; a value it does not know is private), `canSeeProfile`, `withChoice` and `activityGroups`.
+- **What moved:** `mzizi-profile-card`, `-tabs`, `-parts`, `-page`, `-page-layout`, `-block`, `-header`, `-settings` and `mzizi-settings-page` now live in `components/registry/n13-identity/`. Their names, install addresses and installed paths are the same, so an app changes nothing. Their node reads 13, and `ui.mzizi.dev` still serves them.
+
+### Changed — Interests and Activities behave the same in every app (2026-12-24, #866)
+
+- **`ActivityPicker`** takes `interests`, the ids a person chose, and then the whole list in `groups`. It leaves out an interest with no activities, and puts activities still chosen under an interest that no longer is last, under "Other activities you chose", so that they can be removed. Without `interests` it draws the groups given, but no longer an empty one.
+- **Both pickers** take `signIn`, for someone who is signed out: "Sign in to keep these in News, Events and Weather", with a Sign in button above the chips.
+
 ## [4.56.0] - 2026-12-24
 
 Releases the changes merged since 4.55.0 as the next minor (nyuchi/.github#80). Every Bundu app gets the same header, floating menu, sidebar, and Profile and Settings pages, and Bundu Family is a brand of its own.

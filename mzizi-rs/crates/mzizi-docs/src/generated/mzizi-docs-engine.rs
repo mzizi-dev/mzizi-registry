@@ -138,6 +138,7 @@ pub fn default_node_labels() -> Vec<NodeLabel> {
         (10, "N10 Docs"),
         (11, "N11 Discovery"),
         (12, "N12 Skills"),
+        (13, "N13 Identity"),
     ]
     .into_iter()
     .map(|(number, label)| NodeLabel {
@@ -479,6 +480,7 @@ mod tests {
         let labels = default_node_labels();
         assert_eq!(node_label(&labels, 11), "N11 Discovery");
         assert_eq!(node_label(&labels, 12), "N12 Skills");
+        assert_eq!(node_label(&labels, 13), "N13 Identity");
     }
 
     #[test]

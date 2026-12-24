@@ -5,7 +5,7 @@
 // strings. No React.
 //
 // The node map is the DNA helix's node set, which is UNCAPPED: N11 (discovery)
-// and N12 (skills) are rungs past N10, and more may come. It used to be the
+// N12 (skills) and N13 (identity) are rungs past N10, and more may come. It used to be the
 // retired horizontal / vertical / depth / outlier axis model stopping at N10,
 // and this file called the system "the Nyuchi Design System" and pointed at a
 // Supabase project. The Rust build (`mzizi-ai-context.rs`) renders the same
@@ -64,6 +64,7 @@ const CURRENT_NODES: ReadonlyArray<NodeEntry> = [
   { number: 10, label: "Documentation", role: "Self-describing. The system explains itself." },
   { number: 11, label: "Discovery", role: "Machine visibility. Metadata and structured data." },
   { number: 12, label: "Skills", role: "What the system knows how to do, authored in git." },
+  { number: 13, label: "Identity", role: "A person's own pages and the rules behind them." },
 ]
 
 /** The node map as text, each label padded to the widest so it aligns at any node count. */

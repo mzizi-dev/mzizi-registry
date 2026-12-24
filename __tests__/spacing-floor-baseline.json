@@ -140,10 +140,10 @@
   "components/registry/n3-brand/mzizi-health-dashboard.tsx": {
     "gap": 2
   },
-  "components/registry/n3-brand/mzizi-profile-header.tsx": {
+  "components/registry/n13-identity/mzizi-profile-header.tsx": {
     "negMargin": 2
   },
-  "components/registry/n3-brand/mzizi-profile-page.tsx": {
+  "components/registry/n13-identity/mzizi-profile-page.tsx": {
     "negMargin": 3
   },
   "components/registry/n3-brand/mzizi-programme-item.tsx": {
@@ -191,7 +191,7 @@
   "components/registry/n6-pages/mzizi-detail-page.tsx": {
     "negMargin": 1
   },
-  "components/registry/n6-pages/mzizi-profile-page-layout.tsx": {
+  "components/registry/n13-identity/mzizi-profile-page-layout.tsx": {
     "negMargin": 1
   },
   "components/registry/n6-pages/org-profile-page.tsx": {
