@@ -296,7 +296,7 @@
   &:hover { background-color: var(--muted); }
   &[aria-current="page"] {
     border-bottom-color: var(--shell-accent);
-    color: var(--shell-accent);
+    color: color-mix(in oklab, var(--shell-accent) 85%, var(--foreground)); /* 4.5:1 on the page, copper too */
     font-weight: 600;
   }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }

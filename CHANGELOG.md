@@ -19,6 +19,7 @@ Refs #866. A site with no React, such as the Nyuchi Console, can now give people
 - They carry no class: `styles/pattern/mzizi-profile.css` draws them.
 - The hexagon band's shape is now `MINERAL_HEXAGONS` in `mzizi-identity`, so both builds draw the same one.
 - The contract format accepts node 13 (identity).
+- **Contrast:** the open tab, the "saved" line and the way back were 3.99:1 on the page in Bundu's copper. In `mzizi-profile.css` and `app-tab-nav` their words now mix in a little of the text colour, at least 4.5:1 in every brand.
 
 ### Added — an account panel for the header's profile button, and tabs that are links (2026-12-25, #866)
 
