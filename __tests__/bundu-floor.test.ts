@@ -5,13 +5,14 @@
 // (a fine pointer with hover) keeps a 28px hit region and 15px body, captions still 14px. One definition,
 // `BUNDU_FLOOR` in lib/tokens/roles.source.ts; every test here reads it and fails when a default breaks it.
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, parse } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROLE_HEIGHTS } from "../contracts/runner";
 import { brandMeta, typography } from "../lib/tokens/brand.source";
 import {
   BODY,
   BUNDU_FLOOR,
+  CAPTION_EXCEPTIONS,
   CAPTION_STEPS,
   DENSITY_DESKTOP_QUERY,
   DENSITY_TABLET_QUERY,
@@ -313,6 +314,22 @@ describe("hit region: 45px on touch, 24px on a desktop, on every interactive con
 });
 
 describe("components: no arbitrary text size under the caption floor", () => {
+  it("has one named exception, the owner's: the phone menu's names", () => {
+    expect(CAPTION_EXCEPTIONS).toEqual({ "mzizi-bottom-nav": 12 });
+  });
+  it("the pattern stylesheets keep it too, but for that menu's items", () => {
+    const dir = join(ROOT, "styles/pattern");
+    const under: string[] = [];
+    for (const f of readdirSync(dir).filter((n) => n.endsWith(".css")))
+      for (const m of readFileSync(join(dir, f), "utf8").matchAll(
+        /([^{};]*)\{[^{}]*?font-size:\s*([\d.]+)(px|rem);/g,
+      )) {
+        const px = Number(m[2]) * (m[3] === "rem" ? 16 : 1);
+        if (px < BUNDU_FLOOR.captionPx)
+          under.push(`${m[1]!.split("*/").at(-1)!.trim()} ${px}`);
+      }
+    expect(under).toEqual(['[data-slot="bottom-nav-item"] 12']);
+  });
   const files: string[] = [];
   (function walk(dir: string) {
     for (const f of readdirSync(dir)) {
@@ -329,7 +346,8 @@ describe("components: no arbitrary text size under the caption floor", () => {
         const size =
           m[2] === "rem" ? parseFloat(m[1]!) * 16 : parseFloat(m[1]!);
         // 8rem and 12rem are display sizes, not text under the floor.
-        if (size < BUNDU_FLOOR.captionPx) bad.push(`${f}: ${m[0]}`);
+        const least = CAPTION_EXCEPTIONS[parse(f).name] ?? BUNDU_FLOOR.captionPx;
+        if (size < least) bad.push(`${f}: ${m[0]}`);
       }
       for (const m of src.matchAll(/fontSize[=:]\s*\{?\s*(\d+)\b/g))
         if (

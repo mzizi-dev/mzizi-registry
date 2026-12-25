@@ -60,10 +60,10 @@ const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0
 
 /// Each item's width: an equal share of the bar, whether there are two or five.
 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-const SHARED: &str = "[&>a]:flex-1 max-[411.98px]:[&>a]:min-w-0 max-[411.98px]:[&>a]:px-0";
+const SHARED: &str = "[&>a]:flex-1 max-[359.98px]:[&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
 
 /// Five names on a small phone: shares follow the words, so that none is cut short.
-const CROWDED: &str = "max-[411.98px]:[&>a]:flex-auto";
+const CROWDED: &str = "max-[359.98px]:[&>a]:flex-auto";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
@@ -73,8 +73,10 @@ const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
      h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% \
      to-transparent md:hidden";
 
+/// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
+/// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
 const NAV_ITEM: &str = "relative flex min-h-[49px] flex-col items-center \
-     justify-center gap-[3px] px-[var(--space-pill-gap-dense,3px)] py-1 text-sm font-medium transition-colors \
+     justify-center gap-[3px] px-[var(--space-pill-gap-dense,3px)] py-1 text-[0.75rem] leading-[1.0625rem] font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /// Where the menu sits.
@@ -308,7 +310,7 @@ mod tests {
     #[test]
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
-        assert!(CROWDED.starts_with("max-[411.98px]:"));
+        assert!(CROWDED.starts_with("max-[359.98px]:"));
         assert!(!BESIDE_MIDDLE.contains("flex-1"));
         assert!(!NAV_ITEM.contains("min-w-"));
     }

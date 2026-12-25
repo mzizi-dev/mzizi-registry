@@ -26,9 +26,13 @@ import { Plus } from "@/lib/icons"
 
    Every item takes an equal share of the bar, whether there are two or
    five, and the bar's padding is the same on every side. Five names do not
-   fit five equal shares on a phone under 412px: there each item is as wide
+   fit five equal shares on a phone under 360px: there each item is as wide
    as its name, with the room left over shared equally. Beside a `middle`,
    the items keep to their own width.
+
+   The names are 12px, under Mzizi's 14px minimum, so that five of them
+   have even room (owner, 2026-12-25). It is the one exception:
+   `CAPTION_EXCEPTIONS` in `lib/tokens/roles.source.ts`.
 
    The current item carries aria-current="page", so it is never told by
    colour alone. Every item keeps its label for assistive technology
@@ -154,14 +158,14 @@ export function MziziBottomNav({
         aria-label={showLabels ? undefined : item.label}
         className={cn(
           "relative flex min-h-[49px] flex-col items-center justify-center gap-[3px] py-1",
-          "text-sm font-medium transition-colors",
+          "text-[0.75rem] leading-[1.0625rem] font-medium transition-colors",
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
             : cn(
                 "flex-1 px-[var(--space-pill-gap-dense,3px)]",
                 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-                "max-[411.98px]:min-w-0 max-[411.98px]:px-0",
-                crowded && "max-[411.98px]:flex-auto"
+                "max-[359.98px]:min-w-0 max-[359.98px]:px-0",
+                crowded && "max-[359.98px]:flex-auto"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
