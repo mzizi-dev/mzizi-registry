@@ -10,7 +10,11 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — the phone menu is laid out like a phone tab bar (unreleased, #887)
+## [4.64.0] - 2026-12-25
+
+Releases the changes merged since 4.63.0 as the next minor (nyuchi/.github#80). The phone menu is laid out like a phone's own tab bar, and no page text shows behind it. A site with no React gets the update prompt, as a card and a small badge. The Mzizi Roots crates stay at 0.20.0.
+
+### Changed — the phone menu is laid out like a phone tab bar (2026-12-25, #887)
 
 Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's phone menu.
 
@@ -29,9 +33,9 @@ Refs #859. A site with no React, such as the Mukoko app, can now tell people tha
 - It carries no class: `styles/pattern/mzizi-shell.css` draws it. Where the Astro phone menu is shown, it stands above the menu.
 - **Contract `app/update-prompt`** 1.0.0. The React build is held to the same words and roles. The React and Rust builds do not change.
 
-### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
+### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (2026-12-25, #886)
 
-Refs #866. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.
+Refs #866. The new layout above (#887) replaces how the places share the menu. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.
 
 - **`mzizi-bottom-nav` (React, Rust and Astro), the fade:** it was solid only up to 65% of its 7rem, about 4.55rem, while the menu's top is at the safe area + 1.3125rem + 4.375rem = 5.6875rem. It is now solid up to that line and fades out over the 1.3125rem above.
 - **The gap:** the menu keeps `--space-pill-gap-dense` (3px) between its places at every width, so two names never touch.
