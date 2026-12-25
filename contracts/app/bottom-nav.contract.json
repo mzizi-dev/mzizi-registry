@@ -163,7 +163,7 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Two to four places take an equal share of the bar; five share it by the length of their names. No place is wider than its share: a long or enlarged name is cut short, never pushed past the bar.",
+    "Every place takes an equal slot of the bar, from two to five, and the current place fills its slot. No place is wider than its slot. With larger text, the other places show only their icon and the current place keeps its name; every name stays in its link.",
     "Its names are 12px, the one named exception to the 14px minimum. Five names of about eight letters fit at 320px. Longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",

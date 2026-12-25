@@ -87,20 +87,29 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 /** The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in every brand. */
 const CURRENT_NAME =
   "text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]"
+/**
+ * Larger text (the bar under 16.5rem, 264px at the normal size): the other places show only their icon,
+ * at most 32px, in a slot as wide as it, and the current place keeps its name in the rest. Each
+ * name stays in its link for a screen reader.
+ */
+const LARGE_TEXT =
+  "@max-[16.5rem]/bottom-nav:[&>a]:flex-none @max-[16.5rem]/bottom-nav:[&>a]:px-[0.25em] @max-[16.5rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[16.5rem]/bottom-nav:[&>a>svg]:size-[min(1.5rem,32px)] @max-[16.5rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
 const VARIANT = {
   docked:
     "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
+  // As tall as a 62pt phone tab bar, a 5px inset round the current place; neither the inset nor
+  // the screen's edge grows with text. spacing-floor: exception the bar's inset, under its 5px floor at no size.
   floating:
-    "h-[70px] max-w-md items-stretch rounded-full border bg-card p-[var(--space-control-gap-dense,7px)] shadow-lg",
+    "@container/bottom-nav h-[3.875rem] max-w-md items-stretch rounded-full border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]",
 }
 const OVER = {
   docked: "fixed inset-x-0 bottom-0",
-  floating: "fixed inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto",
+  floating: "fixed inset-x-[min(1.125rem,18px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
 }
 const IN_FLOW = {
   docked: "relative w-full shrink-0",
   floating:
-    "relative mx-auto mt-[9px] mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)] w-[calc(100%-2.125rem)] shrink-0",
+    "relative mx-auto mt-[9px] mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)] w-[calc(100%-2.25rem)] shrink-0",
 }
 
 export function MziziBottomNav({
@@ -117,8 +126,6 @@ export function MziziBottomNav({
   const pathname = usePathname()
   const floating = variant === "floating"
   const hasMiddle = floating && middle != null
-  // Five names on a small phone: shares follow the words, so that none is cut short.
-  const crowded = items.filter((item) => !item.isFab).length > 4
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
@@ -160,20 +167,20 @@ export function MziziBottomNav({
         aria-current={active ? "page" : undefined}
         aria-label={showLabels ? undefined : item.label}
         className={cn(
-          "relative flex min-h-[49px] flex-col items-center justify-center gap-[3px] py-1",
-          "text-[0.75rem] leading-[1.0625rem] font-medium transition-colors",
+          // spacing-floor: exception an icon over its own name.
+          "relative flex min-h-[3rem] flex-col items-center justify-center gap-1",
+          "text-[0.75rem] leading-4 font-medium transition-colors",
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
             : cn(
-                // Never wider than its share: a long or enlarged name is cut short, not pushed past the bar.
-                "min-w-0 flex-1 px-[var(--space-pill-gap-dense,3px)]",
-                // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-                "max-[359.98px]:px-0",
-                // Five names: shares follow the words, at every width, so that none is cut short while the bar has room.
-                crowded && "flex-auto"
+                // Equal slots, two to five, never wider than their share.
+                "min-w-0 flex-1 px-[min(0.3125rem,5px)]",
+                // spacing-floor: exception a small phone: the name is centred in its slot, which is the room round it.
+                "max-[359.98px]:px-0"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
-          floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
+          // The current place fills its slot, edge to edge and top to bottom.
+          floating && active && "bg-muted",
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
             : "text-muted-foreground",
@@ -187,7 +194,7 @@ export function MziziBottomNav({
             className="absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
           />
         )}
-        <Icon className={cn("size-[21px]", active ? "stroke-[2.2]" : "stroke-[1.8]")} />
+        <Icon className="size-6 shrink-0 stroke-[1.75]" />
         {showLabels && (
           <span className={cn("max-w-full truncate", active && CURRENT_NAME)}>{item.label}</span>
         )}
@@ -208,6 +215,7 @@ export function MziziBottomNav({
         VARIANT[variant],
         // spacing-floor: exception the least room between two names, so they never touch.
         hasMiddle ? "gap-2" : "gap-[var(--space-pill-gap-dense,3px)]",
+        floating && !hasMiddle && LARGE_TEXT,
         (inFlow ? IN_FLOW : OVER)[variant],
         HIDE[hideFrom],
         className
@@ -236,8 +244,8 @@ export function MziziBottomNav({
         aria-hidden="true"
         data-slot="mzizi-bottom-nav-fade"
         className={cn(
-          // Solid up to the bar's top (1.3125rem below it, 70px tall), beside its round ends too, then fading out.
-          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.6875rem),transparent)]",
+          // Solid up to 0.5rem above the bar's top (1rem below it, 3.875rem tall), beside its round ends too, then fading out.
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.375rem),transparent)]",
           HIDE[hideFrom]
         )}
       />

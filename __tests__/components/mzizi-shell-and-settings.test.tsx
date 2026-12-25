@@ -189,7 +189,7 @@ describe("MziziBottomNav", () => {
     expect(nav.querySelector("a")!.classList.contains("flex-1")).toBe(false);
   });
 
-  it("gives two to four items an equal share of the bar, and five a share by their names, never wider than it", () => {
+  it("gives every item an equal slot, from two to five, never wider than its share", () => {
     const five = ["a", "b", "c", "d", "e"].map((id) => ({
       ...items[0],
       id,
@@ -202,9 +202,7 @@ describe("MziziBottomNav", () => {
         );
         const links = [...box.querySelectorAll("nav a")];
         expect(links).toHaveLength(n);
-        // Five places share the bar by the length of their names, so none is cut short while it has room.
-        const share = n === 5 ? "flex-auto" : "flex-1";
-        expect(links.every((a) => a.classList.contains(share))).toBe(true);
+        expect(links.every((a) => a.classList.contains("flex-1"))).toBe(true);
         // A long or enlarged name is cut short, not pushed past the bar.
         expect(links.every((a) => a.classList.contains("min-w-0"))).toBe(true);
       }

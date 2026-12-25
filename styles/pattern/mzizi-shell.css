@@ -14,7 +14,7 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
  *   --background --border --card --foreground --muted --muted-foreground
  *   --popover --popover-foreground --primary --ring
- *   --space-control-gap-dense --space-pill-gap-dense
+ *   --space-pill-gap-dense --space-pill-x-dense
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
@@ -308,65 +308,79 @@
 
 [data-slot="mzizi-bottom-nav"][data-look="shell"] {
   position: fixed;
-  inset-inline: 1.0625rem;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.3125rem);
+  inset-inline: min(1.125rem, 18px); /* mzizi-spacing-exempt: larger text must not take the screen's edge from the places */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
   z-index: 25;
+  container: bottom-nav / inline-size;
   display: flex;
   align-items: stretch;
   max-width: 28rem;
-  height: 4.375rem;
+  height: 3.875rem;
   margin-inline: auto;
-  gap: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room between two names, so they never touch */
-  padding: var(--space-control-gap-dense, 0.4375rem);
+  gap: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room between two slots */
+  padding: min(var(--space-pill-x-dense, 0.3125rem), 5px); /* mzizi-spacing-exempt: the screen's edge and the bar's inset do not grow with text */
   border: 1px solid var(--border);
   border-radius: 9999px;
   background-color: var(--card);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
 }
 
-/* An equal share of the bar for each place, from two to five. The names
-   are 12px, under the 14px minimum: CAPTION_EXCEPTIONS in lib/tokens/roles.source.ts. */
+/* Equal slots, two to five. The current place fills its slot, edge to edge and top to bottom, as one
+   pill inside the bar's own: the bar's 5px inset is all that is round it. The names are 12px, under
+   the 14px minimum: CAPTION_EXCEPTIONS in lib/tokens/roles.source.ts. */
 [data-slot="bottom-nav-item"] {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px; /* mzizi-spacing-exempt: an icon over its own name */
-  min-width: 0; /* never wider than its share: a long or enlarged name is cut short, not pushed past the bar */
-  min-height: 3.0625rem;
-  padding-inline: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room, where a long name fills its share */
+  gap: 0.25rem; /* mzizi-spacing-exempt: an icon over its own name */
+  min-width: 0; /* never wider than its slot */
+  min-height: 3rem;
+  padding-inline: var(--space-pill-x-dense, 0.3125rem);
   border-radius: 9999px;
   color: var(--muted-foreground);
   font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.0625rem;
+  line-height: 1rem;
   text-decoration: none;
   &[aria-current="page"] {
-    background-color: color-mix(in oklab, var(--shell-accent) 10%, transparent);
+    background-color: var(--muted);
     color: var(--shell-accent);
-    & > [data-slot="bottom-nav-label"] { color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); } /* 4.5:1 on the tint in every brand */
+    & > [data-slot="bottom-nav-label"] { color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); } /* 4.5:1 on the muted fill in every brand */
   }
-  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  & > svg { flex-shrink: 0; width: 1.5rem; height: 1.5rem; }
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* Five names: shares follow the words, at every width, so that none is cut short while the bar has room. */
-[data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
 @media (max-width: 22.499rem) {
-  [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its share, which is the room round it */
+  [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its slot, which is the room round it */
 }
 
-/* The page fades out behind the bar, so a row never shows through or past it.
-   It is solid up to the bar's top (1.3125rem below it, 4.375rem tall), beside its round
-   ends too, and fades out over the 1.3125rem above. */
+/* Larger text: once a slot is too narrow for its name (the bar under 16.5rem, 264px at the normal size),
+   the other places show only their icon, at most 32px, in a slot as wide as it, and the current
+   place keeps its name in the rest of the bar. Each name stays in its link for a screen reader. */
+@container bottom-nav (width < 16.5rem) {
+  [data-slot="bottom-nav-item"] { flex: 0 0 auto; padding-inline: 0.25em; & > svg { width: min(1.5rem, 32px); height: min(1.5rem, 32px); } /* mzizi-spacing-exempt: an icon is capped so the current name keeps its room */ }
+  [data-slot="bottom-nav-item"][aria-current="page"] { flex: 1 1 auto; }
+  [data-slot="bottom-nav-item"]:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The page goes solid behind the bar, so a row never shows through or past it: solid up to
+   0.5rem above the bar's top (1rem below it, 3.875rem tall), beside its round ends too, then
+   fading out over the 1.125rem above that. */
 [data-slot="bottom-nav-fade"] {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   z-index: 24;
-  height: calc(env(safe-area-inset-bottom, 0px) + 7rem);
-  background-image: linear-gradient(to top, var(--background) calc(env(safe-area-inset-bottom, 0px) + 5.6875rem), transparent);
+  height: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
+  background-image: linear-gradient(to top, var(--background) calc(env(safe-area-inset-bottom, 0px) + 5.375rem), transparent);
   pointer-events: none;
 }
 
@@ -389,7 +403,7 @@
   [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="lg"]) [data-slot="app-main"] { padding-bottom: 0; }
   /* Beside the sidebar, not over it. */
   [data-slot="app-shell"] [data-slot="bottom-nav-fade"] { inset-inline-start: var(--app-sidebar-w); }
-  [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + 1.0625rem); }
+  [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + min(1.125rem, 18px)); }
 }
 
 /* ── AppShell's sidebar, beside that header ──────────────────────────────── */
