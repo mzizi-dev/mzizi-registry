@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bottom-nav",
   "title": "BottomNav",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
   "summary": "A product's main menu on a phone: up to five places in a pill that floats over the foot of the page, with the page fading out behind it.",
@@ -22,7 +22,7 @@
       "name": "items",
       "type": "NavItem[]",
       "required": true,
-      "description": "Up to five places."
+      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard."
     },
     {
       "name": "label",
@@ -160,7 +160,10 @@
     "script": "none",
     "without": "Everything: it is server-rendered HTML with no script."
   },
-  "responsive": ["Shown below 64rem (`hideFrom`).", "Five names fit at 320px."],
+  "responsive": [
+    "Shown below 64rem (`hideFrom`).",
+    "Five names of up to nine letters fit at 320px."
+  ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [
     {

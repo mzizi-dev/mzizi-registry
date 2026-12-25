@@ -10,6 +10,29 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — an account panel for the header's profile button, and tabs that are links (2026-12-25, #866)
+
+Refs #866. Found and asked for by the Nyuchi Console, the first site on `@bundu/ui` 1.0.0.
+
+- **`app-account-panel`** (Astro and React): who is signed in, the app's own actions and sign-out, in a popover that the header's profile button opens by its id. `app-account-menu` draws its own button, so it could not. Contract `app/account-panel`.
+- **`app-tab-nav`** (Astro and React): the views of one page as links, with the look of the Profile and Settings tabs. It finds the view shown from the page's address. Contract `app/tab-nav`.
+- Both carry no class: `styles/pattern/mzizi-shell.css` draws them. It now also reads `--popover` and `--popover-foreground`.
+
+### Changed — the app buttons and fields are pills (2026-12-25, #866)
+
+Refs #866. The `app-*` components had square corners where the rest of Mzizi has round ones, so one page showed both.
+
+- **`ui-variants`:** `appButtonVariants` and `appInputClasses` are fully round, and `appTextareaClasses` has 17px corners. This reaches `app-button`, `app-input`, `app-filter-bar`, `app-form-field`, `app-confirm-action`, `app-data-table`, `app-plan-summary` and `app-tier-status`. Heights and touch targets are the same; a button has a little more room beside its words.
+- **`app-quick-search`** is a pill too.
+
+### Fixed — which item is the current one, long names in the phone menu, and the search button's name (2026-12-25, #866)
+
+Refs #866. Found by the Nyuchi Console.
+
+- **`app-nav`:** a link to a part of a page, such as `#who`, was marked as the current page on `/`. It is never marked. An item can be `exact`: a home such as `/dashboard` is then not marked on a page below it that the menu does not list.
+- **`mzizi-shell.css`:** five longer names, such as "Developer" and "Licences", were cut short in the Astro phone menu at 320 px.
+- **`app-quick-search`:** its spoken name left out part of what it shows. It is now named by its visible words, and the collapsed sidebar keeps that name for a screen reader.
+
 ### Fixed — three faults in the Astro header and phone menu, before their first release (2026-12-25, #866)
 
 Refs #866. Found by review of `@bundu/ui` 1.0.0.

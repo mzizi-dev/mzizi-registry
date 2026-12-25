@@ -236,14 +236,13 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         [data-slot="nav-group-label"],
         [data-slot="nav-branch"],
         [data-ws-name],
-        [data-qs-text],
         [data-qs-kbd],
         [data-slot="workspace-switcher"] [data-icon="chevrons-up-down"]
       ) {
       display: none !important;
     }
-    /* These are a link's name, so they leave the eye only. */
-    [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row] [data-nav-text], [data-slot="brand-wordmark"]) {
+    /* These are a control's name, so they leave the eye only. */
+    [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row] [data-nav-text], [data-qs-text], [data-slot="brand-wordmark"]) {
       position: absolute;
       width: 1px;
       height: 1px;

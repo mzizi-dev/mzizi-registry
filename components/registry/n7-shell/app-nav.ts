@@ -28,6 +28,11 @@ export interface NavItem {
    * its disclosure with this label (default "Overview").
    */
   overviewLabel?: string;
+  /**
+   * Current only on its own page, not on the pages below it: for a home such
+   * as `/dashboard`, when a page like `/dashboard/settings` is not listed.
+   */
+  exact?: boolean;
 }
 
 export interface NavGroup {
@@ -44,8 +49,16 @@ export interface NavEntry extends Omit<NavItem, "children"> {
   parent?: string;
 }
 
-/** True when `path` is `href` or below it. Query strings are ignored. */
-export function isCurrentHref(path: string, href: string): boolean {
+/**
+ * True when `path` is `href` or, unless `exact`, below it. Query strings are
+ * ignored. A link to a part of a page (`#who`, `/#who`) is never a page.
+ */
+export function isCurrentHref(
+  path: string,
+  href: string,
+  exact = false,
+): boolean {
+  if (href.includes("#")) return false;
   // Trailing slashes are trimmed with a scan, not `/\/+$/`, which backtracks
   // quadratically on a long run of slashes that does not end the string.
   const clean = (p: string) => {
@@ -56,7 +69,7 @@ export function isCurrentHref(path: string, href: string): boolean {
   };
   const p = clean(path.split(/[?#]/)[0] ?? "");
   const h = clean(href.split(/[?#]/)[0] ?? "");
-  return p === h || (h !== "/" && p.startsWith(`${h}/`));
+  return p === h || (!exact && h !== "" && h !== "/" && p.startsWith(`${h}/`));
 }
 
 /**
@@ -69,7 +82,7 @@ export function currentHref(path: string, groups: NavGroup[]): string | null {
   const visit = (items: NavItem[]) => {
     for (const item of items) {
       if (
-        isCurrentHref(path, item.href) &&
+        isCurrentHref(path, item.href, item.exact) &&
         (best === null || item.href.length > best.length)
       ) {
         best = item.href;
@@ -78,6 +91,33 @@ export function currentHref(path: string, groups: NavGroup[]): string | null {
     }
   };
   for (const g of groups) visit(g.items);
+  return best;
+}
+
+/**
+ * Which of a page's own views `url` shows: the href with the same path whose
+ * query is in the address, the one with the most of it when several are. So
+ * `/me` is not also current on `/me?tab=apps` when both are listed.
+ */
+export function currentView(url: URL, hrefs: readonly string[]): string | null {
+  let best: string | null = null;
+  let most = -1;
+  for (const href of hrefs) {
+    if (href.includes("#")) continue;
+    const to = new URL(href, url);
+    const query = [...to.searchParams];
+    if (
+      to.origin !== url.origin ||
+      !isCurrentHref(url.pathname, to.pathname, true)
+    )
+      continue;
+    if (!query.every(([k, v]) => url.searchParams.getAll(k).includes(v)))
+      continue;
+    if (query.length > most) {
+      best = href;
+      most = query.length;
+    }
+  }
   return best;
 }
 

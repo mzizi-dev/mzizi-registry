@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/tab-nav",
+  "title": "TabNav",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "The views of one page as links, so each view has its own address and works with no script.",
+  "implementations": {
+    "astro": {
+      "registry": "app-tab-nav",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/TabNav.astro",
+      "since": "1.1.0"
+    },
+    "tsx": {
+      "registry": "app-tab-nav",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["mzizi-profile-tabs", "tabs"]
+  },
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ label: string; href: string; count?: number }[]",
+      "required": true,
+      "description": "The views, in order. `count` says how many things are in one."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The bar's accessible name: what the views are of."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The view shown, by its href. Read from the page's address and query when left out."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Each view is a link, so the Back button and a shared address work.",
+    "With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`.",
+    "The bar wraps, so no view is hidden off the side.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "People",
+        "tabs": [
+          {
+            "label": "Overview",
+            "href": "/people"
+          },
+          {
+            "label": "Invited",
+            "href": "/people?view=invited",
+            "count": 3
+          }
+        ],
+        "current": "/people?view=invited"
+      }
+    },
+    "elsewhere": {
+      "description": "The page shown is none of the views.",
+      "props": {
+        "label": "People",
+        "tabs": [
+          {
+            "label": "Overview",
+            "href": "/people"
+          },
+          {
+            "label": "Invited",
+            "href": "/people?view=invited",
+            "count": 3
+          }
+        ]
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["navigation"],
+    "keyboard": ["Tab reaches each view in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["aria-current=\"page\" on the view shown."],
+    "wcag": ["1.4.1", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The view shown takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Nothing else changes.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["Wraps to more lines on a narrow screen."],
+  "contract": "contract\n  slot is \"tab-nav\"\n  label is \"People\"\n  uses tab-nav-item\n  when default shows a \"Overview\"\nend",
+  "checks": [
+    {
+      "say": "Only the view shown is marked.",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/people?view=invited"
+      }
+    },
+    {
+      "say": "A count is shown.",
+      "select": "[data-slot=\"tab-nav-count\"]",
+      "count": 1,
+      "text": "3"
+    },
+    {
+      "say": "No view is marked on another page.",
+      "state": "elsewhere",
+      "select": "[aria-current]",
+      "absent": true
+    }
+  ]
+}

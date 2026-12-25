@@ -1,9 +1,10 @@
 /* ════════════════════════════════════════════════════════════════════════════
- * mzizi-shell.css: the Mzizi look of the Astro header and phone menu, and of
- * AppShell's sidebar when the shell is given that header.
+ * mzizi-shell.css: the Mzizi look of the Astro header and phone menu, of
+ * AppShell's sidebar when the shell is given that header, and of the account
+ * panel and the link tabs (Astro and React).
  *
- * It targets the attributes that mzizi-header.astro, mzizi-bottom-nav.astro and
- * app-shell emit. The React builds of the header and the menu draw themselves
+ * It targets the attributes that mzizi-header.astro, mzizi-bottom-nav.astro,
+ * app-account-panel, app-tab-nav and app-shell emit. The React builds of the header and the menu draw themselves
  * and carry no `data-look`, so nothing here touches them. Load it once, outside
  * any cascade layer, so that it wins over the utility classes on AppShell.
  *
@@ -12,7 +13,7 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css and in @bundu/ui):
  *   --background --border --card --foreground --muted --muted-foreground
- *   --primary --ring
+ *   --popover --popover-foreground --primary --ring
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
@@ -198,7 +199,8 @@
 
 [data-slot="mzizi-header"][data-look="shell"] :is(a, button):focus-visible,
 [data-slot="header-collapse"]:focus-visible + [data-slot="header-collapse-label"],
-[data-slot="bottom-nav-item"]:focus-visible {
+[data-slot="bottom-nav-item"]:focus-visible,
+[data-slot="account-panel-button"]:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -221,6 +223,85 @@
   [data-slot="header-collapse-label"] { display: inline-flex; }
   [data-show-brand="phone"] [data-slot="header-home"] { display: none; }
 }
+
+/* ── The account panel, under the header's profile button ────────────────── */
+
+[data-slot="account-panel"][data-look="shell"] {
+  position: fixed;
+  inset: calc(env(safe-area-inset-top, 0px) + 4.375rem) 0.875rem auto auto;
+  width: min(18rem, calc(100vw - 1.75rem));
+  max-height: calc(100dvh - 5.5rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+[data-slot="account-panel-person"],
+[data-slot="account-panel-actions"] { padding: 0.875rem; }
+[data-slot="account-panel-actions"],
+[data-slot="account-panel-sign-out"] { border-top: 1px solid var(--border); }
+[data-slot="account-panel-sign-out"] { margin: 0; padding: 0.4375rem; } /* mzizi-spacing-exempt: the button inside carries the inset */
+[data-slot="account-panel-name"],
+[data-slot="account-panel-email"] {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="account-panel-name"] { font-weight: 500; }
+[data-slot="account-panel-email"] { color: var(--muted-foreground); }
+[data-slot="account-panel-button"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.8125rem;
+  padding-inline: 0.4375rem; /* mzizi-spacing-exempt: with the form's inset this lines the button up with the name above it */
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  &:hover { background-color: var(--muted); }
+  & > svg { width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); }
+}
+@media (min-width: 48rem) { [data-slot="account-panel"][data-look="shell"] { inset-inline-end: 1.75rem; } }
+
+/* ── The views of a page, as links ───────────────────────────────────────── */
+
+[data-slot="tab-nav"][data-look="shell"] {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="tab-nav-item"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 3.0625rem;
+  margin-bottom: -1px; /* the current view's line lies on the bar's */
+  padding-inline: 0.875rem;
+  border-bottom: 3px solid transparent;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+  &:hover { background-color: var(--muted); }
+  &[aria-current="page"] {
+    border-bottom-color: var(--shell-accent);
+    color: var(--shell-accent);
+    font-weight: 600;
+  }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+[data-slot="tab-nav-count"] { color: var(--muted-foreground); font-weight: 400; font-variant-numeric: tabular-nums; }
 
 /* ── The phone menu ──────────────────────────────────────────────────────── */
 
@@ -275,6 +356,7 @@
   [data-slot="mzizi-bottom-nav"][data-look="shell"][data-crowded] {
     gap: 2px; /* mzizi-spacing-exempt: five 45px targets on a small phone */
     padding-inline: 6px; /* mzizi-spacing-exempt: the pill's round end */
+    & > [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: every pixel goes to the word */
   }
 }
 

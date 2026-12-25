@@ -1,0 +1,40 @@
+---
+/**
+ * TabNav — the views of one page as links, so each view has its own address,
+ * the Back button works, and nothing needs a script. It draws the same bar as
+ * the tabs of Profile and Settings. A view can carry a count. The bar wraps on
+ * a narrow screen, so no view is hidden off the side.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-shell.css`, which
+ * an app loads once.
+ */
+import { currentView } from "./app-nav";
+
+export interface Tab {
+  label: string;
+  /** The view's address, with its query when that is what sets it apart. */
+  href: string;
+  /** How many things are in it. */
+  count?: number;
+}
+interface Props {
+  tabs: Tab[];
+  /** The bar's accessible name: what the views are of. */
+  label: string;
+  /** The view shown, by its href. Read from the page's address when left out. */
+  current?: string;
+}
+const { tabs, label, current: currentProp } = Astro.props;
+const current = currentProp ?? currentView(Astro.url, tabs.map((t) => t.href));
+---
+
+<nav aria-label={label} data-slot="tab-nav" data-look="shell">
+  {
+    tabs.map((t) => (
+      <a href={t.href} aria-current={t.href === current ? "page" : undefined} data-slot="tab-nav-item">
+        {t.label}
+        {t.count !== undefined && <span data-slot="tab-nav-count">{t.count}</span>}
+      </a>
+    ))
+  }
+</nav>
