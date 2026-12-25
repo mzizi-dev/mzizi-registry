@@ -20,9 +20,9 @@
   "props": [
     {
       "name": "items",
-      "type": "NavItem[]",
+      "type": "BottomNavItem[]",
       "required": true,
-      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard."
+      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard. An item's own `current` marks it as DiscoverShell's links do: true or \"page\" sets aria-current=\"page\", false leaves it off, and any other string is written as it is, for a page built once as a shell that its server fills in."
     },
     {
       "name": "label",

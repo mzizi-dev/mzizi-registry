@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the Astro phone menu takes each item's own current (unreleased, #888)
+
+Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
+
+- **`BottomNavItem`:** a `NavItem` with an optional `current`, read as DiscoverShell's links read theirs: true or "page" sets `aria-current="page"`, false leaves it off, and any other string is written as it is. Without it, the menu works as before.
+
 ### Changed — the phone menu is laid out like a phone tab bar (unreleased, #887)
 
 Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's phone menu.
