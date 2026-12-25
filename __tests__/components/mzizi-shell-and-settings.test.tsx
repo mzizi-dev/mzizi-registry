@@ -142,19 +142,19 @@ describe("MziziHeader", () => {
 });
 
 describe("MziziBottomNav", () => {
-  it("floats by default, over a fade, and marks the current page", () => {
+  it("floats by default, on a solid strip, and marks the current page", () => {
     const { box, rerender } = render(<MziziBottomNav items={items} />);
     const nav = () => box.querySelector("nav")!;
     expect(nav().dataset.variant).toBe("floating");
-    expect(
-      box.querySelector('[data-slot="mzizi-bottom-nav-fade"]'),
-    ).not.toBeNull();
+    // No fade: a solid strip in the page's own colour, drawn by the nav itself.
+    expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
+    expect(nav().classList.contains("before:bg-background")).toBe(true);
     expect(nav().querySelector('[aria-current="page"]')!.textContent).toBe(
       "Events",
     );
     rerender(<MziziBottomNav items={items} variant="docked" />);
     expect(nav().dataset.variant).toBe("docked");
-    expect(box.querySelector('[data-slot="mzizi-bottom-nav-fade"]')).toBeNull();
+    expect(nav().classList.contains("before:bg-background")).toBe(false);
   });
 
   it("marks no item while the page has no address yet", () => {
@@ -184,12 +184,13 @@ describe("MziziBottomNav", () => {
     expect(
       [...nav.querySelectorAll("a")].map((a) => a.getAttribute("aria-label")),
     ).toEqual(["Home", "Events"]);
-    expect(nav.children[1].textContent).toBe("Harare");
+    const pill = nav.querySelector('[data-slot="mzizi-bottom-nav-group"]')!;
+    expect(pill.children[1].textContent).toBe("Harare");
     // Beside the page's own controls, an item keeps to its own width.
     expect(nav.querySelector("a")!.classList.contains("flex-1")).toBe(false);
   });
 
-  it("gives every item an equal slot, from two to five, never wider than its share", () => {
+  it("gives up to four items equal slots, and on the floating bar puts a fifth outside the pill", () => {
     const five = ["a", "b", "c", "d", "e"].map((id) => ({
       ...items[0],
       id,
@@ -202,9 +203,20 @@ describe("MziziBottomNav", () => {
         );
         const links = [...box.querySelectorAll("nav a")];
         expect(links).toHaveLength(n);
-        expect(links.every((a) => a.classList.contains("flex-1"))).toBe(true);
+        const outside = variant === "floating" && n === 5;
+        const shared = outside ? links.slice(0, 4) : links;
+        expect(shared.every((a) => a.classList.contains("flex-1"))).toBe(true);
         // A long or enlarged name is cut short, not pushed past the bar.
-        expect(links.every((a) => a.classList.contains("min-w-0"))).toBe(true);
+        expect(shared.every((a) => a.classList.contains("min-w-0"))).toBe(true);
+        if (outside) {
+          const fifth = links[4]!;
+          expect(fifth.hasAttribute("data-aside")).toBe(true);
+          expect(fifth.closest('[data-slot="mzizi-bottom-nav-group"]')).toBeNull();
+          // Its icon only; its name stays in the link for a screen reader.
+          expect(fifth.querySelector("span")!.classList.contains("sr-only")).toBe(true);
+        } else {
+          expect(box.querySelector("[data-aside]")).toBeNull();
+        }
       }
   });
 });
@@ -224,7 +236,7 @@ describe("DashboardLayout", () => {
     expect(box.querySelectorAll("main, [role=main]")).toHaveLength(1);
     const target = box.querySelector("#main-content")!;
     expect(box.querySelector("main")!.contains(target)).toBe(true);
-    expect(target.className).toContain("5.75rem");
+    expect(target.className).toContain("6rem");
     expect(box.textContent).not.toContain("v4.0.1");
   });
 });

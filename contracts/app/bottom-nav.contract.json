@@ -5,7 +5,7 @@
   "version": "1.2.0",
   "node": 7,
   "kind": "shell",
-  "summary": "A product's main menu on a phone: up to five places in equal slots of a pill that floats over the foot of the page, laid out like a phone's tab bar, with the page fading out behind it.",
+  "summary": "A product's main menu on a phone: up to four places in equal slots of a pill, and an optional fifth as its own round button to the pill's right, on a solid strip in the page's own colour at the foot of the page.",
   "implementations": {
     "astro": {
       "registry": "mzizi-bottom-nav",
@@ -49,7 +49,8 @@
   "slots": [],
   "behaviour": [
     "Put it in AppShell's `overlay` slot: the main column then keeps its last row clear of the bar.",
-    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it.",
+    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6rem plus the safe area clear under the page."
   ],
   "states": {
     "default": {
@@ -75,7 +76,7 @@
       }
     },
     "crowded": {
-      "description": "Five places, the most the bar holds.",
+      "description": "Five places, the most the bar holds: four in the pill, the fifth outside it.",
       "props": {
         "label": "Menu",
         "hideFrom": "md",
@@ -163,8 +164,8 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Every place takes an equal slot of the bar, from two to five, and the current place fills its slot. No place is wider than its slot. With larger text, the other places show only their icon and the current place keeps its name; every name stays in its link.",
-    "Its names are 12px, the one named exception to the 14px minimum. Five names of about six letters fit at 320px; longer names end in an ellipsis."
+    "Up to four places take equal slots of the pill, and the current place fills its slot. A fifth place is its own round button to the pill's right, showing its icon only; its name stays in its link. With larger text, the other places in the pill show only their icon and the current place keeps its name.",
+    "Its names are 12px, the one named exception to the 14px minimum. Four names of about seven letters fit at 320px with room on both sides; longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [
@@ -188,22 +189,28 @@
     {
       "say": "Each place is a link.",
       "state": "crowded",
-      "select": "nav > a[href]",
+      "select": "nav a[href]",
       "count": 5
     },
     {
-      "say": "The fade is not read out.",
-      "state": "*",
-      "select": "[data-slot=\"bottom-nav-fade\"]",
+      "say": "Four places sit in the pill.",
+      "state": "crowded",
+      "select": "[data-slot=\"bottom-nav-group\"] > a[href]",
+      "count": 4
+    },
+    {
+      "say": "The fifth place stands outside the pill, to its right.",
+      "state": "crowded",
+      "select": "nav > a[data-aside]",
       "count": 1,
       "attr": {
-        "aria-hidden": "true"
+        "href": "/y"
       }
     },
     {
-      "say": "Five places take equal slots, with no crowded mode.",
-      "state": "crowded",
-      "select": "nav[data-crowded]",
+      "say": "There is no fade over the page.",
+      "state": "*",
+      "select": "[data-slot=\"bottom-nav-fade\"]",
       "count": 0
     }
   ]

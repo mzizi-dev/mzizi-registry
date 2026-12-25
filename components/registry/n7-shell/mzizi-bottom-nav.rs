@@ -54,41 +54,52 @@ const NAV: &str = "fixed z-50 flex border-border md:hidden";
 const DOCKED: &str = "inset-x-0 bottom-0 h-20 items-center border-t bg-card/90 backdrop-blur-xl \
      px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)]";
 
-/// As tall as a 62pt phone tab bar, with a 5px inset round the current place; neither the inset
-/// nor the screen's edge grows with text.
-// spacing-floor: exception the bar's inset, under its 5px floor at no size.
-const FLOATING: &str = "@container/bottom-nav inset-x-[min(1.125rem,18px)] \
-     bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto h-[3.875rem] max-w-md items-stretch \
-     rounded-full border bg-card p-[min(0.3125rem,5px)] \
-     shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+/// Four places in a pill and a fifth as a round button beside it, 8px apart, 18px in from the
+/// screen's sides (12px under 360px) and 1rem off its foot; neither grows with text.
+const FLOATING: &str = "inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.75rem,12px)] \
+     bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto max-w-md items-stretch gap-[min(0.5rem,8px)]";
 
-/// Each item's width: an equal slot, whether there are two or five, never wider than its share.
-// spacing-floor: exception the least room between two names, so they never touch.
-const SHARED: &str =
-    // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-    "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
+/// The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the
+/// foot of the screen, so no row shows through, beside or between its parts.
+const STRIP: &str = "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] \
+     before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t \
+     before:border-border before:bg-background before:content-['']";
 
-/// Larger text (the floating bar under 16.5rem, 264px at the normal size): the other places show only their
+/// The pill: up to four places, a 5px inset round the current one; neither grows with text.
+// spacing-floor: exception the pill's inset, under its 5px floor at no size.
+const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border \
+     border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+
+/// Each item's width in the pill: an equal slot, up to four, never wider than its share.
+const SHARED: &str = "[&>a]:flex-1 [&>a]:min-w-0";
+
+/// Larger text (the pill under 13rem, 208px at the normal size): the other places show only their
 /// icon, at most 32px, in a slot as wide as it, and the current place keeps its name in the rest.
 /// Each name stays in its link for a screen reader.
-const LARGE_TEXT: &str = "@max-[16.5rem]/bottom-nav:[&>a]:flex-none @max-[16.5rem]/bottom-nav:[&>a]:px-[0.25em] @max-[16.5rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[16.5rem]/bottom-nav:[&>a>svg]:size-[min(1.5rem,32px)] @max-[16.5rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
+const LARGE_TEXT: &str = "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
 
-/// Behind the floating bar the page fades out, so rows never show through or past it: solid up to
-/// 0.5rem above the bar's top (1rem below it, 3.875rem tall), beside its round ends too, then
-/// fading out.
-const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
-     h-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] \
-     bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.375rem),transparent)] \
-     md:hidden";
+/// The docked bar's items share it equally.
+// spacing-floor: exception the least room between two names, so they never touch.
+const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0";
+
+/// The fifth place: a round button to the pill's right, as wide as the pill is tall, its icon
+/// only; its name stays in the link for a screen reader.
+// spacing-floor: exception the round button's icon is centred in it, which is the room round it.
+const ASIDE: &str = "flex-none !p-0 w-[calc(max(3.125rem,min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] \
+     border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+
+/// The fifth place, when it is the current page: a muted disc inside the same 5px inset as the pill's.
+const ASIDE_CURRENT: &str =
+    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
 // spacing-floor: exception an icon over its own name.
-const NAV_ITEM: &str = "relative flex min-h-[3rem] flex-col items-center gap-1 \
-     justify-center px-[min(0.3125rem,5px)] text-[0.75rem] leading-4 font-medium transition-colors \
+const NAV_ITEM: &str = "relative flex min-h-[3.125rem] flex-col items-center gap-1 \
+     justify-center px-[min(0.375rem,6px)] py-[3px] text-[0.75rem] leading-4 font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /// An item's name.
@@ -104,7 +115,8 @@ const CURRENT_NAME: &str = "max-w-full truncate \
 pub enum BottomNavVariant {
     /// A full-width bar on the bottom edge.
     Docked,
-    /// A pill lifted off the edge, 62px tall, with the page fading out behind it.
+    /// Four places in a pill lifted off the edge, 62px tall, a fifth as a round button beside it,
+    /// on a solid strip in the page's own colour.
     #[default]
     Floating,
 }
@@ -195,42 +207,71 @@ fn middle_slot(middle: Option<Element>) -> Element {
     }
 }
 
+/// One place: its link, icon and name. The fifth place on the floating bar shows its icon only.
+fn place(item: &BottomNavItem, active: bool, props: &MziziBottomNavProps, aside: bool) -> Element {
+    let floating = props.variant == BottomNavVariant::Floating;
+    let mut class = item_class(props.variant, active);
+    if aside {
+        class = format!("{class} {ASIDE}");
+        if active {
+            class = format!("{class} {ASIDE_CURRENT}");
+        }
+    }
+    let name = match (aside, active) {
+        (true, _) => "sr-only",
+        (false, true) => CURRENT_NAME,
+        (false, false) => NAME,
+    };
+    rsx! {
+        a {
+            key: "{item.id}",
+            href: "{item.href}",
+            "aria-current": if active { Some("page") } else { None },
+            "aria-label": if props.show_labels { None } else { Some(item.label.clone()) },
+            "data-aside": if aside { Some("") } else { None },
+            class: "{class}",
+            if active && !floating {
+                span {
+                    "aria-hidden": "true",
+                    class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+                }
+            }
+            if let Some(path) = icon_for(item, active) {
+                {glyph(path, "size-[min(1.5rem,32px)] shrink-0")}
+            }
+            if props.show_labels || aside {
+                span { class: name, "{item.label}" }
+            }
+        }
+    }
+}
+
 /// Fixed bottom navigation with an optional centre FAB, docked or floating.
 #[component]
 pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
     let floating = props.variant == BottomNavVariant::Floating;
-    let surface = if floating { FLOATING } else { DOCKED };
-    let widths = if floating && props.middle.is_some() {
-        BESIDE_MIDDLE.to_owned()
-    } else if floating {
-        format!("{SHARED} {LARGE_TEXT}")
-    } else {
-        SHARED.to_owned()
-    };
+    let has_middle = floating && props.middle.is_some();
+    // Four in the pill; a fifth stands outside it, to its right, as its own round button.
+    let plain = floating && !has_middle && !props.items.iter().any(|item| item.is_fab);
+    let in_pill = if plain { 4 } else { props.items.len() };
     let fab = if floating {
         FAB.to_owned()
     } else {
         format!("{FAB} -translate-y-6")
     };
-    rsx! {
-        if floating {
-            div {
-                "aria-hidden": "true",
-                "data-slot": "mzizi-bottom-nav-fade",
-                class: FADE,
-            }
-        }
-        nav {
-            "data-slot": "mzizi-bottom-nav",
-            "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
-            "data-variant": if floating { "floating" } else { "docked" },
-            "aria-label": "{props.label}",
-            class: "{NAV} {surface} {widths}",
-            for (index, item) in props.items.iter().enumerate() {
-                if index == 1 && floating {
-                    {middle_slot(props.middle.clone())}
-                }
-                if item.is_fab {
+    let places = props
+        .items
+        .iter()
+        .take(in_pill)
+        .enumerate()
+        .map(|(index, item)| {
+            let middle = if index == 1 && floating {
+                middle_slot(props.middle.clone())
+            } else {
+                VNode::empty()
+            };
+            let slot = if item.is_fab {
+                rsx! {
                     button {
                         key: "{item.id}",
                         r#type: "button",
@@ -239,37 +280,59 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                         onclick: move |_| props.on_fab_click.call(()),
                         {glyph(PLUS, "size-[27px] text-background stroke-[2.5]")}
                     }
-                } else {
-                    {
-                        let active = is_active(item, props.active_id.as_deref(), &props.pathname);
-                        let icon_class = "size-6 shrink-0";
-                        rsx! {
-                            a {
-                                key: "{item.id}",
-                                href: "{item.href}",
-                                "aria-current": if active { Some("page") } else { None },
-                                "aria-label": if props.show_labels { None } else { Some(item.label.clone()) },
-                                class: item_class(props.variant, active),
-                                if active && !floating {
-                                    span {
-                                        "aria-hidden": "true",
-                                        class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
-                                    }
-                                }
-                                if let Some(path) = icon_for(item, active) {
-                                    {glyph(path, icon_class)}
-                                }
-                                if props.show_labels {
-                                    span { class: if active { CURRENT_NAME } else { NAME }, "{item.label}" }
-                                }
-                            }
-                        }
-                    }
                 }
+            } else {
+                place(
+                    item,
+                    is_active(item, props.active_id.as_deref(), &props.pathname),
+                    &props,
+                    false,
+                )
+            };
+            rsx! { {middle} {slot} }
+        });
+    let trailing_middle = if props.items.len() < 2 && floating {
+        middle_slot(props.middle.clone())
+    } else {
+        VNode::empty()
+    };
+    let aside = props.items.get(4).filter(|_| plain).map(|item| {
+        place(
+            item,
+            is_active(item, props.active_id.as_deref(), &props.pathname),
+            &props,
+            true,
+        )
+    });
+    if !floating {
+        return rsx! {
+            nav {
+                "data-slot": "mzizi-bottom-nav",
+                "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
+                "data-variant": "docked",
+                "aria-label": "{props.label}",
+                class: "{NAV} {DOCKED} {DOCKED_SHARED}",
+                {places}
             }
-            if props.items.len() < 2 && floating {
-                {middle_slot(props.middle.clone())}
+        };
+    }
+    let widths = if has_middle {
+        BESIDE_MIDDLE.to_owned()
+    } else {
+        format!("{SHARED} {LARGE_TEXT}")
+    };
+    rsx! {
+        nav {
+            "data-slot": "mzizi-bottom-nav",
+            "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
+            "data-variant": "floating",
+            "aria-label": "{props.label}",
+            class: "{NAV} {FLOATING} {STRIP}",
+            div { "data-slot": "mzizi-bottom-nav-group", class: "{PILL} {widths}",
+                {places}
+                {trailing_middle}
             }
+            {aside}
         }
     }
 }
@@ -332,6 +395,7 @@ mod tests {
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
         assert!(SHARED.contains("[&>a]:min-w-0"));
+        assert!(ASIDE.contains("flex-none"));
         assert!(LARGE_TEXT.contains("[aria-current=page]]:flex-auto"));
         assert!(LARGE_TEXT.contains(":sr-only"));
         assert!(!BESIDE_MIDDLE.contains("flex-1"));
@@ -340,7 +404,7 @@ mod tests {
 
     #[test]
     fn every_item_meets_the_touch_floor() {
-        assert!(NAV_ITEM.contains("min-h-[3rem]"));
+        assert!(NAV_ITEM.contains("min-h-[3.125rem]"));
         assert!(FAB.contains("size-[53px]"));
     }
 }

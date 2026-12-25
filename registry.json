@@ -11680,8 +11680,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
-      "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: a 62px pill laid out like a phone's tab bar, 18px in from the sides and 16px off the bottom, every item in an equal slot and the current one filling its slot, with the page fading out behind it. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
-      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 48px tall, Larger text keeps the current item's name and shows the others as icons.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
+      "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: up to four items in equal slots of a 62px pill, the current one filling its slot, and a fifth as its own round button to the pill's right, 18px in from the sides and 16px off the bottom, on a solid strip in the page's own colour. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
+      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 48px tall, Larger text keeps the current item's name and shows the others as icons, A fifth item shows its icon only and keeps its name for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-bottom-nav.tsx",
@@ -11695,7 +11695,8 @@
           "A named nav landmark",
           "Focus-visible ring",
           "Items at least 48px tall",
-          "Larger text keeps the current item's name and shows the others as icons"
+          "Larger text keeps the current item's name and shows the others as icons",
+          "A fifth item shows its icon only and keeps its name for screen readers"
         ],
         "collection": "shell",
         "features": [
