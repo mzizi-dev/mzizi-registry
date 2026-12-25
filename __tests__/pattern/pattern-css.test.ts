@@ -252,6 +252,12 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
     }
   })
 
+  test("the phone menu gives every place an equal share, at every width", () => {
+    const items = [...css.matchAll(/\[data-slot="bottom-nav-item"\] \{([^}]*)/g)].map((m) => m[1]!)
+    expect(items[0]).toContain("flex: 1 1 0;")
+    expect(items.join()).not.toContain("min-width")
+  })
+
   test("its reset carries no weight, so that the header's icons keep their own ink", () => {
     const reset = /:where\(([^)]*)\) \{\s+color: inherit;/.exec(css)![1]!
     // Its own parts only, or a button in the `actions` slot would lose its look.

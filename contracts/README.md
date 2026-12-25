@@ -53,7 +53,7 @@ Every format that exists is tested against the contract, here:
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ----------------------- |
 | `app/app-shell`          | AppShell          | N7   | 1.2.0   | `app-shell`                 | `app-shell` (contract)              | —                       |
 | `app/header`             | Header            | N7   | 1.0.0   | `mzizi-header`              | —                                   | —                       |
-| `app/bottom-nav`         | BottomNav         | N7   | 1.1.0   | `mzizi-bottom-nav`          | —                                   | —                       |
+| `app/bottom-nav`         | BottomNav         | N7   | 1.1.1   | `mzizi-bottom-nav`          | —                                   | —                       |
 | `app/side-nav`           | SideNav           | N7   | 1.0.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                       |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract) | —                       |
 | `app/quick-search`       | QuickSearch       | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)       | —                       |

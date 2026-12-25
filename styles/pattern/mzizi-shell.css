@@ -11,9 +11,10 @@
  * --shell-accent is the capsule and the current place. It is the product's
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
- * Tokens an app must define (all are in Mzizi's tokens.css and in @bundu/ui):
+ * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
  *   --background --border --card --foreground --muted --muted-foreground
  *   --popover --popover-foreground --primary --ring
+ *   --space-control-gap-dense --space-pill-gap-dense
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
@@ -311,28 +312,28 @@
   bottom: calc(env(safe-area-inset-bottom, 0px) + 1.3125rem);
   z-index: 25;
   display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 0.5rem;
+  align-items: stretch;
   max-width: 28rem;
   height: 4.375rem;
   margin-inline: auto;
-  padding-inline: 0.75rem;
+  padding: var(--space-control-gap-dense, 0.4375rem);
   border: 1px solid var(--border);
   border-radius: 9999px;
   background-color: var(--card);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
+/* An equal share of the bar for each place, from two to five. The room round a
+   name is what its share leaves; a name that needs more takes it from the rest. */
 [data-slot="bottom-nav-item"] {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px; /* mzizi-spacing-exempt: an icon over its own name */
-  min-width: 2.8125rem;
   min-height: 3.0625rem;
-  padding: 0.25rem 0.375rem; /* mzizi-spacing-exempt: a short name in its own 49px target */
+  padding-inline: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room, where a long name fills its share */
   border-radius: 9999px;
   color: var(--muted-foreground);
   font-size: 0.875rem;
@@ -347,17 +348,9 @@
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media (min-width: 24.375rem) {
-  [data-slot="bottom-nav-item"] { min-width: 3.5rem; padding-inline: 0.75rem; } /* mzizi-spacing-exempt: as above */
-}
-/* Five names: the room goes to the words. */
-[data-crowded] > [data-slot="bottom-nav-item"] { min-width: 2.8125rem; padding-inline: 3px; } /* mzizi-spacing-exempt: as above */
+/* Five names on a small phone: the room goes to the words. */
 @media (max-width: 24.374rem) {
-  [data-slot="mzizi-bottom-nav"][data-look="shell"][data-crowded] {
-    gap: 2px; /* mzizi-spacing-exempt: five 45px targets on a small phone */
-    padding-inline: 6px; /* mzizi-spacing-exempt: the pill's round end */
-    & > [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: every pixel goes to the word */
-  }
+  [data-crowded] > [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: every pixel goes to the word */
 }
 
 /* The page fades out behind the bar, so a row never shows through or past it. */
