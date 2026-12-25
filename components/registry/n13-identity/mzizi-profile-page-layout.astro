@@ -1,0 +1,35 @@
+---
+/**
+ * ProfilePage — a person's own Profile or Settings page: the card, the tab bar
+ * and what the open tab holds, at one width in every product. It goes inside
+ * AppShell, which draws the header, the sidebar and the menu at the foot.
+ *
+ * The React build is `mzizi-profile-page-layout.tsx`, which can also draw
+ * somebody else's page. It carries no class: the look is in
+ * `styles/pattern/mzizi-profile.css`, which an app loads once.
+ */
+import type { ComponentProps } from "astro/types";
+
+import Tabs from "./mzizi-profile-tabs.astro";
+
+interface Props {
+  /** Four at most, so that all of them show on a small phone. */
+  tabs: ComponentProps<typeof Tabs>["tabs"];
+  /** The tab bar's name, for screen readers. */
+  label?: string;
+  /** The tab shown, by its href. Read from the page's address when left out. */
+  current?: string;
+  /** Set the tab's groups in two columns on a wide screen. */
+  columns?: boolean;
+  /** The section a row opened, in place of the tab's page. */
+  section?: ComponentProps<typeof Tabs>["section"];
+}
+const { tabs, label, current, columns, section } = Astro.props;
+---
+
+<div data-slot="mzizi-profile-page-layout" data-look="profile">
+  <slot name="card" />
+  <Tabs tabs={tabs} label={label} current={current} columns={columns} section={section}>
+    <slot />
+  </Tabs>
+</div>

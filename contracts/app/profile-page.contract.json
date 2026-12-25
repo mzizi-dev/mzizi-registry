@@ -1,0 +1,141 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/profile-page",
+  "title": "ProfilePage",
+  "version": "1.0.0",
+  "node": 13,
+  "kind": "pattern",
+  "summary": "A person's own Profile or Settings page inside AppShell: the card, the tab bar and what the open tab holds, at one width in every product.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-profile-page-layout",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ProfilePage.astro",
+      "since": "1.2.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-profile-page-layout", "mzizi-settings-page"]
+  },
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ label: string; href: string; count?: number }[]",
+      "required": true,
+      "description": "The tabs, in order, each with its own address. Four at most, so that all show on a small phone."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Profile",
+      "description": "The bar's accessible name."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The tab shown, by its `href`. Read from the page's address when left out."
+    },
+    {
+      "name": "columns",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Set the tab's groups in two columns on a wide screen."
+    },
+    {
+      "name": "section",
+      "type": "{ title: string; description?: string; backHref: string; backLabel?: string }",
+      "required": false,
+      "description": "The section a row opened, in place of the tab's page. `backLabel` is the open tab's label when left out."
+    }
+  ],
+  "slots": [
+    {
+      "name": "card",
+      "expects": "ProfileCard",
+      "description": "The card at the top."
+    },
+    {
+      "name": "default",
+      "expects": "SettingsGroup",
+      "description": "What the open tab, or the open section, holds."
+    }
+  ],
+  "behaviour": [
+    "It draws the card, then ProfileTabs with the same props.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Settings",
+        "current": "/settings",
+        "tabs": [
+          {
+            "label": "General",
+            "href": "/settings"
+          },
+          {
+            "label": "Privacy",
+            "href": "/settings?tab=privacy",
+            "count": 2
+          }
+        ]
+      },
+      "slots": {
+        "card": "<div id='c'>c</div>",
+        "default": "<p id='x'>x</p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["navigation"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["As ProfileCard and ProfileTabs."],
+    "wcag": ["1.3.1", "2.4.7"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "As ProfileCard and ProfileTabs.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["At most 64rem wide, in the middle of the page."],
+  "contract": "contract\n  slot is \"mzizi-profile-page-layout\"\n  uses mzizi-profile-tabs\n  when default shows a \"General\"\nend",
+  "checks": [
+    {
+      "say": "The card comes before the tabs.",
+      "select": "#c + [data-slot=\"mzizi-profile-tabs\"]",
+      "count": 1
+    },
+    {
+      "say": "The tab's page holds the slot.",
+      "select": "[data-slot=\"profile-tab-page\"] #x",
+      "count": 1
+    },
+    {
+      "say": "The open tab is marked.",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/settings"
+      }
+    }
+  ]
+}

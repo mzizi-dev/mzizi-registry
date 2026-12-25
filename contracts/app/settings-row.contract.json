@@ -1,0 +1,160 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/settings-row",
+  "title": "SettingsRow",
+  "version": "1.0.0",
+  "node": 13,
+  "kind": "pattern",
+  "summary": "One setting: what it is called, what it is set to or does, and why it is as it is, as a link that opens it or with its control beside it.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-settings-row",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/SettingsRow.astro",
+      "since": "1.2.0"
+    },
+    "tsx": {
+      "registry": "mzizi-settings-row",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["settings-layout"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What the setting is called."
+    },
+    {
+      "name": "description",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "What it is set to now, or what it does."
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Why it is as it is, such as \"Set by your school\". Said in words, never only by greying out."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "An icon before the text."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Makes the whole row a link. The slot is then not drawn."
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "danger"],
+      "description": "\"danger\" for deleting or leaving something."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Its control or a status: a button, a switch, a badge. The control names itself."
+    }
+  ],
+  "behaviour": [
+    "With `href` the whole row is one link, with an arrow, and holds no other control.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Email",
+        "description": "t@example.com",
+        "note": "Set by your school",
+        "icon": "mail"
+      },
+      "slots": {
+        "default": "<button type='button' id='x'>Change</button>"
+      }
+    },
+    "link": {
+      "props": {
+        "label": "Delete your account",
+        "href": "/settings/delete",
+        "tone": "danger"
+      },
+      "slots": {
+        "default": "<button type='button' id='x'>Change</button>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "link (with `href`)"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "A row with a control is a group named by its label.",
+      "The icon and the arrow are decorative."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--destructive",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--ring",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["A wide control goes under the text on a narrow screen."],
+  "contract": "contract\n  slot is \"mzizi-settings-row\"\n  role is \"group\"\n  label is \"Email\"\n  uses settings-row-text\n  when link shows a \"Delete your account\"\nend",
+  "checks": [
+    {
+      "say": "The control is beside the text.",
+      "select": "[data-slot=\"settings-row-control\"] #x",
+      "count": 1
+    },
+    {
+      "say": "The note is in words.",
+      "select": "[data-slot=\"settings-row-note\"]",
+      "count": 1,
+      "text": "Set by your school"
+    },
+    {
+      "say": "A link row is one link.",
+      "state": "link",
+      "select": "a[href=\"/settings/delete\"][data-tone=\"danger\"]",
+      "count": 1
+    },
+    {
+      "say": "A link row holds no other control.",
+      "state": "link",
+      "select": "button",
+      "absent": true
+    },
+    {
+      "say": "A link is not a group.",
+      "state": "link",
+      "select": "[role=\"group\"]",
+      "absent": true
+    }
+  ]
+}

@@ -149,8 +149,15 @@ describe("mzizi-theme.css targets the button's attributes", () => {
 })
 
 describe("mzizi-profile.css draws the profile and settings pages", () => {
-  const COMPONENTS = ["mzizi-profile-card", "mzizi-profile-tabs", "mzizi-profile-parts"]
-    .map((name) => readFileSync(path.join(DIR, `../../components/registry/n13-identity/${name}.tsx`), "utf8"))
+  const COMPONENTS = [
+    "mzizi-profile-card.tsx",
+    "mzizi-profile-tabs.tsx",
+    "mzizi-profile-parts.tsx",
+    "mzizi-profile-page-layout.astro",
+    "mzizi-settings-group.tsx",
+    "mzizi-settings-row.tsx",
+  ]
+    .map((file) => readFileSync(path.join(DIR, "../../components/registry/n13-identity", file), "utf8"))
     .join("\n")
 
   test("every slot it targets is one that the components emit", () => {
@@ -166,7 +173,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
   })
 
   test("its own controls are 45px or more", () => {
-    for (const slot of ["profile-tab", "profile-chip", "profile-card-switch", "profile-section-back", "profile-row"]) {
+    for (const slot of ["profile-tab", "profile-chip", "profile-card-switch", "profile-section-back", "profile-row", "mzizi-settings-row"]) {
       const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(profile)![1]!
       expect(Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
     }

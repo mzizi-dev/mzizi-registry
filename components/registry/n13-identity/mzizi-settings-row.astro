@@ -1,0 +1,49 @@
+---
+/**
+ * SettingsRow — one setting: what it is called, what it is set to or does, and
+ * why it is as it is. With `href` the whole row is a link that opens it, with
+ * an arrow. Without, its control or a status goes in the slot.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-profile.css`,
+ * which an app loads once.
+ */
+import type { IconName } from "./site-icons";
+import Icon from "./site-icon.astro";
+
+interface Props {
+  label: string;
+  /** What it is set to now, or what it does. */
+  description?: string | null;
+  /** Why it is as it is, such as "Set by your school". */
+  note?: string | null;
+  icon?: IconName;
+  /** Makes the whole row a link. The slot is then not drawn. */
+  href?: string;
+  /** "danger" for deleting or leaving something. */
+  tone?: "default" | "danger";
+}
+const { label, description = null, note = null, icon, href, tone = "default" } = Astro.props;
+const Row = href === undefined ? "div" : "a";
+---
+
+<Row
+  href={href}
+  role={href === undefined ? "group" : undefined}
+  aria-label={href === undefined ? label : undefined}
+  data-slot="mzizi-settings-row"
+  data-tone={tone}
+>
+  {icon && <span data-slot="settings-row-icon"><Icon name={icon} /></span>}
+  <span data-slot="settings-row-text">
+    <span data-slot="settings-row-label">{label}</span>
+    {description && <span data-slot="settings-row-description">{description}</span>}
+    {note && <span data-slot="settings-row-note">{note}</span>}
+  </span>
+  {
+    href !== undefined ? (
+      <Icon name="chevron-right" />
+    ) : (
+      Astro.slots.has("default") && <span data-slot="settings-row-control"><slot /></span>
+    )
+  }
+</Row>

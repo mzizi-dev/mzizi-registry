@@ -1,0 +1,224 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/profile-tabs",
+  "title": "ProfileTabs",
+  "version": "1.0.0",
+  "node": 13,
+  "kind": "pattern",
+  "summary": "The tab bar under the profile card, and the page shown in it, as links: the same one for Profile and for Settings.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-profile-tabs",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ProfileTabs.astro",
+      "since": "1.2.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-profile-tabs", "app-tab-nav"]
+  },
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ label: string; href: string; count?: number }[]",
+      "required": true,
+      "description": "The tabs, in order, each with its own address. Four at most, so that all show on a small phone."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Profile",
+      "description": "The bar's accessible name."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The tab shown, by its `href`. Read from the page's address when left out."
+    },
+    {
+      "name": "columns",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Set the tab's groups in two columns on a wide screen."
+    },
+    {
+      "name": "section",
+      "type": "{ title: string; description?: string; backHref: string; backLabel?: string }",
+      "required": false,
+      "description": "The section a row opened, in place of the tab's page. `backLabel` is the open tab's label when left out."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "expects": "SettingsGroup",
+      "description": "What the open tab, or the open section, holds."
+    }
+  ],
+  "behaviour": [
+    "Each tab is a link, so it has its own address, the Back button works, and only the open one is drawn.",
+    "With no `current`, the tab whose query is in the page's address is marked.",
+    "A `section` takes the place of the tab's page, under a way back.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Settings",
+        "current": "/settings?tab=privacy",
+        "tabs": [
+          {
+            "label": "General",
+            "href": "/settings"
+          },
+          {
+            "label": "Privacy",
+            "href": "/settings?tab=privacy",
+            "count": 2
+          }
+        ]
+      },
+      "slots": {
+        "default": "<p id='x'>x</p>"
+      }
+    },
+    "columns": {
+      "props": {
+        "tabs": [
+          {
+            "label": "General",
+            "href": "/settings"
+          },
+          {
+            "label": "Privacy",
+            "href": "/settings?tab=privacy",
+            "count": 2
+          }
+        ],
+        "current": "/settings",
+        "columns": true
+      }
+    },
+    "section": {
+      "props": {
+        "label": "Settings",
+        "current": "/settings?tab=privacy",
+        "tabs": [
+          {
+            "label": "General",
+            "href": "/settings"
+          },
+          {
+            "label": "Privacy",
+            "href": "/settings?tab=privacy",
+            "count": 2
+          }
+        ],
+        "section": {
+          "title": "Delete your account",
+          "description": "This cannot be undone.",
+          "backHref": "/settings?tab=privacy"
+        }
+      },
+      "slots": {
+        "default": "<p id='x'>x</p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["navigation"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "aria-current=\"page\" on the open tab.",
+      "The section's title is an h2."
+    ],
+    "wcag": ["1.4.1", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The open tab takes the product's `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "The bar scrolls sideways if the tabs do not fit.",
+    "With `columns`, two columns from 64rem."
+  ],
+  "contract": "contract\n  slot is \"mzizi-profile-tabs\"\n  uses profile-tab\n  when default shows a \"General\"\n  when section shows a \"Privacy\"\nend",
+  "checks": [
+    {
+      "say": "The bar is named.",
+      "select": "nav",
+      "count": 1,
+      "attr": {
+        "aria-label": "Settings"
+      }
+    },
+    {
+      "say": "Only the open tab is marked.",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/settings?tab=privacy",
+        "data-state": "active"
+      }
+    },
+    {
+      "say": "A count is shown.",
+      "select": "[data-slot=\"profile-tab-count\"]",
+      "count": 1,
+      "text": "2"
+    },
+    {
+      "say": "The page is under the bar.",
+      "select": "[data-slot=\"profile-tab-page\"] #x",
+      "count": 1
+    },
+    {
+      "say": "Two columns when asked.",
+      "state": "columns",
+      "select": "[data-slot=\"profile-tab-page\"][data-columns]",
+      "count": 1
+    },
+    {
+      "say": "A section has a way back.",
+      "state": "section",
+      "select": "a[data-slot=\"profile-section-back\"]",
+      "count": 1,
+      "attr": {
+        "href": "/settings?tab=privacy"
+      },
+      "text": "Privacy"
+    },
+    {
+      "say": "A section has its title.",
+      "state": "section",
+      "select": "h2",
+      "count": 1,
+      "text": "Delete your account"
+    },
+    {
+      "say": "A section takes the page's place.",
+      "state": "section",
+      "select": "[data-slot=\"profile-tab-page\"]",
+      "absent": true
+    }
+  ]
+}

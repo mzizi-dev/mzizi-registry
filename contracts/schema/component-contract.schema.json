@@ -44,9 +44,9 @@
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
     },
     "node": {
-      "description": "The DNA-helix node the component belongs to (2 primitives, 3 brand, 6 pages, 7 shell).",
+      "description": "The DNA-helix node the component belongs to (2 primitives, 3 brand, 6 pages, 7 shell, 13 identity).",
       "type": "integer",
-      "enum": [2, 3, 6, 7]
+      "enum": [2, 3, 6, 7, 13]
     },
     "kind": { "type": "string", "enum": ["primitive", "pattern", "shell"] },
     "summary": { "type": "string" },

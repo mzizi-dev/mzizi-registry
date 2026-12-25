@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Camera, Pencil, Settings, User } from "@/lib/icons"
-import { profileInitials } from "@/lib/mzizi-identity"
+import { MINERAL_HEXAGONS, profileInitials } from "@/lib/mzizi-identity"
 
 export { profileInitials }
 
@@ -28,29 +28,6 @@ export { profileInitials }
      targets the `data-slot` names here.
    ═══════════════════════════════════════════════════════════════ */
 
-const TONES = [
-  "cobalt",
-  "tanzanite",
-  "malachite",
-  "gold",
-  "terracotta",
-  "sodalite",
-  "copper",
-] as const
-
-const R = 35
-const HEXAGONS = Array.from({ length: 22 }, (_, column) =>
-  Array.from({ length: 4 }, (_, row) => {
-    const x = column * 1.5 * R
-    const y = (row + (column % 2) / 2) * Math.sqrt(3) * R
-    const points = [0, 1, 2, 3, 4, 5].map((corner) => {
-      const angle = (Math.PI / 3) * corner
-      return `${(x + R * 0.95 * Math.cos(angle)).toFixed(1)},${(y + R * 0.95 * Math.sin(angle)).toFixed(1)}`
-    })
-    return { points: points.join(" "), tone: TONES[(column * 3 + row * 2) % 7] }
-  })
-).flat()
-
 /** The seven minerals as a band of hexagons, from the Bundu mark. Decorative, and the same in both themes. */
 function MineralHexagons() {
   return (
@@ -60,7 +37,7 @@ function MineralHexagons() {
       aria-hidden="true"
       data-slot="profile-band"
     >
-      {HEXAGONS.map(({ points, tone }) => (
+      {MINERAL_HEXAGONS.map(({ points, tone }) => (
         <polygon key={points} points={points} data-mineral={tone} />
       ))}
     </svg>

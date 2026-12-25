@@ -10847,6 +10847,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-settings-group": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "rows",
+      "type": "boolean",
+      "required": false
+    }
+  ],
   "mzizi-settings-page": [
     {
       "name": "title",
@@ -10866,6 +10888,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onSectionChange",
       "type": "(id: string) => void",
+      "required": false
+    }
+  ],
+  "mzizi-settings-row": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
       "required": false
     }
   ],
