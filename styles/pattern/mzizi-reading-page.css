@@ -19,7 +19,7 @@
   /* Clear of the floating menu, on a phone where it shows. */
   &[data-nav] [data-slot="mzizi-page-body"] {
     @media (max-width: 47.99rem) {
-      padding-bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
     }
   }
 }

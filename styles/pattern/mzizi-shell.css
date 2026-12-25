@@ -394,7 +394,7 @@
 }
 /* The page ends above the menu, at every width that shows it. */
 [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"]) [data-slot="app-main"] {
-  padding-bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 48rem) {
   [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="md"]) [data-slot="app-main"] { padding-bottom: 0; }

@@ -224,7 +224,7 @@ describe("DashboardLayout", () => {
     expect(box.querySelectorAll("main, [role=main]")).toHaveLength(1);
     const target = box.querySelector("#main-content")!;
     expect(box.querySelector("main")!.contains(target)).toBe(true);
-    expect(target.className).toContain("6.5625rem");
+    expect(target.className).toContain("5.75rem");
     expect(box.textContent).not.toContain("v4.0.1");
   });
 });

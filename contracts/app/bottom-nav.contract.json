@@ -5,7 +5,7 @@
   "version": "1.2.0",
   "node": 7,
   "kind": "shell",
-  "summary": "A product's main menu on a phone: up to five places in a pill that floats over the foot of the page, with the page fading out behind it.",
+  "summary": "A product's main menu on a phone: up to five places in equal slots of a pill that floats over the foot of the page, laid out like a phone's tab bar, with the page fading out behind it.",
   "implementations": {
     "astro": {
       "registry": "mzizi-bottom-nav",
@@ -164,7 +164,7 @@
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
     "Every place takes an equal slot of the bar, from two to five, and the current place fills its slot. No place is wider than its slot. With larger text, the other places show only their icon and the current place keeps its name; every name stays in its link.",
-    "Its names are 12px, the one named exception to the 14px minimum. Five names of about eight letters fit at 320px. Longer names end in an ellipsis."
+    "Its names are 12px, the one named exception to the 14px minimum. Five names of about six letters fit at 320px; longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [
@@ -192,12 +192,6 @@
       "count": 5
     },
     {
-      "say": "Five places give their room to the names on a small phone.",
-      "state": "crowded",
-      "select": "nav[data-crowded]",
-      "count": 1
-    },
-    {
       "say": "The fade is not read out.",
       "state": "*",
       "select": "[data-slot=\"bottom-nav-fade\"]",
@@ -205,6 +199,12 @@
       "attr": {
         "aria-hidden": "true"
       }
+    },
+    {
+      "say": "Five places take equal slots, with no crowded mode.",
+      "state": "crowded",
+      "select": "nav[data-crowded]",
+      "count": 0
     }
   ]
 }

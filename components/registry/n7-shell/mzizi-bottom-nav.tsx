@@ -17,18 +17,18 @@ import { Plus } from "@/lib/icons"
 
    - `docked`: a full-width bar on the bottom edge, the current item
      under a short accent bar.
-   - `floating` (default): a pill 17px in from the sides and 21px off the
-     bottom, 70px tall and at most 448px wide, as Mukoko Weather and
-     Mukoko News draw it. The current item sits on a tint, and
+   - `floating` (default): a pill 18px in from the sides and 16px off the
+     bottom, 62px tall and at most 448px wide, laid out like a phone's tab
+     bar. The current item fills its slot in the muted colour, and
      `middle` holds the page's own controls between the first item and
      the rest. The page fades out behind it, so rows never show
      through or past the bar.
 
-   Every item takes an equal share of the bar, whether there are two or
-   five, and the bar's padding is the same on every side. Five names do not
-   fit five equal shares on a phone under 360px: there each item is as wide
-   as its name, with the room left over shared equally. Beside a `middle`,
-   the items keep to their own width.
+   Every item takes an equal slot of the bar, whether there are two or
+   five, and the bar's 5px inset is the same on every side. With larger
+   text, the other items show only their icon and the current item keeps
+   its name; every name stays in its link. Beside a `middle`, the items
+   keep to their own width.
 
    The names are 12px, under Mzizi's 14px minimum, so that five of them
    have even room (owner, 2026-12-25). It is the one exception:
@@ -80,7 +80,7 @@ export interface MziziBottomNavProps {
 }
 
 /** Bottom padding that keeps a page's last row clear of the menu, on a phone. */
-export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(6.5625rem+env(safe-area-inset-bottom,0px))]"
+export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
 
 const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
