@@ -25,6 +25,7 @@ import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, test } from "vitest"
 
+import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt"
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -75,7 +76,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 44, discover: 16, site: 9, ui: 19 } as const
+const FAMILIES = { app: 45, discover: 16, site: 9, ui: 19 } as const
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -232,6 +233,7 @@ const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
   card: Card as ComponentType<Record<string, unknown>>,
   input: Input as ComponentType<Record<string, unknown>>,
   label: Label as ComponentType<Record<string, unknown>>,
+  "mzizi-update-prompt": MziziUpdatePrompt as ComponentType<Record<string, unknown>>,
   skeleton: Skeleton as ComponentType<Record<string, unknown>>,
   "safe-area-frame": SafeAreaFrame as unknown as ComponentType<Record<string, unknown>>,
 }

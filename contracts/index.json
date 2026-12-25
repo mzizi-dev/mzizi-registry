@@ -30,6 +30,15 @@
       "rs": null
     },
     {
+      "name": "app/update-prompt",
+      "title": "MziziUpdatePrompt",
+      "version": "1.0.0",
+      "file": "app/update-prompt.contract.json",
+      "astro": "mzizi-update-prompt",
+      "tsx": "mzizi-update-prompt",
+      "rs": "mzizi-update-prompt"
+    },
+    {
       "name": "app/side-nav",
       "title": "SideNav",
       "version": "1.0.0",
