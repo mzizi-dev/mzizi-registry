@@ -50,23 +50,30 @@ fn items(count: usize, fab: Option<usize>) -> Vec<BottomNavItem> {
         .collect()
 }
 
-fn html(items: &[BottomNavItem], variant: BottomNavVariant) -> String {
-    let items = items.to_vec();
-    dioxus_ssr::render_element(rsx! {
+/// The menu inside a running app: its event handler needs a Dioxus runtime.
+#[component]
+fn Page(items: Vec<BottomNavItem>, variant: BottomNavVariant) -> Element {
+    rsx! {
         MziziBottomNav { items, pathname: "/0", variant }
-    })
+    }
+}
+
+fn html(items: Vec<BottomNavItem>, variant: BottomNavVariant) -> String {
+    let mut dom = VirtualDom::new_with_props(Page, PageProps { items, variant });
+    dom.rebuild_in_place();
+    dioxus_ssr::render(&dom)
 }
 
 #[test]
 fn the_menu_renders_the_markup_that_was_drawn_beside_react() {
     let mut now = String::new();
     for count in 2..=5 {
-        let menu = html(&items(count, None), BottomNavVariant::Floating);
+        let menu = html(items(count, None), BottomNavVariant::Floating);
         writeln!(now, "<!-- {count} -->\n{menu}").unwrap();
     }
-    let menu = html(&items(5, Some(2)), BottomNavVariant::Floating);
+    let menu = html(items(5, Some(2)), BottomNavVariant::Floating);
     writeln!(now, "<!-- centre button -->\n{menu}").unwrap();
-    let menu = html(&items(5, None), BottomNavVariant::Docked);
+    let menu = html(items(5, None), BottomNavVariant::Docked);
     writeln!(now, "<!-- docked -->\n{menu}").unwrap();
 
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/bottom-nav.html");
