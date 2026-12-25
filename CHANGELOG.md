@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the update prompt for Astro (2026-12-25, #859)
+
+Refs #859. A site with no React, such as the Mukoko app, can now tell people that a new version is ready with the same badge as the other products. Until now it had to carry its own copy.
+
+- **`mzizi-update-prompt`** has an Astro build, as the full card and the one-row `compact` badge. It has the same words, sizes, colours and keyboard use as the React build. An update that can wait is announced and never takes focus. A critical one takes focus and cannot be put off.
+- The page opens it with an `update-prompt:show` event, and hears `update-prompt:update` or `update-prompt:dismiss` when a button is pressed. The page decides when to look for a new version, and what "Update" does.
+- It carries no class: `styles/pattern/mzizi-shell.css` draws it. Where the Astro phone menu is shown, it stands above the menu.
+- **Contract `app/update-prompt`** 1.0.0. The React build is held to the same words and roles. The React and Rust builds do not change.
+
 ### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
 
 Refs #866. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.

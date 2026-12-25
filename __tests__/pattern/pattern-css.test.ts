@@ -208,7 +208,7 @@ describe.each([
   })
 })
 
-describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () => {
+describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and sidebar", () => {
   const css = read("mzizi-shell.css")
   const emitted = [
     "n7-shell/mzizi-header.astro",
@@ -216,6 +216,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
     "n7-shell/app-shell.astro",
     "n7-shell/app-account-panel.astro",
     "n7-shell/app-tab-nav.astro",
+    "n7-shell/mzizi-update-prompt.astro",
     "n3-brand/app-brand-mark.astro",
   ]
     .map((f) => readFileSync(path.join(DIR, "../../components/registry", f), "utf8"))
@@ -252,6 +253,15 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
     }
   })
 
+  test("the update prompt's buttons are 48px in the card and 45px in the badge, and it stands clear of the phone menu", () => {
+    expect(css).toMatch(/\[data-slot="update-prompt-update"\],\n\[data-slot="update-prompt-later"\] \{\s+min-height: 3rem;/)
+    expect(css).toMatch(/\[data-slot="update-prompt-actions"\] > button \{\s+flex: none;\s+min-height: 2\.8125rem;/)
+    // The menu's top edge: 21px off the bottom and 70px tall.
+    const above = [...css.matchAll(/body:has\([^{]*mzizi-update-prompt[^{]*\{\s+bottom: calc\(([\d.]+)rem/g)].map((m) => Number(m[1]) * 16)
+    expect(above).toHaveLength(3)
+    for (const bottom of above) expect(bottom).toBeGreaterThan(21 + 70)
+  })
+
   test("the current place's words mix in the text colour, in the menu and the sidebar", () => {
     const mixed = "color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground));"
     expect(css.split(mixed)).toHaveLength(3)
@@ -281,7 +291,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
   })
 
   test("the React builds, which draw themselves, never carry the attribute it is scoped to", () => {
-    for (const f of ["mzizi-header.tsx", "mzizi-bottom-nav.tsx"])
+    for (const f of ["mzizi-header.tsx", "mzizi-bottom-nav.tsx", "mzizi-update-prompt.tsx"])
       expect(readFileSync(path.join(DIR, "../../components/registry/n7-shell", f), "utf8")).not.toContain("data-look")
   })
 })

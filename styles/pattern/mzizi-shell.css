@@ -1,19 +1,19 @@
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-shell.css: the Mzizi look of the Astro header and phone menu, of
- * AppShell's sidebar when the shell is given that header, and of the account
- * panel and the link tabs (Astro and React).
+ * AppShell's sidebar when the shell is given that header, of the account
+ * panel and the link tabs (Astro and React), and of the Astro update prompt.
  *
  * It targets the attributes that mzizi-header.astro, mzizi-bottom-nav.astro,
- * app-account-panel, app-tab-nav and app-shell emit. The React builds of the header and the menu draw themselves
- * and carry no `data-look`, so nothing here touches them. Load it once, outside
- * any cascade layer, so that it wins over the utility classes on AppShell.
+ * app-account-panel, app-tab-nav, mzizi-update-prompt.astro and app-shell emit. The React builds of the
+ * header, the menu and the prompt draw themselves and carry no `data-look`, so nothing here touches them.
+ * Load it once, outside any cascade layer, so that it wins over the utility classes on AppShell.
  *
  * --shell-accent is the capsule and the current place. It is the product's
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
  *   --background --border --card --foreground --muted --muted-foreground
- *   --popover --popover-foreground --primary --ring
+ *   --popover --popover-foreground --primary --primary-foreground --ring
  *   --space-control-gap-dense --space-pill-gap-dense
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -390,6 +390,112 @@
   /* Beside the sidebar, not over it. */
   [data-slot="app-shell"] [data-slot="bottom-nav-fade"] { inset-inline-start: var(--app-sidebar-w); }
   [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + 1.0625rem); }
+}
+
+/* ── The update prompt: a card, or a one-row badge ───────────────────────── */
+
+[data-slot="mzizi-update-prompt"][data-look="shell"] {
+  position: fixed;
+  inset-inline: 1.0625rem;
+  bottom: 5.0625rem;
+  z-index: 50;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 1.0625rem;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 27px 51px -12px rgb(0 0 0 / 0.25);
+  &[data-size="compact"] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: none;
+    padding: 0.375rem 0.375rem 0.375rem 1.0625rem; /* mzizi-spacing-exempt: the round buttons carry their own inset */
+  }
+  /* The empty live region stays on the page, for a screen reader alone. */
+  &[data-state="closed"] {
+    position: absolute;
+    inset: auto;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+  }
+}
+/* Above the phone menu, never on it, at every width that shows the menu. */
+body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
+  bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 63.99rem) {
+  body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="lg"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
+    bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 47.99rem) {
+  body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="md"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
+    bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="mzizi-update-prompt"][data-look="shell"][data-state="open"] { animation: update-prompt-in 200ms ease-out both; }
+}
+@keyframes update-prompt-in { from { opacity: 0; transform: translateY(12px); } }
+
+[data-slot="update-prompt-text"] { min-width: 0; }
+[data-slot="update-prompt-title"],
+[data-slot="update-prompt-body"] { margin: 0; }
+[data-slot="update-prompt-title"] { font-weight: 600; }
+[data-slot="update-prompt-body"] { margin-top: 0.3125rem; color: var(--muted-foreground); }
+[data-size="compact"] [data-slot="update-prompt-body"] { margin-top: 0; }
+
+[data-slot="update-prompt-actions"] {
+  display: flex;
+  gap: 0.5625rem;
+  margin-top: 0.75rem;
+  &[hidden] { display: none; }
+}
+[data-size="compact"] > [data-slot="update-prompt-actions"] { flex-shrink: 0; align-items: center; margin-top: 0; }
+
+[data-slot="update-prompt-update"],
+[data-slot="update-prompt-later"] {
+  min-height: 3rem;
+  padding-inline: 1.0625rem;
+  border: 0;
+  border-radius: 9999px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms;
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+[data-slot="update-prompt-update"] {
+  flex: 1 1 0;
+  padding-inline: 0.75rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  &:hover { background-color: color-mix(in oklab, var(--primary) 90%, transparent); }
+}
+[data-slot="update-prompt-later"] {
+  background-color: var(--muted);
+  color: var(--foreground);
+  &:hover { background-color: color-mix(in oklab, var(--muted) 80%, transparent); }
+}
+[data-size="compact"] > [data-slot="update-prompt-actions"] > button {
+  flex: none;
+  min-height: 2.8125rem;
+  padding-inline: 0.75rem;
+}
+[data-size="compact"] [data-slot="update-prompt-later"] {
+  background-color: transparent;
+  &:hover { background-color: var(--muted); }
 }
 
 /* ── AppShell's sidebar, beside that header ──────────────────────────────── */

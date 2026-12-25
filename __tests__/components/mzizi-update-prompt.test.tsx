@@ -1,9 +1,12 @@
 import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt";
+import contract from "../../contracts/app/update-prompt.contract.json";
+import { type Contract, evaluateClauses } from "../../contracts/runner";
 
 const mounted: Root[] = [];
 
@@ -102,6 +105,23 @@ describe("MziziUpdatePrompt", () => {
     expect(text("aria-describedby")).toContain("required to continue");
     expect(document.activeElement).toBe(view.button("Update"));
     expect(view.button("Later")).toBeUndefined();
+  });
+
+  it("says the same words in the same roles as the Astro build", () => {
+    const rendered = Object.fromEntries(
+      Object.entries(contract.states).map(([name, state]) => [
+        name,
+        renderToStaticMarkup(
+          <MziziUpdatePrompt
+            {...(state.props as React.ComponentProps<typeof MziziUpdatePrompt>)}
+            onDismiss={vi.fn()}
+          />,
+        ),
+      ]),
+    );
+    expect(evaluateClauses(contract as unknown as Contract, rendered)).toEqual(
+      [],
+    );
   });
 
   it("draws nothing inline and no coloured side stripe", () => {

@@ -17919,7 +17919,7 @@
       "categories": ["shell"],
       "dependencies": [],
       "description": "App update / new version available prompt. Shows when a new version is detected via service worker. Dismissible, with a one-row compact badge and an optional force-update for critical patches.",
-      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default, compact.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, Polite live region for an optional update, Alert dialog for a critical update.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
+      "docs": "Use it for: pulse, shamwari, campfire, circles, bytes.\nVariants: default, compact.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, that the page opens with an event.\nAccessibility: Focus-visible ring on interactive elements, Polite live region for an optional update, Alert dialog for a critical update.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-update-prompt.tsx",
@@ -17938,7 +17938,8 @@
           "App shell infrastructure",
           "Cross-layer wiring (L7→L8→L9)",
           "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "Harness integration",
+          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, that the page opens with an event"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
