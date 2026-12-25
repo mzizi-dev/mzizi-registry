@@ -107,6 +107,30 @@
           }
         ]
       }
+    },
+    "nested": {
+      "description": "The page shown is a child of a place.",
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/people",
+            "label": "People",
+            "icon": "users",
+            "children": [
+              {
+                "href": "/teams",
+                "label": "Teams"
+              }
+            ]
+          }
+        ],
+        "current": "/teams"
+      }
     }
   },
   "accessibility": {
@@ -145,6 +169,15 @@
       "count": 1,
       "attr": {
         "href": "/news"
+      }
+    },
+    {
+      "say": "A place is marked when one of its children is shown.",
+      "state": "nested",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/people"
       }
     },
     {

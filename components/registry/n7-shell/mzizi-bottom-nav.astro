@@ -13,7 +13,7 @@
  * `styles/pattern/mzizi-shell.css`, which an app loads once.
  */
 import Icon from "./site-icon.astro";
-import { currentHref, type NavItem } from "./app-nav";
+import { containsHref, currentHref, type NavItem } from "./app-nav";
 
 interface Props {
   /** Up to five places. */
@@ -32,7 +32,7 @@ const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
 <nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom} data-crowded={items.length > 4 ? "" : undefined}>
   {
     items.map((item) => (
-      <a href={item.href} aria-current={item.href === current ? "page" : undefined} data-slot="bottom-nav-item">
+      <a href={item.href} aria-current={containsHref(item, current) ? "page" : undefined} data-slot="bottom-nav-item">
         {item.icon && <Icon name={item.icon} />}
         <span data-slot="bottom-nav-label">{item.label}</span>
       </a>
