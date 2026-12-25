@@ -10,7 +10,11 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it, on a solid strip (unreleased, #890)
+## [4.65.0] - 2026-12-25
+
+Releases the change merged since 4.64.0 as the next minor (nyuchi/.github#80). The phone menu holds four places, and a fifth stands beside it as its own round button, on a solid strip in place of the fade. No app changes its code. The Mzizi Roots crates stay at 0.20.0.
+
+### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it, on a solid strip (2026-12-25, #890)
 
 Refs #866. The owner (2026-12-25): "I think 4 is enough", "A fifth icon is outside the group to the right", and text still showed where the bar met the page.
 
