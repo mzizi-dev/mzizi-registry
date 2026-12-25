@@ -165,10 +165,12 @@ export function MziziBottomNav({
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
             : cn(
-                "flex-1 px-[var(--space-pill-gap-dense,3px)]",
+                // Never wider than its share: a long or enlarged name is cut short, not pushed past the bar.
+                "min-w-0 flex-1 px-[var(--space-pill-gap-dense,3px)]",
                 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-                "max-[359.98px]:min-w-0 max-[359.98px]:px-0",
-                crowded && "max-[359.98px]:flex-auto"
+                "max-[359.98px]:px-0",
+                // Five names: shares follow the words, at every width, so that none is cut short while the bar has room.
+                crowded && "flex-auto"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
@@ -204,7 +206,8 @@ export function MziziBottomNav({
       className={cn(
         "z-50 flex border-border",
         VARIANT[variant],
-        hasMiddle && "gap-2",
+        // spacing-floor: exception the least room between two names, so they never touch.
+        hasMiddle ? "gap-2" : "gap-[var(--space-pill-gap-dense,3px)]",
         (inFlow ? IN_FLOW : OVER)[variant],
         HIDE[hideFrom],
         className
@@ -233,7 +236,8 @@ export function MziziBottomNav({
         aria-hidden="true"
         data-slot="mzizi-bottom-nav-fade"
         className={cn(
-          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% to-transparent",
+          // Solid up to the bar's top (1.3125rem below it, 70px tall), beside its round ends too, then fading out.
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.6875rem),transparent)]",
           HIDE[hideFrom]
         )}
       />

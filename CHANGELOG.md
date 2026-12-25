@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
+
+Refs #866. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro), the fade:** it was solid only up to 65% of its 7rem, about 4.55rem, while the menu's top is at the safe area + 1.3125rem + 4.375rem = 5.6875rem. It is now solid up to that line and fades out over the 1.3125rem above.
+- **The gap:** the menu keeps `--space-pill-gap-dense` (3px) between its places at every width, so two names never touch.
+- **Larger text:** no place is wider than its share (`min-width: 0`), so with the text size raised a name ends in "…" inside the menu instead of running past its edge; the link keeps its whole name. So that no name is cut at the normal size, five places share the menu by the length of their names at every width, not only under 360px. Two to four keep equal shares. **Contract `app/bottom-nav`:** the wording on five places changes with it.
+
 ## [4.63.0] - 2026-12-25
 
 Releases the changes merged since 4.62.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.20.0. The phone menu's items share the bar evenly and their names are 12px. A site with no React gets the header, the phone menu, an account panel, and the Profile and Settings pages.

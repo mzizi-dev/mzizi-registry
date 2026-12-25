@@ -316,6 +316,7 @@
   max-width: 28rem;
   height: 4.375rem;
   margin-inline: auto;
+  gap: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room between two names, so they never touch */
   padding: var(--space-control-gap-dense, 0.4375rem);
   border: 1px solid var(--border);
   border-radius: 9999px;
@@ -332,6 +333,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px; /* mzizi-spacing-exempt: an icon over its own name */
+  min-width: 0; /* never wider than its share: a long or enlarged name is cut short, not pushed past the bar */
   min-height: 3.0625rem;
   padding-inline: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room, where a long name fills its share */
   border-radius: 9999px;
@@ -349,20 +351,22 @@
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* Five names: shares follow the words, at every width, so that none is cut short while the bar has room. */
+[data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
 @media (max-width: 22.499rem) {
-  [data-slot="bottom-nav-item"] { min-width: 0; padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its share, which is the room round it */
-  /* Five names: shares follow the words, so that none is cut short. */
-  [data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
+  [data-slot="bottom-nav-item"] { padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its share, which is the room round it */
 }
 
-/* The page fades out behind the bar, so a row never shows through or past it. */
+/* The page fades out behind the bar, so a row never shows through or past it.
+   It is solid up to the bar's top (1.3125rem below it, 4.375rem tall), beside its round
+   ends too, and fades out over the 1.3125rem above. */
 [data-slot="bottom-nav-fade"] {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   z-index: 24;
   height: calc(env(safe-area-inset-bottom, 0px) + 7rem);
-  background-image: linear-gradient(to top, var(--background) 65%, transparent);
+  background-image: linear-gradient(to top, var(--background) calc(env(safe-area-inset-bottom, 0px) + 5.6875rem), transparent);
   pointer-events: none;
 }
 
