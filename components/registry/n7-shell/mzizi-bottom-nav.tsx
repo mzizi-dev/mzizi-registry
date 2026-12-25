@@ -26,7 +26,7 @@ import { Plus } from "@/lib/icons"
 
    Every item takes an equal share of the bar, whether there are two or
    five, and the bar's padding is the same on every side. Five names do not
-   fit five equal shares on a phone under 390px: there each item is as wide
+   fit five equal shares on a phone under 412px: there each item is as wide
    as its name, with the room left over shared equally. Beside a `middle`,
    the items keep to their own width.
 
@@ -111,7 +111,7 @@ export function MziziBottomNav({
   const floating = variant === "floating"
   const hasMiddle = floating && middle != null
   // Five names on a small phone: shares follow the words, so that none is cut short.
-  const crowded = items.length > 4
+  const crowded = items.filter((item) => !item.isFab).length > 4
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
@@ -160,8 +160,8 @@ export function MziziBottomNav({
             : cn(
                 "flex-1 px-[var(--space-pill-gap-dense,3px)]",
                 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-                "max-[389.98px]:min-w-0 max-[389.98px]:px-0",
-                crowded && "max-[389.98px]:flex-auto"
+                "max-[411.98px]:min-w-0 max-[411.98px]:px-0",
+                crowded && "max-[411.98px]:flex-auto"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",

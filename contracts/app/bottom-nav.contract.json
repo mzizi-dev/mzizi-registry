@@ -162,7 +162,7 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Every place takes an equal share of the bar, from two to five. Under 390px, five places share it by the length of their names.",
+    "Every place takes an equal share of the bar, from two to five. Under 412px, five places share it by the length of their names.",
     "Five names of about seven letters fit at 320px. Longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",

@@ -347,7 +347,7 @@
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media (max-width: 24.374rem) {
+@media (max-width: 25.749rem) {
   [data-slot="bottom-nav-item"] { min-width: 0; padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its share, which is the room round it */
   /* Five names: shares follow the words, so that none is cut short. */
   [data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
