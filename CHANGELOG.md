@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.63.0] - 2026-12-25
+
+Releases the changes merged since 4.62.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.20.0. The phone menu's items share the bar evenly and their names are 12px. A site with no React gets the header, the phone menu, an account panel, and the Profile and Settings pages.
+
+**Breaking (Rust):** an app that already uses `mzizi-bottom-nav` must give each `BottomNavItem` an `icon`, and end it in `..BottomNavItem::default()`. React and Astro apps change nothing.
+
 ### Changed — the phone menu's names are 12px (2026-12-25, #866)
 
 Refs #866. The owner's decision, for the phone menu only: "12px, then release". Everything else keeps the 14px minimum.
