@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the Astro phone menu takes each item's own current (unreleased, #889)
+
+Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
+
+- **`BottomNavItem`:** a `NavItem` with an optional `current`, read as DiscoverShell's links read theirs: true or "page" sets `aria-current="page"`, false leaves it off, and any other string is written as it is. Without it, the menu works as before.
+
 ## [4.65.0] - 2026-12-25
 
 Releases the change merged since 4.64.0 as the next minor (nyuchi/.github#80). The phone menu holds four places, and a fifth stands beside it as its own round button, on a solid strip in place of the fade. No app changes its code. The Mzizi Roots crates stay at 0.20.0.
@@ -29,14 +35,6 @@ Refs #866. The owner (2026-12-25): "I think 4 is enough", "A fifth icon is outsi
 Releases the changes merged since 4.63.0 as the next minor (nyuchi/.github#80). The phone menu is laid out like a phone's own tab bar, and no page text shows behind it. A site with no React gets the update prompt, as a card and a small badge. The Mzizi Roots crates stay at 0.20.0.
 
 ### Changed — the phone menu is laid out like a phone tab bar (2026-12-25, #887)
-
-### Added — the Astro phone menu takes each item's own current (unreleased, #889)
-
-Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
-
-- **`BottomNavItem`:** a `NavItem` with an optional `current`, read as DiscoverShell's links read theirs: true or "page" sets `aria-current="page"`, false leaves it off, and any other string is written as it is. Without it, the menu works as before.
-
-### Changed — the phone menu is laid out like a phone tab bar (unreleased, #887)
 
 Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's phone menu.
 
