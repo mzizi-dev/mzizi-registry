@@ -219,6 +219,24 @@ describe("MziziBottomNav", () => {
         }
       }
   });
+
+  it("fills the fifth place with the muted disc when it is the current page", () => {
+    const five = ["a", "b", "c", "d", "e"].map((id) => ({
+      ...items[0],
+      id,
+      href: `/${id}`,
+    }));
+    const fifth = (activeId: string) =>
+      render(
+        <MziziBottomNav items={five} activeId={activeId} />,
+      ).box.querySelector("[data-aside]")!;
+    const current = fifth("e");
+    expect(current.getAttribute("aria-current")).toBe("page");
+    expect(current.classList.contains("bg-muted")).toBe(true);
+    expect(current.classList.contains("bg-card")).toBe(false);
+    expect(current.className).toContain("shadow-[inset_");
+    expect(fifth("a").classList.contains("bg-card")).toBe(true);
+  });
 });
 
 describe("DashboardLayout", () => {
