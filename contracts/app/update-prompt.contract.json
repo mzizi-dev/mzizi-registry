@@ -1,0 +1,238 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/update-prompt",
+  "title": "UpdatePrompt",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "Tells people a new version is ready and lets them choose when to take it: a card, or a one-row badge.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-update-prompt",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/UpdatePrompt.astro",
+      "since": "1.3.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-update-prompt", "app-toast", "mzizi-toast-provider"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "update-prompt",
+      "description": "The prompt's id, for the page's script."
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Open from the start. The page's script opens it later with `update-prompt:show`."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "required": false,
+      "description": "The version on offer, when it is known as the page is made."
+    },
+    {
+      "name": "isCritical",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The person cannot put it off. Always draws the full card."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"compact\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "compact"],
+      "description": "The full card, or the one-row badge."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "`update-prompt:show`, sent to the prompt with `detail.version` when the version is known, opens it. `update-prompt:hide` closes it.",
+    "\"Update\" sends `update-prompt:update`. The page decides what that does: reload only the window the person pressed it in.",
+    "\"Later\" closes it and sends `update-prompt:dismiss`.",
+    "The page keeps it closed while the person is filling something in, because a reload would lose it.",
+    "Where the Astro phone menu is shown, it stands above the menu.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "description": "The card, with a version.",
+      "props": {
+        "visible": true,
+        "version": "4.64.0"
+      }
+    },
+    "compact": {
+      "description": "The one-row badge.",
+      "props": {
+        "visible": true,
+        "version": "4.64.0",
+        "size": "compact"
+      }
+    },
+    "critical": {
+      "description": "An update that cannot wait: the card, whatever the size.",
+      "props": {
+        "visible": true,
+        "version": "4.64.0",
+        "isCritical": true,
+        "size": "compact"
+      }
+    },
+    "unknown": {
+      "description": "The version is not known.",
+      "props": {
+        "visible": true
+      }
+    },
+    "compact-unknown": {
+      "props": {
+        "visible": true,
+        "size": "compact"
+      }
+    },
+    "closed": {
+      "description": "As a page is made: nothing to update yet.",
+      "props": {
+        "size": "compact"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "group",
+      "alertdialog (a critical update)",
+      "status (the words of an update that can wait)"
+    ],
+    "keyboard": ["Tab to Update, then Later. Closed, neither can be reached."],
+    "focus": [
+      "An update that can wait never takes focus.",
+      "A critical one puts focus on Update.",
+      "`--primary` focus ring, 2px outside the button."
+    ],
+    "aria": [
+      "Named by its title. A critical one is described by the line under it.",
+      "The status region is on the page before its words are, so that they are announced."
+    ],
+    "wcag": ["2.1.1", "2.4.7", "2.5.8", "4.1.2", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground"
+    ],
+    "brandOverlay": "Update and the focus ring take the brand's `--primary`. Nothing else changes.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "A page made with `visible` shows the prompt and its words. A closed one stays closed: finding a new version while a page is open takes a script.",
+    "with": "The page's script opens and closes it, and hears which button was pressed. Under `script-src 'self'`, set Vite's `build.assetsInlineLimit` to 0, so that Astro keeps this script in a file."
+  },
+  "responsive": [
+    "The card is at most 24rem wide and the badge is as wide as its words, both 17px in from the sides from 320px up."
+  ],
+  "contract": "contract\n  slot is \"mzizi-update-prompt\"\n  portal is \"https://mzizi.dev/components/mzizi-update-prompt\"\n  role is \"group\"\n  when default shows p \"Update available\"\n  when default shows p \"Version 4.64.0 is ready. Refresh to get the latest improvements.\"\n  when default shows button \"Update\"\n  when default shows button \"Later\"\n  when compact shows p \"Update available\"\n  when compact shows p \"Version 4.64.0\"\n  when compact shows button \"Later\"\n  when critical role is \"alertdialog\"\n  when critical shows p \"Critical update required\"\n  when critical shows p \"Version 4.64.0 is ready. This update is required to continue.\"\n  when unknown shows p \"A new version is ready. Refresh to get the latest improvements.\"\nend",
+  "checks": [
+    {
+      "say": "It is named by its title.",
+      "select": "[data-slot=\"mzizi-update-prompt\"][aria-labelledby=\"update-prompt-title\"] #update-prompt-title",
+      "count": 1,
+      "text": "Update available"
+    },
+    {
+      "say": "Its words are in a status region, so they are announced without taking focus.",
+      "state": "compact",
+      "select": "[role=\"status\"] > p",
+      "count": 2
+    },
+    {
+      "say": "The badge is marked as one.",
+      "state": "compact",
+      "select": "[data-slot=\"mzizi-update-prompt\"]",
+      "attr": {
+        "data-size": "compact",
+        "data-state": "open"
+      }
+    },
+    {
+      "say": "The badge names no version that it does not know.",
+      "state": "compact-unknown",
+      "select": "[role=\"status\"] > p",
+      "count": 1,
+      "text": "Update available"
+    },
+    {
+      "say": "A critical update draws the full card.",
+      "state": "critical",
+      "select": "[data-slot=\"mzizi-update-prompt\"]",
+      "attr": {
+        "data-size": "default"
+      }
+    },
+    {
+      "say": "A critical update is described by its reason.",
+      "state": "critical",
+      "select": "[data-slot=\"mzizi-update-prompt\"][aria-describedby=\"update-prompt-body\"] #update-prompt-body",
+      "count": 1
+    },
+    {
+      "say": "A critical update cannot be put off.",
+      "state": "critical",
+      "select": "button",
+      "count": 1,
+      "text": "Update"
+    },
+    {
+      "say": "Closed, the status region is on the page and empty.",
+      "state": "closed",
+      "select": "[role=\"status\"]:empty",
+      "count": 1
+    },
+    {
+      "say": "Closed, it has no role or name.",
+      "state": "closed",
+      "select": "[data-slot=\"mzizi-update-prompt\"]",
+      "attr": {
+        "data-state": "closed",
+        "role": false,
+        "aria-labelledby": false
+      }
+    },
+    {
+      "say": "Closed, its buttons cannot be reached.",
+      "state": "closed",
+      "select": "[data-slot=\"update-prompt-actions\"]",
+      "attr": {
+        "hidden": true
+      }
+    },
+    {
+      "say": "Both controls are buttons that submit nothing.",
+      "state": "*",
+      "select": "button",
+      "attr": {
+        "type": "button"
+      }
+    }
+  ],
+  "gaps": [
+    "The React and Rust builds of `mzizi-update-prompt` draw themselves, and call the app back where this one sends an event. The React build is held to the clauses here by its own test. The Rust build is not: its crate has no contract suite.",
+    "The React and Rust builds stand 81px off the bottom at every width. `mzizi-bottom-nav` now floats, and its top edge is 91px up, so there they cover the first 10px of it."
+  ]
+}

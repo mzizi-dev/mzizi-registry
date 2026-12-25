@@ -17,7 +17,17 @@ Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's ph
 - **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** every place takes an equal slot, from two to five; the current place fills its slot in the muted colour. The bar is 62px tall with a 5px inset, 18px from the screen's sides and 16px above the bottom; icons are 24px and names 12px medium. Neither the inset nor the screen's edge grows with text.
 - **Larger text:** once the bar is under 16.5rem, the other places show only their icon (at most 32px) and the current place keeps its name; every name stays in its link for a screen reader. The `data-crowded` mode is gone.
 - **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 5.75rem plus the safe area clear under a page, for the lower bar.
+- **Update prompt:** above the phone menu it now sits 5.75rem plus the safe area from the bottom, clear of the lower bar.
 - **Docs:** the component's notes, contract and registry entry describe the new layout.
+
+### Added — the update prompt for Astro (2026-12-25, #859)
+
+Refs #859. A site with no React, such as the Mukoko app, can now tell people that a new version is ready with the same badge as the other products. Until now it had to carry its own copy.
+
+- **`mzizi-update-prompt`** has an Astro build, as the full card and the one-row `compact` badge. It has the same words, sizes, colours and keyboard use as the React build. An update that can wait is announced and never takes focus. A critical one takes focus and cannot be put off.
+- The page opens it with an `update-prompt:show` event, and hears `update-prompt:update` or `update-prompt:dismiss` when a button is pressed. The page decides when to look for a new version, and what "Update" does.
+- It carries no class: `styles/pattern/mzizi-shell.css` draws it. Where the Astro phone menu is shown, it stands above the menu.
+- **Contract `app/update-prompt`** 1.0.0. The React build is held to the same words and roles. The React and Rust builds do not change.
 
 ### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
 

@@ -4,8 +4,8 @@
 //! `scripts/generate-pattern-tokens.mjs`), `floor.css` (the identity-neutral minimums) and
 //! `mzizi-theme.css` (the Mzizi look of the button), and one sheet for each page or menu that carries no
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
-//! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu and
-//! sidebar). Lightning CSS lowers nesting and `color-mix()` for the browser
+//! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
+//! update prompt and sidebar). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
 //! `mzizi-css build` writes the minified files. `mzizi-css --check` builds in memory and

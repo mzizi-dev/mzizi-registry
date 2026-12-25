@@ -870,6 +870,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n7-shell/mzizi-toast-provider.rs",
   "n7-shell/mzizi-toast-provider.tsx",
   "n7-shell/mzizi-tv-nav.tsx",
+  "n7-shell/mzizi-update-prompt.astro",
   "n7-shell/mzizi-update-prompt.rs",
   "n7-shell/mzizi-update-prompt.tsx",
   "n8-assurance/accessibility-audit.md",
