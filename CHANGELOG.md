@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Fixed — the phone menu's round button shows that it is the current page, in React (unreleased, #PRN)
+### Fixed — the phone menu's round button shows that it is the current page, in React (unreleased, #892)
 
 Refs #866. `mzizi-bottom-nav` in React lost the muted disc on a current fifth place, so only the icon's colour told it apart. It now fills like the current place in the pill. The Astro and Rust builds already did.
 
