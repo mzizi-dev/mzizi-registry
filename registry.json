@@ -11694,7 +11694,8 @@
           "aria-current=\"page\" on the current item",
           "A named nav landmark",
           "Focus-visible ring",
-          "Items at least 49px tall"
+          "Items at least 48px tall",
+          "Larger text keeps the current item's name and shows the others as icons"
         ],
         "collection": "shell",
         "features": [
