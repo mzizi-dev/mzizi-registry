@@ -189,9 +189,10 @@ export function MziziBottomNav({
               // spacing-floor: exception the room round a name inside its slot, less on smaller phones.
               "min-w-fit flex-1 px-[min(0.375rem,6px)] max-[389.98px]:px-[min(0.3125rem,5px)] max-[359.98px]:px-[min(0.25rem,4px)]",
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
+          // Before the current place's own colours, which replace the round button's.
+          aside && ASIDE,
           // The current place fills its slot, edge to edge and top to bottom.
           floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]" : "bg-muted"),
-          aside && ASIDE,
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
             : "text-muted-foreground",
