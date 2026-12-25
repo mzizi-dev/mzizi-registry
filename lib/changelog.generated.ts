@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.64.0",
+    title:
+      "v4.64.0 — A phone menu like a phone's own tab bar, and the update prompt for Astro",
+    description:
+      "Releases the changes merged since v4.63.0 as the next minor (nyuchi/.github#80). Changed: mzizi-bottom-nav is laid out like a phone's own tab bar, in React, Rust and Astro: equal slots, the current place fills its slot in the muted colour, 24px icons and 12px medium names, and with larger text the other places show only their icon. Fixed: no page text shows at the menu's top edge or beside its round ends, and names never touch or run past it. Added for Astro: mzizi-update-prompt, as the full card and the one-row compact badge, with contract app/update-prompt. The Mzizi Roots crates are not released with it and stay at 0.20.0. CHANGELOG.md section [4.64.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 64,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-25T13:00:00.000+00:00",
+    created_at: "2026-12-25T13:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.63.0",
     title:
       "v4.63.0 — An even phone menu, and the header, menu and settings pages for Astro",

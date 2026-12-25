@@ -10,6 +10,22 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it, on a solid strip (unreleased, #890)
+
+Refs #866. The owner (2026-12-25): "I think 4 is enough", "A fifth icon is outside the group to the right", and text still showed where the bar met the page.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** up to four places take equal slots of the pill, with room on both sides of each name down to 320px. A fifth place is its own round button 8px to the pill's right, as tall and as wide as the pill is tall, showing its icon only; its name stays in the link for a screen reader, and as the current page it fills with the muted colour inside the same 5px inset. With no fifth, the pill takes the whole width. With a centre button or the page's own controls, every place stays in the pill as before.
+- **No fade:** the bar stands on a solid strip in the page's own colour, with a hairline at its top, from 0.5rem above it to the foot of the screen, so no row shows through, beside or between its parts. The separate fade element is gone.
+- **Sizes:** each place is at least 50px tall (46px under 360px wide), its icon 24px (at most 32px with larger text); the screen's edge is 8px under 360px and 18px above. A long name widens its own slot a little and the others give way, so four names of up to nine letters, such as "My events", fit at 320px. The pill switches to icons for the other places under 13rem.
+- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 6rem plus the safe area clear under a page.
+- **Docs:** the component's notes, contract and registry entry say four plus one outside.
+
+## [4.64.0] - 2026-12-25
+
+Releases the changes merged since 4.63.0 as the next minor (nyuchi/.github#80). The phone menu is laid out like a phone's own tab bar, and no page text shows behind it. A site with no React gets the update prompt, as a card and a small badge. The Mzizi Roots crates stay at 0.20.0.
+
+### Changed — the phone menu is laid out like a phone tab bar (2026-12-25, #887)
+
 ### Added — the Astro phone menu takes each item's own current (unreleased, #889)
 
 Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
@@ -35,9 +51,9 @@ Refs #859. A site with no React, such as the Mukoko app, can now tell people tha
 - It carries no class: `styles/pattern/mzizi-shell.css` draws it. Where the Astro phone menu is shown, it stands above the menu.
 - **Contract `app/update-prompt`** 1.0.0. The React build is held to the same words and roles. The React and Rust builds do not change.
 
-### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
+### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (2026-12-25, #886)
 
-Refs #866. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.
+Refs #866. The new layout above (#887) replaces how the places share the menu. Seen on app.mukoko.com with @bundu/ui 1.2.0 and on events.mukoko.com: the row of text just above the floating phone menu showed at its top edge and beside its round ends.
 
 - **`mzizi-bottom-nav` (React, Rust and Astro), the fade:** it was solid only up to 65% of its 7rem, about 4.55rem, while the menu's top is at the safe area + 1.3125rem + 4.375rem = 5.6875rem. It is now solid up to that line and fades out over the 1.3125rem above.
 - **The gap:** the menu keeps `--space-pill-gap-dense` (3px) between its places at every width, so two names never touch.

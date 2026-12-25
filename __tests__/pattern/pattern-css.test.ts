@@ -249,17 +249,19 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ["tab-nav-item", "min-height"],
     ]) {
       const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(css)![1]!
-      expect(Number(new RegExp(`(?:^|\\s)${prop}: ([\\d.]+)rem`).exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
+      // A height may be capped in pixels, so that larger text does not grow it: min(3.125rem, 50px) is 50px at most.
+      const [, rem, px] = new RegExp(`(?:^|\\s)${prop}: (?:min\\()?([\\d.]+)rem(?:, ([\\d.]+)px\\))?`).exec(body)!
+      expect(Math.min(Number(rem) * 16, px ? Number(px) : Infinity), slot).toBeGreaterThanOrEqual(45)
     }
   })
 
   test("the update prompt's buttons are 48px in the card and 45px in the badge, and it stands clear of the phone menu", () => {
     expect(css).toMatch(/\[data-slot="update-prompt-update"\],\n\[data-slot="update-prompt-later"\] \{\s+min-height: 3rem;/)
     expect(css).toMatch(/\[data-slot="update-prompt-actions"\] > button \{\s+flex: none;\s+min-height: 2\.8125rem;/)
-    // The menu's top edge: 21px off the bottom and 70px tall.
+    // The menu's top edge: 16px off the bottom and 62px tall.
     const above = [...css.matchAll(/body:has\([^{]*mzizi-update-prompt[^{]*\{\s+bottom: calc\(([\d.]+)rem/g)].map((m) => Number(m[1]) * 16)
     expect(above).toHaveLength(3)
-    for (const bottom of above) expect(bottom).toBeGreaterThan(21 + 70)
+    for (const bottom of above) expect(bottom).toBeGreaterThan(16 + 62)
   })
 
   test("the current place's words mix in the text colour, in the menu and the sidebar", () => {
@@ -267,11 +269,13 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     expect(css.split(mixed)).toHaveLength(3)
   })
 
-  test("the phone menu gives every place an equal share, at every width", () => {
+  test("the phone menu gives every place an equal share, which a long name may widen a little", () => {
     const items = [...css.matchAll(/\[data-slot="bottom-nav-item"\] \{([^}]*)/g)].map((m) => m[1]!)
     expect(items[0]).toContain("flex: 1 1 0;")
-    // No least width: a place would then be wider than its share.
-    expect(items.join().replaceAll("min-width: 0", "")).not.toContain("min-width")
+    // Its least width is its own name, so a long name ("My events") widens its slot and the others give way;
+    // with larger text it is 0 again, so the current name ends in an ellipsis in place of pushing past the pill.
+    expect(items[0]).toContain("min-width: fit-content;")
+    expect(items.join().replaceAll("min-width: 0", "").replaceAll("min-width: fit-content", "")).not.toContain("min-width")
   })
 
   test("its reset carries no weight, so that the header's icons keep their own ink", () => {

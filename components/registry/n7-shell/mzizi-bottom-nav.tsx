@@ -17,18 +17,20 @@ import { Plus } from "@/lib/icons"
 
    - `docked`: a full-width bar on the bottom edge, the current item
      under a short accent bar.
-   - `floating` (default): a pill 18px in from the sides and 16px off the
-     bottom, 62px tall and at most 448px wide, laid out like a phone's tab
-     bar. The current item fills its slot in the muted colour, and
+   - `floating` (default): up to four items in a pill, 62px tall, and a
+     fifth as its own round button to the pill's right, 18px in from the
+     sides (12px under 360px) and 16px off the bottom, at most 448px wide,
+     on a solid strip in the page's own colour. The current item fills its
+     slot in the muted colour, and
      `middle` holds the page's own controls between the first item and
-     the rest. The page fades out behind it, so rows never show
-     through or past the bar.
+     the rest. No row shows through, beside or between them.
 
-   Every item takes an equal slot of the bar, whether there are two or
-   five, and the bar's 5px inset is the same on every side. With larger
-   text, the other items show only their icon and the current item keeps
-   its name; every name stays in its link. Beside a `middle`, the items
-   keep to their own width.
+   Up to four items take equal slots of the pill, and its 5px inset is the
+   same on every side; a fifth shows its icon only and keeps its name for a
+   screen reader. With larger text, the other items in the pill show only
+   their icon and the current item keeps its name; every name stays in its
+   link. Beside a `middle`, or with a centre button, every item stays in
+   the pill at its own width.
 
    The names are 12px, under Mzizi's 14px minimum, so that five of them
    have even room (owner, 2026-12-25). It is the one exception:
@@ -80,7 +82,7 @@ export interface MziziBottomNavProps {
 }
 
 /** Bottom padding that keeps a page's last row clear of the menu, on a phone. */
-export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
+export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(6rem+env(safe-area-inset-bottom,0px))]"
 
 const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -88,23 +90,33 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const CURRENT_NAME =
   "text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]"
 /**
- * Larger text (the bar under 16.5rem, 264px at the normal size): the other places show only their icon,
+ * Larger text (the pill under 13rem, 208px at the normal size): the other places show only their icon,
  * at most 32px, in a slot as wide as it, and the current place keeps its name in the rest. Each
  * name stays in its link for a screen reader.
  */
 const LARGE_TEXT =
-  "@max-[16.5rem]/bottom-nav:[&>a]:flex-none @max-[16.5rem]/bottom-nav:[&>a]:px-[0.25em] @max-[16.5rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[16.5rem]/bottom-nav:[&>a>svg]:size-[min(1.5rem,32px)] @max-[16.5rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
+  "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:min-w-0 @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
+/** The pill: up to four places, a 5px inset round the current one; neither grows with text. */
+// spacing-floor: exception the pill's inset, under its 5px floor at no size.
+const PILL =
+  "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
+/** The fifth place: a round button to the pill's right, as wide as the pill is tall, its icon only. */
+const ASIDE =
+  // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
+  "w-[calc(max(min(3.125rem,50px),min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
+/** The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the foot of the screen. */
+const STRIP =
+  "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t before:border-border before:bg-background before:content-['']"
 const VARIANT = {
   docked:
     "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
-  // As tall as a 62pt phone tab bar, a 5px inset round the current place; neither the inset nor
-  // the screen's edge grows with text. spacing-floor: exception the bar's inset, under its 5px floor at no size.
-  floating:
-    "@container/bottom-nav h-[3.875rem] max-w-md items-stretch rounded-full border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]",
+  // Four places in a pill and a fifth as a round button beside it, 8px apart; the screen's edge does not grow with text.
+  floating: "max-w-md items-stretch gap-[min(0.5rem,8px)] max-[359.98px]:gap-[min(0.375rem,6px)]",
 }
 const OVER = {
   docked: "fixed inset-x-0 bottom-0",
-  floating: "fixed inset-x-[min(1.125rem,18px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
+  floating:
+    "fixed inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.5rem,8px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
 }
 const IN_FLOW = {
   docked: "relative w-full shrink-0",
@@ -135,7 +147,7 @@ export function MziziBottomNav({
     return pathname === item.href || pathname.startsWith(item.href + "/")
   }
 
-  function slot(item: BottomNavItem) {
+  function slot(item: BottomNavItem, aside = false) {
     /* ── Centre button ──────────────────────────────────── */
     if (item.isFab) {
       return (
@@ -166,21 +178,20 @@ export function MziziBottomNav({
         href={item.href}
         aria-current={active ? "page" : undefined}
         aria-label={showLabels ? undefined : item.label}
+        data-aside={aside || undefined}
         className={cn(
           // spacing-floor: exception an icon over its own name.
-          "relative flex min-h-[3rem] flex-col items-center justify-center gap-1",
+          "relative flex min-h-[min(3.125rem,50px)] flex-col items-center justify-center gap-1 py-[3px]",
           "text-[0.75rem] leading-4 font-medium transition-colors",
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
-            : cn(
-                // Equal slots, two to five, never wider than their share.
-                "min-w-0 flex-1 px-[min(0.3125rem,5px)]",
-                // spacing-floor: exception a small phone: the name is centred in its slot, which is the room round it.
-                "max-[359.98px]:px-0"
-              ),
+            : // Equal slots, up to four; a long name widens its own slot a little and the others give way.
+              // spacing-floor: exception the room round a name inside its slot, less on smaller phones.
+              "min-w-fit flex-1 px-[min(0.375rem,6px)] max-[389.98px]:px-[min(0.3125rem,5px)] max-[359.98px]:px-[min(0.25rem,4px)]",
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           // The current place fills its slot, edge to edge and top to bottom.
-          floating && active && "bg-muted",
+          floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]" : "bg-muted"),
+          aside && ASIDE,
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
             : "text-muted-foreground",
@@ -194,15 +205,17 @@ export function MziziBottomNav({
             className="absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
           />
         )}
-        <Icon className="size-6 shrink-0 stroke-[1.75]" />
+        <Icon className="size-[min(1.5rem,32px)] shrink-0 stroke-[1.75]" />
         {showLabels && (
-          <span className={cn("max-w-full truncate", active && CURRENT_NAME)}>{item.label}</span>
+          <span className={cn("max-w-full truncate", active && CURRENT_NAME, aside && "sr-only")}>{item.label}</span>
         )}
       </a>
     )
   }
 
-  const slots = items.map(slot)
+  // Four in the pill; a fifth stands outside it, to its right, as its own round button.
+  const plain = floating && !hasMiddle && !items.some((item) => item.isFab)
+  const slots = items.map((item, i) => slot(item, plain && i === 4))
 
   const bar = (
     <nav
@@ -213,16 +226,17 @@ export function MziziBottomNav({
       className={cn(
         "z-50 flex border-border",
         VARIANT[variant],
-        // spacing-floor: exception the least room between two names, so they never touch.
-        hasMiddle ? "gap-2" : "gap-[var(--space-pill-gap-dense,3px)]",
-        floating && !hasMiddle && LARGE_TEXT,
+        !floating && "gap-[var(--space-pill-gap-dense,3px)]",
         (inFlow ? IN_FLOW : OVER)[variant],
+        floating && !inFlow && STRIP,
         HIDE[hideFrom],
         className
       )}
     >
-      {hasMiddle ? (
-        <>
+      {!floating ? (
+        slots
+      ) : hasMiddle ? (
+        <div data-slot="mzizi-bottom-nav-group" className={cn(PILL, "gap-2")}>
           {slots[0]}
           <div
             data-slot="mzizi-bottom-nav-middle"
@@ -231,25 +245,16 @@ export function MziziBottomNav({
             {middle}
           </div>
           {slots.slice(1)}
-        </>
+        </div>
       ) : (
-        slots
+        <>
+          <div data-slot="mzizi-bottom-nav-group" className={cn(PILL, LARGE_TEXT)}>
+            {plain ? slots.slice(0, 4) : slots}
+          </div>
+          {plain && slots[4]}
+        </>
       )}
     </nav>
   )
-  if (!floating || inFlow) return bar
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        data-slot="mzizi-bottom-nav-fade"
-        className={cn(
-          // Solid up to 0.5rem above the bar's top (1rem below it, 3.875rem tall), beside its round ends too, then fading out.
-          "pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.375rem),transparent)]",
-          HIDE[hideFrom]
-        )}
-      />
-      {bar}
-    </>
-  )
+  return bar
 }
