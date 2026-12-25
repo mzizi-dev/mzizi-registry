@@ -2,21 +2,21 @@
 
 All notable changes to the Mzizi registry (`mzizi-dev/mzizi-registry`: the components, the design tokens, the doctrine, the Mzizi Roots crates and the `/api/v1` handlers that api.mzizi.dev serves) are documented here.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the code version follows [Semantic Versioning](https://semver.org/). Under `## [Unreleased]`, each change is a `### Fixed — the phone menu's items share the bar evenly (2026-12-25, #866)
-
-Refs #866. The owner found the padding too tight in the Mukoko admin, where the tint of the current item touched its name.
-
-- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. A name that needs more than its share takes it from the others.
-- Icons and labels keep their size. Beside a `middle`, the items keep to their own width as before.
-- **Contract `app/bottom-nav`** 1.1.1.
-
-### <Kind> — <what changed> (<merge date>, #<PR>)`subsection, newest first, where Kind is Added, Changed, Deprecated, Removed, Fixed or Security. Breaking changes are marked **Breaking**. A release moves the Unreleased entries under`## [x.y.z] - YYYY-MM-DD`. The machine-readable release record that `/api/v1/changelog`serves is`content/changelog/releases.json`; this file is the human narrative.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the code version follows [Semantic Versioning](https://semver.org/). Under `## [Unreleased]`, each change is a `### <Kind> — <what changed> (<merge date>, #<PR>)` subsection, newest first, where Kind is Added, Changed, Deprecated, Removed, Fixed or Security. Breaking changes are marked **Breaking**. A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`. The machine-readable release record that `/api/v1/changelog` serves is `content/changelog/releases.json`; this file is the human narrative.
 
 **The rule (owner, 2026-09-30):** every pull request that changes behaviour, shipped content, an API response, a published package or crate, a default, a dependency or a documented fact adds its entry here, under `## [Unreleased]`, in the same pull request. The `changelog / entry required` check fails a pull request that doesn't. Pull requests that touch only `.github/`, lockfiles or lint config pass without one, and pure CI, lint or typo pull requests can carry the `no-changelog` label instead.
 
 From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](https://github.com/nyuchi/.github/issues/80)): staging merges are patches, a release to `main` is the next minor above the highest tag, and a major is only released by hand. Versions released before then are not renumbered.
 
 ## [Unreleased]
+
+### Fixed — the phone menu's items share the bar evenly (2026-12-25, #866)
+
+Refs #866. The owner found the padding too tight in the Mukoko admin, where the tint of the current item touched its name.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. A name that needs more than its share takes it from the others.
+- Icons and labels keep their size. Beside a `middle`, the items keep to their own width as before.
+- **Contract `app/bottom-nav`** 1.1.1.
 
 ### Added — the Profile and Settings pages for Astro, and their groups and rows (2026-12-25, #866)
 
