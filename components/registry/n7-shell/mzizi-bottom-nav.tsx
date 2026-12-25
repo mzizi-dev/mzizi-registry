@@ -165,10 +165,12 @@ export function MziziBottomNav({
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
             : cn(
-                "flex-1 px-[var(--space-pill-gap-dense,3px)]",
+                // Never wider than its share: a long or enlarged name is cut short, not pushed past the bar.
+                "min-w-0 flex-1 px-[var(--space-pill-gap-dense,3px)]",
                 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-                "max-[359.98px]:min-w-0 max-[359.98px]:px-0",
-                crowded && "max-[359.98px]:flex-auto"
+                "max-[359.98px]:px-0",
+                // Five names: shares follow the words, at every width, so that none is cut short while the bar has room.
+                crowded && "flex-auto"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",

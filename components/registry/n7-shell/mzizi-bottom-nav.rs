@@ -58,13 +58,15 @@ const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0
      h-[70px] max-w-md items-stretch rounded-full border bg-card \
      p-[var(--space-control-gap-dense,7px)] shadow-lg";
 
-/// Each item's width: an equal share of the bar, whether there are two or five.
+/// Each item's width: an equal share of the bar, whether there are two or five, and never wider
+/// than its share, so a long or enlarged name is cut short, not pushed past the bar.
 // spacing-floor: exception the least room between two names, so they never touch.
 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-const SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 max-[359.98px]:[&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
+const SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
 
-/// Five names on a small phone: shares follow the words, so that none is cut short.
-const CROWDED: &str = "max-[359.98px]:[&>a]:flex-auto";
+/// Five names: shares follow the words, at every width, so that none is cut short while the bar
+/// has room.
+const CROWDED: &str = "[&>a]:flex-auto";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
@@ -321,7 +323,8 @@ mod tests {
     #[test]
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
-        assert!(CROWDED.starts_with("max-[359.98px]:"));
+        assert!(SHARED.contains("[&>a]:min-w-0"));
+        assert!(CROWDED.contains("flex-auto"));
         assert!(!BESIDE_MIDDLE.contains("flex-1"));
         assert!(!NAV_ITEM.contains("min-w-"));
     }
