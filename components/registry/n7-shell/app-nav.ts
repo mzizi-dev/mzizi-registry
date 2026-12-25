@@ -99,18 +99,20 @@ export function currentHref(path: string, groups: NavGroup[]): string | null {
  * query is in the address, the one with the most of it when several are. So
  * `/me` is not also current on `/me?tab=apps` when both are listed.
  */
-export function currentView(
-  url: URL,
-  hrefs: readonly string[],
-): string | null {
+export function currentView(url: URL, hrefs: readonly string[]): string | null {
   let best: string | null = null;
   let most = -1;
   for (const href of hrefs) {
     if (href.includes("#")) continue;
     const to = new URL(href, url);
     const query = [...to.searchParams];
-    if (to.origin !== url.origin || !isCurrentHref(url.pathname, to.pathname, true)) continue;
-    if (!query.every(([k, v]) => url.searchParams.getAll(k).includes(v))) continue;
+    if (
+      to.origin !== url.origin ||
+      !isCurrentHref(url.pathname, to.pathname, true)
+    )
+      continue;
+    if (!query.every(([k, v]) => url.searchParams.getAll(k).includes(v)))
+      continue;
     if (query.length > most) {
       best = href;
       most = query.length;
