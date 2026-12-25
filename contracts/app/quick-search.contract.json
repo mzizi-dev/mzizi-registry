@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/quick-search",
   "title": "QuickSearch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
   "summary": "The sidebar's search button with its ⌘K hint. It opens a CommandPalette through the Popover API, so it works with no script.",
@@ -13,7 +13,10 @@
       "export": "@bundu/ui/app/QuickSearch.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-quick-search", "identity": "contract" },
+    "tsx": {
+      "registry": "app-quick-search",
+      "identity": "contract"
+    },
     "rs": null,
     "related": ["mzizi-command-palette", "command"]
   },
@@ -58,8 +61,9 @@
     ],
     "focus": ["`--ring` focus ring."],
     "aria": [
-      "aria-keyshortcuts=\"Meta+K Control+K\".",
-      "The <kbd> hint is aria-hidden."
+      "Named by its visible words.",
+      "The \"…\" and the <kbd> hint are aria-hidden.",
+      "aria-keyshortcuts=\"Meta+K Control+K\"."
     ],
     "wcag": ["2.1.1", "2.5.8", "4.1.2"]
   },
@@ -91,7 +95,7 @@
   "responsive": [
     "Fills the sidebar's width; the ⌘K hint shows from lg; in the collapsed rail only the icon shows."
   ],
-  "contract": "contract\n  slot is \"quick-search\"\n  label is \"Quick search\"\n  button \"Quick search\" min_height 45\n  when custom label is \"Search\"\nend",
+  "contract": "contract\n  slot is \"quick-search\"\n  button \"Quick search\" min_height 45\n  when custom shows button \"Search\"\nend",
   "checks": [
     {
       "say": "Opens the palette by popovertarget.",

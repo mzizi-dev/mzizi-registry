@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/account-panel",
+  "title": "AccountPanel",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "Who is signed in, the app's account actions, and sign-out as a POST form, in a popover that the header's profile button opens.",
+  "implementations": {
+    "astro": {
+      "registry": "app-account-panel",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/AccountPanel.astro",
+      "since": "1.1.0"
+    },
+    "tsx": {
+      "registry": "app-account-panel",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["app-account-menu", "mzizi-header"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "account-panel",
+      "description": "The panel's id, for the `popovertarget` of the button that opens it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Your account",
+      "description": "The panel's accessible name."
+    },
+    {
+      "name": "name",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "The person's name."
+    },
+    {
+      "name": "email",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Their email."
+    },
+    {
+      "name": "signOutAction",
+      "type": "string",
+      "required": false,
+      "description": "Where the sign-out form posts; omit to leave sign-out to the slot."
+    },
+    {
+      "name": "signOutLabel",
+      "type": "string",
+      "required": false,
+      "default": "Sign out",
+      "description": "The sign-out button's text."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Account actions: an appearance form, links."
+    }
+  ],
+  "behaviour": [
+    "A popover: Escape and a press outside close it, and focus goes back to the button that opened it.",
+    "Sign-out is a POST form, so no other page can trigger it with a link.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "me",
+        "name": "Tendai Moyo",
+        "email": "t@example.com",
+        "signOutAction": "/auth/sign-out"
+      },
+      "slots": {
+        "default": "<a href='/settings'>Settings</a>"
+      }
+    },
+    "anonymous": {
+      "props": {}
+    }
+  },
+  "accessibility": {
+    "roles": ["dialog", "form (sign-out)"],
+    "keyboard": ["Escape closes it; Tab through the panel."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The panel is named by `label`."],
+    "wcag": ["2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--muted",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "The focus ring follows the brand's `--ring`. Nothing else changes.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "At most 18rem wide, under the header at the end of the page."
+  ],
+  "contract": "contract\n  slot is \"account-panel\"\n  role is \"dialog\"\n  label is \"Your account\"\n  when default shows button \"Sign out\"\nend",
+  "checks": [
+    {
+      "say": "It is a popover with the id it is given.",
+      "select": "[data-slot=\"account-panel\"]",
+      "count": 1,
+      "attr": {
+        "id": "me",
+        "popover": "auto"
+      }
+    },
+    {
+      "say": "Sign-out posts.",
+      "select": "form[method=\"post\"][action=\"/auth/sign-out\"] button[type=\"submit\"]",
+      "count": 1
+    },
+    {
+      "say": "The person is named.",
+      "select": "[data-slot=\"account-panel-name\"]",
+      "count": 1,
+      "text": "Tendai Moyo"
+    },
+    {
+      "say": "No action, no sign-out form.",
+      "state": "anonymous",
+      "select": "form",
+      "absent": true
+    }
+  ]
+}

@@ -478,6 +478,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "app-account-panel": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "name",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "email",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "signOutAction",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "signOutLabel",
+      "type": "string",
+      "required": false
+    }
+  ],
   "app-alert": [
     {
       "name": "variant",
@@ -1420,6 +1452,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currentApp",
       "type": "string",
+      "required": false
+    }
+  ],
+  "app-tab-nav": [
+    {
+      "name": "tabs",
+      "type": "Tab[]",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "requestUrl",
+      "type": "string | URL",
       "required": false
     }
   ],

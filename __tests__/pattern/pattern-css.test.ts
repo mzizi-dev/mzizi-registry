@@ -203,7 +203,14 @@ describe.each([
 
 describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () => {
   const css = read("mzizi-shell.css")
-  const emitted = ["n7-shell/mzizi-header.astro", "n7-shell/mzizi-bottom-nav.astro", "n7-shell/app-shell.astro", "n3-brand/app-brand-mark.astro"]
+  const emitted = [
+    "n7-shell/mzizi-header.astro",
+    "n7-shell/mzizi-bottom-nav.astro",
+    "n7-shell/app-shell.astro",
+    "n7-shell/app-account-panel.astro",
+    "n7-shell/app-tab-nav.astro",
+    "n3-brand/app-brand-mark.astro",
+  ]
     .map((f) => readFileSync(path.join(DIR, "../../components/registry", f), "utf8"))
     .join("\n")
 
@@ -230,6 +237,8 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
       ["header-home", "min-height"],
       ["header-section", "min-height"],
       ["bottom-nav-item", "min-height"],
+      ["account-panel-button", "min-height"],
+      ["tab-nav-item", "min-height"],
     ]) {
       const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(css)![1]!
       expect(Number(new RegExp(`(?:^|\\s)${prop}: ([\\d.]+)rem`).exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)

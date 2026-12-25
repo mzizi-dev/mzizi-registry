@@ -844,6 +844,38 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "shell"],
+      "dependencies": [],
+      "description": "Who is signed in, the app's account actions, and sign-out as a POST form, in a popover that the header's profile button opens.",
+      "docs": "Use it for: The account menu behind the header's profile button.\nIncludes: A popover: Escape and a press outside close it, and focus goes back to the button that opened it., Sign-out is a POST form, so no other page can trigger it with a link., It carries no class: `styles/pattern/mzizi-shell.css` draws it..\nAccessibility: The panel is named by `label`..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-account-panel",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/app-account-panel.tsx",
+          "target": "components/ui/app-account-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": ["The panel is named by `label`."],
+        "collection": "app",
+        "contract": "app/account-panel",
+        "features": [
+          "A popover: Escape and a press outside close it, and focus goes back to the button that opened it.",
+          "Sign-out is a POST form, so no other page can trigger it with a link.",
+          "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["The account menu behind the header's profile button"]
+      },
+      "name": "app-account-panel",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "title": "App Account Panel",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "primitives"],
       "dependencies": ["class-variance-authority"],
       "description": "The Dashboard Standard alert (contracts/app/alert): role=\"alert\", a title line and a description, with info, success and warning as status-container colours. React twin of app-alert.astro; the registry primitive is alert.",
@@ -1936,6 +1968,39 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "App Switcher",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "shell"],
+      "dependencies": [],
+      "description": "The views of one page as links, so each view has its own address and works with no script.",
+      "docs": "Use it for: The views of one page, each with its own address.\nIncludes: Each view is a link, so the Back button and a shared address work., With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`., The bar wraps, so no view is hidden off the side., It carries no class: `styles/pattern/mzizi-shell.css` draws it..\nAccessibility: aria-current=\"page\" on the view shown..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-tab-nav",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/app-tab-nav.tsx",
+          "target": "components/ui/app-tab-nav.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": ["aria-current=\"page\" on the view shown."],
+        "collection": "app",
+        "contract": "app/tab-nav",
+        "features": [
+          "Each view is a link, so the Back button and a shared address work.",
+          "With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`.",
+          "The bar wraps, so no view is hidden off the side.",
+          "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["The views of one page, each with its own address"]
+      },
+      "name": "app-tab-nav",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-nav"],
+      "title": "App Tab Nav",
       "type": "registry:ui"
     },
     {

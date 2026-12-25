@@ -93,12 +93,12 @@ export const labelClasses = "text-body-sm font-medium text-foreground";
  * App density (0.3.0). Consoles and signed-in apps are dense, not
  * marketing-roomy: 36px controls and 14px text on a fine pointer, growing
  * to 48px targets and 16px text on a coarse pointer (touch), so phones keep
- * WCAG-sized targets and iOS never zooms an input. Corners are the small
- * radius, not the marketing pill. The app components (`../app/*.astro`)
+ * WCAG-sized targets and iOS never zooms an input. Buttons and fields are
+ * pills, as everywhere in Mzizi; a textarea has 17px corners. The app components (`../app/*.astro`)
  * use these; the marketing primitives above are unchanged.
  */
 export const appButtonVariants = cva(
-  "hit-area inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-sm border border-transparent transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
+  "hit-area inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-full border border-transparent transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed",
   {
     variants: {
       variant: {
@@ -117,9 +117,9 @@ export const appButtonVariants = cva(
           "border-destructive bg-card text-destructive hover:bg-destructive hover:text-destructive-foreground",
       },
       size: {
-        sm: "h-control-sm px-3.5 text-body-sm pointer-coarse:px-4",
-        md: "h-9 px-3.5 text-body-sm pointer-coarse:h-12 pointer-coarse:px-5 pointer-coarse:text-body",
-        lg: "h-control-lg px-4 text-body pointer-coarse:h-12 pointer-coarse:px-6",
+        sm: "h-control-sm px-4 text-body-sm",
+        md: "h-9 px-5 text-body-sm pointer-coarse:h-12 pointer-coarse:text-body",
+        lg: "h-control-lg px-5 text-body pointer-coarse:h-12 pointer-coarse:px-6",
       },
       fullWidth: {
         true: "w-full",
@@ -134,7 +134,7 @@ export const appButtonVariants = cva(
 
 /** A dense app input or select: 36px, 48px on touch. */
 export const appInputClasses =
-  "flex h-9 w-full min-w-0 rounded-sm border border-border bg-card px-3.5 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:h-12 pointer-coarse:text-body";
+  "flex h-9 w-full min-w-0 rounded-full border border-border bg-card px-3.5 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:h-12 pointer-coarse:text-body";
 
 /**
  * Badge, to the Mzizi registry's `badge` contract (`badge.tsx` / `badge.rs`
@@ -183,7 +183,7 @@ export function badgeClasses(
  * never a 36px strip.
  */
 export const appTextareaClasses =
-  "flex min-h-20 w-full min-w-0 rounded-sm border border-border bg-card px-3.5 py-2 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:min-h-24 pointer-coarse:text-body";
+  "flex min-h-20 w-full min-w-0 rounded-xl border border-border bg-card px-3.5 py-2 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:min-h-24 pointer-coarse:text-body";
 
 /**
  * Added to `appInputClasses` for a file input: its height follows the

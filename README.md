@@ -29,7 +29,7 @@ source of truth checked from both directions.
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 ```
 
-**706 registry items** (`registry.json`: 511 `registry:ui`, 105 `registry:block` and 90 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
+**708 registry items** (`registry.json`: 513 `registry:ui`, 105 `registry:block` and 90 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.
@@ -85,7 +85,7 @@ designed and waits for the Phase 0 gate (see
 [`docs/roots/RFC-roots.md`](docs/roots/RFC-roots.md) §2.2).
 
 `contracts/` holds a versioned, machine-readable contract for each `@bundu/ui` app
-component of the Mzizi Dashboard Standard: 37 in `contracts/app/`, in the format
+component of the Mzizi Dashboard Standard: 39 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`.
 [`contracts/README.md`](./contracts/README.md) has the coverage table; see
 [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts).
