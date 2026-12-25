@@ -23,7 +23,7 @@
     {
       "name": "app/bottom-nav",
       "title": "BottomNav",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "file": "app/bottom-nav.contract.json",
       "astro": "mzizi-bottom-nav",
       "tsx": null,

@@ -24,6 +24,12 @@ import { Plus } from "@/lib/icons"
      the rest. The page fades out behind it, so rows never show
      through or past the bar.
 
+   Every item takes an equal share of the bar, whether there are two or
+   five, and the bar's padding is the same on every side. Five names do not
+   fit five equal shares on a phone under 412px: there each item is as wide
+   as its name, with the room left over shared equally. Beside a `middle`,
+   the items keep to their own width.
+
    The current item carries aria-current="page", so it is never told by
    colour alone. Every item keeps its label for assistive technology
    when `showLabels` is off.
@@ -76,8 +82,9 @@ const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 const VARIANT = {
   docked:
-    "h-20 justify-around border-t bg-card/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]",
-  floating: "h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg",
+    "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
+  floating:
+    "h-[70px] max-w-md items-stretch rounded-full border bg-card p-[var(--space-control-gap-dense,7px)] shadow-lg",
 }
 const OVER = {
   docked: "fixed inset-x-0 bottom-0",
@@ -102,8 +109,9 @@ export function MziziBottomNav({
 }: MziziBottomNavProps) {
   const pathname = usePathname()
   const floating = variant === "floating"
-  // Five names side by side on a small phone: the room goes to the words.
-  const crowded = floating && items.length > 4
+  const hasMiddle = floating && middle != null
+  // Five names on a small phone: shares follow the words, so that none is cut short.
+  const crowded = items.filter((item) => !item.isFab).length > 4
 
   function isActive(item: BottomNavItem): boolean {
     if (activeId) return activeId === item.id
@@ -123,7 +131,7 @@ export function MziziBottomNav({
           onClick={item.onFabClick}
           aria-label={item.label}
           className={cn(
-            "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full",
+            "flex size-[53px] shrink-0 cursor-pointer items-center justify-center self-center rounded-full",
             !floating && "-translate-y-6",
             "bg-[var(--brand-accent,var(--color-primary,#00B0FF))] shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))]",
             "transition-transform active:scale-95",
@@ -147,12 +155,15 @@ export function MziziBottomNav({
         className={cn(
           "relative flex min-h-[49px] flex-col items-center justify-center gap-[3px] py-1",
           "text-sm font-medium transition-colors",
-          floating
-            ? cn(
-                "min-w-[45px] rounded-full",
-                crowded ? "px-[3px]" : "px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
-              )
-            : "min-w-[56px] rounded-[var(--radius-md,12px)]",
+          hasMiddle
+            ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
+            : cn(
+                "flex-1 px-[var(--space-pill-gap-dense,3px)]",
+                // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
+                "max-[411.98px]:min-w-0 max-[411.98px]:px-0",
+                crowded && "max-[411.98px]:flex-auto"
+              ),
+          floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
@@ -182,16 +193,15 @@ export function MziziBottomNav({
       data-variant={variant}
       aria-label={label}
       className={cn(
-        "z-50 flex items-center border-border",
+        "z-50 flex border-border",
         VARIANT[variant],
-        // spacing-floor: exception five names on a small phone; each is its own 45px target.
-        crowded && "max-[389.98px]:gap-[2px] max-[389.98px]:px-[6px]",
+        hasMiddle && "gap-2",
         (inFlow ? IN_FLOW : OVER)[variant],
         HIDE[hideFrom],
         className
       )}
     >
-      {floating && middle != null ? (
+      {hasMiddle ? (
         <>
           {slots[0]}
           <div

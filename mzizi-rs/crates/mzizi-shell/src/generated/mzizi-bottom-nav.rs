@@ -39,27 +39,39 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
     pathname == item.href || pathname.starts_with(&format!("{}/", item.href))
 }
 
-const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center rounded-full \
+const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center \
+     self-center rounded-full \
      bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
      transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-const NAV: &str = "fixed z-50 flex items-center border-border md:hidden";
+const NAV: &str = "fixed z-50 flex border-border md:hidden";
 
-const DOCKED: &str = "inset-x-0 bottom-0 h-20 justify-around border-t bg-card/90 backdrop-blur-xl \
-     pb-[env(safe-area-inset-bottom)]";
+const DOCKED: &str = "inset-x-0 bottom-0 h-20 items-center border-t bg-card/90 backdrop-blur-xl \
+     px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)]";
 
 const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto \
-     h-[70px] max-w-md justify-around gap-2 rounded-full border bg-card px-3 shadow-lg";
+     h-[70px] max-w-md items-stretch rounded-full border bg-card \
+     p-[var(--space-control-gap-dense,7px)] shadow-lg";
+
+/// Each item's width: an equal share of the bar, whether there are two or five.
+// spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
+const SHARED: &str = "[&>a]:flex-1 max-[411.98px]:[&>a]:min-w-0 max-[411.98px]:[&>a]:px-0";
+
+/// Five names on a small phone: shares follow the words, so that none is cut short.
+const CROWDED: &str = "max-[411.98px]:[&>a]:flex-auto";
+
+/// Beside the page's own controls, each item keeps to its own width.
+const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
 
 /// Behind the floating bar the page fades out, so rows never show through or past it.
 const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
      h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% \
      to-transparent md:hidden";
 
-const NAV_ITEM: &str = "relative flex min-h-[49px] min-w-[56px] flex-col items-center \
-     justify-center gap-[3px] py-1 text-sm font-medium transition-colors \
+const NAV_ITEM: &str = "relative flex min-h-[49px] flex-col items-center \
+     justify-center gap-[3px] px-[var(--space-pill-gap-dense,3px)] py-1 text-sm font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /// Where the menu sits.
@@ -77,7 +89,7 @@ pub enum BottomNavVariant {
 pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
     let shape = match variant {
         BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)]",
-        BottomNavVariant::Floating => "rounded-full px-3",
+        BottomNavVariant::Floating => "rounded-full",
     };
     let tint = if active && variant == BottomNavVariant::Floating {
         " bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10"
@@ -136,6 +148,13 @@ fn middle_slot(middle: Option<Element>) -> Element {
 pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
     let floating = props.variant == BottomNavVariant::Floating;
     let surface = if floating { FLOATING } else { DOCKED };
+    let widths = if floating && props.middle.is_some() {
+        BESIDE_MIDDLE.to_owned()
+    } else if props.items.iter().filter(|item| !item.is_fab).count() > 4 {
+        format!("{SHARED} {CROWDED}")
+    } else {
+        SHARED.to_owned()
+    };
     let fab = if floating {
         FAB.to_owned()
     } else {
@@ -154,7 +173,7 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
             "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
             "data-variant": if floating { "floating" } else { "docked" },
             "aria-label": "{props.label}",
-            class: "{NAV} {surface}",
+            class: "{NAV} {surface} {widths}",
             for (index, item) in props.items.iter().enumerate() {
                 if index == 1 && floating {
                     {middle_slot(props.middle.clone())}
@@ -185,7 +204,7 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                                     }
                                 }
                                 if props.show_labels {
-                                    span { "{item.label}" }
+                                    span { class: "max-w-full truncate", "{item.label}" }
                                 }
                             }
                         }
@@ -240,6 +259,14 @@ mod tests {
         assert!(item_class(BottomNavVariant::Floating, true).contains(tint));
         assert!(!item_class(BottomNavVariant::Floating, false).contains(tint));
         assert!(!item_class(BottomNavVariant::Docked, true).contains(tint));
+    }
+
+    #[test]
+    fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
+        assert!(SHARED.contains("[&>a]:flex-1"));
+        assert!(CROWDED.starts_with("max-[411.98px]:"));
+        assert!(!BESIDE_MIDDLE.contains("flex-1"));
+        assert!(!NAV_ITEM.contains("min-w-"));
     }
 
     #[test]

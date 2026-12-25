@@ -185,6 +185,25 @@ describe("MziziBottomNav", () => {
       [...nav.querySelectorAll("a")].map((a) => a.getAttribute("aria-label")),
     ).toEqual(["Home", "Events"]);
     expect(nav.children[1].textContent).toBe("Harare");
+    // Beside the page's own controls, an item keeps to its own width.
+    expect(nav.querySelector("a")!.classList.contains("flex-1")).toBe(false);
+  });
+
+  it("gives every item an equal share of the bar, from two to five", () => {
+    const five = ["a", "b", "c", "d", "e"].map((id) => ({
+      ...items[0],
+      id,
+      href: `/${id}`,
+    }));
+    for (const n of [2, 3, 4, 5])
+      for (const variant of ["floating", "docked"] as const) {
+        const { box } = render(
+          <MziziBottomNav items={five.slice(0, n)} variant={variant} />,
+        );
+        const links = [...box.querySelectorAll("nav a")];
+        expect(links).toHaveLength(n);
+        expect(links.every((a) => a.classList.contains("flex-1"))).toBe(true);
+      }
   });
 });
 

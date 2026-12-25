@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bottom-nav",
   "title": "BottomNav",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "node": 7,
   "kind": "shell",
   "summary": "A product's main menu on a phone: up to five places in a pill that floats over the foot of the page, with the page fading out behind it.",
@@ -75,7 +75,7 @@
       }
     },
     "crowded": {
-      "description": "Five places: the room goes to the names.",
+      "description": "Five places, the most the bar holds.",
       "props": {
         "label": "Menu",
         "hideFrom": "md",
@@ -162,7 +162,8 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Five names of up to nine letters fit at 320px."
+    "Every place takes an equal share of the bar, from two to five. Under 412px, five places share it by the length of their names.",
+    "Five names of about seven letters fit at 320px. Longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [
@@ -190,7 +191,7 @@
       "count": 5
     },
     {
-      "say": "Five places are drawn closer.",
+      "say": "Five places give their room to the names on a small phone.",
       "state": "crowded",
       "select": "nav[data-crowded]",
       "count": 1
