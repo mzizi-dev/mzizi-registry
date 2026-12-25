@@ -43,8 +43,15 @@
     backdrop-filter: blur(24px);
   }
 }
-/* No weight, so that each part's own colour below wins. */
-:where([data-slot="mzizi-header"][data-look="shell"]) :where(a, button, label) {
+/* No weight, so that each part's own colour below wins. The header's own parts
+   only: a button in `actions` keeps its look. */
+:where(
+  [data-slot="header-menu"],
+  [data-slot="header-collapse-label"],
+  [data-slot="header-home"],
+  [data-slot="header-section"],
+  [data-slot="header-icon"]
+) {
   color: inherit;
   font: inherit;
   text-decoration: none;
@@ -299,6 +306,9 @@
 }
 @media (min-width: 64rem) {
   [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="lg"]) [data-slot="app-main"] { padding-bottom: 0; }
+  /* Beside the sidebar, not over it. */
+  [data-slot="app-shell"] [data-slot="bottom-nav-fade"] { inset-inline-start: var(--app-sidebar-w); }
+  [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + 1.0625rem); }
 }
 
 /* ── AppShell's sidebar, beside that header ──────────────────────────────── */

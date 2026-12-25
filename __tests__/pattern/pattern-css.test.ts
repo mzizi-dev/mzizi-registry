@@ -215,7 +215,8 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
 
   test("it reads the tokens it lists, the strip's seven colours and its own accent, and carries no hex colour", () => {
     const used = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!))]
-    const tokens7 = used.filter((v) => !v.startsWith("--color-") && v !== "--shell-accent").sort()
+    const own = ["--shell-accent", "--app-sidebar-w"] // its own, and AppShell's
+    const tokens7 = used.filter((v) => !v.startsWith("--color-") && !own.includes(v)).sort()
     const list = css.slice(css.indexOf("Tokens an app must define"), css.indexOf("*/"))
     expect([...list.matchAll(/--[a-z][a-z0-9-]*/g)].map((m) => m[0])).toEqual(tokens7)
     for (const token of tokens7) expect(tokens, token).toContain(`${token}:`)
@@ -236,8 +237,10 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
   })
 
   test("its reset carries no weight, so that the header's icons keep their own ink", () => {
-    expect(css).toMatch(/:where\(\[data-slot="mzizi-header"\]\[data-look="shell"\]\) :where\(a, button, label\) \{\s+color: inherit;/)
-    expect(css).not.toMatch(/& a, & button/)
+    const reset = /:where\(([^)]*)\) \{\s+color: inherit;/.exec(css)![1]!
+    // Its own parts only, or a button in the `actions` slot would lose its look.
+    expect(reset.split(",").every((part) => /^\s*\[data-slot="header-[\w-]+"\]\s*$/.test(part))).toBe(true)
+    expect(reset).toContain("header-icon")
   })
 
   test("a collapsed AppShell keeps every row's name for a screen reader", () => {

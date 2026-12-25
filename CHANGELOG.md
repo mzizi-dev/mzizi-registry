@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — three faults in the Astro header and phone menu, before their first release (2026-12-25, #866)
+
+Refs #866. Found by review of `@bundu/ui` 1.0.0.
+
+- **`mzizi-shell.css`:** a button in the header's `actions` slot lost its text colour and size. The header now resets its own parts only.
+- **`mzizi-bottom-nav` (Astro):** a page under one of a place's `children` marked no place. It marks the place that holds it.
+- **`mzizi-shell.css`:** with `hideFrom="never"` the menu and its fade lay over the sidebar on a desktop. They start beside it.
+
 ### Added — the header and phone menu for Astro (2026-12-25, #866)
 
 Refs #866. A site with no React, such as the Nyuchi Console, can now have the same header and menus as the other products.
