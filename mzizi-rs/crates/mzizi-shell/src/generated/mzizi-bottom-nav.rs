@@ -70,8 +70,8 @@ const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0
 /// Each item's width: an equal share of the bar, whether there are two or five, and never wider
 /// than its share, so a long or enlarged name is cut short, not pushed past the bar.
 // spacing-floor: exception the least room between two names, so they never touch.
-// spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
 const SHARED: &str =
+    // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
     "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
 
 /// Five names: shares follow the words, at every width, so that none is cut short while the bar
