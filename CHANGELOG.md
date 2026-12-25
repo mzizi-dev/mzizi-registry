@@ -18,6 +18,10 @@ Refs #866. A site with no React, such as the Nyuchi Console, can now have the sa
 - **`app-shell`** takes a `header`. It then stands in place of the top bar, carries the menu button and the collapse toggle, and the sidebar takes the look that goes with it. A shell with no `header` looks the same as before. Contract `app/app-shell` 1.2.0.
 - **`app-shell`, collapsed:** its icons had no name for a screen reader, because their words were taken away. The words now leave the eye only.
 
+### Changed — take `@nyuchi/mzizi-skills` 0.32.0 (2026-12-25, #838)
+
+Refs #838. The agent skills now teach the shared header, menu and sidebar, Profile and Settings from N13 identity, the television parts, Bundu Family in baobab, and the 247 icons. `/v1/skills` serves 0.32.0 once the API reads the next release. Generated with `pnpm skills:generate` and `pnpm plugin:skills`; the plugin descriptions name 0.32.0.
+
 ## [4.62.0] - 2026-12-24
 
 Releases the changes merged since 4.61.0 as the next minor (nyuchi/.github#80). The phone menu shows five names in full on the smallest phones.
