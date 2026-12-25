@@ -323,7 +323,8 @@
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-/* An equal share of the bar for each place, from two to five. */
+/* An equal share of the bar for each place, from two to five. The names
+   are 12px, under the 14px minimum: CAPTION_EXCEPTIONS in lib/tokens/roles.source.ts. */
 [data-slot="bottom-nav-item"] {
   display: flex;
   flex: 1 1 0;
@@ -335,19 +336,20 @@
   padding-inline: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room, where a long name fills its share */
   border-radius: 9999px;
   color: var(--muted-foreground);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.0625rem;
   text-decoration: none;
   &[aria-current="page"] {
     background-color: color-mix(in oklab, var(--shell-accent) 10%, transparent);
     color: var(--shell-accent);
+    & > [data-slot="bottom-nav-label"] { color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); } /* 4.5:1 on the tint in every brand */
   }
   & > svg { width: 1.3125rem; height: 1.3125rem; }
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media (max-width: 25.749rem) {
+@media (max-width: 22.499rem) {
   [data-slot="bottom-nav-item"] { min-width: 0; padding-inline: 0; } /* mzizi-spacing-exempt: the name is centred in its share, which is the room round it */
   /* Five names: shares follow the words, so that none is cut short. */
   [data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
@@ -398,11 +400,11 @@
     border-radius: 14px;
     &[aria-current="page"] {
       background-color: color-mix(in oklab, var(--shell-accent) 10%, transparent);
-      color: var(--shell-accent);
+      color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); /* 4.5:1 on the tint in every brand */
     }
     /* The tint tells the current place, so the line beside it goes. */
     &[aria-current="page"]::before { display: none; }
-    &[aria-current="page"] > svg { color: inherit; }
+    &[aria-current="page"] > svg { color: var(--shell-accent); }
   }
   /* The drawer covers the page's strip, so it carries one at the same edge. */
   & [data-slot="app-sidebar"]::before {

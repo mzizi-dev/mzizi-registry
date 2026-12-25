@@ -10,6 +10,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — the phone menu's names are 12px (2026-12-25, #866)
+
+Refs #866. The owner's decision, for the phone menu only: "12px, then release". Everything else keeps the 14px minimum.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro):** the names are 12px, in `rem`, so they still grow with a person's own text size. They were 14px. Icons keep their size.
+- Five items now have equal shares from 360px wide. At 14px that needed 412px.
+- **`CAPTION_EXCEPTIONS`** in `lib/tokens/roles.source.ts` names the exception. Tests hold it to this one component, and now read the pattern stylesheets too.
+- **Contrast:** the current item's name was 3.4:1 to 4.2:1 on its tint in the default, terracotta and copper brands. It now mixes in some of the text colour, at least 4.5:1 in every brand. The icon keeps the brand's colour. The Astro sidebar's current row (`mzizi-shell.css`) has the same fix.
+- **Contract `app/bottom-nav`** 1.2.0.
+
 ### Fixed — the Rust phone menu draws its icons (2026-12-25, #882)
 
 Refs #866. The Rust `mzizi-bottom-nav` showed names only, where React and Astro show an icon over each name.
@@ -22,7 +32,7 @@ Refs #866. The Rust `mzizi-bottom-nav` showed names only, where React and Astro 
 
 Refs #866. The owner found the padding too tight in the Mukoko admin, where the tint of the current item touched its name.
 
-- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. On a phone under 412px, five names do not fit five equal shares: there each item is as wide as its name, and the room left over is shared equally.
+- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. On a small phone, five names do not fit five equal shares: there each item is as wide as its name, and the room left over is shared equally.
 - Icons and labels keep their size. Beside a `middle`, the items keep to their own width as before.
 - **Contract `app/bottom-nav`** 1.1.1.
 

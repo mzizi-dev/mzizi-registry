@@ -231,7 +231,8 @@ export interface Role {
  * Where each number comes from:
  *   - `unitPx` 7: the radius unit (`brand.source.ts`, `--radius-unit`); the radii are 5/7/12/14/17 and a pill (5 since 2026-12-22, owner; it was 4, off the number rule).
  *   - `bodyPx` 17: body text on touch (every device that is not a desktop). It is Apple's iOS default body size, and a prime.
- *   - `captionPx` 14: captions, metadata and secondary labels; 2 x 7. Nothing readable is smaller.
+ *   - `captionPx` 14: captions, metadata and secondary labels; 2 x 7. Nothing readable is smaller, but for the
+ *     components that `CAPTION_EXCEPTIONS` names.
  *   - `hitAreaPx` 45: every interactive control keeps a hit region this size on touch. WCAG 2.5.5 and Apple ask for 44;
  *     44 is 4 x 11, so the floor is 45 (3 x 15). Owner ruling 2026-11-19, replacing the 49px of 2026-11-02 (#660 and its
  *     predecessors). (On a desktop the tier below applies: the drawn box is the hit region.)
@@ -336,6 +337,16 @@ export const BUNDU_FLOOR = {
     sharedWords: ["bundu"],
   },
 } as const;
+
+/**
+ * THE NAMED EXCEPTIONS TO THE CAPTION FLOOR. Each is the owner's decision for one component; nothing else may set text
+ * under `BUNDU_FLOOR.captionPx`, and `__tests__/bundu-floor.test.ts` pins this list so that it cannot grow quietly.
+ *   - `mzizi-bottom-nav`, 12px (3 x 4; owner, 2026-12-25): the names under the phone menu's icons. At 14px five names
+ *     do not fit five equal shares with room round them on most phones. The icon over each name says the same thing.
+ */
+export const CAPTION_EXCEPTIONS: Readonly<Record<string, number>> = {
+  "mzizi-bottom-nav": 12,
+};
 
 /**
  * THE LAYER-AWARE CHECKER (owner ruling 2026-11-19, enforcement). Each component is checked against its own

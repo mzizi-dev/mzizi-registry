@@ -133,4 +133,4 @@ A label chip or pill is held on its inline axis (owner, 2026-11-04, #625), and a
 | WCAG 2.5.8                                                                                   | 24 x 24 CSS px                                                               | 24px on a desktop                        |
 | [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) | iOS default control 44 pt, minimum 28 pt; macOS default 28 pt, minimum 20 pt | 45px touch, 24px desktop hit, 28px drawn |
 
-Bundu goes above Apple where Apple's number is lower than the floor. Bundu keeps 45px on touch, 17px body on touch, and 14px captions (Apple 11 to 12).
+Bundu goes above Apple where Apple's number is lower than the floor. Bundu keeps 45px on touch, 17px body on touch, and 14px captions (Apple 11 to 12). One component has a named exception, the owner's (2026-12-25): the names in the phone menu, `mzizi-bottom-nav`, are 12px (`CAPTION_EXCEPTIONS` in `lib/tokens/roles.source.ts`).
