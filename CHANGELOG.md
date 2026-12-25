@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the Rust phone menu draws its icons (2026-12-25, #882)
+
+Refs #866. The Rust `mzizi-bottom-nav` showed names only, where React and Astro show an icon over each name.
+
+- **Breaking (Rust):** `BottomNavItem` gains `icon` and `active_icon`: the path of a glyph on Mzizi's 24px grid, such as `icon_path("home")` from `mzizi-roots`. It has a `Default` now, so end an item in `..BottomNavItem::default()`.
+- The centre button draws Mzizi's `plus` icon in place of a "+" character.
+- A test renders the menu and holds it to the markup that was drawn beside the React build.
+
 ### Fixed — the phone menu's items share the bar evenly (2026-12-25, #866)
 
 Refs #866. The owner found the padding too tight in the Mukoko admin, where the tint of the current item touched its name.

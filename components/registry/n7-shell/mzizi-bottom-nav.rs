@@ -1,12 +1,17 @@
-//! NYUCHI BOTTOM NAV — N7 shell, Dioxus.
+//! MZIZI BOTTOM NAV — N7 shell, Dioxus.
 //!
 //! The Rust sibling of `mzizi-bottom-nav.tsx`: 5-item bottom navigation with an optional
-//! center FAB, sharing its contract — same `data-slot`, same active-state detection.
+//! center FAB, sharing its contract — same `data-slot`, same active-state detection, same look.
+//!
+//! An icon is its path on Mzizi's 24px grid, as `mzizi_roots::components::site_icons::icon_path`
+//! gives it, so this crate carries no icon set of its own.
 
 use dioxus::prelude::*;
 
 /// Bottom-nav item. `is_fab` marks the raised center action button.
-#[derive(Clone, Debug, PartialEq)]
+///
+/// Fill what an item does not need with `..BottomNavItem::default()`.
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct BottomNavItem {
     /// Unique identifier.
     pub id: String,
@@ -14,6 +19,10 @@ pub struct BottomNavItem {
     pub label: String,
     /// Route path.
     pub href: String,
+    /// The icon's path on a 24px grid, such as `icon_path("home")`. Without one only the label shows.
+    pub icon: Option<String>,
+    /// The path drawn while this is the current page. `icon` when left out.
+    pub active_icon: Option<String>,
     /// Whether this item is the center FAB rather than a link.
     pub is_fab: bool,
 }
@@ -36,6 +45,9 @@ const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify
      shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
      transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+/// The plus on the centre button: Mzizi's own `plus` icon.
+const PLUS: &str = "M12 5v14M5 12h14";
 
 const NAV: &str = "fixed z-50 flex border-border md:hidden";
 
@@ -93,6 +105,32 @@ pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
         "text-muted-foreground"
     };
     format!("{NAV_ITEM} {shape}{tint} {colour}")
+}
+
+/// The path to draw for an item: `active_icon` on the current page, when there is one.
+#[must_use]
+pub fn icon_for(item: &BottomNavItem, active: bool) -> Option<&str> {
+    item.active_icon
+        .as_deref()
+        .filter(|_| active)
+        .or(item.icon.as_deref())
+}
+
+/// One glyph: a stroke in the colour of the words round it, 1.75 wide unless `class` says otherwise.
+fn glyph(path: &str, class: &str) -> Element {
+    rsx! {
+        svg {
+            "viewBox": "0 0 24 24",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": "1.75",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "aria-hidden": "true",
+            class: "{class}",
+            path { "d": "{path}" }
+        }
+    }
 }
 
 /// Props for [`MziziBottomNav`].
@@ -176,11 +214,12 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                         "aria-label": "{item.label}",
                         class: "{fab}",
                         onclick: move |_| props.on_fab_click.call(()),
-                        "+"
+                        {glyph(PLUS, "size-[27px] text-background stroke-[2.5]")}
                     }
                 } else {
                     {
                         let active = is_active(item, props.active_id.as_deref(), &props.pathname);
+                        let icon_class = if active { "size-[21px] stroke-[2.2]" } else { "size-[21px] stroke-[1.8]" };
                         rsx! {
                             a {
                                 key: "{item.id}",
@@ -193,6 +232,9 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                                         "aria-hidden": "true",
                                         class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
                                     }
+                                }
+                                if let Some(path) = icon_for(item, active) {
+                                    {glyph(path, icon_class)}
                                 }
                                 if props.show_labels {
                                     span { class: "max-w-full truncate", "{item.label}" }
@@ -218,8 +260,19 @@ mod tests {
             id: id.into(),
             label: id.into(),
             href: href.into(),
-            is_fab: false,
+            ..BottomNavItem::default()
         }
+    }
+
+    #[test]
+    fn the_current_item_draws_its_own_icon_when_it_has_one() {
+        let mut home = item("home", "/");
+        assert_eq!(icon_for(&home, true), None);
+        home.icon = Some("M1 1".into());
+        assert_eq!(icon_for(&home, true), Some("M1 1"));
+        home.active_icon = Some("M2 2".into());
+        assert_eq!(icon_for(&home, true), Some("M2 2"));
+        assert_eq!(icon_for(&home, false), Some("M1 1"));
     }
 
     #[test]
