@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — the Astro phone menu takes each item's own current (unreleased, #888)
+### Added — the Astro phone menu takes each item's own current (unreleased, #889)
 
 Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
 
