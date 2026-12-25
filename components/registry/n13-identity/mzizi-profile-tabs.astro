@@ -1,0 +1,75 @@
+---
+/**
+ * ProfileTabs — the tab bar under the profile card, and the page shown in it.
+ * Profile and Settings use the same one. Each tab is a link, so it has its own
+ * address, the Back button works and the server draws only the open one. A
+ * row can open its `section` in place of the tab's page, with a way back.
+ *
+ * The React build `mzizi-profile-tabs.tsx` holds the tabs in the page. Neither
+ * carries a class: the look is in `styles/pattern/mzizi-profile.css`, which an
+ * app loads once.
+ */
+import { currentView } from "./app-nav";
+import Icon from "./site-icon.astro";
+
+interface Tab {
+  label: string;
+  /** The tab's address, with its query when that is what sets it apart. */
+  href: string;
+  /** A number after the label, such as new messages. */
+  count?: number;
+}
+interface Props {
+  /** Four at most, so that all of them show on a small phone. */
+  tabs: Tab[];
+  /** The bar's name, for screen readers. */
+  label?: string;
+  /** The tab shown, by its href. Read from the page's address when left out. */
+  current?: string;
+  /** Set the tab's groups in two columns on a wide screen. */
+  columns?: boolean;
+  /** The section a row opened, in place of the tab's page. */
+  section?: { title: string; description?: string; backHref: string; backLabel?: string };
+}
+const { tabs, label = "Profile", current: currentProp, columns = false, section } = Astro.props;
+const hrefs = tabs.map((t) => t.href);
+const current = currentProp ?? currentView(Astro.url, hrefs);
+const open = tabs.find((t) => t.href === current);
+---
+
+<div data-slot="mzizi-profile-tabs">
+  <nav aria-label={label} data-slot="profile-tab-list">
+    {
+      tabs.map((t) => (
+        <a
+          href={t.href}
+          aria-current={t === open ? "page" : undefined}
+          data-slot="profile-tab"
+          data-state={t === open ? "active" : "inactive"}
+        >
+          {t.label}
+          {t.count !== undefined && <span data-slot="profile-tab-count">{t.count}</span>}
+        </a>
+      ))
+    }
+  </nav>
+  <div data-slot="profile-tab-panel">
+    {
+      section ? (
+        <div data-slot="profile-section">
+          <a href={section.backHref} data-slot="profile-section-back">
+            <Icon name="chevron-left" />
+            {section.backLabel ?? open?.label ?? "Back"}
+          </a>
+          <h2>{section.title}</h2>
+          {section.description && <p data-slot="profile-section-description">{section.description}</p>}
+          <slot />
+        </div>
+      ) : (
+        <div data-slot="profile-tab-page" data-columns={columns ? "" : undefined}>
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</div>

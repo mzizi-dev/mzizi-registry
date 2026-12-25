@@ -16350,6 +16350,38 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["identity"],
       "dependencies": [],
+      "description": "One group on a Profile or Settings page: a small title, a line about it, and a card that holds rows or a form.",
+      "docs": "Use it for: A group of settings or profile details under a tab.\nIncludes: Rows edge to edge, with a line between them, A title kept for screen readers when the tab already says it, It carries no class: styles/pattern/mzizi-profile.css draws it.\nAccessibility: A region named by its title, which is an h2.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-settings-group",
+      "files": [
+        {
+          "path": "components/registry/n13-identity/mzizi-settings-group.tsx",
+          "target": "components/ui/mzizi-settings-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": ["A region named by its title, which is an h2"],
+        "collection": "identity",
+        "contract": "app/settings-group",
+        "features": [
+          "Rows edge to edge, with a line between them",
+          "A title kept for screen readers when the tab already says it",
+          "It carries no class: styles/pattern/mzizi-profile.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["A group of settings or profile details under a tab"]
+      },
+      "name": "mzizi-settings-group",
+      "registryDependencies": [],
+      "title": "Mzizi Settings Group",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity"],
+      "dependencies": [],
       "description": "Standard settings page orchestrator with sidebar navigation on desktop and accordion sections on mobile. Groups settings into titled sections with consistent row patterns (toggle, select, link, destructive). Every app and the global platform settings use this layout.",
       "docs": "Use it for: pulse, campfire, events, planner, wallet.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-settings-page",
       "files": [
@@ -16386,6 +16418,46 @@
         "https://api.mzizi.dev/v1/ui/select"
       ],
       "title": "Mzizi Settings Page",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity"],
+      "dependencies": [],
+      "description": "One setting: what it is called, what it is set to or does, and why it is as it is, as a link that opens it or with its control beside it.",
+      "docs": "Use it for: A setting with its value, its control or a page of its own.\nIncludes: The whole row is the link when it opens something, A note says in words why a setting cannot be changed, It carries no class: styles/pattern/mzizi-profile.css draws it.\nAccessibility: A row with a control is a group named by its label, The icon and the arrow are decorative.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-settings-row",
+      "files": [
+        {
+          "path": "components/registry/n13-identity/mzizi-settings-row.tsx",
+          "target": "components/ui/mzizi-settings-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A row with a control is a group named by its label",
+          "The icon and the arrow are decorative"
+        ],
+        "collection": "identity",
+        "contract": "app/settings-row",
+        "features": [
+          "The whole row is the link when it opens something",
+          "A note says in words why a setting cannot be changed",
+          "It carries no class: styles/pattern/mzizi-profile.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A setting with its value, its control or a page of its own"
+        ]
+      },
+      "name": "mzizi-settings-row",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
+      "title": "Mzizi Settings Row",
       "type": "registry:ui"
     },
     {

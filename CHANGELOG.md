@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the Profile and Settings pages for Astro, and their groups and rows (2026-12-25, #866)
+
+Refs #866. A site with no React, such as the Nyuchi Console, can now give people the same Profile and Settings pages as the other products.
+
+- **`mzizi-profile-card`, `mzizi-profile-tabs` and `mzizi-profile-page-layout`** have an Astro build. It needs no script: the tabs are links with their own address, and the camera and the pencil lead to a form. Contracts `app/profile-card`, `app/profile-tabs` and `app/profile-page`. The React builds look and behave as before.
+- **`mzizi-settings-group` and `mzizi-settings-row`** (new, Astro and React): a titled group, and one setting with its value, its control or a page of its own. A row says in words why a setting cannot be changed. Contracts `app/settings-group` and `app/settings-row`.
+- They carry no class: `styles/pattern/mzizi-profile.css` draws them.
+- The hexagon band's shape is now `MINERAL_HEXAGONS` in `mzizi-identity`, so both builds draw the same one.
+- The contract format accepts node 13 (identity).
+- **Contrast:** the open tab, the "saved" line and the way back were 3.99:1 on the page in Bundu's copper. In `mzizi-profile.css` and `app-tab-nav` their words now mix in a little of the text colour, at least 4.5:1 in every brand.
+
 ### Added — an account panel for the header's profile button, and tabs that are links (2026-12-25, #866)
 
 Refs #866. Found and asked for by the Nyuchi Console, the first site on `@bundu/ui` 1.0.0.

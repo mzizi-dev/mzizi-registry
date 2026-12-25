@@ -37,6 +37,33 @@ export function profileInitials(name: string): string {
     .toLocaleUpperCase()
 }
 
+/* ── The band at the top of a profile ──────────────────────── */
+
+const TONES = [
+  "cobalt",
+  "tanzanite",
+  "malachite",
+  "gold",
+  "terracotta",
+  "sodalite",
+  "copper",
+] as const
+
+const R = 35
+
+/** The seven minerals as hexagons, for a drawing 1080 wide and 150 high. Every build draws the same ones. */
+export const MINERAL_HEXAGONS = Array.from({ length: 22 }, (_, column) =>
+  Array.from({ length: 4 }, (_, row) => {
+    const x = column * 1.5 * R
+    const y = (row + (column % 2) / 2) * Math.sqrt(3) * R
+    const points = [0, 1, 2, 3, 4, 5].map((corner) => {
+      const angle = (Math.PI / 3) * corner
+      return `${(x + R * 0.95 * Math.cos(angle)).toFixed(1)},${(y + R * 0.95 * Math.sin(angle)).toFixed(1)}`
+    })
+    return { points: points.join(" "), tone: TONES[(column * 3 + row * 2) % 7] }
+  })
+).flat()
+
 /* ── Who can see a profile ─────────────────────────────────── */
 
 /** Everyone, only the people someone is connected to, or only themselves. */

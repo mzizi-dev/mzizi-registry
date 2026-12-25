@@ -1,11 +1,11 @@
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-profile.css: the Mzizi look of a person's own Profile and Settings pages.
  *
- * It targets the attributes that mzizi-profile-card, mzizi-profile-tabs and
- * mzizi-profile-parts emit, and reads values only from tokens.css. Load it once
- * in the app's global stylesheet, beside mzizi-theme.css (the button's look).
- * Those three components carry no class of their own, so without this sheet
- * they are plain.
+ * It targets the attributes that mzizi-profile-card, mzizi-profile-tabs,
+ * mzizi-profile-parts, mzizi-settings-group and mzizi-settings-row emit, and
+ * reads values only from tokens.css. Load it once in the app's global
+ * stylesheet, beside mzizi-theme.css (the button's look). Those components
+ * carry no class of their own, so without this sheet they are plain.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
@@ -59,7 +59,7 @@
 }
 
 [data-slot="save-status"] {
-  color: var(--primary);
+  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
   font-size: var(--fs-small);
   font-weight: 600;
   line-height: 1.5;
@@ -147,6 +147,7 @@
   display: block;
   width: 100%;
   height: 6.5625rem;
+  object-fit: cover; /* a person's own cover in place of the hexagons */
   & [data-mineral="cobalt"] { fill: var(--mineral-cobalt-light); }
   & [data-mineral="tanzanite"] { fill: var(--mineral-tanzanite-light); }
   & [data-mineral="malachite"] { fill: var(--mineral-malachite-light); }
@@ -348,10 +349,17 @@
   cursor: pointer;
   &[data-state="active"] {
     border-bottom-color: var(--primary);
-    color: var(--primary);
+    color: color-mix(in oklab, var(--primary) 85%, var(--foreground)); /* 4.5:1 on the page, copper too */
     font-weight: 600;
   }
   &:focus-visible { outline-offset: -2px; }
+}
+/* A tab that is a link, as in the Astro build. */
+a[data-slot="profile-tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration-line: none;
 }
 [data-slot="profile-tab-count"] { margin-left: 0.4375rem; color: var(--muted-foreground); }
 
@@ -393,7 +401,7 @@
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
-  color: var(--primary);
+  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
   font-size: var(--fs-body);
   font-weight: 600;
   cursor: pointer;
@@ -413,6 +421,90 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
+}
+
+/* ── The page, its groups and their rows ──────────────────────────────────── */
+
+[data-slot="mzizi-profile-page-layout"][data-look="profile"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+[data-slot="mzizi-settings-group"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  color: var(--foreground);
+}
+[data-slot="settings-group-title"],
+[data-slot="settings-group-description"] {
+  padding-inline: 0.3125rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+[data-slot="settings-group-title"] { font-weight: 600; }
+[data-slot="settings-group-card"] {
+  min-width: 0;
+  padding: 1.0625rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  &[data-rows] {
+    overflow: hidden;
+    padding: 0; /* mzizi-spacing-exempt: the rows carry the inset */
+    & > * + * { border-top: 1px solid var(--border); }
+  }
+}
+
+[data-slot="mzizi-settings-row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.75rem;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-decoration-line: none;
+  & svg { display: block; flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &[data-tone="danger"] { color: var(--destructive); }
+}
+a[data-slot="mzizi-settings-row"] {
+  flex-wrap: nowrap;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (hover: hover) {
+    &:hover { background-color: var(--muted); }
+  }
+}
+[data-slot="settings-row-icon"] {
+  flex-shrink: 0;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="settings-row-text"] {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="settings-row-label"] { font-weight: 500; }
+[data-slot="settings-row-description"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="settings-row-note"] { color: var(--foreground); font-size: var(--fs-small); font-weight: 500; }
+[data-slot="settings-row-control"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-gap);
+  min-width: 0;
 }
 
 /* ── The parts ────────────────────────────────────────────────────────────── */

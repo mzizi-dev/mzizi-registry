@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/settings-group",
+  "title": "SettingsGroup",
+  "version": "1.0.0",
+  "node": 13,
+  "kind": "pattern",
+  "summary": "One group on a Profile or Settings page: a small title, a line about it, and a card that holds rows or a form.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-settings-group",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/SettingsGroup.astro",
+      "since": "1.2.0"
+    },
+    "tsx": {
+      "registry": "mzizi-settings-group",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["settings-layout"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The group's title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "A line about it."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Keep the title for screen readers only, when the tab already says it."
+    },
+    {
+      "name": "rows",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The children are SettingsRow parts: edge to edge, with a line between them."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "expects": "SettingsRow",
+      "description": "Rows, or a form."
+    }
+  ],
+  "behaviour": [
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Email",
+        "description": "What we send you."
+      },
+      "slots": {
+        "default": "<p id='x'>x</p>"
+      }
+    },
+    "rows": {
+      "props": {
+        "title": "Email",
+        "hideTitle": true,
+        "rows": true
+      },
+      "slots": {
+        "default": "<p id='x'>x</p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The region is named by its title, which is an h2."],
+    "wcag": ["1.3.1", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit"
+    ],
+    "brandOverlay": "Nothing changes by brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["As wide as its column."],
+  "contract": "contract\n  slot is \"mzizi-settings-group\"\n  label is \"Email\"\n  uses settings-group-card\nend",
+  "checks": [
+    {
+      "say": "The title is an h2.",
+      "select": "h2[data-slot=\"settings-group-title\"]",
+      "count": 1,
+      "text": "Email"
+    },
+    {
+      "say": "The line about it is shown.",
+      "select": "[data-slot=\"settings-group-description\"]",
+      "count": 1,
+      "text": "What we send you."
+    },
+    {
+      "say": "A form's card is not marked for rows.",
+      "select": "[data-rows]",
+      "absent": true
+    },
+    {
+      "say": "Rows are marked.",
+      "state": "rows",
+      "select": "[data-slot=\"settings-group-card\"][data-rows] #x",
+      "count": 1
+    },
+    {
+      "say": "A hidden title is still an h2.",
+      "state": "rows",
+      "select": "h2[data-slot=\"profile-spoken\"]",
+      "count": 1,
+      "text": "Email"
+    }
+  ]
+}

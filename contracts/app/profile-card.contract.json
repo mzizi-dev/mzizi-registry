@@ -1,0 +1,312 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/profile-card",
+  "title": "ProfileCard",
+  "version": "1.0.0",
+  "node": 13,
+  "kind": "pattern",
+  "summary": "The top of a person's own Profile and Settings pages: the band of hexagons or their own cover, a round photo or initials, the name, one useful line and the email, with one corner button that leads to the other page.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-profile-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ProfileCard.astro",
+      "since": "1.2.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-profile-card", "mzizi-profile-header"]
+  },
+  "props": [
+    {
+      "name": "view",
+      "type": "\"profile\" | \"settings\"",
+      "required": false,
+      "default": "profile",
+      "values": ["profile", "settings"],
+      "description": "\"settings\" is the same card, shorter, with the page's title."
+    },
+    {
+      "name": "name",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "The person's full name, as one field. The email stands in for it when it is empty."
+    },
+    {
+      "name": "photo",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Their photo's address. Initials when left out."
+    },
+    {
+      "name": "cover",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Their own picture in place of the hexagons."
+    },
+    {
+      "name": "handle",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Their handle."
+    },
+    {
+      "name": "detail",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "One useful line under the name, such as a town or a role."
+    },
+    {
+      "name": "detailIcon",
+      "type": "IconName",
+      "required": false,
+      "description": "An icon before `detail`."
+    },
+    {
+      "name": "email",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Their email."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Settings",
+      "description": "The title in the settings view."
+    },
+    {
+      "name": "switchHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the corner button leads. Not drawn when left out."
+    },
+    {
+      "name": "switchLabel",
+      "type": "string",
+      "required": false,
+      "description": "The corner button's text: \"Settings\" on the profile, \"Profile\" in the settings view."
+    },
+    {
+      "name": "photoHref",
+      "type": "string",
+      "required": false,
+      "description": "The form that changes the photo. Draws the camera."
+    },
+    {
+      "name": "nameHref",
+      "type": "string",
+      "required": false,
+      "description": "The form that changes the name. Draws the pencil."
+    },
+    {
+      "name": "signIn",
+      "type": "{ href: string; text?: string }",
+      "required": false,
+      "description": "Nobody is signed in: where \"Sign in\" goes, and the line above it."
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The details could not be read."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where \"Try again\" goes when the details could not be read."
+    }
+  ],
+  "slots": [
+    {
+      "name": "badge",
+      "description": "A badge beside the name that says what it means in words, such as a verified badge."
+    }
+  ],
+  "behaviour": [
+    "A photo and a name are changed on a form of their own: the camera and the pencil are links to it, and are drawn only when an address is given.",
+    "Signed out or unread, it says so in words, and draws no photo, name or pencil of a person.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "name": "Tendai Moyo",
+        "email": "t@example.com",
+        "handle": "@tendai",
+        "detail": "Harare",
+        "detailIcon": "map-pin",
+        "switchHref": "/settings",
+        "photoHref": "/profile/photo",
+        "nameHref": "/profile/name"
+      },
+      "slots": {
+        "badge": "<span id='b'>Verified</span>"
+      }
+    },
+    "settings": {
+      "props": {
+        "view": "settings",
+        "name": "Tendai Moyo",
+        "switchHref": "/profile",
+        "photoHref": "/profile/photo"
+      }
+    },
+    "photo": {
+      "props": {
+        "name": "Tendai Moyo",
+        "photo": "/tendai.jpg",
+        "cover": "/cover.jpg"
+      }
+    },
+    "anonymous": {
+      "props": {
+        "signIn": {
+          "href": "/sign-in"
+        },
+        "photoHref": "/profile/photo",
+        "nameHref": "/profile/name"
+      }
+    },
+    "failed": {
+      "props": {
+        "failed": true,
+        "retryHref": "/profile"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "alert (failed)"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The page's one h1 is the name, or the settings title.",
+      "The camera and the pencil are named: \"Add a photo\" or \"Change your photo\", and \"Change your name\".",
+      "The hexagons, the photo and the initials are decorative: the name is written beside them."
+    ],
+    "wcag": ["1.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--card",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--mineral-cobalt-light",
+      "--mineral-copper-light",
+      "--mineral-gold-light",
+      "--mineral-malachite-light",
+      "--mineral-sodalite-light",
+      "--mineral-tanzanite-light",
+      "--mineral-terracotta-light",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "The initials stand on the product's `--primary`. The seven minerals are the same in every product.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "Centred and stacked on a phone; from 48rem the photo stands beside the name.",
+    "The settings view keeps them side by side at every width."
+  ],
+  "contract": "contract\n  slot is \"mzizi-profile-card\"\n  label is \"Your profile\"\n  uses profile-photo\n  when default shows a \"Settings\"\n  when settings shows a \"Profile\"\n  when anonymous shows a \"Sign in\"\n  when failed shows a \"Try again\"\nend",
+  "checks": [
+    {
+      "say": "One h1: the person's name.",
+      "select": "h1",
+      "count": 1,
+      "text": "Tendai Moyo"
+    },
+    {
+      "say": "The settings view's h1 is the title.",
+      "state": "settings",
+      "select": "h1",
+      "count": 1,
+      "text": "Settings"
+    },
+    {
+      "say": "Initials stand in for a photo.",
+      "select": "[data-slot=\"profile-photo\"]",
+      "count": 1,
+      "text": "TM"
+    },
+    {
+      "say": "A photo has an empty alt: the name is beside it.",
+      "state": "photo",
+      "select": "[data-slot=\"profile-photo\"] img",
+      "attr": {
+        "src": "/tendai.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "say": "A cover takes the hexagons' place.",
+      "state": "photo",
+      "select": "svg[data-slot=\"profile-band\"]",
+      "absent": true
+    },
+    {
+      "say": "The camera is a named link.",
+      "select": "a[data-slot=\"profile-card-camera\"]",
+      "attr": {
+        "href": "/profile/photo",
+        "aria-label": "Add a photo"
+      }
+    },
+    {
+      "say": "The pencil is a named link.",
+      "select": "a[data-slot=\"profile-card-pencil\"]",
+      "attr": {
+        "href": "/profile/name",
+        "aria-label": "Change your name"
+      }
+    },
+    {
+      "say": "The badge stands beside the name.",
+      "select": "[data-slot=\"profile-card-name\"] #b",
+      "count": 1
+    },
+    {
+      "say": "No camera in the settings view.",
+      "state": "settings",
+      "select": "[data-slot=\"profile-card-camera\"]",
+      "absent": true
+    },
+    {
+      "say": "No control of a person when nobody is signed in.",
+      "state": "anonymous",
+      "select": "[data-slot=\"profile-card-camera\"], [data-slot=\"profile-card-pencil\"]",
+      "absent": true
+    },
+    {
+      "say": "A read that failed says so.",
+      "state": "failed",
+      "select": "[role=\"alert\"]",
+      "count": 1,
+      "text": "Your details did not load."
+    }
+  ],
+  "gaps": [
+    "The React build edits the name and photo in place and has a loading state; it has no contract of its own yet."
+  ]
+}

@@ -1,0 +1,155 @@
+---
+/**
+ * ProfileCard — the top of a person's own pages, with no script: the band of
+ * hexagons or their own cover, a round photo or initials, the name, one useful
+ * line and the email. `view="settings"` is the same card, shorter, with the
+ * page's title. One corner button leads from each page to the other.
+ *
+ * The camera and the pencil are links to the forms that change the photo and
+ * the name; leave the address out and the control is not drawn. With `signIn`
+ * nobody is signed in, and with `failed` the details could not be read: the
+ * card says so in words, never as an empty profile.
+ *
+ * The React build `mzizi-profile-card.tsx` draws the same card and edits in
+ * place. Neither carries a class: the look is in
+ * `styles/pattern/mzizi-profile.css`, which an app loads once.
+ */
+import Button from "./app-button.astro";
+import type { IconName } from "./site-icons";
+import Icon from "./site-icon.astro";
+import { MINERAL_HEXAGONS, profileInitials } from "./mzizi-identity";
+
+interface Props {
+  view?: "profile" | "settings";
+  /** The person's full name, as one field. */
+  name?: string | null;
+  photo?: string | null;
+  /** Their own picture in place of the hexagons. */
+  cover?: string | null;
+  handle?: string | null;
+  /** One useful line under the name, such as a town or a role. */
+  detail?: string | null;
+  detailIcon?: IconName;
+  email?: string | null;
+  /** The title in the settings view. */
+  title?: string;
+  /** Where the corner button leads: Settings from the profile, and the profile from Settings. */
+  switchHref?: string;
+  switchLabel?: string;
+  /** The form that changes the photo. Draws the camera. */
+  photoHref?: string;
+  /** The form that changes the name. Draws the pencil. */
+  nameHref?: string;
+  /** Nobody is signed in: where "Sign in" goes, and the line above it. */
+  signIn?: { href: string; text?: string };
+  /** The details could not be read. */
+  failed?: boolean;
+  /** Where "Try again" goes: this page's own address. */
+  retryHref?: string;
+}
+const {
+  view = "profile",
+  name = null,
+  photo = null,
+  cover = null,
+  handle = null,
+  detail = null,
+  detailIcon,
+  email = null,
+  title = "Settings",
+  switchHref,
+  switchLabel = view === "settings" ? "Profile" : "Settings",
+  photoHref,
+  nameHref,
+  signIn,
+  failed = false,
+  retryHref,
+} = Astro.props;
+const settings = view === "settings";
+// Whether the card can show a person at all.
+const known = !failed && !signIn;
+const shown = name || email || "Your profile";
+const initials = known ? profileInitials(name || email || "") : "";
+---
+
+<section data-slot="mzizi-profile-card" data-view={view} aria-label={settings ? title : "Your profile"}>
+  {
+    known && cover ? (
+      <img data-slot="profile-band" src={cover} alt="" />
+    ) : (
+      <svg viewBox="0 0 1080 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-slot="profile-band">
+        {MINERAL_HEXAGONS.map((h) => (
+          <polygon points={h.points} data-mineral={h.tone} />
+        ))}
+      </svg>
+    )
+  }
+  <div data-slot="profile-card-body">
+    <div data-slot="profile-card-photo">
+      <span data-slot="profile-photo">
+        {known && photo ? <img src={photo} alt="" /> : initials ? <span aria-hidden="true">{initials}</span> : <Icon name="user" />}
+      </span>
+      {
+        !settings && known && photoHref && (
+          <a data-slot="profile-card-camera" href={photoHref} aria-label={photo ? "Change your photo" : "Add a photo"}>
+            <Icon name="camera" />
+          </a>
+        )
+      }
+    </div>
+    <div data-slot="profile-card-text">
+      {
+        failed ? (
+          <div role="alert" data-slot="profile-failed">
+            <h1>{settings ? title : "Your profile"}</h1>
+            <p>Your details did not load.</p>
+            {retryHref && <a href={retryHref}>Try again</a>}
+          </div>
+        ) : signIn ? (
+          <>
+            <h1>{settings ? title : "You are not signed in"}</h1>
+            <p data-slot="profile-card-note">
+              {signIn.text ?? (settings ? "You are not signed in" : "Sign in to see your profile in every app")}
+            </p>
+            <div data-slot="profile-actions">
+              <Button href={signIn.href}>Sign in</Button>
+            </div>
+          </>
+        ) : settings ? (
+          <>
+            <h1>{title}</h1>
+            <p data-slot="profile-card-note">{shown}</p>
+          </>
+        ) : (
+          <>
+            <div data-slot="profile-card-name">
+              <h1>{shown}</h1>
+              <slot name="badge" />
+              {nameHref && (
+                <a data-slot="profile-card-pencil" href={nameHref} aria-label="Change your name">
+                  <Icon name="pencil" />
+                </a>
+              )}
+            </div>
+            {handle && <p data-slot="profile-card-note">{handle}</p>}
+            {detail && (
+              <p data-slot="profile-card-detail">
+                {detailIcon && <Icon name={detailIcon} />}
+                <span>{detail}</span>
+              </p>
+            )}
+            {email && email !== shown && <p data-slot="profile-card-note">{email}</p>}
+          </>
+        )
+      }
+    </div>
+  </div>
+  {
+    switchHref && (
+      <a data-slot="profile-card-switch" href={switchHref}>
+        <Icon name={settings ? "user" : "settings"} />
+        {switchLabel}
+      </a>
+    )
+  }
+</section>

@@ -354,6 +354,51 @@
       "rs": null
     },
     {
+      "name": "app/profile-card",
+      "title": "ProfileCard",
+      "version": "1.0.0",
+      "file": "app/profile-card.contract.json",
+      "astro": "mzizi-profile-card",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/profile-tabs",
+      "title": "ProfileTabs",
+      "version": "1.0.0",
+      "file": "app/profile-tabs.contract.json",
+      "astro": "mzizi-profile-tabs",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/profile-page",
+      "title": "ProfilePage",
+      "version": "1.0.0",
+      "file": "app/profile-page.contract.json",
+      "astro": "mzizi-profile-page-layout",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/settings-group",
+      "title": "SettingsGroup",
+      "version": "1.0.0",
+      "file": "app/settings-group.contract.json",
+      "astro": "mzizi-settings-group",
+      "tsx": "mzizi-settings-group",
+      "rs": null
+    },
+    {
+      "name": "app/settings-row",
+      "title": "SettingsRow",
+      "version": "1.0.0",
+      "file": "app/settings-row.contract.json",
+      "astro": "mzizi-settings-row",
+      "tsx": "mzizi-settings-row",
+      "rs": null
+    },
+    {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
       "version": "1.1.0",
