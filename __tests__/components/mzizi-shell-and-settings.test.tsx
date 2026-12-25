@@ -206,8 +206,8 @@ describe("MziziBottomNav", () => {
         const outside = variant === "floating" && n === 5;
         const shared = outside ? links.slice(0, 4) : links;
         expect(shared.every((a) => a.classList.contains("flex-1"))).toBe(true);
-        // A long or enlarged name is cut short, not pushed past the bar.
-        expect(shared.every((a) => a.classList.contains("min-w-0"))).toBe(true);
+        // A long name widens its own slot a little; the others give way.
+        expect(shared.every((a) => a.classList.contains("min-w-fit"))).toBe(true);
         if (outside) {
           const fifth = links[4]!;
           expect(fifth.hasAttribute("data-aside")).toBe(true);

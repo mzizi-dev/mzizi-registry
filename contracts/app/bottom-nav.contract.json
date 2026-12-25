@@ -165,7 +165,7 @@
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
     "Up to four places take equal slots of the pill, and the current place fills its slot. A fifth place is its own round button to the pill's right, showing its icon only; its name stays in its link. With larger text, the other places in the pill show only their icon and the current place keeps its name.",
-    "Its names are 12px, the one named exception to the 14px minimum. Four names of about seven letters fit at 320px with room on both sides; longer names end in an ellipsis."
+    "Its names are 12px, the one named exception to the 14px minimum. Four names of up to nine letters, such as \"My events\", fit at 320px: a long name widens its own slot a little and the others give way. Longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [

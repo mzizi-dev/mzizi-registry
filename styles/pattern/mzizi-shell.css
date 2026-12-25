@@ -335,7 +335,7 @@
   }
 }
 @media (max-width: 22.499rem) {
-  [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline: min(0.75rem, 12px); } /* mzizi-spacing-exempt: a small phone's edge, so four names keep their room */
+  [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline: min(0.5rem, 8px); gap: min(0.375rem, 6px); } /* mzizi-spacing-exempt: a small phone's edge, so four names keep their room */
 }
 [data-slot="bottom-nav-group"] {
   container: bottom-nav / inline-size;
@@ -360,7 +360,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem; /* mzizi-spacing-exempt: an icon over its own name */
-  min-width: 0; /* never wider than its slot */
+  min-width: fit-content; /* a long name widens its own slot a little, and the others give way */
   min-height: min(3.125rem, 50px);
   padding: 3px min(0.375rem, 6px); /* mzizi-spacing-exempt: the room round a name inside its slot */
   border-radius: 9999px;
@@ -377,6 +377,15 @@
   & > svg { flex-shrink: 0; width: min(1.5rem, 32px); height: min(1.5rem, 32px); }
 }
 [data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Smaller phones: less room round each name, and under 360px a 46px place (still over the 45px
+   touch floor), so that four names of up to nine letters fit, "My events" among them. */
+@media (max-width: 24.374rem) {
+  [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] { padding-inline: min(0.3125rem, 5px); } /* mzizi-spacing-exempt: as above */
+}
+@media (max-width: 22.499rem) {
+  [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] { min-height: min(2.875rem, 46px); padding-inline: min(0.25rem, 4px); } /* mzizi-spacing-exempt: as above */
+  [data-slot="bottom-nav-item"][data-aside] { width: calc(max(min(2.875rem, 46px), min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px); }
+}
 
 /* The fifth place: its own round button, as tall as the pill and as wide as it is tall, its icon
    only. Its name stays in the link for a screen reader. When it is the current page, a muted disc
@@ -409,6 +418,7 @@
    place keeps its name in the rest of the pill. Each name stays in its link for a screen reader. */
 @container bottom-nav (width < 13rem) {
   [data-slot="bottom-nav-item"] { flex: 0 0 auto; padding-inline: 0.125em; } /* mzizi-spacing-exempt: an icon-only slot, so the current name keeps its room */
+  [data-slot="bottom-nav-item"] { min-width: 0; }
   [data-slot="bottom-nav-item"][aria-current="page"] { flex: 1 1 auto; padding-inline: 0.25em; } /* mzizi-spacing-exempt: as above */
   [data-slot="bottom-nav-item"]:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
     position: absolute;

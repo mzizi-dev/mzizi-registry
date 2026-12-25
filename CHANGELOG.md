@@ -16,7 +16,7 @@ Refs #866. The owner (2026-12-25): "I think 4 is enough", "A fifth icon is outsi
 
 - **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** up to four places take equal slots of the pill, with room on both sides of each name down to 320px. A fifth place is its own round button 8px to the pill's right, as tall and as wide as the pill is tall, showing its icon only; its name stays in the link for a screen reader, and as the current page it fills with the muted colour inside the same 5px inset. With no fifth, the pill takes the whole width. With a centre button or the page's own controls, every place stays in the pill as before.
 - **No fade:** the bar stands on a solid strip in the page's own colour, with a hairline at its top, from 0.5rem above it to the foot of the screen, so no row shows through, beside or between its parts. The separate fade element is gone.
-- **Sizes:** each place is at least 50px tall, its icon 24px (at most 32px with larger text); the screen's edge is 12px under 360px wide and 18px above. The pill switches to icons for the other places under 13rem.
+- **Sizes:** each place is at least 50px tall (46px under 360px wide), its icon 24px (at most 32px with larger text); the screen's edge is 8px under 360px and 18px above. A long name widens its own slot a little and the others give way, so four names of up to nine letters, such as "My events", fit at 320px. The pill switches to icons for the other places under 13rem.
 - **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 6rem plus the safe area clear under a page.
 - **Docs:** the component's notes, contract and registry entry say four plus one outside.
 

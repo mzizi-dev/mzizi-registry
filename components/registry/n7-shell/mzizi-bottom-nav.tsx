@@ -95,7 +95,7 @@ const CURRENT_NAME =
  * name stays in its link for a screen reader.
  */
 const LARGE_TEXT =
-  "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
+  "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:min-w-0 @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
 /** The pill: up to four places, a 5px inset round the current one; neither grows with text. */
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL =
@@ -111,12 +111,12 @@ const VARIANT = {
   docked:
     "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
   // Four places in a pill and a fifth as a round button beside it, 8px apart; the screen's edge does not grow with text.
-  floating: "max-w-md items-stretch gap-[min(0.5rem,8px)]",
+  floating: "max-w-md items-stretch gap-[min(0.5rem,8px)] max-[359.98px]:gap-[min(0.375rem,6px)]",
 }
 const OVER = {
   docked: "fixed inset-x-0 bottom-0",
   floating:
-    "fixed inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.75rem,12px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
+    "fixed inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.5rem,8px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
 }
 const IN_FLOW = {
   docked: "relative w-full shrink-0",
@@ -185,8 +185,9 @@ export function MziziBottomNav({
           "text-[0.75rem] leading-4 font-medium transition-colors",
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
-            : // Equal slots, up to four, never wider than their share, with room round each name.
-              "min-w-0 flex-1 px-[min(0.375rem,6px)]",
+            : // Equal slots, up to four; a long name widens its own slot a little and the others give way.
+              // spacing-floor: exception the room round a name inside its slot, less on smaller phones.
+              "min-w-fit flex-1 px-[min(0.375rem,6px)] max-[389.98px]:px-[min(0.3125rem,5px)] max-[359.98px]:px-[min(0.25rem,4px)]",
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           // The current place fills its slot, edge to edge and top to bottom.
           floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]" : "bg-muted"),

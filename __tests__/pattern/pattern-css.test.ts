@@ -269,11 +269,13 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     expect(css.split(mixed)).toHaveLength(3)
   })
 
-  test("the phone menu gives every place an equal share, at every width", () => {
+  test("the phone menu gives every place an equal share, which a long name may widen a little", () => {
     const items = [...css.matchAll(/\[data-slot="bottom-nav-item"\] \{([^}]*)/g)].map((m) => m[1]!)
     expect(items[0]).toContain("flex: 1 1 0;")
-    // No least width: a place would then be wider than its share.
-    expect(items.join().replaceAll("min-width: 0", "")).not.toContain("min-width")
+    // Its least width is its own name, so a long name ("My events") widens its slot and the others give way;
+    // with larger text it is 0 again, so the current name ends in an ellipsis in place of pushing past the pill.
+    expect(items[0]).toContain("min-width: fit-content;")
+    expect(items.join().replaceAll("min-width: 0", "").replaceAll("min-width: fit-content", "")).not.toContain("min-width")
   })
 
   test("its reset carries no weight, so that the header's icons keep their own ink", () => {

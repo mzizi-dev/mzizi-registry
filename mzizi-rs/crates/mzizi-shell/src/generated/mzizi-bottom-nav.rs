@@ -65,8 +65,8 @@ const DOCKED: &str = "inset-x-0 bottom-0 h-20 items-center border-t bg-card/90 b
 
 /// Four places in a pill and a fifth as a round button beside it, 8px apart, 18px in from the
 /// screen's sides (12px under 360px) and 1rem off its foot; neither grows with text.
-const FLOATING: &str = "inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.75rem,12px)] \
-     bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto max-w-md items-stretch gap-[min(0.5rem,8px)]";
+const FLOATING: &str = "inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.5rem,8px)] \
+     bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto max-w-md items-stretch gap-[min(0.5rem,8px)] max-[359.98px]:gap-[min(0.375rem,6px)]";
 
 /// The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the
 /// foot of the screen, so no row shows through, beside or between its parts.
@@ -80,12 +80,13 @@ const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch r
      border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
 
 /// Each item's width in the pill: an equal slot, up to four, never wider than its share.
-const SHARED: &str = "[&>a]:flex-1 [&>a]:min-w-0";
+// spacing-floor: exception the room round a name inside its slot, less on smaller phones.
+const SHARED: &str = "[&>a]:flex-1 [&>a]:min-w-fit max-[389.98px]:[&>a]:px-[min(0.3125rem,5px)] max-[359.98px]:[&>a]:px-[min(0.25rem,4px)]";
 
 /// Larger text (the pill under 13rem, 208px at the normal size): the other places show only their
 /// icon, at most 32px, in a slot as wide as it, and the current place keeps its name in the rest.
 /// Each name stays in its link for a screen reader.
-const LARGE_TEXT: &str = "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
+const LARGE_TEXT: &str = "@max-[13rem]/bottom-nav:[&>a]:flex-none @max-[13rem]/bottom-nav:[&>a]:min-w-0 @max-[13rem]/bottom-nav:[&>a]:px-[0.125em] @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[13rem]/bottom-nav:[&>a[aria-current=page]]:px-[0.25em] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
@@ -403,7 +404,7 @@ mod tests {
     #[test]
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
-        assert!(SHARED.contains("[&>a]:min-w-0"));
+        assert!(SHARED.contains("[&>a]:min-w-fit"));
         assert!(ASIDE.contains("flex-none"));
         assert!(LARGE_TEXT.contains("[aria-current=page]]:flex-auto"));
         assert!(LARGE_TEXT.contains(":sr-only"));
