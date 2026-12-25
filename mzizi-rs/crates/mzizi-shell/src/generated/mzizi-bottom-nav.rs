@@ -63,35 +63,41 @@ const NAV: &str = "fixed z-50 flex border-border md:hidden";
 const DOCKED: &str = "inset-x-0 bottom-0 h-20 items-center border-t bg-card/90 backdrop-blur-xl \
      px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)]";
 
-const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0px)+1.3125rem)] mx-auto \
-     h-[70px] max-w-md items-stretch rounded-full border bg-card \
-     p-[var(--space-control-gap-dense,7px)] shadow-lg";
+/// As tall as a 62pt phone tab bar, with a 5px inset round the current place; neither the inset
+/// nor the screen's edge grows with text.
+// spacing-floor: exception the bar's inset, under its 5px floor at no size.
+const FLOATING: &str = "@container/bottom-nav inset-x-[min(1.125rem,18px)] \
+     bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto h-[3.875rem] max-w-md items-stretch \
+     rounded-full border bg-card p-[min(0.3125rem,5px)] \
+     shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
 
-/// Each item's width: an equal share of the bar, whether there are two or five, and never wider
-/// than its share, so a long or enlarged name is cut short, not pushed past the bar.
+/// Each item's width: an equal slot, whether there are two or five, never wider than its share.
 // spacing-floor: exception the least room between two names, so they never touch.
 const SHARED: &str =
     // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
     "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
 
-/// Five names: shares follow the words, at every width, so that none is cut short while the bar
-/// has room.
-const CROWDED: &str = "[&>a]:flex-auto";
+/// Larger text (the floating bar under 16.5rem, 264px at the normal size): the other places show only their
+/// icon, at most 32px, in a slot as wide as it, and the current place keeps its name in the rest.
+/// Each name stays in its link for a screen reader.
+const LARGE_TEXT: &str = "@max-[16.5rem]/bottom-nav:[&>a]:flex-none @max-[16.5rem]/bottom-nav:[&>a]:px-[0.25em] @max-[16.5rem]/bottom-nav:[&>a[aria-current=page]]:flex-auto @max-[16.5rem]/bottom-nav:[&>a>svg]:size-[min(1.5rem,32px)] @max-[16.5rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
 
 /// Behind the floating bar the page fades out, so rows never show through or past it: solid up to
-/// the bar's top (1.3125rem below it, 70px tall), beside its round ends too, then fading out.
+/// 0.5rem above the bar's top (1rem below it, 3.875rem tall), beside its round ends too, then
+/// fading out.
 const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
-     h-[calc(env(safe-area-inset-bottom,0px)+7rem)] \
-     bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.6875rem),transparent)] \
+     h-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] \
+     bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.375rem),transparent)] \
      md:hidden";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
-const NAV_ITEM: &str = "relative flex min-h-[49px] flex-col items-center \
-     justify-center gap-[3px] px-[var(--space-pill-gap-dense,3px)] py-1 text-[0.75rem] leading-[1.0625rem] font-medium transition-colors \
+// spacing-floor: exception an icon over its own name.
+const NAV_ITEM: &str = "relative flex min-h-[3rem] flex-col items-center gap-1 \
+     justify-center px-[min(0.3125rem,5px)] text-[0.75rem] leading-4 font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /// An item's name.
@@ -107,7 +113,7 @@ const CURRENT_NAME: &str = "max-w-full truncate \
 pub enum BottomNavVariant {
     /// A full-width bar on the bottom edge.
     Docked,
-    /// A pill lifted off the edge, 70px tall, with the page fading out behind it.
+    /// A pill lifted off the edge, 62px tall, with the page fading out behind it.
     #[default]
     Floating,
 }
@@ -119,8 +125,9 @@ pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
         BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)]",
         BottomNavVariant::Floating => "rounded-full",
     };
+    // The current place fills its slot, edge to edge and top to bottom.
     let tint = if active && variant == BottomNavVariant::Floating {
-        " bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10"
+        " bg-muted"
     } else {
         ""
     };
@@ -204,8 +211,8 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
     let surface = if floating { FLOATING } else { DOCKED };
     let widths = if floating && props.middle.is_some() {
         BESIDE_MIDDLE.to_owned()
-    } else if props.items.iter().filter(|item| !item.is_fab).count() > 4 {
-        format!("{SHARED} {CROWDED}")
+    } else if floating {
+        format!("{SHARED} {LARGE_TEXT}")
     } else {
         SHARED.to_owned()
     };
@@ -244,7 +251,7 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                 } else {
                     {
                         let active = is_active(item, props.active_id.as_deref(), &props.pathname);
-                        let icon_class = if active { "size-[21px] stroke-[2.2]" } else { "size-[21px] stroke-[1.8]" };
+                        let icon_class = "size-6 shrink-0";
                         rsx! {
                             a {
                                 key: "{item.id}",
@@ -324,7 +331,7 @@ mod tests {
 
     #[test]
     fn the_current_item_is_tinted_only_on_the_island() {
-        let tint = "/10";
+        let tint = "bg-muted";
         assert!(item_class(BottomNavVariant::Floating, true).contains(tint));
         assert!(!item_class(BottomNavVariant::Floating, false).contains(tint));
         assert!(!item_class(BottomNavVariant::Docked, true).contains(tint));
@@ -334,14 +341,15 @@ mod tests {
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
         assert!(SHARED.contains("[&>a]:min-w-0"));
-        assert!(CROWDED.contains("flex-auto"));
+        assert!(LARGE_TEXT.contains("[aria-current=page]]:flex-auto"));
+        assert!(LARGE_TEXT.contains(":sr-only"));
         assert!(!BESIDE_MIDDLE.contains("flex-1"));
         assert!(!NAV_ITEM.contains("min-w-"));
     }
 
     #[test]
     fn every_item_meets_the_touch_floor() {
-        assert!(NAV_ITEM.contains("min-h-[49px]"));
+        assert!(NAV_ITEM.contains("min-h-[3rem]"));
         assert!(FAB.contains("size-[53px]"));
     }
 }

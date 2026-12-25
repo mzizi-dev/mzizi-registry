@@ -3,7 +3,9 @@
  * MziziBottomNav (Astro) — a product's main menu on a phone: up to five
  * places in a pill that floats over the foot of the page, with the page
  * fading out behind it. The current place carries aria-current="page" and
- * sits on a tint, so it is never told by colour alone.
+ * fills its slot in the muted colour, so it is never told by colour alone.
+ * Every place takes an equal slot; with larger text the other places show
+ * only their icon and keep their name for a screen reader.
  *
  * Put it in AppShell's `overlay` slot: the shell's main column then keeps
  * its last row clear of the bar. Outside AppShell, leave room at the foot
@@ -29,7 +31,7 @@ const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = As
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
 ---
 
-<nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom} data-crowded={items.length > 4 ? "" : undefined}>
+<nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom}>
   {
     items.map((item) => (
       <a href={item.href} aria-current={containsHref(item, current) ? "page" : undefined} data-slot="bottom-nav-item">

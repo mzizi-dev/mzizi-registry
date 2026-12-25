@@ -10,6 +10,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — the phone menu is laid out like a phone tab bar (unreleased, #887)
+
+Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's phone menu.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** every place takes an equal slot, from two to five; the current place fills its slot in the muted colour. The bar is 62px tall with a 5px inset, 18px from the screen's sides and 16px above the bottom; icons are 24px and names 12px medium. Neither the inset nor the screen's edge grows with text.
+- **Larger text:** once the bar is under 16.5rem, the other places show only their icon (at most 32px) and the current place keeps its name; every name stays in its link for a screen reader. The `data-crowded` mode is gone.
+- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 5.75rem plus the safe area clear under a page, for the lower bar.
+- **Update prompt:** above the phone menu it now sits 5.75rem plus the safe area from the bottom, clear of the lower bar.
+- **Docs:** the component's notes, contract and registry entry describe the new layout.
+
 ### Added — the update prompt for Astro (2026-12-25, #859)
 
 Refs #859. A site with no React, such as the Mukoko app, can now tell people that a new version is ready with the same badge as the other products. Until now it had to carry its own copy.
