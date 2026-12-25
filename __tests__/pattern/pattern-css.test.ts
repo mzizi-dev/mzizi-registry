@@ -249,7 +249,9 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ["tab-nav-item", "min-height"],
     ]) {
       const body = new RegExp(`(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`).exec(css)![1]!
-      expect(Number(new RegExp(`(?:^|\\s)${prop}: ([\\d.]+)rem`).exec(body)![1]) * 16, slot).toBeGreaterThanOrEqual(45)
+      // A height may be capped in pixels, so that larger text does not grow it: min(3.125rem, 50px) is 50px at most.
+      const [, rem, px] = new RegExp(`(?:^|\\s)${prop}: (?:min\\()?([\\d.]+)rem(?:, ([\\d.]+)px\\))?`).exec(body)!
+      expect(Math.min(Number(rem) * 16, px ? Number(px) : Infinity), slot).toBeGreaterThanOrEqual(45)
     }
   })
 

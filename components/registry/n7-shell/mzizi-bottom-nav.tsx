@@ -103,7 +103,7 @@ const PILL =
 /** The fifth place: a round button to the pill's right, as wide as the pill is tall, its icon only. */
 const ASIDE =
   // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
-  "w-[calc(max(3.125rem,min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
+  "w-[calc(max(min(3.125rem,50px),min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
 /** The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the foot of the screen. */
 const STRIP =
   "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t before:border-border before:bg-background before:content-['']"
@@ -181,7 +181,7 @@ export function MziziBottomNav({
         data-aside={aside || undefined}
         className={cn(
           // spacing-floor: exception an icon over its own name.
-          "relative flex min-h-[3.125rem] flex-col items-center justify-center gap-1 py-[3px]",
+          "relative flex min-h-[min(3.125rem,50px)] flex-col items-center justify-center gap-1 py-[3px]",
           "text-[0.75rem] leading-4 font-medium transition-colors",
           hasMiddle
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"

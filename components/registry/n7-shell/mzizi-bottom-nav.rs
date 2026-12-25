@@ -88,7 +88,7 @@ const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 
 /// The fifth place: a round button to the pill's right, as wide as the pill is tall, its icon
 /// only; its name stays in the link for a screen reader.
 // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
-const ASIDE: &str = "flex-none !p-0 w-[calc(max(3.125rem,min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] \
+const ASIDE: &str = "flex-none !p-0 w-[calc(max(min(3.125rem,50px),min(1.5rem,32px)+1.25rem+6px)+2*min(0.3125rem,5px)+2px)] \
      border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
 
 /// The fifth place, when it is the current page: a muted disc inside the same 5px inset as the pill's.
@@ -98,7 +98,7 @@ const ASIDE_CURRENT: &str =
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
 // spacing-floor: exception an icon over its own name.
-const NAV_ITEM: &str = "relative flex min-h-[3.125rem] flex-col items-center gap-1 \
+const NAV_ITEM: &str = "relative flex min-h-[min(3.125rem,50px)] flex-col items-center gap-1 \
      justify-center px-[min(0.375rem,6px)] py-[3px] text-[0.75rem] leading-4 font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -404,7 +404,7 @@ mod tests {
 
     #[test]
     fn every_item_meets_the_touch_floor() {
-        assert!(NAV_ITEM.contains("min-h-[3.125rem]"));
+        assert!(NAV_ITEM.contains("min-h-[min(3.125rem,50px)]"));
         assert!(FAB.contains("size-[53px]"));
     }
 }

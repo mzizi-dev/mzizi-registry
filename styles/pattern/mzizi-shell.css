@@ -361,7 +361,7 @@
   justify-content: center;
   gap: 0.25rem; /* mzizi-spacing-exempt: an icon over its own name */
   min-width: 0; /* never wider than its slot */
-  min-height: 3.125rem;
+  min-height: min(3.125rem, 50px);
   padding: 3px min(0.375rem, 6px); /* mzizi-spacing-exempt: the room round a name inside its slot */
   border-radius: 9999px;
   color: var(--muted-foreground);
@@ -383,9 +383,9 @@
    fills it inside the same 5px inset as the pill's. */
 [data-slot="bottom-nav-item"][data-aside] {
   flex: 0 0 auto;
-  /* As wide as the pill is tall: a place's own height (its 50px floor, or an icon over a name at
-     larger text) plus the pill's inset and border. */
-  width: calc(max(3.125rem, min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px);
+  /* As wide as the pill is tall: a place's own height (50px, or an icon over its name when that is
+     taller, at larger text) plus the pill's inset and border. Neither grows past what it holds. */
+  width: calc(max(min(3.125rem, 50px), min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px);
   padding: 0;
   border: 1px solid var(--border);
   background-color: var(--card);
