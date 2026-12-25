@@ -49,3 +49,8 @@ dioxus = { version = "0.7", default-features = false, features = ["macro", "sign
 # std-only (no external C library, no build-time codegen surprises), which is why it is the
 # one exception rather than the first of many.
 regex = "1"
+
+[dev-dependencies]
+# `tests/bottom_nav_render.rs` renders the menu to HTML and holds it to the markup that was
+# drawn beside the React build.
+dioxus-ssr = "0.7"

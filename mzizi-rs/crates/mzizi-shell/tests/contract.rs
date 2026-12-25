@@ -158,7 +158,7 @@ fn bottom_nav_active_detection_matches_the_typescript() {
         id: "feed".into(),
         label: "Feed".into(),
         href: "/feed".into(),
-        is_fab: false,
+        ..BottomNavItem::default()
     };
     assert!(is_active(&feed, None, "/feed/123"));
 }
