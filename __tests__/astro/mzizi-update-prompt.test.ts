@@ -15,7 +15,7 @@ type Component = Parameters<AstroContainer["renderToString"]>[0]
 const UpdatePrompt = Object.values(mods)[0]!.default as Component
 
 const source = readFileSync(path.resolve(__dirname, "../../components/registry/n7-shell/mzizi-update-prompt.astro"), "utf8")
-const script = ts.transpile(/<script>([\s\S]*)<\/script>/.exec(source)![1]!, { target: ts.ScriptTarget.ES2022 })
+const script = ts.transpile(source.split("<script>")[1]!.split("</script>")[0]!, { target: ts.ScriptTarget.ES2022 })
 
 // jsdom ships no types, and the Astro container needs the Node environment, so the page is made here.
 type Page = Window & typeof globalThis

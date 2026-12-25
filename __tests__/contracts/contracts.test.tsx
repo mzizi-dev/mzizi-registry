@@ -25,7 +25,6 @@ import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, test } from "vitest"
 
-import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt"
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -233,7 +232,6 @@ const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
   card: Card as ComponentType<Record<string, unknown>>,
   input: Input as ComponentType<Record<string, unknown>>,
   label: Label as ComponentType<Record<string, unknown>>,
-  "mzizi-update-prompt": MziziUpdatePrompt as ComponentType<Record<string, unknown>>,
   skeleton: Skeleton as ComponentType<Record<string, unknown>>,
   "safe-area-frame": SafeAreaFrame as unknown as ComponentType<Record<string, unknown>>,
 }

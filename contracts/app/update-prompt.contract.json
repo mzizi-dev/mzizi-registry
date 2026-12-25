@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/update-prompt",
-  "title": "MziziUpdatePrompt",
+  "title": "UpdatePrompt",
   "version": "1.0.0",
   "node": 7,
   "kind": "shell",
@@ -13,23 +13,9 @@
       "export": "@bundu/ui/app/UpdatePrompt.astro",
       "since": "1.3.0"
     },
-    "tsx": {
-      "registry": "mzizi-update-prompt",
-      "identity": "slot",
-      "divergences": [
-        "It is drawn by its own classes. It says the same words and stands in the same place, but for the gap below.",
-        "It takes `onUpdate` and `onDismiss` where the Astro build sends `update-prompt:update` and `update-prompt:dismiss`, and shows \"Later\" only when `onDismiss` is given.",
-        "It does not close itself on \"Later\": the app sets `visible`."
-      ]
-    },
-    "rs": {
-      "registry": "mzizi-update-prompt",
-      "identity": "slot",
-      "divergences": [
-        "It takes `on_update` and `on_dismiss`, as the React build does, and `prefers_reduced_motion`."
-      ]
-    },
-    "related": ["app-toast", "mzizi-toast-provider"]
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-update-prompt", "app-toast", "mzizi-toast-provider"]
   },
   "props": [
     {
@@ -246,6 +232,7 @@
     }
   ],
   "gaps": [
+    "The React and Rust builds of `mzizi-update-prompt` draw themselves, and call the app back where this one sends an event. The React build is held to the clauses here by its own test. The Rust build is not: its crate has no contract suite.",
     "The React and Rust builds stand 81px off the bottom at every width. `mzizi-bottom-nav` now floats, and its top edge is 91px up, so there they cover the first 10px of it."
   ]
 }

@@ -31,12 +31,12 @@
     },
     {
       "name": "app/update-prompt",
-      "title": "MziziUpdatePrompt",
+      "title": "UpdatePrompt",
       "version": "1.0.0",
       "file": "app/update-prompt.contract.json",
       "astro": "mzizi-update-prompt",
-      "tsx": "mzizi-update-prompt",
-      "rs": "mzizi-update-prompt"
+      "tsx": null,
+      "rs": null
     },
     {
       "name": "app/side-nav",
