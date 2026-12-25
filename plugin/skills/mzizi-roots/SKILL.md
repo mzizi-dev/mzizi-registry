@@ -98,16 +98,16 @@ contract shown under "Contracts" below.
 One crate per registry node that has Rust. The map is `mzizi-rs/crate-for-node.json`, and
 `pnpm rust:generate` refuses a node with Rust in it that no crate claims.
 
-| Node directory      | Crate             | Umbrella                           | What it holds                                                                                                                                                                                  |
-| ------------------- | ----------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n1-tokens`         | `mzizi-tokens`    | `mzizi-roots` (always on)          | the 21-family palette and scales as Rust consts, generated from `lib/tokens/palette.source.ts`                                                                                                 |
-| `n2-primitives`     | `mzizi-ui`        | `mzizi-roots` (`ui`)               | alert, avatar, badge, button, card, chart, input, label, progress, safe-area frame, separator, skeleton, status badge                                                                          |
-| `n3-brand`          | `mzizi-brand`     | `mzizi-roots` (`brand`)            | alert banner, avatar stack, cover header, empty state, escalation card, gauge card, hero stat, meta tile, stats row, success screen, suitability card, user card (all `mzizi-*`)               |
-| `n7-shell`          | `mzizi-shell`     | `mzizi-roots` (`shell`)            | bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app runtime, notification center, persistent player, route guard, theme provider, toast provider, update prompt |
-| `n8-assurance`      | `mzizi-assurance` | `mzizi-roots-server` (`assurance`) | probes, telemetry, the OTLP exporter, a11y and RTL conformity checks, alert and incident engines                                                                                               |
-| `n9-fundi`          | `mzizi-fundi`     | `mzizi-roots-server` (`fundi`)     | the Fundi reporter and learning loop (client side)                                                                                                                                             |
-| `n10-documentation` | `mzizi-docs`      | `mzizi-roots-server` (`docs`)      | the docs API and routing, AI context, the changelog and docs renderers                                                                                                                         |
-| `n11-discovery`     | `mzizi-discovery` | `mzizi-roots-server` (`discovery`) | page metadata and Schema.org JSON-LD                                                                                                                                                           |
+| Node directory      | Crate             | Umbrella                           | What it holds                                                                                                                                                                                              |
+| ------------------- | ----------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `n1-tokens`         | `mzizi-tokens`    | `mzizi-roots` (always on)          | the 21-family palette and scales as Rust consts, generated from `lib/tokens/palette.source.ts`                                                                                                             |
+| `n2-primitives`     | `mzizi-ui`        | `mzizi-roots` (`ui`)               | alert, avatar, badge, button, card, chart, device code, input, label, markdown renderer, Mzizi's icons, progress, safe-area frame, separator, skeleton, status badge                                       |
+| `n3-brand`          | `mzizi-brand`     | `mzizi-roots` (`brand`)            | alert banner, avatar stack, cover header, empty state, escalation card, gauge card, hero stat, meta tile, stats row, success screen, suitability card, user card (all `mzizi-*`)                           |
+| `n7-shell`          | `mzizi-shell`     | `mzizi-roots` (`shell`)            | bottom nav, command palette, connectivity bar, deep-link handler, docs shell, footer, mini-app runtime, notification center, persistent player, route guard, theme provider, toast provider, update prompt |
+| `n8-assurance`      | `mzizi-assurance` | `mzizi-roots-server` (`assurance`) | probes, telemetry, the OTLP exporter, a11y and RTL conformity checks, alert and incident engines                                                                                                           |
+| `n9-fundi`          | `mzizi-fundi`     | `mzizi-roots-server` (`fundi`)     | the Fundi reporter and learning loop (client side)                                                                                                                                                         |
+| `n10-documentation` | `mzizi-docs`      | `mzizi-roots-server` (`docs`)      | the docs API and routing, AI context, the changelog and docs renderers                                                                                                                                     |
+| `n11-discovery`     | `mzizi-discovery` | `mzizi-roots-server` (`discovery`) | page metadata and Schema.org JSON-LD                                                                                                                                                                       |
 
 N5 resilience has a crate since 0.7.0: `mzizi-resilience` (circuit breaker, retry backoff,
 bulkhead, rate limiter, fallback chain and deadline, each a sans-IO state machine with a
@@ -167,7 +167,7 @@ What a Roots UI component looks like:
   one bit it branches on, usually `prefers_reduced_motion: bool`. Logging is the host's.
 - **Icons are slots:** an `Element` the host renders, where the `.tsx` takes an icon component from
   `@/lib/icons` (Mzizi's own set, under the names Lucide uses). The same glyphs in Rust are
-  `mzizi_roots::components::site_icon`, in the crates release after 0.12.0.
+  `mzizi_roots::components::site_icon`, in the crates from 0.13.0.
 - **Each file is self-contained.** No helpers shared between components.
 
 ## The two frontend paths
@@ -661,7 +661,7 @@ they are stale.
 ### Step 1 — Decide the node
 
 The architecture is the **Mzizi DNA double helix**: eight nodes (N1–N8) on the engineering
-backbone, four rungs (N9–N12) that bridge both backbones, and six strands. The N-numbers are
+backbone, five rungs (N9–N13) that bridge both backbones, and six strands. The N-numbers are
 **labels, not a sequence**.
 
 The node decides the **directory**, the directory decides the **crate** that compiles the Rust
@@ -682,8 +682,9 @@ and choosing where the file goes are the same decision.
 | N10 documentation | `n10-documentation/` | `mzizi-docs`      | Docs, AI instructions, docs infrastructure (a rung)                         |
 | N11 discovery     | `n11-discovery/`     | `mzizi-discovery` | SEO / AIO surfaces: if the machine can't see it, it doesn't exist (a rung)  |
 | N12 skills        | none in the registry | none              | Agent skills (a rung), authored in `mzizi-dev/agent-tools/mzizi-skills/`    |
+| N13 identity      | `n13-identity/`      | none yet          | A person's Profile and Settings, and the rules behind them (a rung)         |
 
-A node with no crate yet (N4, N5, N6) takes a `.tsx` today. Adding its first `.rs` means adding
+A node with no crate yet (N4, N5, N6, N13) takes a `.tsx` today. Adding its first `.rs` means adding
 its crate and its `crate-for-node.json` entry in the same pull request; `pnpm rust:generate`
 refuses Rust that no crate claims.
 

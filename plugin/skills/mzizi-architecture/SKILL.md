@@ -1,6 +1,6 @@
 ---
 name: mzizi-architecture
-description: "Use this skill before you start a new Mzizi app, site, console or page, before you add a page to one, and whenever you decide where code, data or a component belongs. Design architecture is the DNA helix (8 nodes, 4 rungs, 6 strands), read live from api.mzizi.dev/v1/architecture or mzizi_execute get_architecture, with what each placement obliges. App architecture puts the shell first: every app or page mounts exactly one shell before anything else (AppShell for a signed-in app, the Dashboard Standard; DiscoverShell for a public browse site, the Discover Standard), then the page patterns, the five application layers, and the rule that a missing component goes upstream. System architecture covers Rust first, Astro as the default UI, Cloudflare Workers, the four API gateways, files as the registry's data layer at a pinned commit, one service per domain database, and what is decided versus built. Use it when an app lacks a shell, a page invents its own chrome, or someone asks how the pieces fit."
+description: "Use this skill before you start a new Mzizi app, site, console or page, before you add a page to one, and whenever you decide where code, data or a component belongs. Design architecture is the DNA helix (8 nodes, 5 rungs, 6 strands), read live from api.mzizi.dev/v1/architecture or mzizi_execute get_architecture, with what each placement obliges. App architecture puts the shell first: every app or page mounts exactly one shell before anything else (AppShell for a signed-in app, the Dashboard Standard; DiscoverShell for a public browse site, the Discover Standard), then the page patterns, the five application layers, and the rule that a missing component goes upstream. System architecture covers Rust first, Astro as the default UI, Cloudflare Workers, the four API gateways, files as the registry's data layer at a pinned commit, one service per domain database, and what is decided versus built. Use it when an app lacks a shell, a page invents its own chrome, or someone asks how the pieces fit."
 ---
 
 # Mzizi architecture: design, app and system
@@ -19,8 +19,8 @@ pattern that you need, or has one that is wrong, change it in `mzizi-dev/mzizi-r
 contract in `contracts/` and its build in `@bundu/ui`. Keep a local copy only while that pull
 request is open, marked `TODO(mzizi): <PR URL>`. Never fork the shell or restyle it locally.
 
-This skill describes registry `main` at v4.18.0 (`0d17818`, 2026-11-01), the Roots crates at
-0.7.0 and `@bundu/ui` 0.7.0. Counts move, so read the live sources below rather than this text.
+This skill describes registry `main` at v4.62.0 (`4145e8e`, 2026-12-24), the Roots crates at
+0.19.0 and `@bundu/ui` 0.23.0. Counts move, so read the live sources below rather than this text.
 
 ## Design architecture: the DNA helix
 
@@ -47,9 +47,10 @@ node number is uncapped, so never assume a range.
 | N7   | Shell            | the app chrome: header, footer, navigation, theme, mounted once | shipped        |
 | N8   | Assurance        | observability, health monitoring, SLO tracking                  | core-guarantee |
 
-**Four rungs.** These bridge both backbones: N9 Fundi (self-healing: it consumes N8 signals and
+**Five rungs.** These bridge both backbones: N9 Fundi (self-healing: it consumes N8 signals and
 files structured issues for people, and never auto-merges), N10 Documentation, N11 Discovery
-(SEO and AIO, preview images, structured data, agent-readiness) and N12 Skills (this bundle).
+(SEO and AIO, preview images, structured data, agent-readiness), N12 Skills (this bundle) and N13
+Identity (a person's own pages, Profile and Settings, and the rules behind them; registry 4.57.0).
 
 **Six strands.** Four belong to the engineering backbone: `core-guarantee` (travels unchanged
 and cannot be turned off), `shipped` (in the box, but free to evolve), `swappable` (the only fork
@@ -68,6 +69,10 @@ What a placement obliges, from the nodes' own implementation rules:
   implements auth logic. It is responsive from 320px up.
 - **N4, N5 and N8 are core guarantees.** You cannot configure accessibility, safety,
   resilience or observability away.
+- **N13 belongs to the person.** Profile and Settings are the same pages in every app. An app changes
+  its colour, its mark and its own tab, and nothing else. A child's profile is never public. No
+  sign-in secret, token or person's data is stored in a component: the app passes values in and gets
+  a callback back.
 
 Do not confuse the helix with the five application layers below. They are two models with two
 numberings, so never quote a count from one while describing the other.
@@ -162,15 +167,59 @@ A component imports from the layer below, never sideways or upward.
   have `.tsx` siblings that implement the same contract:
   `npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-shell`. Always give the full URL. A bare
   name installs shadcn's own component and reports success.
+- **A Bundu product in React** (News, Weather, Events, Bundu Family) mounts
+  `mzizi-dashboard-layout` as its one shell. See "Every product looks the same around its content".
 - **Rust.** `mzizi-shell` (in `mzizi-roots`) carries N7 parts such as the bottom nav, footer,
   command palette, connectivity bar, theme provider, route guard and deep links. **It has no
   AppShell or DiscoverShell.** Both contracts have `rs: null`. A Rust or Astro-with-Roots app
   takes the shell from `@bundu/ui` and renders Roots components inside it. Do not write a Rust
   shell in an app. See the gaps below.
 
+### 6. Every product looks the same around its content (registry 4.56.0, React)
+
+Every Bundu product has the same header, the same floating menu on a phone and the same sidebar
+(mzizi-registry#866). `mzizi-dashboard-layout` puts the three together. These are React builds, so in
+Astro keep `AppShell` or `DiscoverShell` until the registry lists an Astro build.
+
+- **`mzizi-header`:** the mineral strip, the sidebar button, the mark and name, the sections, and an
+  icon group that never changes order: search, the product's own action, profile. Pass
+  `icons={{ search, action, profile }}`; `pillActions` is deprecated. Pass your own `navItems` too,
+  because the header has no links of its own.
+- **`mzizi-bottom-nav`:** floats over the page on a phone, with up to five items. `inFlow` stands it
+  below the page for a screen that fills the window, such as a chat. `BOTTOM_NAV_CLEARANCE` keeps the
+  last row clear of it. The Rust build in `mzizi-shell` floats too.
+- **`mzizi-sidebar`:** always there, opened from the header. On a phone it slides over the page.
+- **The mark follows `brand`:** `nyuchi`, `mukoko`, `kweli`, `bundu` or `bundu-family`. Never redraw it.
+- **A long page** (a guide, privacy, a form) takes `mzizi-reading-page`, or `MziziPageBody` inside a shell.
+- **A television** takes `mzizi-tv-nav` for the menu, `mzizi-tv-settings` for Settings and
+  `use-remote-navigation` for the arrow keys.
+
+### 7. Profile and Settings come from N13, never from the app
+
+Do not build a profile or settings page. Install the module and pass it values:
+
+| Component                   | What it is                                                                                                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mzizi-identity`            | the rules as plain functions: the shared name, who can see a profile, a child's privacy, saving one choice                                     |
+| `mzizi-profile-card`        | the top of both pages: photo, name, and the button between Profile and Settings. Pass `signIn` when nobody is signed in                        |
+| `mzizi-profile-tabs`        | the tab bar: You, Interests, Activities and the app's own tab, or General, Notifications, Privacy and Security                                 |
+| `mzizi-profile-parts`       | what goes inside: `ThemeChoice`, `DeviceList`, `OrganizationList`, `InterestPicker`, `ActivityPicker`, `AddressForm`, `AppList`, `WelcomeStep` |
+| `mzizi-profile-page-layout` | the page around them, inside `mzizi-dashboard-layout`; pass `card`                                                                             |
+| `mzizi-tv-settings`         | Settings on a television, holding the same parts                                                                                               |
+
+- **Load the stylesheet.** These parts, `mzizi-tv-nav` and `mzizi-reading-page` carry no class. Load
+  `mzizi-profile.css`, `mzizi-tv-settings.css`, `mzizi-tv-nav.css` or `mzizi-reading-page.css` once,
+  from the registry's `styles/pattern/`. Without it they are plain. Each sheet opens with the tokens
+  it reads.
+- **Interests and Activities are tabs**, never a pop-up, and work the same in every app.
+- **A change saves by itself** and says when it is saving, saved or not saved. A callback may return a
+  promise, and the part waits for it.
+- `mzizi-profile-settings` is deprecated: it holds sample data.
+- There is no Rust build yet.
+
 ### Gaps: report them upstream, do not paper over them
 
-These were found in the registry at v4.18.0 and are tracked in mzizi-registry#589:
+These were found in the registry at v4.18.0, still hold at v4.62.0, and are tracked in mzizi-registry#589:
 
 - AppShell and DiscoverShell have no Rust build (`rs: null`), and `mzizi-shell` documents that
   `mzizi-header` and `mzizi-sidebar` wait on N2 ports.
@@ -219,6 +268,7 @@ applies.
 - [ ] Helix placement decided, and its node's rules read live.
 - [ ] Shell chosen from the surface table, its contract read, and `@bundu/ui` installed.
 - [ ] One layout mounts the shell, and every page uses it (the check in step 3 prints nothing).
+- [ ] Profile and Settings are the N13 module, not pages of the app's own.
 - [ ] Pages built from the Standard's patterns, with no hand-rolled header, nav or footer.
 - [ ] Tokens and brand overlay from `mzizi-design`. No local colour, radius, spacing or type. Nothing under the spacing layers' default floors (or below their dense floors): the layer tokens (`--space-control-*`, `--space-label-gap`, `--space-card-*`, `--space-chip-x`, `--space-pill-*`, `--space-container-*`, `--space-page-x`, `--space-section`), 1.5 leading, hit regions of 45px on touch and 24px on a desktop, buttons at 42px on touch with 49px kept for a hero button or call to action, page margins of 17, 28, 35 and 42; `mz floor` passes.
 - [ ] Icons from Mzizi's own set (`@/lib/icons`, or `site-icon` in Astro), not from Lucide.
