@@ -2,21 +2,22 @@
 
 All notable changes to the Mzizi registry (`mzizi-dev/mzizi-registry`: the components, the design tokens, the doctrine, the Mzizi Roots crates and the `/api/v1` handlers that api.mzizi.dev serves) are documented here.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the code version follows [Semantic Versioning](https://semver.org/). Under `## [Unreleased]`
-### Changed — the phone menu is laid out like a phone tab bar
-
-- Every place takes an equal slot, from two to five; the current place fills its slot in the muted colour, edge to edge.
-- The bar is 62px tall with a 5px inset, its icons 24px and names 12px; neither the inset nor the screen's edge grows with text.
-- With larger text, the other places show only their icon and the current place keeps its name; each name stays in its link for a screen reader.
-- The room kept clear under a page (`BOTTOM_NAV_CLEARANCE`, the app shell and the reading page) follows the lower bar: 5.75rem plus the safe area.
-- The component's notes, contract and registry entry describe the new layout; the `data-crowded` mode is gone.
-, each change is a `### <Kind> — <what changed> (<merge date>, #<PR>)` subsection, newest first, where Kind is Added, Changed, Deprecated, Removed, Fixed or Security. Breaking changes are marked **Breaking**. A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`. The machine-readable release record that `/api/v1/changelog` serves is `content/changelog/releases.json`; this file is the human narrative.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the code version follows [Semantic Versioning](https://semver.org/). Under `## [Unreleased]`, each change is a `### <Kind> — <what changed> (<merge date>, #<PR>)` subsection, newest first, where Kind is Added, Changed, Deprecated, Removed, Fixed or Security. Breaking changes are marked **Breaking**. A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`. The machine-readable release record that `/api/v1/changelog` serves is `content/changelog/releases.json`; this file is the human narrative.
 
 **The rule (owner, 2026-09-30):** every pull request that changes behaviour, shipped content, an API response, a published package or crate, a default, a dependency or a documented fact adds its entry here, under `## [Unreleased]`, in the same pull request. The `changelog / entry required` check fails a pull request that doesn't. Pull requests that touch only `.github/`, lockfiles or lint config pass without one, and pure CI, lint or typo pull requests can carry the `no-changelog` label instead.
 
 From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](https://github.com/nyuchi/.github/issues/80)): staging merges are patches, a release to `main` is the next minor above the highest tag, and a major is only released by hand. Versions released before then are not renumbered.
 
 ## [Unreleased]
+
+### Changed — the phone menu is laid out like a phone tab bar (unreleased, #887)
+
+Refs #866. The owner's picture of a phone tab bar (2026-12-25) is now Mzizi's phone menu.
+
+- **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** every place takes an equal slot, from two to five; the current place fills its slot in the muted colour. The bar is 62px tall with a 5px inset, 18px from the screen's sides and 16px above the bottom; icons are 24px and names 12px medium. Neither the inset nor the screen's edge grows with text.
+- **Larger text:** once the bar is under 16.5rem, the other places show only their icon (at most 32px) and the current place keeps its name; every name stays in its link for a screen reader. The `data-crowded` mode is gone.
+- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 5.75rem plus the safe area clear under a page, for the lower bar.
+- **Docs:** the component's notes, contract and registry entry describe the new layout.
 
 ### Fixed — page text no longer shows at the phone menu's top, and names never touch or run past it (unreleased, #886)
 
