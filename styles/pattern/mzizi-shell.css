@@ -343,6 +343,7 @@
   &[aria-current="page"] {
     background-color: color-mix(in oklab, var(--shell-accent) 10%, transparent);
     color: var(--shell-accent);
+    & > [data-slot="bottom-nav-label"] { color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); } /* 4.5:1 on the tint in every brand */
   }
   & > svg { width: 1.3125rem; height: 1.3125rem; }
 }
@@ -399,11 +400,11 @@
     border-radius: 14px;
     &[aria-current="page"] {
       background-color: color-mix(in oklab, var(--shell-accent) 10%, transparent);
-      color: var(--shell-accent);
+      color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground)); /* 4.5:1 on the tint in every brand */
     }
     /* The tint tells the current place, so the line beside it goes. */
     &[aria-current="page"]::before { display: none; }
-    &[aria-current="page"] > svg { color: inherit; }
+    &[aria-current="page"] > svg { color: var(--shell-accent); }
   }
   /* The drawer covers the page's strip, so it carries one at the same edge. */
   & [data-slot="app-sidebar"]::before {

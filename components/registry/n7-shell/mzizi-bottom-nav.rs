@@ -79,6 +79,14 @@ const NAV_ITEM: &str = "relative flex min-h-[49px] flex-col items-center \
      justify-center gap-[3px] px-[var(--space-pill-gap-dense,3px)] py-1 text-[0.75rem] leading-[1.0625rem] font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+/// An item's name.
+const NAME: &str = "max-w-full truncate";
+
+/// The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in
+/// every brand.
+const CURRENT_NAME: &str = "max-w-full truncate \
+     text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]";
+
 /// Where the menu sits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum BottomNavVariant {
@@ -239,7 +247,7 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
                                     {glyph(path, icon_class)}
                                 }
                                 if props.show_labels {
-                                    span { class: "max-w-full truncate", "{item.label}" }
+                                    span { class: if active { CURRENT_NAME } else { NAME }, "{item.label}" }
                                 }
                             }
                         }

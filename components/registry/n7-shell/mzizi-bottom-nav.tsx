@@ -84,6 +84,9 @@ export const BOTTOM_NAV_CLEARANCE = "max-md:pb-[calc(6.5625rem+env(safe-area-ins
 
 const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+/** The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in every brand. */
+const CURRENT_NAME =
+  "text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]"
 const VARIANT = {
   docked:
     "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
@@ -183,7 +186,9 @@ export function MziziBottomNav({
           />
         )}
         <Icon className={cn("size-[21px]", active ? "stroke-[2.2]" : "stroke-[1.8]")} />
-        {showLabels && <span className="max-w-full truncate">{item.label}</span>}
+        {showLabels && (
+          <span className={cn("max-w-full truncate", active && CURRENT_NAME)}>{item.label}</span>
+        )}
       </a>
     )
   }

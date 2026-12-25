@@ -17,6 +17,7 @@ Refs #866. The owner's decision, for the phone menu only: "12px, then release". 
 - **`mzizi-bottom-nav` (React, Rust and Astro):** the names are 12px, in `rem`, so they still grow with a person's own text size. They were 14px. Icons keep their size.
 - Five items now have equal shares from 360px wide. At 14px that needed 412px.
 - **`CAPTION_EXCEPTIONS`** in `lib/tokens/roles.source.ts` names the exception. Tests hold it to this one component, and now read the pattern stylesheets too.
+- **Contrast:** the current item's name was 3.4:1 to 4.2:1 on its tint in the default, terracotta and copper brands. It now mixes in some of the text colour, at least 4.5:1 in every brand. The icon keeps the brand's colour. The Astro sidebar's current row (`mzizi-shell.css`) has the same fix.
 - **Contract `app/bottom-nav`** 1.2.0.
 
 ### Fixed — the Rust phone menu draws its icons (2026-12-25, #882)

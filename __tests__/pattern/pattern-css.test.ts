@@ -252,6 +252,11 @@ describe("mzizi-shell.css draws the Astro header, phone menu and sidebar", () =>
     }
   })
 
+  test("the current place's words mix in the text colour, in the menu and the sidebar", () => {
+    const mixed = "color: color-mix(in oklab, var(--shell-accent) 70%, var(--foreground));"
+    expect(css.split(mixed)).toHaveLength(3)
+  })
+
   test("the phone menu gives every place an equal share, at every width", () => {
     const items = [...css.matchAll(/\[data-slot="bottom-nav-item"\] \{([^}]*)/g)].map((m) => m[1]!)
     expect(items[0]).toContain("flex: 1 1 0;")

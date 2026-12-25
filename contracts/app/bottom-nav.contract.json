@@ -149,11 +149,12 @@
       "--background",
       "--border",
       "--card",
+      "--foreground",
       "--muted-foreground",
       "--primary",
       "--ring"
     ],
-    "brandOverlay": "The current place takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Nothing else changes.",
+    "brandOverlay": "The current place takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Its name takes a little of `--foreground`, for 4.5:1 on the tint. Nothing else changes.",
     "statusColours": []
   },
   "noJs": {
