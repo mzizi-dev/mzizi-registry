@@ -25,9 +25,10 @@ import { Plus } from "@/lib/icons"
      through or past the bar.
 
    Every item takes an equal share of the bar, whether there are two or
-   five, and the padding is the same all round it. A name that needs more
-   than its share takes it from the others, so none is cut short. Beside a
-   `middle`, the items keep to their own width.
+   five, and the bar's padding is the same on every side. Five names do not
+   fit five equal shares on a phone under 390px: there each item is as wide
+   as its name, with the room left over shared equally. Beside a `middle`,
+   the items keep to their own width.
 
    The current item carries aria-current="page", so it is never told by
    colour alone. Every item keeps its label for assistive technology
@@ -109,7 +110,7 @@ export function MziziBottomNav({
   const pathname = usePathname()
   const floating = variant === "floating"
   const hasMiddle = floating && middle != null
-  // Five names side by side on a small phone: the room goes to the words.
+  // Five names on a small phone: shares follow the words, so that none is cut short.
   const crowded = items.length > 4
 
   function isActive(item: BottomNavItem): boolean {
@@ -158,7 +159,9 @@ export function MziziBottomNav({
             ? "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3"
             : cn(
                 "flex-1 px-[var(--space-pill-gap-dense,3px)]",
-                crowded && "max-[389.98px]:px-[0px]"
+                // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
+                "max-[389.98px]:min-w-0 max-[389.98px]:px-0",
+                crowded && "max-[389.98px]:flex-auto"
               ),
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           floating && active && "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10",

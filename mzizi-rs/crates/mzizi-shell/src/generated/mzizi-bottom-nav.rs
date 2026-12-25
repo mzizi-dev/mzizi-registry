@@ -55,12 +55,12 @@ const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0
      h-[70px] max-w-md items-stretch rounded-full border bg-card \
      p-[var(--space-control-gap-dense,7px)] shadow-lg";
 
-/// Each item's width: an equal share of the bar, whether there are two or five. A name that needs
-/// more than its share takes it from the others.
-const SHARED: &str = "[&>a]:flex-1";
+/// Each item's width: an equal share of the bar, whether there are two or five.
+// spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
+const SHARED: &str = "[&>a]:flex-1 max-[389.98px]:[&>a]:min-w-0 max-[389.98px]:[&>a]:px-0";
 
-/// Five names on a small phone: the room goes to the words.
-const CROWDED: &str = "[&>a]:flex-1 max-[389.98px]:[&>a]:px-[0px]";
+/// Five names on a small phone: shares follow the words, so that none is cut short.
+const CROWDED: &str = "max-[389.98px]:[&>a]:flex-auto";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
@@ -149,11 +149,11 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
     let floating = props.variant == BottomNavVariant::Floating;
     let surface = if floating { FLOATING } else { DOCKED };
     let widths = if floating && props.middle.is_some() {
-        BESIDE_MIDDLE
+        BESIDE_MIDDLE.to_owned()
     } else if props.items.len() > 4 {
-        CROWDED
+        format!("{SHARED} {CROWDED}")
     } else {
-        SHARED
+        SHARED.to_owned()
     };
     let fab = if floating {
         FAB.to_owned()
@@ -264,7 +264,7 @@ mod tests {
     #[test]
     fn items_share_the_bar_unless_the_page_has_its_own_controls_in_it() {
         assert!(SHARED.contains("[&>a]:flex-1"));
-        assert!(CROWDED.contains("[&>a]:flex-1"));
+        assert!(CROWDED.starts_with("max-[389.98px]:"));
         assert!(!BESIDE_MIDDLE.contains("flex-1"));
         assert!(!NAV_ITEM.contains("min-w-"));
     }

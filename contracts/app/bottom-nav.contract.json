@@ -75,7 +75,7 @@
       }
     },
     "crowded": {
-      "description": "Five places, each with a fifth of the bar.",
+      "description": "Five places, the most the bar holds.",
       "props": {
         "label": "Menu",
         "hideFrom": "md",
@@ -162,8 +162,8 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Every place takes an equal share of the bar, from two to five. A name that needs more takes it from the rest.",
-    "Five names of up to nine letters fit at 320px."
+    "Every place takes an equal share of the bar, from two to five. Under 390px, five places share it by the length of their names.",
+    "Five names of about seven letters fit at 320px. Longer names end in an ellipsis."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [

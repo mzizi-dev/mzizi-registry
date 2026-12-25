@@ -14,7 +14,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Refs #866. The owner found the padding too tight in the Mukoko admin, where the tint of the current item touched its name.
 
-- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. A name that needs more than its share takes it from the others.
+- **`mzizi-bottom-nav` (React, Rust and Astro):** every item takes an equal share of the bar, from two items to five. An item's width followed the length of its name before. The space round the items is the same 7px on every side, and the tint fills the item's whole share. On a phone under 390px, five names do not fit five equal shares: there each item is as wide as its name, and the room left over is shared equally.
 - Icons and labels keep their size. Beside a `middle`, the items keep to their own width as before.
 - **Contract `app/bottom-nav`** 1.1.1.
 
