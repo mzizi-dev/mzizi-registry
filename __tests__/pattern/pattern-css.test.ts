@@ -256,10 +256,10 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
   test("the update prompt's buttons are 48px in the card and 45px in the badge, and it stands clear of the phone menu", () => {
     expect(css).toMatch(/\[data-slot="update-prompt-update"\],\n\[data-slot="update-prompt-later"\] \{\s+min-height: 3rem;/)
     expect(css).toMatch(/\[data-slot="update-prompt-actions"\] > button \{\s+flex: none;\s+min-height: 2\.8125rem;/)
-    // The menu's top edge: 21px off the bottom and 70px tall.
+    // The menu's top edge: 16px off the bottom and 62px tall.
     const above = [...css.matchAll(/body:has\([^{]*mzizi-update-prompt[^{]*\{\s+bottom: calc\(([\d.]+)rem/g)].map((m) => Number(m[1]) * 16)
     expect(above).toHaveLength(3)
-    for (const bottom of above) expect(bottom).toBeGreaterThan(21 + 70)
+    for (const bottom of above) expect(bottom).toBeGreaterThan(16 + 62)
   })
 
   test("the current place's words mix in the text colour, in the menu and the sidebar", () => {
