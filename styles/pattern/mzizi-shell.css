@@ -316,6 +316,7 @@
   max-width: 28rem;
   height: 4.375rem;
   margin-inline: auto;
+  gap: var(--space-pill-gap-dense, 3px); /* mzizi-spacing-exempt: the least room between two names, so they never touch */
   padding: var(--space-control-gap-dense, 0.4375rem);
   border: 1px solid var(--border);
   border-radius: 9999px;
@@ -355,14 +356,16 @@
   [data-crowded] > [data-slot="bottom-nav-item"] { flex: 1 1 auto; }
 }
 
-/* The page fades out behind the bar, so a row never shows through or past it. */
+/* The page fades out behind the bar, so a row never shows through or past it.
+   It is solid up to the bar's top (1.3125rem below it, 4.375rem tall), beside its round
+   ends too, and fades out over the 1.3125rem above. */
 [data-slot="bottom-nav-fade"] {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   z-index: 24;
   height: calc(env(safe-area-inset-bottom, 0px) + 7rem);
-  background-image: linear-gradient(to top, var(--background) 65%, transparent);
+  background-image: linear-gradient(to top, var(--background) calc(env(safe-area-inset-bottom, 0px) + 5.6875rem), transparent);
   pointer-events: none;
 }
 

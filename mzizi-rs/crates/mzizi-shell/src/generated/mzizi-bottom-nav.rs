@@ -68,8 +68,9 @@ const FLOATING: &str = "inset-x-[17px] bottom-[calc(env(safe-area-inset-bottom,0
      p-[var(--space-control-gap-dense,7px)] shadow-lg";
 
 /// Each item's width: an equal share of the bar, whether there are two or five.
+// spacing-floor: exception the least room between two names, so they never touch.
 // spacing-floor: exception a small phone: the name is centred in its share, which is the room round it.
-const SHARED: &str = "[&>a]:flex-1 max-[359.98px]:[&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
+const SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 max-[359.98px]:[&>a]:min-w-0 max-[359.98px]:[&>a]:px-0";
 
 /// Five names on a small phone: shares follow the words, so that none is cut short.
 const CROWDED: &str = "max-[359.98px]:[&>a]:flex-auto";
@@ -77,10 +78,12 @@ const CROWDED: &str = "max-[359.98px]:[&>a]:flex-auto";
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
 
-/// Behind the floating bar the page fades out, so rows never show through or past it.
+/// Behind the floating bar the page fades out, so rows never show through or past it: solid up to
+/// the bar's top (1.3125rem below it, 70px tall), beside its round ends too, then fading out.
 const FADE: &str = "pointer-events-none fixed inset-x-0 bottom-0 z-40 \
-     h-[calc(env(safe-area-inset-bottom,0px)+7rem)] bg-linear-to-t from-background from-65% \
-     to-transparent md:hidden";
+     h-[calc(env(safe-area-inset-bottom,0px)+7rem)] \
+     bg-[linear-gradient(to_top,var(--background)_calc(env(safe-area-inset-bottom,0px)+5.6875rem),transparent)] \
+     md:hidden";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
