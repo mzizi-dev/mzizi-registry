@@ -10,11 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Fixed — the phone menu's round button shows that it is the current page, in React (unreleased, #892)
+## [4.66.0] - 2026-12-26
+
+Releases the changes merged since 4.65.0 as the next minor (nyuchi/.github#80). The Astro phone menu takes each item's own current, so a page built once as a shell can use it. In React, the menu's round button shows that it is the current page. No app changes its code. The Mzizi Roots crates stay at 0.20.0.
+
+### Fixed — the phone menu's round button shows that it is the current page, in React (2026-12-26, #892)
 
 Refs #866. `mzizi-bottom-nav` in React lost the muted disc on a current fifth place, so only the icon's colour told it apart. It now fills like the current place in the pill. The Astro and Rust builds already did.
 
-### Added — the Astro phone menu takes each item's own current (unreleased, #889)
+### Added — the Astro phone menu takes each item's own current (2026-12-26, #889)
 
 Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
 
