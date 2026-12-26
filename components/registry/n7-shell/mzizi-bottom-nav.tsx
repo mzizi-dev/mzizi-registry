@@ -203,7 +203,9 @@ export function MziziBottomNav({
           "text-[0.75rem] leading-4 font-medium transition-colors",
           hasMiddle && "min-w-[45px] px-1.5 min-[390px]:min-w-[56px] min-[390px]:px-3",
           share && ["min-w-0 flex-auto before:content-['']", share],
-          !floating && "min-w-0 flex-1",
+          // spacing-floor: exception the room round a name inside its slot, less on smaller phones.
+          !floating &&
+            "min-w-fit flex-1 px-[min(0.375rem,6px)] max-[389.98px]:px-[min(0.3125rem,5px)] max-[359.98px]:px-[min(0.25rem,4px)]",
           floating ? "rounded-full" : "rounded-[var(--radius-md,12px)]",
           // Before the current place's own colours, which replace the round button's.
           aside && ASIDE,
@@ -227,7 +229,8 @@ export function MziziBottomNav({
           // spacing-floor: exception an icon over its own name, and the room round a name in its share.
           <span
             className={cn(
-              "mx-[min(0.4375rem,7px)] mt-[3px] w-max max-w-full truncate",
+              "mt-[3px] w-max max-w-full truncate",
+              share && "mx-[min(0.4375rem,7px)]",
               active && CURRENT_NAME,
               aside && "sr-only"
             )}

@@ -75,7 +75,8 @@ const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch r
 
 /// Each item's share of the pill: it starts as wide as one (the `::before`, from [`share`]) and all
 /// give way together when a long name needs a little more, so none runs past the pill.
-const SHARED: &str = "[&>a]:min-w-0 [&>a]:flex-auto [&>a]:before:content-['']";
+// spacing-floor: exception the room round a name in its share.
+const SHARED: &str = "[&>a>span:last-child]:mx-[min(0.4375rem,7px)] [&>a]:min-w-0 [&>a]:flex-auto [&>a]:before:content-['']";
 
 /// The width each of `places` items starts at: its equal share of the pill.
 #[must_use]
@@ -121,13 +122,13 @@ const NAV_ITEM: &str = "relative flex min-h-[min(3.5rem,56px)] flex-col items-ce
      justify-center py-[3px] max-[359.98px]:min-h-[min(3.0625rem,49px)] text-[0.75rem] leading-4 font-medium transition-colors \
      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-/// An item's name, with 7px of room on each side of it in its share.
+/// An item's name. In a share of the pill it has 7px of room on each side, from [`SHARED`].
 // spacing-floor: exception an icon over its own name, and the room round a name in its share.
-const NAME: &str = "mx-[min(0.4375rem,7px)] mt-[3px] w-max max-w-full truncate";
+const NAME: &str = "mt-[3px] w-max max-w-full truncate";
 
 /// The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in
 /// every brand.
-const CURRENT_NAME: &str = "mx-[min(0.4375rem,7px)] mt-[3px] w-max max-w-full truncate \
+const CURRENT_NAME: &str = "mt-[3px] w-max max-w-full truncate \
      text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]";
 
 /// Where the menu sits.
@@ -145,7 +146,7 @@ pub enum BottomNavVariant {
 #[must_use]
 pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
     let shape = match variant {
-        BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)]",
+        BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)] px-[min(0.375rem,6px)]",
         BottomNavVariant::Floating => "rounded-full",
     };
     // The current place fills its share, edge to edge and top to bottom.

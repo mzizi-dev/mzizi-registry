@@ -15,17 +15,43 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 Refs #866. The owner (2026-12-26), of Bundu Family's header and bar: "the best I have seen so far", and of four example bars: "how everything fits inside the icon really well the icon plus the text inside the icon button", "evenly spaced, depending on the amount of icons".
 
 - **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** up to five places share the pill equally, however many there are. Each is one 56px button (49px under 360px wide) that holds its icon and its name with room round both, and the current place fills its share. A long name, such as "Downloads", takes a little from the others, and no place ever runs past the pill. The bar is 68px tall (62px before).
-- **`aside`:** an item with `aside` stands to the pill's right as the round button. **A fifth item no longer goes there by itself:** an app that wants it outside the pill sets `aside` on it. No app has to change its code.
+- **`aside`:** an item with `aside` stands to the pill's right as the round button. **A fifth item no longer goes there by itself:** it takes its share of the pill. An app that wants it outside sets `aside` on it.
 - **Larger text:** the other places show only their icon, evenly spread and each at least 45px wide, once the pill is under 13rem, or 16.25rem with five places.
 - **`mzizi-header` (React and Astro):** the icons are plain on one capsule, with no circle behind each; only the current one, or the one under a pointer, is filled. The name is 17px on a phone (14px before) and 20px from 420px, and takes a second line before it is cut. The mark is 33px (28px before). The menu button is quieter, and with larger text every part of the header still fits a phone.
 - **A site's own mark:** the Astro header has a `logo` slot, as the React one has a `logo` prop.
 - **A site with no sign-in:** `icons.search`, `icons.action` and `icons.profile` can each be left out, so a public site shows search and its own action alone.
-- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 6.5625rem plus the safe area clear under a page, and the Astro update prompt stands 6.125rem up.
+- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 6.5625rem plus the safe area clear under a page, and the update prompt and the toasts stand 6.125rem plus the safe area up on a phone, in every build, so they don't touch the bar.
+- **Breaking (Rust):** `BottomNavItem` gains `aside`, so end an item in `..BottomNavItem::default()`. React and Astro apps change nothing.
 - **Contracts `app/bottom-nav` 1.3.0 and `app/header` 1.1.0.**
 
-### Added — strikethrough and bare autolinks in `markdown-parse` (unreleased, #898)
+## [4.69.0] - 2026-12-26
+
+Releases the changes merged since 4.68.0 as the next minor (nyuchi/.github#80). The Discover card can be a city's or a place's card, React gets a deck of cards to swipe through, and Markdown reads strikethrough and bare web addresses. Everything already in use draws as before, except that Markdown text with those marks now shows them. The Mzizi Roots crates are not released with it and stay at 0.20.0.
+
+### Added — `card-deck`: a stack of cards to swipe through (2026-12-26, #897)
+
+Refs #866. Mukoko Events had its own deck of cards beside the headings of Home and Discover, and the registry had none. It is now a component, for React.
+
+- **Any cards go in it.** The front one is in reach, the next two show behind it, and it goes round. It never moves by itself.
+- **A finger, a mouse, two buttons or the arrow keys turn it.** On an iPhone a swipe turns it too: Safari reports a finger that passes from one part of a card to the next as if it had let go, and the deck knows the difference. A finger that goes up or down scrolls the page, and a swipe never opens the card.
+- **No styling class.** The look is in `styles/pattern/card-deck.css`, which an app loads once. Without it the cards are a plain column.
+
+### Added — the Discover card is a place card too: a photo with its credit, and facts with an icon (2026-12-26, #894)
+
+Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That place card should be an Mzizi component so it can be reused where needed". Mukoko Events had its own copy of `discover-card` with these parts. They are now in the component, in Astro and React, under contract `discover/discover-card` 1.1.0.
+
+- **`mediaPosition`:** a picture goes across the top or in a 96px square on the right, for every variant. A place's `image` can now fill the top of its card. Unset, each variant draws its picture where it did before.
+- **`credit`:** who took the picture, in a badge inside it. Its links sit above the card's own link.
+- **`facts`:** facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". The card fetches nothing. An empty fact keeps its line's room, so weather that is read after the card shows moves nothing when it arrives.
+- **`as`:** the card is a `<div>` where it isn't in a list, such as in a card deck.
+
+### Added — strikethrough and bare autolinks in `markdown-parse` (2026-12-26, #898)
 
 Matching mzizi-dev/packages-npm#198. `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>` in the Astro, React and Rust builds. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node. **Contract `ui/markdown-renderer` 1.3.0.** Adding a `del` variant is additive; consumers that switch on `t` exhaustively need a `del` branch.
+
+### Fixed — a bare address that ends in a long run of brackets no longer slows `markdown-parse` (2026-12-26, #899)
+
+The trim that keeps `https://en.wikipedia.org/wiki/Foo_(bar)` whole counted every bracket again for each one it took off, so a message with 40,000 closing brackets after an address held the page for over a second. It counts once now, in the TypeScript and Rust builds, with a hostile-input test. What becomes a link is unchanged. Found in the review of mzizi-dev/packages-npm#198, before any `@bundu/ui` carried it.
 
 ## [4.68.0] - 2026-12-26
 
