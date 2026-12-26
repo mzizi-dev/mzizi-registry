@@ -19,8 +19,8 @@ pattern that you need, or has one that is wrong, change it in `mzizi-dev/mzizi-r
 contract in `contracts/` and its build in `@bundu/ui`. Keep a local copy only while that pull
 request is open, marked `TODO(mzizi): <PR URL>`. Never fork the shell or restyle it locally.
 
-This skill describes registry `main` at v4.62.0 (`4145e8e`, 2026-12-24), the Roots crates at
-0.19.0 and `@bundu/ui` 0.23.0. Counts move, so read the live sources below rather than this text.
+This skill describes registry `main` at v4.65.0 (`a4cc8f8`, 2026-12-25), the Roots crates at
+0.20.0 and `@bundu/ui` 1.3.0. Counts move, so read the live sources below rather than this text.
 
 ## Design architecture: the DNA helix
 
@@ -100,7 +100,7 @@ package, `@bundu/ui/contracts/app/*`.
 ### 2. Install it (Astro, the default)
 
 ```bash
-npm install @bundu/ui          # 0.7.0 or later
+npm install @bundu/ui          # 1.3.0 or later: the header, phone menu, Profile and Settings
 ```
 
 Import the tokens and your brand's overlay (colour and mark only) in your global stylesheet, as
@@ -175,19 +175,36 @@ A component imports from the layer below, never sideways or upward.
   takes the shell from `@bundu/ui` and renders Roots components inside it. Do not write a Rust
   shell in an app. See the gaps below.
 
-### 6. Every product looks the same around its content (registry 4.56.0, React)
+### 6. Every product looks the same around its content (React since registry 4.56.0, Astro since 4.63.0)
 
 Every Bundu product has the same header, the same floating menu on a phone and the same sidebar
-(mzizi-registry#866). `mzizi-dashboard-layout` puts the three together. These are React builds, so in
-Astro keep `AppShell` or `DiscoverShell` until the registry lists an Astro build.
+(mzizi-registry#866).
+
+- **In React**, `mzizi-dashboard-layout` puts the three together.
+- **In Astro**, put `Header` from `@bundu/ui/app/Header.astro` in `AppShell`'s `header` slot, where it
+  takes the place of the top bar, and add `@bundu/ui/app/BottomNav.astro`. An `AppShell` with no
+  `header` looks as it did. The two carry no class: `styles/pattern/mzizi-shell.css`, which
+  `globals.css` brings in, draws them.
+
+The parts, by their registry names:
 
 - **`mzizi-header`:** the mineral strip, the sidebar button, the mark and name, the sections, and an
   icon group that never changes order: search, the product's own action, profile. Pass
   `icons={{ search, action, profile }}`; `pillActions` is deprecated. Pass your own `navItems` too,
   because the header has no links of its own.
-- **`mzizi-bottom-nav`:** floats over the page on a phone, with up to five items. `inFlow` stands it
+- **`mzizi-bottom-nav`:** floats over the page on a phone. **Four places at most sit in the pill; a
+  fifth stands to its right as its own round button**, showing its icon only (owner, 2026-12-25;
+  registry 4.65.0). So give it four places, and a fifth only for something apart, such as Profile.
+  Keep each name to nine letters or fewer, so that four fit on the smallest phone. `inFlow` stands it
   below the page for a screen that fills the window, such as a chat. `BOTTOM_NAV_CLEARANCE` keeps the
-  last row clear of it. The Rust build in `mzizi-shell` floats too.
+  last row clear of it.
+- **`mzizi-bottom-nav` in Rust (breaking in the crates' 0.20.0):** `BottomNavItem` has an `icon`, a path
+  such as `icon_path("home")` from `mzizi-roots`. End each item in `..BottomNavItem::default()`.
+- **`app-account-panel` and `app-tab-nav`** (Astro and React, registry 4.63.0): the panel that the header's
+  profile button opens, and the views of one page as links.
+- **`mzizi-update-prompt`:** tells people that a new version is ready, as a card or a small badge. It has an
+  Astro build, `@bundu/ui/app/UpdatePrompt.astro` (`@bundu/ui` 1.3.0); the page opens it with an
+  `update-prompt:show` event.
 - **`mzizi-sidebar`:** always there, opened from the header. On a phone it slides over the page.
 - **The mark follows `brand`:** `nyuchi`, `mukoko`, `kweli`, `bundu` or `bundu-family`. Never redraw it.
 - **A long page** (a guide, privacy, a form) takes `mzizi-reading-page`, or `MziziPageBody` inside a shell.
@@ -215,11 +232,15 @@ Do not build a profile or settings page. Install the module and pass it values:
 - **A change saves by itself** and says when it is saving, saved or not saved. A callback may return a
   promise, and the part waits for it.
 - `mzizi-profile-settings` is deprecated: it holds sample data.
+- **In Astro** (registry 4.63.0, `@bundu/ui` 1.2.0): `ProfilePage`, `ProfileCard`, `ProfileTabs`,
+  `SettingsGroup` and `SettingsRow` from `@bundu/ui/app/`. They need no script: the tabs are links with
+  their own address, and the camera and the pencil lead to a form. Import
+  `@bundu/ui/styles/pattern/mzizi-profile.css` on those pages; `globals.css` does not carry it.
 - There is no Rust build yet.
 
 ### Gaps: report them upstream, do not paper over them
 
-These were found in the registry at v4.18.0, still hold at v4.62.0, and are tracked in mzizi-registry#589:
+These were found in the registry at v4.18.0, still hold at v4.65.0, and are tracked in mzizi-registry#589:
 
 - AppShell and DiscoverShell have no Rust build (`rs: null`), and `mzizi-shell` documents that
   `mzizi-header` and `mzizi-sidebar` wait on N2 ports.
