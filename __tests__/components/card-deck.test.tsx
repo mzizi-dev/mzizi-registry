@@ -154,6 +154,37 @@ describe("CardDeck", () => {
     expect(stack.dataset.dragging).toBeUndefined();
   });
 
+  it("turns on a finger's swipe that starts on a button, once", () => {
+    const { box, front, press } = deck();
+    const finger = { pointerType: "touch" };
+    const next = box.querySelector('[aria-label="Next card"]')!;
+    const slide = (by: number) => {
+      point(next, "pointerdown", 300, finger);
+      point(next, "pointermove", 300 + by, finger);
+      point(next, "pointerup", 300 + by, { ...finger, buttons: 0 });
+    };
+    slide(-80);
+    // The click that a browser may send after it doesn't turn a second card.
+    press("Next card");
+    expect(front()).toBe("Two");
+    slide(80);
+    expect(front()).toBe("One");
+    // A tap that slipped is still a tap.
+    slide(-15);
+    press("Next card");
+    expect(front()).toBe("Two");
+  });
+
+  it("only presses a button with a mouse", () => {
+    const { box, front, stack } = deck();
+    const next = box.querySelector('[aria-label="Next card"]')!;
+    point(next, "pointerdown", 300);
+    point(next, "pointermove", 200);
+    expect(stack.dataset.dragging).toBeUndefined();
+    point(next, "pointerup", 200);
+    expect(front()).toBe("One");
+  });
+
   it("opens the card on a tap", () => {
     const { drag, link, onOpen } = deck();
     drag(0);

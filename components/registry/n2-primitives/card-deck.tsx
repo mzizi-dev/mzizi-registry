@@ -14,6 +14,8 @@ import { ChevronLeft, ChevronRight } from "@/lib/icons"
      turn it. It goes round, and never moves by itself.
    - A finger that goes up or down scrolls the page, as it would anywhere.
    - A swipe never opens the card, and a tap does.
+   - A swipe can start on one of the two buttons, which stand on the picture on
+     a phone. A tap there still turns one card.
    - Every card comes with the page, so the front one is there before any
      script runs. The others can't be reached until it is their turn.
    - The look is in `styles/pattern/card-deck.css`.
@@ -68,7 +70,9 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
   const front = count > 0 ? turned % count : 0
 
   const stack = React.useRef<HTMLDivElement>(null)
-  const drag = React.useRef<{ card: HTMLElement; from: number; by: number; moving: boolean } | null>(null)
+  const drag = React.useRef<{ card: HTMLElement; from: number; by: number; moving: boolean; onButton: boolean } | null>(
+    null,
+  )
   /** The press that ends a drag must not open the card. */
   const skipClick = React.useRef(false)
   /** Someone on the keyboard stays on the front card's link as it changes. */
@@ -89,6 +93,7 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
     onKeyDown?.(event)
     if (!many || event.defaultPrevented) return
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    skipClick.current = false
     event.preventDefault()
     keepFocus.current = !!stack.current?.contains(document.activeElement)
     turn(event.key === "ArrowRight" ? 1 : -1)
@@ -96,9 +101,12 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
 
   function onPointerDown(event: React.PointerEvent) {
     skipClick.current = false
+    const onButton = event.currentTarget !== stack.current
+    // A mouse on a button only presses it.
+    if (onButton && event.pointerType === "mouse") return
     const card = stack.current?.children[front]
     if (many && card instanceof HTMLElement && event.isPrimary && event.button === 0)
-      drag.current = { card, from: event.clientX, by: 0, moving: false }
+      drag.current = { card, from: event.clientX, by: 0, moving: false, onButton }
   }
 
   function onPointerMove(event: React.PointerEvent) {
@@ -112,7 +120,8 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
       if (Math.abs(now.by) < DRAG_FROM) return
       now.moving = true
       el.dataset.dragging = ""
-      el.setPointerCapture(event.pointerId)
+      // A finger that came down on a button stays the button's until it lifts.
+      if (!now.onButton) el.setPointerCapture(event.pointerId)
     }
     now.card.style.transform = `translateX(${now.by}px)`
   }
@@ -124,8 +133,24 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
     if (!now?.moving || !el) return
     delete el.dataset.dragging
     now.card.style.removeProperty("transform")
-    skipClick.current = turns
-    if (turns && Math.abs(now.by) >= TURN_AT) turn(now.by < 0 ? 1 : -1)
+    const far = turns && Math.abs(now.by) >= TURN_AT
+    // A tap on a button that slipped a little is still a tap.
+    skipClick.current = now.onButton ? far : turns
+    if (far) turn(now.by < 0 ? 1 : -1)
+  }
+
+  /** Both the cards and the buttons take a swipe. */
+  const swipe: React.ComponentProps<"div"> = {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: () => endDrag(true),
+    onPointerCancel: () => endDrag(false),
+    onClickCapture: (event) => {
+      if (!skipClick.current) return
+      skipClick.current = false
+      event.preventDefault()
+      event.stopPropagation()
+    },
   }
 
   return (
@@ -134,22 +159,13 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
         ref={stack}
         data-slot="card-deck-stack"
         data-many={many || undefined}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
+        {...swipe}
         // A fast mouse can be off the card before its first move is seen. A finger can't: it belongs to
         // the card it came down on until it lifts.
         onPointerLeave={(event) => {
           if (event.pointerType === "mouse") onPointerMove(event)
         }}
-        onPointerUp={() => endDrag(true)}
-        onPointerCancel={() => endDrag(false)}
         onDragStart={(event) => event.preventDefault()}
-        onClickCapture={(event) => {
-          if (!skipClick.current) return
-          skipClick.current = false
-          event.preventDefault()
-          event.stopPropagation()
-        }}
       >
         {cards.map((card, i) => {
           const depth = (i - front + count) % count
@@ -169,7 +185,7 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
         })}
       </div>
       {many && (
-        <div data-slot="card-deck-nav">
+        <div data-slot="card-deck-nav" {...swipe}>
           <button type="button" data-slot="card-deck-turn" aria-label={words.previous} onClick={() => turn(-1)}>
             <ChevronLeft aria-hidden="true" />
           </button>
