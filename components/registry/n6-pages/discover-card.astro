@@ -120,9 +120,9 @@ const tones =
             <img src={image} alt={imageAlt} width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full bg-muted object-cover" data-slot="discover-card-media" />
           )}
           {Astro.slots.has("credit") && (
-            <p class="dark absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-background/80 px-3.5 py-0.5 text-caption text-foreground [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-ring" data-slot="discover-card-credit">
+            <span class="dark absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-background/80 px-3.5 py-0.5 text-caption text-foreground [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-ring" data-slot="discover-card-credit">
               <slot name="credit" />
-            </p>
+            </span>
           )}
         </div>
       )
