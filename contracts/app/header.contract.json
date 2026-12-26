@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/header",
   "title": "Header",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
-  "summary": "The one header every product opens with: the strip down the left edge, the button that opens or collapses AppShell's sidebar, the mark and name, the product's sections, and a capsule that always holds search, the product's own action and profile, in that order.",
+  "summary": "The one header every product opens with: the strip down the left edge, the button that opens or collapses AppShell's sidebar, the mark and name, the product's sections, and one capsule of plain icons: search, the product's own action and profile, always in that order.",
   "implementations": {
     "astro": {
       "registry": "mzizi-header",
@@ -75,7 +75,7 @@
       "name": "icons",
       "type": "HeaderIcons",
       "required": false,
-      "description": "The icon group: `search`, `action` and `profile`, always drawn in that order. `profile` takes `avatarUrl` and `unread`."
+      "description": "The icon group: `search`, `action` and `profile`, always drawn in that order. Leave out what the product does not have: a site with no sign-in has no `profile`. `profile` takes `avatarUrl` and `unread`."
     },
     {
       "name": "strip",
@@ -115,13 +115,17 @@
   ],
   "slots": [
     {
+      "name": "logo",
+      "description": "The site's own mark, an <img> or an <svg>, in place of the brand's. Drawn 33px tall."
+    },
+    {
       "name": "actions",
       "description": "Anything else at the end, before the icon group: a status, a second button."
     }
   ],
   "behaviour": [
     "Below 64rem its button opens AppShell's drawer (Popover API). From 64rem it is the shell's collapse checkbox.",
-    "The icon group is always search, the product's own action, profile. Each is a link with `href`, otherwise a type=\"button\" button that can open a popover.",
+    "The icon group is search, the product's own action, profile, always in that order, and any may be left out. Its icons are plain: only the current one, or the one under a pointer, is filled. Each is a link with `href`, otherwise a type=\"button\" button that can open a popover.",
     "`unread` draws a mark on the profile button and is read out with its name.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
   ],
@@ -167,6 +171,23 @@
         "appName": "Console",
         "shellId": "c",
         "collapsed": true
+      }
+    },
+    "guest": {
+      "description": "A site with no sign-in: no profile in the icon group.",
+      "props": {
+        "appName": "Travel guide",
+        "sidebar": false,
+        "icons": {
+          "search": {
+            "href": "/search"
+          },
+          "action": {
+            "icon": "map",
+            "label": "Map",
+            "href": "/map"
+          }
+        }
       }
     },
     "plain": {
@@ -229,7 +250,8 @@
     "with": "The header takes an edge and a blur once the page has scrolled under it."
   },
   "responsive": [
-    "63px tall on a phone and 70px from 48rem, plus the status bar's height.",
+    "63px tall on a phone and 70px from 48rem, plus the status bar's height, and taller where larger text needs it.",
+    "The name is 17px on a phone and 20px from 420px, and a long one takes a second line before it is cut.",
     "The sections show from 48rem.",
     "Under 360px the mark stands alone; its link keeps the full name."
   ],
@@ -262,6 +284,17 @@
       "say": "The icon group holds three.",
       "select": "[data-slot=\"header-icons\"] > [data-slot=\"header-icon\"]",
       "count": 3
+    },
+    {
+      "say": "A site with no sign-in has two.",
+      "state": "guest",
+      "select": "[data-slot=\"header-icons\"] > [data-slot=\"header-icon\"]",
+      "count": 2
+    },
+    {
+      "say": "The mark stands in its own box, which a site's own mark can fill.",
+      "select": "[data-slot=\"header-home\"] > [data-slot=\"header-logo\"]",
+      "count": 1
     },
     {
       "say": "Search is first.",

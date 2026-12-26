@@ -14,7 +14,7 @@
     {
       "name": "app/header",
       "title": "Header",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/header.contract.json",
       "astro": "mzizi-header",
       "tsx": null,
@@ -23,7 +23,7 @@
     {
       "name": "app/bottom-nav",
       "title": "BottomNav",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "file": "app/bottom-nav.contract.json",
       "astro": "mzizi-bottom-nav",
       "tsx": null,

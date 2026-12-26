@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bottom-nav",
   "title": "BottomNav",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "node": 7,
   "kind": "shell",
-  "summary": "A product's main menu on a phone: up to four places in equal slots of a pill, and an optional fifth as its own round button to the pill's right, on a solid strip in the page's own colour at the foot of the page.",
+  "summary": "A product's main menu on a phone: up to five places that share one pill equally, each a button holding its icon and its name, with an optional round button beside it, on a solid strip in the page's own colour at the foot of the page.",
   "implementations": {
     "astro": {
       "registry": "mzizi-bottom-nav",
@@ -22,7 +22,7 @@
       "name": "items",
       "type": "BottomNavItem[]",
       "required": true,
-      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard. An item's own `current` marks it as DiscoverShell's links do: true or \"page\" sets aria-current=\"page\", false leaves it off, and any other string is written as it is, for a page built once as a shell that its server fills in."
+      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard. An item's own `current` marks it as DiscoverShell's links do: true or \"page\" sets aria-current=\"page\", false leaves it off, and any other string is written as it is, for a page built once as a shell that its server fills in. `aside` sets one place apart, to the pill's right, as a round button that shows its icon only."
     },
     {
       "name": "label",
@@ -50,7 +50,7 @@
   "behaviour": [
     "Put it in AppShell's `overlay` slot: the main column then keeps its last row clear of the bar.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it.",
-    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6rem plus the safe area clear under the page."
+    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6.5625rem plus the safe area clear under the page."
   ],
   "states": {
     "default": {
@@ -76,7 +76,7 @@
       }
     },
     "crowded": {
-      "description": "Five places, the most the bar holds: four in the pill, the fifth outside it.",
+      "description": "Five places, the most the bar holds, all in the pill.",
       "props": {
         "label": "Menu",
         "hideFrom": "md",
@@ -105,6 +105,29 @@
             "href": "/y",
             "label": "Themes",
             "icon": "palette"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "description": "One place set apart, as a round button to the pill's right.",
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/news",
+            "label": "News",
+            "icon": "newspaper"
+          },
+          {
+            "href": "/search",
+            "label": "Search",
+            "icon": "search",
+            "aside": true
           }
         ]
       }
@@ -140,7 +163,7 @@
     "focus": ["`--ring` focus ring."],
     "aria": [
       "aria-current=\"page\" on the current place.",
-      "The fade is aria-hidden."
+      "With larger text, or set apart, a place shows its icon only and its name stays in its link."
     ],
     "wcag": ["1.4.1", "2.4.7", "2.5.8"]
   },
@@ -164,8 +187,8 @@
   },
   "responsive": [
     "Shown below 64rem (`hideFrom`).",
-    "Up to four places take equal slots of the pill, and the current place fills its slot. A fifth place is its own round button to the pill's right, showing its icon only; its name stays in its link. With larger text, the other places in the pill show only their icon and the current place keeps its name.",
-    "Its names are 12px, the one named exception to the 14px minimum. Four names of up to nine letters, such as \"My events\", fit at 320px: a long name widens its own slot a little and the others give way. Longer names end in an ellipsis."
+    "Up to five places take equal shares of the pill, and the current place fills its share. A place with `aside` is its own round button to the pill's right, showing its icon only; its name stays in its link. With larger text, the other places in the pill show only their icon and the current place keeps its name.",
+    "Its names are 12px, the one named exception to the 14px minimum. A long name, such as \"Downloads\", takes a little from the other places. A name ends in an ellipsis only when the whole pill is full."
   ],
   "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
   "checks": [
@@ -193,19 +216,31 @@
       "count": 5
     },
     {
-      "say": "Four places sit in the pill.",
+      "say": "All five places sit in the pill.",
       "state": "crowded",
       "select": "[data-slot=\"bottom-nav-group\"] > a[href]",
-      "count": 4
+      "count": 5
     },
     {
-      "say": "The fifth place stands outside the pill, to its right.",
+      "say": "No place is set apart unless it says so.",
       "state": "crowded",
+      "select": "[data-aside]",
+      "count": 0
+    },
+    {
+      "say": "A place with `aside` stands outside the pill, to its right.",
+      "state": "aside",
       "select": "nav > a[data-aside]",
       "count": 1,
       "attr": {
-        "href": "/y"
+        "href": "/search"
       }
+    },
+    {
+      "say": "The others stay in the pill.",
+      "state": "aside",
+      "select": "[data-slot=\"bottom-nav-group\"] > a[href]",
+      "count": 2
     },
     {
       "say": "There is no fade over the page.",

@@ -35,8 +35,8 @@ export function useToast() {
 const POSITION_CLASSES = {
   "top-right": "top-4 right-4",
   "top-center": "top-4 left-1/2 -translate-x-1/2",
-  "bottom-right": "bottom-20 right-4",
-  "bottom-center": "bottom-20 left-1/2 -translate-x-1/2",
+  "bottom-right": "bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] right-4",
+  "bottom-center": "bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2",
 }
 
 const TYPE_STYLES: Record<string, string> = {

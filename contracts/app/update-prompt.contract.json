@@ -232,7 +232,6 @@
     }
   ],
   "gaps": [
-    "The React and Rust builds of `mzizi-update-prompt` draw themselves, and call the app back where this one sends an event. The React build is held to the clauses here by its own test. The Rust build is not: its crate has no contract suite.",
-    "The React and Rust builds stand 81px off the bottom, whatever the phone. `mzizi-bottom-nav` ends 78px up plus the phone's safe area, so on a phone with a home indicator they cover part of it."
+    "The React and Rust builds of `mzizi-update-prompt` draw themselves, and call the app back where this one sends an event. The React build is held to the clauses here by its own test. The Rust build is not: its crate has no contract suite."
   ]
 }

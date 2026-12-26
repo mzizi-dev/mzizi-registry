@@ -3,9 +3,12 @@
  * MziziHeader (Astro) — the one header every product opens with, left to
  * right: the strip down the left edge (`strip`), the button that opens or
  * collapses the sidebar, the mark and the name in the serif, the product's
- * own sections, and the icon group: a capsule that always holds search, the
- * product's own action and profile, in that order. Notifications and the app
- * switcher live in the profile, so its button carries the unread mark.
+ * own sections, and the icon group: one capsule of plain icons, search, the
+ * product's own action and profile, always in that order. A product leaves out
+ * what it does not have, so a site with no sign-in has no profile there.
+ * Notifications and the app switcher live in the profile, so its button
+ * carries the unread mark. A site with a mark of its own puts it in the `logo`
+ * slot, as an <img> or an <svg>.
  *
  * Put it in AppShell's `header` slot: below 64rem its button opens the
  * shell's drawer (Popover API), and from 64rem up it is the shell's collapse
@@ -39,12 +42,13 @@ export interface HeaderAction {
   /** Marks the button for the page being shown. */
   active?: boolean;
 }
+/** Drawn in this order. Leave out what the product does not have. */
 export interface HeaderIcons {
-  search: HeaderAction;
+  search?: HeaderAction;
   /** The product's own action: create, share, or what it is there for. */
-  action: HeaderAction & { icon: IconName; label: string };
-  /** The person's profile, or sign-in. */
-  profile: HeaderAction & {
+  action?: HeaderAction & { icon: IconName; label: string };
+  /** The person's profile, or sign-in. Left out on a site with no sign-in. */
+  profile?: HeaderAction & {
     /** Their picture, in place of the icon. */
     avatarUrl?: string;
     /** Draws the unread mark, and is read out with the button's name. */
@@ -101,13 +105,10 @@ const noun = navLabel.toLowerCase();
 const name = shortName || appName;
 const own = sections.filter((s) => !s.external);
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items: own }]);
-const group = icons
-  ? [
-      { ...icons.search, icon: "search" as IconName, label: icons.search.label ?? "Search", avatarUrl: undefined, unread: 0 },
-      { ...icons.action, avatarUrl: undefined, unread: 0 },
-      { ...icons.profile, icon: "user" as IconName, label: icons.profile.label ?? "Profile", unread: icons.profile.unread ?? 0 },
-    ]
-  : [];
+const group: (HeaderAction & { icon: IconName; label: string; avatarUrl?: string; unread?: number })[] = [];
+if (icons?.search) group.push({ ...icons.search, icon: "search", label: icons.search.label ?? "Search" });
+if (icons?.action) group.push(icons.action);
+if (icons?.profile) group.push({ ...icons.profile, icon: "user", label: icons.profile.label ?? "Profile" });
 ---
 
 <header data-slot="mzizi-header" data-look="shell" data-show-brand={sidebar ? showBrand : "always"}>
@@ -128,7 +129,7 @@ const group = icons
         )
       }
       <a href={homeHref} data-slot="header-home" data-short={shortName ? "" : undefined} aria-label={name ? `${appName ?? name} home` : "Home"}>
-        <BrandMark brand={brand} loading="eager" decorative />
+        <span data-slot="header-logo"><slot name="logo"><BrandMark brand={brand} size={33} loading="eager" decorative /></slot></span>
         {name && <span data-slot="header-name">{name}</span>}
       </a>
     </div>
@@ -173,7 +174,7 @@ const group = icons
                   data-slot="header-icon"
                 >
                   {a.avatarUrl ? <img src={a.avatarUrl} alt="" data-slot="header-avatar" /> : <Icon name={a.icon} />}
-                  {a.unread > 0 && <span aria-hidden="true" data-slot="header-unread" />}
+                  {!!a.unread && <span aria-hidden="true" data-slot="header-unread" />}
                 </Tag>
               );
             })}

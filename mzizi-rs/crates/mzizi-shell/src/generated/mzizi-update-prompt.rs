@@ -30,8 +30,7 @@
 
 use dioxus::prelude::*;
 
-const POSITION: &str =
-    "fixed right-4 bottom-20 left-4 z-50 mx-auto border border-border bg-card shadow-2xl";
+const POSITION: &str = "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-card shadow-2xl";
 const CARD: &str = "max-w-sm rounded-[var(--radius-xl,17px)] p-4";
 const BADGE: &str =
     "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4";

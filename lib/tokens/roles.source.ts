@@ -341,9 +341,9 @@ export const BUNDU_FLOOR = {
 /**
  * THE NAMED EXCEPTIONS TO THE CAPTION FLOOR. Each is the owner's decision for one component; nothing else may set text
  * under `BUNDU_FLOOR.captionPx`, and `__tests__/bundu-floor.test.ts` pins this list so that it cannot grow quietly.
- *   - `mzizi-bottom-nav`, 12px (3 x 4; owner, 2026-12-25): the names under the phone menu's icons. At 14px four names
- *     do not fit the pill's four equal slots, beside its fifth round button, with room round them on most phones. The
- *     icon over each name says the same thing.
+ *   - `mzizi-bottom-nav`, 12px (3 x 4; owner, 2026-12-25): the names under the phone menu's icons. At 14px five names
+ *     do not fit the pill's five equal shares with room round them on most phones. The icon over each name says the
+ *     same thing.
  */
 export const CAPTION_EXCEPTIONS: Readonly<Record<string, number>> = {
   "mzizi-bottom-nav": 12,
