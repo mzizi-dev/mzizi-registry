@@ -9,8 +9,10 @@
  * - Blocks: paragraphs (every line break kept as a hard break), ATX headings, bulleted and
  *   numbered lists (nested by indentation), blockquotes, fenced code, horizontal rules and
  *   GFM tables.
- * - Inlines: code spans, links, **bold**, *italic* / _italic_, backslash escapes. A marker
- *   with no partner stays text, and so does `snake_case`.
+ * - Inlines: code spans, links, **bold**, *italic* / _italic_, ~~strikethrough~~, bare
+ *   `http://` and `https://` autolinks, backslash escapes. A marker with no partner stays
+ *   text, and so does `snake_case`. Autolinks trim trailing sentence punctuation and pass
+ *   the same `safeLink` allow-list as `[text](url)` links.
  * - Raw HTML is text. A `<script>` in the source is shown, never parsed.
  * - Links pass `safeLink`: an allow-list of schemes, a host and no credentials. A refused link
  *   keeps its words and loses its address; a kept one carries the address normalised for a
@@ -24,6 +26,7 @@ export type MarkdownInline =
   | { t: "text"; v: string }
   | { t: "strong"; c: MarkdownInline[] }
   | { t: "em"; c: MarkdownInline[] }
+  | { t: "del"; c: MarkdownInline[] }
   | { t: "code"; v: string }
   | { t: "link"; href: string; title: string; c: MarkdownInline[] };
 
@@ -118,6 +121,7 @@ export const MARKDOWN_CLASSES = {
   pre: "my-4 overflow-x-auto rounded-[var(--radius-xl,17px)] bg-muted/50 p-4 font-mono text-sm",
   code: "rounded-[var(--radius-md,12px)] bg-muted px-1.5 py-0.5 font-mono text-sm",
   a: "text-primary underline underline-offset-4 transition-colors hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  del: "line-through",
   hr: "my-6 border-border",
   tableWrap: "my-4 w-full overflow-x-auto",
   table: "w-full border-collapse text-sm",
@@ -417,6 +421,12 @@ class InlineParser {
   /** Backtick run lengths with no partner after some run start (none after a later one). */
   private readonly unpaired = new Set<number>();
   private budget: number;
+  /**
+   * After a failed bare-address scan, the index that scan reached. Another `http://` or
+   * `https://` start inside that same run is not tried again, so hostile text such as
+   * `https://[` repeated stays linear.
+   */
+  private noAuto = 0;
 
   constructor(s: string[], policy: MarkdownLinkPolicy) {
     this.s = s;
@@ -486,7 +496,8 @@ class InlineParser {
       if (ch === c) {
         const run = this.run(j, c, to);
         // A single marker closes only on a single marker: `**` inside `*…*` is a nested bold.
-        if (run >= n && (n > 1 || run === 1)) {
+        // Strikethrough is exactly `~~`: a longer `~` run is text, as in Shamwari's parser.
+        if (c === "~" ? run === n : run >= n && (n > 1 || run === 1)) {
           // The closer: `n` markers, not after whitespace, not before a word for `_`.
           const at = run === n ? j : j + run - n;
           const before = s[at - 1];
@@ -576,12 +587,18 @@ class InlineParser {
           continue;
         }
       }
-      if ((ch === "*" || ch === "_") && depth < MAX_INLINE_DEPTH) {
+      if (
+        (ch === "*" || ch === "_" || ch === "~") &&
+        depth < MAX_INLINE_DEPTH
+      ) {
         const run = this.run(i, ch, to);
-        const opens = !isSpace(s[i + run]) && !(ch === "_" && isWord(s[i - 1]));
+        const opens =
+          (ch !== "~" || run === 2) &&
+          !isSpace(s[i + run]) &&
+          !(ch === "_" && isWord(s[i - 1]));
         if (opens) {
           let done = false;
-          for (const n of [3, 2, 1]) {
+          for (const n of ch === "~" ? [2] : [3, 2, 1]) {
             if (n > run) continue;
             const close = this.closer(ch, n, i + n, to);
             if (close === null) continue;
@@ -589,7 +606,9 @@ class InlineParser {
             buf += literal;
             flush();
             const inner = this.parse(i + run, close, depth + 1, inLink);
-            if (n === 3) out.push({ t: "strong", c: [{ t: "em", c: inner }] });
+            if (ch === "~") out.push({ t: "del", c: inner });
+            else if (n === 3)
+              out.push({ t: "strong", c: [{ t: "em", c: inner }] });
             else out.push({ t: n === 2 ? "strong" : "em", c: inner });
             i = close + n;
             done = true;
@@ -600,6 +619,20 @@ class InlineParser {
         buf += ch.repeat(run);
         i += run;
         continue;
+      }
+      if (ch === "h" && !inLink && i >= this.noAuto && !isWord(s[i - 1])) {
+        const auto = this.autolink(i, to);
+        if (auto) {
+          flush();
+          out.push({
+            t: "link",
+            href: auto.href,
+            title: auto.title,
+            c: [{ t: "text", v: auto.text }],
+          });
+          i = auto.end;
+          continue;
+        }
       }
       buf += ch;
       i++;
@@ -678,6 +711,58 @@ class InlineParser {
     }
     return { labelEnd, dest: unescapePunct(dest), end: k + 1 };
   }
+
+  /**
+   * A bare `http://` or `https://` address at `i`, or null. The run ends at whitespace, `<` or
+   * `>`, then trailing sentence punctuation is trimmed (a `)` stays when the address itself
+   * holds a matching `(`). The kept address still passes `safeLink`.
+   */
+  private autolink(
+    i: number,
+    to: number,
+  ): { href: string; title: string; text: string; end: number } | null {
+    const s = this.s;
+    const https = this.startsAt(i, "https://", to);
+    const http = !https && this.startsAt(i, "http://", to);
+    if (!https && !http) return null;
+    let j = i;
+    while (j < to) {
+      if (--this.budget < 0) {
+        this.noAuto = to;
+        return null;
+      }
+      const ch = s[j];
+      if (ch === undefined || isWs(ch) || ch === "<" || ch === ">") break;
+      j++;
+    }
+    const rawEnd = j;
+    const text = trimAutolink(s.slice(i, rawEnd).join(""));
+    if (text.length < (https ? 8 : 7) + 1) {
+      this.noAuto = rawEnd;
+      return null;
+    }
+    const kept = safeLink(text, this.policy);
+    if (kept === null) {
+      this.noAuto = rawEnd;
+      return null;
+    }
+    return {
+      href: kept.href,
+      title: kept.title,
+      text,
+      end: i + text.length,
+    };
+  }
+
+  /** Whether `prefix` sits at `i`, without reading past `to`. */
+  private startsAt(i: number, prefix: string, to: number): boolean {
+    if (i + prefix.length > to) return false;
+    for (let k = 0; k < prefix.length; k++) {
+      if (--this.budget < 0) return false;
+      if (this.s[i + k] !== prefix.charAt(k)) return false;
+    }
+    return true;
+  }
 }
 
 /** A space or an ASCII control character: what ends a link's address in CommonMark. */
@@ -686,6 +771,41 @@ const endsDest = (code: number): boolean => code <= 0x20 || code === 0x7f;
 /** A space, a tab or a line break: what may come between a link's address and its title. */
 const isDestSpace = (c: string): boolean =>
   c === " " || c === "\t" || c === "\n" || c === "\r";
+
+/** Trailing characters a bare address leaves as sentence punctuation, matching Shamwari. */
+const AUTOLINK_TRAIL = new Set(Array.from(".,;:!?)]'\"*_"));
+
+/**
+ * Trailing sentence punctuation off a bare address. A `)` stays when the address holds a
+ * matching `(`, so `https://en.wikipedia.org/wiki/Foo_(bar)` keeps its last character and
+ * `(see https://example.org)` does not swallow the closing parenthesis.
+ */
+function trimAutolink(raw: string): string {
+  let end = raw.length;
+  while (end > 0) {
+    const c = raw.charAt(end - 1);
+    if (c === ")") {
+      let open = 0;
+      let close = 0;
+      for (let k = 0; k < end; k++) {
+        const ch = raw.charAt(k);
+        if (ch === "(") open++;
+        else if (ch === ")") close++;
+      }
+      if (close > open) {
+        end--;
+        continue;
+      }
+      break;
+    }
+    if (AUTOLINK_TRAIL.has(c)) {
+      end--;
+      continue;
+    }
+    break;
+  }
+  return raw.slice(0, end);
+}
 
 /** Backslash escapes of ASCII punctuation undone (`\)` is `)`); any other backslash stays. */
 function unescapePunct(text: string): string {
@@ -1714,6 +1834,7 @@ interface RichContext {
   breaks: boolean;
   strong: boolean;
   em: boolean;
+  del: boolean;
   link: boolean;
 }
 
@@ -1744,6 +1865,10 @@ function richInlines(
       const pieces = richInlines(n.children, policy, { ...ctx, em: true });
       if (ctx.em) pushAll(out, pieces);
       else wrapRuns(pieces, (c) => ({ t: "em", c }), out);
+    } else if (tag === "del" || tag === "s" || tag === "strike") {
+      const pieces = richInlines(n.children, policy, { ...ctx, del: true });
+      if (ctx.del) pushAll(out, pieces);
+      else wrapRuns(pieces, (c) => ({ t: "del", c }), out);
     } else if (tag === "code")
       out.push({ t: "code", v: collapseHtmlWs(textOf(n)) });
     else if (tag === "a") {
@@ -1765,6 +1890,7 @@ const LINE: RichContext = {
   breaks: true,
   strong: false,
   em: false,
+  del: false,
   link: false,
 };
 const ONE_LINE: RichContext = { ...LINE, breaks: false };
@@ -1964,7 +2090,7 @@ function richBlocks(
 /**
  * Rich text (an editor's HTML) as blocks. Block elements and `<br>` end a line and source
  * newlines are spaces; a list item is one line (its own paragraphs joined, as editors such as
- * ProseMirror wrap them) with its nested lists kept, and `<ol start>` is kept; bold, italic and code keep their meaning, links their checked
+ * ProseMirror wrap them) with its nested lists kept, and `<ol start>` is kept; bold, italic, strikethrough and code keep their meaning, links their checked
  * address (a refused one keeps its words). Text is text: Markdown typed into an editor is shown
  * as typed.
  */
@@ -1978,7 +2104,7 @@ export function richTextBlocks(
 }
 
 const RICH_TAG =
-  /<\/?(?:p|br|div|ul|ol|li|h[1-6]|strong|em|b|i|u|span|a|blockquote|pre|code)\b/gi;
+  /<\/?(?:p|br|div|ul|ol|li|h[1-6]|strong|em|b|i|u|s|del|strike|span|a|blockquote|pre|code)\b/gi;
 
 /** Whether text reads as rich-text HTML: it holds an editor's block or inline tags. */
 export function looksLikeRichText(text: string): boolean {

@@ -61,6 +61,12 @@ function Inlines({ c }: { c: MarkdownInline[] }) {
                 <Inlines c={x.c} />
               </em>
             )
+          case "del":
+            return (
+              <del key={i} className={C.del}>
+                <Inlines c={x.c} />
+              </del>
+            )
           case "link":
             return isExternal(x.href) ? (
               <a key={i} href={x.href} title={x.title} className={C.a} target="_blank" rel="noopener noreferrer">
