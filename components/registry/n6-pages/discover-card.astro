@@ -112,7 +112,7 @@ const tones =
   "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-cobalt-container data-[tone=info]:text-cobalt-on-container data-[tone=success]:bg-malachite-container data-[tone=success]:text-malachite-on-container data-[tone=warning]:bg-gold-container data-[tone=warning]:text-gold-on-container data-[tone=danger]:bg-terracotta-container data-[tone=danger]:text-terracotta-on-container";
 ---
 
-<Card class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant}>
+<Card class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant} data-media={onTop ? "top" : undefined}>
   <article class="flex h-full flex-col">
     {
       onTop && (

@@ -74,6 +74,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* On a phone the buttons stand on the picture, when the cards have one on top
+   (`data-media="top"`). So they are in view with the card, however short the
+   screen is or whatever bar an app has at its foot. */
+@media (max-width: 39.99rem) {
+  [data-slot="card-deck"]:has([data-media="top"]) {
+    position: relative;
+    container-type: inline-size;
+    & > [data-slot="card-deck-nav"] { margin-top: 0.75rem; }
+    & [data-slot="card-deck-turn"] {
+      position: absolute;
+      z-index: 5;
+      /* Halfway down a 16:9 picture as wide as the front card, 91% of the deck. */
+      top: calc(25.6cqi - 1.5rem);
+      left: 0.5rem;
+    }
+    & [data-slot="card-deck-turn"]:last-of-type { right: calc(9% + 0.5rem); left: auto; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-slot="card-deck-card"] { transition: none; }
 }
