@@ -103,7 +103,7 @@ const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
 
 /// The docked bar's items share it equally.
 // spacing-floor: exception the least room between two names, so they never touch.
-const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-0";
+const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 [&>a]:min-w-fit";
 
 /// An item set apart: a round button to the pill's right, as wide as the pill is tall, its icon
 /// only; its name stays in the link for a screen reader.
@@ -146,7 +146,10 @@ pub enum BottomNavVariant {
 #[must_use]
 pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
     let shape = match variant {
-        BottomNavVariant::Docked => "rounded-[var(--radius-md,12px)] px-[min(0.375rem,6px)]",
+        BottomNavVariant::Docked => {
+            // spacing-floor: exception the room round a name inside its slot, less on smaller phones.
+            "rounded-[var(--radius-md,12px)] px-[min(0.375rem,6px)] max-[389.98px]:px-[min(0.3125rem,5px)] max-[359.98px]:px-[min(0.25rem,4px)]"
+        }
         BottomNavVariant::Floating => "rounded-full",
     };
     // The current place fills its share, edge to edge and top to bottom.
