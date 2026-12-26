@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.69.0] - 2026-12-26
+
+Releases the changes merged since 4.68.0 as the next minor (nyuchi/.github#80). The Discover card can be a city's or a place's card, React gets a deck of cards to swipe through, and Markdown reads strikethrough and bare web addresses. Everything already in use draws as before, except that Markdown text with those marks now shows them. The Mzizi Roots crates are not released with it and stay at 0.20.0.
+
 ### Added — `card-deck`: a stack of cards to swipe through (2026-12-26, #897)
 
 Refs #866. Mukoko Events had its own deck of cards beside the headings of Home and Discover, and the registry had none. It is now a component, for React.
@@ -27,11 +31,11 @@ Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That
 - **`facts`:** facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". The card fetches nothing. An empty fact keeps its line's room, so weather that is read after the card shows moves nothing when it arrives.
 - **`as`:** the card is a `<div>` where it isn't in a list, such as in a card deck.
 
-### Added — strikethrough and bare autolinks in `markdown-parse` (unreleased, #898)
+### Added — strikethrough and bare autolinks in `markdown-parse` (2026-12-26, #898)
 
 Matching mzizi-dev/packages-npm#198. `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>` in the Astro, React and Rust builds. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node. **Contract `ui/markdown-renderer` 1.3.0.** Adding a `del` variant is additive; consumers that switch on `t` exhaustively need a `del` branch.
 
-### Fixed — a bare address that ends in a long run of brackets no longer slows `markdown-parse` (2026-12-26)
+### Fixed — a bare address that ends in a long run of brackets no longer slows `markdown-parse` (2026-12-26, #899)
 
 The trim that keeps `https://en.wikipedia.org/wiki/Foo_(bar)` whole counted every bracket again for each one it took off, so a message with 40,000 closing brackets after an address held the page for over a second. It counts once now, in the TypeScript and Rust builds, with a hostile-input test. What becomes a link is unchanged. Found in the review of mzizi-dev/packages-npm#198, before any `@bundu/ui` carried it.
 
