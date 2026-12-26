@@ -62,6 +62,7 @@ export interface DiscoverCardProps {
    * Facts with an icon, one to a line, e.g. how many events there are and the
    * weather now. Each child is a line; an empty child keeps its line's room, so
    * a fact that is read after the card shows moves nothing when it arrives.
+   * With a square picture on the right they sit beside it, under the title.
    */
   facts?: ReactNode
   /** More actions after "Open in Mukoko". */
@@ -109,6 +110,18 @@ export function DiscoverCard({
   const onTop = picture && !atEnd && (hasMedia || top || mediaPosition === "top")
   const hasMeta = place !== undefined || meta.length > 0
   const hasActions = appHref !== undefined || has(actions)
+  // Beside a square picture they go under the title, so the card stays short.
+  const factLines = has(facts) && (
+    <div
+      className={cn(
+        "grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-start *:gap-2 [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:size-4 [&_svg]:shrink-0",
+        atEnd ? "mt-3" : "mt-auto"
+      )}
+      data-slot="discover-card-facts"
+    >
+      {facts}
+    </div>
+  )
   return (
     <Card
       className="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring"
@@ -183,6 +196,7 @@ export function DiscoverCard({
                   <time dateTime={datetime}>{dateLabel}</time>
                 </p>
               )}
+              {atEnd && factLines}
             </div>
             {figure !== undefined && (
               <p className="shrink-0 text-end" data-slot="discover-card-figure">
@@ -237,11 +251,7 @@ export function DiscoverCard({
               ))}
             </ul>
           )}
-          {has(facts) && (
-            <div className="mt-auto grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-center *:gap-2 [&_svg]:size-4 [&_svg]:shrink-0" data-slot="discover-card-facts">
-              {facts}
-            </div>
-          )}
+          {!atEnd && factLines}
           {hasActions && (
             <div className="relative z-10 flex flex-wrap items-center gap-control-between" data-slot="discover-card-actions">
               {appHref !== undefined && (

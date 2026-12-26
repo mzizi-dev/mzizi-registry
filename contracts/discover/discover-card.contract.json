@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/discover-card",
   "title": "DiscoverCard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "node": 6,
   "kind": "pattern",
   "summary": "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, facts, and actions (\"Open in Mukoko\").",
@@ -191,6 +191,7 @@
     "Renders its own <li>, to sit in a ResultGrid, or a <div> with `as`.",
     "The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable.",
     "Each child of `facts` is a line of its own, at least one line tall, so an empty one keeps its room and nothing moves when its words arrive. Leave the child out and there is no line.",
+    "With a square picture on the right, `facts` sit beside it, under the title, so the card is no taller than it needs to be. Otherwise they come last, before the actions. A fact that wraps keeps its icon on its first line.",
     "The credit sits above the stretched link (`z-10`), so its links open the photographer and the source, and it is light on dark over any picture, in both themes.",
     "The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\").",
     "Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`.",
@@ -301,6 +302,19 @@
         "mediaPosition": "end",
         "dateLabel": "Sat 24 Oct, 18:00"
       }
+    },
+    "beside": {
+      "description": "An event in a list, with its facts beside a small square picture.",
+      "props": {
+        "variant": "event",
+        "href": "/events/jacaranda",
+        "title": "Jacaranda Music Festival",
+        "image": "https://images.example/jacaranda.jpg",
+        "mediaPosition": "end"
+      },
+      "slots": {
+        "facts": "<p><svg aria-hidden='true' viewBox='0 0 1 1'></svg>Sat 24 Oct, 18:00</p><p><svg aria-hidden='true' viewBox='0 0 1 1'></svg>Harare Gardens</p>"
+      }
     }
   },
   "accessibility": {
@@ -346,7 +360,7 @@
   "responsive": [
     "Fills its grid cell; images on top keep 16:9; text wraps and the summary clamps at three lines."
   ],
-  "contract": "contract\n  slot is \"discover-card\"\n  uses discover-card-badge\n  uses discover-card-meta\n  a \"Join in Mukoko\" min_height 44\n  when default shows a \"Harare Runners\"\n  when article shows h3 \"Rains arrive early in Mashonaland\"\n  when event shows time \"Sat 24 Oct, 18:00\"\n  when place shows span \"24°\"\n  when template shows a \"{{name}}\"\n  when media shows a \"7-day forecast\"\n  when city shows a \"Tendai Moyo\"\n  when city shows p \"24°, partly cloudy\"\nend",
+  "contract": "contract\n  slot is \"discover-card\"\n  uses discover-card-badge\n  uses discover-card-meta\n  a \"Join in Mukoko\" min_height 44\n  when default shows a \"Harare Runners\"\n  when article shows h3 \"Rains arrive early in Mashonaland\"\n  when event shows time \"Sat 24 Oct, 18:00\"\n  when place shows span \"24°\"\n  when template shows a \"{{name}}\"\n  when media shows a \"7-day forecast\"\n  when city shows a \"Tendai Moyo\"\n  when city shows p \"24°, partly cloudy\"\n  when beside shows p \"Harare Gardens\"\nend",
   "checks": [
     {
       "say": "One primary link, in a heading.",
@@ -516,6 +530,12 @@
         "width": "96",
         "height": "96"
       }
+    },
+    {
+      "say": "Beside a square picture, the facts are under the title.",
+      "state": "beside",
+      "select": "h3 ~ [data-slot=\"discover-card-facts\"] > p",
+      "count": 2
     },
     {
       "say": "No facts and no credit: neither is drawn.",

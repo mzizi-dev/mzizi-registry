@@ -105,6 +105,9 @@ const atEnd = picture && mediaPosition === "end";
 const onTop = picture && !atEnd && (hasMedia || top || mediaPosition === "top");
 const hasMeta = place !== undefined || meta.length > 0;
 const hasActions = appHref !== undefined || Astro.slots.has("actions");
+// Beside a square picture they go under the title, so the card stays short.
+const facts =
+  "grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-start *:gap-2 [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:size-4 [&_svg]:shrink-0";
 const tones =
   "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-cobalt-container data-[tone=info]:text-cobalt-on-container data-[tone=success]:bg-malachite-container data-[tone=success]:text-malachite-on-container data-[tone=warning]:bg-gold-container data-[tone=warning]:text-gold-on-container data-[tone=danger]:bg-terracotta-container data-[tone=danger]:text-terracotta-on-container";
 ---
@@ -160,6 +163,13 @@ const tones =
               </p>
             )
           }
+          {
+            atEnd && Astro.slots.has("facts") && (
+              <div class={cn(facts, "mt-3")} data-slot="discover-card-facts">
+                <slot name="facts" />
+              </div>
+            )
+          }
         </div>
         {
           figure !== undefined && (
@@ -200,8 +210,8 @@ const tones =
         )
       }
       {
-        Astro.slots.has("facts") && (
-          <div class="mt-auto grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-center *:gap-2 [&_svg]:size-4 [&_svg]:shrink-0" data-slot="discover-card-facts">
+        !atEnd && Astro.slots.has("facts") && (
+          <div class={cn(facts, "mt-auto")} data-slot="discover-card-facts">
             <slot name="facts" />
           </div>
         )

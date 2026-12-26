@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — a Discover card with a square picture puts its facts beside it (2026-12-26, #902)
+
+Refs #866. With `mediaPosition="end"` the `facts` came below the picture, which left a gap under a short title. They are now under the title, beside the picture, as Mukoko Events draws its event cards. A fact that wraps keeps its icon on its first line. Astro and React; **contract `discover/discover-card` 1.1.1**. Nothing changes for a card with its picture on top.
+
 ## [4.69.0] - 2026-12-26
 
 Releases the changes merged since 4.68.0 as the next minor (nyuchi/.github#80). The Discover card can be a city's or a place's card, React gets a deck of cards to swipe through, and Markdown reads strikethrough and bare web addresses. Everything already in use draws as before, except that Markdown text with those marks now shows them. The Mzizi Roots crates are not released with it and stay at 0.20.0.
