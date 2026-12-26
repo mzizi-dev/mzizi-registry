@@ -26,7 +26,7 @@
   & :is(h1, h2) {
     font-family: var(--font-family-serif);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.25; /* mzizi-spacing-exempt: headings, not body text */
   }
   & h1 { font-size: 1.5em; }
   & h2 { font-size: 1.75em; }

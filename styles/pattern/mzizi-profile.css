@@ -116,7 +116,7 @@
   font-family: var(--font-family-serif);
   font-size: 2.5625rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1; /* mzizi-spacing-exempt: one or two initials, centred in the circle */
   & > img { width: 100%; height: 100%; object-fit: cover; }
   & > svg { width: 50%; height: 50%; }
   &[data-size="sm"] { width: 2.625rem; height: 2.625rem; font-size: var(--fs-small); }
@@ -136,7 +136,7 @@
     font-family: var(--font-family-serif);
     font-size: 1.5625rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading at 25px or more, not body text */
     overflow-wrap: anywhere;
   }
   & [data-slot="profile-loading"],
@@ -162,14 +162,14 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5625rem;
-  padding: 0 0.875rem 1.0625rem;
+  padding: 0 0.875rem 1.0625rem; /* mzizi-spacing-exempt: the photo above hangs over the band, so the top needs no inset */
   text-align: center;
 }
 
 [data-slot="profile-card-photo"] {
   position: relative;
   flex-shrink: 0;
-  margin-top: -3.75rem;
+  margin-top: -3.75rem; /* mzizi-spacing-exempt: the photo hangs over the band; no text or control is under it */
   & > [data-slot="profile-photo"] { box-shadow: 0 0 0 5px var(--card); }
 }
 
@@ -196,7 +196,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.1875rem;
+  gap: 0.4375rem;
   width: 100%;
   min-width: 0;
 }
@@ -224,7 +224,7 @@
   justify-content: center;
   width: 2.8125rem;
   height: 2.8125rem;
-  margin-right: -2.8125rem;
+  margin-right: -2.8125rem; /* mzizi-spacing-exempt: the pencil stands in the room the name keeps for it on both sides */
   padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
   border: 0;
   border-radius: 9999px;
@@ -286,7 +286,7 @@
     padding-bottom: 0.75rem;
     text-align: left;
   }
-  & [data-slot="profile-card-photo"] { margin-top: -1.3125rem; }
+  & [data-slot="profile-card-photo"] { margin-top: -1.3125rem; } /* mzizi-spacing-exempt: as above, on the shorter band */
   & [data-slot="profile-photo"] { width: 4.125rem; height: 4.125rem; font-size: 1.4375rem; }
   & [data-slot="profile-card-text"] { padding-top: 0.3125rem; }
   & [data-slot="profile-loading"],
@@ -300,7 +300,7 @@
     flex-direction: row;
     align-items: flex-start;
     gap: 1.75rem;
-    padding: 0 1.75rem 1.3125rem;
+    padding: 0 1.75rem 1.3125rem; /* mzizi-spacing-exempt: as on a phone, the photo hangs over the band */
     text-align: left;
   }
   [data-slot="mzizi-profile-card"][data-view="profile"] {
@@ -319,7 +319,7 @@
   [data-slot="mzizi-profile-card"][data-view="settings"] {
     & [data-slot="profile-band"] { height: 6rem; }
     & [data-slot="profile-card-body"] { align-items: center; gap: 1.3125rem; padding-bottom: 0.875rem; }
-    & [data-slot="profile-card-photo"] { margin-top: -1.75rem; }
+    & [data-slot="profile-card-photo"] { margin-top: -1.75rem; } /* mzizi-spacing-exempt: as above, on the shorter band */
     & [data-slot="profile-photo"] { width: 5.25rem; height: 5.25rem; font-size: 1.8125rem; }
   }
 }
@@ -339,7 +339,7 @@
 [data-slot="profile-tab"] {
   flex: 1 0 auto;
   min-height: 3.0625rem;
-  padding-inline: 0.3125rem;
+  padding-inline: 0.3125rem; /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar, so four show on a small phone */
   border: 0;
   border-bottom: 3px solid transparent;
   background-color: transparent;
@@ -378,16 +378,16 @@ a[data-slot="profile-tab"] {
 [data-slot="profile-section"] {
   gap: 0.4375rem;
   & > h2 {
-    padding-inline: 0.3125rem;
+    padding-inline: 0.875rem;
     font-family: var(--font-family-serif);
     font-size: 1.3125rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading, not body text */
     &:focus { outline: none; }
   }
 }
 [data-slot="profile-section-description"] {
-  padding-inline: 0.3125rem;
+  padding-inline: 0.875rem;
   margin-bottom: 0.4375rem;
   color: var(--muted-foreground);
 }
@@ -397,7 +397,7 @@ a[data-slot="profile-tab"] {
   align-self: flex-start;
   gap: 0.4375rem;
   min-height: 2.8125rem;
-  padding-inline: 0.3125rem 0.875rem;
+  padding-inline: 0.875rem;
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
@@ -444,7 +444,7 @@ a[data-slot="profile-tab"] {
 }
 [data-slot="settings-group-title"],
 [data-slot="settings-group-description"] {
-  padding-inline: 0.3125rem;
+  padding-inline: 0.875rem;
   color: var(--muted-foreground);
   font-size: var(--fs-small);
   line-height: 1.5;
@@ -492,7 +492,7 @@ a[data-slot="mzizi-settings-row"] {
   display: flex;
   flex: 1 1 9rem;
   flex-direction: column;
-  gap: 0.1875rem;
+  gap: 0.4375rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -535,7 +535,7 @@ a[data-slot="mzizi-settings-row"] {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.1875rem;
+  gap: 0.4375rem;
   min-width: 0;
   font-size: var(--fs-body);
   line-height: 1.5;
@@ -546,14 +546,14 @@ a[data-slot="mzizi-settings-row"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-control-gap);
-  padding: 0.75rem;
+  padding: 0.875rem;
 }
 [data-slot="theme-choice-option"] {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.4375rem;
-  padding: 0.4375rem;
+  padding: 0.4375rem; /* mzizi-spacing-exempt: a picture with one centred word under it, three across on a small phone */
   border-radius: calc(var(--radius-unit) * 2);
   box-shadow: inset 0 0 0 1px var(--border);
   font-size: var(--fs-small);
@@ -705,7 +705,7 @@ a[data-slot="mzizi-settings-row"] {
     font-family: var(--font-family-serif);
     font-size: 1.5625rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading at 25px or more, not body text */
   }
   & > [type="submit"] { width: 100%; }
 }
