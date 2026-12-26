@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — a Discover card with a square picture puts its facts beside it (2026-12-26, #902)
+
+Refs #866. With `mediaPosition="end"` the `facts` came below the picture, which left a gap under a short title. They are now under the title, beside the picture, as Mukoko Events draws its event cards. A fact that wraps keeps its icon on its first line. Astro and React; **contract `discover/discover-card` 1.2.0**.
+
+### Fixed — on a phone, a card deck's buttons stand on the picture (2026-12-26, #902)
+
+Refs #866. The buttons were under the card, so on a shorter phone they started below the screen or behind the app's bar, and only a swipe could turn the deck. Under 40rem wide they are now on the two sides of the picture, halfway down it, and the count stays under the card. The deck is about 2rem shorter there. It is for cards with a picture on top: `discover-card` says so with `data-media="top"`, and so can any other card. A deck of cards without one keeps its buttons below.
+
 ## [4.70.0] - 2026-12-26
 
 Releases the change merged since 4.69.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.21.0. The phone menu holds up to five places in its pill, evenly shared, each a button with its icon and its name well inside. The header has plain icons on one capsule and a bigger mark and name.
