@@ -62,6 +62,7 @@ mod markdown {
                     Inline::Code(v) => json!({ "t": "code", "v": v }),
                     Inline::Strong(c) => json!({ "t": "strong", "c": inlines(c) }),
                     Inline::Em(c) => json!({ "t": "em", "c": inlines(c) }),
+                    Inline::Del(c) => json!({ "t": "del", "c": inlines(c) }),
                     Inline::Link {
                         href,
                         title,
