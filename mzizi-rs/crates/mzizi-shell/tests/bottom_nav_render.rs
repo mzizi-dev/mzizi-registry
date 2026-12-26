@@ -71,6 +71,10 @@ fn the_menu_renders_the_markup_that_was_drawn_beside_react() {
         let menu = html(items(count, None), BottomNavVariant::Floating);
         writeln!(now, "<!-- {count} -->\n{menu}").unwrap();
     }
+    let mut apart = items(5, None);
+    apart[4].aside = true;
+    let menu = html(apart, BottomNavVariant::Floating);
+    writeln!(now, "<!-- set apart -->\n{menu}").unwrap();
     let menu = html(items(5, Some(2)), BottomNavVariant::Floating);
     writeln!(now, "<!-- centre button -->\n{menu}").unwrap();
     let menu = html(items(5, None), BottomNavVariant::Docked);

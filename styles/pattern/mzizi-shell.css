@@ -436,11 +436,11 @@
 }
 
 /* Larger text: once the pill is too narrow for its names (under 13rem, or 16.25rem with five), the
-   other places show only their icon, at most 32px in a 45px place, and the current place keeps its
-   name in the rest of the pill. Each name stays in its link for a screen reader. */
+   other places show only their icon, at most 32px, each at least 45px wide, and the current place
+   keeps its name. Each name stays in its link for a screen reader. */
 @container bottom-nav (width < 13rem) {
   [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] {
-    &:not([aria-current="page"]) { flex: 0 0 45px; }
+    &:not([aria-current="page"]) { flex: 1 0 45px; }
     &::before { display: none; }
     &:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
       position: absolute;
@@ -452,7 +452,7 @@
 }
 @container bottom-nav (width < 16.25rem) {
   [data-slot="bottom-nav-group"]:has(> :nth-child(5)) > [data-slot="bottom-nav-item"] {
-    &:not([aria-current="page"]) { flex: 0 0 45px; }
+    &:not([aria-current="page"]) { flex: 1 0 45px; }
     &::before { display: none; }
     &:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
       position: absolute;

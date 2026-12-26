@@ -10,13 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — the phone menu holds five places in its pill, evenly shared, and the header follows Bundu Family's (2026-12-26, #899)
+### Changed — the phone menu holds five places in its pill, evenly shared, and the header follows Bundu Family's (2026-12-26, #901)
 
 Refs #866. The owner (2026-12-26), of Bundu Family's header and bar: "the best I have seen so far", and of four example bars: "how everything fits inside the icon really well the icon plus the text inside the icon button", "evenly spaced, depending on the amount of icons".
 
 - **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** up to five places share the pill equally, however many there are. Each is one 56px button (49px under 360px wide) that holds its icon and its name with room round both, and the current place fills its share. A long name, such as "Downloads", takes a little from the others, and no place ever runs past the pill. The bar is 68px tall (62px before).
 - **`aside`:** an item with `aside` stands to the pill's right as the round button. **A fifth item no longer goes there by itself:** an app that wants it outside the pill sets `aside` on it. No app has to change its code.
-- **Larger text:** the other places show only their icon, each at least 45px wide, once the pill is under 13rem, or 16.25rem with five places.
+- **Larger text:** the other places show only their icon, evenly spread and each at least 45px wide, once the pill is under 13rem, or 16.25rem with five places.
 - **`mzizi-header` (React and Astro):** the icons are plain on one capsule, with no circle behind each; only the current one, or the one under a pointer, is filled. The name is 17px on a phone (14px before) and 20px from 420px, and takes a second line before it is cut. The mark is 33px (28px before). The menu button is quieter, and with larger text every part of the header still fits a phone.
 - **A site's own mark:** the Astro header has a `logo` slot, as the React one has a `logo` prop.
 - **A site with no sign-in:** `icons.search`, `icons.action` and `icons.profile` can each be left out, so a public site shows search and its own action alone.

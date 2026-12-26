@@ -108,12 +108,12 @@ const SHARE: Record<number, string> = {
 }
 /**
  * Larger text (the pill under 13rem, or 16.25rem with five): the other places show only their icon, at most 32px,
- * in a 45px place, and the current place keeps its name in the rest. Each name stays in its link for a screen reader.
+ * each at least 45px wide, and the current place keeps its name. Each name stays in its link for a screen reader.
  */
 const LARGE_TEXT =
-  "@max-[13rem]/bottom-nav:[&>a]:before:hidden @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[0_0_45px] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
+  "@max-[13rem]/bottom-nav:[&>a]:before:hidden @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[1_0_45px] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
 const LARGE_TEXT_FIVE =
-  "@max-[16.25rem]/bottom-nav:[&>a]:before:hidden @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[0_0_45px] @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
+  "@max-[16.25rem]/bottom-nav:[&>a]:before:hidden @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[1_0_45px] @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only"
 /** The pill: up to five places, a 5px inset round the current one; neither grows with text. */
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL =

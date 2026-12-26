@@ -90,12 +90,12 @@ pub const fn share(places: usize) -> &'static str {
 }
 
 /// Larger text (the pill under 13rem, 208px at the normal size): the other places show only their
-/// icon, at most 32px, in a 45px place, and the current place keeps its name in the rest. Each
-/// name stays in its link for a screen reader.
-const LARGE_TEXT: &str = "@max-[13rem]/bottom-nav:[&>a]:before:hidden @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[0_0_45px] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
+/// icon, at most 32px, each at least 45px wide, and the current place keeps its name. Each name
+/// stays in its link for a screen reader.
+const LARGE_TEXT: &str = "@max-[13rem]/bottom-nav:[&>a]:before:hidden @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[1_0_45px] @max-[13rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
 
 /// The same with five places, whose names run out of room sooner: under 16.25rem.
-const LARGE_TEXT_FIVE: &str = "@max-[16.25rem]/bottom-nav:[&>a]:before:hidden @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[0_0_45px] @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
+const LARGE_TEXT_FIVE: &str = "@max-[16.25rem]/bottom-nav:[&>a]:before:hidden @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])]:flex-[1_0_45px] @max-[16.25rem]/bottom-nav:[&>a:not([aria-current=page])>span:last-child]:sr-only";
 
 /// Beside the page's own controls, each item keeps to its own width.
 const BESIDE_MIDDLE: &str = "gap-2 [&>a]:min-w-[56px] [&>a]:px-3";
@@ -428,7 +428,7 @@ mod tests {
         assert!(share(5).contains("20cqi"));
         assert!(ASIDE.contains("flex-none"));
         for large in [LARGE_TEXT, LARGE_TEXT_FIVE] {
-            assert!(large.contains(":flex-[0_0_45px]"));
+            assert!(large.contains(":flex-[1_0_45px]"));
             assert!(large.contains(":sr-only"));
         }
         assert!(!BESIDE_MIDDLE.contains("cqi"));

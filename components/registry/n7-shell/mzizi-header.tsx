@@ -268,7 +268,7 @@ export function MziziHeader({
                 <SidebarTrigger
                   className={cn(
                     // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
-                    "-ml-2 text-muted-foreground md:pointer-fine:size-[45px] [&_svg]:size-6",
+                    "-ml-[8px] text-muted-foreground md:pointer-fine:size-[45px] [&_svg]:size-[24px]",
                     sidebarTrigger === "phone" && "md:hidden"
                   )}
                 />
