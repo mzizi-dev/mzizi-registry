@@ -19,6 +19,27 @@ Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That
 - **`facts`:** facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". The card fetches nothing. An empty fact keeps its line's room, so weather that is read after the card shows moves nothing when it arrives.
 - **`as`:** the card is a `<div>` where it isn't in a list, such as in a card deck.
 
+## [4.68.0] - 2026-12-26
+
+Releases the changes merged since 4.67.0 as the next minor (nyuchi/.github#80). The Profile and Settings pages have more room round their titles and rows, and every pattern stylesheet passes `mz floor`. No app changes its code. The Mzizi Roots crates stay at 0.20.0.
+
+### Fixed — Profile, Settings and the update prompt keep the spacing floor (2026-12-26, #866)
+
+Refs #866. `mz floor` flagged 34 lines in four pattern stylesheets, so the beta's Checks page failed. The lines that were too tight have more room, and the ones that are right say why.
+
+- **`mzizi-profile.css`:** a group's title and description, and an open section's title, description and way back, start 14px in, in line with the words in the cards under them (5px before). A row's label and its description are 7px apart, as are the name, handle, place and email on the profile card (3px before). The theme choice has 14px round it (12px before).
+- **`mzizi-shell.css`:** the Astro update prompt's buttons have at least 14px beside their words (12px before).
+- **Lines that stay, each with its reason in the file:** headings and initials set tighter than body text, a photo over its band, icon-only buttons, the pencil beside a name, a tab's least room on a small phone, the theme pictures, screen-reader-only clips, and parts whose contents carry the inset.
+- **No size changes** in `mzizi-reading-page.css` and `mzizi-tv-settings.css`.
+
+## [4.67.0] - 2026-12-26
+
+Releases the changes merged since 4.66.0 as the next minor (nyuchi/.github#80). The agent skills are 0.33.0, so the API serves the same skills as npm and the MCP server. No component, token or stylesheet changes. The Mzizi Roots crates stay at 0.20.0.
+
+### Changed — take `@nyuchi/mzizi-skills` 0.33.0 (2026-12-26, #866)
+
+Refs #866. The agent skills teach the phone menu's four places with a fifth beside them, the header, phone menu, Profile and Settings for sites with no React, the crates at 0.20.0, and the Dashboard Standard's buttons and fields as pills. Generated with `pnpm skills:generate` and `pnpm plugin:skills`; the plugin descriptions name 0.33.0.
+
 ## [4.66.0] - 2026-12-26
 
 Releases the changes merged since 4.65.0 as the next minor (nyuchi/.github#80). The Astro phone menu takes each item's own current, so a page built once as a shell can use it. In React, the menu's round button shows that it is the current page. No app changes its code. The Mzizi Roots crates stay at 0.20.0.

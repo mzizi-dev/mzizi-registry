@@ -83,7 +83,7 @@
   justify-content: center;
   width: 2.8125rem;
   height: 2.8125rem;
-  margin-inline-start: -0.5rem; /* lines the icon up with the page's edge */
+  margin-inline-start: -0.5rem; /* mzizi-spacing-exempt: an icon-only button; its icon stands near the page's edge */
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
@@ -98,7 +98,7 @@
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
+  margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -233,7 +233,7 @@
   width: min(18rem, calc(100vw - 1.75rem));
   max-height: calc(100dvh - 5.5rem);
   margin: 0;
-  padding: 0;
+  padding: 0; /* mzizi-spacing-exempt: the parts inside carry the inset */
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 17px;
@@ -287,7 +287,7 @@
   align-items: center;
   gap: 0.4375rem;
   min-height: 3.0625rem;
-  margin-bottom: -1px; /* the current view's line lies on the bar's */
+  margin-bottom: -1px; /* mzizi-spacing-exempt: the current view's line lies on the bar's */
   padding-inline: 0.875rem;
   border-bottom: 3px solid transparent;
   color: var(--foreground);
@@ -395,7 +395,7 @@
   /* As wide as the pill is tall: a place's own height (50px, or an icon over its name when that is
      taller, at larger text) plus the pill's inset and border. Neither grows past what it holds. */
   width: calc(max(min(3.125rem, 50px), min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px);
-  padding: 0;
+  padding: 0; /* mzizi-spacing-exempt: an icon alone, centred in its round button */
   border: 1px solid var(--border);
   background-color: var(--card);
   box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
@@ -440,10 +440,10 @@
   padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 48rem) {
-  [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="md"]) [data-slot="app-main"] { padding-bottom: 0; }
+  [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="md"]) [data-slot="app-main"] { padding-bottom: 0; } /* mzizi-spacing-exempt: no menu at this width, so no room kept for it */
 }
 @media (min-width: 64rem) {
-  [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="lg"]) [data-slot="app-main"] { padding-bottom: 0; }
+  [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="lg"]) [data-slot="app-main"] { padding-bottom: 0; } /* mzizi-spacing-exempt: as above */
   /* Beside the sidebar, not over it. */
   [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + min(1.125rem, 18px)); }
 }
@@ -479,8 +479,8 @@
     inset: auto;
     width: 1px;
     height: 1px;
-    margin: -1px;
-    padding: 0;
+    margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
+    padding: 0; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     overflow: hidden;
     border: 0;
     clip-path: inset(50%);
@@ -534,7 +534,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 }
 [data-slot="update-prompt-update"] {
   flex: 1 1 0;
-  padding-inline: 0.75rem;
+  padding-inline: 0.875rem;
   background-color: var(--primary);
   color: var(--primary-foreground);
   &:hover { background-color: color-mix(in oklab, var(--primary) 90%, transparent); }
@@ -547,7 +547,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 [data-size="compact"] > [data-slot="update-prompt-actions"] > button {
   flex: none;
   min-height: 2.8125rem;
-  padding-inline: 0.75rem;
+  padding-inline: 0.875rem;
 }
 [data-size="compact"] [data-slot="update-prompt-later"] {
   background-color: transparent;
