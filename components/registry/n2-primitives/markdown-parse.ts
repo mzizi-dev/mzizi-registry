@@ -781,28 +781,22 @@ const AUTOLINK_TRAIL = new Set(Array.from(".,;:!?)]'\"*_"));
  * `(see https://example.org)` does not swallow the closing parenthesis.
  */
 function trimAutolink(raw: string): string {
+  // Counted once, then kept in step as characters leave the end, so an address that ends in a
+  // long run of `)` stays linear.
+  let open = 0;
+  let close = 0;
+  for (const ch of raw) {
+    if (ch === "(") open++;
+    else if (ch === ")") close++;
+  }
   let end = raw.length;
   while (end > 0) {
     const c = raw.charAt(end - 1);
     if (c === ")") {
-      let open = 0;
-      let close = 0;
-      for (let k = 0; k < end; k++) {
-        const ch = raw.charAt(k);
-        if (ch === "(") open++;
-        else if (ch === ")") close++;
-      }
-      if (close > open) {
-        end--;
-        continue;
-      }
-      break;
-    }
-    if (AUTOLINK_TRAIL.has(c)) {
-      end--;
-      continue;
-    }
-    break;
+      if (close <= open) break;
+      close--;
+    } else if (!AUTOLINK_TRAIL.has(c)) break;
+    end--;
   }
   return raw.slice(0, end);
 }

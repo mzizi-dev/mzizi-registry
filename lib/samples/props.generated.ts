@@ -2384,6 +2384,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "card-deck": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CardDeckLabels>",
+      "required": false
+    }
+  ],
   "carousel": [
     {
       "name": "opts",
@@ -4239,7 +4251,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "mediaPosition",
+      "type": "\"top\" | \"end\"",
+      "required": false
+    },
+    {
+      "name": "as",
+      "type": "\"li\" | \"div\"",
+      "required": false
+    },
+    {
       "name": "media",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "credit",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "facts",
       "type": "ReactNode",
       "required": false
     },

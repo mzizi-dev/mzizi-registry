@@ -5,7 +5,8 @@
  *
  *   media (image, `media` slot, or a monogram) · eyebrow · title (the
  *   primary link, covering the card) · time · badge · figure · summary ·
- *   meta (place, then `meta` items) · actions ("Open in Mukoko", `actions`)
+ *   meta (place, then `meta` items) · facts (`facts` slot: one to a line, each
+ *   with its icon) · actions ("Open in Mukoko", `actions`)
  *
  * Variants change emphasis, never structure:
  * - `article` (news): a 16:9 image on top; eyebrow = source or category;
@@ -16,8 +17,12 @@
  *   is no image; badge = Public / Broadcast; meta = members, categories.
  * - `place` (weather, directories): `figure` large on the right (e.g.
  *   "24°"), `figureLabel` under it ("Partly cloudy"); eyebrow = region.
+ *   With a photo (`mediaPosition="top"`, or `media`) and its `credit`, and
+ *   `facts` such as "24 events" and the weather now, it is a city's card.
  *
- * Renders its own `<li>`: it goes in a ResultGrid. Every prop is a plain
+ * Renders its own `<li>` for a ResultGrid, or a `<div>` (`as`) where it isn't
+ * in a list, such as in a card deck. An empty child of `facts` keeps its
+ * line's room, so a fact that is read later moves nothing. Every prop is a plain
  * string, and empty text hides itself, so a server-filled shell can use it
  * as a fragment with `{{placeholders}}`. Badge tones are a data attribute
  * styled by classes (no inline style), so a placeholder can set the tone.
@@ -59,6 +64,14 @@ interface Props {
   external?: boolean;
   /** Heading level of the title (default 3: under a section's h2). */
   level?: 2 | 3 | 4;
+  /**
+   * Where the picture goes: across the top, or a small square on the right.
+   * Unset, `media` and the images of `article` and `event` go on top, and the
+   * image of `circle` and `place` is a small round one beside the title.
+   */
+  mediaPosition?: "top" | "end";
+  /** `div` where the card isn't in a list. */
+  as?: "li" | "div";
 }
 const {
   variant,
@@ -81,43 +94,51 @@ const {
   appLabel = "Open in Mukoko",
   external = false,
   level = 3,
+  mediaPosition,
+  as: Card = "li",
 } = Astro.props;
 const Heading = `h${level}` as "h2" | "h3" | "h4";
 const hasMedia = Astro.slots.has("media");
 const top = variant === "article" || variant === "event";
+const picture = hasMedia || image !== undefined;
+const atEnd = picture && mediaPosition === "end";
+const onTop = picture && !atEnd && (hasMedia || top || mediaPosition === "top");
 const hasMeta = place !== undefined || meta.length > 0;
 const hasActions = appHref !== undefined || Astro.slots.has("actions");
 const tones =
   "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-cobalt-container data-[tone=info]:text-cobalt-on-container data-[tone=success]:bg-malachite-container data-[tone=success]:text-malachite-on-container data-[tone=warning]:bg-gold-container data-[tone=warning]:text-gold-on-container data-[tone=danger]:bg-terracotta-container data-[tone=danger]:text-terracotta-on-container";
 ---
 
-<li class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant}>
+<Card class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant}>
   <article class="flex h-full flex-col">
     {
-      hasMedia ? (
-        <div class="bg-muted" data-slot="discover-card-media">
-          <slot name="media" />
+      onTop && (
+        <div class="relative bg-muted" data-slot={hasMedia ? "discover-card-media" : undefined}>
+          {hasMedia ? (
+            <slot name="media" />
+          ) : (
+            <img src={image} alt={imageAlt} width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full bg-muted object-cover" data-slot="discover-card-media" />
+          )}
+          {Astro.slots.has("credit") && (
+            <span class="dark absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-background/80 px-3.5 py-0.5 text-caption text-foreground [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-ring" data-slot="discover-card-credit">
+              <slot name="credit" />
+            </span>
+          )}
         </div>
-      ) : (
-        top &&
-        image !== undefined && (
-          <img src={image} alt={imageAlt} width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full bg-muted object-cover" data-slot="discover-card-media" />
-        )
       )
     }
     <div class="flex flex-1 flex-col gap-3 p-5">
       <div class="flex items-start gap-3">
         {
-          !top && !hasMedia && image !== undefined ? (
+          !picture && !top && initial !== undefined && (
+            <span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-h5 font-bold text-foreground" data-slot="discover-card-initial">
+              {initial}
+            </span>
+          )
+        }
+        {
+          picture && !onTop && !atEnd && (
             <img src={image} alt={imageAlt} width="48" height="48" loading="lazy" decoding="async" class="size-12 shrink-0 rounded-full bg-muted object-cover" data-slot="discover-card-media" />
-          ) : (
-            !top &&
-            !hasMedia &&
-            initial !== undefined && (
-              <span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-h5 font-bold text-foreground" data-slot="discover-card-initial">
-                {initial}
-              </span>
-            )
           )
         }
         <div class="min-w-0 flex-1">
@@ -155,6 +176,17 @@ const tones =
             </span>
           )
         }
+        {
+          atEnd && (
+            <div class="size-24 shrink-0 overflow-hidden rounded-md bg-muted" data-slot={hasMedia ? "discover-card-media" : undefined}>
+              {hasMedia ? (
+                <slot name="media" />
+              ) : (
+                <img src={image} alt={imageAlt} width="96" height="96" loading="lazy" decoding="async" class="size-full object-cover" data-slot="discover-card-media" />
+              )}
+            </div>
+          )
+        }
       </div>
       {summary !== undefined && <p class="line-clamp-3 text-body-sm text-muted-foreground empty:hidden">{summary}</p>}
       {
@@ -165,6 +197,13 @@ const tones =
               <li class="empty:hidden">{m}</li>
             ))}
           </ul>
+        )
+      }
+      {
+        Astro.slots.has("facts") && (
+          <div class="mt-auto grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-center *:gap-2 [&_svg]:size-4 [&_svg]:shrink-0" data-slot="discover-card-facts">
+            <slot name="facts" />
+          </div>
         )
       }
       {
@@ -181,4 +220,4 @@ const tones =
       }
     </div>
   </article>
-</li>
+</Card>

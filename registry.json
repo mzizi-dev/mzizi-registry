@@ -3358,6 +3358,46 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["components", "primitives"],
+      "dependencies": [],
+      "description": "A stack of cards to swipe through, with any card inside it: cities, events, stories. A finger, a mouse, two buttons or the arrow keys turn it. It goes round and never moves by itself.",
+      "docs": "Use it for: Cities or events beside a page's heading, A few picks to flick through on a phone, Any set of cards that deserves more than a row.\nIncludes: A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page, A swipe never opens the card, and a tap does, Every card comes with the page, so the front one shows before any script runs, No styling class: the look is in styles/pattern/card-deck.css.\nAccessibility: Named by its label, and says which card is in front, Two 48px buttons and the arrow keys do what a swipe does, Only the front card can be reached, and the keyboard's focus follows it, No movement with reduced motion.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/card-deck",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/card-deck.tsx",
+          "target": "components/ui/card-deck.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Named by its label, and says which card is in front",
+          "Two 48px buttons and the arrow keys do what a swipe does",
+          "Only the front card can be reached, and the keyboard's focus follows it",
+          "No movement with reduced motion"
+        ],
+        "collection": "components",
+        "features": [
+          "A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page",
+          "A swipe never opens the card, and a tap does",
+          "Every card comes with the page, so the front one shows before any script runs",
+          "No styling class: the look is in styles/pattern/card-deck.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Cities or events beside a page's heading",
+          "A few picks to flick through on a phone",
+          "Any set of cards that deserves more than a row"
+        ]
+      },
+      "name": "card-deck",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "title": "Card Deck",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["components", "primitives"],
       "dependencies": ["embla-carousel-react"],
       "description": "A carousel with motion and swipe built using Embla.",
       "docs": "Use it for: Image galleries with swipe on mobile, Featured product rotation on homepages, Onboarding step sequence with swipe, Testimonial and review rotation, Multi-image product showcases.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/carousel",
@@ -7394,8 +7434,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "pages"],
       "dependencies": [],
-      "description": "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\").",
-      "docs": "Use it for: ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard).\nIncludes: Renders its own <li>, to sit in a ResultGrid., The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable., The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\")., Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`..\nAccessibility: Media and the monogram are decorative (alt=\"\", aria-hidden) unless `imageAlt` says more; meaning is never colour alone (badges carry text)..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/discover-card",
+      "description": "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, facts, and actions (\"Open in Mukoko\"). As a place card it takes a photo with its credit, and facts with an icon such as the number of events and the weather now; it fetches nothing itself.",
+      "docs": "Use it for: A place or city card: photo with credit, how many events, the weather now, ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard).\nIncludes: Renders its own <li>, to sit in a ResultGrid, or a <div> with `as`., Place card: a photo across the top (`mediaPosition`), its `credit` in a badge inside it, and `facts` with an icon, one to a line; an empty fact keeps its room., The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable., The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\")., Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`..\nAccessibility: Media and the monogram are decorative (alt=\"\", aria-hidden) unless `imageAlt` says more; meaning is never colour alone (badges carry text)..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/discover-card",
       "files": [
         {
           "path": "components/registry/n6-pages/discover-card.tsx",
@@ -7410,7 +7450,8 @@
         "collection": "discover",
         "contract": "discover/discover-card",
         "features": [
-          "Renders its own <li>, to sit in a ResultGrid.",
+          "Renders its own <li>, to sit in a ResultGrid, or a <div> with `as`.",
+          "Place card: a photo across the top (`mediaPosition`), its `credit` in a badge inside it, and `facts` with an icon, one to a line; an empty fact keeps its room.",
           "The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable.",
           "The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\").",
           "Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`."
@@ -7419,6 +7460,7 @@
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
         "useCases": [
+          "A place or city card: photo with credit, how many events, the weather now",
           "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard)"
         ]
       },

@@ -538,6 +538,7 @@ describe("MarkdownRenderer (React)", () => {
     ["unmatched italics inside a link", 8_000, (n: number) => "[" + "*x ".repeat(n) + "](https://x.org)"],
     ["unmatched strikethrough", 8_000, (n: number) => "~~a ".repeat(n)],
     ["failed bare addresses", 4_000, (n: number) => "https://[".repeat(n)],
+    ["a bare address ending in brackets", 60_000, (n: number) => "https://a.org" + ")".repeat(n)],
     ["deep quotes and lists", 125, (n: number) => "> ".repeat(n) + "x\n" + "  ".repeat(n) + "- y"],
   ])("renders hostile input in linear time: %s", (_say, n, input) => {
     expect(linearViolations(input, (s) => html(s), { n })).toEqual([])

@@ -862,21 +862,20 @@ fn is_autolink_trail(c: char) -> bool {
 /// `(see https://example.org)` does not swallow the closing parenthesis.
 fn trim_autolink(raw: &str) -> String {
     let mut chars: Vec<char> = raw.chars().collect();
+    // Counted once, then kept in step as characters leave the end, so an address that ends in a
+    // long run of `)` stays linear.
+    let open = chars.iter().filter(|&&x| x == '(').count();
+    let mut close = chars.iter().filter(|&&x| x == ')').count();
     while let Some(&c) = chars.last() {
         if c == ')' {
-            let open = chars.iter().filter(|&&x| x == '(').count();
-            let close = chars.iter().filter(|&&x| x == ')').count();
-            if close > open {
-                chars.pop();
-                continue;
+            if close <= open {
+                break;
             }
+            close -= 1;
+        } else if !is_autolink_trail(c) {
             break;
         }
-        if is_autolink_trail(c) {
-            chars.pop();
-            continue;
-        }
-        break;
+        chars.pop();
     }
     chars.into_iter().collect()
 }

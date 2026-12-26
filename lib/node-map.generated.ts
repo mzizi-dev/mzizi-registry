@@ -107,6 +107,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "canvas-chart": "n2",
   "caption-editor": "n2",
   card: "n2",
+  "card-deck": "n2",
   carousel: "n2",
   "cart-item": "n2",
   "category-browser": "n2",
