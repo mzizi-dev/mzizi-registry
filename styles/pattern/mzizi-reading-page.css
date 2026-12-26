@@ -38,7 +38,7 @@
   & :is(h1, h2) {
     font-family: var(--font-family-serif);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.25; /* mzizi-spacing-exempt: headings, not body text */
   }
   & h1 { font-size: 1.9em; }
   & h2 { font-size: 1.4em; }
@@ -73,7 +73,7 @@
   align-self: flex-start;
   gap: 0.4375rem;
   min-height: 2.8125rem;
-  padding-inline: 0.3125rem 0.875rem;
+  padding-inline: 0.3125rem 0.875rem; /* mzizi-spacing-exempt: the arrow is on the narrow side, near the text's edge; the words have the full inset */
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
