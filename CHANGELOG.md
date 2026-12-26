@@ -14,6 +14,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Refs #866. `mzizi-bottom-nav` in React lost the muted disc on a current fifth place, so only the icon's colour told it apart. It now fills like the current place in the pill. The Astro and Rust builds already did.
 
+### Added — the Astro phone menu takes each item's own current (unreleased, #889)
+
+Refs #866. A page built once as a shell, such as app.mukoko.com's, fills in which place is current per request. It can now use `mzizi-bottom-nav.astro` itself in place of a copy.
+
+- **`BottomNavItem`:** a `NavItem` with an optional `current`, read as DiscoverShell's links read theirs: true or "page" sets `aria-current="page"`, false leaves it off, and any other string is written as it is. Without it, the menu works as before.
+
 ## [4.65.0] - 2026-12-25
 
 Releases the change merged since 4.64.0 as the next minor (nyuchi/.github#80). The phone menu holds four places, and a fifth stands beside it as its own round button, on a solid strip in place of the fade. No app changes its code. The Mzizi Roots crates stay at 0.20.0.

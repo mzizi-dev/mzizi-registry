@@ -19,9 +19,18 @@
 import Icon from "./site-icon.astro";
 import { containsHref, currentHref, type NavItem } from "./app-nav";
 
+/**
+ * A place in the menu. `current` marks it as DiscoverShell's links do: true
+ * (or "page") sets aria-current="page", false leaves it off, and any other
+ * string is written as it is, for a page built once as a shell whose server
+ * fills in each item's value. Without it, the current place comes from
+ * `current` on the menu, or the page's address.
+ */
+export type BottomNavItem = NavItem & { current?: boolean | string };
+
 interface Props {
   /** Up to five places: the first four in the pill, a fifth as the round button to its right. */
-  items: NavItem[];
+  items: BottomNavItem[];
   /** The menu's accessible name. */
   label?: string;
   /** The current place, by its href. Read from the page's address when left out. */
@@ -32,6 +41,10 @@ interface Props {
 const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
 // Four in the pill; a fifth stands outside it, to its right.
+const mark = (item: BottomNavItem) =>
+  item.current === undefined
+    ? containsHref(item, current) ? "page" : undefined
+    : item.current === true ? "page" : item.current === false ? undefined : item.current;
 const group = items.slice(0, 4);
 const aside = items[4];
 ---
@@ -40,7 +53,7 @@ const aside = items[4];
   <div data-slot="bottom-nav-group">
     {
       group.map((item) => (
-        <a href={item.href} aria-current={containsHref(item, current) ? "page" : undefined} data-slot="bottom-nav-item">
+        <a href={item.href} aria-current={mark(item)} data-slot="bottom-nav-item">
           {item.icon && <Icon name={item.icon} />}
           <span data-slot="bottom-nav-label">{item.label}</span>
         </a>
@@ -49,7 +62,7 @@ const aside = items[4];
   </div>
   {
     aside && (
-      <a href={aside.href} aria-current={containsHref(aside, current) ? "page" : undefined} data-slot="bottom-nav-item" data-aside>
+      <a href={aside.href} aria-current={mark(aside)} data-slot="bottom-nav-item" data-aside>
         {aside.icon && <Icon name={aside.icon} />}
         <span data-slot="bottom-nav-label">{aside.label}</span>
       </a>
