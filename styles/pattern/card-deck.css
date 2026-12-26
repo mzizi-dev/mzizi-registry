@@ -1,0 +1,79 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * card-deck.css: the Mzizi look of a deck of cards to swipe through.
+ *
+ * It targets the attributes that card-deck emits, and reads values only from
+ * tokens.css. Load it once in the app's global stylesheet. Without it the cards
+ * are a plain column, all of them on show.
+ *
+ * The front card leans on nothing: the ones behind it show past its right edge,
+ * so it is plain that there are more. The deck keeps room for them.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --easing-standard --foreground --fs-small
+ *   --motion-standard --muted --r-card --ring
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="card-deck-stack"] {
+  display: grid;
+  /* A finger that goes up or down still scrolls the page. */
+  &[data-many] {
+    padding-right: 9%; /* mzizi-spacing-exempt: room for the cards behind, not an inset of text */
+    touch-action: pan-y;
+    user-select: none;
+  }
+}
+
+/* Every card lies in the same cell. `data-place` says how far back it is. */
+[data-slot="card-deck-card"] {
+  display: flex;
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: var(--r-card);
+  box-shadow: 0 3px 7px color-mix(in oklab, var(--foreground) 20%, transparent);
+  transition: transform var(--motion-standard) var(--easing-standard), opacity var(--motion-standard) var(--easing-standard);
+  & > * { flex: 1; }
+  &[data-place="front"] { z-index: 3; }
+  &[data-place="next"] { z-index: 2; transform: translateX(7%) scale(0.95); }
+  &[data-place="after"] { z-index: 1; transform: translateX(14%) scale(0.9); }
+  &[data-place="waiting"] { transform: translateX(14%) scale(0.9); opacity: 0; }
+  &[data-place="turned"] { z-index: 4; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
+}
+
+/* The card is under the finger, so it doesn't lag behind it. */
+[data-slot="card-deck-stack"][data-dragging] > [data-slot="card-deck-card"] { transition: none; }
+
+[data-slot="card-deck-nav"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+[data-slot="card-deck-turn"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  min-height: 3rem;
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  & > svg { width: 1.25rem; height: 1.25rem; }
+  &:hover { background-color: var(--muted); }
+  &:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+}
+
+[data-slot="card-deck-count"] {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="card-deck-card"] { transition: none; }
+}

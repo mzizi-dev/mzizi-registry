@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `card-deck`: a stack of cards to swipe through (2026-12-26, #895)
+
+Refs #866. Mukoko Events had its own deck of cards beside the headings of Home and Discover, and the registry had none. It is now a component, for React.
+
+- **Any cards go in it.** The front one is in reach, the next two show behind it, and it goes round. It never moves by itself.
+- **A finger, a mouse, two buttons or the arrow keys turn it.** On an iPhone a swipe turns it too: Safari reports a finger that passes from one part of a card to the next as if it had let go, and the deck knows the difference. A finger that goes up or down scrolls the page, and a swipe never opens the card.
+- **No styling class.** The look is in `styles/pattern/card-deck.css`, which an app loads once. Without it the cards are a plain column.
+
 ### Added — the Discover card is a place card too: a photo with its credit, and facts with an icon (2026-12-26, #894)
 
 Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That place card should be an Mzizi component so it can be reused where needed". Mukoko Events had its own copy of `discover-card` with these parts. They are now in the component, in Astro and React, under contract `discover/discover-card` 1.1.0.

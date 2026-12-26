@@ -7,7 +7,7 @@
  *                  colour, radius, font, padding or identity-bearing value.
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
- *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css and mzizi-reading-page.css do the same.
+ *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css, mzizi-reading-page.css and card-deck.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -184,6 +184,7 @@ describe.each([
   ["mzizi-tv-nav.css", "n7-shell/mzizi-tv-nav.tsx", ["tv-nav-item"]],
   ["mzizi-tv-settings.css", "n13-identity/mzizi-tv-settings.tsx", ["tv-settings-section"]],
   ["mzizi-reading-page.css", "n6-pages/mzizi-reading-page.tsx", ["page-body-back"]],
+  ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
 ])("%s draws its component", (sheet, component, controls) => {
   const css = read(sheet)
   const source = readFileSync(path.join(DIR, "../../components/registry", component), "utf8")

@@ -162,6 +162,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n2-primitives/camera-viewfinder.tsx",
   "n2-primitives/canvas-chart.tsx",
   "n2-primitives/caption-editor.tsx",
+  "n2-primitives/card-deck.tsx",
   "n2-primitives/card.astro",
   "n2-primitives/card.mz",
   "n2-primitives/card.rs",

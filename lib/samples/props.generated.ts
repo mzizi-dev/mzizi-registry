@@ -2384,6 +2384,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "card-deck": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CardDeckLabels>",
+      "required": false
+    }
+  ],
   "carousel": [
     {
       "name": "opts",

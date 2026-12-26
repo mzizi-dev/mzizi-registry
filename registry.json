@@ -3358,6 +3358,46 @@
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["components", "primitives"],
+      "dependencies": [],
+      "description": "A stack of cards to swipe through, with any card inside it: cities, events, stories. A finger, a mouse, two buttons or the arrow keys turn it. It goes round and never moves by itself.",
+      "docs": "Use it for: Cities or events beside a page's heading, A few picks to flick through on a phone, Any set of cards that deserves more than a row.\nIncludes: A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page, A swipe never opens the card, and a tap does, Every card comes with the page, so the front one shows before any script runs, No styling class: the look is in styles/pattern/card-deck.css.\nAccessibility: Named by its label, and says which card is in front, Two 48px buttons and the arrow keys do what a swipe does, Only the front card can be reached, and the keyboard's focus follows it, No movement with reduced motion.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/card-deck",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/card-deck.tsx",
+          "target": "components/ui/card-deck.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Named by its label, and says which card is in front",
+          "Two 48px buttons and the arrow keys do what a swipe does",
+          "Only the front card can be reached, and the keyboard's focus follows it",
+          "No movement with reduced motion"
+        ],
+        "collection": "components",
+        "features": [
+          "A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page",
+          "A swipe never opens the card, and a tap does",
+          "Every card comes with the page, so the front one shows before any script runs",
+          "No styling class: the look is in styles/pattern/card-deck.css"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Cities or events beside a page's heading",
+          "A few picks to flick through on a phone",
+          "Any set of cards that deserves more than a row"
+        ]
+      },
+      "name": "card-deck",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "title": "Card Deck",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["components", "primitives"],
       "dependencies": ["embla-carousel-react"],
       "description": "A carousel with motion and swipe built using Embla.",
       "docs": "Use it for: Image galleries with swipe on mobile, Featured product rotation on homepages, Onboarding step sequence with swipe, Testimonial and review rotation, Multi-image product showcases.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/carousel",
