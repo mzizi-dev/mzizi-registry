@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Fixed — a swipe on a card deck can start on one of its buttons (2026-12-26, #PRNUM)
+### Fixed — a swipe on a card deck can start on one of its buttons (2026-12-26, #907)
 
 Closes #906. On a phone the deck's two buttons stand on the picture, just where a thumb comes down to swipe, and a swipe that started on one did nothing. It now moves the card as it does anywhere else on the picture. A tap on a button still turns one card, and so does a tap that slipped a little.
 
