@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the Discover card is a place card too: a photo with its credit, and facts with an icon (2026-12-26, #894)
+
+Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That place card should be an Mzizi component so it can be reused where needed". Mukoko Events had its own copy of `discover-card` with these parts. They are now in the component, in Astro and React, under contract `discover/discover-card` 1.1.0.
+
+- **`mediaPosition`:** a picture goes across the top or in a 96px square on the right, for every variant. A place's `image` can now fill the top of its card. Unset, each variant draws its picture where it did before.
+- **`credit`:** who took the picture, in a badge inside it. Its links sit above the card's own link.
+- **`facts`:** facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". The card fetches nothing. An empty fact keeps its line's room, so weather that is read after the card shows moves nothing when it arrives.
+- **`as`:** the card is a `<div>` where it isn't in a list, such as in a card deck.
+
 ## [4.66.0] - 2026-12-26
 
 Releases the changes merged since 4.65.0 as the next minor (nyuchi/.github#80). The Astro phone menu takes each item's own current, so a page built once as a shell can use it. In React, the menu's round button shows that it is the current page. No app changes its code. The Mzizi Roots crates stay at 0.20.0.

@@ -7394,8 +7394,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "pages"],
       "dependencies": [],
-      "description": "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\").",
-      "docs": "Use it for: ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard).\nIncludes: Renders its own <li>, to sit in a ResultGrid., The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable., The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\")., Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`..\nAccessibility: Media and the monogram are decorative (alt=\"\", aria-hidden) unless `imageAlt` says more; meaning is never colour alone (badges carry text)..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/discover-card",
+      "description": "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, facts, and actions (\"Open in Mukoko\"). As a place card it takes a photo with its credit, and facts with an icon such as the number of events and the weather now; it fetches nothing itself.",
+      "docs": "Use it for: A place or city card: photo with credit, how many events, the weather now, ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard).\nIncludes: Renders its own <li>, to sit in a ResultGrid, or a <div> with `as`., Place card: a photo across the top (`mediaPosition`), its `credit` in a badge inside it, and `facts` with an icon, one to a line; an empty fact keeps its room., The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable., The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\")., Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`..\nAccessibility: Media and the monogram are decorative (alt=\"\", aria-hidden) unless `imageAlt` says more; meaning is never colour alone (badges carry text)..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/discover-card",
       "files": [
         {
           "path": "components/registry/n6-pages/discover-card.tsx",
@@ -7410,7 +7410,8 @@
         "collection": "discover",
         "contract": "discover/discover-card",
         "features": [
-          "Renders its own <li>, to sit in a ResultGrid.",
+          "Renders its own <li>, to sit in a ResultGrid, or a <div> with `as`.",
+          "Place card: a photo across the top (`mediaPosition`), its `credit` in a badge inside it, and `facts` with an icon, one to a line; an empty fact keeps its room.",
           "The title is a heading containing the one primary link, stretched over the card (`after:inset-0`); other actions sit above it (`z-10`) and stay separately focusable.",
           "The app link's accessible name includes the title (\"Open in Mukoko: Harare Runners\").",
           "Badge tones are a `data-tone` attribute styled by classes; status tones use the status minerals, `brand` uses `--primary`."
@@ -7419,6 +7420,7 @@
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
         "useCases": [
+          "A place or city card: photo with credit, how many events, the weather now",
           "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard)"
         ]
       },

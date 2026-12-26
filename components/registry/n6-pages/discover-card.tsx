@@ -2,7 +2,8 @@
  * DiscoverCard — ONE card for every Discover page, with typed variants
  * (`article`, `event`, `circle`, `place`) that share one anatomy: media ·
  * eyebrow · title (the primary link, covering the card) · time · badge ·
- * figure · summary · meta · actions. Renders its own `<li>` for a ResultGrid;
+ * figure · summary · meta · facts · actions. Renders its own `<li>` for a
+ * ResultGrid, or a `<div>` where it isn't in a list, such as in a card deck;
  * empty text hides itself. Badge tones are a data attribute styled by classes.
  *
  * The React build of contract `discover/discover-card`, beside
@@ -45,8 +46,24 @@ export interface DiscoverCardProps {
   external?: boolean
   /** Heading level of the title (default 3: under a section's h2). */
   level?: 2 | 3 | 4
+  /**
+   * Where the picture goes: across the top, or a small square on the right.
+   * Unset, `media` and the images of `article` and `event` go on top, and the
+   * image of `circle` and `place` is a small round one beside the title.
+   */
+  mediaPosition?: "top" | "end"
+  /** `div` where the card isn't in a list. */
+  as?: "li" | "div"
   /** Custom media in place of `image`. */
   media?: ReactNode
+  /** Who took the picture, in a badge inside it: "Photo: name on source", with links. */
+  credit?: ReactNode
+  /**
+   * Facts with an icon, one to a line, e.g. how many events there are and the
+   * weather now. Each child is a line; an empty child keeps its line's room, so
+   * a fact that is read after the card shows moves nothing when it arrives.
+   */
+  facts?: ReactNode
   /** More actions after "Open in Mukoko". */
   actions?: ReactNode
 }
@@ -77,43 +94,63 @@ export function DiscoverCard({
   appLabel = "Open in Mukoko",
   external = false,
   level = 3,
+  mediaPosition,
+  as: Card = "li",
   media,
+  credit,
+  facts,
   actions,
 }: DiscoverCardProps) {
   const Heading = `h${level}` as "h2" | "h3" | "h4"
   const hasMedia = has(media)
   const top = variant === "article" || variant === "event"
+  const picture = hasMedia || image !== undefined
+  const atEnd = picture && mediaPosition === "end"
+  const onTop = picture && !atEnd && (hasMedia || top || mediaPosition === "top")
   const hasMeta = place !== undefined || meta.length > 0
   const hasActions = appHref !== undefined || has(actions)
   return (
-    <li
+    <Card
       className="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring"
       data-slot="discover-card"
       data-variant={variant}
     >
       <article className="flex h-full flex-col">
-        {hasMedia ? (
-          <div className="bg-muted" data-slot="discover-card-media">
-            {media}
+        {onTop && (
+          <div className="relative bg-muted" data-slot={hasMedia ? "discover-card-media" : undefined}>
+            {hasMedia ? (
+              media
+            ) : (
+              <img
+                src={image}
+                alt={imageAlt}
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                className="aspect-video w-full bg-muted object-cover"
+                data-slot="discover-card-media"
+              />
+            )}
+            {has(credit) && (
+              <p className="dark absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-background/80 px-3.5 py-0.5 text-caption text-foreground [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-ring" data-slot="discover-card-credit">
+                {credit}
+              </p>
+            )}
           </div>
-        ) : (
-          top &&
-          image !== undefined && (
-            <img
-              src={image}
-              alt={imageAlt}
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-              className="aspect-video w-full bg-muted object-cover"
-              data-slot="discover-card-media"
-            />
-          )
         )}
         <div className="flex flex-1 flex-col gap-3 p-5">
           <div className="flex items-start gap-3">
-            {!top && !hasMedia && image !== undefined ? (
+            {!picture && !top && initial !== undefined && (
+              <span
+                aria-hidden="true"
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-h5 font-bold text-foreground"
+                data-slot="discover-card-initial"
+              >
+                {initial}
+              </span>
+            )}
+            {picture && !onTop && !atEnd && (
               <img
                 src={image}
                 alt={imageAlt}
@@ -124,18 +161,6 @@ export function DiscoverCard({
                 className="size-12 shrink-0 rounded-full bg-muted object-cover"
                 data-slot="discover-card-media"
               />
-            ) : (
-              !top &&
-              !hasMedia &&
-              initial !== undefined && (
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-h5 font-bold text-foreground"
-                  data-slot="discover-card-initial"
-                >
-                  {initial}
-                </span>
-              )
             )}
             <div className="min-w-0 flex-1">
               {eyebrow !== undefined && (
@@ -179,6 +204,27 @@ export function DiscoverCard({
                 {badge}
               </span>
             )}
+            {atEnd && (
+              <div
+                className="size-24 shrink-0 overflow-hidden rounded-md bg-muted"
+                data-slot={hasMedia ? "discover-card-media" : undefined}
+              >
+                {hasMedia ? (
+                  media
+                ) : (
+                  <img
+                    src={image}
+                    alt={imageAlt}
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover"
+                    data-slot="discover-card-media"
+                  />
+                )}
+              </div>
+            )}
           </div>
           {summary !== undefined && <p className="line-clamp-3 text-body-sm text-muted-foreground empty:hidden">{summary}</p>}
           {hasMeta && (
@@ -190,6 +236,11 @@ export function DiscoverCard({
                 </li>
               ))}
             </ul>
+          )}
+          {has(facts) && (
+            <div className="mt-auto grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-center *:gap-2 [&_svg]:size-4 [&_svg]:shrink-0" data-slot="discover-card-facts">
+              {facts}
+            </div>
           )}
           {hasActions && (
             <div className="relative z-10 flex flex-wrap items-center gap-control-between" data-slot="discover-card-actions">
@@ -204,6 +255,6 @@ export function DiscoverCard({
           )}
         </div>
       </article>
-    </li>
+    </Card>
   )
 }

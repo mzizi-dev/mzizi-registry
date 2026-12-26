@@ -4239,7 +4239,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "mediaPosition",
+      "type": "\"top\" | \"end\"",
+      "required": false
+    },
+    {
+      "name": "as",
+      "type": "\"li\" | \"div\"",
+      "required": false
+    },
+    {
       "name": "media",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "credit",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "facts",
       "type": "ReactNode",
       "required": false
     },
