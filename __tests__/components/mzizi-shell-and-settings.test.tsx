@@ -83,6 +83,25 @@ describe("MziziHeader", () => {
     ).toHaveLength(1);
   });
 
+  it("draws only the icons the product has, on plain buttons", () => {
+    const { box } = render(
+      <MziziHeader
+        appName="Travel guide"
+        sidebarTrigger="never"
+        icons={{ search: icons.search, action: icons.action }}
+        logo={<svg data-own-mark />}
+      />,
+    );
+    const group = box.querySelector('[data-slot="mzizi-header-icons"]')!;
+    expect([...group.children].map((e) => e.getAttribute("aria-label"))).toEqual([
+      "Search",
+      "Create event",
+    ]);
+    expect([...group.children].every((e) => !/(^| )bg-/.test(e.className))).toBe(true);
+    expect(box.querySelector('[data-slot="mzizi-header-logo"] [data-own-mark]')).not.toBeNull();
+    expect(box.querySelector('[data-slot="mzizi-header-logo"] img')).toBeNull();
+  });
+
   it("has no built-in sections, and marks the one shown", () => {
     const { box, rerender } = render(
       <MziziHeader appName="Events" sidebarTrigger="never" />,
@@ -187,55 +206,60 @@ describe("MziziBottomNav", () => {
     const pill = nav.querySelector('[data-slot="mzizi-bottom-nav-group"]')!;
     expect(pill.children[1].textContent).toBe("Harare");
     // Beside the page's own controls, an item keeps to its own width.
-    expect(nav.querySelector("a")!.classList.contains("flex-1")).toBe(false);
+    expect(nav.querySelector("a")!.className).not.toContain("cqi");
   });
 
-  it("gives up to four items equal slots, and on the floating bar puts a fifth outside the pill", () => {
-    const five = ["a", "b", "c", "d", "e"].map((id) => ({
+  const places = (n: number, apart = -1) =>
+    ["a", "b", "c", "d", "e"].slice(0, n).map((id, i) => ({
       ...items[0],
       id,
       href: `/${id}`,
+      aside: i === apart,
     }));
-    for (const n of [2, 3, 4, 5])
-      for (const variant of ["floating", "docked"] as const) {
-        const { box } = render(
-          <MziziBottomNav items={five.slice(0, n)} variant={variant} />,
-        );
-        const links = [...box.querySelectorAll("nav a")];
-        expect(links).toHaveLength(n);
-        const outside = variant === "floating" && n === 5;
-        const shared = outside ? links.slice(0, 4) : links;
-        expect(shared.every((a) => a.classList.contains("flex-1"))).toBe(true);
-        // A long name widens its own slot a little; the others give way.
-        expect(shared.every((a) => a.classList.contains("min-w-fit"))).toBe(true);
-        if (outside) {
-          const fifth = links[4]!;
-          expect(fifth.hasAttribute("data-aside")).toBe(true);
-          expect(fifth.closest('[data-slot="mzizi-bottom-nav-group"]')).toBeNull();
-          // Its icon only; its name stays in the link for a screen reader.
-          expect(fifth.querySelector("span")!.classList.contains("sr-only")).toBe(true);
-        } else {
-          expect(box.querySelector("[data-aside]")).toBeNull();
-        }
-      }
+
+  it("gives up to five items an equal share of the pill, however many there are", () => {
+    for (const n of [2, 3, 4, 5]) {
+      const { box } = render(<MziziBottomNav items={places(n)} />);
+      const pill = box.querySelector('[data-slot="mzizi-bottom-nav-group"]')!;
+      const links = [...pill.querySelectorAll("a")];
+      expect(links).toHaveLength(n);
+      expect(box.querySelector("[data-aside]")).toBeNull();
+      const share = { 2: "50cqi", 3: "33.33cqi", 4: "25cqi", 5: "20cqi" }[n]!;
+      expect(links.every((a) => a.classList.contains(`before:w-[${share}]`))).toBe(true);
+      // A long name takes a little from the others, and none runs past the pill.
+      expect(links.every((a) => a.classList.contains("min-w-0"))).toBe(true);
+    }
   });
 
-  it("fills the fifth place with the muted disc when it is the current page", () => {
-    const five = ["a", "b", "c", "d", "e"].map((id) => ({
-      ...items[0],
-      id,
-      href: `/${id}`,
-    }));
-    const fifth = (activeId: string) =>
+  it("sets an item with aside outside the pill, as a round button with its icon only", () => {
+    const { box } = render(<MziziBottomNav items={places(5, 4)} />);
+    const pill = box.querySelector('[data-slot="mzizi-bottom-nav-group"]')!;
+    expect(pill.querySelectorAll("a")).toHaveLength(4);
+    const apart = box.querySelector("[data-aside]")!;
+    expect(apart.closest('[data-slot="mzizi-bottom-nav-group"]')).toBeNull();
+    // Its name stays in the link for a screen reader.
+    expect(apart.querySelector("span")!.classList.contains("sr-only")).toBe(true);
+  });
+
+  it("keeps every item in the docked bar", () => {
+    const { box } = render(<MziziBottomNav items={places(5, 4)} variant="docked" />);
+    const links = [...box.querySelectorAll("nav a")];
+    expect(links).toHaveLength(5);
+    expect(links.every((a) => a.classList.contains("flex-1"))).toBe(true);
+    expect(box.querySelector("[data-aside]")).toBeNull();
+  });
+
+  it("fills the round button with the muted disc when it is the current page", () => {
+    const apart = (activeId: string) =>
       render(
-        <MziziBottomNav items={five} activeId={activeId} />,
+        <MziziBottomNav items={places(5, 4)} activeId={activeId} />,
       ).box.querySelector("[data-aside]")!;
-    const current = fifth("e");
+    const current = apart("e");
     expect(current.getAttribute("aria-current")).toBe("page");
     expect(current.classList.contains("bg-muted")).toBe(true);
     expect(current.classList.contains("bg-card")).toBe(false);
     expect(current.className).toContain("shadow-[inset_");
-    expect(fifth("a").classList.contains("bg-card")).toBe(true);
+    expect(apart("a").classList.contains("bg-card")).toBe(true);
   });
 });
 
@@ -254,7 +278,7 @@ describe("DashboardLayout", () => {
     expect(box.querySelectorAll("main, [role=main]")).toHaveLength(1);
     const target = box.querySelector("#main-content")!;
     expect(box.querySelector("main")!.contains(target)).toBe(true);
-    expect(target.className).toContain("6rem");
+    expect(target.className).toContain("6.5625rem");
     expect(box.textContent).not.toContain("v4.0.1");
   });
 });

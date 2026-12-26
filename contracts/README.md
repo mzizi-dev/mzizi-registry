@@ -52,8 +52,8 @@ Every format that exists is tested against the contract, here:
 | Contract                 | Component         | Node | Version | Astro `.astro`              | React `.tsx`                        | Rust `.rs`              |
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ----------------------- |
 | `app/app-shell`          | AppShell          | N7   | 1.2.0   | `app-shell`                 | `app-shell` (contract)              | —                       |
-| `app/header`             | Header            | N7   | 1.0.0   | `mzizi-header`              | —                                   | —                       |
-| `app/bottom-nav`         | BottomNav         | N7   | 1.2.0   | `mzizi-bottom-nav`          | —                                   | —                       |
+| `app/header`             | Header            | N7   | 1.1.0   | `mzizi-header`              | —                                   | —                       |
+| `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                   | —                       |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.0.0   | `mzizi-update-prompt`       | —                                   | —                       |
 | `app/side-nav`           | SideNav           | N7   | 1.0.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                       |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract) | —                       |

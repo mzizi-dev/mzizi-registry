@@ -1,13 +1,14 @@
 ---
 /**
- * MziziBottomNav (Astro) — a product's main menu on a phone: up to four
- * places in equal slots of a pill, and an optional fifth as its own round
- * button to the pill's right, showing its icon only. They sit on a solid
- * strip in the page's own colour, so no row shows through or beside them.
- * The current place carries aria-current="page" and fills its slot in the
- * muted colour, so it is never told by colour alone. With larger text the
- * other places in the pill show only their icon; every name stays in its
- * link for a screen reader.
+ * MziziBottomNav (Astro) — a product's main menu on a phone: up to five
+ * places in one pill. Each is a button that holds its icon and its name, and
+ * they share the pill equally, however many there are. A place with `aside`
+ * stands to the pill's right instead, as its own round button showing its
+ * icon only. The bar sits on a solid strip in the page's own colour, so no
+ * row shows through or beside it. The current place carries
+ * aria-current="page" and fills its share in the muted colour, so it is never
+ * told by colour alone. With larger text the other places show only their
+ * icon; every name stays in its link for a screen reader.
  *
  * Put it in AppShell's `overlay` slot: the shell's main column then keeps
  * its last row clear of the bar. Outside AppShell, leave room at the foot
@@ -25,11 +26,15 @@ import { containsHref, currentHref, type NavItem } from "./app-nav";
  * string is written as it is, for a page built once as a shell whose server
  * fills in each item's value. Without it, the current place comes from
  * `current` on the menu, or the page's address.
+ *
+ * `aside` sets one place apart, to the pill's right, as a round button that
+ * shows its icon only: for the one thing that is not like the others, such as
+ * search or create.
  */
-export type BottomNavItem = NavItem & { current?: boolean | string };
+export type BottomNavItem = NavItem & { current?: boolean | string; aside?: boolean };
 
 interface Props {
-  /** Up to five places: the first four in the pill, a fifth as the round button to its right. */
+  /** Up to five places, at most one of them `aside`. */
   items: BottomNavItem[];
   /** The menu's accessible name. */
   label?: string;
@@ -40,13 +45,12 @@ interface Props {
 }
 const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
-// Four in the pill; a fifth stands outside it, to its right.
 const mark = (item: BottomNavItem) =>
   item.current === undefined
     ? containsHref(item, current) ? "page" : undefined
     : item.current === true ? "page" : item.current === false ? undefined : item.current;
-const group = items.slice(0, 4);
-const aside = items[4];
+const aside = items.find((item) => item.aside);
+const group = items.filter((item) => item !== aside);
 ---
 
 <nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom}>

@@ -19,9 +19,10 @@ import { cn } from "@/lib/utils"
    - the button that opens and closes the sidebar, or a back button,
    - the product's mark and its name in the serif,
    - the product's own sections, centred, from the md breakpoint,
-   - the icon group: a capsule in the brand accent that holds the same
-     three places in the same order in every product: search, the
-     product's own action, profile. Notifications and the app switcher
+   - the icon group: one capsule of plain icons in the brand accent,
+     always in the same order: search, the product's own action, profile.
+     A product leaves out what it does not have, so a site with no
+     sign-in has no profile there. Notifications and the app switcher
      live in the profile, so its button carries the unread mark.
 
    63px tall on a phone and 70px from the md breakpoint, plus the
@@ -48,17 +49,17 @@ export interface HeaderAction {
   active?: boolean
 }
 
-/** The icon group: always these three, always in this order. */
+/** The icon group, always in this order. Leave out what the product does not have. */
 export interface HeaderIcons {
-  search: HeaderAction
+  search?: HeaderAction
   /** The product's own action: create in Events, Bytes in News, share in Weather. */
-  action: HeaderAction & {
+  action?: HeaderAction & {
     /** An icon from `@/lib/icons`. */
     icon: React.ComponentType<{ className?: string }>
     label: string
   }
-  /** The person's profile, or sign-in. */
-  profile: HeaderAction & {
+  /** The person's profile, or sign-in. Left out on a site with no sign-in. */
+  profile?: HeaderAction & {
     /** Their picture, in place of the icon. */
     avatarUrl?: string
     /** Draws the unread mark, and is read out with the button's name. */
@@ -89,7 +90,7 @@ export interface MziziHeaderProps {
   shortName?: string
   /** Whose mark is drawn: Mukoko's apps pass "mukoko", and each other brand its own. */
   brand?: BrandName
-  /** A mark of the product's own, 28px square, in place of the brand's. */
+  /** A mark of the product's own, an <img> or an <svg>, in place of the brand's. Drawn 33px tall. */
   logo?: React.ReactNode
   /** Where the mark and name lead. */
   homeHref?: string
@@ -156,7 +157,8 @@ function IconGroup({ actions }: { actions: PillAction[] }) {
           "aria-current": action.active ? ("page" as const) : undefined,
           className: cn(
             "relative flex size-[45px] cursor-pointer items-center justify-center rounded-full text-background transition-colors",
-            action.active ? "bg-background/25" : "bg-background/10 hover:bg-background/20",
+            // Plain icons on one capsule: only the current one, or the one under a pointer, is filled.
+            action.active ? "bg-background/25" : "hover:bg-background/20",
             CAPSULE_FOCUS
           ),
         }
@@ -169,7 +171,7 @@ function IconGroup({ actions }: { actions: PillAction[] }) {
                 className="size-[35px] rounded-full object-cover"
               />
             ) : (
-              <Icon className="size-[21px]" />
+              <Icon className="size-[23px]" />
             )}
             {!!action.unread && (
               <span
@@ -218,13 +220,10 @@ export function MziziHeader({
 }: MziziHeaderProps) {
   const pathname = usePathname()
   const scrolled = useScrolled(scrolledProp)
-  const group: PillAction[] = icons
-    ? [
-        { ...icons.search, icon: Search, label: icons.search.label ?? "Search" },
-        icons.action,
-        { ...icons.profile, icon: User, label: icons.profile.label ?? "Profile" },
-      ]
-    : pillActions
+  const group: PillAction[] = icons ? [] : pillActions
+  if (icons?.search) group.push({ ...icons.search, icon: Search, label: icons.search.label ?? "Search" })
+  if (icons?.action) group.push(icons.action)
+  if (icons?.profile) group.push({ ...icons.profile, icon: User, label: icons.profile.label ?? "Profile" })
   const title = scrolled ? scrollTitle : undefined
   const name = title || shortName || appName
   const isShort = !title && !!shortName
@@ -249,7 +248,7 @@ export function MziziHeader({
           className
         )}
       >
-        <div className="flex h-[63px] items-center gap-3 px-4 md:h-[70px] md:px-7">
+        <div className="flex min-h-[63px] items-center gap-3 px-[17px] md:min-h-[70px] md:px-7">
           <div className="flex min-w-0 flex-1 items-center">
             {showBack ? (
               <button
@@ -258,18 +257,18 @@ export function MziziHeader({
                 aria-label="Go back"
                 className={cn(
                   // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
-                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground hover:bg-muted",
+                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
                   FOCUS
                 )}
               >
-                <ChevronLeft className="size-[23px]" />
+                <ChevronLeft className="size-6" />
               </button>
             ) : (
               sidebarTrigger !== "never" && (
                 <SidebarTrigger
                   className={cn(
                     // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
-                    "-ml-2 md:pointer-fine:size-[45px]",
+                    "-ml-2 text-muted-foreground md:pointer-fine:size-[45px] [&_svg]:size-6",
                     sidebarTrigger === "phone" && "md:hidden"
                   )}
                 />
@@ -279,18 +278,23 @@ export function MziziHeader({
               href={homeHref}
               aria-label={isShort ? `${appName ?? shortName} home` : undefined}
               className={cn(
-                "flex min-h-[45px] min-w-0 items-center gap-2 rounded-full",
+                "flex min-h-[45px] min-w-0 items-center gap-[9px] rounded-full",
                 showBrand === "phone" && "md:hidden",
                 FOCUS
               )}
             >
-              <span data-slot="mzizi-header-logo" className="flex shrink-0 items-center">
-                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              <span
+                data-slot="mzizi-header-logo"
+                className="flex shrink-0 items-center [&>img]:h-[33px] [&>img]:w-auto [&>svg]:h-[33px] [&>svg]:w-auto"
+              >
+                {logo ?? <BrandMark brand={brand} size={33} loading="eager" decorative={!!name} />}
               </span>
               {name && (
                 <span
                   className={cn(
-                    "min-w-0 truncate font-serif text-sm leading-normal font-semibold text-foreground min-[420px]:text-base md:text-xl",
+                    "min-w-0 font-serif font-semibold text-foreground",
+                    // A long name takes a second line before it is cut. A page's title stays on one.
+                    title ? "truncate text-base leading-normal md:text-xl" : "line-clamp-2 text-[min(1.0625rem,21px)] leading-[1.2] [overflow-wrap:anywhere] min-[420px]:text-[min(1.25rem,27px)]",
                     // On the smallest phones a long name is only a few letters: the mark stands for it.
                     isShort ? "max-[383.98px]:hidden" : !title && "max-[359.98px]:sr-only"
                   )}
