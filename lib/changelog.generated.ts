@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.70.0",
+    title:
+      "v4.70.0 — Five places in the phone menu, evenly shared, and the header like Bundu Family's",
+    description:
+      "Releases the change merged since v4.69.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.21.0. Changed: mzizi-bottom-nav holds up to five places in its pill, in React, Rust and Astro, each an equal share of it with its icon and its name well inside; a fifth no longer stands outside by itself, and an app that wants one there sets aside on it. mzizi-header draws plain icons on one capsule, a bigger mark and name, takes a site's own mark in Astro, and any of its three icons can be left out. The update prompt and the toasts stand clear of the taller bar. Breaking for Rust: BottomNavItem gains aside, so end an item in ..BottomNavItem::default(). CHANGELOG.md section [4.70.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 70,
+    patch: 0,
+    release_kind: "minor",
+    breaking: true,
+    released_at: "2026-12-26T11:30:00.000+00:00",
+    created_at: "2026-12-26T11:30:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.69.0",
     title: "v4.69.0 — A place card, a deck of cards, and more Markdown",
     description:

@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.70.0] - 2026-12-26
+
+Releases the change merged since 4.69.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.21.0. The phone menu holds up to five places in its pill, evenly shared, each a button with its icon and its name well inside. The header has plain icons on one capsule and a bigger mark and name.
+
+**A fifth item now stands in the pill.** An app that wants it outside, as the round button, sets `aside` on it.
+
+**Breaking (Rust):** `BottomNavItem` gains `aside`, so an item that lists every field must end in `..BottomNavItem::default()`. React and Astro apps change nothing.
+
 ### Changed — the phone menu holds five places in its pill, evenly shared, and the header follows Bundu Family's (2026-12-26, #901)
 
 Refs #866. The owner (2026-12-26), of Bundu Family's header and bar: "the best I have seen so far", and of four example bars: "how everything fits inside the icon really well the icon plus the text inside the icon button", "evenly spaced, depending on the amount of icons".
