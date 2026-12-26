@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — `card-deck`: a stack of cards to swipe through (2026-12-26, #895)
+### Added — `card-deck`: a stack of cards to swipe through (2026-12-26, #897)
 
 Refs #866. Mukoko Events had its own deck of cards beside the headings of Home and Discover, and the registry had none. It is now a component, for React.
 
