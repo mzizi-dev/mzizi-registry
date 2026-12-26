@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.67.0",
+    title: "v4.67.0 — Agent skills 0.33.0",
+    description:
+      "Releases the changes merged since v4.66.0 as the next minor (nyuchi/.github#80). Changed: the agent skills are 0.33.0, so /v1/skills teaches the phone menu's four places with a fifth beside them, the header, phone menu, Profile and Settings for sites with no React, and the Dashboard Standard's buttons and fields as pills. No component, token or stylesheet changes, and no app changes its code. The Mzizi Roots crates are not released with it and stay at 0.20.0. CHANGELOG.md section [4.67.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 67,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-26T04:00:00.000+00:00",
+    created_at: "2026-12-26T04:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.66.0",
     title: "v4.66.0 — The phone menu takes each item's own current",
     description:

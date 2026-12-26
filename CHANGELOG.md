@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.67.0] - 2026-12-26
+
+Releases the changes merged since 4.66.0 as the next minor (nyuchi/.github#80). The agent skills are 0.33.0, so the API serves the same skills as npm and the MCP server. No component, token or stylesheet changes. The Mzizi Roots crates stay at 0.20.0.
+
+### Changed — take `@nyuchi/mzizi-skills` 0.33.0 (2026-12-26, #866)
+
+Refs #866. The agent skills teach the phone menu's four places with a fifth beside them, the header, phone menu, Profile and Settings for sites with no React, the crates at 0.20.0, and the Dashboard Standard's buttons and fields as pills. Generated with `pnpm skills:generate` and `pnpm plugin:skills`; the plugin descriptions name 0.33.0.
+
 ## [4.66.0] - 2026-12-26
 
 Releases the changes merged since 4.65.0 as the next minor (nyuchi/.github#80). The Astro phone menu takes each item's own current, so a page built once as a shell can use it. In React, the menu's round button shows that it is the current page. No app changes its code. The Mzizi Roots crates stay at 0.20.0.

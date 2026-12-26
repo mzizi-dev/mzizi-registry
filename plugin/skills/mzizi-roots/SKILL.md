@@ -1,6 +1,6 @@
 ---
 name: mzizi-roots
-description: "Use this skill for anything involving Mzizi's components: using them, starting an app on them, or contributing one. Mzizi Roots is Mzizi's own components in Rust (UI and server components) from mzizi-dev/mzizi-registry. Covers `cargo add mzizi-roots` / `mzizi-roots-server`, what mzizi_execute get_component returns (Rust first), the node-to-crate map, `pub const CONTRACT`, the contracts in the registry's contracts/ for the Dashboard Standard (app/, 35 components) and the Discover Standard (discover/, 16 components; no script, server-filled shells): read one before building or changing a @bundu/ui component. Also no-JS fallback, density and floors (45px touch and 24px desktop hit regions, 17px body, 14px captions, spacing layers, number rule) and brand-overlay rules, the frontend paths (pure .astro via `mz add --type astro`, Astro with Roots, pure Rust; Next.js adopts the .tsx), reuse before build, and adding a component (node, .rs, .tsx, registry.json, the gates). Files are the data layer: no database."
+description: "Use this skill for anything involving Mzizi's components: using them, starting an app on them, or contributing one. Mzizi Roots is Mzizi's own components in Rust (UI and server components) from mzizi-dev/mzizi-registry. Covers `cargo add mzizi-roots` / `mzizi-roots-server`, what mzizi_execute get_component returns (Rust first), the node-to-crate map, `pub const CONTRACT`, the contracts in the registry's contracts/ for the Dashboard Standard (app/, 45 components) and the Discover Standard (discover/, 16 components; no script, server-filled shells): read one before building or changing a @bundu/ui component. Also no-JS fallback, density and floors (45px touch and 24px desktop hit regions, 17px body, 14px captions, spacing layers, number rule) and brand-overlay rules, the frontend paths (pure .astro via `mz add --type astro`, Astro with Roots, pure Rust; Next.js adopts the .tsx), reuse before build, and adding a component (node, .rs, .tsx, registry.json, the gates). Files are the data layer: no database."
 ---
 
 # Mzizi Roots — the Rust build of Mzizi's components
@@ -18,15 +18,12 @@ the crates in its `mzizi-rs/` workspace. The plan is `docs/roots/RFC-roots.md` t
 components are **the React build**: they keep working for existing React apps, and they are
 deprioritised, so no new work goes into them.
 
-This skill describes registry `main` at v4.18.0 (`0d17818`, 2026-11-01) and its `contracts/`
-(77 component contracts in four families, and the `lib/` family), the crates at **0.7.0**
-(registry v4.18.0, on crates.io since 2026-11-01; 0.7.0 adds two crates, `mzizi-resilience`,
-the N5 core, and `mzizi-chaos-engine`, the N8 seeded chaos engine, from registry PRs #584
-and #586; 0.6.0 before it carried the `--assurance-*` and `--attestation-*` roles in the generated
-`mzizi-tokens` pack, from mzizi-registry #578, and 0.5.0 the `mzizi-mongodb` security fixes from mzizi-registry #567; the UI crates
-otherwise match 0.4.0, on crates.io since 2026-10-20 with `markdown-renderer` 1.2.0 and 1.2.1
-from mzizi-registry #483 and #517), and `mzizi-mcp` 0.13.0. It replaces three 0.7.0 skills:
-`scaffold-component` (now "Contributing a component"), `simplify` (now "Reuse before build")
+The versions and counts here are those of registry v4.65.0 (`a4cc8f8`, 2026-12-25): the crates at
+**0.20.0** on crates.io, and `contracts/` with 89 component contracts in four families, beside the
+`lib/` family. The rest was written from registry v4.18.0 (2026-11-01) and is newer only where it
+names a later version, so where the two could differ, read the live source. In 0.20.0
+`BottomNavItem` gained `icon` and `active_icon`: end each item in `..BottomNavItem::default()`.
+This skill replaces three earlier ones: `scaffold-component` (now "Contributing a component"), `simplify` (now "Reuse before build")
 and the frontend half of `ecosystem-app-setup` (now "Starting an app"). Tokens, brand and the
 Ubuntu constraints are in the `mzizi-design` skill.
 
@@ -43,7 +40,7 @@ Take only what you use:
 
 ```toml
 [dependencies]
-mzizi-roots = { version = "0.7", default-features = false, features = ["brand"] }
+mzizi-roots = { version = "0.20", default-features = false, features = ["brand"] }
 ```
 
 To follow `main`, or pin a commit, install from git. Cargo finds a crate by name anywhere in the
@@ -119,7 +116,7 @@ same. N4 safety and N6 pages have no crate (N6 never will: a page implements not
 
 The markdown renderer is not in `mzizi-ui`: it moved to `mzizi-roots` in mzizi-registry #710, so read it from there and not from the `n2-primitives` row.
 
-The registry has 577 items and 55 `.rs` files. Cite `GET https://api.mzizi.dev/v1/ui` or
+The registry has 710 items and 64 `.rs` files at v4.65.0. Cite `GET https://api.mzizi.dev/v1/ui` or
 `/v1/stats` for a current count rather than repeating these. To find a component's crate, read
 `rust.crate` from `mzizi_execute get_component`, or take its node directory and read the table above.
 `https://api.mzizi.dev/v1/rs/<name>` also serves a `crate` field, derived from the same map on
@@ -398,7 +395,7 @@ machine-readable, versioned contract for every component of `@bundu/ui` (built i
 
 - **`app/`, the Mzizi Dashboard Standard** (since registry `a298a4e`, 2026-10-04,
   mzizi-registry #404): the one dashboard design for every product in the Bundu ecosystem,
-  with each brand's mineral as an overlay (docs.mzizi.dev/patterns/dashboard-standard). Its 35
+  with each brand's mineral as an overlay (docs.mzizi.dev/patterns/dashboard-standard). Its 45
   contracts are the server-rendered app components (`@bundu/ui/app/*.astro`): the shell, the
   page and data patterns, and seven primitives.
 - **`discover/`, the Mzizi Discover Standard** (since registry `0bea10c`, 2026-10-04,
@@ -414,7 +411,7 @@ machine-readable, versioned contract for every component of `@bundu/ui` (built i
 | `contracts/discover/<name>.contract.json`         | one Discover Standard component's contract                                         |
 | `contracts/site/<name>.contract.json`             | one marketing-site component's contract                                            |
 | `contracts/ui/<name>.contract.json`               | one Astro port of a registry primitive (native select, segmented control, …)       |
-| `contracts/index.json`                            | all 77 component contracts with their version and `.astro`, `.tsx`, `.rs` items    |
+| `contracts/index.json`                            | all 89 component contracts with their version and `.astro`, `.tsx`, `.rs` items    |
 | `contracts/README.md`                             | the coverage tables, the recorded gaps, the shared rules, how to change a contract |
 
 **Read the contract before you build or change a `@bundu/ui` component, in any language.** It is
@@ -430,7 +427,7 @@ gives the package, the export and `since`: the `@bundu/ui` release that first sh
 for the original two families (mzizi-registry #419) and 0.6.0 for the components added since
 (money, plan summary, tier status, confirm action, the markdown renderer, and the trust and
 address primitives).
-`@bundu/ui` is 0.7.0 on npm. `gaps` records where the current build falls short.
+`npm view @bundu/ui version` gives the release on npm (1.3.0 on 2026-12-25). `gaps` records where the current build falls short.
 
 **Every new build starts from its contract, library or component** (owner, 2026-10-31). Write or
 change the contract first, then the builds. A fifth family, `lib/`, holds
@@ -450,7 +447,7 @@ Standard's; the Discover Standard's differ (below):
   (touch), read from the rendered classes (`h-N`, `min-h-N`, `size-N` = N×4;
   `pointer-coarse:` for touch). Dashboards are drawn dense on a mouse and at the floor on touch:
   the app Button's `md` row reads 36px fine and 42px coarse as the **drawn** height (its
-  `button.contract.json` density rows), with the small radius; a button is a `hit-area` element,
+  `button.contract.json` density rows), as a pill since registry 4.63.0; a button is a `hit-area` element,
   so its **hit region is 45px** on touch and 24px on a mouse, the floor of each tier, and its `sm` link row is a pinned gap, and nav rows
   are drawn 32 on a mouse. The registry primitives read the same density from the size roles
   (`h-control`: 42px coarse with a 45px hit region through `hit-area`, 36px drawn at desktop density, where the drawn box is the hit region), which the
