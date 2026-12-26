@@ -63,9 +63,9 @@
 [data-slot="header-row"] {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  height: 3.9375rem;
-  padding-inline: 1rem;
+  gap: min(0.75rem, 12px);
+  min-height: 3.9375rem; /* taller where larger text puts the name on two lines */
+  padding-inline: min(1.0625rem, 17px); /* larger text must not take the screen's edge from the parts */
 }
 
 [data-slot="header-start"] {
@@ -81,14 +81,15 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2.8125rem;
-  height: 2.8125rem;
+  width: min(2.8125rem, 51px); /* with larger text it grows a little, and the row still fits a phone */
+  height: min(2.8125rem, 51px);
   margin-inline-start: -0.5rem; /* mzizi-spacing-exempt: an icon-only button; its icon stands near the page's edge */
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
-  &:hover { background-color: var(--muted); }
-  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  color: var(--muted-foreground);
+  &:hover { background-color: var(--muted); color: var(--foreground); }
+  & > svg { width: min(1.5rem, 28px); height: min(1.5rem, 28px); }
 }
 [data-slot="header-collapse-label"] { display: none; }
 
@@ -109,22 +110,32 @@
 [data-slot="header-home"] {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: min(0.5625rem, 9px);
   min-width: 0;
   min-height: 2.8125rem;
   border-radius: 9999px;
-  & > [data-slot="brand-mark"] { flex-shrink: 0; }
 }
 
+/* The brand's mark, or the site's own from the `logo` slot, at one size. */
+[data-slot="header-logo"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  & > :is(img, svg) { width: auto; height: min(2.0625rem, 42px); }
+}
+
+/* A long name takes a second line before it is cut, and grows with larger text up to what a phone holds. */
 [data-slot="header-name"] {
+  display: -webkit-box;
   min-width: 0;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-family: "Noto Serif", Georgia, serif;
-  font-size: 0.875rem;
+  font-size: min(1.0625rem, 21px);
   font-weight: 600;
-  line-height: 1.5;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.2; /* mzizi-spacing-exempt: a name set as a heading, not body text */
 }
 
 /* On the smallest phones a name is only a few letters: the mark stands for it. */
@@ -173,19 +184,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.8125rem;
-  height: 2.8125rem;
+  width: min(2.8125rem, 51px);
+  height: min(2.8125rem, 51px);
   padding: 0; /* mzizi-spacing-exempt: an icon alone, centred in its 45px target */
   border: 0;
   border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--background) 10%, transparent);
+  background-color: transparent; /* plain icons on one capsule: only the current one, or the one under a pointer, is filled */
   color: var(--background);
   &:hover { background-color: color-mix(in oklab, var(--background) 20%, transparent); }
   &[aria-current="page"] { background-color: color-mix(in oklab, var(--background) 25%, transparent); }
-  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  & > svg { width: min(1.4375rem, 27px); height: min(1.4375rem, 27px); }
 }
 
-[data-slot="header-avatar"] { width: 2.1875rem; height: 2.1875rem; border-radius: 9999px; object-fit: cover; }
+[data-slot="header-avatar"] { width: min(2.1875rem, 42px); height: min(2.1875rem, 42px); border-radius: 9999px; object-fit: cover; }
 
 [data-slot="header-unread"] {
   position: absolute;
@@ -211,10 +222,9 @@
   outline-offset: -4px;
 }
 
-@media (min-width: 26.25rem) { [data-slot="header-name"] { font-size: 1rem; } }
+@media (min-width: 26.25rem) { [data-slot="header-name"] { font-size: min(1.25rem, 27px); } }
 @media (min-width: 48rem) {
-  [data-slot="header-row"] { height: 4.375rem; padding-inline: 1.75rem; }
-  [data-slot="header-name"] { font-size: 1.25rem; }
+  [data-slot="header-row"] { min-height: 4.375rem; padding-inline: 1.75rem; }
   [data-slot="header-sections"] { display: flex; }
   [data-slot="header-end"] { flex: 1 1 0; }
 }
@@ -306,10 +316,10 @@
 
 /* ── The phone menu ──────────────────────────────────────────────────────── */
 
-/* Up to four places in one pill, and an optional fifth as its own round button to the pill's right,
-   on a solid strip in the page's own colour from 0.5rem above them to the foot of the screen, so no
-   row ever shows through, beside or between them. 18px from the screen's sides (12px under 360px),
-   1rem above its foot; neither grows with text. */
+/* Up to five places in one pill, each an equal share of it, on a solid strip in the page's own colour
+   from 0.5rem above it to the foot of the screen, so no row ever shows through or beside it. A place
+   with `aside` stands to the pill's right as its own round button. 18px from the screen's sides (8px
+   under 360px), 1rem above its foot; neither grows with text. */
 [data-slot="mzizi-bottom-nav"][data-look="shell"] {
   position: fixed;
   inset-inline: min(1.125rem, 18px); /* mzizi-spacing-exempt: larger text must not take the screen's edge from the places */
@@ -350,19 +360,20 @@
   box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
 }
 
-/* Equal slots, up to four. The current place fills its slot, edge to edge and top to bottom, as one
-   wide pill inside the bar's own, with room on both sides of its name. The names are 12px, under
-   the 14px minimum: CAPTION_EXCEPTIONS in lib/tokens/roles.source.ts. */
+/* Each place is one button that holds its icon and its name, and the places share the pill equally,
+   however many there are: each starts at its share (the ::before, as wide as one) and all give way
+   together when a long name needs a little more. The current place fills its share, as a pill inside
+   the bar's own with the same inset all round. The names are 12px, under the 14px minimum:
+   CAPTION_EXCEPTIONS in lib/tokens/roles.source.ts. */
 [data-slot="bottom-nav-item"] {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem; /* mzizi-spacing-exempt: an icon over its own name */
-  min-width: fit-content; /* a long name widens its own slot a little, and the others give way */
-  min-height: min(3.125rem, 50px);
-  padding: 3px min(0.375rem, 6px); /* mzizi-spacing-exempt: the room round a name inside its slot */
+  min-width: 0;
+  min-height: min(3.5rem, 56px);
+  padding-block: 3px; /* mzizi-spacing-exempt: the least room, once larger text fills the place */
   border-radius: 9999px;
   color: var(--muted-foreground);
   font-size: 0.75rem;
@@ -376,25 +387,32 @@
   }
   & > svg { flex-shrink: 0; width: min(1.5rem, 32px); height: min(1.5rem, 32px); }
 }
-[data-slot="bottom-nav-label"] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Smaller phones: less room round each name, and under 360px a 46px place (still over the 45px
-   touch floor), so that four names of up to nine letters fit, "My events" among them. */
-@media (max-width: 24.374rem) {
-  [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] { padding-inline: min(0.3125rem, 5px); } /* mzizi-spacing-exempt: as above */
+[data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"]::before { content: ""; width: 50cqi; }
+[data-slot="bottom-nav-group"]:has(> :nth-child(3)) > [data-slot="bottom-nav-item"]::before { width: 33.33cqi; }
+[data-slot="bottom-nav-group"]:has(> :nth-child(4)) > [data-slot="bottom-nav-item"]::before { width: 25cqi; }
+[data-slot="bottom-nav-group"]:has(> :nth-child(5)) > [data-slot="bottom-nav-item"]::before { width: 20cqi; }
+/* 7px of room on each side of a name, less when the pill is crowded; a name is cut only when the whole pill is full. */
+[data-slot="bottom-nav-label"] {
+  width: max-content;
+  max-width: 100%;
+  margin: 3px min(0.4375rem, 7px) 0; /* mzizi-spacing-exempt: an icon over its own name, and the room round a name in its share */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+/* A small phone: 49px places, so that a round button beside the pill takes less of its room. */
 @media (max-width: 22.499rem) {
-  [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] { min-height: min(2.875rem, 46px); padding-inline: min(0.25rem, 4px); } /* mzizi-spacing-exempt: as above */
-  [data-slot="bottom-nav-item"][data-aside] { width: calc(max(min(2.875rem, 46px), min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px); }
+  [data-slot="bottom-nav-item"] { min-height: min(3.0625rem, 49px); }
 }
 
-/* The fifth place: its own round button, as tall as the pill and as wide as it is tall, its icon
+/* A place with `aside`: its own round button, as tall as the pill and as wide as it is tall, its icon
    only. Its name stays in the link for a screen reader. When it is the current page, a muted disc
    fills it inside the same 5px inset as the pill's. */
 [data-slot="bottom-nav-item"][data-aside] {
   flex: 0 0 auto;
-  /* As wide as the pill is tall: a place's own height (50px, or an icon over its name when that is
+  /* As wide as the pill is tall: a place's own height (56px, or an icon over its name when that is
      taller, at larger text) plus the pill's inset and border. Neither grows past what it holds. */
-  width: calc(max(min(3.125rem, 50px), min(1.5rem, 32px) + 1.25rem + 6px) + 2 * min(0.3125rem, 5px) + 2px);
+  width: calc(max(min(3.5rem, 56px), min(1.5rem, 32px) + 1rem + 9px) + 2 * min(0.3125rem, 5px) + 2px);
   padding: 0; /* mzizi-spacing-exempt: an icon alone, centred in its round button */
   border: 1px solid var(--border);
   background-color: var(--card);
@@ -413,19 +431,35 @@
   }
 }
 
-/* Larger text: once the pill is too narrow for its names (under 13rem, 208px at the normal size),
-   the other places show only their icon, at most 32px, in a slot as wide as it, and the current
-   place keeps its name in the rest of the pill. Each name stays in its link for a screen reader. */
+@media (max-width: 22.499rem) {
+  [data-slot="bottom-nav-item"][data-aside] { width: calc(max(min(3.0625rem, 49px), min(1.5rem, 32px) + 1rem + 9px) + 2 * min(0.3125rem, 5px) + 2px); }
+}
+
+/* Larger text: once the pill is too narrow for its names (under 13rem, or 16.25rem with five), the
+   other places show only their icon, at most 32px, each at least 45px wide, and the current place
+   keeps its name. Each name stays in its link for a screen reader. */
 @container bottom-nav (width < 13rem) {
-  [data-slot="bottom-nav-item"] { flex: 0 0 auto; padding-inline: 0.125em; } /* mzizi-spacing-exempt: an icon-only slot, so the current name keeps its room */
-  [data-slot="bottom-nav-item"] { min-width: 0; }
-  [data-slot="bottom-nav-item"][aria-current="page"] { flex: 1 1 auto; padding-inline: 0.25em; } /* mzizi-spacing-exempt: as above */
-  [data-slot="bottom-nav-item"]:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  [data-slot="bottom-nav-group"] > [data-slot="bottom-nav-item"] {
+    &:not([aria-current="page"]) { flex: 1 0 45px; }
+    &::before { display: none; }
+    &:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+}
+@container bottom-nav (width < 16.25rem) {
+  [data-slot="bottom-nav-group"]:has(> :nth-child(5)) > [data-slot="bottom-nav-item"] {
+    &:not([aria-current="page"]) { flex: 1 0 45px; }
+    &::before { display: none; }
+    &:not([aria-current="page"]) > [data-slot="bottom-nav-label"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
 }
 
@@ -437,7 +471,7 @@
 }
 /* The page ends above the menu, at every width that shows it. */
 [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"]) [data-slot="app-main"] {
-  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(6.5625rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 48rem) {
   [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="md"]) [data-slot="app-main"] { padding-bottom: 0; } /* mzizi-spacing-exempt: no menu at this width, so no room kept for it */
@@ -488,16 +522,16 @@
 }
 /* Above the phone menu, never on it, at every width that shows the menu. */
 body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
-  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(6.125rem + env(safe-area-inset-bottom, 0px));
 }
 @media (max-width: 63.99rem) {
   body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="lg"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
-    bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(6.125rem + env(safe-area-inset-bottom, 0px));
   }
 }
 @media (max-width: 47.99rem) {
   body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="md"]) [data-slot="mzizi-update-prompt"][data-look="shell"] {
-    bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(6.125rem + env(safe-area-inset-bottom, 0px));
   }
 }
 @media (prefers-reduced-motion: no-preference) {

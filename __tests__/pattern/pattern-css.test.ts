@@ -245,6 +245,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ["header-collapse-label", "height"],
       ["header-home", "min-height"],
       ["header-section", "min-height"],
+      ["header-row", "min-height"],
       ["bottom-nav-item", "min-height"],
       ["account-panel-button", "min-height"],
       ["tab-nav-item", "min-height"],
@@ -259,10 +260,10 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
   test("the update prompt's buttons are 48px in the card and 45px in the badge, and it stands clear of the phone menu", () => {
     expect(css).toMatch(/\[data-slot="update-prompt-update"\],\n\[data-slot="update-prompt-later"\] \{\s+min-height: 3rem;/)
     expect(css).toMatch(/\[data-slot="update-prompt-actions"\] > button \{\s+flex: none;\s+min-height: 2\.8125rem;/)
-    // The menu's top edge: 16px off the bottom and 62px tall.
+    // The menu's top edge: 16px off the bottom and 68px tall.
     const above = [...css.matchAll(/body:has\([^{]*mzizi-update-prompt[^{]*\{\s+bottom: calc\(([\d.]+)rem/g)].map((m) => Number(m[1]) * 16)
     expect(above).toHaveLength(3)
-    for (const bottom of above) expect(bottom).toBeGreaterThan(16 + 62)
+    for (const bottom of above) expect(bottom).toBeGreaterThan(16 + 68)
   })
 
   test("the current place's words mix in the text colour, in the menu and the sidebar", () => {
@@ -270,13 +271,14 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     expect(css.split(mixed)).toHaveLength(3)
   })
 
-  test("the phone menu gives every place an equal share, which a long name may widen a little", () => {
-    const items = [...css.matchAll(/\[data-slot="bottom-nav-item"\] \{([^}]*)/g)].map((m) => m[1]!)
-    expect(items[0]).toContain("flex: 1 1 0;")
-    // Its least width is its own name, so a long name ("My events") widens its slot and the others give way;
-    // with larger text it is 0 again, so the current name ends in an ellipsis in place of pushing past the pill.
-    expect(items[0]).toContain("min-width: fit-content;")
-    expect(items.join().replaceAll("min-width: 0", "").replaceAll("min-width: fit-content", "")).not.toContain("min-width")
+  test("the phone menu gives every place an equal share, however many there are", () => {
+    const item = /(?:^|\n)\[data-slot="bottom-nav-item"\] \{([^}]*)/.exec(css)![1]!
+    // Each starts at its share and all give way together, so a long name takes a little from the
+    // others and the last place never runs past the pill.
+    expect(item).toContain("flex: 1 1 auto;")
+    expect(item).toContain("min-width: 0;")
+    const shares = [...css.matchAll(/::before \{ content: ""; width: ([\d.]+)cqi|nth-child\((\d)\)\)[^{]*::before \{ width: ([\d.]+)cqi/g)]
+    expect(shares.map((m) => [Number(m[2] ?? 2), Number(m[1] ?? m[3])])).toEqual([[2, 50], [3, 33.33], [4, 25], [5, 20]])
   })
 
   test("its reset carries no weight, so that the header's icons keep their own ink", () => {

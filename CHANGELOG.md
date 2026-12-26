@@ -10,6 +10,28 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.70.0] - 2026-12-26
+
+Releases the change merged since 4.69.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.21.0. The phone menu holds up to five places in its pill, evenly shared, each a button with its icon and its name well inside. The header has plain icons on one capsule and a bigger mark and name.
+
+**A fifth item now stands in the pill.** An app that wants it outside, as the round button, sets `aside` on it.
+
+**Breaking (Rust):** `BottomNavItem` gains `aside`, so an item that lists every field must end in `..BottomNavItem::default()`. React and Astro apps change nothing.
+
+### Changed — the phone menu holds five places in its pill, evenly shared, and the header follows Bundu Family's (2026-12-26, #901)
+
+Refs #866. The owner (2026-12-26), of Bundu Family's header and bar: "the best I have seen so far", and of four example bars: "how everything fits inside the icon really well the icon plus the text inside the icon button", "evenly spaced, depending on the amount of icons".
+
+- **`mzizi-bottom-nav` (React, Rust and Astro, and `mzizi-shell.css`):** up to five places share the pill equally, however many there are. Each is one 56px button (49px under 360px wide) that holds its icon and its name with room round both, and the current place fills its share. A long name, such as "Downloads", takes a little from the others, and no place ever runs past the pill. The bar is 68px tall (62px before).
+- **`aside`:** an item with `aside` stands to the pill's right as the round button. **A fifth item no longer goes there by itself:** it takes its share of the pill. An app that wants it outside sets `aside` on it.
+- **Larger text:** the other places show only their icon, evenly spread and each at least 45px wide, once the pill is under 13rem, or 16.25rem with five places.
+- **`mzizi-header` (React and Astro):** the icons are plain on one capsule, with no circle behind each; only the current one, or the one under a pointer, is filled. The name is 17px on a phone (14px before) and 20px from 420px, and takes a second line before it is cut. The mark is 33px (28px before). The menu button is quieter, and with larger text every part of the header still fits a phone.
+- **A site's own mark:** the Astro header has a `logo` slot, as the React one has a `logo` prop.
+- **A site with no sign-in:** `icons.search`, `icons.action` and `icons.profile` can each be left out, so a public site shows search and its own action alone.
+- **Clearance:** `BOTTOM_NAV_CLEARANCE`, the app shell and the reading page keep 6.5625rem plus the safe area clear under a page, and the update prompt and the toasts stand 6.125rem plus the safe area up on a phone, in every build, so they don't touch the bar.
+- **Breaking (Rust):** `BottomNavItem` gains `aside`, so end an item in `..BottomNavItem::default()`. React and Astro apps change nothing.
+- **Contracts `app/bottom-nav` 1.3.0 and `app/header` 1.1.0.**
+
 ## [4.69.0] - 2026-12-26
 
 Releases the changes merged since 4.68.0 as the next minor (nyuchi/.github#80). The Discover card can be a city's or a place's card, React gets a deck of cards to swipe through, and Markdown reads strikethrough and bare web addresses. Everything already in use draws as before, except that Markdown text with those marks now shows them. The Mzizi Roots crates are not released with it and stay at 0.20.0.

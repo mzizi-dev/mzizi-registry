@@ -60,8 +60,12 @@ pub fn position_class(position: ToastPosition) -> &'static str {
     match position {
         ToastPosition::TopRight => "top-4 right-4",
         ToastPosition::TopCenter => "top-4 left-1/2 -translate-x-1/2",
-        ToastPosition::BottomRight => "bottom-20 right-4",
-        ToastPosition::BottomCenter => "bottom-20 left-1/2 -translate-x-1/2",
+        ToastPosition::BottomRight => {
+            "bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] right-4"
+        }
+        ToastPosition::BottomCenter => {
+            "bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2"
+        }
     }
 }
 

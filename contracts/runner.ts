@@ -1119,7 +1119,7 @@ export function declaredProps(source: string): string[] | null {
 /** The slot names an .astro file renders (`default` for the unnamed slot). */
 export function declaredSlots(source: string): string[] {
   const names = new Set<string>();
-  for (const m of source.matchAll(/<slot(?:\s+name="([^"]+)")?\s*\/>/g))
+  for (const m of source.matchAll(/<slot(?:\s+name="([^"]+)")?\s*\/?>/g))
     names.add(m[1] ?? "default");
   return [...names].sort();
 }

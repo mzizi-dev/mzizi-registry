@@ -46,4 +46,18 @@ describe("mzizi-bottom-nav.astro", () => {
     });
     expect(marks(html)).toEqual(["page", null, "{{news_current}}"]);
   });
+
+  it("holds five places in the pill, and sets one apart only when it says aside", async () => {
+    const five = ["a", "b", "c", "d", "e"].map((id) => ({ href: `/${id}`, label: id }));
+    const inPill = (html: string) =>
+      html.split("</div>")[0]!.match(/data-slot="bottom-nav-item"/g)!.length;
+    const plain = await container.renderToString(BottomNav, { props: { items: five } });
+    expect(inPill(plain)).toBe(5);
+    expect(plain).not.toContain("data-aside");
+    const apart = await container.renderToString(BottomNav, {
+      props: { items: five.map((item) => ({ ...item, aside: item.label === "c" })) },
+    });
+    expect(inPill(apart)).toBe(4);
+    expect(apart).toMatch(/href="\/c"[^>]*data-aside/);
+  });
 });

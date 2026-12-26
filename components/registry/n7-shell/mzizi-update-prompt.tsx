@@ -29,7 +29,7 @@ interface MziziUpdatePromptProps {
 
 const ENTRANCE = "motion-safe:animate-[nyuchi-fade-slide-up_200ms_ease-out_both]"
 const POSITION =
-  "fixed right-4 bottom-20 left-4 z-50 mx-auto border border-border bg-card shadow-2xl"
+  "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-card shadow-2xl"
 const SURFACE = {
   default: "max-w-sm rounded-[var(--radius-xl,17px)] p-4",
   compact: "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4",
