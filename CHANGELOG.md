@@ -19,6 +19,10 @@ Refs #866. The owner (2026-12-26), on the city cards of events.mukoko.com: "That
 - **`facts`:** facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". The card fetches nothing. An empty fact keeps its line's room, so weather that is read after the card shows moves nothing when it arrives.
 - **`as`:** the card is a `<div>` where it isn't in a list, such as in a card deck.
 
+### Added — strikethrough and bare autolinks in `markdown-parse` (unreleased, #898)
+
+Matching mzizi-dev/packages-npm#198. `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>` in the Astro, React and Rust builds. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node. **Contract `ui/markdown-renderer` 1.3.0.** Adding a `del` variant is additive; consumers that switch on `t` exhaustively need a `del` branch.
+
 ## [4.68.0] - 2026-12-26
 
 Releases the changes merged since 4.67.0 as the next minor (nyuchi/.github#80). The Profile and Settings pages have more room round their titles and rows, and every pattern stylesheet passes `mz floor`. No app changes its code. The Mzizi Roots crates stay at 0.20.0.

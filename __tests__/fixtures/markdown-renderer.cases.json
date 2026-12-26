@@ -4038,6 +4038,244 @@
           ]
         }
       ]
+    },
+    {
+      "say": "strikethrough is a del node, nested marks kept, unmatched marks stay text",
+      "input": "~~old~~ and ~~**bold**~~ and ~~unclosed and ~one~ and ~~~three~~~",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "old"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "strong",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "bold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " and ~~unclosed and ~one~ and ~~~three~~~"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "bare http and https addresses are links; trailing punctuation stays outside; a balanced ) stays",
+      "input": "see https://example.org/x, and http://plain.example/a. (see https://example.org) https://en.wikipedia.org/wiki/Foo_(bar)",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "text",
+                "v": "see "
+              },
+              {
+                "t": "link",
+                "href": "https://example.org/x",
+                "title": "https://example.org/x",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://example.org/x"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": ", and "
+              },
+              {
+                "t": "link",
+                "href": "http://plain.example/a",
+                "title": "http://plain.example/a",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "http://plain.example/a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": ". (see "
+              },
+              {
+                "t": "link",
+                "href": "https://example.org",
+                "title": "https://example.org",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://example.org"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": ") "
+              },
+              {
+                "t": "link",
+                "href": "https://en.wikipedia.org/wiki/Foo_(bar)",
+                "title": "https://en.wikipedia.org/wiki/Foo_(bar)",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://en.wikipedia.org/wiki/Foo_(bar)"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "https policy keeps a bare https address and leaves a bare http address as text",
+      "links": "https",
+      "input": "see https://example.org/x and http://plain.example/a",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "text",
+                "v": "see "
+              },
+              {
+                "t": "link",
+                "href": "https://example.org/x",
+                "title": "https://example.org/x",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://example.org/x"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " and http://plain.example/a"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "a URL in a code span or a fenced block is not an autolink, and strikethrough there stays text",
+      "input": "`~~no~~ https://skip.example`\n\n```\n~~old~~ https://skip.example\n```",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "code",
+                "v": "~~no~~ https://skip.example"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "",
+          "v": "~~old~~ https://skip.example"
+        }
+      ]
+    },
+    {
+      "say": "a refused bare address stays text: credentials, no host, uppercase scheme",
+      "input": "https://bank.example@evil.example/x https:// HTTPS://Example.ORG",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "text",
+                "v": "https://bank.example@evil.example/x https:// HTTPS://Example.ORG"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "rich text: del, s and strike are del nodes",
+      "from": "html",
+      "input": "<p><del>old</del> <s>gone</s> <strike>past</strike></p>",
+      "expect": [
+        {
+          "kind": "p",
+          "lines": [
+            [
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "old"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "gone"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "past"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
