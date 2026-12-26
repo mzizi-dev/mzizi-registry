@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — a swipe on a card deck can start on one of its buttons (2026-12-26, #PRNUM)
+
+Closes #906. On a phone the deck's two buttons stand on the picture, just where a thumb comes down to swipe, and a swipe that started on one did nothing. It now moves the card as it does anywhere else on the picture. A tap on a button still turns one card, and so does a tap that slipped a little.
+
 ### Fixed — a Discover card with a square picture puts its facts beside it (2026-12-26, #902)
 
 Refs #866. With `mediaPosition="end"` the `facts` came below the picture, which left a gap under a short title. They are now under the title, beside the picture, as Mukoko Events draws its event cards. A fact that wraps keeps its icon on its first line. Astro and React; **contract `discover/discover-card` 1.2.0**.
