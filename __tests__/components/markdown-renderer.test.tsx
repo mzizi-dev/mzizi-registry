@@ -304,6 +304,42 @@ describe("parseInlines", () => {
       { t: "text", v: " y" },
     ])
   })
+
+  it("reads ~~text~~ as a del node, with nested marks, and leaves unmatched or spaced marks as text", () => {
+    expect(parseInlines("~~old~~")).toEqual([{ t: "del", c: [{ t: "text", v: "old" }] }])
+    expect(parseInlines("~~**bold** and *it*~~")).toEqual([
+      { t: "del", c: [{ t: "strong", c: [{ t: "text", v: "bold" }] }, { t: "text", v: " and " }, { t: "em", c: [{ t: "text", v: "it" }] }] },
+    ])
+    expect(parseInlines("**~~old~~**")).toEqual([{ t: "strong", c: [{ t: "del", c: [{ t: "text", v: "old" }] }] }])
+    expect(parseInlines("~~unclosed")).toEqual([{ t: "text", v: "~~unclosed" }])
+    expect(parseInlines("~~ old~~")).toEqual([{ t: "text", v: "~~ old~~" }])
+    expect(parseInlines("~~old ~~")).toEqual([{ t: "text", v: "~~old ~~" }])
+    expect(parseInlines("~old~")).toEqual([{ t: "text", v: "~old~" }])
+    expect(parseInlines("~~~old~~~")).toEqual([{ t: "text", v: "~~~old~~~" }])
+    expect(parseInlines("`~~old~~`")).toEqual([{ t: "code", v: "~~old~~" }])
+    expect(parseInlines("\\~~old\\~~")).toEqual([{ t: "text", v: "~~old~~" }])
+  })
+
+  it("links a bare http(s) address, trims sentence punctuation, and still passes safeLink", () => {
+    const link = (href: string, title = href) => ({ t: "link" as const, href, title, c: [{ t: "text" as const, v: href }] })
+    expect(parseInlines("see https://example.org/x")).toEqual([{ t: "text", v: "see " }, link("https://example.org/x")])
+    expect(parseInlines("see http://example.org/x")).toEqual([{ t: "text", v: "see " }, link("http://example.org/x")])
+    expect(parseInlines("see http://example.org/x", "https")).toEqual([{ t: "text", v: "see http://example.org/x" }])
+    expect(parseInlines("see https://example.org/x?y=1, and more.")).toEqual([
+      { t: "text", v: "see " },
+      link("https://example.org/x?y=1"),
+      { t: "text", v: ", and more." },
+    ])
+    expect(parseInlines("(see https://example.org)")).toEqual([{ t: "text", v: "(see " }, link("https://example.org"), { t: "text", v: ")" }])
+    expect(parseInlines("https://en.wikipedia.org/wiki/Foo_(bar)")).toEqual([link("https://en.wikipedia.org/wiki/Foo_(bar)")])
+    expect(parseInlines("xhttps://example.org")).toEqual([{ t: "text", v: "xhttps://example.org" }])
+    expect(parseInlines("`https://example.org`")).toEqual([{ t: "code", v: "https://example.org" }])
+    expect(parseInlines("[see https://a.org](https://b.org)")).toEqual([{ t: "link", href: "https://b.org", title: "https://b.org", c: [{ t: "text", v: "see https://a.org" }] }])
+    expect(parseInlines("https://bank.example@evil.example/x")).toEqual([{ t: "text", v: "https://bank.example@evil.example/x" }])
+    expect(parseInlines("HTTPS://Example.ORG")).toEqual([{ t: "text", v: "HTTPS://Example.ORG" }])
+    expect(parseInlines("https://Example.ORG/Docs")).toEqual([link("https://Example.ORG/Docs", "https://example.org/Docs")])
+    expect(parseInlines("~~see https://example.org~~")).toEqual([{ t: "del", c: [{ t: "text", v: "see " }, link("https://example.org")] }])
+  })
 })
 
 describe("rich text", () => {
@@ -337,6 +373,8 @@ describe("rich text", () => {
     expect(looksLikeRichText("Score < 5 or > 9")).toBe(false)
     expect(looksLikeRichText("<img src=x onerror=alert(1)>")).toBe(false)
     expect(looksLikeRichText("<b_x>")).toBe(false)
+    expect(looksLikeRichText("<del>x</del>")).toBe(true)
+    expect(looksLikeRichText("<s>x</s>")).toBe(true)
   })
 
   it("refuses an encoded or padded address once its references are decoded, and keeps the words", () => {
@@ -498,6 +536,8 @@ describe("MarkdownRenderer (React)", () => {
     ["unmatched underscores inside bold", 8_000, (n: number) => "**" + "_x ".repeat(n) + "y**"],
     ["unmatched bolds inside italic", 8_000, (n: number) => "*" + "**x ".repeat(n) + "y*"],
     ["unmatched italics inside a link", 8_000, (n: number) => "[" + "*x ".repeat(n) + "](https://x.org)"],
+    ["unmatched strikethrough", 8_000, (n: number) => "~~a ".repeat(n)],
+    ["failed bare addresses", 4_000, (n: number) => "https://[".repeat(n)],
     ["deep quotes and lists", 125, (n: number) => "> ".repeat(n) + "x\n" + "  ".repeat(n) + "- y"],
   ])("renders hostile input in linear time: %s", (_say, n, input) => {
     expect(linearViolations(input, (s) => html(s), { n })).toEqual([])
@@ -579,5 +619,25 @@ describe("MarkdownRenderer (React)", () => {
     expect(out).not.toContain("<h1")
     expect(out).not.toContain("<script")
     expect(out).toContain("# Plan <strong>now</strong>")
+  })
+
+  it("draws strikethrough as del and a bare https address as a safe link", () => {
+    const out = html("~~old~~ see https://example.org/x, and `~~no~~ https://skip.example`.")
+    expect(out).toContain("<del")
+    expect(out).toContain(">old</del>")
+    expect(out).toContain('href="https://example.org/x"')
+    expect(out).toContain('title="https://example.org/x"')
+    expect(out).toContain('target="_blank"')
+    expect(out).toContain('rel="noopener noreferrer"')
+    expect(out).toContain("<code")
+    expect(out).toContain("~~no~~ https://skip.example")
+    expect(out).not.toContain('href="https://skip.example"')
+  })
+
+  it("from=html maps del, s and strike onto del", () => {
+    const out = html("<p><del>old</del> <s>gone</s> <strike>past</strike></p>", { from: "html" })
+    expect(out).toContain(">old</del>")
+    expect(out).toContain(">gone</del>")
+    expect(out).toContain(">past</del>")
   })
 })

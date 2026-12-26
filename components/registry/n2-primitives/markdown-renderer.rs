@@ -12,7 +12,8 @@
 //!
 //! The parser is the same, rule for rule, as `markdown-parse.ts`: paragraphs with every line
 //! break kept, ATX headings, nested bulleted and numbered lists, blockquotes, fenced code,
-//! rules and GFM tables; code spans, links, bold, italic and backslash escapes. Rich-text HTML
+//! rules and GFM tables; code spans, links, bold, italic, strikethrough, bare `http://` and
+//! `https://` autolinks and backslash escapes. Rich-text HTML
 //! (`from: Html`) is read by the same small reader (`rich_text_blocks`), which builds plain
 //! values and never a DOM.
 //!
@@ -33,6 +34,8 @@ pub enum Inline {
     Strong(Vec<Inline>),
     /// `*italic*`.
     Em(Vec<Inline>),
+    /// `~~strikethrough~~`.
+    Del(Vec<Inline>),
     /// `` `code` ``.
     Code(String),
     /// `[words](address)`, the address already checked by [`safe_link`].
@@ -409,6 +412,10 @@ struct InlineParser<'a> {
     code_ends: std::collections::HashMap<usize, Option<usize>>,
     unpaired: std::collections::HashSet<usize>,
     budget: isize,
+    /// After a failed bare-address scan, the index that scan reached. Another `http://` or
+    /// `https://` start inside that same run is not tried again, so hostile text such as
+    /// `https://[` repeated stays linear.
+    no_auto: usize,
 }
 
 struct LinkAt {
@@ -426,6 +433,7 @@ impl<'a> InlineParser<'a> {
             code_ends: std::collections::HashMap::new(),
             unpaired: std::collections::HashSet::new(),
             budget: isize::try_from(BUDGET_BASE + BUDGET_PER_CHAR * s.len()).unwrap_or(isize::MAX),
+            no_auto: 0,
         }
     }
 
@@ -515,7 +523,12 @@ impl<'a> InlineParser<'a> {
             }
             if ch == c {
                 let run = self.run(j, c, to);
-                if run >= n && (n > 1 || run == 1) {
+                // Strikethrough is exactly `~~`: a longer `~` run is text, as in Shamwari's parser.
+                if if c == '~' {
+                    run == n
+                } else {
+                    run >= n && (n > 1 || run == 1)
+                } {
                     let at = if run == n { j } else { j + run - n };
                     let before = if at == 0 { None } else { self.at(at - 1) };
                     let after = self.at(at + n);
@@ -615,13 +628,16 @@ impl<'a> InlineParser<'a> {
                     continue;
                 }
             }
-            if (ch == '*' || ch == '_') && depth < MAX_INLINE_DEPTH {
+            if (ch == '*' || ch == '_' || ch == '~') && depth < MAX_INLINE_DEPTH {
                 let run = self.run(i, ch, to);
                 let before = if i == 0 { None } else { self.at(i - 1) };
-                let opens = !is_space(self.at(i + run)) && !(ch == '_' && is_word(before));
+                let opens = (ch != '~' || run == 2)
+                    && !is_space(self.at(i + run))
+                    && !(ch == '_' && is_word(before));
                 if opens {
                     let mut done = false;
-                    for n in [3, 2, 1] {
+                    let widths: &[usize] = if ch == '~' { &[2] } else { &[3, 2, 1] };
+                    for &n in widths {
                         if n > run {
                             continue;
                         }
@@ -631,10 +647,14 @@ impl<'a> InlineParser<'a> {
                         buf.extend(std::iter::repeat_n(ch, run - n));
                         flush(&mut out, &mut buf);
                         let inner = self.parse(i + run, close, depth + 1, in_link);
-                        out.push(match n {
-                            3 => Inline::Strong(vec![Inline::Em(inner)]),
-                            2 => Inline::Strong(inner),
-                            _ => Inline::Em(inner),
+                        out.push(if ch == '~' {
+                            Inline::Del(inner)
+                        } else {
+                            match n {
+                                3 => Inline::Strong(vec![Inline::Em(inner)]),
+                                2 => Inline::Strong(inner),
+                                _ => Inline::Em(inner),
+                            }
                         });
                         i = close + n;
                         done = true;
@@ -647,6 +667,22 @@ impl<'a> InlineParser<'a> {
                 buf.extend(std::iter::repeat_n(ch, run));
                 i += run;
                 continue;
+            }
+            if ch == 'h'
+                && !in_link
+                && i >= self.no_auto
+                && !is_word(if i == 0 { None } else { self.at(i - 1) })
+            {
+                if let Some(auto) = self.autolink(i, to) {
+                    flush(&mut out, &mut buf);
+                    out.push(Inline::Link {
+                        href: auto.href,
+                        title: auto.title,
+                        children: vec![Inline::Text(auto.text)],
+                    });
+                    i = auto.end;
+                    continue;
+                }
             }
             buf.push(ch);
             i += 1;
@@ -737,6 +773,70 @@ impl<'a> InlineParser<'a> {
             end: k + 1,
         })
     }
+
+    /// A bare `http://` or `https://` address at `i`, or `None`. The run ends at whitespace,
+    /// `<` or `>`, then trailing sentence punctuation is trimmed (a `)` stays when the address
+    /// itself holds a matching `(`). The kept address still passes [`safe_link`].
+    fn autolink(&mut self, i: usize, to: usize) -> Option<AutoAt> {
+        let https = self.starts_at(i, "https://", to);
+        let http = !https && self.starts_at(i, "http://", to);
+        if !https && !http {
+            return None;
+        }
+        let mut j = i;
+        while j < to {
+            if !self.step() {
+                self.no_auto = to;
+                return None;
+            }
+            let ch = self.s[j];
+            if is_ws(ch) || ch == '<' || ch == '>' {
+                break;
+            }
+            j += 1;
+        }
+        let raw_end = j;
+        let raw: String = self.s[i..raw_end].iter().collect();
+        let text = trim_autolink(&raw);
+        let min = if https { 9 } else { 8 };
+        if text.chars().count() < min {
+            self.no_auto = raw_end;
+            return None;
+        }
+        let Some(MarkdownHref { href, title }) = safe_link(&text, self.policy) else {
+            self.no_auto = raw_end;
+            return None;
+        };
+        Some(AutoAt {
+            href,
+            title,
+            end: i + text.chars().count(),
+            text,
+        })
+    }
+
+    /// Whether `prefix` sits at `i`, without reading past `to`.
+    fn starts_at(&mut self, i: usize, prefix: &str, to: usize) -> bool {
+        if i + prefix.len() > to {
+            return false;
+        }
+        for (k, want) in prefix.chars().enumerate() {
+            if !self.step() {
+                return false;
+            }
+            if self.s.get(i + k) != Some(&want) {
+                return false;
+            }
+        }
+        true
+    }
+}
+
+struct AutoAt {
+    href: String,
+    title: String,
+    text: String,
+    end: usize,
 }
 
 /// A space or an ASCII control character: what ends a link's address in CommonMark.
@@ -747,6 +847,38 @@ fn ends_dest(c: char) -> bool {
 /// A space, a tab or a line break: what may come between a link's address and its title.
 fn is_dest_space(c: char) -> bool {
     matches!(c, ' ' | '\t' | '\n' | '\r')
+}
+
+/// Trailing characters a bare address leaves as sentence punctuation, matching Shamwari.
+fn is_autolink_trail(c: char) -> bool {
+    matches!(
+        c,
+        '.' | ',' | ';' | ':' | '!' | '?' | ')' | ']' | '\'' | '"' | '*' | '_'
+    )
+}
+
+/// Trailing sentence punctuation off a bare address. A `)` stays when the address holds a
+/// matching `(`, so `https://en.wikipedia.org/wiki/Foo_(bar)` keeps its last character and
+/// `(see https://example.org)` does not swallow the closing parenthesis.
+fn trim_autolink(raw: &str) -> String {
+    let mut chars: Vec<char> = raw.chars().collect();
+    while let Some(&c) = chars.last() {
+        if c == ')' {
+            let open = chars.iter().filter(|&&x| x == '(').count();
+            let close = chars.iter().filter(|&&x| x == ')').count();
+            if close > open {
+                chars.pop();
+                continue;
+            }
+            break;
+        }
+        if is_autolink_trail(c) {
+            chars.pop();
+            continue;
+        }
+        break;
+    }
+    chars.into_iter().collect()
 }
 
 /// Backslash escapes of ASCII punctuation undone (`\)` is `)`); any other backslash stays.
@@ -2037,6 +2169,7 @@ struct RichContext {
     breaks: bool,
     strong: bool,
     em: bool,
+    del: bool,
     link: bool,
 }
 
@@ -2044,6 +2177,7 @@ const LINE: RichContext = RichContext {
     breaks: true,
     strong: false,
     em: false,
+    del: false,
     link: false,
 };
 const ONE_LINE: RichContext = RichContext {
@@ -2094,6 +2228,14 @@ fn rich_inlines(nodes: &[RichNode], policy: MarkdownLinks, ctx: RichContext) -> 
                     out.extend(pieces);
                 } else {
                     wrap_runs(pieces, &Inline::Em, &mut out);
+                }
+            }
+            "del" | "s" | "strike" => {
+                let pieces = rich_inlines(children, policy, RichContext { del: true, ..ctx });
+                if ctx.del {
+                    out.extend(pieces);
+                } else {
+                    wrap_runs(pieces, &Inline::Del, &mut out);
                 }
             }
             "code" => out.push(Piece::Inline(Inline::Code(collapse_html_ws(&text_of(
@@ -2174,6 +2316,12 @@ fn normalize(items: Vec<Inline>, space: &mut bool) -> Vec<Inline> {
                     out.push(Inline::Em(c));
                 }
             }
+            Inline::Del(c) => {
+                let c = normalize(c, space);
+                if !c.is_empty() {
+                    out.push(Inline::Del(c));
+                }
+            }
             Inline::Link {
                 href,
                 title,
@@ -2204,7 +2352,10 @@ fn trim_end(mut items: Vec<Inline>) -> Vec<Inline> {
                 !v.is_empty()
             }
             Inline::Code(_) => true,
-            Inline::Strong(c) | Inline::Em(c) | Inline::Link { children: c, .. } => {
+            Inline::Strong(c)
+            | Inline::Em(c)
+            | Inline::Del(c)
+            | Inline::Link { children: c, .. } => {
                 *c = trim_end(std::mem::take(c));
                 !c.is_empty()
             }
@@ -2442,6 +2593,9 @@ pub fn looks_like_rich_text(text: &str) -> bool {
         "b",
         "i",
         "u",
+        "s",
+        "del",
+        "strike",
         "span",
         "a",
         "blockquote",
@@ -2551,6 +2705,7 @@ fn inline_node(x: &Inline) -> Node {
         Inline::Code(v) => Node::element("code", &[], vec![Node::text(v.as_str())]),
         Inline::Strong(c) => Node::element("strong", &[], inline_nodes(c)),
         Inline::Em(c) => Node::element("em", &[], inline_nodes(c)),
+        Inline::Del(c) => Node::element("del", &[], inline_nodes(c)),
         Inline::Link {
             href,
             title,
@@ -2727,6 +2882,7 @@ pub const CONTRACT: &str = r#"contract
   when rich shows strong "now"
   when rich shows p "Plan now"
   when titles shows p "look-alike loud notes mail"
+  when marks shows del "old"
 end"#;
 
 #[cfg(test)]

@@ -58,6 +58,7 @@ const tree = markdownBlocks(content, { links, from });
         : x.t === "code" ? <code class={C.code}>{x.v}</code>
         : x.t === "strong" ? <strong>{inlines(x.c)}</strong>
         : x.t === "em" ? <em>{inlines(x.c)}</em>
+        : x.t === "del" ? <del class={C.del}>{inlines(x.c)}</del>
         : isExternal(x.href) ? <a href={x.href} title={x.title} class={C.a} target="_blank" rel="noopener noreferrer">{inlines(x.c)}</a>
         : <a href={x.href} title={x.title} class={C.a}>{inlines(x.c)}</a>
       );

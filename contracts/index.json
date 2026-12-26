@@ -734,7 +734,7 @@
     {
       "name": "ui/markdown-renderer",
       "title": "MarkdownRenderer",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "file": "ui/markdown-renderer.contract.json",
       "astro": "markdown-renderer",
       "tsx": "markdown-renderer",
