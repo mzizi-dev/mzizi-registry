@@ -10473,6 +10473,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "selectedTierId",
       "type": "string",
       "required": false
@@ -10777,6 +10787,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "price",
       "type": "string | number",
+      "required": false
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "string",
       "required": false
     },
     {

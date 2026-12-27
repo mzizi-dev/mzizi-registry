@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Minus, Plus, Ticket, Loader2, Check } from "@/lib/icons"
+import { formatTicketPrice } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils"
 
    A labelled header, a selectable ticket-tier list (radio
    semantics), a clamped quantity stepper, and one saturated accent
-   CTA. Prices format as USD (Free for 0); sold-out tiers disable.
+   CTA. Prices use the event currency (Free for 0); sold-out tiers disable.
    Harness-wired so tier + quantity changes announce through the
    auto-mounted live region (imperative announce()). The CTA fill
    defaults to --brand-accent so each app swaps its own mineral, and
@@ -32,6 +33,10 @@ interface RegistrationTier {
 
 interface MziziRegistrationCardProps {
   tiers: RegistrationTier[]
+  /** ISO 4217 for numeric ticket prices. Existing callers default to USD. */
+  currency?: string
+  /** BCP 47 locale. Omit to keep the existing runtime locale. */
+  locale?: string
   selectedTierId?: string
   onSelectTier?: (id: string) => void
   quantity?: number
@@ -51,15 +56,17 @@ interface MziziRegistrationCardProps {
   className?: string
 }
 
-function formatPrice(price: string | number): string {
+function formatPrice(price: string | number, currency: string, locale?: string): string {
   if (price === 0 || price === "Free" || price === "0") return "Free"
   return typeof price === "number"
-    ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(price)
+    ? formatTicketPrice(price, currency, locale)
     : price
 }
 
 function MziziRegistrationCard({
   tiers,
+  currency = "USD",
+  locale,
   selectedTierId,
   onSelectTier,
   quantity,
@@ -122,7 +129,7 @@ function MziziRegistrationCard({
   const cta =
     ctaLabel ??
     (totalPrice != null
-      ? `Register — ${formatPrice(totalPrice)}`
+      ? `Register — ${formatPrice(totalPrice, currency, locale)}`
       : isFreeTier
         ? "Register — Free"
         : "Register")
@@ -203,7 +210,7 @@ function MziziRegistrationCard({
                 className="shrink-0 text-[15px] font-semibold"
                 style={{ color: tier.soldOut ? "var(--muted-foreground)" : accent }}
               >
-                {formatPrice(tier.price)}
+                {formatPrice(tier.price, currency, locale)}
               </span>
             </button>
           )

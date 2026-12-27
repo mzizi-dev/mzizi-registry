@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Check, Clock, X, Ticket, Loader2, Users } from "@/lib/icons"
+import { formatTicketPrice } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type RSVPStatus = "none" | "pending" | "confirmed" | "waitlisted" | "declined"
@@ -23,38 +24,42 @@ const statusDisplay: Record<
   none: {
     label: "RSVP",
     icon: Ticket,
-    bg: "var(--brand-accent, var(--color-malachite))",
-    fg: "var(--brand-accent-foreground, var(--color-background, var(--muted,#050504)))",
+    bg: "bg-[var(--brand-accent,var(--color-malachite))]",
+    fg: "text-[color:var(--brand-accent-foreground,var(--color-background,var(--muted)))]",
   },
   pending: {
     label: "Pending",
     icon: Clock,
-    bg: "rgba(251,191,36,0.15)",
-    fg: "var(--status-warning, #FBBF24)",
+    bg: "bg-[color-mix(in_srgb,var(--status-warning,var(--warning))_15%,transparent)]",
+    fg: "text-[color:var(--status-warning,var(--warning))]",
   },
   confirmed: {
     label: "Confirmed",
     icon: Check,
-    bg: "rgba(74,222,128,0.15)",
-    fg: "var(--status-success, #4ADE80)",
+    bg: "bg-[color-mix(in_srgb,var(--status-success,var(--success))_15%,transparent)]",
+    fg: "text-[color:var(--status-success,var(--success))]",
   },
   waitlisted: {
     label: "Waitlisted",
     icon: Users,
-    bg: "rgba(179,136,255,0.15)",
-    fg: "var(--color-tanzanite,#B388FF)",
+    bg: "bg-[color-mix(in_srgb,var(--color-tanzanite)_15%,transparent)]",
+    fg: "text-[color:var(--color-tanzanite)]",
   },
   declined: {
     label: "Declined",
     icon: X,
-    bg: "rgba(248,113,113,0.15)",
-    fg: "var(--status-error, #F87171)",
+    bg: "bg-[color-mix(in_srgb,var(--status-error,var(--error))_15%,transparent)]",
+    fg: "text-[color:var(--status-error,var(--error))]",
   },
 }
 
 interface MziziRSVPButtonProps {
   status?: RSVPStatus
   price?: string | number
+  /** ISO 4217 for numeric ticket prices. Existing callers default to USD. */
+  currency?: string
+  /** BCP 47 locale. Omit to keep the existing runtime locale. */
+  locale?: string
   spotsRemaining?: number
   loading?: boolean
   disabled?: boolean
@@ -67,6 +72,8 @@ interface MziziRSVPButtonProps {
 function MziziRSVPButton({
   status = "none",
   price,
+  currency = "USD",
+  locale,
   spotsRemaining,
   loading = false,
   disabled = false,
@@ -75,7 +82,14 @@ function MziziRSVPButton({
   full = true,
   className,
 }: MziziRSVPButtonProps) {
-  const { motion } = useMziziHarness("rsvp-button")
+  const { motion, announce } = useMziziHarness("rsvp-button")
+  const previous = React.useRef(status)
+  React.useEffect(() => {
+    if (status !== previous.current && status !== "none") {
+      announce(`RSVP ${statusDisplay[status].label.toLowerCase()}`)
+    }
+    previous.current = status
+  }, [announce, status])
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -93,7 +107,7 @@ function MziziRSVPButton({
 
   const priceLabel =
     typeof price === "number"
-      ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(price)
+      ? formatTicketPrice(price, currency, locale)
       : price
 
   const label = loading
@@ -118,11 +132,12 @@ function MziziRSVPButton({
         aria-label={label}
         className={cn(
           "flex h-[53px] min-h-[48px] items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-all",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "disabled:opacity-50",
+          config.bg,
+          config.fg,
           full ? "w-full" : "px-6"
         )}
-        style={{ backgroundColor: config.bg, color: config.fg }}
       >
         <Icon className={cn("size-5", loading && "animate-spin")} strokeWidth={2.2} />
         {label}
