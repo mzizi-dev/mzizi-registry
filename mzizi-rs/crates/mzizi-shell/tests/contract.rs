@@ -116,7 +116,10 @@ fn update_prompt_words_follow_the_shared_fixtures() {
             assert_eq!(body, None);
         } else {
             let expected = format!("when {name} shows p {}", serde_json::json!(body));
-            assert!(clauses.lines().any(|line| line.trim() == expected), "{name}");
+            assert!(
+                clauses.lines().any(|line| line.trim() == expected),
+                "{name}"
+            );
         }
     }
 }
