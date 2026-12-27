@@ -10,7 +10,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_shell::mzizi_connectivity_bar::ConnectionState;
-use mzizi_shell::mzizi_update_prompt::{body_text, entrance_style};
+use mzizi_shell::mzizi_update_prompt::{UpdatePromptSize, body_text, entrance_style, prompt_text};
 
 use mzizi_shell::mzizi_bottom_nav::{BottomNavItem, is_active};
 use mzizi_shell::mzizi_command_palette::node_mineral_class;
@@ -89,6 +89,36 @@ fn update_prompt_body_text_matches_both_typescript_branches() {
         body_text(Some("9.9.9"), true),
         "Version 9.9.9 is ready. This update is required to continue."
     );
+}
+
+#[test]
+fn update_prompt_words_follow_the_shared_fixtures() {
+    let json = include_str!("../../../../contracts/app/update-prompt.contract.json");
+    let contract: serde_json::Value = serde_json::from_str(json).unwrap();
+    let clauses = contract["contract"].as_str().unwrap();
+    for (name, state) in contract["states"].as_object().unwrap() {
+        let props = &state["props"];
+        if props["visible"] != true {
+            continue;
+        }
+        let size = if props["size"] == "compact" {
+            UpdatePromptSize::Compact
+        } else {
+            UpdatePromptSize::Default
+        };
+        let body = prompt_text(
+            props["version"].as_str(),
+            props["currentVersion"].as_str(),
+            props["isCritical"] == true,
+            size,
+        );
+        if name == "compact-unknown" {
+            assert_eq!(body, None);
+        } else {
+            let expected = format!("when {name} shows p {}", serde_json::json!(body));
+            assert!(clauses.lines().any(|line| line.trim() == expected), "{name}");
+        }
+    }
 }
 
 #[test]

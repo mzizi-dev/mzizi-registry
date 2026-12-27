@@ -60,6 +60,28 @@ describe("mzizi-update-prompt.astro's script", () => {
     expect(page.prompt.isEqualNode(drawn.prompt)).toBe(true)
   })
 
+  it.each([{}, { size: "compact" }, { isCritical: true, size: "compact" }])(
+    "matches the server when both versions arrive and forgets them on the next offer (%o)", async (props) => {
+      const versions = { version: "0.25.0", currentVersion: "0.24.1" }
+      const page = await open(props)
+      page.send("show", versions)
+      const drawn = await open({ ...props, visible: true, ...versions })
+      expect(page.prompt.isEqualNode(drawn.prompt)).toBe(true)
+      expect(page.region.textContent).toContain("Version 0.25.0 is ready. You have 0.24.1.")
+      page.send("show", { version: "0.26.0" })
+      expect(page.region.textContent).not.toContain("You have")
+      page.send("show", { currentVersion: "0.24.1" })
+      expect(page.region.textContent).not.toContain("0.24.1")
+    },
+  )
+
+  it("treats both values as literal text, even if they look like placeholders", async () => {
+    const page = await open({})
+    page.send("show", { version: "{currentVersion}", currentVersion: "<b>$&</b>" })
+    expect(page.region.textContent).toContain("Version {currentVersion} is ready. You have <b>$&</b>.")
+    expect(page.region.querySelector("b")).toBeNull()
+  })
+
   it("never takes focus for an update that can wait", async () => {
     const page = await open({ size: "compact" })
     page.send("show")

@@ -32,11 +32,11 @@
     {
       "name": "app/update-prompt",
       "title": "UpdatePrompt",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/update-prompt.contract.json",
       "astro": "mzizi-update-prompt",
-      "tsx": null,
-      "rs": null
+      "tsx": "mzizi-update-prompt",
+      "rs": "mzizi-update-prompt"
     },
     {
       "name": "app/side-nav",

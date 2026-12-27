@@ -543,7 +543,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 [data-slot="update-prompt-title"],
 [data-slot="update-prompt-body"] { margin: 0; }
 [data-slot="update-prompt-title"] { font-weight: 600; }
-[data-slot="update-prompt-body"] { margin-top: 0.3125rem; color: var(--muted-foreground); }
+[data-slot="update-prompt-body"] { margin-top: 0.3125rem; overflow-wrap: anywhere; }
 [data-size="compact"] [data-slot="update-prompt-body"] { margin-top: 0; }
 
 [data-slot="update-prompt-actions"] {

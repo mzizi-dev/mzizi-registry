@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the update prompt names both releases (2026-12-27, #905)
+
+Pass `currentVersion` alongside `version` to show “Version 0.25.0 is ready. You have 0.24.1.” on the card or badge. React, Astro and Rust use foreground text at 14px. Critical updates keep their instruction. React apps can share `useUpdateFormGuard(pageKey)` to hold back an update while someone is filling in a form.
+
 ## [4.71.0] - 2026-12-27
 
 Releases the fixes merged since 4.70.0 as the next minor (nyuchi/.github#80). A Discover card with a square picture puts its facts beside the picture. On a phone, a card deck's two buttons stand on the picture, and a swipe can start on one of them. The Mzizi Roots crates stay at 0.21.0.

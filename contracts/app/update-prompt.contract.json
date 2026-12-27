@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/update-prompt",
   "title": "UpdatePrompt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
   "summary": "Tells people a new version is ready and lets them choose when to take it: a card, or a one-row badge.",
@@ -13,9 +13,9 @@
       "export": "@bundu/ui/app/UpdatePrompt.astro",
       "since": "1.3.0"
     },
-    "tsx": null,
-    "rs": null,
-    "related": ["mzizi-update-prompt", "app-toast", "mzizi-toast-provider"]
+    "tsx": { "registry": "mzizi-update-prompt", "identity": "slot" },
+    "rs": { "registry": "mzizi-update-prompt", "identity": "slot" },
+    "related": ["app-toast", "mzizi-toast-provider"]
   },
   "props": [
     {
@@ -39,6 +39,12 @@
       "description": "The version on offer, when it is known as the page is made."
     },
     {
+      "name": "currentVersion",
+      "type": "string",
+      "required": false,
+      "description": "The release running in this window. Rust calls it current_version. Only shown when version is known."
+    },
+    {
       "name": "isCritical",
       "type": "boolean",
       "required": false,
@@ -56,10 +62,12 @@
   ],
   "slots": [],
   "behaviour": [
-    "`update-prompt:show`, sent to the prompt with `detail.version` when the version is known, opens it. `update-prompt:hide` closes it.",
+    "`update-prompt:show`, sent to the prompt with optional `detail.version` and `detail.currentVersion` for this offer, opens it. `update-prompt:hide` closes it.",
     "\"Update\" sends `update-prompt:update`. The page decides what that does: reload only the window the person pressed it in.",
     "\"Later\" closes it and sends `update-prompt:dismiss`.",
     "The page keeps it closed while the person is filling something in, because a reload would lose it.",
+    "The card and badge name both releases in 14px foreground text when both are known. A critical update keeps its instruction. Missing or empty currentVersion preserves the original wording.",
+    "React hosts can use useUpdateFormGuard(pageKey) to defer the prompt until navigation after a form edit. Search fields do not count.",
     "Where the Astro phone menu is shown, it stands above the menu.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
   ],
@@ -69,6 +77,43 @@
       "props": {
         "visible": true,
         "version": "4.64.0"
+      }
+    },
+    "both": {
+      "props": {
+        "visible": true,
+        "version": "0.25.0",
+        "currentVersion": "0.24.1"
+      }
+    },
+    "compact-both": {
+      "props": {
+        "visible": true,
+        "size": "compact",
+        "version": "0.25.0",
+        "currentVersion": "0.24.1"
+      }
+    },
+    "critical-both": {
+      "props": {
+        "visible": true,
+        "size": "compact",
+        "isCritical": true,
+        "version": "0.25.0",
+        "currentVersion": "0.24.1"
+      }
+    },
+    "current-only": {
+      "props": {
+        "visible": true,
+        "currentVersion": "0.24.1"
+      }
+    },
+    "empty-current": {
+      "props": {
+        "visible": true,
+        "version": "0.25.0",
+        "currentVersion": ""
       }
     },
     "compact": {
@@ -132,7 +177,6 @@
       "--card",
       "--foreground",
       "--muted",
-      "--muted-foreground",
       "--primary",
       "--primary-foreground"
     ],
@@ -147,7 +191,7 @@
   "responsive": [
     "The card is at most 24rem wide and the badge is as wide as its words, both 17px in from the sides from 320px up."
   ],
-  "contract": "contract\n  slot is \"mzizi-update-prompt\"\n  portal is \"https://mzizi.dev/components/mzizi-update-prompt\"\n  role is \"group\"\n  when default shows p \"Update available\"\n  when default shows p \"Version 4.64.0 is ready. Refresh to get the latest improvements.\"\n  when default shows button \"Update\"\n  when default shows button \"Later\"\n  when compact shows p \"Update available\"\n  when compact shows p \"Version 4.64.0\"\n  when compact shows button \"Later\"\n  when critical role is \"alertdialog\"\n  when critical shows p \"Critical update required\"\n  when critical shows p \"Version 4.64.0 is ready. This update is required to continue.\"\n  when unknown shows p \"A new version is ready. Refresh to get the latest improvements.\"\nend",
+  "contract": "contract\n  slot is \"mzizi-update-prompt\"\n  portal is \"https://mzizi.dev/components/mzizi-update-prompt\"\n  role is \"group\"\n  when default shows p \"Update available\"\n  when default shows p \"Version 4.64.0 is ready. Refresh to get the latest improvements.\"\n  when default shows button \"Update\"\n  when default shows button \"Later\"\n  when compact shows p \"Update available\"\n  when compact shows p \"Version 4.64.0\"\n  when compact shows button \"Later\"\n  when critical role is \"alertdialog\"\n  when critical shows p \"Critical update required\"\n  when critical shows p \"Version 4.64.0 is ready. This update is required to continue.\"\n  when unknown shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when compact-both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when critical-both shows p \"Version 0.25.0 is ready. You have 0.24.1. This update is required to continue.\"\n  when current-only shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when empty-current shows p \"Version 0.25.0 is ready. Refresh to get the latest improvements.\"\nend",
   "checks": [
     {
       "say": "It is named by its title.",
@@ -232,6 +276,6 @@
     }
   ],
   "gaps": [
-    "The React and Rust builds of `mzizi-update-prompt` draw themselves, and call the app back where this one sends an event. The React build is held to the clauses here by its own test. The Rust build is not: its crate has no contract suite."
+    "React and Rust use callbacks and their own styles. Their dedicated tests check the words against these states. The event, hidden controls and generated DOM IDs in the checks are specific to Astro."
   ]
 }
