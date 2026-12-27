@@ -37,6 +37,7 @@
     "prepare": "husky",
     "props:extract": "tsx scripts/extract-props.ts",
     "props:verify": "tsx scripts/extract-props.ts --check",
+    "registry:catalog": "tsx scripts/component-catalog.ts",
     "registry:index": "node scripts/generate-registry-index.mjs",
     "registry:index:check": "node scripts/generate-registry-index.mjs --check",
     "registry:metadata": "node scripts/generate-item-metadata.mjs",

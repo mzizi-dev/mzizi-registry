@@ -14,6 +14,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Pass `currentVersion` alongside `version` to show “Version 0.25.0 is ready. You have 0.24.1.” on the card or badge. React, Astro and Rust use foreground text at 14px. Critical updates keep their instruction. React apps can share `useUpdateFormGuard(pageKey)` to hold back an update while someone is filling in a form.
 
+### Added — browse across nodes by purpose, source and contract (2026-12-27)
+
+Run `pnpm registry:catalog --purpose pricing` or `pnpm registry:catalog --source astro --contract app/update-prompt`. Combine these with `--node 7` or `--collection shell`. With no filters the command returns every registered item. Purpose labels are curated and partial. A source file indicates implementation availability, while contracts are listed separately. Routing, installation, extension preference and node numbers are unchanged.
+
 ## [4.71.0] - 2026-12-27
 
 Releases the fixes merged since 4.70.0 as the next minor (nyuchi/.github#80). A Discover card with a square picture puts its facts beside the picture. On a phone, a card deck's two buttons stand on the picture, and a swipe can start on one of them. The Mzizi Roots crates stay at 0.21.0.
