@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -134,7 +134,7 @@
   ],
   "behaviour": [
     "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
-    "Below 64rem the same <aside> is a Popover API drawer, opened by the top bar's menu button and closed by its close button, Escape or a click outside (light dismiss). The nav is never rendered twice.",
+    "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button (outside the scrolling navigation, with safe-area clearance), Escape or a click outside (light dismiss). The nav is never rendered twice.",
     "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
@@ -254,6 +254,12 @@
   },
   "density": [
     {
+      "part": "drawer close button",
+      "select": "[data-slot=\"sidebar-mobile-foot\"] > button",
+      "fine": 33,
+      "coarse": 45
+    },
+    {
       "part": "top bar",
       "select": "header[data-slot=\"app-topbar\"]",
       "fine": 48,
@@ -328,12 +334,18 @@
       "count": 1
     },
     {
-      "say": "The close button hides the drawer.",
-      "select": "button[popovertarget=\"c-sidebar\"][popovertargetaction=\"hide\"]",
+      "say": "The close button hides the drawer from its dedicated mobile footer.",
+      "select": "[data-slot=\"sidebar-mobile-foot\"] > button[popovertarget=\"c-sidebar\"][popovertargetaction=\"hide\"]",
       "count": 1,
       "attr": {
         "aria-label": "Close menu"
       }
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "*",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
     },
     {
       "say": "Collapse is a checkbox, unchecked by default.",

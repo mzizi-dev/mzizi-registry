@@ -16,7 +16,8 @@
  * `styles/pattern/mzizi-shell.css` gives the sidebar the look beside it.
  *
  * Below 64rem the sidebar is an off-canvas drawer (a Popover API popover
- * opened by the top bar's menu button, no script). Collapse is a real
+ * opened by the top bar's menu button, no script). The close control stays
+ * at the bottom-left, outside the independently scrolling nav. Collapse is a real
  * checkbox; `collapsed` sets it from the server. Hydrated, the shell writes
  * the collapse choice to the `persist` cookie and lets Escape hide a
  * tooltip (WCAG 1.4.13), as the Astro build's script does; the
@@ -109,7 +110,18 @@ ${ACCENTS.map(
 [data-slot="app-sidebar"]::backdrop {
   background: color-mix(in oklab, var(--foreground) 30%, transparent);
 }
+
+[data-slot="sidebar-mobile-foot"] {
+  display: flex;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  padding: 0.5rem 0.875rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--border);
+}
 @media (min-width: 64rem) {
+  [data-slot="sidebar-mobile-foot"] {
+    display: none;
+  }
   [data-slot="app-shell"] {
     display: grid;
     grid-template-columns: var(--app-sidebar-w) minmax(0, 1fr);
@@ -238,15 +250,6 @@ function AppShell({
       <aside id={drawerId} popover="" aria-label={sidebarLabel} data-slot="app-sidebar">
         <div className="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
           <div className="min-w-0 flex-1">{workspace}</div>
-          <button
-            type="button"
-            popoverTarget={drawerId}
-            popoverTargetAction="hide"
-            className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted lg:hidden"
-            aria-label={`Close ${noun}`}
-          >
-            <Icon name="close" className="h-5 w-5" />
-          </button>
         </div>
         {has(search) && (
           <div className="px-2 pt-1 pb-2" data-slot="sidebar-search">
@@ -276,6 +279,17 @@ function AppShell({
             </div>
           </div>
         )}
+        <div data-slot="sidebar-mobile-foot">
+          <button
+            type="button"
+            popoverTarget={drawerId}
+            popoverTargetAction="hide"
+            className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={`Close ${noun}`}
+          >
+            <Icon name="close" className="h-5 w-5" />
+          </button>
+        </div>
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">

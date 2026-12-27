@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — the mobile application shell closes from the bottom-left (2026-12-27, #913)
+
+Refs #913. Astro and React AppShell keep the close control at the foot of the drawer, outside the scrolling navigation, with clearance for the phone safe area. The desktop collapse control is unchanged. Contract `app/app-shell` 1.3.0.
+
 ### Added — event ticket prices use the event currency (2026-12-27, #569)
 
 The registration card and RSVP button take optional `currency` and `locale`. Numeric ticket prices and the total use the same currency. Existing callers keep USD and their runtime locale. The RSVP button announces status changes. The separate minor-unit Money contract is unchanged.
