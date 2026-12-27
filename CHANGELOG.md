@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Bundu SDK repository references (2026-12-27, #915)
+
+Updated active references to the renamed `mzizi-dev/bundu-sdk` repository, including the canonical contract runner comment. Mzizi remains the source of components and contracts. Historical links remain unchanged.
+
 ### Fixed — the mobile application shell closes from the bottom-left (2026-12-27, #913)
 
 Refs #913. Astro and React AppShell keep the close control at the foot of the drawer, outside the scrolling navigation, with clearance for the phone safe area. The desktop collapse control is unchanged. Contract `app/app-shell` 1.3.0.

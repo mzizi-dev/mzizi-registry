@@ -107,7 +107,7 @@ ones, we need to adjust Mzizi so the design is always updating so we maintain co
 
 - **A component an app needs that Mzizi does not have, or a change to one Mzizi has (a
   prop, a variant, a state, a fix), goes upstream to Mzizi immediately**: its contract in
-  this registry (`contracts/`), its build in `@bundu/ui` (`mzizi-dev/packages-npm`), and
+  this registry (`contracts/`), its build in `@bundu/ui` (`mzizi-dev/bundu-sdk`), and
   its page on docs.mzizi.dev, in the same piece of work.
 - **An app keeps a local copy only while that upstream PR is open**, marked at the top of
   the file with `TODO(mzizi): <upstream PR URL>`, and deletes it when the release that

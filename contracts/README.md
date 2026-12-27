@@ -12,7 +12,7 @@ Four families, all in one format. Astro is the default web UI, so every contract
 
 **One contract per component, whatever the language** (owner, 2026-10-05; [#427](https://github.com/mzizi-dev/mzizi-registry/issues/427)). The contract is the only place a component's clauses, checks and density are written, and every format is held to that one file. Where a `contract`-identity `.rs` needs the clauses inline (`pub const CONTRACT`, which its crate exports), `pnpm contracts:sync` writes them from here and `pnpm contracts:sync:check` fails CI if the copy drifts; the `.rs` never carries contract text of its own.
 
-`@bundu/ui` (`mzizi-dev/packages-npm`) is built from these files at a pinned registry commit (`pnpm registry:sync` there), and its CI fails if the package drifts from the registry.
+`@bundu/ui` (`mzizi-dev/bundu-sdk`) is built from these files at a pinned registry commit (`pnpm registry:sync` there), and its CI fails if the package drifts from the registry.
 
 ## What a contract is
 
@@ -43,7 +43,7 @@ Every format that exists is tested against the contract, here:
 - **Astro (every contract).** `__tests__/astro/contracts.test.ts` (`pnpm test:astro`) renders each contract's `.astro` (`implementations.astro.registry`) in every state through Astro's container API, with no framework renderer registered, and evaluates the clauses, checks, density and the brand-overlay rule, the no-JS rule, and that the `.astro` file's props and slots are exactly the contract's. It also fails if a registry `.astro` implements no contract.
 - **React (every contract).** Where `implementations.tsx.identity` is `contract`, `__tests__/contracts/tsx-contracts.test.tsx` renders the `.tsx` in every state (react-dom/server) and holds it to the whole contract with the same runner, `runner.ts`. Its header documents how a contract maps onto React props (`class` → `className`, named slots → camelCase props, `requestUrl` where Astro reads the request). The seven app primitives' `.tsx` are the registry's own `button`, `badge`, `card`, `alert`, `input`, `label` and `skeleton`: they keep the registry's variants and share only the identity their contract names (`slot`, `slot+role` or `slot+variants`), which `__tests__/contracts/contracts.test.tsx` checks.
 - **Rust (where it exists).** `contracts.test.tsx` checks each declared `.rs` sibling emits the same `data-slot`, variants and role; the crates' own `tests/contract.rs` check each `.rs` against its `.tsx`. Where `implementations.rs.identity` is `contract`, `mzizi-rs/crates/mzizi-ui/tests/contracts_json.rs` renders the `.rs` in every state (server-side render) and holds it to the whole contract (every clause, check and density row) through the shared evaluator in `mzizi-rs/contract-eval/`.
-- **The package.** `mzizi-dev/packages-npm` ships a copy of this directory and of `runner.ts` in `@bundu/ui` and runs the same contracts against the built package. Never edit the copies there: change them here and bump that repo's registry pin.
+- **The package.** `mzizi-dev/bundu-sdk` ships a copy of this directory and of `runner.ts` in `@bundu/ui` and runs the same contracts against the built package. Never edit the copies there: change them here and bump that repo's registry pin.
 
 ## Coverage
 
@@ -184,6 +184,6 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 
 ## Adding or changing a contract
 
-1. Edit or add `<family>/<name>.contract.json`; bump its `version`. Change its `.astro` and its `.tsx` in the same pull request. A new family also needs its directory in `FAMILIES` in `__tests__/contracts/contracts.test.tsx` and in `mzizi-dev/packages-npm`'s `scripts/contract-paths.mjs`.
+1. Edit or add `<family>/<name>.contract.json`; bump its `version`. Change its `.astro` and its `.tsx` in the same pull request. A new family also needs its directory in `FAMILIES` in `__tests__/contracts/contracts.test.tsx` and in `mzizi-dev/bundu-sdk`'s `scripts/contract-paths.mjs`.
 2. Update `index.json` (the test fails if a file or version is missing from it) and the coverage table above (the test fails if a row disagrees).
-3. `pnpm test` here (it runs `pnpm test:astro` too): every format must pass the contract before it merges. Then bump `mzizi-dev/packages-npm`'s registry pin and run `pnpm registry:sync` and `pnpm contracts:fetch` there.
+3. `pnpm test` here (it runs `pnpm test:astro` too): every format must pass the contract before it merges. Then bump `mzizi-dev/bundu-sdk`'s registry pin and run `pnpm registry:sync` and `pnpm contracts:fetch` there.

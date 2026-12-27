@@ -5,7 +5,7 @@ keyboard-help and title clauses of the Bundu floor (`BUNDU_FLOOR.keyboardHelp` a
 `.titles`), `DiscoverShell` 1.1.0 with the keyboard help in its footer (contract, Astro and
 React), and `apca` / `wcag_contrast` in `mzizi-tokens`. Not in it, and still to decide: a Rust
 build of the shell, header, skip link and copy control (the sections below), and the
-`@bundu/ui` pin in `mzizi-dev/packages-npm`. Nothing here is published or released.
+`@bundu/ui` pin in `mzizi-dev/bundu-sdk`. Nothing here is published or released.
 
 standards.bundu.org and vocab.bundu.org (repository `bundu-labs/bundu-standards`, PR #151)
 render every page through one Rust crate, `bundu-site`, so the two sites look and behave the
