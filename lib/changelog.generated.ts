@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.71.0",
+    title:
+      "v4.71.0 — Facts beside the picture, and a card deck you can swipe from its buttons",
+    description:
+      "Releases the fixes merged since v4.70.0 as the next minor (nyuchi/.github#80). Fixed: discover-card with a square picture (mediaPosition end) puts its facts under the title, beside the picture, in Astro and React; contract discover/discover-card 1.2.0. On a phone, card-deck's two buttons stand on the picture, halfway down it, so a shorter screen no longer hides them, and a swipe can start on one of them. The Mzizi Roots crates stay at 0.21.0. CHANGELOG.md section [4.71.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 71,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-27T10:00:00.000+00:00",
+    created_at: "2026-12-27T10:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.70.0",
     title:
       "v4.70.0 — Five places in the phone menu, evenly shared, and the header like Bundu Family's",
