@@ -85,6 +85,8 @@ enum Suite {
     /// `mzizi-brand/tests/contract.rs`: one `Case` per entry of `mzizi_brand::CONTRACTS`
     /// (that suite asserts its cases and `CONTRACTS` are the same list).
     Brand,
+    /// The update prompt renders each contract state in mzizi-shell/tests/contract.rs.
+    Shell,
 }
 
 /// The names `mzizi_brand::CONTRACTS` lists, read from its `src/lib.rs` (this crate does not
@@ -160,6 +162,16 @@ fn suite_for(name: &str, registry: &str) -> Suite {
                 "{name} ({path}): tests/contracts_json.rs has no renderer for it, so no suite evaluates it: add one"
             );
             Suite::Ui
+        }
+        "mzizi-shell" if name == "app/update-prompt" && registry == "mzizi-update-prompt" => {
+            assert!(
+                repo()
+                    .join("mzizi-rs/crates/mzizi-shell/src/generated")
+                    .join(&file)
+                    .is_file(),
+                "{name} ({path}): missing generated shell component"
+            );
+            Suite::Shell
         }
         "mzizi-brand" => {
             assert!(
@@ -331,7 +343,7 @@ fn renderer(registry: &str) -> Option<fn() -> Element> {
 }
 
 /// Every `.rs` a contract declares exists under `components/registry/` and is evaluated by
-/// exactly one crate's suite: this file (a renderer here) or mzizi-brand's (`CONTRACTS`).
+/// exactly one crate's suite, selected by `suite_for`.
 #[test]
 fn every_rust_build_a_contract_declares_exists_and_one_suite_evaluates_it() {
     let declared = contract_files()
@@ -369,7 +381,7 @@ fn a_declared_rust_build_that_does_not_exist_fails() {
 #[test]
 #[should_panic(expected = "which has no contract suite")]
 fn a_declared_rust_build_no_suite_evaluates_fails() {
-    // A real registry file, in a crate (mzizi-shell) with no contract suite.
+    // Another shell item is not automatically covered by the prompt suite.
     suite_for("app/x", "mzizi-bottom-nav");
 }
 

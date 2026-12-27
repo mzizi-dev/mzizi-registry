@@ -93,14 +93,14 @@ fn update_prompt_body_text_matches_both_typescript_branches() {
 
 #[test]
 fn update_prompt_words_follow_the_shared_fixtures() {
+    use dioxus::prelude::VirtualDom;
+    use mzizi_shell::mzizi_update_prompt::{UpdatePrompt, UpdatePromptProps};
+
     let json = include_str!("../../../../contracts/app/update-prompt.contract.json");
     let contract: serde_json::Value = serde_json::from_str(json).unwrap();
     let clauses = contract["contract"].as_str().unwrap();
     for (name, state) in contract["states"].as_object().unwrap() {
         let props = &state["props"];
-        if props["visible"] != true {
-            continue;
-        }
         let size = if props["size"] == "compact" {
             UpdatePromptSize::Compact
         } else {
@@ -112,15 +112,37 @@ fn update_prompt_words_follow_the_shared_fixtures() {
             props["isCritical"] == true,
             size,
         );
-        if name == "compact-unknown" {
-            assert_eq!(body, None);
-        } else {
-            let expected = format!("when {name} shows p {}", serde_json::json!(body));
-            assert!(
-                clauses.lines().any(|line| line.trim() == expected),
-                "{name}"
-            );
+        let mut dom = VirtualDom::new_with_props(
+            UpdatePrompt,
+            UpdatePromptProps {
+                visible: props["visible"] == true,
+                version: props["version"].as_str().map(str::to_owned),
+                current_version: props["currentVersion"].as_str().map(str::to_owned),
+                is_critical: props["isCritical"] == true,
+                size,
+                on_update: None,
+                on_dismiss: None,
+                prefers_reduced_motion: true,
+                enter_duration_ms: 220,
+                enter_easing: "ease-out".to_owned(),
+                class: String::new(),
+                attributes: vec![],
+            },
+        );
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+        assert!(html.contains(r#"data-slot="mzizi-update-prompt""#));
+        if props["visible"] != true || name == "compact-unknown" {
+            assert!(!html.contains("mzizi-update-prompt-body"));
+            continue;
         }
+        assert!(html.contains(body.as_deref().unwrap()));
+        assert!(html.contains("text-sm text-foreground"));
+        let expected = format!("when {name} shows p {}", serde_json::json!(body));
+        assert!(
+            clauses.lines().any(|line| line.trim() == expected),
+            "{name}"
+        );
     }
 }
 

@@ -134,6 +134,8 @@ export function MziziUpdatePrompt({
   )
 }
 
+// Contract runners resolve the component by its cross-format title.
+export { MziziUpdatePrompt as UpdatePrompt }
 export type { MziziUpdatePromptProps }
 
 /**
