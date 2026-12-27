@@ -15942,8 +15942,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Ticket registration panel — a labelled header, a selectable ticket-tier list, a clamped quantity stepper, and one saturated accent CTA. Tiers render as radios (role=radio / aria-checked) showing name + USD-formatted price (Free for 0) and disable with a Sold out label; the Minus/Plus stepper uses 48px pill targets and clamps to [min, max]. The accent CTA (pill, --brand-accent) shows the running total and a loading spinner. Harness-wired: tier and quantity changes are announced through the live region. Accent defaults to --brand-accent so each app swaps its own mineral.",
-      "docs": "Use it for: Event registration / ticketing panel (Mukoko Events), Paid RSVP tier selection, Any quantity + tier purchase sidebar.\nVariants: default.\nIncludes: Selectable ticket-tier list with radio semantics, USD Intl.NumberFormat price formatting, Free for 0, Clamped quantity stepper (Minus/Plus, 48px pills), One saturated accent CTA with running total + loading spinner, Harness live-region announcements, --brand-accent neutral default.\nAccessibility: Tier rows are radios (role=radio, aria-checked) in a radiogroup, Quantity steppers are 48px targets with aria-labels, Live region announces tier + quantity changes, Sold-out tiers disabled and labelled Sold out, Visible focus-visible ring on every control.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-registration-card",
+      "description": "Ticket registration panel — a labelled header, a selectable ticket-tier list, a clamped quantity stepper, and one saturated accent CTA. Tiers render as radios (role=radio / aria-checked) showing name + a price in the event currency (Free for 0) and disable with a Sold out label; the Minus/Plus stepper uses 48px pill targets and clamps to [min, max]. The accent CTA (pill, --brand-accent) shows the running total and a loading spinner. Harness-wired: tier and quantity changes are announced through the live region. Accent defaults to --brand-accent so each app swaps its own mineral.",
+      "docs": "Use it for: Event registration / ticketing panel (Mukoko Events), Paid RSVP tier selection, Any quantity + tier purchase sidebar.\nVariants: default.\nIncludes: Selectable ticket-tier list with radio semantics, Event currency and locale for numeric prices, Free for 0, Clamped quantity stepper (Minus/Plus, 48px pills), One saturated accent CTA with running total + loading spinner, Harness live-region announcements, --brand-accent neutral default.\nAccessibility: Tier rows are radios (role=radio, aria-checked) in a radiogroup, Quantity steppers are 48px targets with aria-labels, Live region announces tier + quantity changes, Sold-out tiers disabled and labelled Sold out, Visible focus-visible ring on every control.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-registration-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-registration-card.tsx",
@@ -15962,7 +15962,7 @@
         "collection": "brand",
         "features": [
           "Selectable ticket-tier list with radio semantics",
-          "USD Intl.NumberFormat price formatting, Free for 0",
+          "Event currency and locale for numeric prices, Free for 0",
           "Clamped quantity stepper (Minus/Plus, 48px pills)",
           "One saturated accent CTA with running total + loading spinner",
           "Harness live-region announcements, --brand-accent neutral default"
@@ -15976,7 +15976,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-registration-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/money",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Registration Card",
       "type": "registry:ui"
     },
@@ -16201,7 +16204,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Stateful RSVP button with confirmation status variants: pending, confirmed, waitlisted, declined. Pill-shaped with mineral accent, loading state, and capacity indicator. Maps to events.rsvp_action table. The standardized way to handle event registration across Mukoko Events.",
-      "docs": "Use it for: circles, events, planner.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-rsvp-button",
+      "docs": "Use it for: circles, events, planner.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Event currency and locale for numeric prices, announced RSVP changes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-rsvp-button",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-rsvp-button.tsx",
@@ -16221,7 +16224,7 @@
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "I18N via Intl formatters"
+          "Event currency and locale for numeric prices, announced RSVP changes"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -16231,6 +16234,7 @@
       "name": "mzizi-rsvp-button",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/money",
         "https://api.mzizi.dev/v1/ui/mzizi-harness"
       ],
       "title": "Mzizi Rsvp Button",

@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — event ticket prices use the event currency (2026-12-27, #569)
+
+The registration card and RSVP button take optional `currency` and `locale`. Numeric ticket prices and the total use the same currency. Existing callers keep USD and their runtime locale. The RSVP button announces status changes. The separate minor-unit Money contract is unchanged.
+
 ### Added — the update prompt names both releases (2026-12-27, #905)
 
 Pass `currentVersion` alongside `version` to show “Version 0.25.0 is ready. You have 0.24.1.” on the card or badge. React, Astro and Rust use foreground text at 14px. Critical updates keep their instruction. React apps can share `useUpdateFormGuard(pageKey)` to hold back an update while someone is filling in a form.
