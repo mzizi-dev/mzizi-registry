@@ -8,7 +8,7 @@
  * An update is found while the page is open, so the page's own script opens
  * the prompt, and decides what "Update" does. Every event is on the prompt:
  *
- *   prompt.dispatchEvent(new CustomEvent("update-prompt:show", { detail: { version: "4.64.0" } }));
+ *   prompt.dispatchEvent(new CustomEvent("update-prompt:show", { detail: { version: "4.64.0", currentVersion: "4.63.0" } }));
  *   prompt.dispatchEvent(new CustomEvent("update-prompt:hide"));
  *   prompt.addEventListener("update-prompt:update", () => location.reload());
  *   prompt.addEventListener("update-prompt:dismiss", () => {});
@@ -33,19 +33,25 @@ interface Props {
   visible?: boolean;
   /** The version on offer, when it is known as the page is made. */
   version?: string;
+  /** The release running in this window, if known. */
+  currentVersion?: string;
   /** The person cannot put it off. Always draws the full card. */
   isCritical?: boolean;
   /** `compact` is the one-row badge. */
   size?: "default" | "compact";
 }
-const { id = "update-prompt", visible = false, version, isCritical = false, size = "default" } = Astro.props;
+const { id = "update-prompt", visible = false, version, currentVersion, isCritical = false, size = "default" } = Astro.props;
 const compact = size === "compact" && !isCritical;
 const title = isCritical ? "Critical update required" : "Update available";
 const next = isCritical ? "This update is required to continue." : "Refresh to get the latest improvements.";
 // The line under the title, with a version and without one. {version} is filled in here or by the script.
 const known = compact ? "Version {version}" : `Version {version} is ready. ${next}`;
 const unknown = compact ? "" : `A new version is ready. ${next}`;
-const body = version ? known.replace("{version}", () => version) : unknown;
+const both = `Version {version} is ready. You have {currentVersion}.${isCritical ? ` ${next}` : ""}`;
+// Replace once so text inside a version can never become a second placeholder.
+const body = !version ? unknown : (currentVersion ? both : known).replace(
+  /\{(version|currentVersion)\}/g, (_, key) => key === "version" ? version : currentVersion ?? "",
+);
 ---
 
 <div
@@ -65,6 +71,7 @@ const body = version ? known.replace("{version}", () => version) : unknown;
     data-slot="update-prompt-text"
     data-title={title}
     data-known={known}
+    data-both={both}
     data-unknown={unknown}
   >
     {visible && <p id={`${id}-title`} data-slot="update-prompt-title">{title}</p>}
@@ -83,7 +90,7 @@ const body = version ? known.replace("{version}", () => version) : unknown;
       const actions = root.querySelector<HTMLElement>('[data-slot="update-prompt-actions"]');
       if (root.dataset.ready || !text || !actions) continue;
       root.dataset.ready = "true";
-      const { title = "", known = "", unknown = "" } = text.dataset;
+      const { title = "", known = "", both = "", unknown = "" } = text.dataset;
       const critical = root.dataset.critical !== undefined;
       const update = actions.querySelector<HTMLElement>('[data-slot="update-prompt-update"]');
 
@@ -94,8 +101,10 @@ const body = version ? known.replace("{version}", () => version) : unknown;
         p.textContent = words;
         return p;
       };
-      const show = (version?: string): void => {
-        const body = version ? known.replace("{version}", () => version) : unknown;
+      const show = (version?: string, currentVersion?: string): void => {
+        const body = !version ? unknown : (currentVersion ? both : known).replace(
+          /\{(version|currentVersion)\}/g, (_, key) => key === "version" ? version : currentVersion ?? "",
+        );
         root.dataset.state = "open";
         root.setAttribute("role", critical ? "alertdialog" : "group");
         root.setAttribute("aria-labelledby", `${root.id}-title`);
@@ -113,7 +122,10 @@ const body = version ? known.replace("{version}", () => version) : unknown;
       const tell = (name: string): boolean =>
         root.dispatchEvent(new CustomEvent(`update-prompt:${name}`, { bubbles: true }));
 
-      root.addEventListener("update-prompt:show", (event) => show((event as CustomEvent<{ version?: string } | null>).detail?.version));
+      root.addEventListener("update-prompt:show", (event) => {
+        const detail = (event as CustomEvent<{ version?: string; currentVersion?: string } | null>).detail;
+        show(detail?.version, detail?.currentVersion);
+      });
       root.addEventListener("update-prompt:hide", hide);
       update?.addEventListener("click", () => tell("update"));
       actions.querySelector('[data-slot="update-prompt-later"]')?.addEventListener("click", () => {

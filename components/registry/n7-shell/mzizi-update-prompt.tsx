@@ -19,6 +19,8 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziUpdatePromptProps {
   visible?: boolean
   version?: string
+  /** The release running in this window. Only shown beside a known offer. */
+  currentVersion?: string
   isCritical?: boolean
   /** `compact` is the one-row badge. A critical update always draws the full card. */
   size?: "default" | "compact"
@@ -41,6 +43,7 @@ const DISMISS = `rounded-full text-sm font-medium text-foreground transition-col
 export function MziziUpdatePrompt({
   visible = false,
   version,
+  currentVersion,
   isCritical = false,
   size = "default",
   onUpdate,
@@ -64,6 +67,10 @@ export function MziziUpdatePrompt({
   const next = isCritical
     ? "This update is required to continue."
     : "Refresh to get the latest improvements."
+
+  const body = version && currentVersion
+    ? `${ready} You have ${currentVersion}.${isCritical ? ` ${next}` : ""}`
+    : compact ? `Version ${version}` : `${ready} ${next}`
 
   return (
     <div
@@ -89,9 +96,9 @@ export function MziziUpdatePrompt({
             {(version || !compact) && (
               <p
                 id={`${id}-body`}
-                className={cn("text-xs text-muted-foreground", !compact && "mt-1")}
+                className={cn("text-sm text-foreground [overflow-wrap:anywhere]", !compact && "mt-1")}
               >
-                {compact ? `Version ${version}` : `${ready} ${next}`}
+                {body}
               </p>
             )}
           </>
@@ -127,4 +134,40 @@ export function MziziUpdatePrompt({
   )
 }
 
+// Contract runners resolve the component by its cross-format title.
+export { MziziUpdatePrompt as UpdatePrompt }
 export type { MziziUpdatePromptProps }
+
+/**
+ * Whether the person has typed or chosen something since they came to this
+ * page, which a reload would lose. It clears when they move to another page,
+ * not on submit, because a submit can fail and leave their words where they
+ * are. Search boxes don't count.
+ */
+export function useUpdateFormGuard(pageKey: string | null): boolean {
+  const [touched, setTouched] = React.useState(false)
+
+  React.useEffect(() => {
+    const onInput = (event: Event) => {
+      const el = event.target
+      if (!(el instanceof Element)) return
+      if (el.closest('[role="search"], [type="search"]')) return
+      setTouched(true)
+    }
+    // Radix's Select fires only `change`. A text field fires `change` too, on
+    // blur, for words typed on the page before. That must not count here, or
+    // pressing "Update" would hide the card under the person's finger.
+    const onChange = (event: Event) => {
+      if (event.target instanceof HTMLSelectElement) onInput(event)
+    }
+    document.addEventListener("input", onInput, true)
+    document.addEventListener("change", onChange, true)
+    return () => {
+      document.removeEventListener("input", onInput, true)
+      document.removeEventListener("change", onChange, true)
+      setTouched(false)
+    }
+  }, [pageKey])
+
+  return touched
+}

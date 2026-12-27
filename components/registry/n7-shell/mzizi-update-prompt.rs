@@ -73,6 +73,29 @@ pub fn body_text(version: Option<&str>, is_critical: bool) -> String {
     format!("{lead} {tail}")
 }
 
+/// Shared with the card and badge. An unknown offer never borrows the running version.
+#[must_use]
+pub fn prompt_text(
+    version: Option<&str>,
+    current_version: Option<&str>,
+    is_critical: bool,
+    size: UpdatePromptSize,
+) -> Option<String> {
+    let version = version.filter(|v| !v.is_empty());
+    if let (Some(ready), Some(have)) = (version, current_version.filter(|v| !v.is_empty())) {
+        let mut text = format!("Version {ready} is ready. You have {have}.");
+        if is_critical {
+            text.push_str(" This update is required to continue.");
+        }
+        return Some(text);
+    }
+    if is_compact(size, is_critical) {
+        version.map(|v| format!("Version {v}"))
+    } else {
+        Some(body_text(version, is_critical))
+    }
+}
+
 /// The animation inline style, matching the `.tsx`'s `motion.prefersReduced` branch.
 ///
 /// Empty when motion is reduced, matching the `.tsx`'s `{}`.
@@ -94,6 +117,9 @@ pub struct UpdatePromptProps {
     /// Version being offered.
     #[props(default)]
     pub version: Option<String>,
+    /// The running release, shown only alongside a known offer.
+    #[props(default)]
+    pub current_version: Option<String>,
     /// Whether declining is not an option — hides the dismiss button.
     #[props(default = false)]
     pub is_critical: bool,
@@ -133,11 +159,12 @@ pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
     } else {
         "Update available"
     };
-    let body = if compact {
-        props.version.as_deref().map(|v| format!("Version {v}"))
-    } else {
-        Some(body_text(props.version.as_deref(), props.is_critical))
-    };
+    let body = prompt_text(
+        props.version.as_deref(),
+        props.current_version.as_deref(),
+        props.is_critical,
+        props.size,
+    );
     // The live region stays mounted while hidden: see the module docs.
     let class = if props.visible {
         let surface = format!("{POSITION} {}", if compact { BADGE } else { CARD });
@@ -183,7 +210,7 @@ pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
                     if let Some(body) = body {
                         p {
                             id: BODY_ID,
-                            class: if compact { "text-xs text-muted-foreground" } else { "mt-1 text-xs text-muted-foreground" },
+                            class: if compact { "text-sm text-foreground [overflow-wrap:anywhere]" } else { "mt-1 text-sm text-foreground [overflow-wrap:anywhere]" },
                             "{body}"
                         }
                     }

@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt";
+import { MziziUpdatePrompt, useUpdateFormGuard } from "@/components/registry/n7-shell/mzizi-update-prompt";
 import contract from "../../contracts/app/update-prompt.contract.json";
 import { type Contract, evaluateClauses } from "../../contracts/runner";
 
@@ -49,6 +49,40 @@ describe("MziziUpdatePrompt", () => {
     view.rerender(<MziziUpdatePrompt visible version="4.55.0" />);
     expect(view.status()).toBe(region);
     expect(region!.textContent).toContain("Version 4.55.0 is ready.");
+  });
+
+  it("names both releases in foreground text and clears a previous comparison", () => {
+    const view = render(
+      <MziziUpdatePrompt visible version="0.25.0" currentVersion="0.24.1" />,
+    );
+    const line = view.status()!.querySelector("p + p")!;
+    expect(line.textContent).toBe("Version 0.25.0 is ready. You have 0.24.1.");
+    expect(line.classList.contains("text-sm")).toBe(true);
+    expect(line.classList.contains("text-foreground")).toBe(true);
+    view.rerender(<MziziUpdatePrompt visible version="0.26.0" />);
+    expect(line.textContent).toBe("Version 0.26.0 is ready. Refresh to get the latest improvements.");
+    view.rerender(<MziziUpdatePrompt visible size="compact" currentVersion="0.24.1" />);
+    expect(view.status()!.textContent).toBe("Update available");
+  });
+
+  it("defers after edits until navigation, ignoring search and text blur", () => {
+    function Host({ page }: { page: string }) {
+      return <MziziUpdatePrompt visible={!useUpdateFormGuard(page)} />;
+    }
+    const view = render(<Host page="/one" />);
+    const input = document.body.appendChild(document.createElement("input"));
+    input.type = "search";
+    act(() => { input.dispatchEvent(new Event("input")); });
+    input.type = "text";
+    act(() => { input.dispatchEvent(new Event("change")); });
+    expect(view.button("Update")).toBeDefined();
+    act(() => { input.dispatchEvent(new Event("input")); });
+    expect(view.button("Update")).toBeUndefined();
+    view.rerender(<Host page="/two" />);
+    expect(view.button("Update")).toBeDefined();
+    const select = document.body.appendChild(document.createElement("select"));
+    act(() => { select.dispatchEvent(new Event("change")); });
+    expect(view.button("Update")).toBeUndefined();
   });
 
   it("never takes focus for an update that can wait", () => {

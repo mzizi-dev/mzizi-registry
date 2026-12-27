@@ -103,7 +103,7 @@ interface MotionConfig {
 
 function getMotionConfig(): MotionConfig {
   const prefersReduced =
-    typeof window !== "undefined"
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false
 

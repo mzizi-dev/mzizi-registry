@@ -257,6 +257,13 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     }
   })
 
+  test("the version line inherits 14px foreground text and wraps long tags", () => {
+    const card = css.split('[data-slot="mzizi-update-prompt"][data-look="shell"] {')[1]!.split("&[")[0]!
+    expect(card).toContain("font-size: 0.875rem;")
+    expect(card).toContain("color: var(--foreground);")
+    expect(css).toContain('[data-slot="update-prompt-body"] { margin-top: 0.3125rem; overflow-wrap: anywhere; }')
+  })
+
   test("the update prompt's buttons are 48px in the card and 45px in the badge, and it stands clear of the phone menu", () => {
     expect(css).toMatch(/\[data-slot="update-prompt-update"\],\n\[data-slot="update-prompt-later"\] \{\s+min-height: 3rem;/)
     expect(css).toMatch(/\[data-slot="update-prompt-actions"\] > button \{\s+flex: none;\s+min-height: 2\.8125rem;/)

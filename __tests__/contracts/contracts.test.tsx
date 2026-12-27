@@ -25,6 +25,7 @@ import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, test } from "vitest"
 
+import { MziziUpdatePrompt } from "@/components/registry/n7-shell/mzizi-update-prompt"
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -226,6 +227,7 @@ describe("index.json and the README agree with the files", () => {
 // ─── Siblings ─────────────────────────────────────────────────────────────
 
 const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
+  "mzizi-update-prompt": MziziUpdatePrompt as ComponentType<Record<string, unknown>>,
   alert: Alert as ComponentType<Record<string, unknown>>,
   badge: Badge as ComponentType<Record<string, unknown>>,
   button: Button as ComponentType<Record<string, unknown>>,

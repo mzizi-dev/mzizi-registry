@@ -11595,6 +11595,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "currentVersion",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "isCritical",
       "type": "boolean",
       "required": false

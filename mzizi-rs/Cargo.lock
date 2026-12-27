@@ -1123,6 +1123,7 @@ dependencies = [
  "dioxus",
  "dioxus-ssr",
  "regex",
+ "serde_json",
 ]
 
 [[package]]
