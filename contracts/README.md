@@ -51,7 +51,7 @@ Every format that exists is tested against the contract, here:
 
 | Contract                 | Component         | Node | Version | Astro `.astro`              | React `.tsx`                        | Rust `.rs`                   |
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ---------------------------- |
-| `app/app-shell`          | AppShell          | N7   | 1.2.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
+| `app/app-shell`          | AppShell          | N7   | 1.3.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
 | `app/header`             | Header            | N7   | 1.1.0   | `mzizi-header`              | —                                   | —                            |
 | `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                   | —                            |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)        | `mzizi-update-prompt` (slot) |

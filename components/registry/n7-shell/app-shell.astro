@@ -22,7 +22,8 @@
  *
  * Below 64rem the sidebar is an off-canvas drawer: the same element, a
  * Popover API popover opened by the top bar's menu button, so Escape and a
- * click outside close it and it needs no script. From 64rem up it is always
+ * click outside close it and it needs no script. Its close control stays
+ * at the bottom-left, outside the independently scrolling nav. From 64rem up it is always
  * shown. Collapse is a real checkbox (keyboard and screen reader operable,
  * no script); `collapsed` sets it from the server, and with `persist` the
  * shell's one small script writes the choice to that cookie so the next
@@ -66,9 +67,6 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
   <aside id={drawerId} popover aria-label={sidebarLabel} data-slot="app-sidebar">
     <div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
       <div class="min-w-0 flex-1"><slot name="workspace" /></div>
-      <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted lg:hidden" aria-label={`Close ${navLabel.toLowerCase()}`}>
-        <Icon name="close" class="h-5 w-5" />
-      </button>
     </div>
     {Astro.slots.has("search") && <div class="px-2 pt-1 pb-2" data-slot="sidebar-search"><slot name="search" /></div>}
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
@@ -90,6 +88,11 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         </div>
       )
     }
+    <div data-slot="sidebar-mobile-foot">
+      <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Close ${navLabel.toLowerCase()}`}>
+        <Icon name="close" class="h-5 w-5" />
+      </button>
+    </div>
   </aside>
 
   <div class="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
@@ -206,8 +209,19 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     background: color-mix(in oklab, var(--foreground) 30%, transparent);
   }
 
+  [data-slot="sidebar-mobile-foot"] {
+    display: flex;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    padding: 0.5rem 0.875rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--border);
+  }
+
   /* From 64rem: a fixed sidebar column and a main column filling the rest. */
   @media (min-width: 64rem) {
+    [data-slot="sidebar-mobile-foot"] {
+      display: none;
+    }
     [data-slot="app-shell"] {
       display: grid;
       grid-template-columns: var(--app-sidebar-w) minmax(0, 1fr);
