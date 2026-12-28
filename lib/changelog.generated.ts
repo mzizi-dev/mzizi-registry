@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.73.0",
+    title: "v4.73.0 — Fields you can see, and parts that install whole",
+    description:
+      "Releases the changes merged since v4.72.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.23.0. Fixed: every field, select, checkbox, radio and outline toggle draws its edge with border-control (3:1, WCAG 1.4.11), and the off switch shows in the dark theme; Progress fills value / max and reports its reading; the docs shell draws its brand once on a desktop and its phone menu button has a 45px tap area; 263 items list the files they import, and registry:validate checks it. Added: theme-toggle. Security: a limit on the size of a Markdown table, in Rust and TypeScript. CHANGELOG.md section [4.73.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 73,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.72.0",
     title: "v4.72.0 — Twelve new icons, and one footer for every Mukoko app",
     description:

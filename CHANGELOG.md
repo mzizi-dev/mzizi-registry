@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.73.0] - 2026-12-29
+
+Releases the changes merged since 4.72.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.23.0. Fields have an edge you can see, a progress bar fills by its own maximum, a Markdown table has a size limit, and every item installs all the files it imports.
+
 ### Fixed — every item installs the files it imports (2026-12-29, #867)
 
 Refs #532. 263 items imported something they did not list, 319 imports in all, so an app that added one of them alone did not compile. Mostly this was the icons, `card`, `separator` and the harness. Each now lists what it needs, and `pnpm registry:validate` fails on an import that nothing installs. The button that switches the theme, which `mzizi-header` and `mzizi-sidebar` import, is now an item of its own, `theme-toggle`. Its words can be given in any language. An app that wrote `components/theme-toggle` by hand can keep its own.
