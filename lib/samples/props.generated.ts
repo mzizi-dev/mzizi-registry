@@ -14694,6 +14694,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "theme-toggle": [
+    {
+      "name": "labels",
+      "type": "Partial<Record<Theme, string>>",
+      "required": false
+    }
+  ],
   "time-picker": [
     {
       "name": "value",

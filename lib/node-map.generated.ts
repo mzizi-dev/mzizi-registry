@@ -679,6 +679,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "telemedicine-widget": "n2",
   "text-size-adjuster": "n2",
   textarea: "n2",
+  "theme-toggle": "n7",
   "time-picker": "n2",
   "time-series-chart": "n2",
   "time-slot-picker": "n2",

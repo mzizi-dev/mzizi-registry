@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — every item installs the files it imports (2026-12-29, #867)
+
+Refs #532. 263 items imported something they did not list, 319 imports in all, so an app that added one of them alone did not compile. Mostly this was the icons, `card`, `separator` and the harness. Each now lists what it needs, and `pnpm registry:validate` fails on an import that nothing installs. The button that switches the theme, which `mzizi-header` and `mzizi-sidebar` import, is now an item of its own, `theme-toggle`. Its words can be given in any language. An app that wrote `components/theme-toggle` by hand can keep its own.
+
 ### Fixed — a visible edge on every field (2026-12-29, bundu-sdk#207)
 
 A box to type in had almost no edge: its border was `border-input`, the same colour as its fill, so it all but disappeared in the dark theme. Every field, select, checkbox, radio and outline toggle now draws its edge with `border-control`, which meets 3:1 (WCAG 1.4.11) in both themes, in the React, Astro and Rust builds. An off switch takes the same colour in the dark theme, where it was nearly invisible. This is slice 4 of #484, and the contrast gate has nothing left pending.
