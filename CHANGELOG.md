@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.72.0] - 2026-12-28
+
+Releases the changes merged since 4.71.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.22.0. Twelve new icons for chat and workspace apps, one footer and one app list for every Mukoko app, a phone drawer that closes from the bottom left, an update prompt that names both releases, and ticket prices in the event's own currency.
+
+**Breaking:** `MziziFooter` requires `appName` (Rust: `app_name`), and loses `companyName` and `showMineralStrip` (Rust: `company_name`, `show_mineral_strip`) and the built-in Platform, Developers and Company links. In Rust, `default_sections` goes too. Pass your own `sections`.
+
 ### Added — twelve icons for chat and workspace apps (2026-12-29, #922)
 
 Refs #839. The set gains `list-checks`, `files`, `puzzle`, `hammer`, `gauge`, `signal`, `languages`, `plug`, `graduation-cap`, `folder-input`, `pin-off` and `audio-lines`, for tasks, saved work, plugins, building, usage, language and voice. Shamwari was standing in for them with icons that meant something else. Each is Mzizi's own drawing, and the Astro, React and Rust builds get the same paths. `@/lib/icons` now answers those names with Mzizi's icon instead of Lucide's.
