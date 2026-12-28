@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — twelve icons for chat and workspace apps (2026-12-29, #PRNUM)
+### Added — twelve icons for chat and workspace apps (2026-12-29, #922)
 
 Refs #839. The set gains `list-checks`, `files`, `puzzle`, `hammer`, `gauge`, `signal`, `languages`, `plug`, `graduation-cap`, `folder-input`, `pin-off` and `audio-lines`, for tasks, saved work, plugins, building, usage, language and voice. Shamwari was standing in for them with icons that meant something else. Each is Mzizi's own drawing, and the Astro, React and Rust builds get the same paths. `@/lib/icons` now answers those names with Mzizi's icon instead of Lucide's.
 
