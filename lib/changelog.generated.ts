@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.72.0",
+    title: "v4.72.0 — Twelve new icons, and one footer for every Mukoko app",
+    description:
+      "Releases the changes merged since v4.71.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.22.0. Added: twelve icons for chat and workspace apps (list-checks, files, puzzle, hammer, gauge, signal, languages, plug, graduation-cap, folder-input, pin-off, audio-lines) in Astro, React and Rust; the update prompt names the running and the ready release (currentVersion; contract app/update-prompt); the registration card and RSVP button take currency and locale. Changed: one footer and one app list for every Mukoko app. Fixed: the phone drawer closes from the bottom left, clear of the safe area; contract app/app-shell 1.3.0. Breaking: MziziFooter requires appName and loses companyName, showMineralStrip and its built-in link columns. CHANGELOG.md section [4.72.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 72,
+    patch: 0,
+    release_kind: "minor",
+    breaking: true,
+    released_at: "2026-12-28T17:30:00.000+00:00",
+    created_at: "2026-12-28T17:30:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.71.0",
     title:
       "v4.71.0 — Facts beside the picture, and a card deck you can swipe from its buttons",
