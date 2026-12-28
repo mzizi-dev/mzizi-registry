@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — one footer and one app list for every Mukoko app (2026-12-28, #920)
+
+`MziziFooter` is rebuilt from Mukoko Weather's footer, so that Weather, Events and Kweli can share it. From top to bottom: a row of the Mukoko apps with the one a person is in marked, the app's name and own columns, an Ecosystem column that is the same everywhere, the languages and the theme button, the credits an app owes, and the company line with the registered name and number. Every text is a prop, so it reads in any language. It has no hook, so it draws on the server. `MziziFooterLanguages` draws the language links. **Breaking** for the props: `companyName`, `showMineralStrip` and the built-in Platform, Developers and Company links are gone, and `appName` is required. No app used them. The Rust footer in `mzizi-shell` follows.
+
+The one list of apps moves from `app-switcher` to `mzizi-footer`, because a server component cannot call into a client one. It gains Mukoko Kweli, Mukoko Lingo and BushTrade. `app-switcher` still exports `BUNDU_APPS`, `bunduAppsFor` and `BunduApp`.
+
 ### Changed — Bundu SDK repository references (2026-12-27, #915)
 
 Updated active references to the renamed `mzizi-dev/bundu-sdk` repository, including the canonical contract runner comment. Mzizi remains the source of components and contracts. Historical links remain unchanged.

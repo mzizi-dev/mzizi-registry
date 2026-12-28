@@ -1926,8 +1926,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["radix-ui"],
-      "description": "Ecosystem app selector popover with grid of Nyuchi app icons.",
-      "docs": "Use it for: Ecosystem app navigation (Bundu/Mukoko/Nyuchi/Shamwari/Mukoko Events), Cross-app launcher in shared header, Quick app-switching in multi-product suites, Mini-app grid in unified platform shell, Nyuchi super-app navigation surface.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the profile page.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-switcher",
+      "description": "The Bundu apps in a popover grid, to move from one to another. The list is the footer's.",
+      "docs": "Use it for: Ecosystem app navigation (Bundu/Mukoko/Nyuchi/Shamwari/Mukoko Events), Cross-app launcher in shared header, Quick app-switching in multi-product suites, Mini-app grid in unified platform shell, Nyuchi super-app navigation surface.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, passed on from mzizi-footer.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-switcher",
       "files": [
         {
           "path": "components/registry/n7-shell/app-switcher.tsx",
@@ -1947,7 +1947,7 @@
           "Cross-layer wiring (L7→L8→L9)",
           "data-slot + data-portal DOM attributes",
           "Harness integration",
-          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the profile page"
+          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, passed on from mzizi-footer"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -1962,6 +1962,7 @@
       },
       "name": "app-switcher",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-footer",
         "https://api.mzizi.dev/v1/ui/popover",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
@@ -13349,8 +13350,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
-      "description": "Standardized footer for all Nyuchi ecosystem apps with mineral color dots.",
-      "docs": "Use it for: App footer across all Nyuchi ecosystem apps, Standardized copyright and links surface, Mineral-colored ecosystem identity strip, Legal and utility links container, Bottom-of-page branding.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, ARIA role, ARIA attributes.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-footer",
+      "description": "The foot of every Mukoko app: the row of apps to switch between, the app's own links, the shared Ecosystem links, languages, credits and the company line.",
+      "docs": "Use it for: The same footer in Mukoko Weather, Events and Kweli, Moving from one Mukoko app to another, The company line and licence credits.\nVariants: default.\nIncludes: A row of the Mukoko apps, with the one a person is in marked, The app's own columns, then the Ecosystem column every app shares, Slots for the languages, the theme button, a notice and the credits an app owes, Every text is a prop, English when left out, Server-rendered: no hook and no script, data-slot + data-portal DOM attributes, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page.\nAccessibility: 45px rows on touch, 31px under a mouse, Each group is a nav named by its heading, A link to another site says that it opens in a new tab, Keyboard help on wide screens, Focus-visible ring on interactive elements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-footer",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-footer.tsx",
@@ -13360,32 +13361,35 @@
       ],
       "meta": {
         "a11y": [
-          "Focus-visible ring on interactive elements",
-          "ARIA role",
-          "ARIA attributes"
+          "45px rows on touch, 31px under a mouse",
+          "Each group is a nav named by its heading",
+          "A link to another site says that it opens in a new tab",
+          "Keyboard help on wide screens",
+          "Focus-visible ring on interactive elements"
         ],
         "collection": "shell",
         "features": [
-          "App shell infrastructure",
-          "Cross-layer wiring (L7→L8→L9)",
+          "A row of the Mukoko apps, with the one a person is in marked",
+          "The app's own columns, then the Ecosystem column every app shares",
+          "Slots for the languages, the theme button, a notice and the credits an app owes",
+          "Every text is a prop, English when left out",
+          "Server-rendered: no hook and no script",
           "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": [
-          "App footer across all Nyuchi ecosystem apps",
-          "Standardized copyright and links surface",
-          "Mineral-colored ecosystem identity strip",
-          "Legal and utility links container",
-          "Bottom-of-page branding"
+          "The same footer in Mukoko Weather, Events and Kweli",
+          "Moving from one Mukoko app to another",
+          "The company line and licence credits"
         ],
         "variants": ["default"]
       },
       "name": "mzizi-footer",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/app-brand-mark",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Footer",
       "type": "registry:ui"

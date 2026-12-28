@@ -7,21 +7,67 @@
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! NYUCHI FOOTER — N7 shell, Dioxus.
+//! MZIZI FOOTER — N7 shell, Dioxus.
 //!
-//! The Rust sibling of `mzizi-footer.tsx`: enterprise ecosystem footer, sharing its contract —
-//! same `data-slot`, same default link sections.
+//! The Rust sibling of `mzizi-footer.tsx`: the foot of every Mukoko app, sharing its contract —
+//! same `data-slot`s, same apps, same Ecosystem links, same company line, same order.
 //!
 //! # The year is a prop, not computed in render
 //!
-//! The `.tsx` calls `new Date().getFullYear()` directly inside a "use client" component's
-//! render — a hydration hazard if server and client disagree on the year (a real, if rare,
-//! edge case at a year boundary or clock drift), the same class of defect
-//! `mzizi-docs-engine`'s `updated_at` formatting had. Taking `year` as a prop removes it.
+//! The `.tsx` falls back to `new Date().getFullYear()` when no `year` is given: server and client
+//! can disagree on it at a year boundary. Here the host always supplies it.
 //!
-//! **The `.tsx` sibling still has this.**
+//! # What the `.tsx` has and this does not
+//!
+//! The languages, the theme button, the credits and the two account marks are the host's own
+//! elements here: pass them as `children`, which are drawn above the company line.
 
 use dioxus::prelude::*;
+
+/// An app in the row at the top. The list is `BUNDU_APPS` in the `.tsx`, without the invited ones.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FooterApp {
+    /// Its id, to mark the app a person is in.
+    pub id: &'static str,
+    /// The product's name, as it is written.
+    pub name: &'static str,
+    /// Its address.
+    pub href: &'static str,
+}
+
+/// The apps everyone can open, in the order they are listed.
+pub const FOOTER_APPS: [FooterApp; 6] = [
+    FooterApp {
+        id: "news",
+        name: "Mukoko News",
+        href: "https://news.mukoko.com",
+    },
+    FooterApp {
+        id: "weather",
+        name: "Mukoko Weather",
+        href: "https://weather.mukoko.com",
+    },
+    FooterApp {
+        id: "events",
+        name: "Mukoko Events",
+        href: "https://events.mukoko.com",
+    },
+    FooterApp {
+        id: "kweli",
+        name: "Mukoko Kweli",
+        href: "https://kweli.mukoko.com",
+    },
+    FooterApp {
+        id: "lingo",
+        name: "Mukoko Lingo",
+        href: "https://lingo.mukoko.com",
+    },
+    FooterApp {
+        id: "bushtrade",
+        name: "BushTrade",
+        href: "https://www.bushtrade.co.zw",
+    },
+];
 
 /// A single footer link.
 #[derive(Clone, Debug, PartialEq)]
@@ -30,7 +76,7 @@ pub struct FooterLink {
     pub label: String,
     /// Link target.
     pub href: String,
-    /// Whether this opens in a new tab with `rel="noopener noreferrer"`.
+    /// Whether this opens in a new tab, and says so.
     pub external: bool,
 }
 
@@ -43,116 +89,162 @@ pub struct FooterSection {
     pub links: Vec<FooterLink>,
 }
 
-fn link(label: &str, href: &str, external: bool) -> FooterLink {
-    FooterLink {
+/// Mukoko and the organisations round it: the last column under every app, the same as the `.tsx`.
+pub fn ecosystem_section() -> FooterSection {
+    let link = |label: &str, href: &str| FooterLink {
         label: label.into(),
         href: href.into(),
-        external,
+        external: true,
+    };
+    FooterSection {
+        title: "Ecosystem".into(),
+        links: vec![
+            link("Mukoko.com", "https://www.mukoko.com"),
+            link("Open the Mukoko app", "https://app.mukoko.com"),
+            link("Nyuchi Africa", "https://www.nyuchi.com"),
+            link("Bundu Foundation", "https://www.bundu.org"),
+            link("Bundu standards", "https://standards.bundu.org"),
+        ],
     }
 }
 
-/// Default footer sections (Nyuchi ecosystem). Same content as the `.tsx`.
-pub fn default_sections() -> Vec<FooterSection> {
-    vec![
-        FooterSection {
-            title: "Platform".into(),
-            links: vec![
-                link("Mukoko Events", "/events", false),
-                link("Bush Trade", "/bushtrade", false),
-                link("Shamwari", "/shamwari", false),
-                link("Campfire", "/campfire", false),
-            ],
-        },
-        FooterSection {
-            title: "Developers".into(),
-            links: vec![
-                link("Components", "/components", false),
-                link("API", "/api-docs", false),
-                link("Architecture", "/architecture", false),
-                link("GitHub", "https://github.com/nyuchi", true),
-            ],
-        },
-        FooterSection {
-            title: "Company".into(),
-            links: vec![
-                link("About Nyuchi", "/about", false),
-                link("Brand", "/brand", false),
-                link("Ubuntu Philosophy", "/ubuntu", false),
-                link("Privacy", "/privacy", false),
-            ],
-        },
-    ]
-}
+/// The company's registered name and number, as the company line has them.
+pub const COMPANY: &str = "Nyuchi Africa (Private) Limited, company number 98066A0242026";
 
-const LINK: &str = "text-sm text-muted-foreground transition-colors \
-     hover:text-[var(--brand-accent,var(--color-primary,#00B0FF))] \
-     flex min-h-[48px] items-center rounded-[var(--radius-inner,7px)] \
-     focus-visible:outline-[length:var(--focusRing-width,2px)] \
-     focus-visible:outline-[var(--color-primary)] \
-     focus-visible:outline-offset-[var(--focusRing-offset,2px)]";
+const TILE: &str = "flex h-full min-h-[63px] items-center gap-[9px] rounded-[var(--radius-card)] border \
+     px-[12px] py-[9px] text-[1.0625rem] leading-[1.5] font-medium text-foreground";
+
+const LINK: &str = "inline-flex min-h-[45px] items-center gap-[7px] rounded-[var(--radius-sm)] \
+     text-[1.0625rem] leading-[1.5] text-muted-foreground transition-colors \
+     hover:text-foreground md:pointer-fine:min-h-[31px] \
+     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const HEADING: &str = "font-sans text-[0.875rem] leading-[1.5] font-semibold tracking-widest \
+     text-muted-foreground uppercase";
 
 /// Props for [`MziziFooter`].
 #[derive(Props, Clone, PartialEq)]
 pub struct MziziFooterProps {
-    /// Link sections; defaults to the ecosystem's own pages.
-    #[props(default = default_sections())]
+    /// The app's name, as it is written: "Mukoko Weather".
+    pub app_name: String,
+    /// Its id in [`FOOTER_APPS`]: marked in the row of apps, and not a link.
+    #[props(default)]
+    pub current_app: Option<String>,
+    /// One line about the app.
+    #[props(default)]
+    pub tagline: Option<String>,
+    /// Where its name leads.
+    #[props(default = "/".to_string())]
+    pub home_href: String,
+    /// The app's own columns. The Ecosystem column is added after them.
+    #[props(default)]
     pub sections: Vec<FooterSection>,
-    /// Copyright line company name.
-    #[props(default = "Nyuchi Africa".to_string())]
-    pub company_name: String,
-    /// Tagline shown under the wordmark.
-    #[props(default = "I am because we are.".to_string())]
-    pub tagline: String,
-    /// Whether to show the mineral accent strip along the top edge.
-    #[props(default = true)]
-    pub show_mineral_strip: bool,
-    /// The current year, supplied by the host rather than computed with
-    /// `Date.now()` inside render — see the module docs above.
+    /// The current year, supplied by the host — see the module docs above.
     pub year: i32,
+    /// The languages, the theme button and the credits an app owes its sources.
+    #[props(default)]
+    pub children: Element,
 }
 
-/// Enterprise ecosystem footer with link sections and a copyright line.
+/// The footer of a Mukoko app: the apps, its own links, Ecosystem, and the company line.
 #[component]
 pub fn MziziFooter(props: MziziFooterProps) -> Element {
+    let mut columns = props.sections.clone();
+    columns.push(ecosystem_section());
+
     rsx! {
         footer {
             "data-slot": "mzizi-footer",
             "data-portal": "https://mzizi.dev/components/mzizi-footer",
-            role: "contentinfo",
-            class: "border-t border-border bg-card",
+            class: "mt-auto border-t border-border bg-background",
 
-            if props.show_mineral_strip {
-                div { class: "h-[3px] w-full" }
-            }
-
-            div { class: "mx-auto max-w-7xl px-5 py-10",
-                div { class: "grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-4",
-                    div { class: "col-span-2 md:col-span-1",
-                        p { class: "mt-3 font-sans text-sm text-muted-foreground italic", "{props.tagline}" }
-                    }
-                    for section in props.sections.iter() {
-                        div {
-                            key: "{section.title}",
-                            h4 { class: "text-xs font-semibold tracking-wider text-muted-foreground uppercase", "{section.title}" }
-                            nav { class: "mt-3 flex flex-col gap-2", "aria-label": "{section.title}",
-                                for l in section.links.iter() {
+            div { class: "mx-auto w-full max-w-7xl px-[17px] py-[42px] sm:px-[24px] md:px-[33px]",
+                nav { "aria-label": "Mukoko apps", "data-slot": "mzizi-footer-apps",
+                    h2 { class: "{HEADING}", "Mukoko apps" }
+                    ul { class: "mt-[14px] grid grid-cols-2 gap-[9px] sm:grid-cols-3 xl:grid-cols-6",
+                        for app in FOOTER_APPS {
+                            li { key: "{app.id}",
+                                if props.current_app.as_deref() == Some(app.id) {
+                                    span {
+                                        "aria-current": "true",
+                                        class: "{TILE} border-muted-foreground",
+                                        span {
+                                            span { class: "block", {short_name(app.name)} }
+                                            span { class: "block text-[0.875rem] font-normal text-muted-foreground", "You are here" }
+                                        }
+                                    }
+                                } else {
                                     a {
-                                        key: "{l.href}",
-                                        href: "{l.href}",
-                                        class: "{LINK}",
-                                        "{l.label}"
+                                        href: "{app.href}",
+                                        "data-app": "{app.id}",
+                                        class: "{TILE} border-border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                                        {short_name(app.name)}
                                     }
                                 }
                             }
                         }
                     }
                 }
-                div { class: "mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 md:flex-row",
-                    p { class: "text-xs text-muted-foreground", "\u{00A9} {props.year} {props.company_name}. All rights reserved." }
+
+                div { class: "mt-[42px] grid grid-cols-2 gap-x-[33px] gap-y-[33px] md:grid-cols-4 xl:grid-cols-5",
+                    div { class: "col-span-2 md:col-span-4 xl:col-span-1",
+                        a {
+                            href: "{props.home_href}",
+                            class: "inline-flex min-h-[45px] items-center rounded-[var(--radius-sm)] font-serif text-[1.1875rem] font-bold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                            "{props.app_name}"
+                        }
+                        if let Some(tagline) = props.tagline.as_ref() {
+                            p { class: "max-w-prose text-[1.0625rem] leading-[1.5] text-muted-foreground", "{tagline}" }
+                        }
+                    }
+                    for section in columns.iter() {
+                        nav { key: "{section.title}", "aria-label": "{section.title}",
+                            h2 { class: "{HEADING}", "{section.title}" }
+                            ul { class: "mt-[9px]",
+                                for l in section.links.iter() {
+                                    li { key: "{l.href}",
+                                        if l.external {
+                                            a { href: "{l.href}", target: "_blank", rel: "noopener", class: "{LINK}",
+                                                "{l.label} "
+                                                span { class: "sr-only", "(opens in a new tab)" }
+                                            }
+                                        } else {
+                                            a { href: "{l.href}", class: "{LINK}", "{l.label}" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                {props.children}
+
+                div { class: "mt-[33px] flex flex-col gap-[14px] border-t border-border pt-[33px] text-[0.875rem] leading-[1.5] text-muted-foreground",
+                    p { "data-slot": "keyboard-help", class: "max-md:hidden",
+                        "Every page works with a keyboard alone: Tab moves forward, Shift+Tab moves back and Enter follows a link."
+                    }
+                    p {
+                        "\u{00A9} {props.year} {COMPANY}. {props.app_name} is part of "
+                        a {
+                            href: "https://www.mukoko.com",
+                            target: "_blank",
+                            rel: "noopener",
+                            class: "underline decoration-border underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                            "Mukoko"
+                        }
+                        ". "
+                        span { lang: "sn", class: "italic", "Ndiri nekuti tiri." }
+                    }
                 }
             }
         }
     }
+}
+
+/// The heading has said "Mukoko" already, and the short name fits a phone.
+fn short_name(name: &str) -> &str {
+    name.strip_prefix("Mukoko ").unwrap_or(name)
 }
 
 #[cfg(test)]
@@ -160,29 +252,34 @@ mod tests {
     use super::*;
 
     #[test]
-    fn default_sections_match_the_three_ecosystem_groups() {
-        let sections = default_sections();
-        assert_eq!(sections.len(), 3);
-        assert_eq!(sections[0].title, "Platform");
-        assert_eq!(sections[1].title, "Developers");
-        assert_eq!(sections[2].title, "Company");
+    fn the_apps_are_named_short_under_a_heading_that_says_mukoko() {
+        let names: Vec<_> = FOOTER_APPS.iter().map(|app| short_name(app.name)).collect();
+        assert_eq!(
+            names,
+            ["News", "Weather", "Events", "Kweli", "Lingo", "BushTrade"]
+        );
     }
 
     #[test]
-    fn github_link_is_external() {
-        let sections = default_sections();
-        let github = sections[1]
-            .links
-            .iter()
-            .find(|l| l.label == "GitHub")
-            .unwrap();
-        assert!(github.external);
-        assert_eq!(github.href, "https://github.com/nyuchi");
+    fn every_ecosystem_link_leaves_the_app_and_says_so() {
+        let section = ecosystem_section();
+        assert_eq!(section.title, "Ecosystem");
+        assert!(section.links.iter().all(|link| link.external));
     }
 
     #[test]
-    fn internal_links_are_not_external() {
-        let sections = default_sections();
-        assert!(!sections[0].links[0].external);
+    fn it_draws_the_current_app_without_a_link_and_the_year_it_is_given() {
+        fn app() -> Element {
+            rsx! {
+                MziziFooter { app_name: "Mukoko Weather", current_app: "weather".to_string(), year: 2026 }
+            }
+        }
+        let mut dom = VirtualDom::new(app);
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+        assert!(html.contains("You are here"));
+        assert!(!html.contains("https://weather.mukoko.com"));
+        assert!(html.contains("https://kweli.mukoko.com"));
+        assert!(html.contains("2026 Nyuchi Africa (Private) Limited"));
     }
 }
