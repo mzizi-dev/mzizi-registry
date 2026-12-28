@@ -58,6 +58,7 @@ describe("Mzizi's own icons", () => {
       ["site-icon.tsx", "draws a glyph of the set by name"],
       ["site-social-icon.tsx", "other companies' marks"],
       ["share-dialog.tsx", "other companies' marks"],
+      ["mzizi-footer.tsx", "other companies' marks"],
       ["login-03.tsx", "other companies' marks"],
       ["signup-05.tsx", "other companies' marks"],
       ["react-button.tsx", "the set's arrow-right, kept inline"],

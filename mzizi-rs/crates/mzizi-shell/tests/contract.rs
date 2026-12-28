@@ -14,7 +14,7 @@ use mzizi_shell::mzizi_update_prompt::{UpdatePromptSize, body_text, entrance_sty
 
 use mzizi_shell::mzizi_bottom_nav::{BottomNavItem, is_active};
 use mzizi_shell::mzizi_command_palette::node_mineral_class;
-use mzizi_shell::mzizi_footer::default_sections;
+use mzizi_shell::mzizi_footer::{COMPANY, FOOTER_APPS, ecosystem_section};
 use mzizi_shell::mzizi_mini_app_runtime::{MiniAppState, RenderOutcome, render_outcome};
 use mzizi_shell::mzizi_persistent_player::clamp_progress;
 use mzizi_shell::mzizi_route_guard::{AuthRequirement, RouteGuardConfig, UserState, evaluate};
@@ -263,30 +263,46 @@ fn footer_keeps_the_data_slot_and_portal() {
 }
 
 #[test]
-fn footer_default_sections_match_the_typescript_links() {
+fn footer_ecosystem_links_match_the_typescript() {
     let ts = tsx("mzizi-footer");
-    let sections = default_sections();
-    for section in &sections {
+    let section = ecosystem_section();
+    assert!(ts.contains(&format!("ecosystem: \"{}\"", section.title)));
+    for link in &section.links {
         assert!(
-            ts.contains(&section.title),
-            "the .tsx no longer has a {} section",
-            section.title
+            ts.contains(&link.href) && ts.contains(&link.label),
+            "the .tsx no longer links to {} as {}",
+            link.href,
+            link.label
         );
-        for link in &section.links {
-            assert!(
-                ts.contains(&link.href),
-                "the .tsx no longer links to {}",
-                link.href
-            );
-        }
     }
+    assert!(ts.contains(COMPANY), "the company line differs");
+}
+
+#[test]
+fn footer_apps_are_the_typescript_list_without_the_invited_ones() {
+    let ts = tsx("mzizi-footer");
+    let mut at = 0;
+    for app in FOOTER_APPS {
+        let entry = format!(
+            "id: \"{}\",\n    name: \"{}\",\n    href: \"{}\"",
+            app.id, app.name, app.href
+        );
+        let found = ts[at..]
+            .find(&entry)
+            .unwrap_or_else(|| panic!("the .tsx no longer lists {} here", app.name));
+        at += found;
+    }
+    assert_eq!(
+        ts.matches("audience: \"everyone\",").count(),
+        FOOTER_APPS.len(),
+        "the .tsx lists an app this crate does not"
+    );
 }
 
 #[test]
 fn footer_year_is_host_supplied_not_computed_in_render() {
-    // Divergence: the .tsx computes `new Date().getFullYear()` inside a
-    // "use client" render — a hydration hazard if the server and client
-    // clocks disagree on the year. This crate takes `year` as a prop instead.
+    // Divergence: the .tsx falls back to `new Date().getFullYear()`, so the server and
+    // the client can disagree at a year boundary. This crate always takes `year`.
     let ts = tsx("mzizi-footer");
     assert!(
         ts.contains("new Date().getFullYear()"),

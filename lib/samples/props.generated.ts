@@ -8228,12 +8228,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "mzizi-footer": [
     {
-      "name": "sections",
-      "type": "FooterSection[]",
-      "required": false
+      "name": "appName",
+      "type": "string",
+      "required": true
     },
     {
-      "name": "companyName",
+      "name": "currentApp",
       "type": "string",
       "required": false
     },
@@ -8243,8 +8243,63 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "showMineralStrip",
-      "type": "boolean",
+      "name": "brand",
+      "type": "BrandName",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "sections",
+      "type": "readonly FooterSection[]",
+      "required": false
+    },
+    {
+      "name": "apps",
+      "type": "readonly BunduApp[]",
+      "required": false
+    },
+    {
+      "name": "languages",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "controls",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "notice",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "credits",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<FooterLabels>",
+      "required": false
+    },
+    {
+      "name": "searchKeys",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "year",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
       "required": false
     }
   ],
