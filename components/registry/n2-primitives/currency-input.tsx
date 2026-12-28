@@ -36,7 +36,7 @@ function CurrencyInput({
       data-slot="currency-input"
       data-portal="https://mzizi.dev/components/currency-input"
       className={cn(
-        "flex h-12 items-center rounded-full border border-input bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        "flex h-12 items-center rounded-full border border-border-control bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         className
       )}
     >

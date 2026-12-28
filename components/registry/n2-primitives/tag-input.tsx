@@ -56,7 +56,7 @@ function TagInput({
       data-portal="https://mzizi.dev/components/tag-input"
       onClick={handleContainerClick}
       className={cn(
-        "border-input bg-input/30 focus-within:border-ring focus-within:ring-ring/50",
+        "border-border-control bg-input/30 focus-within:border-ring focus-within:ring-ring/50",
         "flex min-h-12 w-full flex-wrap items-center gap-2 rounded-full border px-3 py-1.5 transition-colors",
         "focus-within:ring-[3px]",
         className

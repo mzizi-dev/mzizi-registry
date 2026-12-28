@@ -1030,9 +1030,9 @@ pub struct RoleColors {
     pub accent: &'static str,
     /// Text on `accent`.
     pub accent_foreground: &'static str,
-    /// Decorative hairlines between regions: cards, dividers, tables. Never the only cue, and not for a control's edge: that is `border-control` (controls still draw theirs with `border-input` until slice 4 of #484 moves them).
+    /// Decorative hairlines between regions: cards, dividers, tables. Never the only cue, and not for a control's edge: that is `border-control`.
     pub border: &'static str,
-    /// The edge that identifies a control: inputs, selects, textareas, checkboxes, radios, switch tracks. APCA Lc 30 and WCAG 3:1 (1.4.11, non-text contrast) on every surface a control can sit on (`CONTROL_SURFACES`): the `border` hairline walked toward ink in light and toward white in dark until it clears both. No component uses it yet; slice 4 of #484 moves the controls onto it from `border-input`.
+    /// The edge that identifies a control: inputs, selects, textareas, checkboxes, radios, switch tracks. APCA Lc 30 and WCAG 3:1 (1.4.11, non-text contrast) on every surface a control can sit on (`CONTROL_SURFACES`): the `border` hairline walked toward ink in light and toward white in dark until it clears both. Draw it with `border-border-control`, never with `border-input`, which is the control's own fill.
     pub border_control: &'static str,
     /// Form input background — same as surface. Pill-shape provides visual distinction.
     pub input: &'static str,

@@ -81,7 +81,7 @@ function SendMoneyFlow({
             <input
               type="text"
               placeholder="Search name or enter phone number…"
-              className="h-12 w-full rounded-full border border-input bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+              className="h-12 w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
             />
             {recentRecipients.length > 0 && (
               <div>

@@ -1403,13 +1403,12 @@ export const ROLES: readonly Role[] = [
     required: true,
     description:
       "Decorative hairlines between regions: cards, dividers, tables. Never the only cue, and not for a control's edge: " +
-      "that is `border-control` (controls still draw theirs with `border-input` until slice 4 of #484 moves them).",
+      "that is `border-control`.",
     contrast: {
       decorative:
         "a soft hairline (#E7E5E0 / #2A2927, under Lc 15 on base) that is never the only cue: a card also steps the " +
         "surface, and a divider or table rule separates content its spacing already groups. The edge that identifies a " +
-        "control is meant to be border-control (Lc 30 and 3:1); controls draw it with border-input until slice 4, and the " +
-        "gate reports input pending until then (owner decision 2026-10-20, #484).",
+        "control is border-control (Lc 30 and 3:1; owner decision 2026-10-20, #484).",
     },
     default: { semantic: "border" },
     block: "disputed",
@@ -1422,8 +1421,8 @@ export const ROLES: readonly Role[] = [
     description:
       "The edge that identifies a control: inputs, selects, textareas, checkboxes, radios, switch tracks. " +
       "APCA Lc 30 and WCAG 3:1 (1.4.11, non-text contrast) on every surface a control can sit on (`CONTROL_SURFACES`): " +
-      "the `border` hairline walked toward ink in light and toward white in dark until it clears both. No component " +
-      "uses it yet; slice 4 of #484 moves the controls onto it from `border-input`.",
+      "the `border` hairline walked toward ink in light and toward white in dark until it clears both. Draw it " +
+      "with `border-border-control`, never with `border-input`, which is the control's own fill.",
     // Lc 30 alone is 1.8:1 in light, under 1.4.11's 3:1, so the role carries both bars.
     contrast: { against: CONTROL_SURFACES, min: UI, wcag: 3 },
     // The role, not the brand row: a pack that moves the hairline moves where the walk starts.
@@ -1437,16 +1436,6 @@ export const ROLES: readonly Role[] = [
     kind: "surface",
     required: true,
     description: semantic("input").usage,
-    // Measured in its use as an edge: every control draws its border with `border-input` today.
-    contrast: {
-      against: CONTROL_SURFACES,
-      min: UI,
-      wcag: 3,
-      pending:
-        "controls draw their edge with border-input, and --input is the control's own fill (#FFFFFF / #100F0E, about Lc 0 " +
-        "on base). Slice 4 of #484 moves inputs, selects, textareas, checkboxes, radios, input-otp, combobox, toggle and the " +
-        "switch track onto border-control; until then the control edge is pending, not passing.",
-    },
     default: { semantic: "input" },
     block: "disputed",
   },

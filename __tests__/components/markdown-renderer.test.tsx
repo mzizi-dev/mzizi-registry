@@ -15,6 +15,8 @@ import {
   atxHeading,
   decodeEntities,
   looksLikeRichText,
+  MAX_PADDED_CELLS,
+  MAX_TABLE_COLUMNS,
   markdownBlocks,
   parseInlines,
   richTextBlocks,
@@ -34,6 +36,33 @@ const html = (content: string, props: Record<string, unknown> = {}) =>
 describe("markdownBlocks: the cases the Rust build also runs", () => {
   it.each(fixture.cases.map((c) => [c.say, c] as const))("%s", (_say, c) => {
     expect(markdownBlocks(c.input, { links: c.links ?? "safe", from: c.from ?? "markdown" })).toEqual(c.expect)
+  })
+})
+
+describe("the size of a table", () => {
+  const row = (n: number, c: string) => `|${`${c}|`.repeat(n)}`
+  const table = (columns: number, body: string) => markdownBlocks(`${row(columns, "a")}\n${row(columns, "-")}\n${body}`)
+
+  it("draws a table at the widest width, and reads a wider one as text", () => {
+    expect(table(MAX_TABLE_COLUMNS, row(MAX_TABLE_COLUMNS, "b")).map((b) => b.kind)).toEqual(["table"])
+    expect(table(MAX_TABLE_COLUMNS + 1, row(MAX_TABLE_COLUMNS + 1, "b")).map((b) => b.kind)).toEqual(["p"])
+  })
+
+  it("fills in missing cells up to the limit, and reads the rows after it as text", () => {
+    // 51 columns and one cell a row: 50 are missing from each, so 200 rows use the limit up.
+    const fits = MAX_PADDED_CELLS / 50
+    const [full, ...none] = table(51, "|b|\n".repeat(fits))
+    expect(full).toMatchObject({ kind: "table", rows: { length: fits } })
+    expect(none).toEqual([])
+    const [cut, rest] = table(51, "|b|\n".repeat(fits + 3))
+    expect(cut).toMatchObject({ kind: "table", rows: { length: fits } })
+    expect(rest).toMatchObject({ kind: "p", lines: { length: 3 } })
+  })
+
+  it("shares the limit between the tables of one text", () => {
+    const one = `${row(64, "a")}\n${row(64, "-")}\n${"|\n".repeat(100)}\n`
+    const drawn = markdownBlocks(one.repeat(50)).reduce((n, b) => n + (b.kind === "table" ? b.rows.length * 64 : 0), 0)
+    expect(drawn).toBeLessThanOrEqual(MAX_PADDED_CELLS + 64 * 200)
   })
 })
 

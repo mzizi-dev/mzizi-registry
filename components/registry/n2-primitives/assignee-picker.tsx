@@ -54,7 +54,7 @@ function AssigneePicker({
       <button
         onClick={() => setOpen(!open)}
         type="button"
-        className="flex h-12 w-full items-center gap-2 rounded-full border border-input bg-input/30 px-4 text-sm transition-colors focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+        className="flex h-12 w-full items-center gap-2 rounded-full border border-border-control bg-input/30 px-4 text-sm transition-colors focus:border-ring focus:ring-[3px] focus:ring-ring/50"
         aria-expanded={open}
         aria-haspopup="listbox"
       >
