@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — twelve icons for chat and workspace apps (2026-12-29, #922)
+
+Refs #839. The set gains `list-checks`, `files`, `puzzle`, `hammer`, `gauge`, `signal`, `languages`, `plug`, `graduation-cap`, `folder-input`, `pin-off` and `audio-lines`, for tasks, saved work, plugins, building, usage, language and voice. Shamwari was standing in for them with icons that meant something else. Each is Mzizi's own drawing, and the Astro, React and Rust builds get the same paths. `@/lib/icons` now answers those names with Mzizi's icon instead of Lucide's.
+
 ### Changed — one footer and one app list for every Mukoko app (2026-12-28, #920)
 
 `MziziFooter` is rebuilt from Mukoko Weather's footer, so that Weather, Events and Kweli can share it. From top to bottom: a row of the Mukoko apps with the one a person is in marked, the app's name and own columns, an Ecosystem column that is the same everywhere, the languages and the theme button, the credits an app owes, and the company line with the registered name and number. Every text is a prop, so it reads in any language. It has no hook, so it draws on the server. `MziziFooterLanguages` draws the language links. **Breaking** for the props: `companyName`, `showMineralStrip` and the built-in Platform, Developers and Company links are gone, and `appName` is required. No app used them. The Rust footer in `mzizi-shell` follows.
