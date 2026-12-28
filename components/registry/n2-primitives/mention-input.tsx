@@ -99,7 +99,7 @@ function MentionInput({
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
         rows={3}
-        className="w-full min-w-0 resize-none rounded-[var(--radius-xl,17px)] border border-input bg-input/30 px-3 py-2 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="w-full min-w-0 resize-none rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 px-3 py-2 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
       />
       {showDropdown && filtered.length > 0 && (
         <div className="absolute top-full right-0 left-0 z-50 mt-1 max-h-48 overflow-auto rounded-[var(--radius-xl,17px)] border border-border bg-card p-1 shadow-lg">

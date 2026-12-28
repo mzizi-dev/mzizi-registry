@@ -68,7 +68,7 @@ function AiFeedback({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Tell us more..."
-            className="min-h-16 w-full resize-none rounded-[var(--radius-xl,17px)] border border-input bg-input/30 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="min-h-16 w-full resize-none rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
           <button
             onClick={() => {

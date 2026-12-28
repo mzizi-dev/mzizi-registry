@@ -77,7 +77,7 @@ function LanguageSwitcher({
       <select
         value={current}
         onChange={(e) => onChange?.(e.target.value)}
-        className="h-12 w-full appearance-none rounded-full border border-input bg-input/30 px-4 pr-8 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+        className="h-12 w-full appearance-none rounded-full border border-border-control bg-input/30 px-4 pr-8 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
         aria-label="Select language"
       >
         {languages.map((lang) => (

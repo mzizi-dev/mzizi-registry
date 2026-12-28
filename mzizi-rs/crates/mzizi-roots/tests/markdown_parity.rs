@@ -10,7 +10,8 @@ mod markdown {
     use std::path::PathBuf;
 
     use mzizi_roots::components::markdown_renderer::{
-        Align, Block, Inline, List, ListChild, MarkdownLinks, MarkdownSource, markdown_blocks,
+        Align, Block, Inline, List, ListChild, MAX_PADDED_CELLS, MAX_TABLE_COLUMNS, MarkdownLinks,
+        MarkdownSource, markdown_blocks,
     };
     use serde_json::{Value, json};
 
@@ -160,5 +161,33 @@ mod markdown {
                 case["say"].as_str().unwrap()
             );
         }
+    }
+
+    fn table(columns: usize, body: &str) -> Vec<Block> {
+        let row = |c: &str| format!("|{}", format!("{c}|").repeat(columns));
+        let text = format!("{}\n{}\n{body}", row("a"), row("-"));
+        markdown_blocks(&text, MarkdownLinks::Safe, MarkdownSource::Markdown)
+    }
+
+    /// The same boundaries as "the size of a table" in the TypeScript suite.
+    #[test]
+    fn a_table_is_bounded_in_width_and_in_filled_in_cells() {
+        assert!(matches!(
+            table(MAX_TABLE_COLUMNS, "|b|")[..],
+            [Block::Table { .. }]
+        ));
+        assert!(matches!(
+            table(MAX_TABLE_COLUMNS + 1, "|b|")[..],
+            [Block::Paragraph(_)]
+        ));
+        let fits = MAX_PADDED_CELLS / 50;
+        let full = table(51, &"|b|\n".repeat(fits));
+        assert!(matches!(&full[..], [Block::Table { rows, .. }] if rows.len() == fits));
+        let cut = table(51, &"|b|\n".repeat(fits + 3));
+        assert!(matches!(
+            &cut[..],
+            [Block::Table { rows, .. }, Block::Paragraph(lines)]
+                if rows.len() == fits && lines.len() == 3
+        ));
     }
 }

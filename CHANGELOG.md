@@ -10,6 +10,30 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.73.0] - 2026-12-29
+
+Releases the changes merged since 4.72.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.23.0. Fields have an edge you can see, a progress bar fills by its own maximum, a Markdown table has a size limit, and every item installs all the files it imports.
+
+### Fixed — every item installs the files it imports (2026-12-29, #867)
+
+Refs #532. 263 items imported something they did not list, 319 imports in all, so an app that added one of them alone did not compile. Mostly this was the icons, `card`, `separator` and the harness. Each now lists what it needs, and `pnpm registry:validate` fails on an import that nothing installs. The button that switches the theme, which `mzizi-header` and `mzizi-sidebar` import, is now an item of its own, `theme-toggle`. Its words can be given in any language. An app that wrote `components/theme-toggle` by hand can keep its own.
+
+### Fixed — a visible edge on every field (2026-12-29, bundu-sdk#207)
+
+A box to type in had almost no edge: its border was `border-input`, the same colour as its fill, so it all but disappeared in the dark theme. Every field, select, checkbox, radio and outline toggle now draws its edge with `border-control`, which meets 3:1 (WCAG 1.4.11) in both themes, in the React, Astro and Rust builds. An off switch takes the same colour in the dark theme, where it was nearly invisible. This is slice 4 of #484, and the contrast gate has nothing left pending.
+
+### Fixed — a progress bar fills by its own maximum (2026-12-29, #718)
+
+The React `Progress` read `value` as a percentage, so 25 of 50 drew a quarter instead of a half. It now fills `value / max`, held between empty and full, and tells a screen reader the same reading. Before, it reported none. The Rust build already filled correctly.
+
+### Fixed — the docs shell's brand and menu button (2026-12-29, #860)
+
+On a desktop the brand no longer shows twice, and the phone menu button's tap area is 45px while it is still drawn at 42px. `page.css` workarounds for either can go.
+
+### Security — a limit on the size of a Markdown table (2026-12-29, #717)
+
+A few characters of Markdown could draw thousands of table cells, because every short row is padded to the header's width. A table wider than 64 columns is now read as text, and one text may have 10,000 missing cells filled in. The rows after that are read as text. The Rust and TypeScript parsers share both limits.
+
 ## [4.72.0] - 2026-12-28
 
 Releases the changes merged since 4.71.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.22.0. Twelve new icons for chat and workspace apps, one footer and one app list for every Mukoko app, a phone drawer that closes from the bottom left, an update prompt that names both releases, and ticket prices in the event's own currency.

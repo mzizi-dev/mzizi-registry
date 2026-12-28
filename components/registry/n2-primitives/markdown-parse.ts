@@ -85,6 +85,14 @@ export interface MarkdownOptions {
 
 /** How deep blockquotes and lists nest before deeper ones are read flat. */
 export const MAX_NESTING = 8;
+/** The widest table drawn. A wider one is read as text. */
+export const MAX_TABLE_COLUMNS = 64;
+/**
+ * How many missing cells one text may have filled in. Short rows are padded to the header's
+ * width, so without a limit a few characters could draw thousands of cells. A row that needs
+ * more than is left ends its table, and is read as text.
+ */
+export const MAX_PADDED_CELLS = 10000;
 /** How deep inline marks nest before deeper markers are read as text. */
 const MAX_INLINE_DEPTH = 16;
 /** How far a link's label and address are looked for (keeps a line of `[` linear). */
@@ -909,7 +917,11 @@ function tableStarts(lines: string[], i: number): MarkdownAlign[] | null {
   const line = lines[i] ?? "";
   if (i + 1 >= lines.length || !line.includes("|")) return null;
   const align = delimiterRow(lines[i + 1] ?? "");
-  return align && cells(line).length === align.length ? align : null;
+  return align &&
+    align.length <= MAX_TABLE_COLUMNS &&
+    cells(line).length === align.length
+    ? align
+    : null;
 }
 
 /** Leading tabs as four spaces, so indentation reads one way. */
@@ -949,6 +961,8 @@ function startsBlock(lines: string[], i: number, paragraph = false): boolean {
 
 class BlockParser {
   private readonly policy: MarkdownLinkPolicy;
+  /** The missing table cells this text may still have filled in. */
+  private padding = MAX_PADDED_CELLS;
 
   constructor(policy: MarkdownLinkPolicy) {
     this.policy = policy;
@@ -1045,7 +1059,11 @@ class BlockParser {
           at(i).includes("|") &&
           !startsBlock(lines, i)
         ) {
-          rows.push(fit(cells(at(i))));
+          const row = cells(at(i));
+          const missing = Math.max(width - row.length, 0);
+          if (missing > this.padding) break;
+          this.padding -= missing;
+          rows.push(fit(row));
           i++;
         }
         out.push({ kind: "table", align, head, rows });

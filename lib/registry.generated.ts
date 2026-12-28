@@ -874,6 +874,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n7-shell/mzizi-update-prompt.astro",
   "n7-shell/mzizi-update-prompt.rs",
   "n7-shell/mzizi-update-prompt.tsx",
+  "n7-shell/theme-toggle.tsx",
   "n8-assurance/accessibility-audit.md",
   "n8-assurance/mzizi-a11y-audit.rs",
   "n8-assurance/mzizi-a11y-audit.ts",

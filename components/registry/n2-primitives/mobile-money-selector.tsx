@@ -105,7 +105,7 @@ function MobileMoneySelector({
             value={phoneNumber || ""}
             onChange={(e) => onPhoneChange(e.target.value)}
             placeholder="07X XXX XXXX"
-            className="mt-1 h-12 w-full rounded-full border border-input bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+            className="mt-1 h-12 w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
           />
         </div>
       )}

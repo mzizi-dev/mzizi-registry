@@ -40,7 +40,7 @@ function TimePicker({ value = "12:00", onChange, use12Hour = false, className }:
       data-slot="time-picker"
       data-portal="https://mzizi.dev/components/time-picker"
       className={cn(
-        "inline-flex items-center gap-2 rounded-[var(--radius-xl,17px)] border border-input bg-input/30 p-2",
+        "inline-flex items-center gap-2 rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 p-2",
         className
       )}
     >

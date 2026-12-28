@@ -43,7 +43,7 @@ function LocationPicker({
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleManualInput()}
           placeholder={placeholder}
-          className="h-12 flex-1 rounded-full border border-input bg-input/30 px-4 text-sm outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+          className="h-12 flex-1 rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-[3px] focus:ring-ring/50"
           aria-label="Location search"
         />
         <button

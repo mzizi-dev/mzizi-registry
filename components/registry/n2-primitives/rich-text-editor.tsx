@@ -101,7 +101,7 @@ function RichTextEditor({
       data-slot="rich-text-editor"
       data-portal="https://mzizi.dev/components/rich-text-editor"
       className={cn(
-        "rounded-[var(--radius-xl,17px)] border border-input bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        "rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         className
       )}
     >

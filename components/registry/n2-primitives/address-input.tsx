@@ -114,7 +114,7 @@ function AddressInput({ value, onChange, className }: AddressInputProps) {
             value={address.country}
             onChange={(e) => update("country", e.target.value)}
             aria-label="Country"
-            className="h-12 w-full rounded-full border border-input bg-input/30 px-3 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="h-12 w-full rounded-full border border-border-control bg-input/30 px-3 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <option value="">Select country</option>
             <optgroup label="Africa">

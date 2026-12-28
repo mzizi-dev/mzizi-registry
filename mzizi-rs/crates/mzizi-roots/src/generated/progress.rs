@@ -11,11 +11,9 @@
 //!
 //! The Rust sibling of `progress.tsx`, which wraps Radix's `Progress.Root` and `Indicator`.
 //!
-//! One thing here is a CONTRACT decision, not a translation: the TypeScript never spreads `value`
-//! back onto `Progress.Root`, so Radix's `aria-valuenow` and `data-state` never see the real value
-//! and every bar reports as indeterminate to assistive technology. Registry issue #223 requires
-//! `role="progressbar"` with a working `aria-valuenow`, min and max, and a real indeterminate state.
-//! So this build implements that contract, not the gap in the wrapper (registry issue #222, rule 1).
+//! Registry issue #223 requires `role="progressbar"` with a working `aria-valuenow`, min and max,
+//! and a real indeterminate state. Both builds carry it, and both fill `value / max` of the track
+//! (#718).
 //!
 //! Unstyled: the track and the indicator carry no class names. The indicator's fill is the one
 //! inline style, `transform: translateX(...)`, because the fill is the value itself: without it a

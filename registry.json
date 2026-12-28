@@ -85,7 +85,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "accordion",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Accordion",
       "type": "registry:ui"
     },
@@ -334,7 +334,7 @@
         "variants": ["default", "loading"]
       },
       "name": "admin-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Admin Page",
       "type": "registry:ui"
     },
@@ -367,7 +367,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "agenda-view",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Agenda View",
       "type": "registry:ui"
     },
@@ -400,7 +400,12 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "ai-chat",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/prompt-input",
+        "https://api.mzizi.dev/v1/ui/scroll-area",
+        "https://api.mzizi.dev/v1/ui/avatar"
+      ],
       "title": "AI Chat",
       "type": "registry:ui"
     },
@@ -433,7 +438,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "ai-feedback",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "AI Feedback",
       "type": "registry:ui"
     },
@@ -466,7 +471,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "ai-response-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "AI Response Card",
       "type": "registry:ui"
     },
@@ -638,7 +643,7 @@
         "variants": ["default", "loading"]
       },
       "name": "analytics-dashboard-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Analytics Dashboard Page",
       "type": "registry:ui"
     },
@@ -702,7 +707,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "announcement-bar",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Announcement Bar",
       "type": "registry:ui"
     },
@@ -739,7 +744,7 @@
         "variants": ["default", "loading"]
       },
       "name": "api-explorer-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "API Explorer Page",
       "type": "registry:ui"
     },
@@ -772,7 +777,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "api-key-display",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "API Key Display",
       "type": "registry:ui"
     },
@@ -2353,7 +2358,7 @@
         "variants": ["default", "loading"]
       },
       "name": "article-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Article Page",
       "type": "registry:ui"
     },
@@ -2454,7 +2459,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "audio-player",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Audio Player",
       "type": "registry:ui"
     },
@@ -2579,7 +2584,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "autocomplete",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Autocomplete",
       "type": "registry:ui"
     },
@@ -2798,7 +2803,10 @@
         "variants": ["default", "loading"]
       },
       "name": "billing-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Billing Page",
       "type": "registry:ui"
     },
@@ -2897,7 +2905,10 @@
         "variants": ["default", "loading"]
       },
       "name": "booking-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Booking Page",
       "type": "registry:ui"
     },
@@ -2930,7 +2941,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "bottom-sheet",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Bottom Sheet",
       "type": "registry:ui"
     },
@@ -2967,7 +2981,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "breadcrumb",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Breadcrumb",
       "type": "registry:ui"
     },
@@ -3127,7 +3141,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "calendar",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Calendar",
       "type": "registry:ui"
     },
@@ -3425,7 +3442,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "carousel",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Carousel",
       "type": "registry:ui"
     },
@@ -3458,7 +3478,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "cart-item",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Cart Item",
       "type": "registry:ui"
     },
@@ -3677,7 +3697,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-axes",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Axes",
       "type": "registry:block"
     },
@@ -3710,7 +3733,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-default",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Default",
       "type": "registry:block"
     },
@@ -3743,7 +3769,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-gradient",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Gradient",
       "type": "registry:block"
     },
@@ -3776,7 +3805,11 @@
         "variants": ["default"]
       },
       "name": "chart-area-icons",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Icons",
       "type": "registry:block"
     },
@@ -3809,7 +3842,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-interactive",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Interactive",
       "type": "registry:block"
     },
@@ -3842,7 +3878,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-legend",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Legend",
       "type": "registry:block"
     },
@@ -3875,7 +3914,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-linear",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Linear",
       "type": "registry:block"
     },
@@ -3908,7 +3950,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-stacked",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Stacked",
       "type": "registry:block"
     },
@@ -3941,7 +3986,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-stacked-expand",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Stacked Expand",
       "type": "registry:block"
     },
@@ -3974,7 +4022,10 @@
         "variants": ["default"]
       },
       "name": "chart-area-step",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Area Step",
       "type": "registry:block"
     },
@@ -4007,7 +4058,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-active",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Active",
       "type": "registry:block"
     },
@@ -4040,7 +4094,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-default",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Default",
       "type": "registry:block"
     },
@@ -4073,7 +4130,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-horizontal",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Horizontal",
       "type": "registry:block"
     },
@@ -4106,7 +4166,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-interactive",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Interactive",
       "type": "registry:block"
     },
@@ -4139,7 +4202,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-label",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Label",
       "type": "registry:block"
     },
@@ -4172,7 +4238,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-label-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Label Custom",
       "type": "registry:block"
     },
@@ -4205,7 +4274,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-mixed",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Mixed",
       "type": "registry:block"
     },
@@ -4238,7 +4310,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-multiple",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Multiple",
       "type": "registry:block"
     },
@@ -4271,7 +4346,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-negative",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Negative",
       "type": "registry:block"
     },
@@ -4304,7 +4382,10 @@
         "variants": ["default"]
       },
       "name": "chart-bar-stacked",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Bar Stacked",
       "type": "registry:block"
     },
@@ -4337,7 +4418,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-default",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Default",
       "type": "registry:block"
     },
@@ -4370,7 +4454,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-dots",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Dots",
       "type": "registry:block"
     },
@@ -4403,7 +4490,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-dots-colors",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Dots Colors",
       "type": "registry:block"
     },
@@ -4436,7 +4526,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-dots-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Dots Custom",
       "type": "registry:block"
     },
@@ -4469,7 +4562,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-interactive",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Interactive",
       "type": "registry:block"
     },
@@ -4502,7 +4598,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-label",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Label",
       "type": "registry:block"
     },
@@ -4535,7 +4634,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-label-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Label Custom",
       "type": "registry:block"
     },
@@ -4568,7 +4670,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-linear",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Linear",
       "type": "registry:block"
     },
@@ -4601,7 +4706,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-multiple",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Multiple",
       "type": "registry:block"
     },
@@ -4634,7 +4742,10 @@
         "variants": ["default"]
       },
       "name": "chart-line-step",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Line Step",
       "type": "registry:block"
     },
@@ -4667,7 +4778,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-donut",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Donut",
       "type": "registry:block"
     },
@@ -4700,7 +4814,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-donut-active",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Donut Active",
       "type": "registry:block"
     },
@@ -4733,7 +4850,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-donut-text",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Donut Text",
       "type": "registry:block"
     },
@@ -4766,7 +4886,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-interactive",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Interactive",
       "type": "registry:block"
     },
@@ -4799,7 +4922,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-label",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Label",
       "type": "registry:block"
     },
@@ -4832,7 +4958,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-label-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Label Custom",
       "type": "registry:block"
     },
@@ -4865,7 +4994,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-label-list",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Label List",
       "type": "registry:block"
     },
@@ -4898,7 +5030,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-legend",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Legend",
       "type": "registry:block"
     },
@@ -4931,7 +5066,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-separator-none",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Separator None",
       "type": "registry:block"
     },
@@ -4964,7 +5102,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-simple",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Simple",
       "type": "registry:block"
     },
@@ -4997,7 +5138,10 @@
         "variants": ["default"]
       },
       "name": "chart-pie-stacked",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Pie Stacked",
       "type": "registry:block"
     },
@@ -5030,7 +5174,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-default",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Default",
       "type": "registry:block"
     },
@@ -5063,7 +5210,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-dots",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Dots",
       "type": "registry:block"
     },
@@ -5096,7 +5246,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-circle",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid Circle",
       "type": "registry:block"
     },
@@ -5129,7 +5282,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-circle-fill",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid Circle Fill",
       "type": "registry:block"
     },
@@ -5162,7 +5318,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-circle-no-lines",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid Circle No Lines",
       "type": "registry:block"
     },
@@ -5195,7 +5354,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid Custom",
       "type": "registry:block"
     },
@@ -5228,7 +5390,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-fill",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid Fill",
       "type": "registry:block"
     },
@@ -5261,7 +5426,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-grid-none",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Grid None",
       "type": "registry:block"
     },
@@ -5294,7 +5462,11 @@
         "variants": ["default"]
       },
       "name": "chart-radar-icons",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Icons",
       "type": "registry:block"
     },
@@ -5327,7 +5499,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-label-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Label Custom",
       "type": "registry:block"
     },
@@ -5360,7 +5535,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-legend",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Legend",
       "type": "registry:block"
     },
@@ -5393,7 +5571,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-lines-only",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Lines Only",
       "type": "registry:block"
     },
@@ -5426,7 +5607,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-multiple",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Multiple",
       "type": "registry:block"
     },
@@ -5459,7 +5643,10 @@
         "variants": ["default"]
       },
       "name": "chart-radar-radius",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radar Radius",
       "type": "registry:block"
     },
@@ -5492,7 +5679,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-grid",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Grid",
       "type": "registry:block"
     },
@@ -5525,7 +5715,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-label",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Label",
       "type": "registry:block"
     },
@@ -5558,7 +5751,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-shape",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Shape",
       "type": "registry:block"
     },
@@ -5591,7 +5787,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-simple",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Simple",
       "type": "registry:block"
     },
@@ -5624,7 +5823,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-stacked",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Stacked",
       "type": "registry:block"
     },
@@ -5657,7 +5859,10 @@
         "variants": ["default"]
       },
       "name": "chart-radial-text",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Radial Text",
       "type": "registry:block"
     },
@@ -5690,7 +5895,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-advanced",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Advanced",
       "type": "registry:block"
     },
@@ -5723,7 +5931,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-default",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Default",
       "type": "registry:block"
     },
@@ -5756,7 +5967,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-formatter",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Formatter",
       "type": "registry:block"
     },
@@ -5789,7 +6003,11 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-icons",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Icons",
       "type": "registry:block"
     },
@@ -5822,7 +6040,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-indicator-line",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Indicator Line",
       "type": "registry:block"
     },
@@ -5855,7 +6076,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-indicator-none",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Indicator None",
       "type": "registry:block"
     },
@@ -5888,7 +6112,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-label-custom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Label Custom",
       "type": "registry:block"
     },
@@ -5921,7 +6148,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-label-formatter",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Label Formatter",
       "type": "registry:block"
     },
@@ -5954,7 +6184,10 @@
         "variants": ["default"]
       },
       "name": "chart-tooltip-label-none",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/chart"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/card"
+      ],
       "title": "Chart Tooltip Label None",
       "type": "registry:block"
     },
@@ -5987,7 +6220,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "chat-bubble",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/avatar"
+      ],
       "title": "Chat Bubble",
       "type": "registry:ui"
     },
@@ -6020,7 +6256,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "chat-input",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/button"
+      ],
       "title": "Chat Input",
       "type": "registry:ui"
     },
@@ -6086,7 +6325,11 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "chat-list",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/scroll-area",
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/badge"
+      ],
       "title": "Chat List",
       "type": "registry:ui"
     },
@@ -6123,7 +6366,10 @@
         "variants": ["default", "loading"]
       },
       "name": "chat-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Chat Page",
       "type": "registry:ui"
     },
@@ -6160,7 +6406,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "checkbox",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Checkbox",
       "type": "registry:ui"
     },
@@ -6193,7 +6439,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "checklist",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Checklist",
       "type": "registry:ui"
     },
@@ -6230,7 +6476,10 @@
         "variants": ["default", "loading"]
       },
       "name": "checkout-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Checkout Page",
       "type": "registry:ui"
     },
@@ -6329,7 +6578,11 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "code-block",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/copy-button"
+      ],
       "title": "Code Block",
       "type": "registry:ui"
     },
@@ -6500,7 +6753,8 @@
       "name": "combobox",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/input-group"
+        "https://api.mzizi.dev/v1/ui/input-group",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Combobox",
       "type": "registry:ui"
@@ -6536,7 +6790,8 @@
       "name": "command",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/dialog",
-        "https://api.mzizi.dev/v1/ui/input-group"
+        "https://api.mzizi.dev/v1/ui/input-group",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Command",
       "type": "registry:ui"
@@ -6570,7 +6825,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "command-center",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/command"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/command",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Command Center",
       "type": "registry:block"
     },
@@ -6634,7 +6892,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "comment-thread",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Comment Thread",
       "type": "registry:ui"
     },
@@ -6671,7 +6929,7 @@
         "variants": ["default", "loading"]
       },
       "name": "console-dashboard-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Console Dashboard Page",
       "type": "registry:ui"
     },
@@ -6704,7 +6962,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "contact-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Contact Card",
       "type": "registry:ui"
     },
@@ -6772,7 +7030,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "context-menu",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Context Menu",
       "type": "registry:ui"
     },
@@ -6868,7 +7126,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "copy-button",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Copy Button",
       "type": "registry:ui"
     },
@@ -6968,7 +7229,11 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Dashboard 01",
       "type": "registry:block"
@@ -7006,7 +7271,7 @@
         "variants": ["default", "loading"]
       },
       "name": "data-explorer-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Data Explorer Page",
       "type": "registry:ui"
     },
@@ -7043,7 +7308,8 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/dropdown-menu",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/table"
+        "https://api.mzizi.dev/v1/ui/table",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Data Table",
       "type": "registry:ui"
@@ -7107,7 +7373,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/calendar",
-        "https://api.mzizi.dev/v1/ui/popover"
+        "https://api.mzizi.dev/v1/ui/popover",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Date Picker",
       "type": "registry:ui"
@@ -7141,7 +7408,12 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "date-range-picker",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/popover",
+        "https://api.mzizi.dev/v1/ui/calendar"
+      ],
       "title": "Date Range Picker",
       "type": "registry:ui"
     },
@@ -7232,7 +7504,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "description-list",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Description List",
       "type": "registry:ui"
     },
@@ -7353,7 +7625,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "dialog",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Dialog",
       "type": "registry:ui"
     },
@@ -8058,7 +8333,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "drag-handle",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Drag Handle",
       "type": "registry:ui"
     },
@@ -8160,7 +8435,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "dropdown-menu",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Dropdown Menu",
       "type": "registry:ui"
     },
@@ -8226,7 +8501,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "empty-state",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Empty State",
       "type": "registry:block"
     },
@@ -8292,7 +8570,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "env-editor",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Env Editor",
       "type": "registry:ui"
     },
@@ -8326,7 +8604,10 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "error-boundary",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/observability"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/observability",
+        "https://api.mzizi.dev/v1/ui/button"
+      ],
       "title": "Error Boundary",
       "type": "registry:ui"
     },
@@ -8360,7 +8641,10 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "error-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Error Page",
       "type": "registry:block"
     },
@@ -8646,7 +8930,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "file-preview",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "File Preview",
       "type": "registry:ui"
     },
@@ -8679,7 +8963,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "file-upload",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "File Upload",
       "type": "registry:ui"
     },
@@ -8718,7 +9005,8 @@
       "name": "filter-bar",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Filter Bar",
       "type": "registry:ui"
@@ -8886,7 +9174,7 @@
         "variants": ["default", "loading"]
       },
       "name": "health-dashboard-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Health Dashboard Page",
       "type": "registry:ui"
     },
@@ -9018,7 +9306,7 @@
         "variants": ["default", "loading"]
       },
       "name": "individual-profile-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Individual Profile Page",
       "type": "registry:ui"
     },
@@ -9051,7 +9339,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "infinite-scroll",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Infinite Scroll",
       "type": "registry:ui"
     },
@@ -9115,7 +9403,7 @@
         "variants": ["default", "loading"]
       },
       "name": "infrastructure-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Infrastructure Page",
       "type": "registry:ui"
     },
@@ -9161,7 +9449,12 @@
         "variants": ["text", "textarea", "select", "number"]
       },
       "name": "inline-edit",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/textarea"
+      ],
       "title": "Inline Edit",
       "type": "registry:ui"
     },
@@ -9264,7 +9557,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "input-otp",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Input OTP",
       "type": "registry:ui"
     },
@@ -9327,7 +9620,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "invoice-row",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Invoice Row",
       "type": "registry:ui"
     },
@@ -9432,7 +9725,7 @@
         "variants": ["default", "loading"]
       },
       "name": "job-board-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Job Board Page",
       "type": "registry:ui"
     },
@@ -9465,7 +9758,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "json-viewer",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Json Viewer",
       "type": "registry:ui"
     },
@@ -9498,7 +9791,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "kanban-board",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Kanban Board",
       "type": "registry:ui"
     },
@@ -9924,7 +10217,7 @@
         "variants": ["default", "loading"]
       },
       "name": "learning-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Learning Page",
       "type": "registry:ui"
     },
@@ -9957,7 +10250,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "lightbox",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Lightbox",
       "type": "registry:ui"
     },
@@ -10160,7 +10453,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Login 03",
       "type": "registry:block"
@@ -10197,7 +10491,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Login 04",
       "type": "registry:block"
@@ -10234,7 +10529,10 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Login 05",
       "type": "registry:block"
@@ -10272,7 +10570,7 @@
         "variants": ["default", "loading"]
       },
       "name": "logs-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Logs Page",
       "type": "registry:ui"
     },
@@ -10601,7 +10899,7 @@
         "variants": ["default", "loading"]
       },
       "name": "marketplace-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Marketplace Page",
       "type": "registry:ui"
     },
@@ -10765,7 +11063,8 @@
       "name": "mega-menu",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/popover",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mega Menu",
       "type": "registry:ui"
@@ -10895,7 +11194,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "menubar",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Menubar",
       "type": "registry:ui"
     },
@@ -10961,7 +11260,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "mfa-setup",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Mfa Setup",
       "type": "registry:ui"
     },
@@ -11537,7 +11836,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-auth-layout",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Auth Layout",
       "type": "registry:ui"
     },
@@ -11625,7 +11924,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/tooltip",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Badge Display",
       "type": "registry:ui"
@@ -11671,7 +11971,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Balance Display",
       "type": "registry:ui"
@@ -11804,7 +12105,8 @@
         "https://api.mzizi.dev/v1/ui/calendar",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Calendar",
       "type": "registry:ui"
@@ -11840,7 +12142,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-chain-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Chain Gate",
       "type": "registry:ui"
     },
@@ -11874,7 +12179,10 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-chain-resilience",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Chain Resilience",
       "type": "registry:ui"
     },
@@ -11991,7 +12299,10 @@
         ]
       },
       "name": "mzizi-command-palette",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Command Palette",
       "type": "registry:ui"
     },
@@ -12097,7 +12408,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-connectivity-bar",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Connectivity Bar",
       "type": "registry:ui"
     },
@@ -12256,7 +12567,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-cover-header",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Cover Header",
       "type": "registry:ui"
     },
@@ -12297,7 +12608,10 @@
         "variants": ["image", "gradient"]
       },
       "name": "mzizi-cover-wash-header",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Mzizi Cover Wash Header",
       "type": "registry:ui"
     },
@@ -12348,7 +12662,8 @@
         "https://api.mzizi.dev/v1/ui/textarea",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Create Listing",
       "type": "registry:ui"
@@ -12471,7 +12786,10 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-crypto-fallback",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Crypto Fallback",
       "type": "registry:ui"
     },
@@ -12506,7 +12824,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-crypto-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Crypto Gate",
       "type": "registry:ui"
     },
@@ -12628,7 +12949,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-deep-link-handler",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Deep Link Handler",
       "type": "registry:ui"
     },
@@ -12662,7 +12983,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-degradation-chain",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Degradation Chain",
       "type": "registry:ui"
     },
@@ -12788,7 +13109,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-did-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Did Gate",
       "type": "registry:ui"
     },
@@ -12974,7 +13298,10 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-empty-screen",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Empty Screen",
       "type": "registry:ui"
     },
@@ -13050,7 +13377,7 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-error-screen",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Error Screen",
       "type": "registry:ui"
     },
@@ -13251,7 +13578,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-feature-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Feature Gate",
       "type": "registry:ui"
     },
@@ -13612,7 +13942,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-geo-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Geo Gate",
       "type": "registry:ui"
     },
@@ -13817,7 +14150,8 @@
         "https://api.mzizi.dev/v1/ui/sidebar",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/site-mineral-strip",
-        "https://api.mzizi.dev/v1/ui/app-brand-mark"
+        "https://api.mzizi.dev/v1/ui/app-brand-mark",
+        "https://api.mzizi.dev/v1/ui/theme-toggle"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -14405,7 +14739,8 @@
         "https://api.mzizi.dev/v1/ui/dialog",
         "https://api.mzizi.dev/v1/ui/carousel",
         "https://api.mzizi.dev/v1/ui/lightbox",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Media",
       "type": "registry:ui"
@@ -14522,7 +14857,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-mini-app-runtime",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Mini App Runtime",
       "type": "registry:ui"
     },
@@ -14568,7 +14903,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/progress",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Mission Card",
       "type": "registry:ui"
@@ -14604,7 +14940,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-moderation-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Moderation Gate",
       "type": "registry:ui"
     },
@@ -14675,7 +15014,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-notification-center",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Notification Center",
       "type": "registry:ui"
     },
@@ -14714,7 +15056,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Notification Item",
       "type": "registry:ui"
@@ -14798,7 +15141,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-offline-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Offline Gate",
       "type": "registry:ui"
     },
@@ -14914,7 +15260,10 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Page",
       "type": "registry:ui"
     },
@@ -15111,7 +15460,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-persistent-player",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Persistent Player",
       "type": "registry:ui"
     },
@@ -15247,7 +15599,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-tokens"
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Platform",
       "type": "registry:lib"
@@ -15279,7 +15632,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-platform-health",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Platform Health",
       "type": "registry:ui"
     },
@@ -15313,7 +15666,7 @@
         "variants": ["default", "degraded", "error"]
       },
       "name": "mzizi-prefetch-boundary",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Prefetch Boundary",
       "type": "registry:ui"
     },
@@ -15593,7 +15946,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
         "https://api.mzizi.dev/v1/ui/tabs",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Profile Page",
       "type": "registry:block"
@@ -15734,7 +16088,8 @@
         "https://api.mzizi.dev/v1/ui/separator",
         "https://api.mzizi.dev/v1/ui/switch",
         "https://api.mzizi.dev/v1/ui/textarea",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Profile Settings",
       "type": "registry:block"
@@ -15819,7 +16174,8 @@
       "name": "mzizi-programme-item",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Programme Item",
       "type": "registry:ui"
@@ -15896,7 +16252,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-rate-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Rate Gate",
       "type": "registry:ui"
     },
@@ -15982,7 +16341,8 @@
       "name": "mzizi-registration-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/money",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Registration Card",
       "type": "registry:ui"
@@ -16155,7 +16515,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-route-guard",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Route Guard",
       "type": "registry:ui"
     },
@@ -16239,7 +16599,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/money",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Rsvp Button",
       "type": "registry:ui"
@@ -16602,7 +16963,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/app-brand-mark",
-        "https://api.mzizi.dev/v1/ui/site-mineral-strip"
+        "https://api.mzizi.dev/v1/ui/site-mineral-strip",
+        "https://api.mzizi.dev/v1/ui/theme-toggle"
       ],
       "title": "Mzizi Sidebar",
       "type": "registry:ui"
@@ -16640,7 +17002,7 @@
         "variants": ["default"]
       },
       "name": "mzizi-sidebar-nav",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Sidebar Nav",
       "type": "registry:ui"
     },
@@ -16852,7 +17214,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-success-screen",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Success Screen",
       "type": "registry:ui"
     },
@@ -17088,7 +17453,8 @@
       "name": "mzizi-timeline",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Timeline",
       "type": "registry:ui"
@@ -17125,7 +17491,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-toast-provider",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Toast Provider",
       "type": "registry:ui"
     },
@@ -17722,7 +18091,8 @@
       "name": "mzizi-transaction-row",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Transaction Row",
       "type": "registry:ui"
@@ -18002,7 +18372,7 @@
         "variants": ["default", "compact"]
       },
       "name": "mzizi-update-prompt",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Update Prompt",
       "type": "registry:ui"
     },
@@ -18090,7 +18460,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/dropdown-menu",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi User Menu",
       "type": "registry:ui"
@@ -18184,7 +18555,10 @@
         "variants": ["allowed", "blocked", "loading"]
       },
       "name": "mzizi-wallet-gate",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Mzizi Wallet Gate",
       "type": "registry:ui"
     },
@@ -18264,7 +18638,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "native-select",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Native Select",
       "type": "registry:ui"
     },
@@ -18301,7 +18675,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "navigation-menu",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Navigation Menu",
       "type": "registry:ui"
     },
@@ -18495,7 +18869,8 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/popover",
         "https://api.mzizi.dev/v1/ui/scroll-area",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Notification Bell",
       "type": "registry:ui"
@@ -18535,7 +18910,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/scroll-area",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/tabs"
+        "https://api.mzizi.dev/v1/ui/tabs",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Notification Center",
       "type": "registry:block"
@@ -18581,7 +18957,15 @@
         "variants": ["drawer", "full-page", "modal"]
       },
       "name": "notification-center-full",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/scroll-area",
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/tabs"
+      ],
       "title": "Notification Center Full",
       "type": "registry:ui"
     },
@@ -18678,7 +19062,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "number-input",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Number Input",
       "type": "registry:ui"
     },
@@ -18799,7 +19186,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Onboarding Flow",
       "type": "registry:block"
@@ -18843,7 +19231,10 @@
         "variants": ["default", "loading"]
       },
       "name": "onboarding-tour",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Onboarding Tour",
       "type": "registry:ui"
     },
@@ -18913,7 +19304,10 @@
         "variants": ["default", "loading"]
       },
       "name": "org-profile-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Org Profile Page",
       "type": "registry:ui"
     },
@@ -18946,7 +19340,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "page-header",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Page Header",
       "type": "registry:ui"
     },
@@ -18979,7 +19373,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "pagination",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Pagination",
       "type": "registry:ui"
     },
@@ -19012,7 +19409,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "password-strength",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Password Strength",
       "type": "registry:ui"
     },
@@ -19045,7 +19442,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "payment-method-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Payment Method Card",
       "type": "registry:ui"
     },
@@ -19082,7 +19479,10 @@
         "variants": ["default", "loading"]
       },
       "name": "payment-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Payment Page",
       "type": "registry:ui"
     },
@@ -19178,7 +19578,11 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "phone-input",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/popover",
+        "https://api.mzizi.dev/v1/ui/input"
+      ],
       "title": "Phone Input",
       "type": "registry:ui"
     },
@@ -19457,7 +19861,8 @@
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Pricing Card",
       "type": "registry:ui"
@@ -19558,7 +19963,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "prompt-input",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/button"
+      ],
       "title": "Prompt Input",
       "type": "registry:ui"
     },
@@ -19591,7 +19999,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "property-list",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Property List",
       "type": "registry:ui"
     },
@@ -19624,7 +20032,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "pull-to-refresh",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Pull To Refresh",
       "type": "registry:ui"
     },
@@ -19827,7 +20235,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "rating",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Rating",
       "type": "registry:ui"
     },
@@ -20350,7 +20758,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "reaction-picker",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/popover"
+      ],
       "title": "Reaction Picker",
       "type": "registry:ui"
     },
@@ -20561,7 +20972,7 @@
         "variants": ["default", "loading"]
       },
       "name": "report-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Report Page",
       "type": "registry:ui"
     },
@@ -20690,7 +21101,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "review-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Review Card",
       "type": "registry:ui"
     },
@@ -20723,7 +21134,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "rich-text-editor",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Rich Text Editor",
       "type": "registry:ui"
     },
@@ -20756,7 +21170,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "role-selector",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Role Selector",
       "type": "registry:ui"
     },
@@ -20930,7 +21344,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "schema-viewer",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Schema Viewer",
       "type": "registry:ui"
     },
@@ -21003,7 +21417,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/kbd"
+        "https://api.mzizi.dev/v1/ui/kbd",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Search Bar",
       "type": "registry:ui"
@@ -21042,7 +21457,8 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Search Results",
       "type": "registry:block"
@@ -21196,7 +21612,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "select",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Select",
       "type": "registry:ui"
     },
@@ -21632,7 +22048,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "session-list",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Session List",
       "type": "registry:ui"
     },
@@ -21748,7 +22164,8 @@
         "https://api.mzizi.dev/v1/ui/dialog",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Share Dialog",
       "type": "registry:ui"
@@ -21786,7 +22203,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "sheet",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Sheet",
       "type": "registry:ui"
     },
@@ -21830,7 +22250,8 @@
         "https://api.mzizi.dev/v1/ui/sheet",
         "https://api.mzizi.dev/v1/ui/skeleton",
         "https://api.mzizi.dev/v1/ui/tooltip",
-        "https://api.mzizi.dev/v1/ui/use-mobile"
+        "https://api.mzizi.dev/v1/ui/use-mobile",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Sidebar",
       "type": "registry:ui"
@@ -21868,7 +22289,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 01",
       "type": "registry:block"
@@ -21906,7 +22329,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 02",
       "type": "registry:block"
@@ -21944,7 +22369,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 03",
       "type": "registry:block"
@@ -21982,7 +22409,10 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 04",
       "type": "registry:block"
@@ -22020,7 +22450,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 05",
       "type": "registry:block"
@@ -22058,7 +22490,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 06",
       "type": "registry:block"
@@ -22096,7 +22530,10 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 07",
       "type": "registry:block"
@@ -22134,7 +22571,10 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 08",
       "type": "registry:block"
@@ -22172,7 +22612,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 09",
       "type": "registry:block"
@@ -22210,7 +22652,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 10",
       "type": "registry:block"
@@ -22248,7 +22692,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 11",
       "type": "registry:block"
@@ -22286,7 +22732,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 12",
       "type": "registry:block"
@@ -22324,7 +22772,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 13",
       "type": "registry:block"
@@ -22362,7 +22812,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 14",
       "type": "registry:block"
@@ -22400,7 +22852,9 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 15",
       "type": "registry:block"
@@ -22438,7 +22892,11 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/label"
+        "https://api.mzizi.dev/v1/ui/label",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Sidebar 16",
       "type": "registry:block"
@@ -22512,7 +22970,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Signup 02",
       "type": "registry:block"
@@ -22549,7 +23008,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Signup 03",
       "type": "registry:block"
@@ -22586,7 +23046,9 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Signup 04",
       "type": "registry:block"
@@ -22623,7 +23085,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/label",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/separator"
       ],
       "title": "Signup 05",
       "type": "registry:block"
@@ -23186,7 +23649,10 @@
         "variants": ["default", "loading"]
       },
       "name": "social-feed-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Social Feed Page",
       "type": "registry:ui"
     },
@@ -23219,7 +23685,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "sonner",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Sonner",
       "type": "registry:ui"
     },
@@ -23252,7 +23718,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "source-citation",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Source Citation",
       "type": "registry:ui"
     },
@@ -23285,7 +23751,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "spinner",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Spinner",
       "type": "registry:ui"
     },
@@ -23381,7 +23847,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "stats-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/card"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/card",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Stats Card",
       "type": "registry:ui"
     },
@@ -23539,7 +24008,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "stepper",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Stepper",
       "type": "registry:ui"
     },
@@ -23698,7 +24167,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "subscription-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Subscription Card",
       "type": "registry:ui"
     },
@@ -23736,7 +24205,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
       ],
       "title": "Subscription Gate",
       "type": "registry:ui"
@@ -23942,7 +24412,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "tag-input",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/badge"
+      ],
       "title": "Tag Input",
       "type": "registry:ui"
     },
@@ -24012,7 +24485,7 @@
         "variants": ["default", "loading"]
       },
       "name": "team-management-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Team Management Page",
       "type": "registry:ui"
     },
@@ -24108,6 +24581,46 @@
       "name": "textarea",
       "registryDependencies": [],
       "title": "Textarea",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["shell"],
+      "dependencies": ["next-themes"],
+      "description": "One button that steps through automatic, light and dark, and says which one is on. The header and the sidebar draw it.",
+      "docs": "Use it for: Theme control in the shared header, Theme control at the foot of the sidebar.\nVariants: default.\nIncludes: Steps through automatic, light and dark, The same first paint on the server and in the browser, Every word can be given in the reader's language (labels).\nAccessibility: The button's name says which theme is on and what a press does, Drawn small, with the full tap area of the button.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/theme-toggle",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/theme-toggle.tsx",
+          "target": "components/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The button's name says which theme is on and what a press does",
+          "Drawn small, with the full tap area of the button"
+        ],
+        "collection": "shell",
+        "features": [
+          "Steps through automatic, light and dark",
+          "The same first paint on the server and in the browser",
+          "Every word can be given in the reader's language (labels)"
+        ],
+        "hasDemo": false,
+        "owner": "nyuchi",
+        "useCases": [
+          "Theme control in the shared header",
+          "Theme control at the foot of the sidebar"
+        ],
+        "variants": ["default"]
+      },
+      "name": "theme-toggle",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
+      "title": "Theme Toggle",
       "type": "registry:ui"
     },
     {
@@ -24333,7 +24846,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "toast",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Toast",
       "type": "registry:ui"
     },
@@ -24401,7 +24914,7 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "todo-item",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Todo Item",
       "type": "registry:ui"
     },
@@ -24651,7 +25164,7 @@
         "variants": ["default", "loading"]
       },
       "name": "transaction-history-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Transaction History Page",
       "type": "registry:ui"
     },
@@ -24716,7 +25229,8 @@
       "name": "transfer-list",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/input"
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Transfer List",
       "type": "registry:ui"
@@ -24780,7 +25294,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "tree-view",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Tree View",
       "type": "registry:ui"
     },
@@ -25170,7 +25684,10 @@
         "variants": ["default", "loading"]
       },
       "name": "verification-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+      ],
       "title": "Verification Page",
       "type": "registry:ui"
     },
@@ -25235,7 +25752,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "video-player",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Video Player",
       "type": "registry:ui"
     },
@@ -25482,7 +25999,7 @@
         "variants": ["default", "loading"]
       },
       "name": "wallet-page",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Wallet Page",
       "type": "registry:ui"
     },
@@ -25515,7 +26032,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "webhook-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Webhook Card",
       "type": "registry:ui"
     }
