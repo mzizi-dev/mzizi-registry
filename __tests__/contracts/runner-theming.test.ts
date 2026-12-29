@@ -1,5 +1,5 @@
 /**
- * `evaluateTheming`'s output is a contract with @bundu/ui: mzizi-dev/packages-npm
+ * `evaluateTheming`'s output is a contract with @bundu/ui: mzizi-dev/bundu-sdk
  * syncs `contracts/runner.ts` (`pnpm registry:sync`), and its
  * `packages/bundu-ui/src/app/contract-runner.test.ts` matches these failures
  * by count and by exact text. This pins the same cases here, so a change to

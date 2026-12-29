@@ -176,6 +176,15 @@ function renderPaletteModule(
   heritage: Heritage[],
   experimental: Experimental[]
 ): string {
+  // The family as text on the page (#316). One map for all 21, as `renderGlobalsCss()` asks for them, so
+  // these are the values `--{mineral,heritage,exp}-<name>-text` carries; names are unique (`load()` checks).
+  const text = textOnBaseTier([...minerals, ...heritage, ...experimental])
+  const pair = (name: string) => {
+    const t = text.get(name)
+    if (!t) throw new Error(`no text pair for ${name}`)
+    return `textDark: ${JSON.stringify(t.dark.hex)},
+    textLight: ${JSON.stringify(t.light.hex)},`
+  }
   const mineral = (m: Mineral) =>
     `  {
     name: ${JSON.stringify(m.name)},
@@ -188,6 +197,7 @@ function renderPaletteModule(
     containerLight: ${JSON.stringify(m.containerLight)},
     onContainerDark: ${JSON.stringify(m.onContainerDark)},
     onContainerLight: ${JSON.stringify(m.onContainerLight)},
+    ${pair(m.name)}
     sortOrder: ${m.sortOrder},
     origin: ${JSON.stringify(m.origin)},
     symbolism: ${JSON.stringify(m.symbolism)},
@@ -199,6 +209,7 @@ function renderPaletteModule(
     cssVar: ${JSON.stringify(h.cssVar)},
     darkHex: ${JSON.stringify(h.darkHex)},
     lightHex: ${JSON.stringify(h.lightHex)},
+    ${pair(h.name)}
     sortOrder: ${h.sortOrder},
     origin: ${JSON.stringify(h.origin)},
     symbolism: ${JSON.stringify(h.symbolism)},
@@ -214,6 +225,7 @@ function renderPaletteModule(
     containerDark: ${JSON.stringify(e.containerDark)},
     onContainerLight: ${JSON.stringify(e.onContainerLight)},
     onContainerDark: ${JSON.stringify(e.onContainerDark)},
+    ${pair(e.name)}
     uiLight: ${JSON.stringify(e.uiLight)},
     uiDark: ${JSON.stringify(e.uiDark)},
     heptagonIndex: ${e.heptagonIndex},
@@ -257,6 +269,10 @@ export interface MineralToken {
   containerLight: string
   onContainerDark: string
   onContainerLight: string
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on \`base\` and \`surface\` (#316). */
+  textDark: string
+  /** The same in light. */
+  textLight: string
   sortOrder: number
   origin: string
   symbolism: string
@@ -268,6 +284,10 @@ export interface HeritageToken {
   cssVar: string
   darkHex: string
   lightHex: string
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on \`base\` and \`surface\` (#316). */
+  textDark: string
+  /** The same in light. */
+  textLight: string
   sortOrder: number
   origin: string
   symbolism: string
@@ -290,6 +310,10 @@ export interface ExperimentalToken {
   containerDark: string
   onContainerLight: string
   onContainerDark: string
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on \`base\` and \`surface\` (#316). */
+  textDark: string
+  /** The same in light. */
+  textLight: string
   uiLight: string
   uiDark: string
   /** Position on the seven-point hue wheel, 0-6. */

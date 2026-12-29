@@ -74,11 +74,14 @@ describe("body text holds WCAG 7:1 in both themes", () => {
     }
   })
 
-  it("walks light text-secondary to the lightest ramp step that clears 7:1 on base and surface", () => {
+  it("walks light text-secondary to the lightest ramp step that clears 7:1 on base, surface and the tinted band", () => {
     const light = textRamp().light.secondary.toLowerCase()
-    expect(light).toBe("#504f4e")
+    expect(light).toBe("#494847")
     expect(wcag(light, RESOLVED.get("base")!.value.light)).toBeGreaterThanOrEqual(WCAG_BODY)
     expect(wcag(light, RESOLVED.get("surface")!.value.light)).toBeGreaterThanOrEqual(WCAG_BODY)
+    // `--secondary` is `container`: the band a section head and its lead stand on. #504f4e gave 6.4:1 there.
+    expect(wcag(light, RESOLVED.get("container")!.value.light)).toBeGreaterThanOrEqual(WCAG_BODY)
+    expect(wcag("#504f4e", RESOLVED.get("container")!.value.light)).toBeLessThan(WCAG_BODY)
     // The old value (#575655) measured 6.59:1 on base and 6.30:1 on surface.
     expect(wcag("#575655", RESOLVED.get("base")!.value.light)).toBeLessThan(WCAG_BODY)
     expect(RESOLVED.get("muted-foreground")!.value.light.toLowerCase()).toBe(light)

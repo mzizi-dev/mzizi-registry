@@ -1933,7 +1933,7 @@ export const roles = {
   "text-secondary": {
     kind: "text",
     cssVar: "--text-secondary",
-    light: "#504F4E",
+    light: "#494847",
     dark: "#D3D3D1",
   },
   "text-tertiary": {
@@ -1951,7 +1951,7 @@ export const roles = {
   "muted-foreground": {
     kind: "text",
     cssVar: "--muted-foreground",
-    light: "#504F4E",
+    light: "#494847",
     dark: "#D3D3D1",
   },
   success: {
@@ -2133,7 +2133,7 @@ export const roles = {
   "status-neutral-text": {
     kind: "text",
     cssVar: "--status-neutral-text",
-    light: "#504F4E",
+    light: "#494847",
     dark: "#D3D3D1",
   },
   "status-stable": {
@@ -2253,7 +2253,7 @@ export const roles = {
   "assurance-none-text": {
     kind: "text",
     cssVar: "--assurance-none-text",
-    light: "#504F4E",
+    light: "#494847",
     dark: "#D3D3D1",
   },
   "assurance-otp": {
@@ -2445,7 +2445,7 @@ export const roles = {
   "tier-unverified-text": {
     kind: "text",
     cssVar: "--tier-unverified-text",
-    light: "#504F4E",
+    light: "#494847",
     dark: "#D3D3D1",
   },
   "tier-community": {
