@@ -22,6 +22,8 @@ use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_f
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
+#[path = "common/map.rs"]
+mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
@@ -151,7 +153,9 @@ fn render_state(registry: &str) -> String {
             class: class(),
         }),
         other => STATE
-            .with(|s| payment::render(other, &s.borrow()))
+            .with(|s| {
+                payment::render(other, &s.borrow()).or_else(|| map::render(other, &s.borrow()))
+            })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
 }
@@ -318,7 +322,9 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
         let registry = c["implementations"]["rs"]["registry"].as_str().unwrap();
         // A declared build with no renderer here would be skipped silently, so it must be listed.
         assert!(
-            RENDERED.contains(&registry) || payment::RENDERED.contains(&registry),
+            RENDERED.contains(&registry)
+                || payment::RENDERED.contains(&registry)
+                || map::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

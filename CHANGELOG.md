@@ -10,6 +10,23 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #0000)
+
+Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
+
+- **`map-zoom`** (`MapZoomControls`): two round buttons in one upright pill, 42px on touch in a 45px tap area. Each turns off at the end of its range.
+- **`mzizi-timeline-scrubber`** (`TimelineScrubber`): play and pause, one step earlier or later, and the browser's own slider. The app gives each step its words, in the time of the place the map shows, so it never shows the viewer's clock. The time is read out while it is paused, and not while it plays.
+- **`mzizi-map-sheet`** (`MapSheet`): what the map shows, its unit and its scale, the layers to choose from, the app's own rows and the map's credit. The scale and the credit stay in view when it is closed. It goes in `map-page`'s `bottomSheet`.
+- **`map-parts`**: the types they share, and `setupTimelines` and `setupMapSheets`, the script of the Astro and Rust builds.
+- **A recipe for MapLibre** in the same sheet draws `NavigationControl` and its other buttons the same way, for a map that can't mount a component.
+- **`map-view`** draws `map-zoom` in place of two square 32px buttons that did nothing, and takes `onZoomIn`, `onZoomOut`, `canZoomIn`, `canZoomOut` and `zoomLabels`. An app that uses it loads `mzizi-map.css`.
+
+### Fixed — a round icon button is round on touch again (2026-12-29, #0000)
+
+Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--target-floor`, 45px on touch, so a 42px icon button was drawn 42 by 45: an oval. The drawn minimum is now the smallest standard control, 42px on touch and 28px on a desktop, and the tap area keeps its 45px round it. An app that copies `floor.css` gets this when it refreshes its copy.
+
+`mzizi-css --check` also prints what a stale file should hold.
+
 ## [4.85.0] - 2026-12-29
 
 Releases the changes merged since 4.84.0 as the next minor (nyuchi/.github#80), with the Rust crates 0.28.0. In dark, each layer has its own step, so cards, buttons and menus stand apart. On a phone the page's edge is 21px clear on both sides, and the coloured strip takes its own room beside it.

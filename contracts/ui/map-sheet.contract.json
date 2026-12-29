@@ -1,0 +1,398 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/map-sheet",
+  "title": "MapSheet",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The sheet that floats over a map's foot: what the map shows and its scale, the layers to choose from, the app's own rows, and the map's credit.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-map-sheet",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ui/MapSheet.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "mzizi-map-sheet",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "mzizi-map-sheet",
+      "identity": "contract"
+    },
+    "related": []
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What the map shows: \"Temperature\"."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "The unit it is in: \"°C\"."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "legend",
+      "type": "MapLegend",
+      "required": false,
+      "description": "The scale: `stops` (colours, low to high), `ticks` (the values under it) and `text` (the same in a sentence)."
+    },
+    {
+      "name": "layers",
+      "type": "MapLayer[]",
+      "required": false,
+      "default": [],
+      "description": "What the map can show instead. Each has a written `label`, never a picture alone."
+    },
+    {
+      "name": "layer",
+      "type": "string",
+      "required": false,
+      "description": "The id of the layer shown."
+    },
+    {
+      "name": "layersLabel",
+      "type": "string",
+      "required": false,
+      "default": "Layers",
+      "description": "The layers' name for a screen reader."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "layer",
+      "description": "The layers' name in a form."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Whether the part that folds away is in view."
+    },
+    {
+      "name": "toggleLabel",
+      "type": "string",
+      "required": false,
+      "default": "Map controls",
+      "description": "The name of the button that opens and closes it."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "map-sheet",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The app's own rows under the layers, such as a TimelineScrubber or a choice of forecast. They fold away with the layers."
+    },
+    {
+      "name": "credit",
+      "description": "The map's credit, with its links. It never folds away."
+    }
+  ],
+  "behaviour": [
+    "The title, the unit and the scale stay in view, open or closed. So does the credit, because a licence asks for it.",
+    "Its button opens and closes the rest. So does any other button on the page whose `aria-controls` is `<id>-body`.",
+    "The Astro build tells the app with a `map-sheet-toggle` event (`detail.open`). The Rust build does the same once the page runs `setupMapSheets` from `map-parts`. In React the app holds `open` when it passes `onOpenChange`, and otherwise the sheet keeps count itself.",
+    "The layers are radio buttons: the app listens for `change`, or passes `onLayerChange` in React.",
+    "It stands in a box with `position: relative` that the map fills, or in `map-page`'s `bottomSheet`.",
+    "It carries no class: `styles/pattern/mzizi-map.css` draws it. The colours of the scale come from the app, as SVG attributes, so no inline style is needed."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Temperature",
+        "unit": "°C",
+        "icon": "flame",
+        "legend": {
+          "stops": [
+            {
+              "color": "#2c5fb3"
+            },
+            {
+              "color": "#7fc8a9"
+            },
+            {
+              "color": "#f2d15c"
+            },
+            {
+              "color": "#c0392b"
+            }
+          ],
+          "ticks": ["0", "10", "20", "30", "40"],
+          "text": "From 0 °C in blue to 40 °C in red."
+        },
+        "layers": [
+          {
+            "id": "temperature",
+            "label": "Temperature",
+            "icon": "flame"
+          },
+          {
+            "id": "rain",
+            "label": "Rain",
+            "icon": "cloud-rain"
+          },
+          {
+            "id": "wind",
+            "label": "Wind"
+          }
+        ],
+        "layer": "temperature"
+      },
+      "slots": {
+        "default": "<p>The app's own row</p>",
+        "credit": "Map data © OpenStreetMap contributors"
+      }
+    },
+    "closed": {
+      "props": {
+        "title": "Temperature",
+        "unit": "°C",
+        "legend": {
+          "stops": [
+            {
+              "color": "#2c5fb3"
+            },
+            {
+              "color": "#7fc8a9"
+            },
+            {
+              "color": "#f2d15c"
+            },
+            {
+              "color": "#c0392b"
+            }
+          ],
+          "ticks": ["0", "10", "20", "30", "40"],
+          "text": "From 0 °C in blue to 40 °C in red."
+        },
+        "layers": [
+          {
+            "id": "temperature",
+            "label": "Temperature",
+            "icon": "flame"
+          },
+          {
+            "id": "rain",
+            "label": "Rain",
+            "icon": "cloud-rain"
+          },
+          {
+            "id": "wind",
+            "label": "Wind"
+          }
+        ],
+        "layer": "temperature",
+        "open": false
+      },
+      "slots": {
+        "default": "<p>The app's own row</p>",
+        "credit": "Map data © OpenStreetMap contributors"
+      }
+    },
+    "plain": {
+      "description": "A title and nothing else.",
+      "props": {
+        "title": "Places"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, and a scale with its own places.",
+      "props": {
+        "title": "Kupisa",
+        "layers": [
+          {
+            "id": "temperature",
+            "label": "Temperature",
+            "icon": "flame"
+          }
+        ],
+        "layersLabel": "Zviri pamepu",
+        "name": "chiratidzo",
+        "toggleLabel": "Zvemepu",
+        "id": "mepu",
+        "legend": {
+          "stops": [
+            {
+              "color": "#2c5fb3",
+              "at": 12.5
+            },
+            {
+              "color": "#c0392b",
+              "at": 100
+            }
+          ],
+          "ticks": ["0", "40"],
+          "text": "Kubva pa0 kusvika pa40."
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "button", "group", "radio"],
+    "keyboard": [
+      "Tab reaches the button, then the layers and the app's own rows while the sheet is open.",
+      "The arrow keys move between the layers."
+    ],
+    "focus": [
+      "`--ring` focus ring. What is folded away can't be reached. Focus stays on the button when the sheet closes."
+    ],
+    "aria": [
+      "A region named by its title.",
+      "The button keeps one name and says open or closed with `aria-expanded`.",
+      "The scale is a picture with a sentence beside it for a screen reader."
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.3.1",
+      "1.4.10",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--elevation-md",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--ring",
+      "--size-control-icon",
+      "--space-page-x",
+      "--target-floor"
+    ],
+    "brandOverlay": "The chosen layer takes `--primary`. The scale keeps the app's own colours under every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Everything is in view, and the button is not shown.",
+    "with": "The button folds the layers and the app's rows away."
+  },
+  "responsive": [
+    "On a phone it keeps the page's edge on both sides, and lifts itself over the phone's own bar.",
+    "It is 588px wide at most, and never taller than the screen less 96px: the rows scroll inside it.",
+    "On a phone turned on its side it is 392px wide and stands to the left, so the map keeps the rest.",
+    "The layers scroll sideways, and fade where the row goes on."
+  ],
+  "contract": "contract\n  slot is \"map-sheet\"\n  uses map-sheet-toggle\n  uses map-sheet-body\n  when plain shows h2 \"Places\"\n  when default shows span \"°C\"\nend",
+  "checks": [
+    {
+      "say": "It is named by its title.",
+      "state": "*",
+      "select": "section[data-slot=\"map-sheet\"][aria-labelledby] h2[data-slot=\"map-sheet-title\"][id]",
+      "count": 1
+    },
+    {
+      "say": "Open, the button says so and names what it controls.",
+      "select": "button[type=\"button\"][aria-label=\"Map controls\"][aria-expanded=\"true\"][aria-controls=\"map-sheet-body\"]",
+      "count": 1
+    },
+    {
+      "say": "Closed, the button says so.",
+      "state": "closed",
+      "select": "button[aria-expanded=\"false\"]",
+      "count": 1
+    },
+    {
+      "say": "Closed, the layers and rows are folded away.",
+      "state": "closed",
+      "select": "[data-slot=\"map-sheet-body\"][hidden] [data-slot=\"map-layer\"]",
+      "count": 3
+    },
+    {
+      "say": "Closed, the scale stays.",
+      "state": "closed",
+      "select": "[data-slot=\"map-sheet\"] > [data-slot=\"map-legend\"]",
+      "count": 1
+    },
+    {
+      "say": "Closed, the credit stays.",
+      "state": "closed",
+      "select": "[data-slot=\"map-sheet\"] > [data-slot=\"map-sheet-credit\"]",
+      "count": 1,
+      "text": "Map data © OpenStreetMap contributors"
+    },
+    {
+      "say": "The scale is told in a sentence.",
+      "select": "[data-slot=\"map-legend-text\"]",
+      "count": 1,
+      "text": "From 0 °C in blue to 40 °C in red."
+    },
+    {
+      "say": "The colours are spread evenly.",
+      "select": "stop[offset=\"33.33%\"]",
+      "count": 1
+    },
+    {
+      "say": "A colour can have its own place.",
+      "state": "localised",
+      "select": "stop[offset=\"12.5%\"]",
+      "count": 1
+    },
+    {
+      "say": "The layers are one set of radio buttons.",
+      "select": "fieldset input[type=\"radio\"][name=\"layer\"]",
+      "count": 3
+    },
+    {
+      "say": "The layer shown is chosen.",
+      "select": "input[value=\"temperature\"][checked]",
+      "count": 1
+    },
+    {
+      "say": "With nothing to choose there is no set.",
+      "state": "plain",
+      "select": "fieldset",
+      "count": 0
+    },
+    {
+      "say": "With no scale there is none.",
+      "state": "plain",
+      "select": "[data-slot=\"map-legend\"]",
+      "count": 0
+    },
+    {
+      "say": "With no credit there is no empty line.",
+      "state": "plain",
+      "select": "[data-slot=\"map-sheet-credit\"]",
+      "count": 0
+    },
+    {
+      "say": "The id can be the app's own.",
+      "state": "localised",
+      "select": "[data-slot=\"map-sheet-body\"][id=\"mepu-body\"]",
+      "count": 1
+    }
+  ]
+}
