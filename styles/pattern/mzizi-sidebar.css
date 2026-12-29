@@ -11,7 +11,8 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --card --foreground --fs-body --fs-small --muted
- *   --muted-foreground --primary --radius-unit --ring
+ *   --muted-foreground --primary --radius-unit --ring --space-page-x
+ *   --space-page-x-wide
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The frame ────────────────────────────────────────────────────────────── */
@@ -51,7 +52,7 @@
 [data-slot="app-page"] {
   flex: 1;
   min-width: 0;
-  padding: 1.25rem 1.0625rem;
+  padding: 1.25rem min(var(--space-page-x), 21px);
   &:focus { outline: none; }
 }
 [data-slot="app-page-body"] { display: grid; gap: 1.25rem; min-width: 0; }
@@ -236,6 +237,9 @@
   [data-nav-row] { gap: 0.4375rem; padding-inline: 0.4375rem; } /* mzizi-spacing-exempt: the sidebar keeps its own inset */
   [data-slot="nav-label"] { white-space: normal; overflow-wrap: anywhere; }
   [data-nav-row] > svg:first-child:not(:last-child) { display: none; }
+}
+@media (min-width: 48rem) {
+  [data-slot="app-page"] { padding-inline: var(--space-page-x-wide); }
 }
 @media (min-width: 64rem) {
   /* The rail holds pictures alone. */

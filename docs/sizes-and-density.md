@@ -31,7 +31,7 @@ Each layer has a default value (the floor at default density) and a dense value 
 
 | Layer            | Token                     | Default | Dense | Built from                                  |
 | ---------------- | ------------------------- | ------- | ----- | ------------------------------------------- |
-| Layout           | `--space-page-x`          | 17      | none  | prime (Apple and M3 compact 16)             |
+| Layout           | `--space-page-x`          | 21      | none  | 7 x 3 (Apple and M3 compact 16)             |
 | Layout           | `--space-page-x-wide`     | 28      | 21    | 7 x 4 and 7 x 3 (M3 medium and expanded 24) |
 | Layout           | `--space-page-x-lg`       | 35      | none  | 7 x 5, from 64rem                           |
 | Layout           | `--space-page-x-xl`       | 42      | none  | 7 x 6, from 80rem                           |
@@ -78,7 +78,7 @@ The contract runner (`contracts/runner.ts`) and the Rust evaluator (`mzizi-rs/co
 | Controls   | 12                         | 9 between controls, 7 icon gap, 5 label gap             |
 | Cards      | 14                         | 7                                                       |
 | Containers | 21                         | 14 (not enforced at class level, see below)             |
-| Layout     | 17 page edge, 21 wide edge | 28 section gap (not enforced at class level, see below) |
+| Layout     | 21 page edge, 21 wide edge | 28 section gap (not enforced at class level, see below) |
 
 Rules, in order:
 

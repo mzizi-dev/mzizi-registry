@@ -14,6 +14,7 @@
 const minerals = ["cobalt", "tanzanite", "malachite", "gold", "terracotta", "sodalite", "copper"] as const
 
 const css = `.mineral-strip{position:fixed;top:0;left:0;width:6px;height:100dvh;z-index:50;display:flex;flex-direction:column;pointer-events:none}
+@media (width < 48rem){body:has(.mineral-strip:not([role="dialog"] *, [popover] *)){--strip-room:6px;padding-left:var(--strip-room)}}
 .mineral-strip span{flex:1 1 0;display:block}
 ${minerals.map((m) => `.mineral-strip [data-mineral="${m}"]{background-color:var(--color-${m})}`).join("\n")}`
 

@@ -102,7 +102,7 @@ function MentionInput({
         className="w-full min-w-0 resize-none rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 px-3 py-2 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
       />
       {showDropdown && filtered.length > 0 && (
-        <div className="absolute top-full right-0 left-0 z-50 mt-1 max-h-48 overflow-auto rounded-[var(--radius-xl,17px)] border border-border bg-card p-1 shadow-lg">
+        <div className="absolute top-full right-0 left-0 z-50 mt-1 max-h-48 overflow-auto rounded-[var(--radius-xl,17px)] border border-border bg-popover p-1 shadow-lg">
           {filtered.map((user, index) => (
             <button
               key={user.id}
@@ -110,7 +110,7 @@ function MentionInput({
               onClick={() => insertMention(user)}
               className={cn(
                 "flex w-full items-center gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-sm transition-colors",
-                index === cursorIndex ? "bg-muted" : "hover:bg-muted/50"
+                index === cursorIndex ? "bg-foreground/10" : "hover:bg-foreground/10"
               )}
             >
               <div className="size-6 shrink-0 overflow-hidden rounded-full bg-muted">

@@ -1909,7 +1909,7 @@ export const roles = {
   muted: {
     kind: "surface",
     cssVar: "--muted",
-    light: "#FAF9F5",
+    light: "#EEEEEC",
     dark: "#050504",
   },
   "surface-qr": {
@@ -1934,13 +1934,13 @@ export const roles = {
     kind: "text",
     cssVar: "--text-secondary",
     light: "#504F4E",
-    dark: "#CCCCCA",
+    dark: "#D3D3D1",
   },
   "text-tertiary": {
     kind: "text",
     cssVar: "--text-tertiary",
     light: "#6B6A69",
-    dark: "#B3B3B1",
+    dark: "#BABAB8",
   },
   "hero-text": {
     kind: "text",
@@ -1952,7 +1952,7 @@ export const roles = {
     kind: "text",
     cssVar: "--muted-foreground",
     light: "#504F4E",
-    dark: "#CCCCCA",
+    dark: "#D3D3D1",
   },
   success: {
     kind: "ui",
@@ -2122,7 +2122,7 @@ export const roles = {
     kind: "surface",
     cssVar: "--status-neutral-container",
     light: "#E5E4E1",
-    dark: "#1E1D1A",
+    dark: "#2E2C29",
   },
   "status-neutral-on-container": {
     kind: "text",
@@ -2134,7 +2134,7 @@ export const roles = {
     kind: "text",
     cssVar: "--status-neutral-text",
     light: "#504F4E",
-    dark: "#CCCCCA",
+    dark: "#D3D3D1",
   },
   "status-stable": {
     kind: "ui",
@@ -2242,7 +2242,7 @@ export const roles = {
     kind: "surface",
     cssVar: "--assurance-none-container",
     light: "#E5E4E1",
-    dark: "#1E1D1A",
+    dark: "#2E2C29",
   },
   "assurance-none-on-container": {
     kind: "text",
@@ -2254,7 +2254,7 @@ export const roles = {
     kind: "text",
     cssVar: "--assurance-none-text",
     light: "#504F4E",
-    dark: "#CCCCCA",
+    dark: "#D3D3D1",
   },
   "assurance-otp": {
     kind: "ui",
@@ -2284,7 +2284,7 @@ export const roles = {
     kind: "ui",
     cssVar: "--assurance-documented",
     light: "#283593",
-    dark: "#4B66FE",
+    dark: "#4E69FE",
   },
   "assurance-documented-container": {
     kind: "surface",
@@ -2434,7 +2434,7 @@ export const roles = {
     kind: "surface",
     cssVar: "--tier-unverified-container",
     light: "#E5E4E1",
-    dark: "#1E1D1A",
+    dark: "#2E2C29",
   },
   "tier-unverified-on-container": {
     kind: "text",
@@ -2446,7 +2446,7 @@ export const roles = {
     kind: "text",
     cssVar: "--tier-unverified-text",
     light: "#504F4E",
-    dark: "#CCCCCA",
+    dark: "#D3D3D1",
   },
   "tier-community": {
     kind: "ui",
@@ -2661,8 +2661,8 @@ export const roles = {
   card: {
     kind: "surface",
     cssVar: "--card",
-    light: "#EEEEEC",
-    dark: "#131211",
+    light: "#FFFFFF",
+    dark: "#1E1D1A",
   },
   "card-foreground": {
     kind: "text",
@@ -2673,8 +2673,8 @@ export const roles = {
   popover: {
     kind: "surface",
     cssVar: "--popover",
-    light: "#E0DFDC",
-    dark: "#23221F",
+    light: "#EEEEEC",
+    dark: "#2E2C29",
   },
   "popover-foreground": {
     kind: "text",
@@ -2686,7 +2686,7 @@ export const roles = {
     kind: "fill",
     cssVar: "--secondary",
     light: "#E5E4E1",
-    dark: "#1E1D1A",
+    dark: "#2E2C29",
   },
   "secondary-foreground": {
     kind: "text",
@@ -2710,7 +2710,7 @@ export const roles = {
     kind: "text",
     cssVar: "--destructive-text",
     light: "#98201A",
-    dark: "#F3C0BD",
+    dark: "#F4C2BF",
   },
   "status-error": {
     kind: "ui",
@@ -2736,12 +2736,12 @@ export const roles = {
     light: "#373635",
     dark: "#E5E5E3",
   },
-  border: { kind: "ui", cssVar: "--border", light: "#E7E5E0", dark: "#2A2927" },
+  border: { kind: "ui", cssVar: "--border", light: "#E7E5E0", dark: "#393734" },
   "border-control": {
     kind: "ui",
     cssVar: "--border-control",
     light: "#787774",
-    dark: "#818180",
+    dark: "#807F7D",
   },
   input: {
     kind: "surface",
@@ -2752,8 +2752,8 @@ export const roles = {
   sidebar: {
     kind: "surface",
     cssVar: "--sidebar",
-    light: "#EEEEEC",
-    dark: "#131211",
+    light: "#FFFFFF",
+    dark: "#1E1D1A",
   },
   "sidebar-foreground": {
     kind: "text",
@@ -2777,7 +2777,7 @@ export const roles = {
     kind: "surface",
     cssVar: "--sidebar-accent",
     light: "#E5E4E1",
-    dark: "#1E1D1A",
+    dark: "#2E2C29",
   },
   "sidebar-accent-foreground": {
     kind: "text",
@@ -2789,7 +2789,7 @@ export const roles = {
     kind: "ui",
     cssVar: "--sidebar-border",
     light: "#E7E5E0",
-    dark: "#2A2927",
+    dark: "#393734",
   },
   "sidebar-ring": {
     kind: "ui",
@@ -2824,8 +2824,8 @@ export const roles = {
   "spacing-page-x": {
     kind: "size",
     cssVar: "--space-page-x",
-    light: "17px",
-    dark: "17px",
+    light: "21px",
+    dark: "21px",
   },
   "spacing-page-x-wide": {
     kind: "size",

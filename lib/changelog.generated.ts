@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.85.0",
+    title: "v4.85.0 — Layers that stand apart, and wider page edges on a phone",
+    description:
+      "Releases the changes merged since v4.84.0 as the next minor (nyuchi/.github#80), with the Rust crates 0.28.0. Changed: --card, --popover and --secondary each take their own step, so a card, a button and a menu stand apart from what is under them, above all in dark; outline buttons and app fields have their own fill and a 3:1 edge; --space-page-x is 21px (was 17px), and on a phone the page starts after the mineral strip, so the page's edge is 21px clear on both sides; mzizi-header, mzizi-footer, app-shell, mzizi-bottom-nav and the page templates read that one token. An app that already makes room for the strip takes its own rule out. No control changes its size, and tablet and desktop margins do not change.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 85,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.84.0",
     title: "v4.84.0 — The side menu, icon picker and copy button",
     description:

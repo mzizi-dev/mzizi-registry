@@ -97,7 +97,7 @@ export function MziziToastProvider({
             key={toast.id}
             role="alert"
             className={cn(
-              "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-card p-4 shadow-lg",
+              "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-popover p-4 shadow-lg",
               TYPE_STYLES[toast.type || "default"]
             )}
           >

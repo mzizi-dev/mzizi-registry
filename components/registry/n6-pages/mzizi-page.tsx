@@ -87,7 +87,7 @@ export function MziziPage({
         data-layout={layout}
         data-loading
         role="main"
-        className={cn("px-4 py-6", LAYOUT_CLASSES[layout], className)}
+        className={cn("px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-4", LAYOUT_CLASSES[layout], className)}
       >
         <div className="animate-pulse space-y-4">
           <div className="h-8 w-1/3 rounded bg-muted" />
@@ -104,7 +104,7 @@ export function MziziPage({
       data-layout={layout}
       role="main"
       style={animStyle}
-      className={cn("px-4 py-6", LAYOUT_CLASSES[layout], className)}
+      className={cn("px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-4", LAYOUT_CLASSES[layout], className)}
     >
       {/* Breadcrumbs */}
       {breadcrumbs && breadcrumbs.length > 0 && (

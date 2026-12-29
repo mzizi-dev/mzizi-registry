@@ -257,7 +257,7 @@ export function MziziHeader({
           className
         )}
       >
-        <div className="flex min-h-[63px] items-center gap-3 px-[17px] md:min-h-[70px] md:px-7">
+        <div className="flex min-h-[63px] items-center gap-3 px-[min(var(--space-page-x,1.3125rem),21px)] md:min-h-[70px] md:px-7">
           <div className="flex min-w-0 flex-1 items-center">
             {showBack ? (
               <button

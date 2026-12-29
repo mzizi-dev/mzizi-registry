@@ -159,7 +159,7 @@ export const semanticColors: BrandColorToken[] = [
     name: "border",
     usage: "Canonical hairline — cards, dividers, tables. Decorative and never the only cue; not for the edge of a control (input, select, checkbox, radio, switch), which is the `border-control` role (APCA Lc 30 and 3:1) once components adopt it. Warm stone, not cool gray.",
     colorType: "semantic",
-    darkValue: "#2A2927",
+    darkValue: "#393734",
     lightValue: "#E7E5E0",
     hcDarkValue: "#FFFFFF",
     hcLightValue: "#000000",
@@ -301,7 +301,8 @@ export const backgroundColors: BrandColorToken[] = [
     usage: "Deepest fill — inset sections, metadata rows, maximum text contrast",
     colorType: "background",
     darkValue: "#050504",
-    lightValue: "#FAF9F5",
+    // The surface step, so a chosen tab or a chip shows on a white card (#943); #FAF9F5 was 1.05:1 there.
+    lightValue: "#EEEEEC",
     hcDarkValue: null,
     hcLightValue: null,
   },

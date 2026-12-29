@@ -65,7 +65,7 @@ describe("BUNDU_FLOOR: the one definition", () => {
       pointerFine: { hitAreaPx: 24, bodyPx: 15 },
       spacing: {
         layers: {
-          pageX: { px: 17 },
+          pageX: { px: 21 },
           pageXWide: { px: 28, dense: 21 },
           section: { px: 49, dense: 28 },
           containerPadding: { px: 28, dense: 21 },

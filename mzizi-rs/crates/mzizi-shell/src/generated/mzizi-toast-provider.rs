@@ -143,7 +143,7 @@ pub fn MziziToastProvider(props: MziziToastProviderProps) -> Element {
                 div {
                     key: "{toast.id}",
                     role: "alert",
-                    class: "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-card p-4 shadow-lg {type_style_class(toast.kind)}",
+                    class: "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-popover p-4 shadow-lg {type_style_class(toast.kind)}",
                     div { class: "flex items-start justify-between gap-2",
                         div { class: "min-w-0",
                             p { class: "text-sm font-medium", "{toast.title}" }
