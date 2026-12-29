@@ -60,7 +60,7 @@ function Signup03() {
           {features.map((f) => (
             <li key={f} className="flex items-center gap-3">
               <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-malachite/15">
-                <Check className="size-3.5 text-malachite" />
+                <Check className="size-3.5 text-malachite-text" />
               </div>
               <span className="text-sm text-foreground">{f}</span>
             </li>

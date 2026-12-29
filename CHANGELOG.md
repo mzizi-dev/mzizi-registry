@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — colours used for words and small icons are the readable ones (2026-12-29, [#315](https://github.com/mzizi-dev/mzizi-registry/issues/315), [#312](https://github.com/mzizi-dev/mzizi-registry/issues/312))
+
+- 120 places in 52 files still painted a mineral's fill colour as text with the plain `text-<mineral>` class. They now use `text-<mineral>-text`, which reads at APCA Lc 75 on the page in light and dark. Among them: `status-badge`, `notification-center`, `search-results`, `mzizi-command-palette`, `mzizi-profile-page`, `ai-chat` and the `sidebar-*` blocks, in React, Astro and Rust.
+- `pnpm lint:colors` now rejects the plain class too, and reads `.astro` files.
+
+### Fixed — a listing card's cover no longer names a colour that does not exist (2026-12-29, [#288](https://github.com/mzizi-dev/mzizi-registry/issues/288))
+
+- `mzizi-listing-card` read `--color-malachite-dark`, which nothing defines, and ended on a fixed hex. Both ends now come from `--color-malachite-light`, the shade that stays the same in both themes.
+
 ## [4.77.0] - 2026-12-29
 
 Releases the changes merged since 4.76.0 as the next minor (nyuchi/.github#80). A chat is drawn from here, between people and with an assistant alike. The Mzizi Roots crates stay at 0.24.0.

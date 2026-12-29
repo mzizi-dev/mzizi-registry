@@ -108,10 +108,10 @@ impl StatusBadgeStatus {
     /// The Tailwind classes for this status: its mineral at 10% behind the mineral.
     pub const fn classes(self) -> &'static str {
         match self {
-            Self::Stable => "bg-malachite/10 text-malachite",
-            Self::Beta => "bg-cobalt/10 text-cobalt",
-            Self::Alpha => "bg-gold/10 text-gold",
-            Self::Deprecated => "bg-terracotta/10 text-terracotta line-through",
+            Self::Stable => "bg-malachite/10 text-malachite-text",
+            Self::Beta => "bg-cobalt/10 text-cobalt-text",
+            Self::Alpha => "bg-gold/10 text-gold-text",
+            Self::Deprecated => "bg-terracotta/10 text-terracotta-text line-through",
         }
     }
 

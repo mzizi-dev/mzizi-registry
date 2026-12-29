@@ -231,9 +231,9 @@ fn command_palette_keeps_the_data_slot_and_portal() {
 fn command_palette_node_mineral_map_matches_the_typescript() {
     let ts = tsx("mzizi-command-palette");
     for (node, class) in [
-        (1, "text-terracotta"),
-        (5, "text-malachite"),
-        (9, "text-copper"),
+        (1, "text-terracotta-text"),
+        (5, "text-malachite-text"),
+        (9, "text-copper-text"),
     ] {
         assert!(
             ts.contains(class),

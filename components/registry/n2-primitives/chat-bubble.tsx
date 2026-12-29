@@ -46,7 +46,7 @@ function StatusIcon({ status }: { status: MessageStatus }) {
     case "delivered":
       return <CheckCheck className="size-3 opacity-60" />
     case "read":
-      return <CheckCheck className="size-3 text-cobalt" />
+      return <CheckCheck className="size-3 text-cobalt-text" />
     default:
       return null
   }

@@ -28,16 +28,16 @@ pub struct CommandItem {
 /// design-system styling rule — Tailwind's content scanner needs the literal class.
 pub fn node_mineral_class(node: u8) -> &'static str {
     match node {
-        1 => "text-terracotta",
-        2 => "text-cobalt",
-        3 => "text-tanzanite",
-        4 => "text-gold",
-        5 => "text-malachite",
-        6 => "text-cobalt",
-        7 => "text-gold",
-        8 => "text-sodalite",
-        9 => "text-copper",
-        10 => "text-sodalite",
+        1 => "text-terracotta-text",
+        2 => "text-cobalt-text",
+        3 => "text-tanzanite-text",
+        4 => "text-gold-text",
+        5 => "text-malachite-text",
+        6 => "text-cobalt-text",
+        7 => "text-gold-text",
+        8 => "text-sodalite-text",
+        9 => "text-copper-text",
+        10 => "text-sodalite-text",
         _ => "text-muted-foreground",
     }
 }
@@ -191,7 +191,7 @@ mod tests {
     #[test]
     fn unknown_node_falls_back_to_muted_not_a_wrong_colour() {
         assert_eq!(node_mineral_class(11), "text-muted-foreground");
-        assert_eq!(node_mineral_class(1), "text-terracotta");
+        assert_eq!(node_mineral_class(1), "text-terracotta-text");
     }
 
     #[test]

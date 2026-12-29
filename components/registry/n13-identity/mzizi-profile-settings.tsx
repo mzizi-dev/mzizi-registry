@@ -90,7 +90,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
                 onClick={() => setActive(section.id)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                   active === section.id
-                    ? "bg-cobalt/10 font-medium text-cobalt"
+                    ? "bg-cobalt/10 font-medium text-cobalt-text"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >

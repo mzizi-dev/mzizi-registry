@@ -11,9 +11,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MapPin, Share2, MessageCircle, UserPlus, Calendar } from "@/lib/icons"
 
 const stats = [
-  { label: "Followers", value: "2,847", color: "text-cobalt" },
-  { label: "Following", value: "382", color: "text-tanzanite" },
-  { label: "Posts", value: "1,204", color: "text-malachite" },
+  { label: "Followers", value: "2,847", color: "text-cobalt-text" },
+  { label: "Following", value: "382", color: "text-tanzanite-text" },
+  { label: "Posts", value: "1,204", color: "text-malachite-text" },
 ]
 
 const posts = [

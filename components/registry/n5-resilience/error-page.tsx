@@ -39,7 +39,7 @@ function ErrorPage({ code = 404, title, description }: ErrorPageProps) {
       <div className="text-center">
         {/* Mukoko logo mark */}
         <div className="mx-auto mb-6 flex size-12 items-center justify-center rounded-[var(--radius-xl,17px)] bg-muted">
-          <span className="font-serif text-xl font-bold text-cobalt">m</span>
+          <span className="font-serif text-xl font-bold text-cobalt-text">m</span>
         </div>
 
         {/* Error code */}

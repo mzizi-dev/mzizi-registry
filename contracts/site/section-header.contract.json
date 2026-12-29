@@ -217,6 +217,6 @@
   ],
   "gaps": [
     "The `.eyebrow` and type-scale utilities (`text-display`, `text-h1`…, `text-body`) live in each consuming site's globals.css; the registry does not ship them.",
-    "`max`, `eyebrowClass` and `class` take raw Tailwind classes, so a caller can name a mineral or a colour value the brand overlay does not govern (the source comment suggests `text-gold`)."
+    "`max`, `eyebrowClass` and `class` take raw Tailwind classes, so a caller can name a mineral or a colour value the brand overlay does not govern (the source comment suggests `text-gold-text`)."
   ]
 }

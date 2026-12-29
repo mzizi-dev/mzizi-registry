@@ -5,10 +5,10 @@
 component status_badge
 
   enum status_badge_status
-    stable      class "bg-malachite/10 text-malachite"                 mineral "malachite"
-    beta        class "bg-cobalt/10 text-cobalt"                       mineral "cobalt"
-    alpha       class "bg-gold/10 text-gold"                           mineral "gold"
-    deprecated  class "bg-terracotta/10 text-terracotta line-through"  mineral "terracotta"
+    stable      class "bg-malachite/10 text-malachite-text"                 mineral "malachite"
+    beta        class "bg-cobalt/10 text-cobalt-text"                       mineral "cobalt"
+    alpha       class "bg-gold/10 text-gold-text"                           mineral "gold"
+    deprecated  class "bg-terracotta/10 text-terracotta-text line-through"  mineral "terracotta"
   end
 
   prop status: status_badge_status = stable
