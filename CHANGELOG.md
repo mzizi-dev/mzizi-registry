@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #PRNUM)
+### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
 
 Refs mzizi-dev/mzizi-cli#3.
 
