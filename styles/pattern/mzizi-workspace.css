@@ -1,0 +1,219 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-workspace.css: the Mzizi look of a page of work: its search box, its
+ * tasks as rows or cards, and the columns of a board.
+ *
+ * It targets the attributes that mzizi-search-field, mzizi-task-item and
+ * mzizi-task-column emit, and reads values only from tokens.css. Load it once
+ * in the app's global stylesheet. Those components carry no class of their own,
+ * so without this sheet they are plain. A row stands well inside a
+ * mzizi-settings-group with `rows`, which draws the line between rows.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive --foreground --fs-body
+ *   --fs-small --muted-foreground --primary --radius-unit --ring
+ *   --space-control-gap --status-success-text --status-warning-text
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The search box ───────────────────────────────────────────────────────── */
+
+[data-slot="search-field"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--muted-foreground);
+  cursor: text;
+  & svg { display: block; flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="search-field-label"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-slot="search-field-input"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the box around it carries the inset */
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+}
+
+/* ── A task ───────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-task-item"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.75rem;
+  min-width: 0;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &[data-look="card"] {
+    align-items: flex-start;
+    padding: 0.875rem;
+    border-radius: calc(var(--radius-unit) * 2);
+    background-color: var(--card);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+}
+[data-slot="task-mark"] {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  [data-state="running"] > & { color: var(--primary); }
+  [data-state="done"] > & { color: var(--status-success-text); }
+  [data-state="failed"] > & { color: var(--destructive); }
+  [data-state="needs-input"] > &,
+  [data-state="review"] > & { color: var(--status-warning-text); }
+  [data-look="card"] > & { margin-block-start: 0.1875rem; } /* mzizi-spacing-exempt: stands on the title's first line */
+}
+/* 45px to press, and the drawn box stands where the picture would. */
+[data-slot="task-tick"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0 -0.75rem;
+  cursor: pointer;
+  & > input {
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  [data-look="card"] > & { margin-block-start: -0.5625rem; }
+}
+[data-slot="task-text"] {
+  display: flex;
+  flex: 1 1 min(9rem, 50%);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1875rem; /* mzizi-spacing-exempt: a title and its own line of facts, one press target */
+  min-width: 0;
+  min-height: 2.8125rem;
+  color: inherit;
+  text-decoration-line: none;
+  overflow-wrap: anywhere;
+  [data-look="card"] > & { justify-content: flex-start; }
+}
+a[data-slot="task-text"] {
+  border-radius: var(--radius-unit);
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (hover: hover) {
+    &:hover > [data-slot="task-title"] { text-decoration-line: underline; text-underline-offset: 0.1875rem; }
+  }
+}
+[data-slot="task-title"] {
+  font-weight: 500;
+  [data-state="done"] & { color: var(--muted-foreground); text-decoration-line: line-through; }
+}
+[data-slot="task-about"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > span + span::before { content: "· "; content: "· " / ""; }
+}
+[data-slot="task-state"] {
+  :is([data-state="needs-input"], [data-state="review"], [data-state="failed"]) & { color: var(--foreground); font-weight: 600; }
+}
+[data-slot="task-control"] {
+  display: flex;
+  flex-wrap: wrap;
+  order: 1;
+  align-items: center;
+  gap: var(--space-control-gap);
+  min-width: 0;
+}
+[data-slot="task-progress"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > progress { flex-shrink: 1; width: 5.25rem; min-width: 0; height: 0.4375rem; accent-color: var(--primary); }
+  [data-look="card"] > & {
+    order: 2;
+    flex-basis: 100%;
+    & > progress { flex: 1; width: auto; min-width: 0; }
+  }
+}
+[data-slot="task-preview"],
+[data-slot="task-review"] {
+  order: 2;
+  flex-basis: 100%;
+  min-width: 0;
+}
+[data-slot="task-review"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-gap);
+}
+
+/* ── A board ──────────────────────────────────────────────────────────────── */
+
+/* Whatever holds the columns: beside each other where there is room, under each other on a phone. */
+:has(> [data-slot="mzizi-task-column"]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 1.3125rem 0.875rem;
+}
+[data-slot="mzizi-task-column"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  min-width: 0;
+  color: var(--foreground);
+  &[hidden] { display: none; }
+}
+[data-slot="task-column-title"] {
+  margin: 0;
+  padding-inline: 0.875rem;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-slot="task-column-count"] { font-weight: 400; font-variant-numeric: tabular-nums; }
+[data-slot="task-column-list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the cards carry the inset */
+  list-style: none;
+}
+[data-slot="task-column-empty"] {
+  margin: 0;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}

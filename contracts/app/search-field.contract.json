@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/search-field",
+  "title": "SearchField",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The box that searches one page's list, with its picture and a label a screen reader reads.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-search-field",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/SearchField.astro",
+      "since": "2.3.0"
+    },
+    "tsx": {
+      "registry": "mzizi-search-field",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What it searches, such as \"Search tasks\". Not drawn."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Every other attribute goes to the input, so `id`, `name`, `value` and `placeholder` work.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Search tasks",
+        "id": "q",
+        "name": "q",
+        "placeholder": "Search tasks"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["searchbox"],
+    "keyboard": ["Tab reaches the input."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The label names the input. The picture is decorative."],
+    "wcag": ["1.3.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--muted-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["As wide as what holds it."],
+  "contract": "contract\n  slot is \"search-field\"\n  when default shows span \"Search tasks\"\n  uses search-field-input\nend",
+  "checks": [
+    {
+      "say": "It is a search input with the attributes it was given.",
+      "select": "input[type=\"search\"][id=\"q\"][name=\"q\"]",
+      "count": 1
+    },
+    {
+      "say": "The label is in words.",
+      "select": "[data-slot=\"search-field-label\"]",
+      "count": 1,
+      "text": "Search tasks"
+    }
+  ]
+}

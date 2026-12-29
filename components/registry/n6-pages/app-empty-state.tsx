@@ -35,18 +35,29 @@ function EmptyState({
       data-slot="empty-state"
     >
       {icon && (
-        <span className="mb-1 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border text-muted-foreground">
+        <span
+          className="mb-1 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border text-muted-foreground"
+          data-slot="empty-state-icon"
+        >
           <Icon name={icon} className="h-4 w-4" />
         </span>
       )}
-      <Heading className="text-h6 font-semibold">{title}</Heading>
+      <Heading className="text-h6 font-semibold" data-slot="empty-state-title">
+        {title}
+      </Heading>
       {message && (
-        <p className="max-w-prose text-body-sm text-muted-foreground">
+        <p
+          className="max-w-prose text-body-sm text-muted-foreground"
+          data-slot="empty-state-message"
+        >
           {message}
         </p>
       )}
       {hasChildren && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <div
+          className="mt-3 flex flex-wrap items-center justify-center gap-2"
+          data-slot="empty-state-actions"
+        >
           {children}
         </div>
       )}

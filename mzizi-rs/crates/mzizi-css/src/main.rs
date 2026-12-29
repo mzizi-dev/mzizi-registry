@@ -5,7 +5,9 @@
 //! `mzizi-theme.css` (the Mzizi look of the button), and one sheet for each page or menu that carries no
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
 //! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
-//! update prompt and sidebar) and `card-deck.css` (the swipeable cards). Lightning CSS lowers nesting and `color-mix()` for the browser
+//! update prompt and sidebar) `card-deck.css` (the swipeable cards),
+//! `mzizi-workspace.css` (the search box, tasks and board) and `mzizi-page.css` (page header and states
+//! without Tailwind). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
 //! `mzizi-css build` writes the minified files. `mzizi-css --check` builds in memory and
@@ -20,7 +22,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 10] = [
+const SHEETS: [(&str, &str); 12] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -31,6 +33,8 @@ const SHEETS: [(&str, &str); 10] = [
     ("mzizi-shell.css", "mzizi-shell.min.css"),
     ("docs-shell.css", "docs-shell.min.css"),
     ("card-deck.css", "card-deck.min.css"),
+    ("mzizi-workspace.css", "mzizi-workspace.min.css"),
+    ("mzizi-page.css", "mzizi-page.min.css"),
 ];
 
 /// Browser floor: the first versions with `color-mix()`, nesting and `:is()` in the
