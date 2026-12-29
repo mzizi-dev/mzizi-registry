@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.83.0] - 2026-12-29
+
+Releases the changes merged since 4.82.0 as the next minor (nyuchi/.github#80). The React shell takes an app's own link component, and five older faults are fixed. The Mzizi Roots crates move to 0.27.0.
+
 ### Added — the React shell takes the app's own link component, and the sidebar shows a locked place (2026-12-29, #PRNUM)
 
 Refs #903.
