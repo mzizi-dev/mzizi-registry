@@ -145,6 +145,8 @@ a[data-slot="task-text"] {
   align-items: center;
   gap: var(--space-control-gap);
   min-width: 0;
+  /* Its first row is centred on the title's first line, as the box to tick is. */
+  [data-look="card"] > & { min-height: 2.8125rem; margin-block-start: -0.5625rem; }
 }
 [data-slot="task-progress"] {
   display: flex;

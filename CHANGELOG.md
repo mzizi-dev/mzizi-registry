@@ -19,6 +19,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 - `mzizi-listing-card` read `--color-malachite-dark`, which nothing defines, and ended on a fixed hex. Both ends now come from `--color-malachite-light`, the shade that stays the same in both themes.
 
+### Fixed — the button on a task card stands on the title's line (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- On a card, `task-control` sat a little under the title while the box to tick stood on its first line. Both now centre on that line, at any button height.
+
 ## [4.77.0] - 2026-12-29
 
 Releases the changes merged since 4.76.0 as the next minor (nyuchi/.github#80). A chat is drawn from here, between people and with an assistant alike. The Mzizi Roots crates stay at 0.24.0.
