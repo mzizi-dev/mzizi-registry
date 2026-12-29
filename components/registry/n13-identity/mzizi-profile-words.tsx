@@ -104,7 +104,7 @@ export function ProfileWordsProvider({
 }) {
   const outside = React.useContext(Words)
   const all = React.useMemo(() => {
-    const given = Object.entries(words ?? {}).filter(([, word]) => word)
+    const given = Object.entries(words ?? {}).filter(([, word]) => typeof word === "string" && word)
     return { ...outside, ...Object.fromEntries(given) } as ProfileWords
   }, [outside, words])
   return <Words.Provider value={all}>{children}</Words.Provider>
@@ -115,6 +115,6 @@ export const useProfileWords = () => React.useContext(Words)
 /** Puts a name in its place in a sentence: `fillWords("Sign out {name}", { name: "Pixel" })`. */
 export function fillWords(text: string, values: Record<string, string>) {
   return text.replace(/\{(\w+)\}/g, (whole, key: string) =>
-    Object.hasOwn(values, key) ? values[key] : whole
+    Object.prototype.hasOwnProperty.call(values, key) ? values[key] : whole
   )
 }

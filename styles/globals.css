@@ -22,15 +22,15 @@
  * `data-active` is overloaded: Radix Tabs emit `data-state="active"`, while the
  * sidebar self-sets a bare `data-active={isActive}` — so it maps to either form.
  */
-@custom-variant data-open (&[data-state="open"]);
-@custom-variant data-closed (&[data-state="closed"]);
+@custom-variant data-open (&[data-state="open"], &[data-open]:not([data-open="false"]));
+@custom-variant data-closed (&[data-state="closed"], &[data-closed]:not([data-closed="false"]));
 @custom-variant data-active (&[data-state="active"], &[data-active]:not([data-active="false"]));
-@custom-variant data-inactive (&[data-state="inactive"]);
-@custom-variant data-checked (&[data-state="checked"]);
-@custom-variant data-unchecked (&[data-state="unchecked"]);
-@custom-variant data-indeterminate (&[data-state="indeterminate"]);
-@custom-variant data-horizontal (&[data-orientation="horizontal"]);
-@custom-variant data-vertical (&[data-orientation="vertical"]);
+@custom-variant data-inactive (&[data-state="inactive"], &[data-inactive]:not([data-inactive="false"]));
+@custom-variant data-checked (&[data-state="checked"], &[data-checked]:not([data-checked="false"]));
+@custom-variant data-unchecked (&[data-state="unchecked"], &[data-unchecked]:not([data-unchecked="false"]));
+@custom-variant data-indeterminate (&[data-state="indeterminate"], &[data-indeterminate]:not([data-indeterminate="false"]));
+@custom-variant data-horizontal (&[data-orientation="horizontal"], &[data-horizontal]:not([data-horizontal="false"]));
+@custom-variant data-vertical (&[data-orientation="vertical"], &[data-vertical]:not([data-vertical="false"]));
 
 @theme inline {
   --font-sans: "Noto Sans", "Noto Sans Fallback", system-ui, sans-serif;
