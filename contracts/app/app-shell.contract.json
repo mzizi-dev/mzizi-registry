@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -76,7 +76,15 @@
       "required": false,
       "default": "over",
       "values": ["over", "slide"],
-      "description": "Below 64rem: \"over\" lays the sidebar over the page, \"slide\" moves the page aside so that its edge stays in view."
+      "description": "Below 64rem: \"over\" lays the sidebar over the page, \"slide\" moves the page aside so that its edge stays in view. With \"slide\" the button at the top left opens and closes it, and a swipe to the left or a press on the page closes it too."
+    },
+    {
+      "name": "sidebarWidth",
+      "type": "\"standard\" | \"quarter\"",
+      "required": false,
+      "default": "standard",
+      "values": ["standard", "quarter"],
+      "description": "From 64rem: \"standard\" is 16.25rem, \"quarter\" a quarter of the screen, from 16.25rem to 30rem. The icon rail is the same for both."
     },
     {
       "name": "id",
@@ -91,6 +99,11 @@
       "name": "workspace",
       "expects": "WorkspaceSwitcher",
       "description": "Top of the sidebar: the product mark and the current workspace."
+    },
+    {
+      "name": "sidebar-actions",
+      "expects": "SearchField",
+      "description": "Beside the workspace, at the top of the sidebar: a small button or two, such as a SearchField with `reveal`. Hidden in the icon rail."
     },
     {
       "name": "search",
@@ -142,14 +155,17 @@
   ],
   "behaviour": [
     "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
-    "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button (outside the scrolling navigation, with safe-area clearance), Escape or a click outside (light dismiss). The nav is never rendered twice.",
+    "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by Escape, a click outside (light dismiss) or, with `drawer=\"over\"`, its bottom-left close button (outside the scrolling navigation, with safe-area clearance). The nav is never rendered twice.",
     "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
     "The footer renders only when there are `footerLinks` or a `footer` slot.",
     "With a `header` the shell draws no top bar and no collapse toggle of its own, and carries data-look=\"shell\".",
     "Choosing a link in the open drawer closes it, also where the app changes the page itself.",
-    "With `drawer=\"slide\"` the page moves aside in 200ms, and at once for someone who asked for less motion."
+    "With `drawer=\"slide\"` the page moves aside in 200ms, and at once for someone who asked for less motion.",
+    "With `drawer=\"slide\"` the drawer takes 85% of the screen and leaves at least 3.5rem of the page, which holds the menu button: it is named by `navLabel`, the browser says whether it is expanded, and there is no second close button.",
+    "With the script, a swipe to the left closes a `slide` drawer, which follows the finger. A short, slow swipe springs back.",
+    "A SearchField with `reveal` in `sidebar-actions` takes the workspace's room while it is open."
   ],
   "states": {
     "default": {
@@ -230,10 +246,11 @@
       }
     },
     "slide": {
-      "description": "The page moves aside on a phone, and the foot is there too.",
+      "description": "The page moves aside on a phone, the foot is there too, and a search button stands in the heading.",
       "props": {
         "id": "c",
-        "drawer": "slide"
+        "drawer": "slide",
+        "navLabel": "Menu"
       },
       "slots": {
         "brand": "<a href='/'>Brand</a>",
@@ -244,7 +261,19 @@
         "account": "<span>account</span>",
         "default": "<h1>Page</h1>",
         "footer": "Footer text",
-        "sidebar-footer": "<a href='/me'>Tendai</a>"
+        "sidebar-footer": "<a href='/me'>Tendai</a>",
+        "sidebar-actions": "<button type='button'>Find</button>"
+      }
+    },
+    "quarter": {
+      "description": "A quarter of the screen from 64rem.",
+      "props": {
+        "id": "c",
+        "sidebarWidth": "quarter"
+      },
+      "slots": {
+        "nav": "<nav aria-label='Sections'><a href='/a'>A</a></nav>",
+        "default": "<h1>Page</h1>"
       }
     }
   },
@@ -266,7 +295,7 @@
       "The collapse label shows the ring when its visually hidden checkbox has keyboard focus."
     ],
     "aria": [
-      "The menu and close buttons are named \"Open <navLabel>\" / \"Close <navLabel>\".",
+      "The menu and close buttons are named \"Open <navLabel>\" / \"Close <navLabel>\". With `drawer=\"slide\"` the one button is named <navLabel>.",
       "The collapse checkbox is named \"Collapse <navLabel>\" by a visually hidden span."
     ],
     "wcag": [
@@ -276,6 +305,7 @@
       "2.1.1",
       "2.4.1",
       "2.4.3",
+      "2.5.1",
       "2.5.8",
       "4.1.2"
     ]
@@ -323,11 +353,11 @@
   "noJs": {
     "script": "enhancement",
     "without": "The drawer opens and closes (Popover API), collapse works (a checkbox and :has()), every link works.",
-    "with": "The collapse choice is written to the `persist` cookie, and Escape dismisses tooltips (WCAG 1.4.13)."
+    "with": "The collapse choice is written to the `persist` cookie, Escape dismisses tooltips (WCAG 1.4.13), and a swipe to the left closes a `slide` drawer."
   },
   "responsive": [
-    "< 64rem: the sidebar is an off-canvas drawer, min(18rem, 86vw) wide, over a 30% foreground backdrop; the `brand` slot shows in the top bar.",
-    "≥ 64rem: grid of 16.25rem (3.5rem collapsed) and minmax(0, 1fr); the menu button and `brand` slot hide.",
+    "< 64rem: the sidebar is an off-canvas drawer, min(18rem, 86vw) wide, or with `drawer=\"slide\"` 85vw, at most 24rem, over a 30% foreground backdrop; the `brand` slot shows in the top bar.",
+    "≥ 64rem: grid of 16.25rem (or a quarter of the screen, or 3.5rem collapsed) and minmax(0, 1fr); the menu button and `brand` slot hide.",
     "Main padding grows 16 → 24 → 32px at sm and lg; nothing scrolls sideways at 320px."
   ],
   "contract": "contract\n  slot is \"app-shell\"\n  uses app-sidebar\n  uses app-topbar\n  uses app-footer\n  when default shows button \"Open menu\"\n  when default shows button \"Close menu\"\n  when default shows label \"Collapse menu\"\n  when bare slot is \"app-shell\"\nend",
@@ -371,7 +401,31 @@
     },
     {
       "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
-      "state": "*",
+      "state": "default",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "collapsed",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "accent",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "bare",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "header",
       "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
       "count": 1
     },
@@ -477,6 +531,43 @@
       "state": "slide",
       "select": "[data-slot=\"sidebar-foot\"]:not([data-wide]) a[href=\"/me\"]",
       "count": 1
+    },
+    {
+      "say": "No second button closes it.",
+      "state": "slide",
+      "select": "[popovertargetaction=\"hide\"]",
+      "absent": true
+    },
+    {
+      "say": "The one button is named by what it opens.",
+      "state": "slide",
+      "select": "button[popovertarget=\"c-sidebar\"][aria-label=\"Menu\"]",
+      "count": 1
+    },
+    {
+      "say": "The heading holds the app's own small buttons.",
+      "state": "slide",
+      "select": "[data-slot=\"sidebar-head\"] > [data-slot=\"sidebar-actions\"] > button",
+      "count": 1
+    },
+    {
+      "say": "No holder for them where there are none.",
+      "select": "[data-slot=\"sidebar-actions\"]",
+      "absent": true
+    },
+    {
+      "say": "The shell names its width.",
+      "state": "quarter",
+      "select": "[data-slot=\"app-shell\"][data-sidebar-width=\"quarter\"]",
+      "count": 1
+    },
+    {
+      "say": "The standard width is not named.",
+      "select": "[data-slot=\"app-shell\"]",
+      "count": 1,
+      "attr": {
+        "data-sidebar-width": false
+      }
     }
   ],
   "gaps": [

@@ -106,6 +106,47 @@ paths:
         "500":
           $ref: "#/components/responses/InternalError"
 
+  /brand/marks/{file}:
+    get:
+      summary: A brand's mark, as a picture
+      description: |
+        The mark of a brand as a PNG file, for a place that needs the address of
+        a picture, such as an email, a store page or a sign-in screen. The file
+        is `{brand}-{theme}.png`: the brand is `nyuchi`, `mukoko`, `kweli`,
+        `bundu` or `bundu-family`, and the theme is `light` (for a light
+        background) or `dark`.
+      operationId: getBrandMark
+      tags: [Brand]
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^(nyuchi|mukoko|kweli|bundu|bundu-family)-(light|dark)\\.png$"
+          example: mukoko-light.png
+      responses:
+        "200":
+          description: The picture
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CachePublic"
+            Access-Control-Allow-Origin:
+              $ref: "#/components/headers/CorsWildcard"
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: No mark with that name
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string}
+
   /ui:
     get:
       summary: Component Registry Index

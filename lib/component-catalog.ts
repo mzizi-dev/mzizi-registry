@@ -10,7 +10,7 @@ export const purposes = {
   navigation: ["app-nav", "app-side-nav", "app-tab-nav", "app-shell", "mzizi-bottom-nav", "mzizi-sidebar-nav", "mzizi-tv-nav", "discover-shell", "breadcrumb"],
   messaging: ["ai-chat", "chat-bubble", "chat-input", "chat-layout", "chat-list", "chat-page", "message-thread", "mzizi-message-bubble", "mzizi-conversation-row"],
   weather: ["mzizi-forecast-card", "mzizi-gauge-card", "arc-gauge", "time-series-chart"],
-  forms: ["app-input", "app-label", "address-input", "currency-input", "input", "label", "checkbox", "checklist", "combobox", "date-picker", "switch"],
+  forms: ["app-input", "app-label", "mzizi-icon-picker", "address-input", "currency-input", "input", "label", "checkbox", "checklist", "combobox", "date-picker", "switch"],
   charts: ["canvas-chart", "arc-gauge", "time-series-chart", "app-bar-chart", "mzizi-gauge-card"],
 }
 

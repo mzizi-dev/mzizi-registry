@@ -84,6 +84,8 @@ interface Props {
   navLabel?: string;
   /** Render with the sidebar collapsed (from the app's preference cookie). */
   collapsed?: boolean;
+  /** AppShell's `drawer`. With "slide" the button stays in view and closes the sidebar too, so it is named by `navLabel` alone. */
+  drawer?: "over" | "slide";
 }
 const {
   appName,
@@ -100,6 +102,7 @@ const {
   shellId = "app",
   navLabel = "Navigation",
   collapsed = false,
+  drawer = "over",
 } = Astro.props;
 const noun = navLabel.toLowerCase();
 const name = shortName || appName;
@@ -117,7 +120,7 @@ if (icons?.profile) group.push({ ...icons.profile, icon: "user", label: icons.pr
       {
         sidebar && (
           <Fragment>
-            <button type="button" popovertarget={`${shellId}-sidebar`} data-slot="header-menu" aria-label={`Open ${noun}`}>
+            <button type="button" popovertarget={`${shellId}-sidebar`} data-slot="header-menu" aria-label={drawer === "slide" ? navLabel : `Open ${noun}`}>
               <Icon name="panel-left" />
             </button>
             <input type="checkbox" id={`${shellId}-collapse`} data-shell-collapse data-slot="header-collapse" checked={collapsed} />

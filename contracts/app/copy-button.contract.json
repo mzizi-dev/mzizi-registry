@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/copy-button",
+  "title": "CopyButton",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "Copies the text of an element on the page, such as a client secret, and says in words what came of it.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-copy-button",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/CopyButton.astro",
+      "since": "2.10.0"
+    },
+    "tsx": {
+      "registry": "mzizi-copy-button",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["copy-button"]
+  },
+  "props": [
+    {
+      "name": "target",
+      "type": "string",
+      "required": true,
+      "description": "The id of the element whose text, or whose value, is copied."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What it copies: \"Copy client secret\"."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "required": false,
+      "default": "Copied",
+      "description": "Said once it is copied."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "required": false,
+      "default": "Selected. Copy it with your keyboard.",
+      "description": "Said when the browser refuses, after the text is selected."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Draws the picture only. The label stays its name."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It stays hidden until its script runs, because without one it could do nothing: a person selects the text by hand.",
+    "What came of the press is written beside it for five seconds, and read out.",
+    "Where the browser refuses the clipboard, it selects the text and says so.",
+    "The script is a file of the app's own origin, so a CSP of script-src 'self' holds.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it, 45px high on touch and 33px on a desktop."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "target": "secret",
+        "label": "Copy client secret"
+      }
+    },
+    "icon": {
+      "description": "The picture only, in a table's row.",
+      "props": {
+        "target": "key-1",
+        "label": "Copy key",
+        "iconOnly": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["button", "status"],
+    "keyboard": ["Tab reaches it. Enter and Space copy."],
+    "focus": ["`--ring` focus ring. Focus stays on the button."],
+    "aria": [
+      "The outcome is a polite live region (role=\"status\"), empty until there is something to say."
+    ],
+    "wcag": ["1.3.1", "2.1.1", "2.5.8", "4.1.2", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "The button is hidden, and the text can be selected and copied by hand.",
+    "with": "The button shows, copies the text and says so."
+  },
+  "responsive": ["As wide as its words."],
+  "contract": "contract\n  slot is \"mzizi-copy-button\"\n  uses copy-button-press\n  uses copy-said\n  when default shows button \"Copy client secret\"\nend",
+  "checks": [
+    {
+      "say": "It is hidden until its script runs.",
+      "state": "*",
+      "select": "[data-slot=\"mzizi-copy-button\"][hidden]",
+      "count": 1
+    },
+    {
+      "say": "It names what it copies from.",
+      "select": "[data-slot=\"mzizi-copy-button\"][data-target=\"secret\"]",
+      "count": 1
+    },
+    {
+      "say": "The place for the outcome is there from the start, and empty.",
+      "state": "*",
+      "select": "[role=\"status\"][data-slot=\"copy-said\"]",
+      "count": 1,
+      "text": ""
+    },
+    {
+      "say": "With no words it still has a name.",
+      "state": "icon",
+      "select": "button[aria-label=\"Copy key\"][title=\"Copy key\"]",
+      "count": 1
+    }
+  ]
+}

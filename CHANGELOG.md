@@ -10,6 +10,40 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.84.0] - 2026-12-29
+
+Releases the changes merged since 4.83.0 as the next minor (nyuchi/.github#80). An app's side menu opens and closes from one button, follows a swipe, and can take a quarter of a desktop. Two new parts: choosing an icon and a colour, and copying text from the page.
+
+### Added — the side menu that moves the page aside: one button, a swipe to close, a quarter of a desktop (2026-12-29, #945)
+
+Refs #913.
+
+- `app-shell` 1.5.0, `drawer="slide"`: the drawer takes 85% of a phone, at least 3.5rem of the page stays in view with the menu button on it, and that one button opens and closes it. The second close button at the foot is gone. A swipe to the left closes it and follows the finger; a short, slow swipe springs back. `drawer="over"` is unchanged.
+- `sidebarWidth="quarter"` gives the sidebar a quarter of the screen from 64rem, between 16.25rem and 30rem. The icon rail is the same.
+- The `sidebar-actions` slot (`sidebarActions` in React) puts a small button beside the workspace. `mzizi-search-field` 1.1.0 takes `reveal` for it: a round button until it is used, with no script.
+- `mzizi-header` 1.2.0 (Astro) takes `drawer`: with `"slide"` its button is named by `navLabel` alone, because it closes the menu too.
+- `mzizi-sidebar` takes `nested="fold"`: a button beside a place shows and hides its own pages, and the place that holds the page being shown starts open. `mzizi-dashboard-layout` passes it on. Without it every page is listed, as before.
+- `app-nav` exports `closeOnSwipe` for an app with its own drawer.
+
+### Added — `mzizi-icon-picker`: choosing the icon and colour of a channel or a project (2026-12-29, #945)
+
+Refs #910. Contract `app/icon-picker` 1.0.0, in Astro and React. Two sets of radio buttons post the ids of `project-icons` with their form, and the chosen icon shows in the chosen colour with no script.
+
+### Added — `mzizi-copy-button`, and a group of checkboxes in `app-form-field` (2026-12-29, #945)
+
+Refs mzizi-dev/bundu-sdk#40.
+
+- `mzizi-copy-button`, contract `app/copy-button` 1.0.0, in Astro and React: copies the text of an element that the page shows, says so in words, and selects the text where the browser refuses. It stays hidden until its script runs.
+- `app-form-field` 1.3.0: `as="checkbox-group"` with `options` and `values`. A choice in a checkbox or radio group can carry a `hint`, and `columns` sets a group in two or three columns.
+
+### Added — the API description lists `GET /v1/brand/marks/{file}` (2026-12-29, #945)
+
+Refs #903. An email or a store page needs the address of a picture. The API serves each brand's mark as a PNG file, such as `mukoko-light.png`, once it moves to this release.
+
+### Changed — the count of a view in `app-tab-nav` is read with its name (2026-12-29, #945)
+
+`app-tab-nav` 1.1.0. "Invited, 3" in place of "Invited3" in some screen readers.
+
 ### Added — `mzizi-dashboard-layout` passes on the app's own link component (2026-12-29, #942)
 
 Refs #903. It takes `linkAs` and gives it to the header, the sidebar and the phone menu, which take it since 4.83.0. An app that uses the whole layout can now change pages with no full load.
