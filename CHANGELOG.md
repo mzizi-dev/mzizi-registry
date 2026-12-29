@@ -27,6 +27,12 @@ Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--
 
 `mzizi-css --check` also prints what a stale file should hold.
 
+### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
+
+Refs mzizi-dev/mzizi-cli#3.
+
+The **Mzizi components** CI job installs `@nyuchi/mzizi-cli` at the version in `scripts/mz-pin` (0.18.0) and runs its `mz check` and `mz contract`. It built an older copy of the command from the language repository, which no longer has one. All 12 files check clean and their 37 contract clauses hold, as before. `pnpm mz:check` reads the same command: `scripts/check-mz.mjs` says how to install it.
+
 ### Changed — quieter text holds 7:1 on a tinted band in light (2026-12-29, #949)
 
 Refs mzizi-dev/mzizi-site#109.
