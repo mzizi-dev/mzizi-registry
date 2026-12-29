@@ -1304,8 +1304,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "pages"],
       "dependencies": [],
-      "description": "Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid. The control is an input, a textarea, a native select, a checkbox, a switch or a radio group.",
-      "docs": "Use it for: Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid (Mzizi Dashboard Standard).\nIncludes: \"(required)\" is written in the label, not shown by an asterisk alone., aria-describedby lists the hint and then the error., aria-invalid=\"true\" only with an error., A textarea and a select get the same id, name, required, aria-describedby and aria-invalid as an input, at the same app density., A select with `emptyOption` starts with an empty option, selected when there is no value., A file input never carries a value; its file-selector button is a muted pill. With a file field, FormLayout needs `enctype=\"multipart/form-data\"`., A checkbox or a switch (role=\"switch\", a pill track) is a native input inside its label, so the whole 36px row (48px on touch) is the hit area; it posts `value` (default \"on\") when checked., A radio group is a fieldset whose legend is the label, one native radio per option..\nAccessibility: aria-describedby to hint and error., aria-invalid with an error., role=\"switch\" announces on/off; a radio group is a fieldset named by its legend..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-form-field",
+      "description": "Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid. The control is an input, a textarea, a native select, a checkbox, a switch, a radio group or a checkbox group.",
+      "docs": "Use it for: Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid (Mzizi Dashboard Standard).\nIncludes: \"(required)\" is written in the label, not shown by an asterisk alone., aria-describedby lists the hint and then the error., aria-invalid=\"true\" only with an error., A textarea and a select get the same id, name, required, aria-describedby and aria-invalid as an input, at the same app density., A select with `emptyOption` starts with an empty option, selected when there is no value., A file input never carries a value; its file-selector button is a muted pill. With a file field, FormLayout needs `enctype=\"multipart/form-data\"`., A checkbox or a switch (role=\"switch\", a pill track) is a native input inside its label, so the whole 36px row (48px on touch) is the hit area; it posts `value` (default \"on\") when checked., A radio group is a fieldset whose legend is the label, one native radio per option., A checkbox group is a fieldset too: every ticked choice posts under the one name., A choice in a group can carry a line of its own, and a group can stand in two or three columns..\nAccessibility: aria-describedby to hint and error., aria-invalid with an error., role=\"switch\" announces on/off; a radio group is a fieldset named by its legend..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-form-field",
       "files": [
         {
           "path": "components/registry/n6-pages/app-form-field.tsx",
@@ -1329,7 +1329,9 @@
           "A select with `emptyOption` starts with an empty option, selected when there is no value.",
           "A file input never carries a value; its file-selector button is a muted pill. With a file field, FormLayout needs `enctype=\"multipart/form-data\"`.",
           "A checkbox or a switch (role=\"switch\", a pill track) is a native input inside its label, so the whole 36px row (48px on touch) is the hit area; it posts `value` (default \"on\") when checked.",
-          "A radio group is a fieldset whose legend is the label, one native radio per option."
+          "A radio group is a fieldset whose legend is the label, one native radio per option.",
+          "A checkbox group is a fieldset too: every ticked choice posts under the one name.",
+          "A choice in a group can carry a line of its own, and a group can stand in two or three columns."
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -1526,7 +1528,7 @@
       "categories": ["lib", "shell"],
       "dependencies": [],
       "description": "Typed navigation groups for the Dashboard Standard's app shell, side nav and command palette: flatten, group, search and current-page matching.",
-      "docs": "Use it for: Navigation model for the app shell.\nIncludes: Navigation model for the app shell.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-nav",
+      "docs": "Use it for: Navigation model for the app shell.\nIncludes: Navigation model for the app shell, closeOnSwipe closes a drawer with a swipe, copyFrom copies the text of an element.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/app-nav.ts",
@@ -1537,7 +1539,11 @@
       "meta": {
         "a11y": ["Non-visual helper - no direct a11y requirements"],
         "collection": "lib",
-        "features": ["Navigation model for the app shell"],
+        "features": [
+          "Navigation model for the app shell",
+          "closeOnSwipe closes a drawer with a swipe",
+          "copyFrom copies the text of an element"
+        ],
         "hasDemo": false,
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
@@ -1753,7 +1759,7 @@
       "categories": ["app", "shell"],
       "dependencies": [],
       "description": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
-      "docs": "Use it for: The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer) (Mzizi Dashboard Standard).\nIncludes: From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page., Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button (outside the scrolling navigation, with safe-area clearance), Escape or a click outside (light dismiss). The nav is never rendered twice., Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item., `collapsed` sets the checkbox from the server, so a persisted preference renders without a flash..\nAccessibility: The menu and close buttons are named \"Open <navLabel>\" / \"Close <navLabel>\"., The collapse checkbox is named \"Collapse <navLabel>\" by a visually hidden span..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-shell",
+      "docs": "Use it for: The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer) (Mzizi Dashboard Standard).\nIncludes: From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page., Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button, Escape or a click outside. The nav is never rendered twice., Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item., `collapsed` sets the checkbox from the server, so a persisted preference renders without a flash., drawer=\"slide\" moves the page aside: one button opens and closes it, and a swipe to the left closes it too., sidebarWidth=\"quarter\" gives the sidebar a quarter of the screen from 64rem., sidebar-actions puts a small button, such as a search that opens in place, beside the workspace..\nAccessibility: The menu and close buttons are named \"Open <navLabel>\" / \"Close <navLabel>\"., The collapse checkbox is named \"Collapse <navLabel>\" by a visually hidden span., With drawer=\"slide\" the one button is named <navLabel> and tells whether it is expanded..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-shell",
       "files": [
         {
           "path": "components/registry/n7-shell/app-shell.tsx",
@@ -1764,15 +1770,19 @@
       "meta": {
         "a11y": [
           "The menu and close buttons are named \"Open <navLabel>\" / \"Close <navLabel>\".",
-          "The collapse checkbox is named \"Collapse <navLabel>\" by a visually hidden span."
+          "The collapse checkbox is named \"Collapse <navLabel>\" by a visually hidden span.",
+          "With drawer=\"slide\" the one button is named <navLabel> and tells whether it is expanded."
         ],
         "collection": "app",
         "contract": "app/app-shell",
         "features": [
           "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
-          "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button (outside the scrolling navigation, with safe-area clearance), Escape or a click outside (light dismiss). The nav is never rendered twice.",
+          "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button, Escape or a click outside. The nav is never rendered twice.",
           "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
-          "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash."
+          "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
+          "drawer=\"slide\" moves the page aside: one button opens and closes it, and a swipe to the left closes it too.",
+          "sidebarWidth=\"quarter\" gives the sidebar a quarter of the screen from 64rem.",
+          "sidebar-actions puts a small button, such as a search that opens in place, beside the workspace."
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -1782,7 +1792,10 @@
         ]
       },
       "name": "app-shell",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-nav",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
       "title": "App Shell",
       "type": "registry:ui"
     },
@@ -2023,7 +2036,7 @@
       "categories": ["app", "shell"],
       "dependencies": [],
       "description": "The views of one page as links, so each view has its own address and works with no script.",
-      "docs": "Use it for: The views of one page, each with its own address.\nIncludes: Each view is a link, so the Back button and a shared address work., With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`., The bar wraps, so no view is hidden off the side., It carries no class: `styles/pattern/mzizi-shell.css` draws it..\nAccessibility: aria-current=\"page\" on the view shown..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-tab-nav",
+      "docs": "Use it for: The views of one page, each with its own address.\nIncludes: Each view is a link, so the Back button and a shared address work., With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`., The bar wraps, so no view is hidden off the side., It carries no class: `styles/pattern/mzizi-shell.css` draws it..\nAccessibility: aria-current=\"page\" on the view shown., A count is read with the view's name..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-tab-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/app-tab-nav.tsx",
@@ -2032,7 +2045,10 @@
         }
       ],
       "meta": {
-        "a11y": ["aria-current=\"page\" on the view shown."],
+        "a11y": [
+          "aria-current=\"page\" on the view shown.",
+          "A count is read with the view's name."
+        ],
         "collection": "app",
         "contract": "app/tab-nav",
         "features": [
@@ -12659,6 +12675,47 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "Copies the text of an element on the page, such as a client secret, and says in words what came of it.",
+      "docs": "Use it for: Copying a client secret, an address or a command that the page shows.\nIncludes: Hidden until its script runs, Selects the text and says so where the browser refuses the clipboard, Holds with a CSP of script-src 'self', It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: The outcome is a polite live region, With no words it still has a name.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-copy-button",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-copy-button.tsx",
+          "target": "components/ui/mzizi-copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The outcome is a polite live region",
+          "With no words it still has a name"
+        ],
+        "collection": "app",
+        "contract": "app/copy-button",
+        "features": [
+          "Hidden until its script runs",
+          "Selects the text and says so where the browser refuses the clipboard",
+          "Holds with a CSP of script-src 'self'",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Copying a client secret, an address or a command that the page shows"
+        ]
+      },
+      "name": "mzizi-copy-button",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-nav",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Copy Button",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Cover image header with overlapping avatar or logo. Used by individual and org profile pages. Branded with mineral accents and verification badge slot. Extracted from individual-profile-page and org-profile-page. The cover is a real <img> (lazy and async by default; priority loads it eagerly with fetchpriority=\"high\" for LCP; coverAlt sets its alt, empty by default), the avatar box is drawn only when an avatar is given, and role=\"banner\" is opt-in (banner), because the header usually sits inside <main>, where a second banner landmark duplicates the page's own.",
@@ -14363,6 +14420,47 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness"
       ],
       "title": "Mzizi Hero Stat",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "Choosing the picture and the colour of something a person names, such as a channel: two sets of radio buttons that post with their form.",
+      "docs": "Use it for: Making or editing a channel, a project or a group.\nIncludes: Forty pictures and five palette colours from project-icons, Posts ids, so what an app stores follows the theme, The chosen picture shows in the chosen colour with no script, It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: Two groups named by their legends, Each picture has a written name, The arrow keys move in a set, 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-icon-picker",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-icon-picker.tsx",
+          "target": "components/ui/mzizi-icon-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Two groups named by their legends",
+          "Each picture has a written name",
+          "The arrow keys move in a set",
+          "45px to press"
+        ],
+        "collection": "app",
+        "contract": "app/icon-picker",
+        "features": [
+          "Forty pictures and five palette colours from project-icons",
+          "Posts ids, so what an app stores follows the theme",
+          "The chosen picture shows in the chosen colour with no script",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Making or editing a channel, a project or a group"]
+      },
+      "name": "mzizi-icon-picker",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/project-icons",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Icon Picker",
       "type": "registry:ui"
     },
     {
@@ -17012,7 +17110,7 @@
       "categories": ["app", "pages"],
       "dependencies": [],
       "description": "The box that searches one page's list, with its picture and a label a screen reader reads.",
-      "docs": "Use it for: Searching the list on a page of tasks, projects or artifacts.\nIncludes: Every other attribute goes to the input, It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: The label names the input and is not drawn, 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-search-field",
+      "docs": "Use it for: Searching the list on a page of tasks, projects or artifacts.\nIncludes: Every other attribute goes to the input, It carries no class: styles/pattern/mzizi-workspace.css draws it, With reveal it is one round button until it is used, with no script.\nAccessibility: The label names the input and is not drawn, 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-search-field",
       "files": [
         {
           "path": "components/registry/n6-pages/mzizi-search-field.tsx",
@@ -17026,7 +17124,8 @@
         "contract": "app/search-field",
         "features": [
           "Every other attribute goes to the input",
-          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it",
+          "With reveal it is one round button until it is used, with no script"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -17363,7 +17462,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The sidebar of a product with sections: its mark and name, grouped links with icons and badges, and a foot with the theme button and an optional version. The mineral strip runs across the top unless the page draws it down its left edge.",
-      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, An item the person may not open (locked) shows a padlock and the reason in words, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: Focus-visible ring on interactive elements, A named nav landmark per section, aria-current=\"page\" on the current item, A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
+      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, An item the person may not open (locked) shows a padlock and the reason in words, The app's own link component (linkAs), such as Next.js's Link, nested=\"fold\" puts a button beside a place that shows and hides its own pages.\nAccessibility: Focus-visible ring on interactive elements, A named nav landmark per section, aria-current=\"page\" on the current item, A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason, The fold button names the place and tells whether its pages are shown.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-sidebar.tsx",
@@ -17376,7 +17475,8 @@
           "Focus-visible ring on interactive elements",
           "A named nav landmark per section",
           "aria-current=\"page\" on the current item",
-          "A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason"
+          "A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason",
+          "The fold button names the place and tells whether its pages are shown"
         ],
         "collection": "shell",
         "features": [
@@ -17385,7 +17485,8 @@
           "data-slot + data-portal DOM attributes",
           "Harness integration",
           "An item the person may not open (locked) shows a padlock and the reason in words",
-          "The app's own link component (linkAs), such as Next.js's Link"
+          "The app's own link component (linkAs), such as Next.js's Link",
+          "nested=\"fold\" puts a button beside a place that shows and hides its own pages"
         ],
         "hasDemo": true,
         "owner": "nyuchi",

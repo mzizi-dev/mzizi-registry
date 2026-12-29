@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/tab-nav",
   "title": "TabNav",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
   "summary": "The views of one page as links, so each view has its own address and works with no script.",
@@ -87,7 +87,10 @@
     "roles": ["navigation"],
     "keyboard": ["Tab reaches each view in order."],
     "focus": ["`--ring` focus ring."],
-    "aria": ["aria-current=\"page\" on the view shown."],
+    "aria": [
+      "aria-current=\"page\" on the view shown.",
+      "A view with a count is named with it: \"Invited, 3\"."
+    ],
     "wcag": ["1.4.1", "2.4.7", "2.5.8"]
   },
   "density": [],
@@ -129,6 +132,11 @@
       "state": "elsewhere",
       "select": "[aria-current]",
       "absent": true
+    },
+    {
+      "say": "The count is read with the view's name.",
+      "select": "a[aria-label=\"Invited, 3\"]",
+      "count": 1
     }
   ]
 }

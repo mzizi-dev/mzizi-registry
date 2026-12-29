@@ -39,6 +39,8 @@ interface DashboardLayoutProps {
   sidebarSections: SidebarSection[]
   /** "over" slides the sidebar over the page at every size, for a page that needs its full width. */
   sidebar?: "beside" | "over"
+  /** "fold" shows a place's own pages when its button is pressed, in place of always. */
+  nested?: "open" | "fold"
   navItems?: NavItem[]
   /** The header's icon group: search, the product's own action, profile. */
   icons?: HeaderIcons
@@ -58,6 +60,7 @@ export function DashboardLayout({
   logo,
   sidebarSections,
   sidebar = "beside",
+  nested,
   navItems,
   icons,
   headerActions,
@@ -90,6 +93,7 @@ export function DashboardLayout({
           version={version}
           mineralStrip={false}
           collapsible="icon"
+          nested={nested}
           linkAs={linkAs}
         />
         <SidebarInset>

@@ -31,7 +31,7 @@ const current = currentProp ?? currentView(Astro.url, tabs.map((t) => t.href));
 <nav aria-label={label} data-slot="tab-nav" data-look="shell">
   {
     tabs.map((t) => (
-      <a href={t.href} aria-current={t.href === current ? "page" : undefined} data-slot="tab-nav-item">
+      <a href={t.href} aria-label={t.count === undefined ? undefined : `${t.label}, ${t.count}`} aria-current={t.href === current ? "page" : undefined} data-slot="tab-nav-item">
         {t.label}
         {t.count !== undefined && <span data-slot="tab-nav-count">{t.count}</span>}
       </a>

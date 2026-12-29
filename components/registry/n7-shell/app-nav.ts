@@ -245,3 +245,92 @@ export function searchNav(groups: NavGroup[], query: string) {
       ),
   );
 }
+
+/**
+ * Closes a drawer that stands beside the page (AppShell's `drawer="slide"`)
+ * with a swipe to the left, on the drawer or on the page's edge. Both follow
+ * the finger; a short or slow swipe springs back. The menu button, Escape and
+ * a press on the page still close it, so nothing depends on the gesture (WCAG
+ * 2.5.1). Returns what stops it.
+ */
+export function closeOnSwipe(shell: HTMLElement, side: HTMLElement): () => void {
+  let from: { id: number; x: number; y: number; at: number } | null = null;
+  let dragging = false;
+  const rest = () => {
+    from = null;
+    dragging = false;
+    shell.removeAttribute("data-dragging");
+    shell.style.removeProperty("--app-drag");
+  };
+  const down = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" || !e.isPrimary || !side.matches(":popover-open")) return;
+    from = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
+  };
+  const move = (e: PointerEvent) => {
+    if (!from || e.pointerId !== from.id) return;
+    const x = e.clientX - from.x;
+    const y = e.clientY - from.y;
+    if (!dragging) {
+      if (Math.abs(x) < 9 && Math.abs(y) < 9) return;
+      // Up and down is a scroll, and to the right leads nowhere.
+      if (x > 0 || Math.abs(y) > Math.abs(x)) {
+        from = null;
+        return;
+      }
+      dragging = true;
+      shell.setAttribute("data-dragging", "");
+    }
+    shell.style.setProperty("--app-drag", `${Math.min(0, x)}px`);
+  };
+  const up = (e: PointerEvent) => {
+    if (!from || e.pointerId !== from.id) return;
+    const x = e.clientX - from.x;
+    const quick = e.timeStamp - from.at < 300 && x < -30;
+    const close = dragging && (quick || x < side.offsetWidth / -3);
+    if (dragging) {
+      // The press that ends a swipe does not also follow the link under it.
+      const stop = (click: MouseEvent) => {
+        click.preventDefault();
+        click.stopPropagation();
+      };
+      shell.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => shell.removeEventListener("click", stop, { capture: true }), 0);
+    }
+    rest();
+    if (close && side.matches(":popover-open")) side.hidePopover();
+  };
+  shell.addEventListener("pointerdown", down);
+  shell.addEventListener("pointermove", move);
+  shell.addEventListener("pointerup", up);
+  shell.addEventListener("pointercancel", rest);
+  return () => {
+    shell.removeEventListener("pointerdown", down);
+    shell.removeEventListener("pointermove", move);
+    shell.removeEventListener("pointerup", up);
+    shell.removeEventListener("pointercancel", rest);
+    rest();
+  };
+}
+
+/**
+ * Copies the text (or the value) of the element with this id. Where the
+ * browser refuses the clipboard, it selects the text for the person to copy.
+ * True when it was copied.
+ */
+export async function copyFrom(id: string): Promise<boolean> {
+  const from = document.getElementById(id);
+  if (!from) return false;
+  const field = from instanceof HTMLInputElement || from instanceof HTMLTextAreaElement ? from : null;
+  try {
+    await navigator.clipboard.writeText(field ? field.value : (from.textContent ?? "").trim());
+    return true;
+  } catch {
+    if (field) {
+      field.focus();
+      field.select();
+    } else {
+      window.getSelection()?.selectAllChildren(from);
+    }
+    return false;
+  }
+}

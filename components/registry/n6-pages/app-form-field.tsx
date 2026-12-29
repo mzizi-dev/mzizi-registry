@@ -25,6 +25,11 @@ import {
  * the label). Each is a native input inside its own label, so the whole row is
  * the hit area (36px, 48px on touch), and each posts with its form, no script.
  *
+ * From 1.3 a set of checkboxes too (`as="checkbox-group"` with `options` and
+ * `values`): every ticked choice posts under the one `name`. No browser can
+ * insist on one of a set, so with `required` the server checks it. A choice in
+ * either group can carry a `hint`, and `columns` sets them side by side.
+ *
  * The React build of contract `app/form-field`, beside `app-form-field.astro`
  * (same markup and classes; the label and controls use the shared
  * `@/lib/ui-variants` recipes). A server component: the controls are
@@ -33,6 +38,8 @@ import {
 interface FieldOption {
   value: string;
   label: string;
+  /** A line under the choice, in a radio or checkbox group. */
+  hint?: string;
 }
 
 interface FormFieldProps {
@@ -41,8 +48,12 @@ interface FormFieldProps {
   value?: string | null;
   type?:
     "text" | "email" | "tel" | "url" | "search" | "number" | "date" | "file";
-  as?: "input" | "textarea" | "select" | "checkbox" | "switch" | "radio-group";
+  as?: "input" | "textarea" | "select" | "checkbox" | "switch" | "radio-group" | "checkbox-group";
   options?: FieldOption[];
+  /** The choices ticked, in a checkbox group. */
+  values?: readonly string[];
+  /** How many columns a group's choices take where there is room. */
+  columns?: 1 | 2 | 3;
   checked?: boolean;
   emptyOption?: string;
   rows?: number;
@@ -68,6 +79,8 @@ function FormField({
   type = "text",
   as = "input",
   options = [],
+  values = [],
+  columns = 1,
   checked = false,
   emptyOption,
   rows = 5,
@@ -93,6 +106,8 @@ function FormField({
   const invalid = error ? "true" : undefined;
   const file = type === "file";
   const toggle = as === "checkbox" || as === "switch";
+  const group = as === "radio-group" || as === "checkbox-group";
+  const many = as === "checkbox-group";
   const requiredMark = required && (
     <span className="text-muted-foreground"> (required)</span>
   );
@@ -122,9 +137,9 @@ function FormField({
             {requiredMark}
           </span>
         </label>
-      ) : as === "radio-group" ? (
+      ) : group ? (
         <fieldset
-          data-slot="radio-group"
+          data-slot={as}
           id={id}
           className="grid content-start"
           aria-describedby={describedBy}
@@ -133,23 +148,39 @@ function FormField({
             {label}
             {requiredMark}
           </legend>
-          {options.map((o) => (
-            <label key={o.value} className={appChoiceRowClasses}>
-              <input
-                data-slot="radio"
-                className={appCheckClasses}
-                type="radio"
-                id={`${id}-${o.value}`}
-                name={name}
-                value={o.value}
-                defaultChecked={o.value === value}
-                required={required}
-                disabled={readonly}
-                aria-invalid={invalid}
-              />
-              <span>{o.label}</span>
-            </label>
-          ))}
+          <div
+            className={cn(
+              "grid content-start",
+              columns > 1 && "gap-x-6 @lg:grid-cols-2",
+              columns === 3 && "@3xl:grid-cols-3",
+            )}
+            data-slot="choices"
+          >
+            {options.map((o) => (
+              <label key={o.value} className={cn(appChoiceRowClasses, o.hint && "items-start py-2")}>
+                <input
+                  data-slot={many ? "checkbox" : "radio"}
+                  className={cn(appCheckClasses, o.hint && "mt-0.5")}
+                  type={many ? "checkbox" : "radio"}
+                  id={`${id}-${o.value}`}
+                  name={name}
+                  value={o.value}
+                  defaultChecked={many ? values.includes(o.value) : o.value === value}
+                  required={required && !many}
+                  disabled={readonly}
+                  aria-invalid={invalid}
+                />
+                <span>
+                  {o.label}
+                  {o.hint && (
+                    <span className="block text-body-sm text-muted-foreground">
+                      {o.hint}
+                    </span>
+                  )}
+                </span>
+              </label>
+            ))}
+          </div>
         </fieldset>
       ) : (
         <label data-slot="label" htmlFor={id} className={cn(labelClasses)}>
@@ -157,7 +188,7 @@ function FormField({
           {requiredMark}
         </label>
       )}
-      {toggle || as === "radio-group" ? null : as === "textarea" ? (
+      {toggle || group ? null : as === "textarea" ? (
         <textarea
           data-slot="textarea"
           className={cn(appTextareaClasses, readonly && "bg-muted")}

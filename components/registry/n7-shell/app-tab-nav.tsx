@@ -39,6 +39,7 @@ function TabNav({ tabs, label, current: currentProp, requestUrl }: TabNavProps) 
         <a
           key={t.href}
           href={t.href}
+          aria-label={t.count === undefined ? undefined : `${t.label}, ${t.count}`}
           aria-current={t.href === current ? "page" : undefined}
           data-slot="tab-nav-item"
         >

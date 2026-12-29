@@ -3,6 +3,7 @@
  * SearchField — the box that searches one page's list, with its picture. The
  * label is read by a screen reader and is not drawn; every other attribute goes
  * to the input, so `id`, `name`, `value`, `placeholder` and `data-*` all work.
+ * With `reveal` it is one round button until it is used, with no script.
  *
  * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
  * which an app loads once.
@@ -12,13 +13,15 @@ import Icon from "./site-icon.astro";
 interface Props {
   /** What it searches, such as "Search tasks". Not drawn. */
   label: string;
+  /** Draws only its picture until it is pressed or reached with Tab, for a place with little room such as the heading of a sidebar. It stays open while something is written in it. */
+  reveal?: boolean;
   [attribute: string]: unknown;
 }
-const { label, ...input } = Astro.props;
+const { label, reveal = false, ...input } = Astro.props;
 ---
 
-<label data-slot="search-field">
+<label data-slot="search-field" data-reveal={reveal ? "" : undefined} title={reveal ? label : undefined}>
   <Icon name="search" />
   <span data-slot="search-field-label">{label}</span>
-  <input autocomplete="off" {...input} type="search" data-slot="search-field-input" />
+  <input autocomplete="off" placeholder={reveal ? label : undefined} {...input} type="search" data-slot="search-field-input" />
 </label>

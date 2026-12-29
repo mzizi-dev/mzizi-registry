@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/search-field",
   "title": "SearchField",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "The box that searches one page's list, with its picture and a label a screen reader reads.",
@@ -26,11 +26,19 @@
       "type": "string",
       "required": true,
       "description": "What it searches, such as \"Search tasks\". Not drawn."
+    },
+    {
+      "name": "reveal",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Draws only its picture until it is pressed or reached with Tab, for a place with little room such as the heading of a sidebar."
     }
   ],
   "slots": [],
   "behaviour": [
     "Every other attribute goes to the input, so `id`, `name`, `value` and `placeholder` work.",
+    "With `reveal` it is a round button until it is used, with no script. It stays open while something is written in it, and `label` is its placeholder unless another is given.",
     "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
   ],
   "states": {
@@ -41,11 +49,19 @@
         "name": "q",
         "placeholder": "Search tasks"
       }
+    },
+    "reveal": {
+      "description": "In a sidebar's heading.",
+      "props": {
+        "label": "Search chats",
+        "name": "q",
+        "reveal": true
+      }
     }
   },
   "accessibility": {
     "roles": ["searchbox"],
-    "keyboard": ["Tab reaches the input."],
+    "keyboard": ["Tab reaches the input, and opens it where it is a button."],
     "focus": ["`--ring` focus ring."],
     "aria": ["The label names the input. The picture is decorative."],
     "wcag": ["1.3.1", "2.5.8", "4.1.2"]
@@ -81,6 +97,27 @@
       "select": "[data-slot=\"search-field-label\"]",
       "count": 1,
       "text": "Search tasks"
+    },
+    {
+      "say": "It says that it opens when it is used.",
+      "state": "reveal",
+      "select": "[data-slot=\"search-field\"][data-reveal][title=\"Search chats\"]",
+      "count": 1
+    },
+    {
+      "say": "The input is there, with words to search by.",
+      "state": "reveal",
+      "select": "input[type=\"search\"][placeholder=\"Search chats\"]",
+      "count": 1
+    },
+    {
+      "say": "Without it nothing changes.",
+      "select": "[data-slot=\"search-field\"]",
+      "count": 1,
+      "attr": {
+        "data-reveal": false,
+        "title": false
+      }
     }
   ]
 }

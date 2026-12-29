@@ -17,7 +17,9 @@
  *
  * Below 64rem the sidebar is an off-canvas drawer (a Popover API popover
  * opened by the top bar's menu button, no script). The close control stays
- * at the bottom-left, outside the independently scrolling nav. Collapse is a real
+ * at the bottom-left, outside the independently scrolling nav; with
+ * `drawer="slide"` the menu button itself stays in view and closes it, and so
+ * does a swipe to the left. Collapse is a real
  * checkbox; `collapsed` sets it from the server. Hydrated, the shell writes
  * the collapse choice to the `persist` cookie and lets Escape hide a
  * tooltip (WCAG 1.4.13), as the Astro build's script does; the
@@ -28,6 +30,7 @@
 import { useEffect, useRef, type ReactNode } from "react"
 
 import { Icon } from "@/components/ui/site-icon"
+import { closeOnSwipe } from "@/lib/app-nav"
 
 interface FooterLink {
   label: string
@@ -50,14 +53,19 @@ interface AppShellProps {
   accent?: Accent
   /**
    * On a phone: "over" lays the sidebar over the page, "slide" moves the page
-   * aside, so that its edge stays in view.
+   * aside, so that its edge stays in view. The same button then opens and
+   * closes it, and a swipe to the left or a press on the page closes it too.
    */
   drawer?: "over" | "slide"
+  /** From 64rem: "standard" is 16.25rem, "quarter" a quarter of the screen. */
+  sidebarWidth?: "standard" | "quarter"
   /** Prefix for the shell's ids; unique per page. */
   id?: string
   /** The page. */
   children?: ReactNode
   workspace?: ReactNode
+  /** Beside the workspace: a small button or two, such as a SearchField with `reveal`. */
+  sidebarActions?: ReactNode
   search?: ReactNode
   nav?: ReactNode
   sidebarFooter?: ReactNode
@@ -116,6 +124,17 @@ ${ACCENTS.map(
   background: color-mix(in oklab, var(--foreground) 30%, transparent);
 }
 
+/* A search box opened in the heading takes the workspace's room. */
+[data-slot="sidebar-head"]:has([data-reveal]:focus-within, [data-reveal] input:not(:placeholder-shown)) {
+  & > :first-child {
+    display: none;
+  }
+  & > [data-slot="sidebar-actions"],
+  & [data-reveal] {
+    flex: 1;
+    min-width: 0;
+  }
+}
 [data-slot="sidebar-mobile-foot"] {
   display: flex;
   justify-content: flex-start;
@@ -127,11 +146,20 @@ ${ACCENTS.map(
    and its edge stays in view beside the drawer. */
 @media (max-width: 63.99rem) {
   [data-slot="app-shell"][data-drawer="slide"] {
-    --app-drawer-w: min(20rem, 85vw);
+    /* The page's edge keeps room for the one button that opens and closes it. */
+    --app-drawer-w: min(85vw, 100vw - 3.5rem, 24rem);
     overflow-x: clip;
   }
   [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
     width: var(--app-drawer-w);
+  }
+  /* On the list too, which scrolls by itself: up and down is the browser's, across is the swipe. */
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"],
+  [data-slot="app-shell"][data-drawer="slide"] [data-slot="sidebar-body"] {
+    touch-action: pan-y;
+  }
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+    translate: var(--app-drag, 0px) 0;
   }
   /* An offset, not a transform: a bar the app pins to the screen stays pinned. */
   [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
@@ -139,7 +167,8 @@ ${ACCENTS.map(
     left: 0;
   }
   [data-slot="app-shell"][data-drawer="slide"]:has(> [data-slot="app-sidebar"]:popover-open) > [data-slot="app-main"] {
-    left: var(--app-drawer-w);
+    left: calc(var(--app-drawer-w) + var(--app-drag, 0px));
+    touch-action: pan-y;
   }
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
@@ -152,8 +181,9 @@ ${ACCENTS.map(
         display 200ms allow-discrete,
         overlay 200ms allow-discrete;
     }
-    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
-      translate: 0 0;
+    /* It follows the finger, so nothing is eased while one is down. */
+    [data-slot="app-shell"][data-drawer="slide"][data-dragging] > :is([data-slot="app-sidebar"], [data-slot="app-main"]) {
+      transition: none;
     }
     @starting-style {
       [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
@@ -182,12 +212,16 @@ ${ACCENTS.map(
   [data-slot="app-sidebar"]::backdrop {
     display: none;
   }
+  [data-slot="app-shell"][data-sidebar-width="quarter"] {
+    --app-sidebar-w: clamp(16.25rem, 25vw, 30rem);
+  }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) {
     --app-sidebar-w: 3.5rem;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
       [data-slot="sidebar-foot"] [data-nav-text],
       [data-slot="nav-group-label"],
+      [data-slot="sidebar-actions"],
       [data-slot="nav-branch"],
       [data-ws-name],
       [data-qs-kbd],
@@ -242,9 +276,11 @@ function AppShell({
   footerLinks = [],
   accent,
   drawer = "over",
+  sidebarWidth = "standard",
   id = "app",
   children,
   workspace,
+  sidebarActions,
   search,
   nav,
   sidebarFooter,
@@ -260,6 +296,8 @@ function AppShell({
   const collapseId = `${id}-collapse`
   const noun = navLabel.toLowerCase()
   const hasHeader = has(header)
+  // With "slide" the page's edge keeps the button, so one control opens and closes the drawer.
+  const slide = drawer === "slide"
   const hasSidebarFooter = has(sidebarFooter)
   const hasFooter = footerLinks.length > 0 || has(footer)
 
@@ -284,26 +322,33 @@ function AppShell({
     const reset = () => shell.removeAttribute("data-tips-hidden")
     toggle?.addEventListener("change", onChange)
     side?.addEventListener("click", onChoose)
+    const stopSwipe = side && slide ? closeOnSwipe(shell, side) : undefined
     document.addEventListener("keydown", onKey)
     document.addEventListener("pointerover", reset)
     document.addEventListener("focusin", reset)
     return () => {
       toggle?.removeEventListener("change", onChange)
       side?.removeEventListener("click", onChoose)
+      stopSwipe?.()
       document.removeEventListener("keydown", onKey)
       document.removeEventListener("pointerover", reset)
       document.removeEventListener("focusin", reset)
     }
-  }, [persist])
+  }, [persist, slide])
 
   return (
-    <div ref={ref} data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={drawer === "slide" ? "slide" : undefined} data-look={hasHeader ? "shell" : undefined}>
+    <div ref={ref} data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={slide ? "slide" : undefined} data-sidebar-width={sidebarWidth === "quarter" ? "quarter" : undefined} data-look={hasHeader ? "shell" : undefined}>
       <style href="mzizi-app-shell" precedence="default">
         {CSS}
       </style>
       <aside id={drawerId} popover="" aria-label={sidebarLabel} data-slot="app-sidebar">
         <div className="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
           <div className="min-w-0 flex-1">{workspace}</div>
+          {has(sidebarActions) && (
+            <div className="flex shrink-0 items-center gap-control-between" data-slot="sidebar-actions">
+              {sidebarActions}
+            </div>
+          )}
         </div>
         {has(search) && (
           <div className="px-2 pt-1 pb-2" data-slot="sidebar-search">
@@ -334,17 +379,19 @@ function AppShell({
             </div>
           </div>
         )}
-        <div data-slot="sidebar-mobile-foot">
-          <button
-            type="button"
-            popoverTarget={drawerId}
-            popoverTargetAction="hide"
-            className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`Close ${noun}`}
-          >
-            <Icon name="close" className="h-5 w-5" />
-          </button>
-        </div>
+        {!slide && (
+          <div data-slot="sidebar-mobile-foot">
+            <button
+              type="button"
+              popoverTarget={drawerId}
+              popoverTargetAction="hide"
+              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={`Close ${noun}`}
+            >
+              <Icon name="close" className="h-5 w-5" />
+            </button>
+          </div>
+        )}
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
@@ -360,7 +407,7 @@ function AppShell({
               popoverTarget={drawerId}
               className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
               data-slot="topbar-menu"
-              aria-label={`Open ${noun}`}
+              aria-label={slide ? navLabel : `Open ${noun}`}
             >
               <Icon name="menu" className="h-5 w-5" />
             </button>
