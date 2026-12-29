@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — cards, buttons, menus and fields stand apart from what is under them (2026-12-29, #PRNUM)
+### Changed — cards, buttons, menus and fields stand apart from what is under them (2026-12-29, #944)
 
 Closes #943. In dark, a card was 1.04:1 from the page, and an outline button, an app field and `@bundu/ui`'s popover had the card's own colour. The ladder (`base`, `surface`, `container`, `overlay`, `raised`) keeps its values. The roles now take steps a person can tell apart, 1.1:1 or more:
 
