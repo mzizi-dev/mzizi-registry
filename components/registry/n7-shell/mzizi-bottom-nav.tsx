@@ -126,7 +126,7 @@ const ASIDE =
   "w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
 /** The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the foot of the screen. */
 const STRIP =
-  "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t before:border-border before:bg-background before:content-['']"
+  "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] before:left-[calc(50%-var(--strip-room,0px)/2)] before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t before:border-border before:bg-background before:content-['']"
 const VARIANT = {
   docked:
     "h-20 items-center border-t bg-card/90 px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
@@ -136,12 +136,12 @@ const VARIANT = {
 const OVER = {
   docked: "fixed inset-x-0 bottom-0",
   floating:
-    "fixed inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.5rem,8px)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
+    "fixed right-[min(var(--space-page-x,1.3125rem),21px)] left-[calc(min(var(--space-page-x,1.3125rem),21px)+var(--strip-room,0px))] max-[359.98px]:right-[min(0.5rem,8px)] max-[359.98px]:left-[calc(min(0.5rem,8px)+var(--strip-room,0px))] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto",
 }
 const IN_FLOW = {
   docked: "relative w-full shrink-0",
   floating:
-    "relative mx-auto mt-[9px] mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)] w-[calc(100%-2.25rem)] shrink-0",
+    "relative mx-auto mt-[9px] mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)] w-[calc(100%-2*min(var(--space-page-x,1.3125rem),21px))] shrink-0",
 }
 
 export function MziziBottomNav({

@@ -83,7 +83,7 @@ interface DataTableProps {
 
 const itemClasses = (destructive?: boolean) =>
   cn(
-    "flex min-h-control-sm w-full items-center rounded-sm px-3.5 text-start text-body-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min",
+    "flex min-h-control-sm w-full items-center rounded-sm px-3.5 text-start text-body-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min",
     destructive && "text-destructive",
   );
 

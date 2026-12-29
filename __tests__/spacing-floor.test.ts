@@ -54,7 +54,7 @@ describe("BUNDU_FLOOR.spacing: the one definition", () => {
   it("holds the owner's numbers, all on the 7px unit", () => {
     expect(spacing).toEqual({
       layers: {
-        pageX: { px: 17 },
+        pageX: { px: 21 },
         pageXWide: { px: 28, dense: 21 },
         section: { px: 49, dense: 28 },
         containerPadding: { px: 28, dense: 21 },

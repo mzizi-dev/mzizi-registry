@@ -181,7 +181,7 @@
  * Surfaces are SWAPPED and AAA-optimised:
  *   - background is the AMBIENT page base (warm grey, slightly tinted)
  *   - card is the CONTENT surface (pure white)
- *   - muted is the WARM CREAM fill (used to be the background)
+ *   - muted is the INSET fill, a step down from the white card
  *   - overlay is the MODAL / SHEET surface (white, same as card in light mode)
  *   - scrim is the modal backdrop
  * muted-foreground darkened for AAA contrast. Border/input alpha tightened
@@ -222,13 +222,13 @@
   --foreground: #141413;
   --card: #ffffff;
   --card-foreground: #141413;
-  --popover: #ffffff;
+  --popover: var(--surface);
   --popover-foreground: #141413;
   --primary: #141413;
   --primary-foreground: #ffffff;
-  --secondary: #faf9f5;
+  --secondary: var(--container);
   --secondary-foreground: #141413;
-  --muted: #faf9f5;
+  --muted: var(--surface);
   --muted-foreground: #494840;
   --accent: #faf9f5;
   --accent-foreground: #141413;
@@ -378,11 +378,13 @@
   --foreground: #f5f5f4;
   --card: #100f0e;
   --card-foreground: #f5f5f4;
-  --popover: #100f0e;
+  --popover: var(
+    --raised
+  ); /* a menu opens over a card, so it stands a step above it (#943) */
   --popover-foreground: #f5f5f4;
   --primary: #f5f5f4;
   --primary-foreground: #1b1a17;
-  --secondary: #050504;
+  --secondary: var(--raised);
   --secondary-foreground: #f5f5f4;
   --muted: #050504;
   --muted-foreground: #b2afa8;

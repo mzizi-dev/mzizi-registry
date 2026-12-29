@@ -83,7 +83,7 @@ describe("mzizi-tokens-globals.css containers", () => {
     expect(out).toMatch(/--container-wide: 80\.0625rem;/)
     expect(out).toMatch(/--container-narrow: 42rem;/)
     expect(out).toMatch(/--container-prose: 48\.125rem;/)
-    expect(out).toMatch(/--space-page-x: 1\.0625rem;/)
+    expect(out).toMatch(/--space-page-x: 1\.3125rem;/)
     expect(out).toMatch(/--space-page-x-wide: 1\.75rem;/)
     expect(out).toMatch(/--space-page-x-lg: 2\.1875rem;/)
     expect(out).toMatch(/--space-page-x-xl: 2\.625rem;/)

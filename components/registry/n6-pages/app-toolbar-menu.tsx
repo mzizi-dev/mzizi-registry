@@ -48,7 +48,7 @@ function ToolbarMenu({ label, choices, icon }: ToolbarMenuProps) {
             <a
               href={String(c.href)}
               aria-current={c.current ? "true" : undefined}
-              className="flex min-h-control-sm items-center justify-between gap-3 rounded-sm px-3.5 text-body-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:font-medium pointer-coarse:min-h-touch-min"
+              className="flex min-h-control-sm items-center justify-between gap-3 rounded-sm px-3.5 text-body-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:font-medium pointer-coarse:min-h-touch-min"
             >
               {c.label}
               {c.current && <Icon name="check" className="h-4 w-4 shrink-0" />}

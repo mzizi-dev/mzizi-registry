@@ -85,7 +85,7 @@ export const alertVariants = cva(
 );
 
 export const inputClasses =
-  "flex h-field w-full rounded-full border border-border bg-background px-4 text-body text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed";
+  "flex h-field w-full rounded-full border border-border-control bg-input px-4 text-body text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed";
 
 export const labelClasses = "text-body-sm font-medium text-foreground";
 
@@ -107,14 +107,16 @@ export const appButtonVariants = cva(
         primary:
           "bg-[var(--app-accent,var(--primary))] text-[var(--app-accent-foreground,var(--primary-foreground))] hover:opacity-90",
         secondary: "bg-foreground text-background hover:opacity-90",
-        outline: "border-border bg-card text-foreground hover:bg-muted",
+        /* Its own fill and a 3:1 edge, so it reads as a button on a card and on the page (#943). */
+        outline:
+          "border-border-control bg-secondary text-foreground hover:bg-foreground/20",
         ghost: "text-foreground hover:bg-muted",
         /** The one irreversible action on a page (e.g. "Delete my account"). */
         destructive:
           "bg-destructive text-destructive-foreground hover:opacity-90",
         /** A secondary destructive action in a list or panel (revoke, remove). */
         "destructive-outline":
-          "border-destructive bg-card text-destructive hover:bg-destructive hover:text-destructive-foreground",
+          "border-destructive bg-secondary text-destructive hover:bg-destructive hover:text-destructive-foreground",
       },
       size: {
         sm: "h-control-sm px-4 text-body-sm",
@@ -134,7 +136,7 @@ export const appButtonVariants = cva(
 
 /** A dense app input or select: 36px, 48px on touch. */
 export const appInputClasses =
-  "flex h-9 w-full min-w-0 rounded-full border border-border bg-card px-3.5 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:h-12 pointer-coarse:text-body";
+  "flex h-9 w-full min-w-0 rounded-full border border-border-control bg-input px-3.5 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:h-12 pointer-coarse:text-body";
 
 /**
  * Badge, to the Mzizi registry's `badge` contract (`badge.tsx` / `badge.rs`
@@ -183,7 +185,7 @@ export function badgeClasses(
  * never a 36px strip.
  */
 export const appTextareaClasses =
-  "flex min-h-20 w-full min-w-0 rounded-xl border border-border bg-card px-3.5 py-2 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:min-h-24 pointer-coarse:text-body";
+  "flex min-h-20 w-full min-w-0 rounded-xl border border-border-control bg-input px-3.5 py-2 text-body-sm text-foreground transition-colors placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed pointer-coarse:min-h-24 pointer-coarse:text-body";
 
 /**
  * Added to `appInputClasses` for a file input: its height follows the
@@ -262,7 +264,7 @@ export const buttonRecipe = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
-          "border-border bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-border-control bg-secondary text-foreground hover:bg-foreground/20 aria-expanded:bg-foreground/20",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

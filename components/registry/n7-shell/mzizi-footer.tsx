@@ -357,7 +357,7 @@ export function MziziFooter({
       data-portal="https://mzizi.dev/components/mzizi-footer"
       className={cn("mt-auto border-t border-border bg-background", className)}
     >
-      <div className="mx-auto w-full max-w-7xl px-[17px] py-[42px] sm:px-[24px] md:px-[33px]">
+      <div className="mx-auto w-full max-w-7xl px-[min(var(--space-page-x,1.3125rem),21px)] py-[42px] sm:px-[24px] md:px-[33px]">
         <nav aria-label={labels.apps} data-slot="mzizi-footer-apps">
           <h2 className={HEADING}>{labels.apps}</h2>
           <ul className="mt-[14px] grid grid-cols-2 gap-[9px] sm:grid-cols-3 xl:grid-cols-6">

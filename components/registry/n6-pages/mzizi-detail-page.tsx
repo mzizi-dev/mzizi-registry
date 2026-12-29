@@ -75,7 +75,7 @@ export function MziziDetailPage({
         }}
       >
         {/* Floating action buttons */}
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 pt-[env(safe-area-inset-top,16px)]">
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 px-[min(var(--space-page-x,1.3125rem),21px)] sm:px-4 pt-[env(safe-area-inset-top,16px)]">
           {onBack && (
             <button
               onClick={onBack}
@@ -115,13 +115,13 @@ export function MziziDetailPage({
 
       {/* Content body — overlaps hero slightly */}
       <div className="relative -mt-6 rounded-t-[var(--radius-xl,17px)] bg-background">
-        <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">{children}</div>
+        <div className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">{children}</div>
       </div>
 
       {/* Related items */}
       {relatedItems && (
         <div className="mt-6 border-t border-border">
-          <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+          <div className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">
             {relatedTitle && (
               <h3 className="mb-4 text-sm font-semibold text-foreground">{relatedTitle}</h3>
             )}
@@ -132,7 +132,7 @@ export function MziziDetailPage({
 
       {/* Sticky bottom CTA */}
       {ctaAction && ctaLabel && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 px-4 py-3 pb-[env(safe-area-inset-bottom,12px)] backdrop-blur-xl">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 pr-[min(var(--space-page-x,1.3125rem),21px)] pl-[calc(min(var(--space-page-x,1.3125rem),21px)+var(--strip-room,0px))] py-3 sm:px-4 pb-[env(safe-area-inset-bottom,12px)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-2xl gap-2">
             <button
               onClick={ctaAction}

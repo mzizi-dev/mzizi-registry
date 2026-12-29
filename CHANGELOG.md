@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — **Breaking**: no part guesses a currency, a payment provider or a token (2026-12-29, #PR)
+### Changed — **Breaking**: no part guesses a currency, a payment provider or a token (2026-12-29, #950)
 
 Refs #569. Thirty-four older React parts fell back to US dollars, a platform token or a list of mobile money services when an app passed none, so a forgotten setting showed the wrong money. Now the app always says. An app that copied a part keeps its copy as it is until it installs the part again.
 
@@ -23,9 +23,39 @@ Refs #569. Thirty-four older React parts fell back to US dollars, a platform tok
 - `gas-estimator`: `estimatedNhc` is `estimatedFee`, `isMitHolder` is `isStaticPrice`, and `feeUnit` is required.
 - `mzizi-wallet-gate`: `requiredToken` is `{ label, description, color }` in the app's words, and `networks` names where to switch to.
 
-### Fixed — two prices always read as US dollars (2026-12-29, #PR)
+### Fixed — two prices always read as US dollars (2026-12-29, #950)
 
 Refs #569. `mzizi-ticket-card` and the token values in `wallet-page` wrote `$` whatever the currency was. They now format in the currency they are given. `mzizi-ticket-card` also takes `locale`.
+
+## [4.85.0] - 2026-12-29
+
+Releases the changes merged since 4.84.0 as the next minor (nyuchi/.github#80), with the Rust crates 0.28.0. In dark, each layer has its own step, so cards, buttons and menus stand apart. On a phone the page's edge is 21px clear on both sides, and the coloured strip takes its own room beside it.
+
+### Changed — cards, buttons, menus and fields stand apart from what is under them (2026-12-29, #944)
+
+Closes #943. In dark, a card was 1.04:1 from the page, and an outline button, an app field and `@bundu/ui`'s popover had the card's own colour. The ladder (`base`, `surface`, `container`, `overlay`, `raised`) keeps its values. The roles now take steps a person can tell apart, 1.1:1 or more:
+
+- **`--card` and `--sidebar`:** `container` in dark, and white in light, as `@bundu/ui` has always drawn it.
+- **`--popover`:** `raised` in dark. In light it is `surface` (was `overlay`), a step from the white card, so that its quieter text holds the floor.
+- **`--secondary`, `--sidebar-accent` and the neutral status container:** `raised` in dark. Light stays `container`.
+- **`--muted`:** `surface` in light (was `#FAF9F5`, 1.05:1 on the white card), so a chosen tab or a chip still shows. Dark does not change.
+- **`--border`:** `#393734` in dark (was `#2A2927`), so a line still shows on a menu.
+- **`--text-secondary`:** `#D3D3D1` in dark (was `#CCCCCA`). **`--text-tertiary`:** `#BABAB8` in dark (was `#B3B3B1`). Both hold their floor on a card and a menu too. Light does not change.
+- **Outline buttons and app fields** have their own fill and the 3:1 `--border-control` edge, in React, Astro and Rust. No size changes.
+- **Menu rows** tint with the text colour under a pointer, which shows on every fill. The confirm dialog's backdrop is `--scrim`: it was a tint of the text colour, which lit up the page in dark.
+- **`styles/globals.css`** (the `mzizi-tokens` theme): `--popover` and `--secondary` stand apart from `--card`.
+
+An app that installs `mzizi-tokens-globals` or `styles/pattern/tokens.css` gets this when it refreshes its copy. An app that sets `--card`, `--popover` or `--secondary` itself keeps its own. These roles are values now and not aliases, so changing `--surface` or `--container` no longer moves them.
+
+`__tests__/tokens-surface-layers.test.ts` holds every pair, and the contrast gate now measures text and status colours on a card.
+
+### Changed — a phone's page edge is 21px clear on both sides, beside the strip (2026-12-29, #944)
+
+Closes #948.
+
+- **`--space-page-x`:** 21px (7 x 3), was 17px. The tablet, desktop and wide steps stay at 28, 35 and 42.
+- **`site-mineral-strip`** (contract 1.1.0): under 48rem the page starts after the strip. `body` takes 6px on the left and sets `--strip-room`, which a bar fixed to the screen adds itself. The strip used to lie over the first 6px of the edge, so the left side had 11px clear and the right side 17px. An app that already makes room for this strip takes its own rule out. A strip in an open drawer takes no room from the page.
+- **One token for the edge.** `mzizi-header`, `mzizi-footer`, `app-shell`'s page and footer, `mzizi-bottom-nav`, the page templates and the app sheets (`mzizi-shell.css`, `mzizi-sidebar.css`) read `--space-page-x` on a phone, where they had 16, 17, 18 or 20px by hand. It stays at 21px when the text is made larger. The phone menu keeps 8px on a screen under 360px. In `mzizi-sidebar.css` the page takes the tablet step (28px) from 48rem, as the header does.
 
 ## [4.84.0] - 2026-12-29
 

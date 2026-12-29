@@ -49,7 +49,7 @@ Nothing goes below dense. A layer with no dense step has no dense value.
 
 | Token                     | Default | Dense | `BUNDU_FLOOR.spacing.layers` key |
 | ------------------------- | ------- | ----- | -------------------------------- |
-| `--space-page-x`          | 17      | none  | `pageX`                          |
+| `--space-page-x`          | 21      | none  | `pageX`                          |
 | `--space-page-x-wide`     | 28      | 21    | `pageXWide`                      |
 | `--space-section`         | 49      | 28    | `section`                        |
 | `--space-container`       | 28      | 21    | `containerPadding`               |

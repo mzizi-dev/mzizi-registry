@@ -87,7 +87,7 @@ function AssigneePicker({
         )}
       </button>
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-1 w-full rounded-[var(--radius-lg,14px)] border border-border bg-card p-1 shadow-lg">
+        <div className="absolute top-full left-0 z-50 mt-1 w-full rounded-[var(--radius-lg,14px)] border border-border bg-popover p-1 shadow-lg">
           <input
             type="text"
             value={search}
@@ -104,7 +104,7 @@ function AssigneePicker({
                 aria-selected={selected.includes(a.id)}
                 onClick={() => toggleAssignee(a.id)}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-2 py-2 text-left text-sm hover:bg-muted",
+                  "flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-2 py-2 text-left text-sm hover:bg-foreground/10",
                   selected.includes(a.id) && "bg-primary/5"
                 )}
               >

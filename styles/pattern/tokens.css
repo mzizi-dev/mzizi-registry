@@ -120,7 +120,7 @@
     var(--surface) 93%,
     var(--brand-accent)
   );
-  --muted: #faf9f5;
+  --muted: #eeeeec;
   --text-primary: #373635;
   --text-secondary: #504f4e;
   --text-tertiary: #6b6a69;
@@ -152,21 +152,21 @@
     --base
   );
   --foreground: var(--text-primary);
-  --card: var(--surface);
+  --card: #ffffff;
   --card-foreground: var(--text-primary);
-  --popover: var(--overlay);
+  --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: var(--container);
+  --secondary: #e5e4e1;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
   --overlay-foreground: var(--text-primary);
   --accent-foreground: var(--text-primary);
-  --sidebar: var(--surface);
+  --sidebar: var(--card);
   --sidebar-foreground: var(--text-primary);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--container);
+  --sidebar-accent: #e5e4e1;
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
@@ -195,7 +195,7 @@
   --status-premium-on-container: #2e004d;
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
-  --status-neutral-container: var(--container);
+  --status-neutral-container: #e5e4e1;
   --status-neutral-on-container: var(--text-primary);
   --status-neutral-text: var(--muted-foreground);
   --status-stable: var(--status-success);
@@ -400,7 +400,7 @@
   --size-touch-min: 2.8125rem;
   --size-inset-floor: 0.875rem;
   --size-gap-floor: 0.4375rem;
-  --space-page-x: 1.0625rem;
+  --space-page-x: 1.3125rem;
   --space-page-x-wide: 1.75rem;
   --space-page-x-lg: 2.1875rem;
   --space-page-x-xl: 2.625rem;
@@ -579,8 +579,8 @@
   );
   --muted: #050504;
   --text-primary: #e5e5e3;
-  --text-secondary: #ccccca;
-  --text-tertiary: #b3b3b1;
+  --text-secondary: #d3d3d1;
+  --text-tertiary: #babab8;
   --hero-text: #ffffff;
   --hero-text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 12px rgba(0, 0, 0, 0.4);
@@ -609,21 +609,21 @@
     --base
   );
   --foreground: var(--text-primary);
-  --card: var(--surface);
+  --card: #1e1d1a;
   --card-foreground: var(--text-primary);
-  --popover: var(--overlay);
+  --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: var(--container);
+  --secondary: #2e2c29;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba;
   --destructive-foreground: #0e0d0c;
   --overlay-foreground: var(--text-primary);
   --accent-foreground: var(--text-primary);
-  --sidebar: var(--surface);
+  --sidebar: var(--card);
   --sidebar-foreground: var(--text-primary);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--container);
+  --sidebar-accent: #2e2c29;
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
@@ -650,7 +650,7 @@
   --status-premium-on-container: #e3c2e8;
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
-  --status-neutral-container: var(--container);
+  --status-neutral-container: #2e2c29;
   --status-neutral-on-container: var(--text-primary);
   --status-neutral-text: var(--muted-foreground);
   --status-stable: var(--status-success);
@@ -677,7 +677,7 @@
   --assurance-otp-container: var(--mineral-cobalt-container);
   --assurance-otp-on-container: var(--mineral-cobalt-on-container);
   --assurance-otp-text: var(--mineral-cobalt-text);
-  --assurance-documented: #4b66fe;
+  --assurance-documented: #4e69fe;
   --assurance-documented-container: var(--mineral-sodalite-container);
   --assurance-documented-on-container: #c7ccea;
   --assurance-documented-text: var(--mineral-sodalite-text);
@@ -728,10 +728,10 @@
   --category-5: var(--mineral-terracotta);
   --category-6: var(--mineral-sodalite);
   --category-7: var(--mineral-copper);
-  --destructive-text: #f3c0bd;
+  --destructive-text: #f4c2bf;
   --status-error: var(--destructive);
-  --border-control: #818180;
-  --border: #2a2927;
+  --border-control: #807f7d;
+  --border: #393734;
   --input: #100f0e;
 }
 @media (prefers-color-scheme: dark) {
@@ -856,8 +856,8 @@
   );
     --muted: #050504;
     --text-primary: #e5e5e3;
-    --text-secondary: #ccccca;
-    --text-tertiary: #b3b3b1;
+    --text-secondary: #d3d3d1;
+    --text-tertiary: #babab8;
     --hero-text: #ffffff;
     --hero-text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 12px rgba(0, 0, 0, 0.4);
@@ -886,21 +886,21 @@
     --base
   );
     --foreground: var(--text-primary);
-    --card: var(--surface);
+    --card: #1e1d1a;
     --card-foreground: var(--text-primary);
-    --popover: var(--overlay);
+    --popover: #2e2c29;
     --popover-foreground: var(--text-primary);
-    --secondary: var(--container);
+    --secondary: #2e2c29;
     --secondary-foreground: var(--text-primary);
     --destructive: #f3bdba;
     --destructive-foreground: #0e0d0c;
     --overlay-foreground: var(--text-primary);
     --accent-foreground: var(--text-primary);
-    --sidebar: var(--surface);
+    --sidebar: var(--card);
     --sidebar-foreground: var(--text-primary);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--container);
+    --sidebar-accent: #2e2c29;
     --sidebar-accent-foreground: var(--text-primary);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
@@ -927,7 +927,7 @@
     --status-premium-on-container: #e3c2e8;
     --status-premium-text: var(--mineral-tanzanite-text);
     --status-neutral: var(--neutral);
-    --status-neutral-container: var(--container);
+    --status-neutral-container: #2e2c29;
     --status-neutral-on-container: var(--text-primary);
     --status-neutral-text: var(--muted-foreground);
     --status-stable: var(--status-success);
@@ -954,7 +954,7 @@
     --assurance-otp-container: var(--mineral-cobalt-container);
     --assurance-otp-on-container: var(--mineral-cobalt-on-container);
     --assurance-otp-text: var(--mineral-cobalt-text);
-    --assurance-documented: #4b66fe;
+    --assurance-documented: #4e69fe;
     --assurance-documented-container: var(--mineral-sodalite-container);
     --assurance-documented-on-container: #c7ccea;
     --assurance-documented-text: var(--mineral-sodalite-text);
@@ -1005,10 +1005,10 @@
     --category-5: var(--mineral-terracotta);
     --category-6: var(--mineral-sodalite);
     --category-7: var(--mineral-copper);
-    --destructive-text: #f3c0bd;
+    --destructive-text: #f4c2bf;
     --status-error: var(--destructive);
-    --border-control: #818180;
-    --border: #2a2927;
+    --border-control: #807f7d;
+    --border: #393734;
     --input: #100f0e;
   }
 }
