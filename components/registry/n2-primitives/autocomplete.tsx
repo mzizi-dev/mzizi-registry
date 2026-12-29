@@ -118,8 +118,8 @@ function Autocomplete({
               className={cn(
                 "cursor-pointer rounded-[var(--radius-md,12px)] px-3 py-2 transition-colors",
                 index === activeIndex
-                  ? "bg-muted text-foreground"
-                  : "text-foreground hover:bg-muted/50"
+                  ? "bg-foreground/10 text-foreground"
+                  : "text-foreground hover:bg-foreground/10"
               )}
               onMouseDown={() => handleSelect(suggestion)}
               onMouseEnter={() => setActiveIndex(index)}

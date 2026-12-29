@@ -758,9 +758,9 @@ pub struct RoleColors {
     pub on_surface_qr: &'static str,
     /// Body and heading text. APCA Lc 90 on `base`.
     pub text_primary: &'static str,
-    /// Secondary text, descriptions. APCA Lc 75 on `base` and `surface` (#399).
+    /// Secondary text, descriptions. APCA Lc 75 on the page, a card and a menu (#399, #943).
     pub text_secondary: &'static str,
-    /// Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body text) and WCAG 4.5:1 (1.4.3) on `base` and `surface`, the surfaces `text-secondary` is held to; lighter than `text-secondary` (Lc 75), which body copy uses.
+    /// Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body text) and WCAG 4.5:1 (1.4.3) on the page, a card and a menu, the surfaces `text-secondary` is held to; lighter than `text-secondary` (Lc 75), which body copy uses.
     pub text_tertiary: &'static str,
     /// Text over photography, always with `--hero-text-shadow`.
     pub hero_text: &'static str,
@@ -1004,15 +1004,15 @@ pub struct RoleColors {
     pub background: &'static str,
     /// shadcn's text colour. An alias of `text-primary`.
     pub foreground: &'static str,
-    /// Card surface.
+    /// Card surface: `container` in dark, white in light.
     pub card: &'static str,
     /// Text on `card`.
     pub card_foreground: &'static str,
-    /// Popover surface.
+    /// Menus and popovers, which open over a card: `raised` in dark, `surface` in light.
     pub popover: &'static str,
     /// Text on `popover`.
     pub popover_foreground: &'static str,
-    /// Secondary button fill.
+    /// A quiet button's fill, on the page or on a card.
     pub secondary: &'static str,
     /// Text on `secondary`.
     pub secondary_foreground: &'static str,
@@ -1036,7 +1036,7 @@ pub struct RoleColors {
     pub border_control: &'static str,
     /// Form input background — same as surface. Pill-shape provides visual distinction.
     pub input: &'static str,
-    /// Sidebar surface.
+    /// Sidebar surface. Follows `card`.
     pub sidebar: &'static str,
     /// Text on `sidebar`.
     pub sidebar_foreground: &'static str,
@@ -1084,14 +1084,14 @@ impl Roles {
                 raised: "#D6D5D1",
                 scrim: "rgba(0, 0, 0, 0.4)",
                 wash: "#E3E5E4",
-                muted: "#FAF9F5",
+                muted: "#EEEEEC",
                 surface_qr: "#FFFFFF",
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#373635",
-                text_secondary: "#504F4E",
+                text_secondary: "#494847",
                 text_tertiary: "#6B6A69",
                 hero_text: "#FFFFFF",
-                muted_foreground: "#504F4E",
+                muted_foreground: "#494847",
                 success: "#004D40",
                 warning: "#7A5C00",
                 error: "#B3261E",
@@ -1123,7 +1123,7 @@ impl Roles {
                 status_neutral: "#55514B",
                 status_neutral_container: "#E5E4E1",
                 status_neutral_on_container: "#373635",
-                status_neutral_text: "#504F4E",
+                status_neutral_text: "#494847",
                 status_stable: "#004D40",
                 status_stable_container: "#E0F2F1",
                 status_stable_on_container: "#00332B",
@@ -1143,7 +1143,7 @@ impl Roles {
                 assurance_none: "#55514B",
                 assurance_none_container: "#E5E4E1",
                 assurance_none_on_container: "#373635",
-                assurance_none_text: "#504F4E",
+                assurance_none_text: "#494847",
                 assurance_otp: "#0047AB",
                 assurance_otp_container: "#E3F2FD",
                 assurance_otp_on_container: "#002966",
@@ -1175,7 +1175,7 @@ impl Roles {
                 tier_unverified: "#55514B",
                 tier_unverified_container: "#E5E4E1",
                 tier_unverified_on_container: "#373635",
-                tier_unverified_text: "#504F4E",
+                tier_unverified_text: "#494847",
                 tier_community: "#A0522D",
                 tier_community_container: "#F5E6D3",
                 tier_community_on_container: "#5D2906",
@@ -1211,9 +1211,9 @@ impl Roles {
                 category_7: "#BF5A36",
                 background: "#F3F3F1",
                 foreground: "#373635",
-                card: "#EEEEEC",
+                card: "#FFFFFF",
                 card_foreground: "#373635",
-                popover: "#E0DFDC",
+                popover: "#EEEEEC",
                 popover_foreground: "#373635",
                 secondary: "#E5E4E1",
                 secondary_foreground: "#373635",
@@ -1227,7 +1227,7 @@ impl Roles {
                 border: "#E7E5E0",
                 border_control: "#787774",
                 input: "#FFFFFF",
-                sidebar: "#EEEEEC",
+                sidebar: "#FFFFFF",
                 sidebar_foreground: "#373635",
                 sidebar_primary: "#546E7A",
                 sidebar_primary_foreground: "#FFFFFF",
@@ -1257,10 +1257,10 @@ impl Roles {
                 surface_qr: "#FFFFFF",
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#E5E5E3",
-                text_secondary: "#CCCCCA",
-                text_tertiary: "#B3B3B1",
+                text_secondary: "#D3D3D1",
+                text_tertiary: "#BABAB8",
                 hero_text: "#FFFFFF",
-                muted_foreground: "#CCCCCA",
+                muted_foreground: "#D3D3D1",
                 success: "#64FFDA",
                 warning: "#FFD866",
                 error: "#F2B8B5",
@@ -1290,9 +1290,9 @@ impl Roles {
                 status_premium_on_container: "#E3C2E8",
                 status_premium_text: "#DCC8FF",
                 status_neutral: "#A09C93",
-                status_neutral_container: "#1E1D1A",
+                status_neutral_container: "#2E2C29",
                 status_neutral_on_container: "#E5E5E3",
-                status_neutral_text: "#CCCCCA",
+                status_neutral_text: "#D3D3D1",
                 status_stable: "#64FFDA",
                 status_stable_container: "#00251A",
                 status_stable_on_container: "#A7FFEB",
@@ -1310,14 +1310,14 @@ impl Roles {
                 status_deprecated_on_container: "#F5E6D3",
                 status_deprecated_text: "#EBCCA3",
                 assurance_none: "#A09C93",
-                assurance_none_container: "#1E1D1A",
+                assurance_none_container: "#2E2C29",
                 assurance_none_on_container: "#E5E5E3",
-                assurance_none_text: "#CCCCCA",
+                assurance_none_text: "#D3D3D1",
                 assurance_otp: "#00B0FF",
                 assurance_otp_container: "#001F3F",
                 assurance_otp_on_container: "#B3E5FC",
                 assurance_otp_text: "#86DCFF",
-                assurance_documented: "#4B66FE",
+                assurance_documented: "#4E69FE",
                 assurance_documented_container: "#0D1442",
                 assurance_documented_on_container: "#C7CCEA",
                 assurance_documented_text: "#C6CFFF",
@@ -1342,9 +1342,9 @@ impl Roles {
                 attestation_domain_on_container: "#FFD3C2",
                 attestation_domain_text: "#FFC3B0",
                 tier_unverified: "#A09C93",
-                tier_unverified_container: "#1E1D1A",
+                tier_unverified_container: "#2E2C29",
                 tier_unverified_on_container: "#E5E5E3",
-                tier_unverified_text: "#CCCCCA",
+                tier_unverified_text: "#D3D3D1",
                 tier_community: "#E1B07E",
                 tier_community_container: "#3E2817",
                 tier_community_on_container: "#F5E6D3",
@@ -1380,29 +1380,29 @@ impl Roles {
                 category_7: "#FF8A65",
                 background: "#0E0D0C",
                 foreground: "#E5E5E3",
-                card: "#131211",
+                card: "#1E1D1A",
                 card_foreground: "#E5E5E3",
-                popover: "#23221F",
+                popover: "#2E2C29",
                 popover_foreground: "#E5E5E3",
-                secondary: "#1E1D1A",
+                secondary: "#2E2C29",
                 secondary_foreground: "#E5E5E3",
                 destructive: "#F3BDBA",
                 destructive_foreground: "#0E0D0C",
-                destructive_text: "#F3C0BD",
+                destructive_text: "#F4C2BF",
                 status_error: "#F3BDBA",
                 overlay_foreground: "#E5E5E3",
                 accent: "#20201F",
                 accent_foreground: "#E5E5E3",
-                border: "#2A2927",
-                border_control: "#818180",
+                border: "#393734",
+                border_control: "#807F7D",
                 input: "#100F0E",
-                sidebar: "#131211",
+                sidebar: "#1E1D1A",
                 sidebar_foreground: "#E5E5E3",
                 sidebar_primary: "#C9D2D7",
                 sidebar_primary_foreground: "#0E0D0C",
-                sidebar_accent: "#1E1D1A",
+                sidebar_accent: "#2E2C29",
                 sidebar_accent_foreground: "#E5E5E3",
-                sidebar_border: "#2A2927",
+                sidebar_border: "#393734",
                 sidebar_ring: "#86DCFF",
             },
         }
@@ -1416,8 +1416,8 @@ impl Roles {
     pub const SPACING_INSET_FLOOR: u32 = 14;
     /// 7px. ALIAS, kept for consumers that name the floor (owner 2026-11-19). The floor for a component with no known layer: 7px (`BUNDU_FLOOR.spacing.gapPx`, today's value, owner 2026-11-19), registered as `--gap-floor`. A component with a known layer is held to its own layer's dense gap; gaps between adjacent controls are 9px (`spacing-control-between`). No component, density layer or brand pack can lower it (owner 2026-11-04, #617).
     pub const SPACING_GAP_FLOOR: u32 = 7;
-    /// 17px. Layer: Layout (page edge, phone). Default 17px (prime); reference: Apple and M3 compact 16. The default-density floor. Owner 2026-11-19.
-    pub const SPACING_PAGE_X: u32 = 17;
+    /// 21px. Layer: Layout (page edge, phone). 21px (7 x 3), on the Bundu Order; reference: Apple and M3 compact 16. The default-density floor. Owner 2026-12-29 (was 17).
+    pub const SPACING_PAGE_X: u32 = 21;
     /// 28px. Layer: Layout (page edge, medium and expanded). Default 28px (7 x 4); reference: M3 medium and expanded 24. The default-density floor. Owner 2026-11-19.
     pub const SPACING_PAGE_X_WIDE: u32 = 28;
     /// 35px. Layer: Layout (page edge, desktop, from 64rem). 35px (7 x 5), on the Bundu Order. One step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22: "Use from 17-42 all option are variables").

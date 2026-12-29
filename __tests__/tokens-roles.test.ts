@@ -270,8 +270,8 @@ describe("the contrast gate on the Mzizi pack", () => {
 
   it("passes every assurance and attestation role through the contrast gate in both themes", () => {
     const rows = roleGate(RESOLVED).results.filter((r) => /^(assurance|attestation)-/.test(r.role))
-    // Fill on base and surface, on-container on its container, text on base and surface: 5 per part, 2 themes.
-    expect(rows.length).toBe(8 * 5 * 2)
+    // Fill on base, surface and card, on-container on its container, text on base, surface and card: 7 per part, 2 themes.
+    expect(rows.length).toBe(8 * 7 * 2)
     expect(rows.filter((r) => !r.pass)).toEqual([])
   })
 

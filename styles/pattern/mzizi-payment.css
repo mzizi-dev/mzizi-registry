@@ -9,9 +9,10 @@
  * sheet they are plain, and still work. Nothing moves and nothing is loaded.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
- * token file adds the ones it lacks):
+ * token file adds the ones it lacks; without an input fill it uses the card's):
  *   --border --border-control --card --destructive-text --foreground --fs-body
- *   --fs-body-lg --fs-small --muted --muted-foreground --primary --radius-unit
+ *   --fs-body-lg --fs-small --input --muted --muted-foreground --primary
+ *   --radius-unit
  *   --ring --space-card --space-control-gap --space-field-x --space-label-gap
  *   --status-danger-container --status-danger-on-container
  *   --status-info-container --status-info-on-container
@@ -165,7 +166,7 @@ section[data-slot="order-summary"],
   padding: 0.5625rem var(--space-field-x);
   border: 1px solid var(--border-control);
   border-radius: calc(var(--radius-unit) * 2);
-  background-color: var(--card);
+  background-color: var(--input, var(--card));
   color: var(--foreground);
   font: inherit;
   font-variant-numeric: tabular-nums;
