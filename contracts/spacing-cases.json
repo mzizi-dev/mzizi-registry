@@ -1,5 +1,5 @@
 {
-  "$comment": "The spacing floor's rules (owner, 2026-11-04, #617), as cases both evaluators must answer identically: contracts/runner.ts (spacingViolations) and mzizi-rs/contract-eval (spacing_violations). `violations` is how many sentences each returns for the first element of `html`. Pinned by __tests__/spacing-floor.test.ts and mzizi-ui's tests/contracts_json.rs.",
+  "$comment": "The spacing floor's rules (owner, 2026-11-04, #617), as cases both evaluators must answer identically: contracts/runner.ts (spacingViolations) and mzizi-roots' contract module (spacing_violations). `violations` is how many sentences each returns for the first element of `html`. Pinned by __tests__/spacing-floor.test.ts and mzizi-roots' tests/contracts_styled.rs.",
   "cases": [
     {
       "name": "a gap of 8px between two children holds",

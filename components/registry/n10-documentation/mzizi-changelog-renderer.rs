@@ -155,7 +155,7 @@ const ADDED: &str = "rounded bg-[var(--status-success,#64FFDA)]/10 px-1.5 py-0.5
 const MODIFIED: &str = "rounded bg-[var(--color-cobalt)]/10 px-1.5 py-0.5 text-xs text-cobalt-text";
 const DEPRECATED: &str = "rounded bg-[var(--status-warning,#F59E0B)]/10 px-1.5 py-0.5 text-xs text-[var(--status-warning,#F59E0B)] line-through";
 
-/// Props for [`ChangelogRenderer`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChangelogRendererProps {
     /// Entries, newest first.

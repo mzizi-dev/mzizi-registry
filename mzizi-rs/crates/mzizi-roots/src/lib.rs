@@ -12,6 +12,7 @@
 //! - `brand`: the N3 brand components (feature `brand`).
 //! - `shell`: the N7 app shell (feature `shell`).
 //! - `client`: a page that answers to its events, in the browser (feature `client`).
+//! - `contract`: holds any renderer's HTML to a component's contract (feature `contract`).
 //!
 //! ```
 //! use mzizi_roots::components::button::{ButtonVariant, RenderProps, render};
@@ -35,6 +36,7 @@
 //! | `shell` | the N7 app shell, which brings `regex` | yes |
 //! | `tailwind` | the components' own Tailwind classes | yes |
 //! | `client` | the browser side, which brings `web-sys` on `wasm32-unknown-unknown` | no |
+//! | `contract` | the contract checker, for tests | no |
 //!
 //! Without `tailwind` a component writes its attributes and no class, so a project can style it from
 //! `tokens.css` alone. Take only what you use:
@@ -46,6 +48,8 @@
 #[cfg(feature = "client")]
 pub mod client;
 pub mod components;
+#[cfg(feature = "contract")]
+pub mod contract;
 pub mod event;
 pub mod node;
 
@@ -67,3 +71,14 @@ pub use node::{Node, escape, render_to_string};
 
 /// N1 design tokens: the Mzizi palette and scales as Rust consts (`mzizi-tokens`).
 pub use mzizi_tokens as tokens;
+
+/// Runs the README's examples.
+#[cfg(all(
+    doctest,
+    feature = "brand",
+    feature = "shell",
+    feature = "client",
+    feature = "contract"
+))]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeExamples;

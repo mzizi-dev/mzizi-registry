@@ -1,6 +1,6 @@
 //! The browser side: a page whose components answer to presses and typing.
 //!
-//! The server writes the page with [`render_to_string`](crate::node::render_to_string); [`mount`] takes over the element that
+//! The server writes the page with [`render_to_string`](crate::node::render_to_string); `mount` takes over the element that
 //! holds it. It keeps the markup that is there when it is what the app would draw, listens once for
 //! the whole element, hands every [`Event`] to the app, and changes only what the app draws
 //! differently afterwards. There is no framework in it: the app is a value with two functions.
@@ -32,7 +32,7 @@
 //! }
 //! ```
 //!
-//! In the browser, `mount(&element, Counter::default())` starts it. [`mount`] is there on
+//! In the browser, `mount(&element, Counter::default())` starts it. `mount` is there on
 //! `wasm32-unknown-unknown` alone; everything else here builds anywhere, so an app is tested by
 //! calling its two functions.
 //!

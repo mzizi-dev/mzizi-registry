@@ -2,7 +2,7 @@
 //!
 //! Every page is the Mzizi Roots docs shell (`components::docs_shell`) around content rendered by
 //! Mzizi's own render path: the Roots components in their states, the visual identity (the mark,
-//! the wordmark, the mineral strip, the icon set), the tokens, and the checks. No Dioxus, no
+//! the wordmark, the mineral strip, the icon set), the tokens, and the checks. No UI framework, no
 //! framework, no client script. The stylesheets are the registry's own, loaded in the order the
 //! docs shell asks for: tokens, floor, theme, docs shell; `beta.css` lays out the beta's own
 //! pages and reads only tokens.

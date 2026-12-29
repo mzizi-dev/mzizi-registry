@@ -36,9 +36,7 @@ use std::path::PathBuf;
 use mzizi_roots::brand::*;
 use mzizi_roots::node::el;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::*;
+use mzizi_roots::contract::*;
 
 /// Read a registry component's TypeScript source.
 fn tsx(name: &str) -> String {
@@ -55,7 +53,7 @@ fn dot() -> mzizi_roots::Node {
     el("span").text("•").into()
 }
 
-fn meta_tile() -> Case {
+fn meta_tile() -> Case<'static> {
     Case {
         name: "mzizi-meta-tile",
         contract: mzizi_meta_tile::CONTRACT,
@@ -95,7 +93,7 @@ fn people(n: usize) -> Vec<AvatarPerson> {
         .collect()
 }
 
-fn avatar_stack() -> Case {
+fn avatar_stack() -> Case<'static> {
     Case {
         name: "mzizi-avatar-stack",
         contract: mzizi_avatar_stack::CONTRACT,
@@ -128,7 +126,7 @@ fn avatar_stack() -> Case {
     }
 }
 
-fn alert_banner() -> Case {
+fn alert_banner() -> Case<'static> {
     Case {
         name: "mzizi-alert-banner",
         contract: mzizi_alert_banner::CONTRACT,
@@ -168,7 +166,7 @@ fn alert_banner() -> Case {
     }
 }
 
-fn hero_stat() -> Case {
+fn hero_stat() -> Case<'static> {
     Case {
         name: "mzizi-hero-stat",
         contract: mzizi_hero_stat::CONTRACT,
@@ -202,7 +200,7 @@ fn empty_action(label: &str) -> EmptyStateAction {
     }
 }
 
-fn empty_state() -> Case {
+fn empty_state() -> Case<'static> {
     Case {
         name: "mzizi-empty-state",
         contract: mzizi_empty_state::CONTRACT,
@@ -241,7 +239,7 @@ fn empty_state() -> Case {
     }
 }
 
-fn cover_header() -> Case {
+fn cover_header() -> Case<'static> {
     Case {
         name: "mzizi-cover-header",
         contract: mzizi_cover_header::CONTRACT,
@@ -290,7 +288,7 @@ fn success_action(label: &str) -> SuccessAction {
     }
 }
 
-fn success_screen() -> Case {
+fn success_screen() -> Case<'static> {
     Case {
         name: "mzizi-success-screen",
         contract: mzizi_success_screen::CONTRACT,
@@ -309,7 +307,7 @@ fn success_screen() -> Case {
     }
 }
 
-fn gauge_card() -> Case {
+fn gauge_card() -> Case<'static> {
     Case {
         name: "mzizi-gauge-card",
         contract: mzizi_gauge_card::CONTRACT,
@@ -351,7 +349,7 @@ fn stat(label: &str, trend: &str) -> StatItem {
     }
 }
 
-fn stats_row() -> Case {
+fn stats_row() -> Case<'static> {
     Case {
         name: "mzizi-stats-row",
         contract: mzizi_stats_row::CONTRACT,
@@ -421,7 +419,7 @@ fn escalation_options() -> Vec<EscalationOption> {
     ]
 }
 
-fn escalation_card() -> Case {
+fn escalation_card() -> Case<'static> {
     Case {
         name: "mzizi-escalation-card",
         contract: mzizi_escalation_card::CONTRACT,
@@ -447,7 +445,7 @@ fn escalation_card() -> Case {
     }
 }
 
-fn suitability_card() -> Case {
+fn suitability_card() -> Case<'static> {
     Case {
         name: "mzizi-suitability-card",
         contract: mzizi_suitability_card::CONTRACT,
@@ -490,7 +488,7 @@ fn suitability_card() -> Case {
     }
 }
 
-fn user_card() -> Case {
+fn user_card() -> Case<'static> {
     Case {
         name: "mzizi-user-card",
         contract: mzizi_user_card::CONTRACT,
@@ -517,7 +515,7 @@ fn user_card() -> Case {
     }
 }
 
-fn cases() -> Vec<Case> {
+fn cases() -> Vec<Case<'static>> {
     vec![
         alert_banner(),
         avatar_stack(),

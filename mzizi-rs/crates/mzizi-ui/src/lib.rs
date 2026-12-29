@@ -26,3 +26,8 @@ pub use mzizi_roots::components::{
     skeleton::skeleton_variants,
     status_badge::{STATUS_BADGE_STATUSES, StatusBadgeStatus, status_badge_variants},
 };
+
+/// Runs the README's examples.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeExamples;

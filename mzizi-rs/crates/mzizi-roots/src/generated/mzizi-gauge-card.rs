@@ -34,7 +34,7 @@
 use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -133,7 +133,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 
 const ROOT: &str = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
 
-/// Props for [`MziziGaugeCard`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziGaugeCardProps {
     /// Renders the skeleton instead of the gauge.

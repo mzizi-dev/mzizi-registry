@@ -109,7 +109,7 @@ impl Action {
     }
 }
 
-/// Props for [`MziziCommandPalette`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziCommandPaletteProps {
     /// Whether the palette is currently shown.

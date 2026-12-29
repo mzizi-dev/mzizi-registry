@@ -2,7 +2,7 @@
  * Owner, 2026-12-22: a thick coloured side stripe on a row or banner is not Mzizi styling.
  * The listing card's row, the place card's row and the alert banner draw quiet rows with a
  * full 1px outline instead; the mineral stays in the badge, icon tile or label. The Rust
- * alert banner is held to the same in `mzizi-rs/crates/mzizi-brand/tests/contract.rs`.
+ * alert banner is held to the same in `mzizi-rs/crates/mzizi-roots/tests/brand.rs`.
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";

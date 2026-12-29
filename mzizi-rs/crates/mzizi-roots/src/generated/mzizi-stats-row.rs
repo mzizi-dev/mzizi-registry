@@ -39,7 +39,7 @@
 use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -203,7 +203,7 @@ pub fn container_classes(layout: StatsLayout, columns: StatsColumns, extra: &str
     out
 }
 
-/// Props for [`MziziStatsRow`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziStatsRowProps {
     /// Renders the skeleton instead of the stats.

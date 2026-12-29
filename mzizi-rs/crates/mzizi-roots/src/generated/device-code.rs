@@ -398,7 +398,7 @@ pub fn qr_view_box(size: usize, quiet: usize) -> String {
 
 /// This component's contract (RFC-0006 clause grammar). WRITTEN BY `pnpm contracts:sync` from
 /// `contracts/ui/device-code.contract.json`, the one contract the Astro, React and Rust builds
-/// share: edit the contract file, never this copy. `tests/contracts_json.rs` renders every state
+/// share: edit the contract file, never this copy. `tests/contracts_styled.rs` renders every state
 /// the contract declares and evaluates every clause and check against the markup.
 pub const CONTRACT: &str = r#"contract
   slot is "device-code"

@@ -47,6 +47,8 @@ tailwind = []
 # The browser side: takes over a page the server wrote and answers to its events. `web-sys` and
 # `wasm-bindgen` come only with the wasm32-unknown-unknown target.
 client = ["dep:wasm-bindgen", "dep:web-sys"]
+# Holds any renderer's HTML to a component's `CONTRACT`. For tests.
+contract = []
 
 # `device-code` reads the clock when the app passes no `now`. `std::time::SystemTime::now()`
 # panics on wasm32-unknown-unknown, so there it reads the browser's clock instead.
@@ -69,6 +71,8 @@ web-sys = { version = "0.3", optional = true, features = [
 ] }
 
 [dev-dependencies]
+# The suites use `contract` whatever features they run with.
+mzizi-roots = { path = ".", default-features = false, features = ["contract"] }
 serde_json = "1"
 
 # `tests/browser.rs` runs in a real browser: see the "Rust in a browser" job in ci.yml.

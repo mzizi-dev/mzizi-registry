@@ -171,7 +171,7 @@ pub fn resolve(routes: &[Route], url: &str) -> ResolveOutcome {
     ResolveOutcome::Unmatched
 }
 
-/// Props for [`DeepLinkHandler`].
+/// Props of this component.
 ///
 /// Deliberately thin: this component renders the wrapper div. The host performs its own
 /// event wiring (`popstate`, a custom event, a mobile deep-link intent) and calls [`resolve`]

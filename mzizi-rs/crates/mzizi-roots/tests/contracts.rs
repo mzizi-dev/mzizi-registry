@@ -2,7 +2,7 @@
 //!
 //! Every contract that declares a `.rs` build with no class of its own (`common/unstyled.rs`) is
 //! evaluated here, with the shared evaluator in
-//! `mzizi-rs/contract-eval/`. Each state the contract declares is rendered with `render`, then
+//! `mzizi-rs/crates/mzizi-roots/src/contract.rs`. Each state the contract declares is rendered with `render`, then
 //! every clause, check and the CSP rule is held to the markup.
 //!
 //! The builds that write their own Tailwind classes are in `contracts_styled.rs`.
@@ -31,9 +31,7 @@ mod payment;
 mod unstyled_builds;
 use unstyled_builds::UNSTYLED;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::{Case, Rendered, select};
+use mzizi_roots::contract::{Case, Rendered, select};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")

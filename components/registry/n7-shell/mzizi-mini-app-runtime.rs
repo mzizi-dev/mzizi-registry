@@ -79,7 +79,7 @@ pub fn render_outcome(state: MiniAppState) -> RenderOutcome {
     }
 }
 
-/// Props for [`MziziMiniAppRuntime`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziMiniAppRuntimeProps {
     /// Static mini-app identity and constraints.

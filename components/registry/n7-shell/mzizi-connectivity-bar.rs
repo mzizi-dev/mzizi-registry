@@ -106,7 +106,7 @@ impl Action {
     }
 }
 
-/// Props for [`ConnectivityBar`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectivityBarProps {
     /// Current connection state.

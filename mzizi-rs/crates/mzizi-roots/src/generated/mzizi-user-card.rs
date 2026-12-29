@@ -31,7 +31,7 @@
 use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -64,7 +64,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 const ROOT: &str =
     "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-foreground/10";
 
-/// Props for [`MziziUserCard`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziUserCardProps {
     /// Renders the skeleton instead of the card.

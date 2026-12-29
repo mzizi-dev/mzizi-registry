@@ -129,7 +129,7 @@ const FOOT: &str = "mt-[33px] flex flex-col gap-[14px] border-t border-border pt
 
 const KEYBOARD_HELP: &str = "Every page works with a keyboard alone: Tab moves forward, Shift+Tab moves back and Enter follows a link.";
 
-/// Props for [`MziziFooter`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziFooterProps {
     /// The app's name, as it is written: "Mukoko Weather".

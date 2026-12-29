@@ -8,7 +8,7 @@
 //! pure logic behind them — the host owns that part and passes in the already-resolved values,
 //! the same way this node's other components take a host-controlled `visible` /
 //! `prefers_reduced_motion` prop instead of re-implementing browser-only mechanisms in Rust.
-//! [`MziziThemeProvider`] is accordingly a thin wrapper: it injects the host-generated CSS
+//! [`node`] is accordingly a thin wrapper: it injects the host-generated CSS
 //! variables and renders children; [`resolve_initial_theme`] and [`system_preference`] are the
 //! parts worth testing.
 
@@ -57,7 +57,7 @@ pub fn resolve_initial_theme(
     }
 }
 
-/// Props for [`MziziThemeProvider`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziThemeProviderProps {
     /// The resolved theme mode, already decided by the host.

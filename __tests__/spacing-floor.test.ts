@@ -279,7 +279,7 @@ describe("the contract runner holds the spacing floor", () => {
     expect(spaceOf("[var(--x)]")).toBeNull();
     expect(spaceOf("floor")).toBeNull();
   });
-  it("answers every shared case as mzizi-rs/contract-eval does", () => {
+  it("answers every shared case as mzizi-roots' contract module does", () => {
     const table = JSON.parse(
       readFileSync(join(ROOT, "contracts/spacing-cases.json"), "utf8"),
     ) as {
@@ -375,7 +375,7 @@ describe("the contract runner holds the spacing floor", () => {
   });
   it("pins the exceptions equal to the Rust copy, each with a reason", () => {
     const rs = readFileSync(
-      join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"),
+      join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"),
       "utf8",
     );
     const block = /pub const SPACING_GAPS: &\[&str\] = &\[([\s\S]*?)\];/.exec(
@@ -458,7 +458,7 @@ function rustComponentLayers(fn: string): Record<string, string> {
 }
 
 describe("the layer-aware checker holds the same table in the runner and the Rust evaluator", () => {
-  const rs = readFileSync(join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"), "utf8");
+  const rs = readFileSync(join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"), "utf8");
   it("every COMPONENT_LAYERS entry is in component_layer(), with the same layer", () => {
     const from = rs.indexOf("pub fn component_layer");
     const fn = rs.slice(from, rs.indexOf("\n}\n", from));

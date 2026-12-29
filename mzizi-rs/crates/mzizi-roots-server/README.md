@@ -23,8 +23,8 @@ This crate has no code of its own. It re-exports the node crates, each behind a 
 | `activitypub` | `mzizi-activitypub` | N11 on the fediverse: ActivityPub, WebFinger, NodeInfo | `activitypub` (opt-in) |
 
 `assurance`, `fundi` and `discovery` have no dependencies. `activitypub` is opt-in, because
-it brings in `serde_json` and `url`. `docs` brings in `dioxus`,
-because `mzizi-docs` also carries the two documentation renderers.
+it brings in `serde_json` and `url`. `docs` brings in `mzizi-roots`
+without its default features, because `mzizi-docs` also carries the two documentation renderers.
 
 The UI-side components are in [`mzizi-roots`](https://crates.io/crates/mzizi-roots).
 
@@ -44,7 +44,7 @@ To take only what you use:
 
 ```toml
 [dependencies]
-mzizi-roots-server = { version = "0.4", default-features = false, features = ["assurance", "discovery"] }
+mzizi-roots-server = { version = "0.29", default-features = false, features = ["assurance", "discovery"] }
 ```
 
 ```rust

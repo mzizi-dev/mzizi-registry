@@ -4,7 +4,7 @@
 //! One contract per component, whatever the language (owner, 2026-10-05; #427). For every
 //! contract whose `.rs` implementation has `identity: "contract"` and writes its own classes, this
 //! suite renders every state the contract declares and evaluates, on the
-//! markup, every clause (through the shared evaluator in `mzizi-rs/contract-eval/`), every check,
+//! markup, every clause (through the shared evaluator in `mzizi-rs/crates/mzizi-roots/src/contract.rs`), every check,
 //! every density row and the CSP rule (no inline `style` attribute, #444). The `.astro` and `.tsx` are held to the same file by `__tests__/astro`
 //! and `__tests__/contracts`. A clause, check or selector this suite cannot evaluate fails
 //! (RFC-0006, FM-12).
@@ -34,9 +34,7 @@ use serde_json::Value;
 mod unstyled_builds;
 use unstyled_builds::UNSTYLED;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::{
+use mzizi_roots::contract::{
     Case, HIT_AREA_GAPS, Rendered, SPACING_GAPS, component_layer, declared_height,
     declared_height_at, hit_region, hit_violations, holds, inline_styles, parse, select,
     spacing_violations, tokens,

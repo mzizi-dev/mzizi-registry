@@ -1,30 +1,51 @@
-//! The RFC-0006 contract evaluator shared by the Mzizi Roots contract suites.
+//! Hold any renderer's HTML to a component's contract.
 //!
-//! A suite includes this file with
-//! `#[path = "../../../contract-eval/contract_eval.rs"] mod contract_eval;`, renders its
-//! components in named states, and evaluates every `CONTRACT` clause against the markup
-//! ([`Rendered::from_html`]). A clause this evaluator cannot resolve FAILS (RFC-0006 FM-12). The subset it
-//! evaluates is documented at the top of `crates/mzizi-roots/tests/brand.rs`.
+//! Each component module exports its contract as `CONTRACT`: the slots, roles, variants and texts
+//! its markup must carry, whatever language draws it. This module reads HTML and answers each
+//! clause, so a port in another template language can prove it is the same component:
 //!
-//! Test support only: it lives outside every crate's package root, and the suites that
-//! include it are excluded from the published crates.
-
-#![allow(dead_code)]
+//! ```
+//! use mzizi_roots::brand::mzizi_empty_state::CONTRACT;
+//! use mzizi_roots::contract::{Case, Rendered};
+//!
+//! // The page your own templates write, in each state the contract names.
+//! let html = r#"<div data-slot="mzizi-empty-state">Nothing here</div>"#;
+//! let case = Case {
+//!     states: vec![("default", Rendered::from_html(html))],
+//!     ..Case::new("mzizi-empty-state", CONTRACT)
+//! };
+//! for failure in case.failures() {
+//!     println!("{failure}"); // it has no heading yet
+//! }
+//! ```
+//!
+//! [`Case::check`] is the same as an assertion, for a test. A clause that cannot be answered, such
+//! as one about a state that is not given, is a failure and never a pass (RFC-0006 FM-12). The
+//! clauses about classes (`class has "…"`) hold for a build with Mzizi's Tailwind classes only.
+//!
+//! The rest of the module (heights, hit regions and spacing) is what the registry's own suites
+//! use to judge the density of a component drawn with those classes.
 
 // ─── A small HTML reader for server-rendered markup ─────────────────────────────────────────
 
 /// A node of rendered markup.
 #[derive(Debug, Clone)]
 pub enum Node {
+    /// An element, its attributes unescaped.
     Element {
+        /// The tag's name, as written.
         tag: String,
+        /// Name and value; an attribute with no value holds an empty one.
         attrs: Vec<(String, String)>,
+        /// What is inside it.
         children: Vec<Node>,
     },
+    /// Text, unescaped.
     Text(String),
 }
 
 impl Node {
+    /// An attribute's value.
     pub fn attr(&self, name: &str) -> Option<&str> {
         match self {
             Node::Element { attrs, .. } => attrs
@@ -35,6 +56,7 @@ impl Node {
         }
     }
 
+    /// Every text under it, joined.
     pub fn text(&self) -> String {
         match self {
             Node::Text(t) => t.clone(),
@@ -60,6 +82,7 @@ impl Node {
         self.text().contains(text) || self.attr("aria-label").is_some_and(|l| l.contains(text))
     }
 
+    /// The element's name; empty for text.
     pub fn tag(&self) -> &str {
         match self {
             Node::Element { tag, .. } => tag,
@@ -68,7 +91,11 @@ impl Node {
     }
 }
 
-pub const VOID: &[&str] = &["img", "input", "br", "hr", "meta", "link"];
+/// Elements that hold nothing and have no end tag.
+pub const VOID: &[&str] = &[
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track",
+    "wbr",
+];
 
 /// Decode the character references a renderer writes: the five named ones and numeric ones
 /// (`&#60;`, `&#x3C;`), which it uses for `<`, `>` and `&` in text and attributes. One pass,
@@ -112,93 +139,109 @@ pub fn unescape(s: &str) -> String {
     out
 }
 
-/// Parse a component's markup. It is well-formed by construction, so this does not need to
-/// be a general HTML parser: tags, double-quoted attributes, the unquoted `name=true` form
-/// boolean attributes take, text and comments.
+/// Parse a component's markup: tags, attributes quoted either way, unquoted or bare, text,
+/// comments and a doctype. The markup has to be well formed: every element that is not in
+/// [`VOID`] or written `<x/>` closes, in order.
+///
+/// # Panics
+///
+/// When it is not well formed.
 pub fn parse(html: &str) -> Vec<Node> {
-    pub fn parse_nodes(s: &str, i: &mut usize, until: Option<&str>) -> Vec<Node> {
-        let bytes = s.as_bytes();
-        let mut out = Vec::new();
-        while *i < s.len() {
-            if s[*i..].starts_with("<!--") {
-                let end = s[*i..].find("-->").expect("unterminated comment") + *i + 3;
-                *i = end;
-            } else if s[*i..].starts_with("</") {
-                let end = s[*i..].find('>').expect("unterminated close tag") + *i;
-                let tag = &s[*i + 2..end];
-                assert_eq!(Some(tag), until, "mismatched close tag in {s}");
-                *i = end + 1;
-                return out;
-            } else if bytes[*i] == b'<' {
-                *i += 1;
-                let start = *i;
-                while *i < s.len() && !matches!(bytes[*i], b' ' | b'>' | b'/') {
-                    *i += 1;
-                }
-                let tag = s[start..*i].to_owned();
-                let mut attrs = Vec::new();
-                loop {
-                    while bytes[*i] == b' ' {
-                        *i += 1;
-                    }
-                    if s[*i..].starts_with("/>") {
-                        *i += 2;
-                        out.push(Node::Element {
-                            tag,
-                            attrs,
-                            children: Vec::new(),
-                        });
-                        break;
-                    }
-                    if bytes[*i] == b'>' {
-                        *i += 1;
-                        let children = if VOID.contains(&tag.as_str()) {
-                            Vec::new()
-                        } else {
-                            parse_nodes(s, i, Some(&tag))
-                        };
-                        out.push(Node::Element {
-                            tag,
-                            attrs,
-                            children,
-                        });
-                        break;
-                    }
-                    let name_start = *i;
-                    while !matches!(bytes[*i], b'=' | b' ' | b'>' | b'/') {
-                        *i += 1;
-                    }
-                    let name = s[name_start..*i].to_owned();
-                    let value = if bytes[*i] == b'=' && bytes[*i + 1] == b'"' {
-                        *i += 2; // `="`
-                        let end = s[*i..].find('"').expect("unterminated attribute") + *i;
-                        let v = unescape(&s[*i..end]);
-                        *i = end + 1;
-                        v
-                    } else if bytes[*i] == b'=' {
-                        // Boolean attributes come out unquoted: `disabled=true`.
-                        *i += 1;
-                        let start = *i;
-                        while !matches!(bytes[*i], b' ' | b'>') {
-                            *i += 1;
-                        }
-                        s[start..*i].to_owned()
-                    } else {
-                        String::new()
-                    };
-                    attrs.push((name, value));
-                }
-            } else {
-                let end = s[*i..].find('<').map_or(s.len(), |n| n + *i);
-                out.push(Node::Text(unescape(&s[*i..end])));
-                *i = end;
-            }
+    let mut rest = html;
+    let nodes = parse_nodes(&mut rest, None);
+    assert!(rest.is_empty(), "nothing opened what closes at `{rest}`");
+    nodes
+}
+
+/// The part of `rest` before `end`, leaving `rest` after it.
+fn take_until<'a>(rest: &mut &'a str, end: &str) -> &'a str {
+    let Some((before, after)) = rest.split_once(end) else {
+        panic!("no `{end}` after `{rest}`");
+    };
+    *rest = after;
+    before
+}
+
+/// The nodes up to the end tag of `parent`, which is read too, or up to the end of the markup.
+fn parse_nodes(rest: &mut &str, parent: Option<&str>) -> Vec<Node> {
+    let mut out = Vec::new();
+    while !rest.is_empty() {
+        if let Some(after) = rest.strip_prefix("<!--") {
+            *rest = after;
+            take_until(rest, "-->");
+        } else if rest.starts_with("<!") {
+            take_until(rest, ">");
+        } else if let Some(after) = rest.strip_prefix("</") {
+            let mut after = after;
+            let tag = take_until(&mut after, ">").trim_end();
+            assert_eq!(Some(tag), parent, "mismatched end tag at `{rest}`");
+            *rest = after;
+            return out;
+        } else if let Some(after) = rest.strip_prefix('<') {
+            *rest = after;
+            out.push(parse_element(rest));
+        } else {
+            let end = rest.find('<').unwrap_or(rest.len());
+            out.push(Node::Text(unescape(&rest[..end])));
+            *rest = &rest[end..];
         }
-        assert!(until.is_none(), "unclosed <{until:?}> in {s}");
-        out
     }
-    let mut i = 0;
-    parse_nodes(html, &mut i, None)
+    if let Some(parent) = parent {
+        panic!("<{parent}> does not close");
+    }
+    out
+}
+
+/// The element whose tag name `rest` starts with.
+fn parse_element(rest: &mut &str) -> Node {
+    fn word<'a>(rest: &mut &'a str, stop: impl Fn(char) -> bool) -> &'a str {
+        let (word, after) = rest.split_at(rest.find(stop).unwrap_or(rest.len()));
+        *rest = after;
+        word
+    }
+    let tag = word(rest, |c| c.is_whitespace() || c == '>' || c == '/').to_owned();
+    let mut attrs = Vec::new();
+    let closed = loop {
+        *rest = rest.trim_start();
+        if let Some(after) = rest.strip_prefix("/>") {
+            *rest = after;
+            break true;
+        }
+        if let Some(after) = rest.strip_prefix('>') {
+            *rest = after;
+            break VOID.contains(&tag.as_str());
+        }
+        let name = word(rest, |c| c.is_whitespace() || matches!(c, '=' | '>' | '/'));
+        assert!(!name.is_empty(), "<{tag}> does not end at `{rest}`");
+        let value = match rest.strip_prefix('=') {
+            None => "",
+            Some(after) => {
+                *rest = after;
+                match rest.chars().next() {
+                    Some(quote @ ('"' | '\'')) => {
+                        *rest = &rest[1..];
+                        take_until(rest, quote.encode_utf8(&mut [0; 4]))
+                    }
+                    _ => word(rest, |c| c.is_whitespace() || c == '>'),
+                }
+            }
+        };
+        attrs.push((name.to_owned(), unescape(value)));
+    };
+    let children = if closed {
+        Vec::new()
+    } else if matches!(tag.as_str(), "style" | "script") {
+        vec![Node::Text(
+            take_until(rest, &format!("</{tag}>")).to_owned(),
+        )]
+    } else {
+        parse_nodes(rest, Some(&tag))
+    };
+    Node::Element {
+        tag,
+        attrs,
+        children,
+    }
 }
 
 /// A rendered component: every top-level node it wrote, so a rule that must see
@@ -206,6 +249,7 @@ pub fn parse(html: &str) -> Vec<Node> {
 /// [`Rendered::root`], the first element, which is what every clause reads.
 #[derive(Debug, Clone)]
 pub struct Rendered {
+    /// The top-level nodes, in order.
     pub roots: Vec<Node>,
 }
 
@@ -835,26 +879,29 @@ pub fn declared_height_at(classes: &str, coarse: bool) -> Option<u32> {
 // ─── The clause evaluator ───────────────────────────────────────────────────────────────────
 
 /// A variant table's rows: (variant, value).
-pub type Rows = Vec<(&'static str, String)>;
+pub type Rows<'a> = Vec<(&'a str, String)>;
 
 /// One component under contract.
-pub struct Case {
-    /// Registry name — `/v1/rs/{name}`.
-    pub name: &'static str,
-    pub contract: &'static str,
+#[derive(Debug, Clone, Default)]
+pub struct Case<'a> {
+    /// The component's name in the registry.
+    pub name: &'a str,
+    /// The contract's text: a component module's `CONTRACT`.
+    pub contract: &'a str,
     /// Named render states. `default` is required.
-    pub states: Vec<(&'static str, Rendered)>,
+    pub states: Vec<(&'a str, Rendered)>,
     /// Prop defaults a `<name>` subject can resolve to.
-    pub defaults: Vec<(&'static str, String)>,
+    pub defaults: Vec<(&'a str, String)>,
     /// Variant tables: (enum, column, [(variant, value)]).
-    pub columns: Vec<(&'static str, &'static str, Rows)>,
+    pub columns: Vec<(&'a str, &'a str, Rows<'a>)>,
     /// The inline `style` properties this component still renders, a recorded gap rather than
     /// a hidden one (#481); `--*` admits any custom property. Empty for every component that
     /// meets the CSP rule. [`Case::check`] fails any other property, and an entry no state
     /// renders any more, so the list only shrinks.
-    pub allowed_styles: &'static [&'static str],
+    pub allowed_styles: &'a [&'a str],
 }
 
+/// A clause's words: a quoted string is one, quotes included.
 pub fn tokens(line: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut chars = line.chars().peekable();
@@ -888,6 +935,7 @@ pub fn tokens(line: &str) -> Vec<String> {
     out
 }
 
+/// A word without its quotes.
 pub fn unquote(t: &str) -> &str {
     t.strip_prefix('"')
         .and_then(|t| t.strip_suffix('"'))
@@ -987,6 +1035,7 @@ pub fn holds(value: &str, pred: &[String]) -> Result<bool, String> {
     }
 }
 
+/// The attribute a contract's name for it stands for.
 pub fn root_attr(name: &str) -> Option<&'static str> {
     match name {
         "slot" => Some("data-slot"),
@@ -998,7 +1047,17 @@ pub fn root_attr(name: &str) -> Option<&'static str> {
     }
 }
 
-impl Case {
+impl<'a> Case<'a> {
+    /// A component's contract, with no state drawn yet.
+    pub fn new(name: &'a str, contract: &'a str) -> Self {
+        Case {
+            name,
+            contract,
+            ..Case::default()
+        }
+    }
+
+    /// The root element of a state.
     pub fn state(&self, name: &str) -> Result<&Node, String> {
         self.states
             .iter()
@@ -1007,7 +1066,8 @@ impl Case {
             .ok_or_else(|| format!("no `{name}` state is rendered for {}", self.name))
     }
 
-    pub fn column(&self, enm: &str, col: &str) -> Result<&Rows, String> {
+    /// A variant table.
+    pub fn column(&self, enm: &str, col: &str) -> Result<&Rows<'a>, String> {
         self.columns
             .iter()
             .find(|(e, c, _)| *e == enm && *c == col)
@@ -1015,6 +1075,7 @@ impl Case {
             .ok_or_else(|| format!("no `{enm} {col}` table"))
     }
 
+    /// Whether one clause holds. A clause that cannot be answered is an `Err`.
     pub fn evaluate(&self, clause: &str) -> Result<bool, String> {
         let t = tokens(clause);
         let first = t.first().ok_or("empty clause")?.as_str();
@@ -1143,83 +1204,82 @@ impl Case {
         ))
     }
 
-    pub fn check(&self) {
-        let slot = self
-            .state("default")
-            .unwrap()
-            .attr("data-slot")
-            .map(str::to_owned);
-        for (state, root) in &self.states {
-            assert_eq!(
-                root.attr("data-slot").map(str::to_owned),
-                slot,
-                "{}: the `{state}` state renders a different data-slot",
-                self.name
-            );
-        }
+    /// Everything that breaks the contract, as sentences; empty when it is kept.
+    pub fn failures(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        let slot = match self.state("default") {
+            Ok(root) => root.attr("data-slot"),
+            Err(why) => return vec![why],
+        };
         let mut used: Vec<&str> = Vec::new();
-        let mut styled: Vec<String> = Vec::new();
-        for (state, r) in &self.states {
-            for e in r.elements() {
+        for (state, rendered) in &self.states {
+            if rendered.attr("data-slot") != slot {
+                out.push(format!("the `{state}` state renders a different data-slot"));
+            }
+            for e in rendered.elements() {
                 let Some(style) = e.attr("style") else {
                     continue;
                 };
                 let properties = style_properties(style);
-                let banned: Vec<&String> = properties
-                    .iter()
-                    .filter(
-                        |p| match self.allowed_styles.iter().find(|a| allows(a, p)) {
-                            Some(a) => {
-                                used.push(*a);
-                                false
-                            }
-                            None => true,
-                        },
-                    )
-                    .collect();
-                if properties.is_empty() || !banned.is_empty() {
-                    styled.push(format!("[{state}] <{}> style=\"{style}\"", e.tag()));
+                let mut banned = properties.is_empty();
+                for property in &properties {
+                    match self.allowed_styles.iter().find(|a| allows(a, property)) {
+                        Some(allowed) => used.push(allowed),
+                        None => banned = true,
+                    }
+                }
+                if banned {
+                    out.push(format!(
+                        "an inline style attribute, which a strict Content-Security-Policy \
+                         blocks (#444), with a property outside its allowed {:?}: [{state}] <{}> style=\"{style}\"",
+                        self.allowed_styles,
+                        e.tag()
+                    ));
                 }
             }
         }
-        assert!(
-            styled.is_empty(),
-            "{}: an inline style attribute, which a strict Content-Security-Policy blocks \
-             (#444){}: {styled:?}",
-            self.name,
-            if self.allowed_styles.is_empty() {
-                String::new()
-            } else {
-                format!(
-                    ", with a property outside its allowed {:?}",
-                    self.allowed_styles
-                )
-            }
-        );
         for allowed in self.allowed_styles {
-            assert!(
-                used.contains(allowed),
-                "{}: no state renders an inline `{allowed}` any more: remove it from its \
-                 allowed_styles (#481)",
-                self.name
-            );
+            if !used.contains(allowed) {
+                out.push(format!(
+                    "no state renders an inline `{allowed}` any more: remove it from its \
+                     allowed_styles (#481)"
+                ));
+            }
         }
         let list = clauses(self.contract);
-        assert!(!list.is_empty(), "{}: an empty contract", self.name);
+        if list.is_empty() {
+            out.push("an empty contract".to_owned());
+        }
         for clause in list {
             match self.evaluate(clause) {
                 Ok(true) => {}
-                Ok(false) => panic!("{}: contract clause fails: `{clause}`", self.name),
-                Err(why) => panic!(
-                    "{}: contract clause cannot be evaluated, which is a failure, not a pass \
-                     (RFC-0006 FM-12): `{clause}` — {why}",
-                    self.name
-                ),
+                Ok(false) => out.push(format!("contract clause fails: `{clause}`")),
+                Err(why) => out.push(format!(
+                    "contract clause cannot be evaluated, which is a failure, not a pass \
+                     (RFC-0006 FM-12): `{clause}`: {why}"
+                )),
             }
         }
+        out
+    }
+
+    /// Panic with everything that breaks the contract.
+    ///
+    /// # Panics
+    ///
+    /// When [`Case::failures`] has any.
+    pub fn check(&self) {
+        let failures = self.failures();
+        assert!(
+            failures.is_empty(),
+            "{}:\n  {}",
+            self.name,
+            failures.join("\n  ")
+        );
     }
 }
 
+/// A variant table's rows, from every variant of an enum.
 pub fn rows<T: Copy>(
     all: &[T],
     slug: fn(T) -> &'static str,
@@ -1376,4 +1436,57 @@ pub fn select<'a>(root: &'a Node, selector: &str) -> Result<Vec<&'a Node>, Strin
         set = next;
     }
     Ok(set)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_reads_what_any_renderer_writes() {
+        let html = "<!doctype html>\n<!-- a <b> note --><p\n  id='a \"b\"' data-x=1 hidden class=\"c&#60;d\">\
+                    one<br>two &amp; <img src=x/>\
+                    <style>a > b { }</style><i/></p\n>";
+        let nodes = parse(html);
+        let p = nodes.iter().find(|n| n.tag() == "p").unwrap();
+        assert_eq!(p.attr("id"), Some("a \"b\""));
+        assert_eq!(p.attr("data-x"), Some("1"));
+        assert_eq!(p.attr("hidden"), Some(""));
+        assert_eq!(p.attr("class"), Some("c<d"));
+        assert_eq!(p.text(), "onetwo & a > b { }");
+        let tags: Vec<&str> = p.elements().iter().map(|e| e.tag()).collect();
+        assert_eq!(tags, ["p", "br", "img", "style", "i"]);
+    }
+
+    #[test]
+    fn markup_that_does_not_close_is_refused() {
+        for html in ["<p>", "<p></b>", "</p>", "<p", "<p a=\"b>", "<!-- a", "<=>"] {
+            assert!(std::panic::catch_unwind(|| parse(html)).is_err(), "{html}");
+        }
+    }
+
+    #[test]
+    fn a_port_is_told_what_it_breaks() {
+        const CONTRACT: &str =
+            "contract\n  slot is \"tile\"\n  when busy shows p \"Wait\"\n  tint is \"gold\"\nend";
+        let case = |busy: &str| Case {
+            states: vec![
+                (
+                    "default",
+                    Rendered::from_html("<p data-slot=tile>Ready</p>"),
+                ),
+                ("busy", Rendered::from_html(busy)),
+            ],
+            defaults: vec![("tint", "gold".to_owned())],
+            ..Case::new("tile", CONTRACT)
+        };
+        assert_eq!(
+            case("<p data-slot=tile>Wait</p>").failures(),
+            Vec::<String>::new()
+        );
+        let failures = case("<p data-slot=box style='color: red'>No</p>").failures();
+        assert_eq!(failures.len(), 3, "{failures:#?}");
+        // With no state drawn there is nothing to hold.
+        assert_eq!(Case::new("tile", CONTRACT).failures().len(), 1);
+    }
 }

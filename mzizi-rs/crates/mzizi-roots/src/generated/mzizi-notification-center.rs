@@ -101,7 +101,7 @@ impl Action {
     }
 }
 
-/// Props for [`MziziNotificationCenter`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziNotificationCenterProps {
     /// Whether the panel is currently shown.

@@ -232,7 +232,7 @@ impl Action {
     }
 }
 
-/// Props for [`DocsEngine`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DocsEngineProps {
     /// Every page the portal knows about.

@@ -121,7 +121,7 @@ impl Action {
     }
 }
 
-/// Props for [`UpdatePrompt`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UpdatePromptProps {
     /// Whether the prompt is shown.

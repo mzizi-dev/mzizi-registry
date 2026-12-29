@@ -736,6 +736,7 @@ name = "mzizi-roots"
 version = "0.28.0"
 dependencies = [
  "js-sys",
+ "mzizi-roots",
  "mzizi-tokens",
  "qrcode",
  "regex",

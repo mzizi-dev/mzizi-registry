@@ -361,7 +361,7 @@ export const CAPTION_EXCEPTIONS: Readonly<Record<string, number>> = {
  * A component with NO known layer (`COMPONENT_LAYERS` has no entry) is held to `BUNDU_FLOOR.spacing.insetPx` (14) and
  * `gapPx` (7): today's floors, so enforcement is never weaker than before. The checker reads each class's own
  * value; `label` is the owner's floor for a label and its field, which the markup check cannot see and is not enforced
- * by it. `contracts/runner.ts` and mzizi-rs/contract-eval hold copies, pinned by `__tests__/spacing-floor.test.ts`.
+ * by it. `contracts/runner.ts` and mzizi-roots' contract module hold copies, pinned by `__tests__/spacing-floor.test.ts`.
  */
 export type SpacingLayer =
   "pills" | "chips" | "controls" | "cards" | "containers" | "layout";

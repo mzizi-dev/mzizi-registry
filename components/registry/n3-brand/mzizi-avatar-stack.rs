@@ -1,7 +1,7 @@
 //! MZIZI AVATAR STACK — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-avatar-stack.tsx`: an overlapping social-proof stack that shows
-//! up to `max` avatars, then a `+N` overflow bubble, then an optional "<total> <label>" line.
+//! up to `max` avatars, then a `+N` overflow bubble, then an optional `<total> <label>` line.
 //! Same `data-slot`, same classes, same accessible summary.
 //!
 //! Purely presentational and server-safe, like the `.tsx`. The group carries the summary as
@@ -17,7 +17,7 @@
 use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -134,7 +134,7 @@ pub fn stack_layout(
     }
 }
 
-/// Props for [`MziziAvatarStack`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziAvatarStackProps {
     /// The people to draw, in order.

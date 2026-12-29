@@ -123,7 +123,7 @@ impl Action {
     }
 }
 
-/// Props for [`MziziToastProvider`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziToastProviderProps {
     /// Where the toast stack is anchored.

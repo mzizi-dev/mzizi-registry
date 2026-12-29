@@ -222,7 +222,7 @@ impl Action {
     }
 }
 
-/// Props for [`MziziBottomNav`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziBottomNavProps {
     /// The nav items to render, including at most one FAB.

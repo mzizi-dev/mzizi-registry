@@ -75,7 +75,7 @@ impl Action {
     }
 }
 
-/// Props for [`MziziPersistentPlayer`].
+/// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MziziPersistentPlayerProps {
     /// The currently loaded track, or `None` to render nothing.

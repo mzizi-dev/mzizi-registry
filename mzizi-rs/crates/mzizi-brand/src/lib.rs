@@ -11,3 +11,8 @@
 
 pub use mzizi_roots::brand::*;
 pub use mzizi_roots::{Node, event, node, render_to_string, tokens};
+
+/// Runs the README's examples.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeExamples;
