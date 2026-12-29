@@ -30,7 +30,8 @@ architecture it's also public so mzizi should never limit to our providers."
    A component that formats money takes `currency` and `locale` as required props.
 3. **Format with the currency's own digits, for the reader's locale.** Use
    `formatMoney(money, locale)` from the `money` module (`Intl.NumberFormat`, the
-   currency's minor-unit digits, the decimal placed from the integer). Put the exact
+   currency's minor-unit digits from ISO 4217, the decimal placed from the integer), or
+   `Money::format` from its Rust sibling in `mzizi-roots`. Put the exact
    decimal in a machine-readable place (`<data value>`), as `app/money` does.
 4. **Refuse what is malformed.** A code that is not three capital letters, or an
    amount that is not an integer, is an error, not something to show as best it can.
@@ -40,7 +41,8 @@ architecture it's also public so mzizi should never limit to our providers."
 
 ## Where it applies
 
-`money`, `app/money` and `app/plan-summary` follow it, and
+`money`, `app/money`, `app/plan-summary` and the parts of a pay page (`ui/order-summary`,
+`ui/payment-method-picker`, `ui/payment-status`, `ui/payment-receipt`) follow it, and
 `__tests__/components/provider-neutral-billing.test.ts` scans them for provider names,
 platform tokens and currency or locale defaults. The older payment components
 (`price-display`, `currency-input`, `mobile-money-selector`, `wallet-card` and others)
