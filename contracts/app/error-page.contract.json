@@ -18,11 +18,7 @@
       "identity": "contract"
     },
     "rs": null,
-    "related": [
-      "error-page",
-      "mzizi-error-screen",
-      "app-state-message"
-    ]
+    "related": ["error-page", "mzizi-error-screen", "app-state-message"]
   },
   "props": [
     {
@@ -30,13 +26,7 @@
       "type": "403 | 404 | 500 | 503 | \"offline\"",
       "required": false,
       "default": 404,
-      "values": [
-        403,
-        404,
-        500,
-        503,
-        "offline"
-      ],
+      "values": [403, 404, 500, 503, "offline"],
       "description": "What went wrong. It picks the picture and the words."
     },
     {
@@ -134,25 +124,13 @@
     }
   },
   "accessibility": {
-    "roles": [
-      "heading",
-      "link"
-    ],
-    "keyboard": [
-      "Tab reaches each link."
-    ],
-    "focus": [
-      "`--ring` focus ring."
-    ],
+    "roles": ["heading", "link"],
+    "keyboard": ["Tab reaches each link."],
+    "focus": ["`--ring` focus ring."],
     "aria": [
       "The title is the page's h1. The picture is hidden from screen readers, because the title says it."
     ],
-    "wcag": [
-      "1.3.1",
-      "2.4.6",
-      "2.5.8",
-      "3.1.5"
-    ]
+    "wcag": ["1.3.1", "2.4.6", "2.5.8", "3.1.5"]
   },
   "density": [],
   "theming": {

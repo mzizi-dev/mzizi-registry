@@ -18,22 +18,14 @@
       "identity": "contract"
     },
     "rs": null,
-    "related": [
-      "offline-banner",
-      "mzizi-sync-status",
-      "mzizi-update-prompt"
-    ]
+    "related": ["offline-banner", "mzizi-sync-status", "mzizi-update-prompt"]
   },
   "props": [
     {
       "name": "state",
       "type": "\"offline\" | \"saved\" | \"waiting\"",
       "required": false,
-      "values": [
-        "offline",
-        "saved",
-        "waiting"
-      ],
+      "values": ["offline", "saved", "waiting"],
       "description": "What the app knows. Without it, the notice watches the browser's connection."
     },
     {
@@ -90,26 +82,14 @@
     }
   },
   "accessibility": {
-    "roles": [
-      "status",
-      "button"
-    ],
-    "keyboard": [
-      "Tab reaches the close button. Enter and Space close it."
-    ],
-    "focus": [
-      "`--ring` focus ring. The notice never takes the focus."
-    ],
+    "roles": ["status", "button"],
+    "keyboard": ["Tab reaches the close button. Enter and Space close it."],
+    "focus": ["`--ring` focus ring. The notice never takes the focus."],
     "aria": [
       "A polite live region (role=\"status\") that is there from the start, so what it says is read out.",
       "The picture is hidden from screen readers."
     ],
-    "wcag": [
-      "1.4.1",
-      "2.1.1",
-      "2.5.8",
-      "4.1.3"
-    ]
+    "wcag": ["1.4.1", "2.1.1", "2.5.8", "4.1.3"]
   },
   "density": [],
   "theming": {
@@ -124,19 +104,14 @@
       "--status-warning-text"
     ],
     "brandOverlay": "Nothing changes by brand but `--ring`.",
-    "statusColours": [
-      "gold",
-      "malachite"
-    ]
+    "statusColours": ["gold", "malachite"]
   },
   "noJs": {
     "script": "enhancement",
     "without": "With `state` the line shows, with no close button. Without it, nothing shows.",
     "with": "It watches the connection, and a person can close it."
   },
-  "responsive": [
-    "As wide as its words, up to 35rem, inside the page's edge."
-  ],
+  "responsive": ["As wide as its words, up to 35rem, inside the page's edge."],
   "contract": "contract\n  slot is \"connection-notice\"\n  role is \"status\"\n  uses connection-notice-line\nend",
   "checks": [
     {
