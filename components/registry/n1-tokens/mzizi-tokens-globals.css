@@ -58,6 +58,26 @@
 
 @custom-variant dark (&:is(.dark *), &:is([data-theme="dark"] *));
 
+/* The state of a control: open, checked, active. Radix writes it as data-state="open", which
+ * Tailwind's own `data-open:` does not match, so without these a switch, a tab or a menu looks
+ * the same on and off. The sidebar sets a bare data-active, so that name takes both forms. */
+@custom-variant data-open (&[data-state="open"]);
+@custom-variant data-closed (&[data-state="closed"]);
+@custom-variant data-active (&[data-state="active"], &[data-active]:not([data-active="false"]));
+@custom-variant data-inactive (&[data-state="inactive"]);
+@custom-variant data-checked (&[data-state="checked"]);
+@custom-variant data-unchecked (&[data-state="unchecked"]);
+@custom-variant data-indeterminate (&[data-state="indeterminate"]);
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+/* A border with no colour class takes the border role, not the text colour. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
 @theme inline {
   /* ── FAMILIES ────────────────────────────────────────────────────────────── */
   --color-cobalt: var(--mineral-cobalt);

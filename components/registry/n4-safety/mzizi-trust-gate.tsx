@@ -79,8 +79,8 @@ export function MziziTrustGate({
   const percent = Math.min(100, Math.round((userScore / Math.max(requiredScore, 0.01)) * 100))
 
   React.useEffect(() => {
-    if (!hasAccess) log.info(`blocked: score=${userScore}, required=${requiredScore}`)
-  }, [hasAccess, userScore, requiredScore, log])
+    if (!hasAccess) log.info("blocked: the score is under the one required")
+  }, [hasAccess, log])
 
   if (loading)
     return (
