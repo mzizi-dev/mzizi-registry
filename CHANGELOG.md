@@ -14,7 +14,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Releases the changes merged since 4.83.0 as the next minor (nyuchi/.github#80). An app's side menu opens and closes from one button, follows a swipe, and can take a quarter of a desktop. Two new parts: choosing an icon and a colour, and copying text from the page.
 
-### Added — the side menu that moves the page aside: one button, a swipe to close, a quarter of a desktop (2026-12-29, #PRNUM)
+### Added — the side menu that moves the page aside: one button, a swipe to close, a quarter of a desktop (2026-12-29, #945)
 
 Refs #913.
 
@@ -25,18 +25,18 @@ Refs #913.
 - `mzizi-sidebar` takes `nested="fold"`: a button beside a place shows and hides its own pages, and the place that holds the page being shown starts open. `mzizi-dashboard-layout` passes it on. Without it every page is listed, as before.
 - `app-nav` exports `closeOnSwipe` for an app with its own drawer.
 
-### Added — `mzizi-icon-picker`: choosing the icon and colour of a channel or a project (2026-12-29, #PRNUM)
+### Added — `mzizi-icon-picker`: choosing the icon and colour of a channel or a project (2026-12-29, #945)
 
 Refs #910. Contract `app/icon-picker` 1.0.0, in Astro and React. Two sets of radio buttons post the ids of `project-icons` with their form, and the chosen icon shows in the chosen colour with no script.
 
-### Added — `app-copy-button`, and a group of checkboxes in `app-form-field` (2026-12-29, #PRNUM)
+### Added — `app-copy-button`, and a group of checkboxes in `app-form-field` (2026-12-29, #945)
 
 Refs mzizi-dev/bundu-sdk#40.
 
 - `app-copy-button`, contract `app/copy-button` 1.0.0, in Astro and React: copies the text of an element that the page shows, says so in words, and selects the text where the browser refuses. It stays hidden until its script runs.
 - `app-form-field` 1.3.0: `as="checkbox-group"` with `options` and `values`. A choice in a checkbox or radio group can carry a `hint`, and `columns` sets a group in two or three columns.
 
-### Changed — the count of a view in `app-tab-nav` is read with its name (2026-12-29, #PRNUM)
+### Changed — the count of a view in `app-tab-nav` is read with its name (2026-12-29, #945)
 
 `app-tab-nav` 1.1.0. "Invited, 3" in place of "Invited3" in some screen readers.
 
