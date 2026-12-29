@@ -356,7 +356,7 @@ The registry holds every format of every component. Nothing is authored anywhere
   brand assets, the contract runner) and `@bundu/server` (the `n4-safety/server-*.ts`
   helpers, the TypeScript mirror of `mzizi-roots-server`) from this repo at a pinned commit
   (`pnpm registry:sync`). Its CI fails on any drift from that commit (`pnpm registry:check`;
-  [packages-npm#38](https://github.com/mzizi-dev/packages-npm/pull/38)). A component is
+  [bundu-sdk#38](https://github.com/mzizi-dev/bundu-sdk/pull/38)). A component is
   never fixed there: it is fixed here and the pin is bumped.
 - The crates (§3) compile the registry's `.rs` files, and `pnpm rust:generate:check` fails
   on a stale copy (§2.4).

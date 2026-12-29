@@ -35,6 +35,10 @@ export interface MineralToken {
   containerLight: string;
   onContainerDark: string;
   onContainerLight: string;
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on `base` and `surface` (#316). */
+  textDark: string;
+  /** The same in light. */
+  textLight: string;
   sortOrder: number;
   origin: string;
   symbolism: string;
@@ -46,6 +50,10 @@ export interface HeritageToken {
   cssVar: string;
   darkHex: string;
   lightHex: string;
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on `base` and `surface` (#316). */
+  textDark: string;
+  /** The same in light. */
+  textLight: string;
   sortOrder: number;
   origin: string;
   symbolism: string;
@@ -64,6 +72,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#E3F2FD",
     onContainerDark: "#B3E5FC",
     onContainerLight: "#002966",
+    textDark: "#86DCFF",
+    textLight: "#0047AB",
     sortOrder: 0,
     origin: "Katanga (DRC) and Zambian Copperbelt",
     symbolism: "Digital future, trust, knowledge",
@@ -80,6 +90,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#F3E5F5",
     onContainerDark: "#E1BEE7",
     onContainerLight: "#2E004D",
+    textDark: "#DCC8FF",
+    textLight: "#4B0082",
     sortOrder: 1,
     origin: "Merelani Hills, Tanzania",
     symbolism: "Premium, creativity, connection",
@@ -96,6 +108,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#E0F2F1",
     onContainerDark: "#A7FFEB",
     onContainerLight: "#00332B",
+    textDark: "#64FFDA",
+    textLight: "#004D40",
     sortOrder: 2,
     origin: "Congo Copper Belt",
     symbolism: "Growth, nature, success",
@@ -112,6 +126,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#FFF8E1",
     onContainerDark: "#FFECB3",
     onContainerLight: "#3E2723",
+    textDark: "#FFD740",
+    textLight: "#5D4037",
     sortOrder: 3,
     origin: "Ghana, South Africa, Mali",
     symbolism: "Honey, rewards, warmth",
@@ -128,6 +144,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#F5E6D3",
     onContainerDark: "#F5E6D3",
     onContainerLight: "#5D2906",
+    textDark: "#EBCCA3",
+    textLight: "#7B3F23",
     sortOrder: 4,
     origin: "Pan-African Sahel",
     symbolism: "Earth, community, grounding",
@@ -144,6 +162,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#E8EAF6",
     onContainerDark: "#C5CAE9",
     onContainerLight: "#141A5C",
+    textDark: "#C6CFFF",
+    textLight: "#283593",
     sortOrder: 5,
     origin: "Kunene River, Namibia & South Africa",
     symbolism: "Intelligence, depth, reasoning",
@@ -160,6 +180,8 @@ export const minerals: MineralToken[] = [
     containerLight: "#FBE4DA",
     onContainerDark: "#FFD3C2",
     onContainerLight: "#5C2410",
+    textDark: "#FFC3B0",
+    textLight: "#7E3B24",
     sortOrder: 6,
     origin: "Central African Copperbelt, Zambia & DRC",
     symbolism: "Connection, foundation, stewardship",
@@ -173,6 +195,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-indigo",
     darkHex: "#7986CB",
     lightHex: "#4527A0",
+    textDark: "#CBD0EB",
+    textLight: "#4527A0",
     sortOrder: 0,
     origin: "Indigofera, West Africa textile tradition",
     symbolism: "Dusk, depth, the dyer's craft",
@@ -183,6 +207,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-savanna",
     darkHex: "#E5C158",
     lightHex: "#8D6E1A",
+    textDark: "#EBCF7D",
+    textLight: "#614C12",
     sortOrder: 1,
     origin: "Sub-Saharan grasslands",
     symbolism: "Sun-dried grass, open land, the dry season",
@@ -193,6 +219,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-baobab",
     darkHex: "#A1887F",
     lightHex: "#4E342E",
+    textDark: "#D9CFCC",
+    textLight: "#4E342E",
     sortOrder: 2,
     origin: "Adansonia, across the African continent",
     symbolism: "The tree of life, age, shelter",
@@ -203,6 +231,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-sunset",
     darkHex: "#FF7043",
     lightHex: "#D84315",
+    textDark: "#FFC3B0",
+    textLight: "#8F2C0E",
     sortOrder: 3,
     origin: "The African horizon at dusk",
     symbolism: "Day's end, warmth, the gathering hour",
@@ -213,6 +243,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-river",
     darkHex: "#4DD0E1",
     lightHex: "#006064",
+    textDark: "#84DFEA",
+    textLight: "#00585C",
     sortOrder: 4,
     origin: "The great African rivers — Zambezi, Nile, Congo",
     symbolism: "Flow, life, the journey",
@@ -223,6 +255,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-hematite",
     darkHex: "#90A4AE",
     lightHex: "#546E7A",
+    textDark: "#C9D2D7",
+    textLight: "#3E515A",
     sortOrder: 5,
     origin: "Sishen & Thabazimbi, South Africa",
     symbolism: "Foundation, endurance, the substrate",
@@ -233,6 +267,8 @@ export const heritageColors: HeritageToken[] = [
     cssVar: "--color-kalahari",
     darkHex: "#E8D9B5",
     lightHex: "#C9B589",
+    textDark: "#E8D9B5",
+    textLight: "#564E3B",
     sortOrder: 6,
     origin: "Kalahari & Namib, Southern Africa",
     symbolism: "Openness, space, the light pole",
@@ -248,6 +284,10 @@ export interface ExperimentalToken {
   containerDark: string;
   onContainerLight: string;
   onContainerDark: string;
+  /** The family as body text on the page in dark: APCA Lc 75 and 7:1 on `base` and `surface` (#316). */
+  textDark: string;
+  /** The same in light. */
+  textLight: string;
   uiLight: string;
   uiDark: string;
   /** Position on the seven-point hue wheel, 0-6. */
@@ -264,6 +304,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#352721",
     onContainerLight: "#7A3115",
     onContainerDark: "#EBA68A",
+    textDark: "#EEC9BA",
+    textLight: "#803B1F",
     uiLight: "#CD5F33",
     uiDark: "#BB562D",
     heptagonIndex: 0,
@@ -277,6 +319,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#333521",
     onContainerLight: "#48510E",
     onContainerDark: "#B6CE23",
+    textDark: "#CDD69C",
+    textLight: "#4B5415",
     uiLight: "#7E8C22",
     uiDark: "#768420",
     heptagonIndex: 1,
@@ -290,6 +334,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#213521",
     onContainerLight: "#0F570F",
     onContainerDark: "#28DB28",
+    textDark: "#A4DFA4",
+    textLight: "#175C17",
     uiLight: "#259725",
     uiDark: "#228D22",
     heptagonIndex: 2,
@@ -303,6 +349,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#213532",
     onContainerLight: "#0E554B",
     onContainerDark: "#24D6BC",
+    textDark: "#A3DCD4",
+    textLight: "#16594F",
     uiLight: "#249383",
     uiDark: "#218A7A",
     heptagonIndex: 3,
@@ -316,6 +364,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#212735",
     onContainerLight: "#1A409B",
     onContainerDark: "#99B2EE",
+    textDark: "#C4D1F1",
+    textLight: "#274AA1",
     uiLight: "#577BD6",
     uiDark: "#426CD1",
     heptagonIndex: 4,
@@ -329,6 +379,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#2D2135",
     onContainerLight: "#661B9E",
     onContainerDark: "#CC9FEF",
+    textDark: "#DFC8F2",
+    textLight: "#6F28A6",
     uiLight: "#A35DD8",
     uiDark: "#9749D3",
     heptagonIndex: 5,
@@ -342,6 +394,8 @@ export const experimentalColors: ExperimentalToken[] = [
     containerDark: "#35212D",
     onContainerLight: "#841656",
     onContainerDark: "#ED98C9",
+    textDark: "#F1C4DD",
+    textLight: "#8F2361",
     uiLight: "#D34998",
     uiDark: "#CA3188",
     heptagonIndex: 6,
