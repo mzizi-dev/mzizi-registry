@@ -1,0 +1,180 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/pick-list",
+  "title": "PickList",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "A list to pick from while typing: what \"/\" offers in a message box, or an app's commands under a search box. It narrows as a person types, and focus stays in the field.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-pick-list",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/PickList.astro",
+      "since": "2.4.0"
+    },
+    "tsx": {
+      "registry": "mzizi-pick-list",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page. Options are `<id>-0` and on."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the list, such as \"Skills\"."
+    },
+    {
+      "name": "items",
+      "type": "PickItem[]",
+      "required": false,
+      "description": "`value`, `label`, and what is known of `about`, `hint`, `group` and `find`. Items of one group follow each other."
+    },
+    {
+      "name": "field",
+      "type": "string",
+      "required": true,
+      "description": "The id of the field it serves."
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false,
+      "description": "Opens the list over the field while a word after it is typed, such as \"/\". Without it the list is always there and the whole field narrows it."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "default": "Nothing matches.",
+      "description": "Shown when nothing matches. With `trigger` the list closes instead."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A pick tells the app with a `mzizi-pick` event on the list; `detail.value` is the item's.",
+    "With `trigger`, a pick takes only the word away: what else was written stays.",
+    "While it is open, Enter picks and the message box does not send.",
+    "It carries no class: `styles/pattern/mzizi-chat.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "c",
+        "label": "Commands",
+        "field": "q",
+        "items": [
+          {
+            "value": "law",
+            "label": "Zimbabwe law",
+            "about": "Acts and taxes",
+            "group": "Skills"
+          },
+          {
+            "value": "all",
+            "label": "All plugins",
+            "hint": "3"
+          }
+        ]
+      }
+    },
+    "slash": {
+      "props": {
+        "id": "s",
+        "label": "Skills",
+        "field": "q",
+        "trigger": "/",
+        "items": [
+          {
+            "value": "law",
+            "label": "Zimbabwe law",
+            "about": "Acts and taxes",
+            "group": "Skills"
+          },
+          {
+            "value": "all",
+            "label": "All plugins",
+            "hint": "3"
+          }
+        ]
+      }
+    },
+    "none": {
+      "props": {
+        "id": "c",
+        "label": "Commands",
+        "field": "q",
+        "items": [],
+        "empty": "Hapana"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["listbox", "option", "group"],
+    "keyboard": [
+      "Up and Down move, and go round.",
+      "Enter picks.",
+      "Escape closes a list that `trigger` opened, and keeps what was typed."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The list is named by `label`, a group by its name.",
+      "`aria-activedescendant` on the field names the active option."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "The items are listed and can be read. With `trigger` nothing opens, and \"/\" is only a character."
+  },
+  "responsive": ["It takes at most the room over its field, and scrolls."],
+  "contract": "contract\n  slot is \"mzizi-pick-list\"\n  when default shows span \"Zimbabwe law\"\n  when none shows div \"Hapana\"\n  uses pick-item\nend",
+  "checks": [
+    {
+      "say": "It is a named list of options.",
+      "select": "[role=\"listbox\"][aria-label=\"Commands\"] [role=\"option\"]",
+      "count": 2
+    },
+    {
+      "say": "A group is named.",
+      "select": "[role=\"group\"][aria-label=\"Skills\"] [role=\"option\"][data-value=\"law\"]",
+      "count": 1
+    },
+    {
+      "say": "With items the empty words are not shown.",
+      "select": "[data-slot=\"pick-empty\"][hidden]",
+      "count": 1
+    },
+    {
+      "say": "A list that a sign opens starts closed.",
+      "state": "slash",
+      "select": "[data-trigger=\"/\"][hidden]",
+      "count": 1
+    }
+  ]
+}

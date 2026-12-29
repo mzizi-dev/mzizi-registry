@@ -1,0 +1,71 @@
+---
+/**
+ * PickList — a list to pick from while typing: what "/" offers in a message
+ * box, or the commands under a search box. It narrows as a person types, Up and
+ * Down move, Enter picks, Escape closes, and focus stays in the field.
+ *
+ * With `trigger` it opens over its field while a "/word" is typed: put it in the
+ * `picks` slot of `mzizi-message-box`. Without it the list is always there. For
+ * commands, put a search box and the list in one
+ * `<dialog data-slot="command-dialog">`.
+ *
+ * It tells the app with a `mzizi-pick` event whose `detail.value` is the item's.
+ * To change the items from a script, call `fillPicks` in
+ * `mzizi-pick-list-control`.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-chat.css`, which an
+ * app loads once.
+ */
+import { groupPicks, pickWords, type PickItem } from "./mzizi-pick-list-control";
+
+interface Props {
+  /** Unique on the page. */
+  id: string;
+  /** Names the list, such as "Skills". */
+  label: string;
+  items?: PickItem[];
+  /** The id of the field it serves. */
+  field: string;
+  /** Opens the list while a word after it is typed, such as "/". */
+  trigger?: string;
+  /** Shown when nothing matches. With `trigger` the list closes instead. */
+  empty?: string;
+}
+const { id, label, items = [], field, trigger, empty = "Nothing matches." } = Astro.props;
+---
+
+<div id={id} role="listbox" aria-label={label} data-slot="mzizi-pick-list" data-field={field} data-trigger={trigger} hidden={trigger ? true : undefined}>
+  {
+    groupPicks(items).map((group) => (
+      <div role="group" aria-label={group.label || undefined} data-slot="pick-group">
+        {group.label && <div aria-hidden="true" data-slot="pick-title">{group.label}</div>}
+        {group.items.map(({ item, at }) => (
+          <div id={`${id}-${at}`} role="option" aria-selected="false" data-slot="pick-item" data-value={item.value} data-find={pickWords(item)}>
+            <span data-slot="pick-text">
+              <span data-slot="pick-label">{item.label}</span>
+              {item.about && <span data-slot="pick-about">{item.about}</span>}
+            </span>
+            {item.hint && <span data-slot="pick-hint">{item.hint}</span>}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+  {!trigger && <div data-slot="pick-empty" hidden={items.length > 0 ? true : undefined}>{empty}</div>}
+</div>
+
+<script>
+  import { controlPicks } from "./mzizi-pick-list-control";
+
+  const ready = new WeakSet<Element>();
+  function setup(): void {
+    for (const list of document.querySelectorAll<HTMLElement>('[data-slot="mzizi-pick-list"]')) {
+      const field = document.getElementById(list.dataset.field ?? "");
+      if (ready.has(list) || !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) continue;
+      ready.add(list);
+      controlPicks(list, field);
+    }
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

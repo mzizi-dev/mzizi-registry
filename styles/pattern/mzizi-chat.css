@@ -1,0 +1,258 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-chat.css: the Mzizi look of a chat: its messages and the box they are
+ * written in, and the list "/" opens. One look for messages between people and
+ * with an assistant.
+ *
+ * It targets the attributes that mzizi-chat-message, mzizi-message-box and
+ * mzizi-pick-list emit (Astro and React), and reads values only from tokens.css.
+ * Those components carry no classes, so a page that uses them loads this sheet
+ * once.
+ *
+ * Put the messages in one element with data-slot="chat-messages": it spaces them
+ * and is the page's log (role="log").
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --card --destructive --foreground
+ *   --fs-body --fs-small --muted --muted-foreground --primary
+ *   --primary-foreground --radius-unit --ring
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="chat-messages"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.0625rem;
+  min-width: 0;
+}
+
+/* ── A message ────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-chat-message"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  &:is([data-from="me"], [data-from="other"]) {
+    width: fit-content;
+    max-width: min(85%, 36rem);
+    padding: 0.875rem;
+    border-radius: calc(var(--radius-unit) * 3);
+  }
+  &[data-from="me"] {
+    align-self: flex-end;
+    background-color: color-mix(in oklab, var(--primary) 12%, var(--card));
+  }
+  &[data-from="other"] {
+    align-self: flex-start;
+    background-color: var(--card);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+}
+/* Who wrote it: read out always, drawn where it is asked for. */
+[data-slot="message-name"]:not([data-drawn]),
+[data-slot="message-receipt-label"],
+[data-slot="message-box-label"],
+[data-slot="pick-status"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-slot="message-name"][data-drawn] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-slot="message-text"] {
+  min-width: 0;
+  white-space: pre-wrap;
+  /* Text that is already set out in paragraphs keeps its own spacing. */
+  &:has(> :is(p, ul, ol, pre, h2, h3, table)) { white-space: normal; }
+  & > :first-child { margin-block-start: 0; }
+  & > :last-child { margin-block-end: 0; }
+}
+[data-slot="message-attachments"] { display: flex; flex-wrap: wrap; gap: 0.5625rem; }
+[data-slot="message-time"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  [data-from="me"] > & { text-align: end; }
+}
+[data-slot="message-actions"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5625rem; }
+/* It hangs off the corner, out of the flow, so a change of state moves nothing. */
+[data-slot="message-receipt"] {
+  position: absolute;
+  inset-block-start: -0.75rem;
+  inset-inline-start: -0.75rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  & > svg { width: 0.875rem; height: 0.875rem; }
+  &[data-state="failed"] { border-color: var(--destructive); color: var(--destructive); }
+  [data-from="assistant"] > & { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="message-receipt"]:is([data-state="sending"], [data-state="working"]) > svg { animation: message-receipt-turn 1.2s linear infinite; }
+  @keyframes message-receipt-turn { to { transform: rotate(1turn); } }
+}
+
+/* ── The box it is written in ─────────────────────────────────────────────── */
+
+[data-slot="mzizi-message-box"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.4375rem; /* mzizi-spacing-exempt: the text and the round buttons carry their own inset */
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 4);
+  background-color: var(--card);
+  color: var(--foreground);
+  &:focus-within { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
+}
+[data-slot="message-box-text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8125rem;
+  max-height: min(40dvh, 15rem);
+  margin: 0;
+  padding: 0.5625rem 0.875rem; /* mzizi-spacing-exempt: one line of text in a 45px box */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: max(var(--fs-body), 1rem); /* under 16px a phone zooms in on it */
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+  overflow-y: auto;
+  &:focus { outline: none; }
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+}
+[data-slot="message-box-notes"],
+[data-slot="message-box-attachments"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5625rem;
+  padding: 0.4375rem 0.875rem 0; /* mzizi-spacing-exempt: in line with the text under it */
+}
+[data-slot="message-box-bar"],
+[data-slot="message-box-tools"],
+[data-slot="message-box-end"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
+}
+[data-slot="message-box-bar"] { flex-wrap: wrap; }
+[data-slot="message-box-tools"] { flex: 1 1 auto; flex-wrap: wrap; }
+[data-slot="message-box-end"] { flex-shrink: 0; margin-inline-start: auto; }
+[data-slot="message-box-stop"],
+[data-slot="message-box-send"] {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  & > svg { width: 1.25rem; height: 1.25rem; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:disabled { background-color: var(--muted); color: var(--muted-foreground); cursor: default; }
+}
+[data-slot="message-box-stop"] { background-color: var(--foreground); color: var(--background); }
+[data-slot="mzizi-message-box"][data-state="busy"] [data-slot="message-box-send"],
+[data-slot="mzizi-message-box"]:not([data-state="busy"]) [data-slot="message-box-stop"] { display: none; }
+/* Nothing written yet: quiet until there is something to send. */
+[data-slot="message-box-text"]:placeholder-shown ~ [data-slot="message-box-bar"] [data-slot="message-box-send"] {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* ── The list to pick from ────────────────────────────────────────────────── */
+
+[data-slot="mzizi-pick-list"] {
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: min(60dvh, 26rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4375rem; /* mzizi-spacing-exempt: each row carries its own inset */
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  /* It opens over its field, never over the words being typed. */
+  &[data-trigger] {
+    position: absolute;
+    z-index: 20;
+    inset-inline: 0;
+    bottom: calc(100% + 0.4375rem);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius-unit) * 3);
+    background-color: var(--card);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+  &[hidden],
+  & [hidden] { display: none; }
+}
+[data-slot="pick-title"] {
+  padding: 0.5625rem 0.875rem 0.25rem; /* mzizi-spacing-exempt: a heading close to its rows */
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+[data-slot="pick-item"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.875rem;
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: one or two lines in a 45px row */
+  border-radius: calc(var(--radius-unit) * 2);
+  cursor: pointer;
+  /* A bar as well as a tint, so it does not lean on colour alone. */
+  &[aria-selected="true"] { background-color: var(--muted); box-shadow: inset 3px 0 0 var(--primary); }
+}
+[data-slot="pick-text"] { flex: 1 1 5rem; display: grid; min-width: 0; overflow-wrap: anywhere; }
+[data-slot="pick-about"],
+[data-slot="pick-hint"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="pick-hint"] { flex-shrink: 0; }
+[data-slot="pick-empty"] { padding: 1.75rem 0.875rem; color: var(--muted-foreground); text-align: center; }
+
+/* The commands of an app: a search box over the list. */
+[data-slot="command-dialog"] {
+  box-sizing: border-box;
+  width: min(40rem, calc(100vw - 2.125rem));
+  max-height: calc(100dvh - 2.125rem);
+  margin: min(12dvh, 6rem) auto auto;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  color: var(--foreground);
+  &::backdrop { background-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+  & > [data-slot="mzizi-pick-list"] { margin-block-start: 0.4375rem; padding-inline: 0; }
+}

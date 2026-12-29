@@ -1,0 +1,83 @@
+---
+/**
+ * MessageBox — where a message is written: a box that grows with what is typed,
+ * a row of tools under it, and one round button that sends, or stops an answer
+ * that is being written (`data-state="busy"`, which an app's script may set).
+ *
+ * It is a form, so it sends with no script. Its one small script lets Enter send
+ * and Shift+Enter start a new line, and does not send a message of spaces, or any
+ * while it is busy. Slots: `picks` (a `mzizi-pick-list` that "/" opens over it),
+ * `notes` (chips over the text: offline, a picked skill), `attachments`, `tools`
+ * (add, choose a model) and `end` (a microphone, beside the round button).
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-chat.css`, which an
+ * app loads once.
+ */
+import Icon from "./site-icon.astro";
+
+interface Props {
+  /** Names the box, such as "Message Shamwari". Not drawn. */
+  label: string;
+  /** Unique on the page: the id of the text. The form's is `<id>-form`. */
+  id: string;
+  name?: string;
+  placeholder?: string;
+  value?: string;
+  maxlength?: number;
+  /** An answer is being written: the round button stops it. */
+  busy?: boolean;
+  sendLabel?: string;
+  stopLabel?: string;
+  /** Where the form goes with no script. */
+  action?: string;
+  method?: "get" | "post";
+}
+const { label, id, name = "message", placeholder, value, maxlength, busy = false, sendLabel = "Send", stopLabel = "Stop", action, method = "post" } = Astro.props;
+---
+
+<form id={`${id}-form`} action={action} method={method} autocomplete="off" data-slot="mzizi-message-box" data-state={busy ? "busy" : "idle"}>
+  <slot name="picks" />
+  {Astro.slots.has("notes") && <div data-slot="message-box-notes"><slot name="notes" /></div>}
+  {Astro.slots.has("attachments") && <div data-slot="message-box-attachments"><slot name="attachments" /></div>}
+  <label for={id} data-slot="message-box-label">{label}</label>
+  <textarea id={id} name={name} rows="1" placeholder={placeholder} maxlength={maxlength} enterkeyhint="send" data-slot="message-box-text" set:text={value ?? ""} />
+  <div data-slot="message-box-bar">
+    {Astro.slots.has("tools") && <div data-slot="message-box-tools"><slot name="tools" /></div>}
+    <div data-slot="message-box-end">
+      <slot name="end" />
+      <button type="submit" aria-label={sendLabel} data-slot="message-box-send"><Icon name="arrow-up" /></button>
+      <button type="button" aria-label={stopLabel} data-action="stop" data-slot="message-box-stop"><Icon name="square" /></button>
+    </div>
+  </div>
+</form>
+
+<script>
+  // Not a mark on the page: a router that puts a saved page back would keep the mark and lose the listeners.
+  const ready = new WeakSet<Element>();
+  function setup(): void {
+    for (const form of document.querySelectorAll<HTMLFormElement>('[data-slot="mzizi-message-box"]')) {
+      if (ready.has(form)) continue;
+      ready.add(form);
+      const text = form.querySelector<HTMLTextAreaElement>('[data-slot="message-box-text"]');
+      text?.addEventListener("keydown", (e) => {
+        // Enter also picks a word in some keyboards: that one does not send. Safari tells it by the key code alone.
+        if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229 || e.defaultPrevented) return;
+        e.preventDefault();
+        form.requestSubmit();
+      });
+      // A message of spaces is not sent, unless something is attached to it. While an answer is written the words wait.
+      form.addEventListener("submit", (e) => {
+        if (form.dataset.state === "busy") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+        if (text?.value.trim() || form.querySelector('[data-slot="message-box-attachments"] > :not([hidden])')) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      });
+    }
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

@@ -7172,6 +7172,58 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-chat-message": [
+    {
+      "name": "from",
+      "type": "\"me\" | \"other\" | \"assistant\"",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "showName",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "receipt",
+      "type": "MessageReceipt | null",
+      "required": false
+    },
+    {
+      "name": "receiptLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "attachments",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "mzizi-command-palette": [
     {
       "name": "open",
@@ -9165,6 +9217,103 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-message-box": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    {
+      "name": "maxlength",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "sendLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "stopLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "method",
+      "type": "\"get\" | \"post\"",
+      "required": false
+    },
+    {
+      "name": "onSend",
+      "type": "(value: string) => boolean | void",
+      "required": false
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "picks",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "notes",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "attachments",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "tools",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "end",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "mzizi-message-bubble": [
     {
       "name": "loading",
@@ -9859,6 +10008,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onClick",
       "type": "() => void",
+      "required": false
+    }
+  ],
+  "mzizi-pick-list": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "items",
+      "type": "PickItem[]",
+      "required": false
+    },
+    {
+      "name": "field",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onPick",
+      "type": "(value: string) => void",
       "required": false
     }
   ],
