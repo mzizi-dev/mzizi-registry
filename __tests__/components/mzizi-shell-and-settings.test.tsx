@@ -503,6 +503,50 @@ describe("brand and sidebar", () => {
     expect(box.querySelector("[aria-current]")).toBeNull();
   });
 
+  it("folds a place's own pages, and starts open on the place that holds the page shown", () => {
+    const folding = [
+      {
+        items: [
+          {
+            label: "Today",
+            href: "/today",
+            badge: 3,
+            children: [{ label: "Notes", href: "/today/notes" }],
+          },
+          {
+            label: "Team",
+            href: "/team",
+            children: [{ label: "Roles", href: "/team/roles" }],
+          },
+          { label: "Help", href: "/help" },
+        ],
+      },
+    ];
+    path = "/team/roles";
+    const box = sidebar({ sections: folding, nested: "fold" });
+    const folds = [...box.querySelectorAll('[data-slot="mzizi-sidebar-fold"]')];
+    const state = () =>
+      folds.map((b) => [
+        b.getAttribute("aria-label"),
+        b.getAttribute("aria-expanded"),
+        document.getElementById(b.getAttribute("aria-controls")!)!.hidden,
+      ]);
+    expect(state()).toEqual([
+      ["Pages in Today", "false", true],
+      ["Pages in Team", "true", false],
+    ]);
+    press(folds[0]!);
+    press(folds[1]!);
+    expect(state()).toEqual([
+      ["Pages in Today", "true", false],
+      ["Pages in Team", "false", true],
+    ]);
+    // Without it nothing changes: every page is listed.
+    const open = sidebar({ sections: folding });
+    expect(open.querySelector('[data-slot="mzizi-sidebar-fold"]')).toBeNull();
+    expect(byText(open, "a", "Notes").closest("[hidden]")).toBeNull();
+  });
+
   it("stays open when a locked place is pressed", () => {
     path = "/today";
     const { box } = render(

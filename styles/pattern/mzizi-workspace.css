@@ -56,6 +56,28 @@
   line-height: 1.5;
   &::placeholder { color: var(--muted-foreground); opacity: 1; }
 }
+/* With `reveal`, a round button until it is used. The input leaves the eye only, so Tab and a press both open it. */
+[data-slot="search-field"][data-reveal]:not(:focus-within, :has(input:not(:placeholder-shown))) {
+  position: relative;
+  justify-content: center;
+  width: 2.8125rem;
+  padding: 0; /* mzizi-spacing-exempt: a round button around one picture */
+  border-radius: 9999px;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+  &:hover { background-color: var(--muted); }
+  & > svg { width: 1.25rem; height: 1.25rem; }
+  & > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 
 /* ── A task ───────────────────────────────────────────────────────────────── */
 
@@ -505,3 +527,99 @@ a[data-slot="plugin-text"] {
   [data-slot="action-menu-list"]:popover-open { animation: workspace-in 180ms ease-out; }
 }
 @keyframes workspace-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* ── Choosing a picture and a colour ──────────────────────────────────────── */
+
+[data-slot="mzizi-icon-picker"] {
+  display: grid;
+  gap: 1.0625rem;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="icon-picker-set"] { min-width: 0; margin: 0; padding: 0; border: 0; } /* mzizi-spacing-exempt: a group with no edge of its own */
+[data-slot="icon-picker-legend"] {
+  padding: 0 0 0.4375rem; /* mzizi-spacing-exempt: a label over its choices */
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+[data-slot="icon-picker-tones"] { display: flex; flex-wrap: wrap; gap: 0.5625rem; }
+[data-slot="icon-picker-tone"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  cursor: pointer;
+  & > input {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0;
+    border-radius: 9999px;
+    background-color: currentcolor;
+    cursor: inherit;
+    outline: none;
+  }
+  &[data-tone="cobalt"] > input { color: var(--mineral-cobalt-text); }
+  &[data-tone="tanzanite"] > input { color: var(--mineral-tanzanite-text); }
+  &[data-tone="malachite"] > input { color: var(--mineral-malachite-text); }
+  &[data-tone="gold"] > input { color: var(--mineral-gold-text); }
+  &[data-tone="terracotta"] > input { color: var(--mineral-terracotta-text); }
+  &:hover { background-color: var(--muted); }
+  /* Chosen is a ring round the dot and a thicker edge, never the colour alone. */
+  &:has(:checked) {
+    box-shadow: inset 0 0 0 2px var(--foreground);
+    & > input { box-shadow: inset 0 0 0 2px currentcolor, inset 0 0 0 5px var(--card); }
+  }
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="icon-picker-icons"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.8125rem, 1fr));
+  gap: 0.5625rem;
+}
+[data-slot="icon-picker-icon"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.8125rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  /* The button leaves the eye only: the whole square is pressed, and Tab still reaches it. */
+  & > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  & > svg { display: block; width: 1.5rem; height: 1.5rem; }
+  &:hover { background-color: var(--muted); }
+  &:has(:checked) {
+    background-color: color-mix(in oklab, currentcolor 10%, transparent);
+    box-shadow: inset 0 0 0 2px currentcolor;
+    color: var(--foreground);
+  }
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+/* The chosen picture takes the chosen colour. */
+[data-slot="mzizi-icon-picker"]:has([data-tone="cobalt"] > :checked) [data-slot="icon-picker-icon"]:has(:checked) { color: var(--mineral-cobalt-text); }
+[data-slot="mzizi-icon-picker"]:has([data-tone="tanzanite"] > :checked) [data-slot="icon-picker-icon"]:has(:checked) { color: var(--mineral-tanzanite-text); }
+[data-slot="mzizi-icon-picker"]:has([data-tone="malachite"] > :checked) [data-slot="icon-picker-icon"]:has(:checked) { color: var(--mineral-malachite-text); }
+[data-slot="mzizi-icon-picker"]:has([data-tone="gold"] > :checked) [data-slot="icon-picker-icon"]:has(:checked) { color: var(--mineral-gold-text); }
+[data-slot="mzizi-icon-picker"]:has([data-tone="terracotta"] > :checked) [data-slot="icon-picker-icon"]:has(:checked) { color: var(--mineral-terracotta-text); }
+@media (min-width: 64rem) and (pointer: fine) {
+  [data-slot="icon-picker-tone"] { min-height: 2.25rem; }
+}
+@media (forced-colors: active) {
+  [data-slot="icon-picker-tone"] > input { appearance: auto; }
+  [data-slot="icon-picker-icon"]:has(:checked) { outline: 2px solid Highlight; }
+}

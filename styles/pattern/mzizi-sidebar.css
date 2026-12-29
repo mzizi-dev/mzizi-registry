@@ -88,8 +88,9 @@
   gap: 0.5625rem;
   min-height: 3.5rem;
   padding: 0.3125rem 0.875rem; /* mzizi-spacing-exempt: what it holds carries its own height */
-  & > div { flex: 1; min-width: 0; }
+  & > :first-child { flex: 1; min-width: 0; }
 }
+[data-slot="sidebar-actions"] { display: flex; flex-shrink: 0; align-items: center; gap: 0.5625rem; }
 [data-slot="sidebar-search"] { flex-shrink: 0; padding: 0.4375rem 0.875rem; }
 [data-slot="sidebar-body"] {
   flex: 1;

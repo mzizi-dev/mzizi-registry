@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/header",
   "title": "Header",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "The one header every product opens with: the strip down the left edge, the button that opens or collapses AppShell's sidebar, the mark and name, the product's sections, and one capsule of plain icons: search, the product's own action and profile, always in that order.",
@@ -111,6 +111,14 @@
       "required": false,
       "default": false,
       "description": "Render with the sidebar collapsed, from the app's preference cookie."
+    },
+    {
+      "name": "drawer",
+      "type": "\"over\" | \"slide\"",
+      "required": false,
+      "default": "over",
+      "values": ["over", "slide"],
+      "description": "AppShell's `drawer`. With \"slide\" the button stays in view and closes the sidebar too, so it is named by `navLabel` alone."
     }
   ],
   "slots": [
@@ -211,6 +219,16 @@
             "active": true
           }
         }
+      }
+    },
+    "slide": {
+      "description": "In a shell whose page moves aside.",
+      "props": {
+        "appName": "Mukoko",
+        "brand": "mukoko",
+        "navLabel": "Menu",
+        "shellId": "c",
+        "drawer": "slide"
       }
     }
   },
@@ -352,6 +370,12 @@
       "attr": {
         "type": "button"
       }
+    },
+    {
+      "say": "One button opens and closes the sidebar, named by what it opens.",
+      "state": "slide",
+      "select": "button[popovertarget=\"c-sidebar\"][aria-label=\"Menu\"]",
+      "count": 1
     }
   ]
 }

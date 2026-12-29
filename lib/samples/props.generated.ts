@@ -779,6 +779,33 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "app-copy-button": [
+    {
+      "name": "target",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "required": false
+    }
+  ],
   "app-data-table": [
     {
       "name": "caption",
@@ -930,12 +957,22 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "as",
-      "type": "\"input\" | \"textarea\" | \"select\" | \"checkbox\" | \"switch\" | \"radio-group\"",
+      "type": "\"input\" | \"textarea\" | \"select\" | \"checkbox\" | \"switch\" | \"radio-group\" | \"checkbox-group\"",
       "required": false
     },
     {
       "name": "options",
       "type": "FieldOption[]",
+      "required": false
+    },
+    {
+      "name": "values",
+      "type": "readonly string[]",
+      "required": false
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2 | 3",
       "required": false
     },
     {
@@ -1327,12 +1364,22 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "sidebarWidth",
+      "type": "\"standard\" | \"quarter\"",
+      "required": false
+    },
+    {
       "name": "id",
       "type": "string",
       "required": false
     },
     {
       "name": "workspace",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "sidebarActions",
       "type": "ReactNode",
       "required": false
     },
@@ -7859,6 +7906,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "nested",
+      "type": "\"open\" | \"fold\"",
+      "required": false
+    },
+    {
       "name": "navItems",
       "type": "NavItem[]",
       "required": false
@@ -8938,6 +8990,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onShare",
       "type": "() => void",
+      "required": false
+    }
+  ],
+  "mzizi-icon-picker": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "ProjectTone",
+      "required": false
+    },
+    {
+      "name": "icons",
+      "type": "readonly ProjectIcon[]",
+      "required": false
+    },
+    {
+      "name": "tones",
+      "type": "readonly ProjectTone[]",
+      "required": false
+    },
+    {
+      "name": "iconLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "toneLabel",
+      "type": "string",
       "required": false
     }
   ],
@@ -11279,6 +11368,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "label",
       "type": "string",
       "required": true
+    },
+    {
+      "name": "reveal",
+      "type": "boolean",
+      "required": false
     }
   ],
   "mzizi-search-view": [
@@ -11564,6 +11658,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "collapsible",
       "type": "\"offcanvas\" | \"icon\" | \"none\"",
+      "required": false
+    },
+    {
+      "name": "nested",
+      "type": "\"open\" | \"fold\"",
       "required": false
     },
     {

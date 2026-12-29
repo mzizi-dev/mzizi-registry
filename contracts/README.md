@@ -4,7 +4,7 @@ Owner decision, 2026-10-04: "the components should also be updated, same as the 
 
 Four families, all in one format. Astro is the default web UI, so every contract has an Astro build in this registry, and where builds disagree, the Astro design is the contract unless the owner decides otherwise. React and Rust builds are the same component for consumers that do not use Astro. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
 
-- `app/`: the 45 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
+- `app/`: the 57 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
 - `site/`: the marketing-site components (hero, sections, container, breadcrumb, head metadata, icons, the mineral strip).
 - `lib/`: the non-visual libraries (N5 resilience: circuit breaker, breaker set, retry, bulkhead, rate limiter, fallback chain, last good answer, deadline; N8: the chaos engine), in their own format (`schema/lib-contract.schema.json`): config, operations, and named invariants each held by a test in the implementing crate, plus the shared vectors in `__tests__/fixtures/resilience/`. `mzizi-rs/crates/mzizi-resilience/tests/contract.rs` fails if a contract names a test or fixture that does not exist. **Every new build starts from its contract**, library or component (owner, 2026-10-31).
@@ -51,8 +51,8 @@ Every format that exists is tested against the contract, here:
 
 | Contract                 | Component         | Node | Version | Astro `.astro`              | React `.tsx`                        | Rust `.rs`                   |
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ---------------------------- |
-| `app/app-shell`          | AppShell          | N7   | 1.4.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
-| `app/header`             | Header            | N7   | 1.1.0   | `mzizi-header`              | —                                   | —                            |
+| `app/app-shell`          | AppShell          | N7   | 1.5.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
+| `app/header`             | Header            | N7   | 1.2.0   | `mzizi-header`              | —                                   | —                            |
 | `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                   | —                            |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)        | `mzizi-update-prompt` (slot) |
 | `app/side-nav`           | SideNav           | N7   | 1.1.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                            |
@@ -76,12 +76,12 @@ Every format that exists is tested against the contract, here:
 | `app/pagination`         | Pagination        | N6   | 1.0.0   | `app-pagination`            | `app-pagination` (contract)         | —                            |
 | `app/detail-panel`       | DetailPanel       | N6   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)       | —                            |
 | `app/form-layout`        | FormLayout        | N6   | 1.1.0   | `app-form-layout`           | `app-form-layout` (contract)        | —                            |
-| `app/form-field`         | FormField         | N6   | 1.2.0   | `app-form-field`            | `app-form-field` (contract)         | —                            |
+| `app/form-field`         | FormField         | N6   | 1.3.0   | `app-form-field`            | `app-form-field` (contract)         | —                            |
 | `app/state-message`      | StateMessage      | N6   | 1.1.0   | `app-state-message`         | `app-state-message` (contract)      | —                            |
 | `app/toast`              | Toast             | N6   | 1.0.0   | `app-toast`                 | `app-toast` (contract)              | —                            |
 | `app/account-menu`       | AccountMenu       | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)       | —                            |
 | `app/account-panel`      | AccountPanel      | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)      | —                            |
-| `app/tab-nav`            | TabNav            | N7   | 1.0.0   | `app-tab-nav`               | `app-tab-nav` (contract)            | —                            |
+| `app/tab-nav`            | TabNav            | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)            | —                            |
 | `app/notice`             | Notice            | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)             | —                            |
 | `app/bar-chart`          | BarChart          | N6   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)          | —                            |
 | `app/button`             | Button            | N2   | 1.0.0   | `app-button`                | `app-button` (contract)             | —                            |
@@ -101,11 +101,13 @@ Every format that exists is tested against the contract, here:
 | `app/plugin-item`        | PluginItem        | N6   | 1.0.0   | `mzizi-plugin-item`         | `mzizi-plugin-item` (contract)      | —                            |
 | `app/chat-message`       | ChatMessage       | N6   | 1.0.0   | `mzizi-chat-message`        | `mzizi-chat-message` (contract)     | —                            |
 | `app/message-box`        | MessageBox        | N6   | 1.0.0   | `mzizi-message-box`         | `mzizi-message-box` (contract)      | —                            |
-| `app/search-field`       | SearchField       | N6   | 1.0.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)     | —                            |
+| `app/search-field`       | SearchField       | N6   | 1.1.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)     | —                            |
 | `app/task-item`          | TaskItem          | N6   | 1.0.0   | `mzizi-task-item`           | `mzizi-task-item` (contract)        | —                            |
 | `app/task-column`        | TaskColumn        | N6   | 1.0.0   | `mzizi-task-column`         | `mzizi-task-column` (contract)      | —                            |
 | `app/side-panel`         | SidePanel         | N6   | 1.1.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)       | —                            |
 | `app/action-menu`        | ActionMenu        | N6   | 1.1.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)      | —                            |
+| `app/icon-picker`        | IconPicker        | N6   | 1.0.0   | `mzizi-icon-picker`         | `mzizi-icon-picker` (contract)      | —                            |
+| `app/copy-button`        | CopyButton        | N6   | 1.0.0   | `app-copy-button`           | `app-copy-button` (contract)        | —                            |
 
 ### The Discover Standard (`discover/`)
 

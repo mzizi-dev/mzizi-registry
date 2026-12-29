@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/form-field",
   "title": "FormField",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "node": 6,
   "kind": "pattern",
   "summary": "Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid. The control is an input, a textarea, a native select, a checkbox, a switch or a radio group.",
@@ -58,7 +58,7 @@
     },
     {
       "name": "as",
-      "type": "\"input\" | \"textarea\" | \"select\" | \"checkbox\" | \"switch\" | \"radio-group\"",
+      "type": "\"input\" | \"textarea\" | \"select\" | \"checkbox\" | \"switch\" | \"radio-group\" | \"checkbox-group\"",
       "required": false,
       "default": "input",
       "values": [
@@ -67,16 +67,32 @@
         "select",
         "checkbox",
         "switch",
-        "radio-group"
+        "radio-group",
+        "checkbox-group"
       ],
-      "description": "The control: an input, a textarea, a native select, a checkbox, a switch (a checkbox with role=\"switch\") or a radio group (a fieldset of native radios from `options`)."
+      "description": "The control: an input, a textarea, a native select, a checkbox, a switch (a checkbox with role=\"switch\"), a radio group or a checkbox group (each a fieldset of native inputs from `options`)."
     },
     {
       "name": "options",
-      "type": "{ value: string; label: string }[]",
+      "type": "{ value: string; label: string; hint?: string }[]",
       "required": false,
       "default": [],
-      "description": "A select's or a radio group's options; the one whose value is `value` is selected (checked)."
+      "description": "A select's or a group's options; the one whose value is `value` is selected (checked), and in a checkbox group those in `values`. `hint` is a line under a choice in a group."
+    },
+    {
+      "name": "values",
+      "type": "readonly string[]",
+      "required": false,
+      "default": [],
+      "description": "The choices ticked, in a checkbox group. Every ticked choice posts under the one `name`."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2 | 3",
+      "required": false,
+      "default": 1,
+      "values": [1, 2, 3],
+      "description": "How many columns a group's choices take where there is room."
     },
     {
       "name": "checked",
@@ -192,7 +208,8 @@
     "A file input never carries a value; its file-selector button is a muted pill. With a file field, FormLayout needs `enctype=\"multipart/form-data\"`.",
     "A checkbox and a switch are a native <input type=\"checkbox\"> inside their <label>, before the label text, so the whole row is the hit area; a switch adds role=\"switch\" and is drawn as a pill track whose thumb moves to the end when on (the position says the state, not colour alone). They get the same id, name, required, aria-describedby and aria-invalid as an input, and post `value` (default \"on\") when checked.",
     "A radio group is a <fieldset> whose <legend> is the label (with \"(required)\"), one native <input type=\"radio\"> per option inside its own <label>; the option whose value is `value` is checked. The fieldset carries aria-describedby; each radio carries required and aria-invalid.",
-    "A choice row is 36px tall on a fine pointer and 48px on touch; checked controls use the shell's accent (`--app-accent`, else `--primary`)."
+    "A choice row is 36px tall on a fine pointer and 48px on touch; checked controls use the shell's accent (`--app-accent`, else `--primary`).",
+    "In a checkbox group `required` says so in words only: no browser can insist on one of a set, so the server checks it."
   ],
   "states": {
     "default": {
@@ -348,6 +365,33 @@
         "as": "switch",
         "checked": true,
         "readonly": true
+      }
+    },
+    "checkbox-group": {
+      "description": "Several of a set, in two columns, one with a line about it.",
+      "props": {
+        "name": "days",
+        "label": "Days open",
+        "as": "checkbox-group",
+        "values": ["sat", "sun"],
+        "required": true,
+        "columns": 2,
+        "error": "Choose at least one day.",
+        "options": [
+          {
+            "value": "fri",
+            "label": "Friday"
+          },
+          {
+            "value": "sat",
+            "label": "Saturday",
+            "hint": "Until noon"
+          },
+          {
+            "value": "sun",
+            "label": "Sunday"
+          }
+        ]
       }
     }
   },
@@ -632,6 +676,39 @@
       "state": "choice-readonly",
       "select": "input[role=\"switch\"][disabled][checked]",
       "count": 1
+    },
+    {
+      "say": "A checkbox group is a fieldset described by its error.",
+      "state": "checkbox-group",
+      "select": "fieldset#field-days[data-slot=\"checkbox-group\"]",
+      "count": 1,
+      "attr": {
+        "aria-describedby": "field-days-error"
+      }
+    },
+    {
+      "say": "One native checkbox per option, under one name.",
+      "state": "checkbox-group",
+      "select": "fieldset label > input[type=\"checkbox\"][name=\"days\"]",
+      "count": 3
+    },
+    {
+      "say": "The browser is not asked to insist on every one.",
+      "state": "checkbox-group",
+      "select": "input[required]",
+      "absent": true
+    },
+    {
+      "say": "The values' options are ticked.",
+      "state": "checkbox-group",
+      "select": "input[type=\"checkbox\"][checked]",
+      "count": 2
+    },
+    {
+      "say": "Each says that the group is wrong.",
+      "state": "checkbox-group",
+      "select": "input[aria-invalid=\"true\"]",
+      "count": 3
     }
   ]
 }

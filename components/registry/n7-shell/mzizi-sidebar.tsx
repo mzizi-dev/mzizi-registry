@@ -9,7 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Lock, X } from "@/lib/icons"
+import { ChevronRight, Lock, X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -86,6 +86,11 @@ interface MziziSidebarProps {
   /** The mineral strip down the left edge. Leave off where the page draws it. Over the page it is always drawn. */
   mineralStrip?: boolean
   collapsible?: "offcanvas" | "icon" | "none"
+  /**
+   * How a place's own pages are shown: "open" always lists them, "fold" puts a button beside the place that
+   * shows and hides them. The place that holds the page being shown starts open.
+   */
+  nested?: "open" | "fold"
   variant?: "sidebar" | "floating" | "inset"
   /** Draws the app's own links: Next.js's `Link`, so that a page change needs no full load. */
   linkAs?: React.ElementType
@@ -163,6 +168,55 @@ function LockedRow({ item, nested = false }: { item: SidebarItem; nested?: boole
   )
 }
 
+/** A place's own pages. With `fold`, a button at the end of the place's row shows and hides them. */
+function Pages({
+  fold,
+  label,
+  holdsPage,
+  children,
+}: {
+  fold: boolean
+  label: string
+  /** The page being shown is the place or one of these, so they start open, and open when it becomes so. */
+  holdsPage: boolean
+  children: React.ReactNode
+}) {
+  const id = React.useId()
+  const [open, setOpen] = React.useState(holdsPage)
+  const [held, setHeld] = React.useState(holdsPage)
+  if (held !== holdsPage) {
+    setHeld(holdsPage)
+    if (holdsPage) setOpen(true)
+  }
+  if (!fold) return children
+  return (
+    <>
+      <button
+        type="button"
+        data-slot="mzizi-sidebar-fold"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`Pages in ${label}`}
+        onClick={() => setOpen(!open)}
+        className={cn(
+          "absolute top-0 right-0 flex size-[45px] cursor-pointer items-center justify-center rounded-full md:pointer-fine:size-[33px]",
+          "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "group-data-[collapsible=icon]:hidden"
+        )}
+      >
+        <ChevronRight
+          aria-hidden="true"
+          className={cn("size-4 transition-transform motion-reduce:transition-none", open && "rotate-90")}
+        />
+      </button>
+      <div id={id} hidden={!open}>
+        {children}
+      </div>
+    </>
+  )
+}
+
 export function MziziSidebar({
   sections,
   appName,
@@ -174,6 +228,7 @@ export function MziziSidebar({
   version,
   mineralStrip = false,
   collapsible = "icon",
+  nested = "open",
   variant = "sidebar",
   linkAs: AppLink = "a",
   className,
@@ -287,6 +342,7 @@ export function MziziSidebar({
                   {(section.items ?? []).map((item, itemIdx) => {
                     const active = item.active ?? isActive(item.href)
                     const Icon = item.icon
+                    const folds = nested === "fold" && !!item.children?.length
 
                     if (item.locked)
                       return (
@@ -314,6 +370,7 @@ export function MziziSidebar({
                               "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
                             /* L3: A11y — Focus ring tokens + min touch target */
                             "min-h-[45px] md:pointer-fine:min-h-[33px]",
+                            folds && "pr-[45px] group-data-[collapsible=icon]:pr-2",
                             "focus-visible:outline-[length:var(--focusRing-width,2px)]",
                             "focus-visible:outline-[var(--color-primary)]",
                             "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
@@ -327,46 +384,52 @@ export function MziziSidebar({
 
                         {/* L1: TOKENS — Badge uses mineral accent */}
                         {item.badge != null && (
-                          <SidebarMenuBadge className="bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]">
+                          <SidebarMenuBadge className={cn(folds && "right-[45px]", "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]")}>
                             {item.badge}
                           </SidebarMenuBadge>
                         )}
 
                         {/* L5: RESILIENCE — Guard against undefined children */}
                         {item.children && item.children.length > 0 && (
-                          <SidebarMenuSub>
-                            {item.children.map((child) => {
-                              if (child.locked)
+                          <Pages
+                            fold={nested === "fold"}
+                            label={item.label}
+                            holdsPage={active || item.children.some((c) => c.active ?? isActive(c.href))}
+                          >
+                            <SidebarMenuSub>
+                              {item.children.map((child) => {
+                                if (child.locked)
+                                  return (
+                                    <SidebarMenuSubItem key={child.href}>
+                                      <LockedRow item={child} nested />
+                                    </SidebarMenuSubItem>
+                                  )
+                                const childActive = child.active ?? isActive(child.href)
                                 return (
                                   <SidebarMenuSubItem key={child.href}>
-                                    <LockedRow item={child} nested />
+                                    <SidebarMenuSubButton
+                                      asChild
+                                      isActive={childActive}
+                                      className={cn(
+                                        childActive &&
+                                          "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                                        "min-h-[45px] md:pointer-fine:min-h-[33px]",
+                                        "focus-visible:outline-[length:var(--focusRing-width,2px)]",
+                                        "focus-visible:outline-[var(--color-primary)]"
+                                      )}
+                                    >
+                                      <AppLink
+                                        href={child.href}
+                                        aria-current={childActive ? "page" : undefined}
+                                      >
+                                        <span>{child.label}</span>
+                                      </AppLink>
+                                    </SidebarMenuSubButton>
                                   </SidebarMenuSubItem>
                                 )
-                              const childActive = child.active ?? isActive(child.href)
-                              return (
-                                <SidebarMenuSubItem key={child.href}>
-                                  <SidebarMenuSubButton
-                                    asChild
-                                    isActive={childActive}
-                                    className={cn(
-                                      childActive &&
-                                        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
-                                      "min-h-[45px] md:pointer-fine:min-h-[33px]",
-                                      "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                                      "focus-visible:outline-[var(--color-primary)]"
-                                    )}
-                                  >
-                                    <AppLink
-                                      href={child.href}
-                                      aria-current={childActive ? "page" : undefined}
-                                    >
-                                      <span>{child.label}</span>
-                                    </AppLink>
-                                  </SidebarMenuSubButton>
-                                </SidebarMenuSubItem>
-                              )
-                            })}
-                          </SidebarMenuSub>
+                              })}
+                            </SidebarMenuSub>
+                          </Pages>
                         )}
                       </SidebarMenuItem>
                     )

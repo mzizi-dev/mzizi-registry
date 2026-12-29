@@ -1,0 +1,62 @@
+---
+/**
+ * CopyButton — copies the text of the element `target` names: a client
+ * secret, an address, a command. A button that can't work without a script is
+ * not shown without one, so it stays hidden until its script runs, and a
+ * person selects the text by hand. What came of the press is said in words, on
+ * the page and to a screen reader.
+ *
+ * The script reads no value from the page's markup but the target's own, and
+ * is bundled as a file of the app's origin, so a CSP of `script-src 'self'`
+ * holds. Where the clipboard is refused it selects the text instead.
+ */
+import Icon from "./site-icon.astro";
+import { cn } from "./ui-utils";
+import { appButtonVariants } from "./ui-variants";
+
+interface Props {
+  /** The id of the element whose text, or whose value, is copied. */
+  target: string;
+  /** What it copies: "Copy client secret". */
+  label: string;
+  /** Said once it is copied. */
+  copiedLabel?: string;
+  /** Said when the browser refuses, after the text is selected. */
+  failedLabel?: string;
+  /** Draws the picture only. The label stays its name. */
+  iconOnly?: boolean;
+  class?: string;
+}
+const { target, label, copiedLabel = "Copied", failedLabel = "Selected. Copy it with your keyboard.", iconOnly = false, class: className } = Astro.props;
+---
+
+<span data-slot="copy-button" data-target={target} data-copied={copiedLabel} data-failed={failedLabel} class={cn("inline-flex items-center gap-control-between", className)} hidden>
+  <button type="button" aria-label={iconOnly ? label : undefined} title={iconOnly ? label : undefined} class={appButtonVariants({ variant: "outline", size: "sm" })}>
+    <Icon name="copy" class="h-4 w-4" />
+    {!iconOnly && <span>{label}</span>}
+  </button>
+  <span role="status" data-slot="copy-said" class="text-body-sm text-muted-foreground"></span>
+</span>
+
+<script>
+  import { copyFrom } from "./app-nav";
+
+  function setup(): void {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-slot="copy-button"][data-target]')) {
+      if (root.dataset.ready) continue;
+      root.dataset.ready = "1";
+      root.hidden = false;
+      const said = root.querySelector<HTMLElement>('[data-slot="copy-said"]');
+      let clear: ReturnType<typeof setTimeout> | undefined;
+      root.querySelector("button")?.addEventListener("click", async () => {
+        const ok = await copyFrom(root.dataset.target ?? "");
+        if (!said) return;
+        said.textContent = (ok ? root.dataset.copied : root.dataset.failed) ?? "";
+        clearTimeout(clear);
+        clear = setTimeout(() => (said.textContent = ""), 5000);
+      });
+    }
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

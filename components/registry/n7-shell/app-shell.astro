@@ -24,8 +24,9 @@
  * `drawer="slide"` beside it as the page moves aside): the same element, a
  * Popover API popover opened by the top bar's menu button, so Escape and a
  * click outside close it and it needs no script. Its close control stays
- * at the bottom-left, outside the independently scrolling nav. From 64rem up it is always
- * shown. Collapse is a real checkbox (keyboard and screen reader operable,
+ * at the bottom-left, outside the independently scrolling nav; with "slide" the
+ * menu button itself stays in view and closes it, and so does a swipe to the
+ * left. From 64rem up it is always shown. Collapse is a real checkbox (keyboard and screen reader operable,
  * no script); `collapsed` sets it from the server, and with `persist` the
  * shell's one small script writes the choice to that cookie so the next
  * page renders the same way. The script also lets Escape hide a tooltip.
@@ -56,24 +57,31 @@ interface Props {
   accent?: "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta" | "sodalite" | "copper";
   /**
    * On a phone: "over" lays the sidebar over the page, "slide" moves the page
-   * aside, so that its edge stays in view.
+   * aside, so that its edge stays in view. The same button then opens and
+   * closes it, and a swipe to the left or a press on the page closes it too.
    */
   drawer?: "over" | "slide";
+  /** From 64rem: "standard" is 16.25rem, "quarter" a quarter of the screen. */
+  sidebarWidth?: "standard" | "quarter";
   /** Prefix for the shell's ids; unique per page. */
   id?: string;
 }
-const { navLabel = "Navigation", sidebarLabel = "Sidebar", collapsed = false, persist, footerLinks = [], accent, drawer = "over", id = "app" } = Astro.props;
+const { navLabel = "Navigation", sidebarLabel = "Sidebar", collapsed = false, persist, footerLinks = [], accent, drawer = "over", sidebarWidth = "standard", id = "app" } = Astro.props;
 const drawerId = `${id}-sidebar`;
 const collapseId = `${id}-collapse`;
 const hasHeader = Astro.slots.has("header");
 const hasSidebarFooter = Astro.slots.has("sidebar-footer");
+/* With "slide" the page's edge keeps the button, so one control opens and closes the drawer. */
+const slide = drawer === "slide";
+const openLabel = slide ? navLabel : `Open ${navLabel.toLowerCase()}`;
 const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 ---
 
-<div data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={drawer === "slide" ? "slide" : undefined} data-look={hasHeader ? "shell" : undefined}>
+<div data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={slide ? "slide" : undefined} data-sidebar-width={sidebarWidth === "quarter" ? "quarter" : undefined} data-look={hasHeader ? "shell" : undefined}>
   <aside id={drawerId} popover aria-label={sidebarLabel} data-slot="app-sidebar">
     <div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
       <div class="min-w-0 flex-1"><slot name="workspace" /></div>
+      {Astro.slots.has("sidebar-actions") && <div class="flex shrink-0 items-center gap-control-between" data-slot="sidebar-actions"><slot name="sidebar-actions" /></div>}
     </div>
     {Astro.slots.has("search") && <div class="px-2 pt-1 pb-2" data-slot="sidebar-search"><slot name="search" /></div>}
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
@@ -95,11 +103,15 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         </div>
       )
     }
-    <div data-slot="sidebar-mobile-foot">
-      <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Close ${navLabel.toLowerCase()}`}>
-        <Icon name="close" class="h-5 w-5" />
-      </button>
-    </div>
+    {
+      !slide && (
+        <div data-slot="sidebar-mobile-foot">
+          <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Close ${navLabel.toLowerCase()}`}>
+            <Icon name="close" class="h-5 w-5" />
+          </button>
+        </div>
+      )
+    }
   </aside>
 
   <div class="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
@@ -108,7 +120,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         <slot name="header" />
       ) : (
         <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
-          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" data-slot="topbar-menu" aria-label={`Open ${navLabel.toLowerCase()}`}>
+          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" data-slot="topbar-menu" aria-label={openLabel}>
             <Icon name="menu" class="h-5 w-5" />
           </button>
           <div class="min-w-0 lg:hidden" data-slot="topbar-brand"><slot name="brand" /></div>
@@ -216,6 +228,17 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     background: color-mix(in oklab, var(--foreground) 30%, transparent);
   }
 
+  /* A search box opened in the heading takes the workspace's room. */
+  [data-slot="sidebar-head"]:has([data-reveal]:focus-within, [data-reveal] input:not(:placeholder-shown)) {
+    & > :first-child {
+      display: none;
+    }
+    & > [data-slot="sidebar-actions"],
+    & [data-reveal] {
+      flex: 1;
+      min-width: 0;
+    }
+  }
   [data-slot="sidebar-mobile-foot"] {
     display: flex;
     justify-content: flex-start;
@@ -228,11 +251,20 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
      and its edge stays in view beside the drawer. */
   @media (max-width: 63.99rem) {
     [data-slot="app-shell"][data-drawer="slide"] {
-      --app-drawer-w: min(20rem, 85vw);
+      /* The page's edge keeps room for the one button that opens and closes it. */
+      --app-drawer-w: min(85vw, 100vw - 3.5rem, 24rem);
       overflow-x: clip;
     }
     [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
       width: var(--app-drawer-w);
+    }
+    /* On the list too, which scrolls by itself: up and down is the browser's, across is the swipe. */
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"],
+    [data-slot="app-shell"][data-drawer="slide"] [data-slot="sidebar-body"] {
+      touch-action: pan-y;
+    }
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+      translate: var(--app-drag, 0px) 0;
     }
     /* An offset, not a transform: a bar the app pins to the screen stays pinned. */
     [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
@@ -240,7 +272,8 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       left: 0;
     }
     [data-slot="app-shell"][data-drawer="slide"]:has(> [data-slot="app-sidebar"]:popover-open) > [data-slot="app-main"] {
-      left: var(--app-drawer-w);
+      left: calc(var(--app-drawer-w) + var(--app-drag, 0px));
+      touch-action: pan-y;
     }
     @media (prefers-reduced-motion: no-preference) {
       [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
@@ -253,8 +286,9 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
           display 200ms allow-discrete,
           overlay 200ms allow-discrete;
       }
-      [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
-        translate: 0 0;
+      /* It follows the finger, so nothing is eased while one is down. */
+      [data-slot="app-shell"][data-drawer="slide"][data-dragging] > :is([data-slot="app-sidebar"], [data-slot="app-main"]) {
+        transition: none;
       }
       @starting-style {
         [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
@@ -289,12 +323,16 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     /* Collapsed: a 3.5rem icon rail. Labels, group names, badges and the
        wordmark hide; tooltips show the label instead; a nested group
        becomes one link to its first item. */
+    [data-slot="app-shell"][data-sidebar-width="quarter"] {
+      --app-sidebar-w: clamp(16.25rem, 25vw, 30rem);
+    }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) {
       --app-sidebar-w: 3.5rem;
     }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
         [data-slot="sidebar-foot"] [data-nav-text],
         [data-slot="nav-group-label"],
+        [data-slot="sidebar-actions"],
         [data-slot="nav-branch"],
         [data-ws-name],
         [data-qs-kbd],
@@ -342,6 +380,8 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 </style>
 
 <script>
+  import { closeOnSwipe } from "./app-nav";
+
   function setup(): void {
     for (const shell of document.querySelectorAll<HTMLElement>('[data-slot="app-shell"]')) {
       if (shell.dataset.ready) continue;
@@ -360,6 +400,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(e.target as Element).closest('a[href]:not([target="_blank"])')) return;
         if (side.matches(":popover-open")) side.hidePopover();
       });
+      if (side && shell.dataset.drawer === "slide") closeOnSwipe(shell, side);
       // WCAG 1.4.13: a tooltip can be dismissed without moving the pointer
       // or focus. Escape hides tooltips until the pointer or focus moves.
       document.addEventListener("keydown", (e) => {
