@@ -16,6 +16,38 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.79.0",
+    title:
+      "v4.79.0 — A side panel that covers the page on a phone, and plain states",
+    description:
+      'Releases the changes merged since v4.78.0 as the next minor (nyuchi/.github#80). Added: wideLabel on mzizi-side-panel, a visible title on mzizi-action-menu\'s sheet, titleId on app-page-header and look="plain" on app-empty-state, app-state-message and app-alert. Changed: a side panel shown as a sheet takes the page under it out of reach until it closes, and sheets dim the page with --scrim. The Mzizi Roots crates stay at 0.25.0. CHANGELOG.md section [4.79.0] is the narrative.',
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 79,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.78.0",
     title: "v4.78.0 — Colours that read as text, everywhere",
     description:

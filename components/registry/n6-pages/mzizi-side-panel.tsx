@@ -59,32 +59,45 @@ function SidePanel({
       panel.offsetWidth >= document.documentElement.clientWidth;
     const isOpen = () => panel.matches(":popover-open");
     // A sheet covers the page, so what is under it can't be reached by a key or a screen
-    // reader until it closes. What opens over the page (a notice, a menu, a dialog) still can.
+    // reader until it closes. What opens over the page (a notice, a menu, a dialog) still can,
+    // however deep in the page it is.
+    const over =
+      '[popover], dialog, [aria-live], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="status"], [role="alert"]';
     const under: HTMLElement[] = [];
+    const hide = (el: Element) => {
+      if (!(el instanceof HTMLElement) || el.inert || el.matches(over)) return;
+      if (el.querySelector(over)) {
+        for (const child of el.children) hide(child);
+        return;
+      }
+      el.inert = true;
+      under.push(el);
+    };
+    // Taken off the page while open, it never says that it closed.
+    const gone = new MutationObserver(() => {
+      if (!panel.isConnected) uncover();
+    });
+    const uncover = () => {
+      gone.disconnect();
+      for (const el of under.splice(0)) el.inert = false;
+    };
     const cover = () => {
+      const sheet = isOpen() && isSheet();
+      if (sheet === under.length > 0) return;
       uncover();
-      if (!isOpen() || !isSheet()) return;
+      if (!sheet) return;
       for (
         let at: HTMLElement = panel;
         at.parentElement && at !== document.body;
         at = at.parentElement
       ) {
-        for (const beside of at.parentElement.children) {
-          if (beside === at || !(beside instanceof HTMLElement) || beside.inert)
-            continue;
-          if (
-            beside.matches(
-              'script, style, template, [popover], dialog, [aria-live], [role="status"], [role="alert"]',
-            )
-          )
-            continue;
-          beside.inert = true;
-          under.push(beside);
-        }
+        for (const beside of at.parentElement.children)
+          if (beside !== at) hide(beside);
       }
-    };
-    const uncover = () => {
-      for (const el of under.splice(0)) el.inert = false;
+      gone.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
     };
     let opener: Element | null = null;
     panel.addEventListener(
@@ -93,11 +106,12 @@ function SidePanel({
         if ((e as ToggleEvent).newState === "open")
           opener = document.activeElement;
         else {
+          const covered = under.length > 0;
           uncover();
-          // A press on the page takes the focus to nothing, so that counts as well.
+          // A press beside a sheet takes the focus to nothing, so that counts as well.
           const at = document.activeElement;
           if (
-            (panel.contains(at) || at === document.body) &&
+            (panel.contains(at) || (covered && at === document.body)) &&
             opener instanceof HTMLElement
           )
             opener.focus();
@@ -151,12 +165,7 @@ function SidePanel({
       "click",
       (e) => {
         if (!isOpen() || !isSheet() || panel.contains(e.target as Node)) return;
-        if (
-          (e.target as Element).closest(
-            '[popover], dialog, [aria-live], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="status"], [role="alert"]',
-          )
-        )
-          return;
+        if ((e.target as Element).closest(over)) return;
         e.preventDefault();
         e.stopPropagation();
         panel.hidePopover();

@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.79.0] - 2026-12-29
+
+Releases the changes merged since 4.78.0 as the next minor (nyuchi/.github#80). The side panel, the menu and the page parts take what the first app to use them needed. The Mzizi Roots crates stay at 0.25.0.
+
 ### Added — what the first app to use the working parts had to work around (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
 
 - `mzizi-side-panel`: as a sheet on a phone it takes the page under it out of reach of keys and screen readers until it closes. `wideLabel` draws a button that makes the panel wider on a desktop.
