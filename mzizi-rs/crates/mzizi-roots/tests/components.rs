@@ -19,6 +19,8 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/map.rs"]
+mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
@@ -570,6 +572,51 @@ fn payment_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the map parts declare, and one more with the probe in every text.
+/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
+fn map_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for registry in map::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts/ui")
+            .join(format!(
+                "{}.contract.json",
+                registry.trim_start_matches("mzizi-")
+            ));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let props = match *registry {
+            "map-zoom" => json!({
+                "label": PROBE, "inLabel": PROBE, "outLabel": PROBE, "class": PROBE,
+            }),
+            "mzizi-timeline-scrubber" => json!({
+                "steps": [{ "label": PROBE, "valueText": PROBE, "tick": PROBE }],
+                "zoneLabel": PROBE, "name": PROBE,
+                "labels": {
+                    "group": PROBE, "slider": PROBE, "play": PROBE, "pause": PROBE,
+                    "earlier": PROBE, "later": PROBE, "playing": PROBE, "paused": PROBE,
+                },
+            }),
+            _ => json!({
+                "title": PROBE, "unit": PROBE, "layersLabel": PROBE, "name": PROBE,
+                "toggleLabel": PROBE, "id": PROBE, "layer": PROBE,
+                "layers": [{ "id": PROBE, "label": PROBE }],
+                "legend": { "stops": [{ "color": PROBE }], "ticks": [PROBE], "text": PROBE },
+            }),
+        };
+        states.insert("escaped-text".to_owned(), json!({ "props": props }));
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                map::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -577,6 +624,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(card_cases());
     all.extend(chart_cases());
     all.extend(markdown_cases());
+    all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());

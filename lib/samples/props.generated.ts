@@ -6473,6 +6473,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "onZoomIn",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "onZoomOut",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "canZoomIn",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "canZoomOut",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "zoomLabels",
+      "type": "Pick<MapZoomControlsProps, \"label\" | \"inLabel\" | \"outLabel\">",
+      "required": false
+    },
+    {
       "name": "onMapClick",
       "type": "(coords: { lat: number; lng: number }) => void",
       "required": false
@@ -6480,6 +6505,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "minHeight",
       "type": "number",
+      "required": false
+    }
+  ],
+  "map-zoom": [
+    {
+      "name": "onZoomIn",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "onZoomOut",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "canZoomIn",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "canZoomOut",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "inLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "outLabel",
+      "type": "string",
       "required": false
     }
   ],
@@ -9518,6 +9580,78 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-map-sheet": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "legend",
+      "type": "MapLegend",
+      "required": false
+    },
+    {
+      "name": "layers",
+      "type": "MapLayer[]",
+      "required": false
+    },
+    {
+      "name": "layer",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onLayerChange",
+      "type": "(id: string) => void",
+      "required": false
+    },
+    {
+      "name": "layersLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false
+    },
+    {
+      "name": "toggleLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "credit",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "mzizi-media": [
     {
       "name": "loading",
@@ -12211,6 +12345,48 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "emptyState",
       "type": "React.ReactNode",
+      "required": false
+    }
+  ],
+  "mzizi-timeline-scrubber": [
+    {
+      "name": "steps",
+      "type": "TimelineStep[]",
+      "required": true
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "onPlayingChange",
+      "type": "(playing: boolean) => void",
+      "required": false
+    },
+    {
+      "name": "zoneLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<TimelineLabels>",
+      "required": false
+    },
+    {
+      "name": "name",
+      "type": "string",
       "required": false
     }
   ],

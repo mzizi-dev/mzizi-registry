@@ -10806,7 +10806,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Map/navigation page. Full-screen map with search, pin details, route overlay, bottom sheet for location info. Competitors: Google Maps, Uber, Bolt.",
-      "docs": "Use it for: planner, places, transport.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-page",
+      "docs": "Use it for: planner, places, transport.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, bottomSheet takes mzizi-map-sheet to float over the map.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-page",
       "files": [
         {
           "path": "components/registry/n6-pages/map-page.tsx",
@@ -10826,7 +10826,8 @@
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "bottomSheet takes mzizi-map-sheet to float over the map"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -10837,6 +10838,39 @@
       "registryDependencies": [],
       "title": "Map Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "What the parts that lie on a map share: the shape of a step in time, of a layer and of a legend, and the script that runs the Astro and Rust builds of the time slider and the sheet.",
+      "docs": "Use it for: The script of a page with a map.\nIncludes: setupTimelines and setupMapSheets make a server-drawn page work, showStep moves the time slider as a map plays, Framework-free, so Astro, React and plain pages share it.\nAccessibility: The time is read out while it is paused, and not while it plays.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-parts",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/map-parts.ts",
+          "target": "lib/map-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The time is read out while it is paused, and not while it plays"
+        ],
+        "collection": "lib",
+        "features": [
+          "setupTimelines and setupMapSheets make a server-drawn page work",
+          "showStep moves the time slider as a map plays",
+          "Framework-free, so Astro, React and plain pages share it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["The script of a page with a map"]
+      },
+      "name": "map-parts",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Map Parts",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -10870,7 +10904,7 @@
       "categories": ["primitives"],
       "dependencies": ["mapbox-gl"],
       "description": "Embeddable map container with design system tokens, mineral-colored controls, and branded attribution. Wraps Mapbox GL JS with Nyuchi theme integration. Supports tile layers, zoom controls, geolocation, and fullscreen toggle. The foundational map primitive for Places, Transport, BushTrade, Mukoko Events, and any app that shows a geographic context.",
-      "docs": "Use it for: events, places, transport.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-view",
+      "docs": "Use it for: events, places, transport.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Mzizi's round zoom buttons (load styles/pattern/mzizi-map.css).\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-view",
       "files": [
         {
           "path": "components/registry/n2-primitives/map-view.tsx",
@@ -10881,15 +10915,56 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Mzizi's round zoom buttons (load styles/pattern/mzizi-map.css)"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["events", "places", "transport"],
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "map-view",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/map-zoom"],
       "title": "Map View",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "The two buttons that bring a map nearer and take it farther: round buttons in one upright pill. It draws no map and knows no map library, so it goes on MapLibre as well as in map-view.",
+      "docs": "Use it for: Any map a person can move.\nIncludes: Two round buttons in one pill, with Mzizi's own plus and minus, A button turns off at the nearest and the farthest, A recipe in the same stylesheet draws MapLibre's own buttons this way, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-map.css draws it.\nAccessibility: The group and both buttons are named in words, for any language, 42px buttons on touch, each in its own 45px tap area.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/map-zoom",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/map-zoom.tsx",
+          "target": "components/ui/map-zoom.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The group and both buttons are named in words, for any language",
+          "42px buttons on touch, each in its own 45px tap area"
+        ],
+        "collection": "primitives",
+        "contract": "ui/map-zoom",
+        "features": [
+          "Two round buttons in one pill, with Mzizi's own plus and minus",
+          "A button turns off at the nearest and the farthest",
+          "A recipe in the same stylesheet draws MapLibre's own buttons this way",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-map.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Any map a person can move"]
+      },
+      "name": "map-zoom",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "title": "Map Zoom",
       "type": "registry:ui"
     },
     {
@@ -14908,6 +14983,52 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "The sheet that floats over a map's foot: what the map shows, its unit and its scale, the layers to choose from, the app's own rows, and the map's credit.",
+      "docs": "Use it for: A weather map's layers and legend, The controls of any full-screen map.\nIncludes: The scale and the credit stay in view when it is closed, Layers as radio buttons with a written name, in a row that scrolls, Any button on the page can open and close it, Goes in map-page's bottomSheet, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-map.css draws it.\nAccessibility: A region named by its title, The button says open or closed, The scale has a sentence for a screen reader, 45px to press on touch.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-map-sheet",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-map-sheet.tsx",
+          "target": "components/ui/mzizi-map-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A region named by its title",
+          "The button says open or closed",
+          "The scale has a sentence for a screen reader",
+          "45px to press on touch"
+        ],
+        "collection": "brand",
+        "contract": "ui/map-sheet",
+        "features": [
+          "The scale and the credit stay in view when it is closed",
+          "Layers as radio buttons with a written name, in a row that scrolls",
+          "Any button on the page can open and close it",
+          "Goes in map-page's bottomSheet",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-map.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A weather map's layers and legend",
+          "The controls of any full-screen map"
+        ]
+      },
+      "name": "mzizi-map-sheet",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/map-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Map Sheet",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
       "description": "The Mzizi mark for dark grounds: a tree whose roots mirror its crown, drawn as open strokes in hematite (Mzizi's mineral, #90a4ae). A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
@@ -18163,6 +18284,51 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Timeline",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "Moves a map through time, such as a forecast: play and pause, one step earlier or later, and the browser's own slider. The app gives each step its words, in the time of the place the map shows.",
+      "docs": "Use it for: A weather map's forecast, Any map with a past or a future.\nIncludes: The browser's own slider, so keys and touch work, No arithmetic on time: it never shows the viewer's clock, Marks for now and for each new day, under their place on the slider, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-map.css draws it.\nAccessibility: The slider says the whole time in words, The time is read out while paused, and not while it plays, 42px buttons in 45px tap areas, and a 45px slider.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-timeline-scrubber",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-timeline-scrubber.tsx",
+          "target": "components/ui/mzizi-timeline-scrubber.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The slider says the whole time in words",
+          "The time is read out while paused, and not while it plays",
+          "42px buttons in 45px tap areas, and a 45px slider"
+        ],
+        "collection": "brand",
+        "contract": "ui/timeline-scrubber",
+        "features": [
+          "The browser's own slider, so keys and touch work",
+          "No arithmetic on time: it never shows the viewer's clock",
+          "Marks for now and for each new day, under their place on the slider",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-map.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A weather map's forecast",
+          "Any map with a past or a future"
+        ]
+      },
+      "name": "mzizi-timeline-scrubber",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/map-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Timeline Scrubber",
       "type": "registry:ui"
     },
     {

@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 /**
- * The Astro build of each payment part is the Rust build: in every state its
+ * The Astro build of each payment part, and of each map part, is the Rust build: in every state its
  * contract declares, the same elements, attributes and words. The Rust markup
  * is the goldens `mzizi-rs/crates/mzizi-roots/tests/components.rs` holds it to
  * (`tests/goldens/<name>/<state>.html`). Classes are left out: Roots writes none.
@@ -29,9 +29,12 @@ const PARTS = [
   "plan-picker",
   "subscription-status",
   "usage-meter",
+  "map-zoom",
+  "mzizi-map-sheet",
+  "mzizi-timeline-scrubber",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
-  "/components/registry/n2-primitives/*.astro",
+  "/components/registry/{n2-primitives,n3-brand}/*.astro",
   { eager: true },
 );
 
@@ -39,7 +42,8 @@ const modules = import.meta.glob<{ default: unknown }>(
 function tree(nodes: AnyNode[]): unknown[] {
   return nodes.flatMap((n): unknown[] => {
     if (isText(n)) return n.data.trim() ? [n.data.trim()] : [];
-    if (!isTag(n)) return [];
+    // Astro writes the part's script beside it. A Rust page loads its own.
+    if (!isTag(n) || n.name === "script") return [];
     const attrs = Object.entries(n.attribs)
       // The styled icon sizes itself with a class, the Roots icon with width and height.
       .filter(
@@ -68,8 +72,9 @@ describe("the Astro build is the Rust build", () => {
   test.each(states)("%s, %s", async (name, state, body) => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(
-      modules[`/components/registry/n2-primitives/${name}.astro`]!
-        .default as Parameters<AstroContainer["renderToString"]>[0],
+      Object.entries(modules).find(([file]) =>
+        file.endsWith(`/${name}.astro`),
+      )![1].default as Parameters<AstroContainer["renderToString"]>[0],
       { props: body.props ?? {}, slots: body.slots ?? {} },
     );
     const golden = readFileSync(

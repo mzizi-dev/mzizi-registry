@@ -14,9 +14,10 @@ The core has no dependency and no renderer. It has two parts:
 - **`components`**: the components that render through the core, each unstyled. They carry the hooks
   a stylesheet keys off (`data-slot`, `data-variant`, `data-size`, `data-state`, `data-loading`, ARIA)
   and no class names. A `class` passed in is a pass-through for the adopter's own styling, written
-  last, as given. They are alert, app-money, badge, card, chart, docs-shell, invoice,
-  order-summary, payment-method-card, payment-method-picker, payment-receipt, payment-status,
-  plan-picker, progress, separator, safe-area-frame, subscription-status, usage-meter,
+  last, as given. They are alert, app-money, badge, card, chart, docs-shell, invoice, map-zoom,
+  mzizi-map-sheet, mzizi-timeline-scrubber, order-summary, payment-method-card,
+  payment-method-picker, payment-receipt, payment-status, plan-picker, progress, separator,
+  safe-area-frame, subscription-status, usage-meter,
   markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
@@ -34,6 +35,10 @@ assert_eq!(
     r#"<span data-slot="badge" data-portal="https://mzizi.dev/components/badge" data-variant="destructive">Revoked</span>"#
 );
 ```
+
+The three parts that lie on a map (`map-zoom`, `mzizi-timeline-scrubber`, `mzizi-map-sheet`) are
+drawn by `styles/pattern/mzizi-map.css`. A page runs `setupTimelines` and `setupMapSheets` from the
+registry's `map-parts` once, and the app moves its own map on the events they send.
 
 The four parts of a pay page are the same components as the Astro and React builds, and
 `styles/pattern/mzizi-payment.css` draws them all. Money is integer minor units and an ISO 4217 code

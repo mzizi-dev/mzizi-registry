@@ -991,6 +991,33 @@
       "astro": "usage-meter",
       "tsx": "usage-meter",
       "rs": "usage-meter"
+    },
+    {
+      "name": "ui/map-zoom",
+      "title": "MapZoomControls",
+      "version": "1.0.0",
+      "file": "ui/map-zoom.contract.json",
+      "astro": "map-zoom",
+      "tsx": "map-zoom",
+      "rs": "map-zoom"
+    },
+    {
+      "name": "ui/timeline-scrubber",
+      "title": "TimelineScrubber",
+      "version": "1.0.0",
+      "file": "ui/timeline-scrubber.contract.json",
+      "astro": "mzizi-timeline-scrubber",
+      "tsx": "mzizi-timeline-scrubber",
+      "rs": "mzizi-timeline-scrubber"
+    },
+    {
+      "name": "ui/map-sheet",
+      "title": "MapSheet",
+      "version": "1.0.0",
+      "file": "ui/map-sheet.contract.json",
+      "astro": "mzizi-map-sheet",
+      "tsx": "mzizi-map-sheet",
+      "rs": "mzizi-map-sheet"
     }
   ]
 }

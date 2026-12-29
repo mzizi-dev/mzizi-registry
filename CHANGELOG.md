@@ -43,6 +43,23 @@ Refs #956. `currency-input`, `send-money-flow` and `split-bill` dropped the dot 
 
 Refs #569. `mzizi-ticket-card` and the token values in `wallet-page` wrote `$` whatever the currency was. They now format in the currency they are given. `mzizi-ticket-card` also takes `locale`.
 
+### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
+
+Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
+
+- **`map-zoom`** (`MapZoomControls`): two round buttons in one upright pill, 42px on touch in a 45px tap area. Each turns off at the end of its range.
+- **`mzizi-timeline-scrubber`** (`TimelineScrubber`): play and pause, one step earlier or later, and the browser's own slider. The app gives each step its words, in the time of the place the map shows, so it never shows the viewer's clock. The time is read out while it is paused, and not while it plays.
+- **`mzizi-map-sheet`** (`MapSheet`): what the map shows, its unit and its scale, the layers to choose from, the app's own rows and the map's credit. The scale and the credit stay in view when it is closed. It goes in `map-page`'s `bottomSheet`.
+- **`map-parts`**: the types they share, and `setupTimelines` and `setupMapSheets`, the script of the Astro and Rust builds.
+- **A recipe for MapLibre** in the same sheet draws `NavigationControl` and its other buttons the same way, for a map that can't mount a component.
+- **`map-view`** draws `map-zoom` in place of two square 32px buttons that did nothing, and takes `onZoomIn`, `onZoomOut`, `canZoomIn`, `canZoomOut` and `zoomLabels`. An app that uses it loads `mzizi-map.css`.
+
+### Fixed — a round icon button is round on touch again (2026-12-29, #951)
+
+Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--target-floor`, 45px on touch, so a 42px icon button was drawn 42 by 45: an oval. The drawn minimum is now the smallest standard control, 42px on touch and 28px on a desktop, and the tap area keeps its 45px round it. An app that copies `floor.css` gets this when it refreshes its copy.
+
+`mzizi-css --check` also prints what a stale file should hold.
+
 ### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
 
 Refs mzizi-dev/mzizi-cli#3.
