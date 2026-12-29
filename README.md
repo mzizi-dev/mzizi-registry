@@ -7,7 +7,7 @@
 [![CodeQL](https://github.com/mzizi-dev/mzizi-registry/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/mzizi-dev/mzizi-registry/security/code-scanning)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-**Version:** 4.40.0 | **API:** [api.mzizi.dev](https://api.mzizi.dev/v1/ui) | **Console:** [app.mzizi.dev](https://app.mzizi.dev) | **MCP:** `mcp.mzizi.dev/mcp` | **Docs:** [docs.mzizi.dev](https://docs.mzizi.dev)
+**Releases:** [latest](https://github.com/mzizi-dev/mzizi-registry/releases/latest) | **API:** [api.mzizi.dev](https://api.mzizi.dev/v1/ui) | **Console:** [app.mzizi.dev](https://app.mzizi.dev) | **MCP:** `mcp.mzizi.dev/mcp` | **Docs:** [docs.mzizi.dev](https://docs.mzizi.dev)
 
 > **This repo serves no website and no API.** It is the registry's source: `registry.json`, the
 > component files, the token pipeline, the Rust crates and the generators that check them. The
@@ -33,6 +33,9 @@ npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.
+`registry.json` lists one file for each item, its React or TypeScript source, because that is the file the
+shadcn CLI installs. The Astro, Rust and Mzizi builds of the same component are the files beside it with the
+same name (`.astro`, `.rs`, `.mz`), and its contract names them under `implementations`.
 Nothing here is a Nyuchi product: it's a Mzizi-governed standard the whole Bundu ecosystem
 (Mukoko's consumer apps, Nyuchi's enterprise products, the other projects in the Bundu ecosystem) installs from the same
 place.

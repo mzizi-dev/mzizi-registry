@@ -45,7 +45,11 @@ Mzizi's own render path, #635), `.tsx` (React) and `.astro` (pure Astro). `mz ad
 One component has one name and one contract; each format is a
 sibling file `components/registry/n<N>-*/<name>.<ext>`. **Do not create, edit or move `.mz`
 files or `mz`-language directories here**: they are being built elsewhere and land as their
-own change.
+own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
+`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source that the shadcn CLI
+installs: the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
+`.tsx` beside it is server code (`n8-assurance` to `n11-discovery`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
+built in React yet (`docs-shell`).
 
 **No third-party Rust UI framework (Dioxus, Leptos, Yew) and no Svelte, anywhere** (owner, 2026-10-20 and 2026-11-04:
 "dioxus is out!!!"). Mzizi's Rust components use Mzizi's own render path (`render(props) -> String`,
