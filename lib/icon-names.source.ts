@@ -279,7 +279,7 @@ export const ICON_EXPORTS: Record<IconName, readonly [string, ...string[]]> = {
   "folder-input": ["FolderInput"],
   "pin-off": ["PinOff"],
   "audio-lines": ["AudioLines"],
-  laugh: ["Laugh"],
+  laugh: ["Laugh", "FaceGrinning"],
   gamepad: ["Gamepad2"],
   bitcoin: ["Bitcoin"],
   football: ["Football"],

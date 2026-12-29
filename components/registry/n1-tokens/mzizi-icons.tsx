@@ -1814,6 +1814,8 @@ export {
   AudioLinesGlyph as AudioLinesIcon,
   LaughGlyph as Laugh,
   LaughGlyph as LaughIcon,
+  LaughGlyph as FaceGrinning,
+  LaughGlyph as FaceGrinningIcon,
   GamepadGlyph as Gamepad2,
   GamepadGlyph as Gamepad2Icon,
   BitcoinGlyph as Bitcoin,
