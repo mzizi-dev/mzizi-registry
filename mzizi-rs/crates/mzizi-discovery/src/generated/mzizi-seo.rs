@@ -168,6 +168,18 @@ pub struct SeoConfig {
     pub alternates: Vec<Alternate>,
     /// `og:locale:alternate` values, one meta element each. Omitted when empty.
     pub locale_alternates: Vec<String>,
+    /// `article:published_time`, an ISO 8601 date or date and time. For a page whose
+    /// [`Self::og_type`] is [`OgType::Article`]. Omitted when `None`.
+    pub published_time: Option<String>,
+    /// `article:modified_time`, an ISO 8601 date or date and time. Omitted when `None`.
+    pub modified_time: Option<String>,
+    /// `theme-color` values, one meta element each: one colour, or one for light and
+    /// one for dark. Omitted when empty.
+    pub theme_colors: Vec<ThemeColor>,
+    /// Icon links, in the order given. Omitted when empty.
+    pub icons: Vec<IconLink>,
+    /// URL of the web app manifest. Omitted when `None`.
+    pub manifest: Option<String>,
 }
 
 impl Default for SeoConfig {
@@ -194,6 +206,11 @@ impl Default for SeoConfig {
             twitter_creator: None,
             alternates: Vec::new(),
             locale_alternates: Vec::new(),
+            published_time: None,
+            modified_time: None,
+            theme_colors: Vec::new(),
+            icons: Vec::new(),
+            manifest: None,
         }
     }
 }
@@ -205,6 +222,41 @@ pub struct Alternate {
     pub locale: String,
     /// The absolute URL for that locale.
     pub url: String,
+}
+
+/// One `theme-color`: the colour a browser gives the frame round the page.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ThemeColor {
+    /// Any CSS colour.
+    pub color: String,
+    /// The media query it is for, e.g. `(prefers-color-scheme: dark)`. `None` is always.
+    pub media: Option<String>,
+}
+
+/// One icon `<link>`.
+///
+/// `IconLink { href, ..Default::default() }` is a plain `rel="icon"`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IconLink {
+    /// `icon`, `apple-touch-icon` or `mask-icon`.
+    pub rel: String,
+    /// The icon's URL, emitted as given.
+    pub href: String,
+    /// The media type, e.g. `image/svg+xml`.
+    pub mime_type: Option<String>,
+    /// The sizes, e.g. `180x180` or `any`.
+    pub sizes: Option<String>,
+}
+
+impl Default for IconLink {
+    fn default() -> Self {
+        Self {
+            rel: "icon".to_owned(),
+            href: String::new(),
+            mime_type: None,
+            sizes: None,
+        }
+    }
 }
 
 /// Resolved page metadata: every value decided, nothing defaulted later.
@@ -245,6 +297,16 @@ pub struct Metadata {
     pub twitter_creator: Option<String>,
     /// `og:locale:alternate` values, in the order given.
     pub locale_alternates: Vec<String>,
+    /// `article:published_time`, if the caller gave one.
+    pub published_time: Option<String>,
+    /// `article:modified_time`, if the caller gave one.
+    pub modified_time: Option<String>,
+    /// `theme-color` values, in the order given.
+    pub theme_colors: Vec<ThemeColor>,
+    /// Icon links, in the order given.
+    pub icons: Vec<IconLink>,
+    /// URL of the web app manifest, if the site has one.
+    pub manifest: Option<String>,
 }
 
 /// Resolve a [`SeoConfig`] into [`Metadata`], applying every default.
@@ -298,6 +360,11 @@ pub fn generate_metadata(config: &SeoConfig) -> Metadata {
         twitter_site: config.twitter_site.clone(),
         twitter_creator: config.twitter_creator.clone(),
         locale_alternates: config.locale_alternates.clone(),
+        published_time: config.published_time.clone(),
+        modified_time: config.modified_time.clone(),
+        theme_colors: config.theme_colors.clone(),
+        icons: config.icons.clone(),
+        manifest: config.manifest.clone(),
     }
 }
 
@@ -346,6 +413,15 @@ fn meta_property(out: &mut String, property: &str, content: &str) {
     out.push_str("\" content=\"");
     escape_attr(content, out);
     out.push_str("\">\n");
+}
+
+/// Add ` name="value"` to an open tag.
+fn attr(out: &mut String, name: &str, value: &str) {
+    out.push(' ');
+    out.push_str(name);
+    out.push_str("=\"");
+    escape_attr(value, out);
+    out.push('"');
 }
 
 impl Metadata {
@@ -403,6 +479,12 @@ impl Metadata {
         let _ = write!(buf, "{}", self.image_height);
         meta_property(&mut out, "og:image:height", &buf);
         meta_property(&mut out, "og:image:alt", &self.image_alt);
+        if let Some(time) = &self.published_time {
+            meta_property(&mut out, "article:published_time", time);
+        }
+        if let Some(time) = &self.modified_time {
+            meta_property(&mut out, "article:modified_time", time);
+        }
 
         meta_name(&mut out, "twitter:card", self.twitter_card.as_str());
         if let Some(site) = &self.twitter_site {
@@ -416,6 +498,32 @@ impl Metadata {
             meta_name(&mut out, "twitter:description", d);
         }
         meta_name(&mut out, "twitter:image", &self.image);
+
+        for theme in &self.theme_colors {
+            out.push_str("<meta name=\"theme-color\"");
+            if let Some(media) = &theme.media {
+                attr(&mut out, "media", media);
+            }
+            attr(&mut out, "content", &theme.color);
+            out.push_str(">\n");
+        }
+        for icon in &self.icons {
+            out.push_str("<link");
+            attr(&mut out, "rel", &icon.rel);
+            if let Some(mime_type) = &icon.mime_type {
+                attr(&mut out, "type", mime_type);
+            }
+            if let Some(sizes) = &icon.sizes {
+                attr(&mut out, "sizes", sizes);
+            }
+            attr(&mut out, "href", &icon.href);
+            out.push_str(">\n");
+        }
+        if let Some(manifest) = &self.manifest {
+            out.push_str("<link rel=\"manifest\"");
+            attr(&mut out, "href", manifest);
+            out.push_str(">\n");
+        }
 
         out
     }
@@ -685,6 +793,31 @@ pub fn article(title: &str, author: &str, date_published: &str, image: Option<&s
         .with_opt("image", image.map(Json::s))
 }
 
+/// A `BlogPosting` node: an [`article`] that is a post on a blog.
+///
+/// Dates are ISO 8601. Add what else the post has with [`SchemaOrg::with`], such as
+/// `url` or `mainEntityOfPage`.
+#[must_use]
+pub fn blog_posting(
+    title: &str,
+    author: &str,
+    date_published: &str,
+    date_modified: Option<&str>,
+    image: Option<&str>,
+    description: Option<&str>,
+) -> SchemaOrg {
+    SchemaOrg::new("BlogPosting")
+        .with("headline", Json::s(title))
+        .with(
+            "author",
+            Json::obj([("@type", Json::s("Person")), ("name", Json::s(author))]),
+        )
+        .with("datePublished", Json::s(date_published))
+        .with_opt("dateModified", date_modified.map(Json::s))
+        .with_opt("image", image.map(Json::s))
+        .with_opt("description", description.map(Json::s))
+}
+
 /// An `Event` node.
 #[must_use]
 pub fn event(
@@ -912,6 +1045,92 @@ mod tests {
     fn non_finite_numbers_become_null_like_json_stringify() {
         let json = generate_schema_ld(&[product("x", f64::NAN, "USD", None, None)]);
         assert!(json.contains(r#""price":null"#));
+    }
+
+    #[test]
+    fn blog_posting_carries_what_it_is_given_and_nothing_else() {
+        let json = generate_schema_ld(&[blog_posting("Hi", "Ada", "2026-12-29", None, None, None)]);
+        assert_eq!(
+            json,
+            r#"{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hi","author":{"@type":"Person","name":"Ada"},"datePublished":"2026-12-29"}"#
+        );
+        let json = generate_schema_ld(&[blog_posting(
+            "Hi",
+            "Ada",
+            "2026-12-28",
+            Some("2026-12-29"),
+            Some("https://example.org/a.png"),
+            Some("A </script> post"),
+        )
+        .with("url", Json::s("https://example.org/a"))]);
+        assert!(
+            json.contains(r#""dateModified":"2026-12-29","image":"https://example.org/a.png""#)
+        );
+        assert!(json.contains(r#""url":"https://example.org/a""#));
+        assert!(!json.contains("</script>"));
+    }
+
+    #[test]
+    fn article_times_are_emitted_only_when_given() {
+        let html = generate_metadata(&SeoConfig {
+            og_type: OgType::Article,
+            published_time: Some("2026-12-28T07:00:00Z".to_owned()),
+            modified_time: Some("2026-12-29".to_owned()),
+            ..cfg("Post")
+        })
+        .to_head_html();
+        assert!(html.contains(
+            "<meta property=\"article:published_time\" content=\"2026-12-28T07:00:00Z\">\n\
+             <meta property=\"article:modified_time\" content=\"2026-12-29\">\n"
+        ));
+        let html = generate_metadata(&SeoConfig {
+            og_type: OgType::Article,
+            ..cfg("Post")
+        })
+        .to_head_html();
+        assert!(!html.contains("article:"));
+    }
+
+    #[test]
+    fn theme_colours_icons_and_manifest_follow_the_rest_escaped() {
+        let theme = |color: &str, media: Option<&str>| ThemeColor {
+            color: color.to_owned(),
+            media: media.map(str::to_owned),
+        };
+        let html = generate_metadata(&SeoConfig {
+            theme_colors: vec![
+                theme("white", None),
+                theme("black", Some("(prefers-color-scheme: dark)")),
+            ],
+            icons: vec![
+                IconLink {
+                    href: "/icon.svg?a=1&b=\"2\"".to_owned(),
+                    mime_type: Some("image/svg+xml".to_owned()),
+                    ..IconLink::default()
+                },
+                IconLink {
+                    rel: "apple-touch-icon".to_owned(),
+                    href: "/apple.png".to_owned(),
+                    sizes: Some("180x180".to_owned()),
+                    ..IconLink::default()
+                },
+            ],
+            manifest: Some("/site.webmanifest".to_owned()),
+            ..cfg("Home")
+        })
+        .to_head_html();
+        let plain = generate_metadata(&cfg("Home")).to_head_html();
+        assert_eq!(
+            html.strip_prefix(&plain),
+            Some(
+                r#"<meta name="theme-color" content="white">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="black">
+<link rel="icon" type="image/svg+xml" href="/icon.svg?a=1&amp;b=&quot;2&quot;">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple.png">
+<link rel="manifest" href="/site.webmanifest">
+"#
+            )
+        );
     }
 
     #[test]

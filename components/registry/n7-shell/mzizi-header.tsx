@@ -121,6 +121,8 @@ export interface MziziHeaderProps {
   /** A back button in place of the sidebar's. */
   showBack?: boolean
   onBack?: () => void
+  /** Draws the app's own links: Next.js's `Link`, so that a page change needs no full load. */
+  linkAs?: React.ElementType
   className?: string
 }
 
@@ -143,7 +145,13 @@ function useScrolled(given?: boolean) {
   return given ?? scrolled
 }
 
-function IconGroup({ actions }: { actions: PillAction[] }) {
+function IconGroup({
+  actions,
+  linkAs: AppLink,
+}: {
+  actions: PillAction[]
+  linkAs: React.ElementType
+}) {
   return (
     <div
       data-slot="mzizi-header-icons"
@@ -183,9 +191,9 @@ function IconGroup({ actions }: { actions: PillAction[] }) {
           </>
         )
         return action.href ? (
-          <a key={action.label} href={action.href} onClick={action.onClick} {...shared}>
+          <AppLink key={action.label} href={action.href} onClick={action.onClick} {...shared}>
             {glyph}
-          </a>
+          </AppLink>
         ) : (
           <button key={action.label} type="button" onClick={action.onClick} {...shared}>
             {glyph}
@@ -216,6 +224,7 @@ export function MziziHeader({
   scrollTitle,
   showBack = false,
   onBack,
+  linkAs: AppLink = "a",
   className,
 }: MziziHeaderProps) {
   const pathname = usePathname()
@@ -274,7 +283,7 @@ export function MziziHeader({
                 />
               )
             )}
-            <a
+            <AppLink
               href={homeHref}
               aria-label={isShort ? `${appName ?? shortName} home` : undefined}
               className={cn(
@@ -302,15 +311,17 @@ export function MziziHeader({
                   {name}
                 </span>
               )}
-            </a>
+            </AppLink>
           </div>
 
           {navItems.length > 0 && (
             <nav aria-label={navLabel} className="hidden shrink-0 items-center gap-2 md:flex">
               {navItems.map((item) => {
                 const active = isActive(item)
+                // Another site is no page of the app's own.
+                const Link = item.external ? "a" : AppLink
                 return (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     target={item.external ? "_blank" : undefined}
@@ -331,7 +342,7 @@ export function MziziHeader({
                         <span className="sr-only">(opens in a new tab)</span>
                       </>
                     )}
-                  </a>
+                  </Link>
                 )
               })}
             </nav>
@@ -340,7 +351,7 @@ export function MziziHeader({
           <div className="flex shrink-0 items-center justify-end gap-2 md:flex-1">
             {actions}
             {(themeToggle ?? group.length === 0) && <ThemeToggle />}
-            {group.length > 0 && <IconGroup actions={group} />}
+            {group.length > 0 && <IconGroup actions={group} linkAs={AppLink} />}
           </div>
         </div>
       </header>

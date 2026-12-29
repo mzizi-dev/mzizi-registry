@@ -10,6 +10,40 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the React shell takes the app's own link component, and the sidebar shows a locked place (2026-12-29, #PRNUM)
+
+Refs #903.
+
+- `mzizi-header`, `mzizi-sidebar` and `mzizi-bottom-nav` take `linkAs`, as `mzizi-footer` does: pass Next.js's `Link`, so that a page change needs no full load. Without it they draw a plain `<a>`, with the same markup as before. A header section marked `external` stays a plain link.
+- `mzizi-sidebar`: an item takes `locked`, the reason in a few words, as in `app-side-nav`. The row shows its name, the reason and a padlock. It is no link and carries no address, Tab reaches it, and a screen reader reads the reason. The app's server still has to refuse the page.
+
+### Added — `mzizi-discovery`: article dates, theme colour, icons, manifest and blog posts (2026-12-29, #PRNUM)
+
+Refs #707.
+
+- `SeoConfig` takes `published_time`, `modified_time`, `theme_colors`, `icons` and `manifest`. All are optional, and without them the head is the same as before, byte for byte.
+- `blog_posting(...)` builds a `BlogPosting` for JSON-LD.
+- `SeoConfig` and `Metadata` have public fields, so a struct literal that lists every field and does not end in `..Default::default()` needs it now.
+
+### Fixed — a chat no longer says a message was read when nobody said so (2026-12-29, #PRNUM)
+
+Refs #910.
+
+- `mzizi-message-bubble`: with no `deliveryStatus` it shows no delivery mark. It used to show "read". An app that relied on that must now pass `deliveryStatus="read"`.
+- `mzizi-conversation-row`: the unread count shows when there is no message preview too.
+
+### Fixed — `mzizi-settings-page` follows the section it is given, and can leave the main landmark to the shell (2026-12-29, #PRNUM)
+
+Refs #866.
+
+- It follows `activeSection` when it changes. It used to read it once.
+- Inside a shell that draws the page's `<main>`, pass `landmark={false}`, so that the page has one main landmark. The default is as before. The landmark is now named by `title`.
+- A section button is at least 45px tall on touch (`min-h-touch-min`), in place of 48px. The notes no longer say that it is an accordion on a phone, which it never was.
+
+### Fixed — the N4 and N5 pages say what ships in Rust (2026-12-29, #PRNUM)
+
+Refs #706. N4 (safety) has no Rust yet, and its page no longer says that it does. N5 (resilience) said that no Rust ships; the crate `mzizi-resilience` does, and its state is now `shipped`. The TypeScript primitives are not rewritten to it yet.
+
 ### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #939)
 
 - The chat, page, shell and workspace styles say why nine lines go under a spacing or leading floor on purpose, such as an icon-only button or a heading. No value changed, so nothing looks different (#938).

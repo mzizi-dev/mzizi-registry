@@ -20,6 +20,7 @@ import { MziziBottomNav } from "@/components/registry/n7-shell/mzizi-bottom-nav"
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { MziziSidebar } from "@/components/registry/n7-shell/mzizi-sidebar";
 import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header";
+import { MziziSettingsPage } from "@/components/registry/n13-identity/mzizi-settings-page";
 import { Calendar, House } from "@/lib/icons";
 
 const mounted: Root[] = [];
@@ -69,7 +70,35 @@ const items = [
   { id: "events", label: "Events", href: "/events", icon: Calendar },
 ];
 
+/** An app's own link component, as Next.js's `Link` is. */
+const AppLink = (props: React.ComponentProps<"a">) => (
+  <a {...props} data-app-link="" />
+);
+const appLinks = (box: Element) =>
+  [...box.querySelectorAll("[data-app-link]")].map((a) =>
+    a.getAttribute("href"),
+  );
+
 describe("MziziHeader", () => {
+  it("draws the app's own pages with its link component, and another site with a plain link", () => {
+    const { box, rerender } = render(
+      <MziziHeader
+        appName="Events"
+        sidebarTrigger="never"
+        icons={icons}
+        navItems={[
+          { label: "Events", href: "/events" },
+          { label: "Docs", href: "https://docs.example.org", external: true },
+        ]}
+        linkAs={AppLink}
+      />,
+    );
+    expect(appLinks(box)).toEqual(["/", "/events", "/search", "/new", "/me"]);
+    rerender(<MziziHeader appName="Events" sidebarTrigger="never" />);
+    expect(appLinks(box)).toEqual([]);
+    expect(box.querySelector("a")!.getAttribute("href")).toBe("/");
+  });
+
   it("draws search, the product's own action and profile, in that order", () => {
     const { box } = render(
       <MziziHeader appName="Events" sidebarTrigger="never" icons={icons} />,
@@ -161,6 +190,14 @@ describe("MziziHeader", () => {
 });
 
 describe("MziziBottomNav", () => {
+  it("draws its items with the app's own link component", () => {
+    const { box } = render(<MziziBottomNav items={items} linkAs={AppLink} />);
+    expect(appLinks(box)).toEqual(["/", "/events"]);
+    expect(box.querySelector('[aria-current="page"]')!.textContent).toBe(
+      "Events",
+    );
+  });
+
   it("floats by default, on a solid strip, and marks the current page", () => {
     const { box, rerender } = render(<MziziBottomNav items={items} />);
     const nav = () => box.querySelector("nav")!;
@@ -379,6 +416,84 @@ describe("brand and sidebar", () => {
     expect(drawer()?.getAttribute("data-state") ?? "closed").toBe("closed");
   });
 
+  const sidebar = (extra: Partial<React.ComponentProps<typeof MziziSidebar>>) =>
+    render(
+      <TooltipProvider>
+        <SidebarProvider>
+          <MziziSidebar sections={sections} {...extra} />
+        </SidebarProvider>
+      </TooltipProvider>,
+    ).box;
+  const locked = [
+    {
+      items: [
+        {
+          label: "Admin",
+          href: "/admin",
+          icon: House,
+          locked: "Super admins only",
+          children: [{ label: "Keys", href: "/admin/keys" }],
+        },
+        {
+          label: "Today",
+          href: "/today",
+          children: [
+            { label: "Notes", href: "/today/notes" },
+            { label: "Pay", href: "/today/pay", locked: "Ask an owner" },
+          ],
+        },
+      ],
+    },
+  ];
+
+  it("draws every link with the app's own link component", () => {
+    expect(appLinks(sidebar({ sections: locked, linkAs: AppLink }))).toEqual([
+      "/",
+      "/today",
+      "/today/notes",
+    ]);
+    expect(appLinks(sidebar({}))).toEqual([]);
+  });
+
+  it("says why a locked place can't be opened, and gives no address", () => {
+    path = "/admin";
+    const box = sidebar({ sections: locked });
+    const rows = [...box.querySelectorAll('[aria-disabled="true"]')];
+    const words = (row: Element, name: string) =>
+      document.getElementById(row.getAttribute(name)!)!.textContent;
+    expect(
+      rows.map((row) => [
+        words(row, "aria-labelledby"),
+        words(row, "aria-describedby"),
+      ]),
+    ).toEqual([
+      ["Admin", "Super admins only"],
+      ["Pay", "Ask an owner"],
+    ]);
+    for (const row of rows) {
+      expect(row.hasAttribute("href")).toBe(false);
+      expect(row.getAttribute("tabindex")).toBe("0");
+      expect(
+        row.querySelector('[data-slot="mzizi-sidebar-lock"]'),
+      ).not.toBeNull();
+      // Read as well as any other row: the padlock and the words tell, not a faded row.
+      expect(row.classList.contains("aria-disabled:opacity-50")).toBe(false);
+    }
+    expect(box.innerHTML).not.toContain("/admin");
+    expect(box.textContent).not.toContain("Keys");
+    expect(box.querySelector("[aria-current]")).toBeNull();
+  });
+
+  it("stays open when a locked place is pressed", () => {
+    path = "/today";
+    const { box } = render(
+      layout({ sidebar: "over", sidebarSections: locked }),
+    );
+    press(box.querySelector('[data-slot="sidebar-trigger"]')!);
+    press(drawer()!.querySelector('[aria-disabled="true"]')!);
+    expect(drawer()!.getAttribute("data-state")).toBe("open");
+  });
+
   it("closes when the place chosen is the page already shown", () => {
     path = "/today";
     const { box } = render(layout({ sidebar: "over" }));
@@ -426,5 +541,42 @@ describe("settings rows", () => {
       document.getElementById(row.getAttribute("aria-labelledby")!)!
         .textContent,
     ).toBe("Quiet hours");
+  });
+});
+
+describe("MziziSettingsPage", () => {
+  const page = (
+    extra: Partial<React.ComponentProps<typeof MziziSettingsPage>> = {},
+  ) => (
+    <MziziSettingsPage
+      sections={[
+        { id: "account", label: "Account" },
+        { id: "alerts", label: "Alerts" },
+      ]}
+      {...extra}
+    >
+      <p>Rows</p>
+    </MziziSettingsPage>
+  );
+  const shown = (box: Element) =>
+    [...box.querySelectorAll("nav button")]
+      .filter((b) => b.classList.contains("text-foreground"))
+      .map((b) => b.textContent);
+
+  it("follows a changed activeSection, and still moves on a press", () => {
+    const { box, rerender } = render(page({ activeSection: "account" }));
+    expect(shown(box)).toEqual(["Account"]);
+    rerender(page({ activeSection: "alerts" }));
+    expect(shown(box)).toEqual(["Alerts"]);
+    press(byText(box, "button", "Account"));
+    expect(shown(box)).toEqual(["Account"]);
+  });
+
+  it("is the main landmark, unless the shell round it is", () => {
+    const { box, rerender } = render(page({ title: "Preferences" }));
+    const main = box.querySelector("[role=main]")!;
+    expect(main.getAttribute("aria-label")).toBe("Preferences");
+    rerender(<main>{page({ landmark: false })}</main>);
+    expect(box.querySelectorAll("main, [role=main]")).toHaveLength(1);
   });
 });

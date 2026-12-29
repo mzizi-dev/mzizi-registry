@@ -9,7 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { X } from "@/lib/icons"
+import { Lock, X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -53,6 +53,12 @@ export interface SidebarItem {
   icon?: React.ComponentType<{ className?: string }>
   badge?: string | number
   active?: boolean
+  /**
+   * Why the person can't open it, in a few words: "Super admins only". The row says so, is not a
+   * link and carries no address, and its own `children` are not drawn. The server still has to
+   * refuse the page.
+   */
+  locked?: string
   children?: SidebarItem[]
 }
 
@@ -81,7 +87,80 @@ interface MziziSidebarProps {
   mineralStrip?: boolean
   collapsible?: "offcanvas" | "icon" | "none"
   variant?: "sidebar" | "floating" | "inset"
+  /** Draws the app's own links: Next.js's `Link`, so that a page change needs no full load. */
+  linkAs?: React.ElementType
   className?: string
+}
+
+/** On a locked row, in place of a link's own look: readable, never faded, with no hover and no pointer. */
+const LOCKED = cn(
+  "h-auto min-h-[45px] cursor-default text-muted-foreground md:pointer-fine:min-h-[33px]",
+  "hover:bg-transparent hover:text-muted-foreground active:bg-transparent active:text-muted-foreground",
+  // A press does nothing, but the pointer still shows the collapsed rail's tooltip.
+  "aria-disabled:pointer-events-auto aria-disabled:opacity-100",
+  "focus-visible:outline-[length:var(--focusRing-width,2px)]",
+  "focus-visible:outline-[var(--color-primary)]",
+  "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
+)
+
+/**
+ * A place the person can't open: its name, the reason in words and a padlock. As in `app-side-nav`,
+ * it is no link and has no address, and Tab still reaches it, so a screen reader reads the reason.
+ */
+function LockedRow({ item, nested = false }: { item: SidebarItem; nested?: boolean }) {
+  const id = React.useId()
+  const Icon = nested ? undefined : item.icon
+  const row = (
+    <a
+      role="link"
+      aria-disabled="true"
+      tabIndex={0}
+      aria-labelledby={`${id}-label`}
+      aria-describedby={`${id}-reason`}
+    >
+      {Icon && <Icon className="size-4" />}
+      {/* The collapsed rail has room for one picture: the words stay for a screen reader. */}
+      <span className="min-w-0 flex-1 group-data-[collapsible=icon]:sr-only">
+        <span id={`${id}-label`} className="block truncate">
+          {item.label}
+        </span>
+        <span
+          id={`${id}-reason`}
+          data-slot="mzizi-sidebar-reason"
+          className="block text-sm [overflow-wrap:anywhere]"
+        >
+          {item.locked}
+        </span>
+      </span>
+      <Lock
+        aria-hidden="true"
+        data-slot="mzizi-sidebar-lock"
+        className={cn("size-4", Icon && "group-data-[collapsible=icon]:hidden")}
+      />
+    </a>
+  )
+  if (nested)
+    return (
+      <SidebarMenuSubButton asChild className={LOCKED}>
+        {row}
+      </SidebarMenuSubButton>
+    )
+  return (
+    <SidebarMenuButton
+      asChild
+      tooltip={{
+        children: (
+          <span>
+            <span className="block font-medium">{item.label}</span>
+            <span className="block">{item.locked}</span>
+          </span>
+        ),
+      }}
+      className={LOCKED}
+    >
+      {row}
+    </SidebarMenuButton>
+  )
 }
 
 export function MziziSidebar({
@@ -96,6 +175,7 @@ export function MziziSidebar({
   mineralStrip = false,
   collapsible = "icon",
   variant = "sidebar",
+  linkAs: AppLink = "a",
   className,
 }: MziziSidebarProps) {
   const name = shortName || appName
@@ -112,7 +192,8 @@ export function MziziSidebar({
   }, [pathname, setOpenMobile])
   // A link to the page already shown, or to another part of it, leaves the pathname as it was.
   const closeOnLink = (event: React.MouseEvent) => {
-    if ((event.target as Element).closest("a")) setOpenMobile(false)
+    // A locked place leads nowhere, so pressing it leaves the menu open.
+    if ((event.target as Element).closest("a:not([aria-disabled=true])")) setOpenMobile(false)
   }
 
   // ── L4: HARNESS — Connect to observability + motion + a11y ──
@@ -153,7 +234,7 @@ export function MziziSidebar({
       {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
       <SidebarHeader onClick={closeOnLink} className="pl-[15px] group-data-[collapsible=icon]:pl-2">
         {header ?? (
-          <a
+          <AppLink
             href="/"
             className={cn(
               "flex min-h-[45px] min-w-0 items-center gap-2 px-2",
@@ -175,7 +256,7 @@ export function MziziSidebar({
                 {name}
               </span>
             )}
-          </a>
+          </AppLink>
         )}
         {isMobile && (
           <button
@@ -207,6 +288,16 @@ export function MziziSidebar({
                     const active = item.active ?? isActive(item.href)
                     const Icon = item.icon
 
+                    if (item.locked)
+                      return (
+                        <SidebarMenuItem
+                          key={item.href}
+                          style={itemAnimStyle(sectionIdx * 10 + itemIdx)}
+                        >
+                          <LockedRow item={item} />
+                        </SidebarMenuItem>
+                      )
+
                     return (
                       <SidebarMenuItem
                         key={item.href}
@@ -228,10 +319,10 @@ export function MziziSidebar({
                             "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
                           )}
                         >
-                          <a href={item.href} aria-current={active ? "page" : undefined}>
+                          <AppLink href={item.href} aria-current={active ? "page" : undefined}>
                             {Icon && <Icon className="size-4" />}
                             <span>{item.label}</span>
-                          </a>
+                          </AppLink>
                         </SidebarMenuButton>
 
                         {/* L1: TOKENS — Badge uses mineral accent */}
@@ -245,6 +336,12 @@ export function MziziSidebar({
                         {item.children && item.children.length > 0 && (
                           <SidebarMenuSub>
                             {item.children.map((child) => {
+                              if (child.locked)
+                                return (
+                                  <SidebarMenuSubItem key={child.href}>
+                                    <LockedRow item={child} nested />
+                                  </SidebarMenuSubItem>
+                                )
                               const childActive = child.active ?? isActive(child.href)
                               return (
                                 <SidebarMenuSubItem key={child.href}>
@@ -259,12 +356,12 @@ export function MziziSidebar({
                                       "focus-visible:outline-[var(--color-primary)]"
                                     )}
                                   >
-                                    <a
+                                    <AppLink
                                       href={child.href}
                                       aria-current={childActive ? "page" : undefined}
                                     >
                                       <span>{child.label}</span>
-                                    </a>
+                                    </AppLink>
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                               )

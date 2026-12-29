@@ -7127,6 +7127,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "inFlow",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
+      "required": false
     }
   ],
   "mzizi-calendar": [
@@ -8844,6 +8849,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onBack",
       "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
       "required": false
     }
   ],
@@ -11377,6 +11387,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onSectionChange",
       "type": "(id: string) => void",
       "required": false
+    },
+    {
+      "name": "landmark",
+      "type": "boolean",
+      "required": false
     }
   ],
   "mzizi-settings-row": [
@@ -11549,6 +11564,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "variant",
       "type": "\"sidebar\" | \"floating\" | \"inset\"",
+      "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
       "required": false
     }
   ],

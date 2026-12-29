@@ -84,6 +84,8 @@ export interface MziziBottomNavProps {
   hideFrom?: "sm" | "md" | "never"
   /** Stands below the page, in the normal flow, in place of over it. No fade is drawn. */
   inFlow?: boolean
+  /** Draws the app's own links: Next.js's `Link`, so that a page change needs no full load. */
+  linkAs?: React.ElementType
   className?: string
 }
 
@@ -151,6 +153,7 @@ export function MziziBottomNav({
   middle,
   hideFrom = "md",
   inFlow = false,
+  linkAs: AppLink = "a",
   className,
 }: MziziBottomNavProps) {
   const pathname = usePathname()
@@ -191,7 +194,7 @@ export function MziziBottomNav({
     const active = isActive(item)
     const Icon = active && item.activeIcon ? item.activeIcon : item.icon
     return (
-      <a
+      <AppLink
         key={item.id}
         href={item.href}
         aria-current={active ? "page" : undefined}
@@ -238,7 +241,7 @@ export function MziziBottomNav({
             {item.label}
           </span>
         )}
-      </a>
+      </AppLink>
     )
   }
 
