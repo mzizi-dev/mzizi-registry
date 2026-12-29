@@ -15856,6 +15856,80 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "One plugin or outside service: what it is, whether it is connected, in words and a picture, and the one thing to do about it.",
+      "docs": "Use it for: A page that lists plugins, An outside service that a person signs in to.\nIncludes: Six states: not connected, connecting, connected, signed out, not working, turned off, What is not given is not drawn, It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: The state is words and a picture, never colour alone, The button is named by its words and the plugin's name, and is 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-plugin-item",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-plugin-item.tsx",
+          "target": "components/ui/mzizi-plugin-item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The state is words and a picture, never colour alone",
+          "The button is named by its words and the plugin's name, and is 45px to press"
+        ],
+        "collection": "app",
+        "contract": "app/plugin-item",
+        "features": [
+          "Six states: not connected, connecting, connected, signed out, not working, turned off",
+          "What is not given is not drawn",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A page that lists plugins",
+          "An outside service that a person signs in to"
+        ]
+      },
+      "name": "mzizi-plugin-item",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/mzizi-plugin-state",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
+      "title": "Mzizi Plugin Item",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "The states a plugin can be in, with the picture and the words of each, tied to no product's records.",
+      "docs": "Use it for: Saying whether a plugin is connected, the same way in every app.\nVariants: default.\nIncludes: Six states: not connected, connecting, connected, signed out, not working, turned off.\nAccessibility: Every state has words as well as a picture.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-plugin-state",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-plugin-state.ts",
+          "target": "lib/mzizi-plugin-state.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Every state has words as well as a picture"],
+        "collection": "app",
+        "features": [
+          "Six states: not connected, connecting, connected, signed out, not working, turned off"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Saying whether a plugin is connected, the same way in every app"
+        ],
+        "variants": ["default"]
+      },
+      "name": "mzizi-plugin-state",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Mzizi Plugin State",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["resilience"],
       "dependencies": [],
       "description": "Pre-loads the next screen critical data and components while user is on current screen. TikTok seamless swipe pattern for all navigation. Respects Save-Data header and low battery.",

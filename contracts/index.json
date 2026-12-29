@@ -874,6 +874,15 @@
       "astro": "device-code",
       "tsx": "device-code",
       "rs": "device-code"
+    },
+    {
+      "name": "app/plugin-item",
+      "title": "PluginItem",
+      "version": "1.0.0",
+      "file": "app/plugin-item.contract.json",
+      "astro": "mzizi-plugin-item",
+      "tsx": "mzizi-plugin-item",
+      "rs": null
     }
   ]
 }

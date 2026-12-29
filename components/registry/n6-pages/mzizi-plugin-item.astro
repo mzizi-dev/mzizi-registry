@@ -1,0 +1,80 @@
+---
+/**
+ * PluginItem — one plugin, or any outside service an app can use: what it is,
+ * whether it is connected, and the one thing to do about it (connect, sign in
+ * again, disconnect). Its state is always a picture and words, never a colour
+ * alone. What is not given is not drawn, so a list of what can be used, with
+ * nothing to connect, leaves out `state` and `action`.
+ *
+ * `action` draws a button (`data-slot="plugin-action"`) that the app listens
+ * for, or a link with `actionHref`. Slots: `mark` (the plugin's own brand mark,
+ * in place of the icon), `control` (a menu or a switch).
+ *
+ * It holds no script. To draw one from a script, put a full one in a
+ * `<template>`, copy it, fill the parts by `data-slot` and remove the rest. When
+ * the state changes, change `data-state`, the picture and the words together.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
+ * which an app loads once.
+ */
+import { safeHref } from "./markdown-parse";
+import type { IconName } from "./site-icons";
+import Icon from "./site-icon.astro";
+import { PLUGIN_STATES, type PluginState } from "./mzizi-plugin-state";
+
+interface Props {
+  name: string;
+  /** What it is for, in a few words. */
+  summary?: string | null;
+  /** Leave it out when there is nothing to connect. */
+  state?: PluginState;
+  /** The state in words, in the reader's language. */
+  stateLabel?: string;
+  /** Short words after the state, such as who is signed in or "Needs Mukoko sign-in". */
+  note?: string | null;
+  icon?: IconName;
+  /** The plugin's own page. */
+  href?: string;
+  /** The words on the button, such as "Connect". */
+  action?: string;
+  /** Names the button. Starts with the same words as `action`, and says which plugin. */
+  actionLabel?: string;
+  /** Where the button goes, such as a sign-in page. It is then a link. */
+  actionHref?: string;
+  /** The app's own id for it, on `data-plugin`. */
+  plugin?: string;
+}
+const { name, summary = null, state, note = null, icon = "plug", action, plugin } = Astro.props;
+// An address that runs a script is never drawn as a link.
+const safe = (address?: string) => (address === undefined ? undefined : (safeHref(address) ?? undefined));
+const href = safe(Astro.props.href);
+const actionHref = safe(Astro.props.actionHref);
+const now = state && { icon: PLUGIN_STATES[state].icon, label: Astro.props.stateLabel ?? PLUGIN_STATES[state].label };
+const actionLabel = Astro.props.actionLabel ?? `${action}: ${name}`;
+const Text = href === undefined ? "div" : "a";
+---
+
+<div data-slot="mzizi-plugin-item" data-state={state} data-plugin={plugin}>
+  <span data-slot="plugin-mark" aria-hidden="true"><slot name="mark"><Icon name={icon} /></slot></span>
+  <Text href={href} data-slot="plugin-text">
+    <span data-slot="plugin-name">{name}</span>
+    {summary && <span data-slot="plugin-summary">{summary}</span>}
+    {
+      (now || note) && (
+        <span data-slot="plugin-about">
+          {now && <span data-slot="plugin-state"><Icon name={now.icon} /><span>{now.label}</span></span>}
+          {note && <span data-slot="plugin-note">{note}</span>}
+        </span>
+      )
+    }
+  </Text>
+  {
+    action !== undefined &&
+      (actionHref === undefined ? (
+        <button type="button" aria-label={actionLabel} disabled={Astro.props.actionHref !== undefined} data-slot="plugin-action">{action}</button>
+      ) : (
+        <a href={actionHref} aria-label={actionLabel} data-slot="plugin-action">{action}</a>
+      ))
+  }
+  {Astro.slots.has("control") && <div data-slot="plugin-control"><slot name="control" /></div>}
+</div>

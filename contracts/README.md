@@ -97,6 +97,7 @@ Every format that exists is tested against the contract, here:
 | `app/settings-group`     | SettingsGroup     | N13  | 1.0.0   | `mzizi-settings-group`      | `mzizi-settings-group` (contract)   | —                            |
 | `app/settings-row`       | SettingsRow       | N13  | 1.0.0   | `mzizi-settings-row`        | `mzizi-settings-row` (contract)     | —                            |
 | `app/pick-list`          | PickList          | N6   | 1.0.0   | `mzizi-pick-list`           | `mzizi-pick-list` (contract)        | —                            |
+| `app/plugin-item`        | PluginItem        | N6   | 1.0.0   | `mzizi-plugin-item`         | `mzizi-plugin-item` (contract)      | —                            |
 | `app/chat-message`       | ChatMessage       | N6   | 1.0.0   | `mzizi-chat-message`        | `mzizi-chat-message` (contract)     | —                            |
 | `app/message-box`        | MessageBox        | N6   | 1.0.0   | `mzizi-message-box`         | `mzizi-message-box` (contract)      | —                            |
 | `app/search-field`       | SearchField       | N6   | 1.0.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)     | —                            |

@@ -10214,6 +10214,78 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-plugin-item": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "summary",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "PluginState",
+      "required": false
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "actionHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onAction",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "plugin",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "mark",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "control",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "mzizi-prefetch-boundary": [
     {
       "name": "prefetches",
