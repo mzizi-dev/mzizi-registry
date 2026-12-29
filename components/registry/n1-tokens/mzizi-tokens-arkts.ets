@@ -428,7 +428,7 @@ export const MziziRoles = {
         spacingTouchMin: 45,
         spacingInsetFloor: 14,
         spacingGapFloor: 7,
-        spacingPageX: 17,
+        spacingPageX: 21,
         spacingPageXWide: 28,
         spacingPageXLg: 35,
         spacingPageXXl: 42,

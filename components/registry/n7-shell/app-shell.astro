@@ -132,7 +132,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       )
     }
 
-    <main id="main" tabindex="-1" class="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
+    <main id="main" tabindex="-1" class="min-w-0 flex-1 px-[min(var(--space-page-x,1.3125rem),21px)] py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
       <div class="grid min-w-0 gap-5" data-slot="app-page-body">
         <slot />
       </div>
@@ -140,7 +140,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 
     {
       hasFooter && (
-        <footer class="border-t border-border px-4 py-3 text-caption text-muted-foreground sm:px-6 lg:px-8" data-slot="app-footer">
+        <footer class="border-t border-border px-[min(var(--space-page-x,1.3125rem),21px)] py-3 text-caption text-muted-foreground sm:px-6 lg:px-8" data-slot="app-footer">
           <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-control-between">
             {footerLinks.length > 0 && (
               <ul role="list" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-control-between">

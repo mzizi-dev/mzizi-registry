@@ -247,8 +247,8 @@ export interface Role {
  *     and 7px gap of 2026-11-04, #617, are replaced). Each layer has a default value (the floor at default density) and a
  *     dense value (the absolute floor: nothing goes below it). Dense controls are drawn smaller and keep the full hit
  *     area (45 touch, 24 desktop). `layers` holds each layer's `px` and `dense`:
- *       layout      page-x 17 (prime), page-x-wide 28 / 21 (7 x 4, 7 x 3), section 49 / 28 (7 x 7, 7 x 4)
- *                   page margins 17 / 28 / 35 / 42 (page-x, page-x-wide, page-x-lg, page-x-xl; owner 2026-12-22)
+ *       layout      page-x 21 (7 x 3), page-x-wide 28 / 21 (7 x 4, 7 x 3), section 49 / 28 (7 x 7, 7 x 4)
+ *                   page margins 21 / 28 / 35 / 42 (page-x, page-x-wide, page-x-lg, page-x-xl; owner 2026-12-22)
  *       containers  padding 28 / 21 (7 x 4, 7 x 3), gap 21 / 14 (7 x 3, 7 x 2)
  *       cards       padding 21 / 14 (7 x 3, 7 x 2), gap 14 / 7, stack 7 / 7
  *       controls    x 17 / 12 (prime, 3 x 4), field-x 17 / 12, gap 9 / 7 (3 x 3), between 9 / 9 (3 x 3)
@@ -287,7 +287,7 @@ export const BUNDU_FLOOR = {
     // Each layer: `px` is the default-density floor, `dense` the absolute floor (owner, 2026-11-19, second ruling).
     // Nothing goes below `dense`. A layer with no dense step has no `dense` key.
     layers: {
-      pageX: { px: 17 },
+      pageX: { px: 21 },
       pageXWide: { px: 28, dense: 21 },
       section: { px: 49, dense: 28 },
       containerPadding: { px: 28, dense: 21 },
@@ -1601,7 +1601,7 @@ export const ROLES: readonly Role[] = [
     kind: "size",
     required: true,
     description:
-      "Layer: Layout (page edge, phone). Default 17px (prime); reference: Apple and M3 compact 16. The default-density floor. Owner 2026-11-19.",
+      "Layer: Layout (page edge, phone). 21px (7 x 3), on the Bundu Order; reference: Apple and M3 compact 16. The default-density floor. Owner 2026-12-29 (was 17).",
     default: { px: BUNDU_FLOOR.spacing.layers.pageX.px },
     fixed: true,
     space: true,

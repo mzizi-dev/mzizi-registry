@@ -2824,8 +2824,8 @@ export const roles = {
   "spacing-page-x": {
     kind: "size",
     cssVar: "--space-page-x",
-    light: "17px",
-    dark: "17px",
+    light: "21px",
+    dark: "21px",
   },
   "spacing-page-x-wide": {
     kind: "size",

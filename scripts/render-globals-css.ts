@@ -534,7 +534,7 @@ export const CONTAINERS = [
 
 /**
  * The container utilities: width, centring, and the responsive side gutters,
- * on the page-margin scale (owner 2026-12-22): `--space-page-x` 17px, `--space-page-x-wide` 28px at `sm`
+ * on the page-margin scale (owner 2026-12-22): `--space-page-x` 21px (17 until 2026-12-29), `--space-page-x-wide` 28px at `sm`
  * (40rem), `--space-page-x-lg` 35px at `lg` (64rem) and `--space-page-x-xl` 42px at `xl` (80rem). Until
  * 2026-12-22 these were 24/32/40 (`@bundu/ui` 0.5.0's `px-6 sm:px-8 lg:px-10`); 32 and 40 are off the Bundu Order.
  */

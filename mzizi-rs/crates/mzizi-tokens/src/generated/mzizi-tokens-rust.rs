@@ -1416,8 +1416,8 @@ impl Roles {
     pub const SPACING_INSET_FLOOR: u32 = 14;
     /// 7px. ALIAS, kept for consumers that name the floor (owner 2026-11-19). The floor for a component with no known layer: 7px (`BUNDU_FLOOR.spacing.gapPx`, today's value, owner 2026-11-19), registered as `--gap-floor`. A component with a known layer is held to its own layer's dense gap; gaps between adjacent controls are 9px (`spacing-control-between`). No component, density layer or brand pack can lower it (owner 2026-11-04, #617).
     pub const SPACING_GAP_FLOOR: u32 = 7;
-    /// 17px. Layer: Layout (page edge, phone). Default 17px (prime); reference: Apple and M3 compact 16. The default-density floor. Owner 2026-11-19.
-    pub const SPACING_PAGE_X: u32 = 17;
+    /// 21px. Layer: Layout (page edge, phone). 21px (7 x 3), on the Bundu Order; reference: Apple and M3 compact 16. The default-density floor. Owner 2026-12-29 (was 17).
+    pub const SPACING_PAGE_X: u32 = 21;
     /// 28px. Layer: Layout (page edge, medium and expanded). Default 28px (7 x 4); reference: M3 medium and expanded 24. The default-density floor. Owner 2026-11-19.
     pub const SPACING_PAGE_X_WIDE: u32 = 28;
     /// 35px. Layer: Layout (page edge, desktop, from 64rem). 35px (7 x 5), on the Bundu Order. One step of the page-margin scale 17 / 28 / 35 / 42 (owner 2026-12-22: "Use from 17-42 all option are variables").

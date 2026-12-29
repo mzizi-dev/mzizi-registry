@@ -434,7 +434,7 @@ object MziziRoles {
     val spacingTouchMin = 45.dp
     val spacingInsetFloor = 14.dp
     val spacingGapFloor = 7.dp
-    val spacingPageX = 17.dp
+    val spacingPageX = 21.dp
     val spacingPageXWide = 28.dp
     val spacingPageXLg = 35.dp
     val spacingPageXXl = 42.dp

@@ -443,7 +443,7 @@ class MziziRoleMetrics:
     SPACING_TOUCH_MIN: int = 45
     SPACING_INSET_FLOOR: int = 14
     SPACING_GAP_FLOOR: int = 7
-    SPACING_PAGE_X: int = 17
+    SPACING_PAGE_X: int = 21
     SPACING_PAGE_X_WIDE: int = 28
     SPACING_PAGE_X_LG: int = 35
     SPACING_PAGE_X_XL: int = 42

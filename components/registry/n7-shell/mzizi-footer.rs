@@ -149,7 +149,7 @@ pub fn MziziFooter(props: MziziFooterProps) -> Element {
             "data-portal": "https://mzizi.dev/components/mzizi-footer",
             class: "mt-auto border-t border-border bg-background",
 
-            div { class: "mx-auto w-full max-w-7xl px-[17px] py-[42px] sm:px-[24px] md:px-[33px]",
+            div { class: "mx-auto w-full max-w-7xl px-[min(var(--space-page-x,1.3125rem),21px)] py-[42px] sm:px-[24px] md:px-[33px]",
                 nav { "aria-label": "Mukoko apps", "data-slot": "mzizi-footer-apps",
                     h2 { class: "{HEADING}", "Mukoko apps" }
                     ul { class: "mt-[14px] grid grid-cols-2 gap-[9px] sm:grid-cols-3 xl:grid-cols-6",

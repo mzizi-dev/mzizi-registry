@@ -431,7 +431,7 @@ public struct MziziRoles {
     public static let spacingTouchMin: CGFloat = 45
     public static let spacingInsetFloor: CGFloat = 14
     public static let spacingGapFloor: CGFloat = 7
-    public static let spacingPageX: CGFloat = 17
+    public static let spacingPageX: CGFloat = 21
     public static let spacingPageXWide: CGFloat = 28
     public static let spacingPageXLg: CGFloat = 35
     public static let spacingPageXXl: CGFloat = 42
