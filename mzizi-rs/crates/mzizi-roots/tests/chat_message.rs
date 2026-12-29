@@ -39,7 +39,9 @@ fn receipt_vocabulary_matches_web_contract() {
         let receipt = MessageReceipt::from_slug(slug).unwrap();
         let (state, label, icon) = receipt.presentation();
         assert_eq!(state, slug);
-        assert!(web.contains(&format!("{state}: {{ icon: \"{icon}\", label: \"{label}\" }}")));
+        assert!(web.contains(&format!(
+            "{state}: {{ icon: \"{icon}\", label: \"{label}\" }}"
+        )));
         assert!(mzizi_roots::components::site_icons::icon_path(icon).is_some());
         let mut props = RenderProps::new(MessageFrom::Me, "You", vec![]);
         props.receipt = Some(receipt);
