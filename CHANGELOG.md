@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #NNN)
+
+- The chat, page, shell and workspace styles say why nine lines go under a spacing or leading floor on purpose, such as an icon-only button or a heading. No value changed, so nothing looks different (#938).
+
 ## [4.82.0] - 2026-12-29
 
 Releases the changes merged since 4.81.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.26.0.

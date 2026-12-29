@@ -497,7 +497,7 @@
   line-height: 1.5;
 }
 [data-slot="notice-icon"] {
-  padding: 0.625rem;
+  padding: 0.625rem; /* mzizi-spacing-exempt: a tint round a picture, no text to inset */
   border-radius: 12px;
   background-color: color-mix(in oklab, var(--primary) 12%, transparent);
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
