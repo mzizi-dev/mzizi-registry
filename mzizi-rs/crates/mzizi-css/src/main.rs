@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 16] = [
+const SHEETS: [(&str, &str); 17] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
