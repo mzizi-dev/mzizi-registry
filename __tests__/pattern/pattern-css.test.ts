@@ -302,7 +302,8 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        .filter((v) => !TOKENS.has(v)),
+        // Set by the mineral strip where a page has one, not by the app.
+        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
