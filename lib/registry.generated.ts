@@ -851,6 +851,8 @@ export const REGISTRY_FILES: readonly string[] = [
   "n7-shell/app-command-palette.astro",
   "n7-shell/app-command-palette.tsx",
   "n7-shell/app-nav.ts",
+  "n7-shell/app-notice.astro",
+  "n7-shell/app-notice.tsx",
   "n7-shell/app-quick-search.astro",
   "n7-shell/app-quick-search.tsx",
   "n7-shell/app-shell.astro",

@@ -883,6 +883,15 @@
       "astro": "mzizi-plugin-item",
       "tsx": "mzizi-plugin-item",
       "rs": null
+    },
+    {
+      "name": "app/notice",
+      "title": "Notice",
+      "version": "1.0.0",
+      "file": "app/notice.contract.json",
+      "astro": "app-notice",
+      "tsx": "app-notice",
+      "rs": null
     }
   ]
 }

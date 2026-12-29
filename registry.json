@@ -1550,6 +1550,48 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "shell"],
+      "dependencies": [],
+      "description": "One thing a person still has to do, at the top of an app: a picture, a title, one line, and one link or button.",
+      "docs": "Use it for: A name or username missing from a profile, One step left before an app can do its work.\nIncludes: What is not given is not drawn, and it has no close button, It waits on the page with `hidden` until the app has something to say, It carries no class: styles/pattern/mzizi-shell.css draws it.\nAccessibility: A section named by its title, not an alert, so it does not interrupt, The link or button is named by its words and the title, and is 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-notice",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/app-notice.tsx",
+          "target": "components/ui/app-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its title, not an alert, so it does not interrupt",
+          "The link or button is named by its words and the title, and is 45px to press"
+        ],
+        "collection": "app",
+        "contract": "app/notice",
+        "features": [
+          "What is not given is not drawn, and it has no close button",
+          "It waits on the page with `hidden` until the app has something to say",
+          "It carries no class: styles/pattern/mzizi-shell.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A name or username missing from a profile",
+          "One step left before an app can do its work"
+        ]
+      },
+      "name": "app-notice",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
+      "title": "App Notice",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "pages"],
       "dependencies": [],
       "description": "A page's title with optional breadcrumbs, a \"View docs\" pill, one line of description and actions. Compact: a 20px title, no rule. The one <h1> on an app page.",

@@ -56,6 +56,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "app-label": "n2",
   "app-money": "n2",
   "app-nav": "n7",
+  "app-notice": "n7",
   "app-page-header": "n6",
   "app-pagination": "n6",
   "app-plan-summary": "n6",

@@ -82,6 +82,7 @@ Every format that exists is tested against the contract, here:
 | `app/account-menu`       | AccountMenu       | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)       | —                            |
 | `app/account-panel`      | AccountPanel      | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)      | —                            |
 | `app/tab-nav`            | TabNav            | N7   | 1.0.0   | `app-tab-nav`               | `app-tab-nav` (contract)            | —                            |
+| `app/notice`             | Notice            | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)             | —                            |
 | `app/bar-chart`          | BarChart          | N6   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)          | —                            |
 | `app/button`             | Button            | N2   | 1.0.0   | `app-button`                | `app-button` (contract)             | —                            |
 | `app/badge`              | Badge             | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)             | `badge` (slot+variants)      |

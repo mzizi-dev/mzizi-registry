@@ -314,6 +314,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     "n7-shell/app-shell.astro",
     "n7-shell/app-account-panel.astro",
     "n7-shell/app-tab-nav.astro",
+    "n7-shell/app-notice.astro",
     "n7-shell/mzizi-update-prompt.astro",
     "n3-brand/app-brand-mark.astro",
   ]

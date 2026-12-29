@@ -1,10 +1,10 @@
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-shell.css: the Mzizi look of the Astro header and phone menu, of
  * AppShell's sidebar when the shell is given that header, of the account
- * panel and the link tabs (Astro and React), and of the Astro update prompt.
+ * panel, the link tabs and the notice (Astro and React), and of the Astro update prompt.
  *
  * It targets the attributes that mzizi-header.astro, mzizi-bottom-nav.astro,
- * app-account-panel, app-tab-nav, mzizi-update-prompt.astro and app-shell emit. The React builds of the
+ * app-account-panel, app-tab-nav, app-notice, mzizi-update-prompt.astro and app-shell emit. The React builds of the
  * header, the menu and the prompt draw themselves and carry no `data-look`, so nothing here touches them.
  * Load it once, outside any cascade layer, so that it wins over the utility classes on AppShell.
  *
@@ -480,6 +480,52 @@
   [data-slot="app-shell"]:has([data-slot="mzizi-bottom-nav"][data-hide-from="lg"]) [data-slot="app-main"] { padding-bottom: 0; } /* mzizi-spacing-exempt: as above */
   /* Beside the sidebar, not over it. */
   [data-slot="app-shell"] [data-slot="mzizi-bottom-nav"][data-look="shell"] { inset-inline-start: calc(var(--app-sidebar-w) + min(1.125rem, 18px)); }
+}
+
+/* ── The notice: one thing still to do, at the top of an app ──────────────── */
+
+[data-slot="app-notice"]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 17px;
+  background-color: var(--card);
+  color: var(--foreground);
+  line-height: 1.5;
+}
+[data-slot="notice-icon"] {
+  padding: 0.625rem;
+  border-radius: 12px;
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+}
+/* The button goes under the words only when they have less than 7rem beside it. */
+[data-slot="notice-text"] { flex: 1 1 7rem; min-width: 0; overflow-wrap: anywhere; }
+[data-slot="notice-title"],
+[data-slot="notice-summary"] { margin: 0; }
+[data-slot="notice-title"] { font-weight: 600; }
+[data-slot="notice-summary"] { color: var(--muted-foreground); font-size: 0.875rem; }
+[data-slot="notice-action"] {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 2.8125rem;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0.4375rem 1.0625rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--foreground);
+  color: var(--background);
+  font: inherit;
+  font-weight: 500;
+  text-decoration-line: none;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:disabled { background-color: var(--muted); color: var(--muted-foreground); cursor: not-allowed; }
 }
 
 /* ── The update prompt: a card, or a one-row badge ───────────────────────── */
