@@ -11,7 +11,7 @@
       "registry": "payment-method-picker",
       "package": "@bundu/ui",
       "export": "@bundu/ui/PaymentMethodPicker.astro",
-      "since": "2.5.0"
+      "since": "2.7.0"
     },
     "tsx": {
       "registry": "payment-method-picker",

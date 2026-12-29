@@ -11,7 +11,7 @@
       "registry": "payment-status",
       "package": "@bundu/ui",
       "export": "@bundu/ui/PaymentStatus.astro",
-      "since": "2.5.0"
+      "since": "2.7.0"
     },
     "tsx": {
       "registry": "payment-status",
