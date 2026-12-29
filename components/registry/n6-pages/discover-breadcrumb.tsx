@@ -78,7 +78,7 @@ export function DiscoverBreadcrumb({ crumbs, label = "Breadcrumb", origin, jsonL
           ))}
         </ol>
       </nav>
-      {ld !== undefined && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
+      {ld !== undefined && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld /* nosemgrep (`<` is escaped above) */ }} />}
     </>
   )
 }

@@ -167,7 +167,7 @@ function ChapterReader({
           fontSizeClasses[fontSize]
         )}
         style={{ fontFamily: "var(--font-serif, serif)" }}
-        dangerouslySetInnerHTML={{ __html: sanitize(content) }}
+        dangerouslySetInnerHTML={{ __html: sanitize(content) /* nosemgrep (DOMPurify, above) */ }}
       />
 
       {/* Navigation */}

@@ -45,7 +45,8 @@
     "With fewer than two items it renders nothing at all: no nav, no JSON-LD.",
     "Otherwise it renders <nav aria-label=\"Breadcrumb\"> holding an <ol>; each item is an <li>, with an aria-hidden \"/\" <li> between items.",
     "The last item is plain text in a <span aria-current=\"page\">, whatever its url. An earlier item with a url is a link; one without a url is plain text with no aria-current.",
-    "After the nav it emits a <script type=\"application/ld+json\"> BreadcrumbList: one ListItem per item, position from 1, `item` an absolute URL. A relative url is joined to `origin` (else the site URL, else the request origin); an item without a url uses the current request's pathname."
+    "After the nav it emits a <script type=\"application/ld+json\"> BreadcrumbList: one ListItem per item, position from 1, `item` an absolute URL. A relative url is joined to `origin` (else the site URL, else the request origin); an item without a url uses the current request's pathname.",
+    "`<` in the JSON-LD is written \\u003c, so a crumb's name can never close the element."
   ],
   "states": {
     "default": {
@@ -84,6 +85,21 @@
           }
         ],
         "class": "mb-6"
+      }
+    },
+    "markup-in-a-name": {
+      "description": "A name that holds markup stays text, in the trail and in the JSON-LD.",
+      "props": {
+        "items": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Notes </script><b>bold</b>"
+          }
+        ],
+        "origin": "https://nyuchi.com/"
       }
     },
     "single": {
@@ -171,6 +187,13 @@
       "select": "script[type=\"application/ld+json\"]",
       "count": 1,
       "text": "\"@type\":\"BreadcrumbList\""
+    },
+    {
+      "say": "A name cannot close the JSON-LD block: < is escaped.",
+      "state": "markup-in-a-name",
+      "select": "script[type=\"application/ld+json\"]",
+      "count": 1,
+      "text": "Notes \\u003c/script>\\u003cb>bold"
     },
     {
       "say": "JSON-LD urls are absolute, on the given origin.",
