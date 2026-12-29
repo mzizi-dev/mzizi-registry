@@ -20,6 +20,9 @@ pub mod card;
 #[path = "generated/chart.rs"]
 pub mod chart;
 
+#[path = "generated/mzizi-chat-message.rs"]
+pub mod chat_message;
+
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
@@ -72,6 +75,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("card", card::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
+    ("mzizi-chat-message", chat_message::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
     ("mzizi-timeline-scrubber", timeline_scrubber::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
