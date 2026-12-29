@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.82.0",
+    title: "v4.82.0 — One thing still to do, at the top of an app",
+    description:
+      "Releases the changes merged since v4.81.0 as the next minor (nyuchi/.github#80). Added: app-notice, a row for the top of an app that says one thing a person still has to do, with one link or button, no close button and no interruption for a screen reader. Astro and React, contract app/notice, drawn by mzizi-shell.css. Security: the lowest dompurify accepted is 3.5.0. The Mzizi Roots crates stay at 0.26.0. CHANGELOG.md section [4.82.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 82,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.81.0",
     title: "v4.81.0 — The parts of a pay page",
     description:

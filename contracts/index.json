@@ -919,6 +919,15 @@
       "astro": "payment-receipt",
       "tsx": "payment-receipt",
       "rs": "payment-receipt"
+    },
+    {
+      "name": "app/notice",
+      "title": "Notice",
+      "version": "1.0.0",
+      "file": "app/notice.contract.json",
+      "astro": "app-notice",
+      "tsx": "app-notice",
+      "rs": null
     }
   ]
 }

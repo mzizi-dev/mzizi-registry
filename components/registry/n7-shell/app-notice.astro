@@ -1,0 +1,54 @@
+---
+/**
+ * Notice — one thing a person still has to do, at the top of an app, such as a
+ * name missing from their profile: a picture, a title, one line under it, and
+ * one link or button. It has no close button: it goes when the thing is done.
+ *
+ * It is a labelled section, not an alert, so it interrupts nobody on each page.
+ * Keep it on the page `hidden` until the app knows it has something to say.
+ *
+ * `action` is a link with `href`, or a button (`data-slot="notice-action"`) that
+ * the app listens for. It holds no script, and carries no class: the look is in
+ * `styles/pattern/mzizi-shell.css`, which an app loads once.
+ */
+import { safeHref } from "./markdown-parse";
+import type { IconName } from "./site-icons";
+import Icon from "./site-icon.astro";
+
+interface Props {
+  title: string;
+  /** One line that says what is needed. */
+  summary?: string | null;
+  icon?: IconName;
+  /** The words on the link or button, such as "Add". */
+  action?: string;
+  /** Names it. Starts with the same words as `action`, and says what for. */
+  actionLabel?: string;
+  /** Where it goes. Left out, it is a button. */
+  href?: string;
+  /** Not drawn yet. The app takes the attribute off to show it. */
+  hidden?: boolean;
+  /** Its id on the page. */
+  id?: string;
+}
+const { title, summary = null, icon = "user", action, hidden = false, id = "notice" } = Astro.props;
+const actionLabel = Astro.props.actionLabel ?? `${action}: ${title}`;
+// An address that runs a script is never drawn as a link.
+const href = Astro.props.href === undefined ? undefined : (safeHref(Astro.props.href) ?? undefined);
+---
+
+<section id={id} aria-labelledby={`${id}-title`} hidden={hidden} data-slot="app-notice">
+  <span data-slot="notice-icon" aria-hidden="true"><Icon name={icon} /></span>
+  <div data-slot="notice-text">
+    <p id={`${id}-title`} data-slot="notice-title">{title}</p>
+    {summary && <p data-slot="notice-summary">{summary}</p>}
+  </div>
+  {
+    action !== undefined &&
+      (href === undefined ? (
+        <button type="button" aria-label={actionLabel} disabled={Astro.props.href !== undefined} data-slot="notice-action">{action}</button>
+      ) : (
+        <a href={href} aria-label={actionLabel} data-slot="notice-action">{action}</a>
+      ))
+  }
+</section>

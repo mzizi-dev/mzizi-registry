@@ -1,0 +1,197 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/notice",
+  "title": "Notice",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "One thing a person still has to do, at the top of an app: a picture, a title, one line, and one link or button.",
+  "implementations": {
+    "astro": {
+      "registry": "app-notice",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/Notice.astro",
+      "since": "2.8.0"
+    },
+    "tsx": {
+      "registry": "app-notice",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["app-alert", "mzizi-update-prompt"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What has to be done."
+    },
+    {
+      "name": "summary",
+      "type": "string | null",
+      "required": false,
+      "description": "One line that says what is needed."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "default": "user",
+      "description": "Its picture."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The words on the link or button, such as \"Add\"."
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names it. Starts with the same words as `action`, and says what for."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Where it goes. Left out, it is a button."
+    },
+    {
+      "name": "hidden",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Not drawn yet. The app takes the attribute off to show it."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "notice",
+      "description": "Its id on the page."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "What is not given is not drawn.",
+    "It has no close button: it goes when the thing is done.",
+    "`action` is a link with `href`, or a button that the app listens for.",
+    "An `href` that runs a script leaves a button that can't be pressed.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Complete your profile",
+        "summary": "Last name and username are missing.",
+        "action": "Add",
+        "href": "/profile"
+      }
+    },
+    "waiting": {
+      "props": {
+        "title": "Complete your profile",
+        "hidden": true,
+        "id": "profile-notice"
+      }
+    },
+    "button": {
+      "props": {
+        "title": "Zadzisa nhoroondo yako",
+        "action": "Wedzera",
+        "actionLabel": "Wedzera zita rako",
+        "icon": "plug"
+      }
+    },
+    "unsafe": {
+      "props": {
+        "title": "Complete your profile",
+        "action": "Add",
+        "href": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "link (with `href`)", "button (without it)"],
+    "keyboard": ["Tab reaches the link or button."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The section is named by its title. It is not an alert or a live region, because it stands on every page until it is done.",
+      "The link or button is named by its words and the title.",
+      "The picture is decorative."
+    ],
+    "wcag": ["1.3.1", "1.4.10", "2.4.4", "2.5.3", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--card",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The picture's tile is tinted with `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the button: the app listens for it. With `href` it works."
+  },
+  "responsive": [
+    "The words wrap beside the button. The button goes under them only when they have less than 7rem, such as at very large text."
+  ],
+  "contract": "contract\n  slot is \"app-notice\"\n  when default shows p \"Complete your profile\"\n  when default shows p \"Last name and username are missing.\"\n  uses notice-text\nend",
+  "checks": [
+    {
+      "say": "It is a section named by its title.",
+      "select": "section#notice[aria-labelledby=\"notice-title\"] #notice-title",
+      "count": 1,
+      "text": "Complete your profile"
+    },
+    {
+      "say": "It is not an alert.",
+      "select": "[role], [aria-live]",
+      "absent": true
+    },
+    {
+      "say": "The link says what it is for.",
+      "select": "a[href=\"/profile\"][aria-label=\"Add: Complete your profile\"]",
+      "count": 1
+    },
+    {
+      "say": "It can wait, hidden, with its own id.",
+      "state": "waiting",
+      "select": "#profile-notice[hidden]",
+      "count": 1
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "waiting",
+      "select": "[data-slot=\"notice-summary\"], [data-slot=\"notice-action\"]",
+      "absent": true
+    },
+    {
+      "say": "Without an address it is a button, in the reader's language.",
+      "state": "button",
+      "select": "button[aria-label=\"Wedzera zita rako\"][data-slot=\"notice-action\"]",
+      "count": 1
+    },
+    {
+      "say": "A button to an unsafe address can't be pressed.",
+      "state": "unsafe",
+      "select": "button[disabled][data-slot=\"notice-action\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is not a link.",
+      "state": "unsafe",
+      "select": "a",
+      "absent": true
+    }
+  ]
+}

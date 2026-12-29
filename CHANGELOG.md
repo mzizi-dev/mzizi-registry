@@ -10,6 +10,19 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.82.0] - 2026-12-29
+
+Releases the changes merged since 4.81.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.26.0.
+
+### Added — `app-notice`, one thing a person still has to do (2026-12-29, #910)
+
+- A row for the top of an app, such as "Complete your profile": a picture, a title, one line, and one link or button. It has no close button and is not an alert, and it waits on the page with `hidden` until the app has something to say.
+- Astro and React builds with the same markup and no class, contract `app/notice`, drawn by `styles/pattern/mzizi-shell.css`.
+
+### Security — the lowest `dompurify` the registry accepts is 3.5.0 (2026-12-29, #910)
+
+- The stated minimum was 3.4.17, which has two known faults. The installed version was already 3.5.1.
+
 ## [4.81.0] - 2026-12-29
 
 Releases the changes merged since 4.80.0 as the next minor (nyuchi/.github#80). A pay page or a ticket checkout takes its order summary, ways to pay, payment status and receipt from here. The Mzizi Roots crates move to 0.26.0.
