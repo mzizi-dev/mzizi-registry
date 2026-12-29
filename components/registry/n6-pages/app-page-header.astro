@@ -10,13 +10,15 @@ interface Crumb {
 }
 interface Props {
   title: string;
+  /** Put on the <h1>, so a section or a dialog can be named by it (`aria-labelledby`). */
+  titleId?: string;
   description?: string;
   crumbs?: Crumb[];
   /** Link to the page's documentation, shown as a small pill. */
   docsHref?: string;
   docsLabel?: string;
 }
-const { title, description, crumbs = [], docsHref, docsLabel = "View docs" } = Astro.props;
+const { title, titleId, description, crumbs = [], docsHref, docsLabel = "View docs" } = Astro.props;
 ---
 
 <header class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between" data-slot="page-header">
@@ -42,7 +44,7 @@ const { title, description, crumbs = [], docsHref, docsLabel = "View docs" } = A
       )
     }
     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-control-between">
-      <h1 class="text-h5 font-semibold tracking-tight" data-slot="page-header-title">{title}</h1>
+      <h1 id={titleId} class="text-h5 font-semibold tracking-tight" data-slot="page-header-title">{title}</h1>
       {
         docsHref && (
           <a href={docsHref} class="inline-flex h-7 items-center rounded-full border border-border px-3.5 text-caption font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min" data-slot="docs-pill">

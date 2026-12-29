@@ -93,6 +93,8 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+/* Inside a card, which has the edge. */
+[data-slot="empty-state"][data-look="plain"] { padding: 1.75rem 0.875rem; background: none; box-shadow: none; }
 [data-slot="empty-state-icon"] {
   color: var(--muted-foreground);
   & > svg { display: block; width: 1.75rem; height: 1.75rem; }
@@ -137,6 +139,7 @@
   &[data-state="error"] { box-shadow: inset 0 0 0 1px var(--destructive); }
   &:is([data-state="unavailable"], [data-state="unconfigured"]) { box-shadow: inset 0 0 0 1px var(--status-warning-text); }
 }
+[data-slot="alert"][data-state][data-look="plain"] { padding: 0; background: none; box-shadow: none; } /* mzizi-spacing-exempt: the card it stands in has the inset */
 [data-state] > [data-slot="alert-title"] {
   margin: 0;
   font-weight: 600;

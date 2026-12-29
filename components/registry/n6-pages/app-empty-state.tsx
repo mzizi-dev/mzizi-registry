@@ -16,6 +16,8 @@ interface EmptyStateProps {
   message?: string;
   icon?: IconName;
   level?: 2 | 3 | 4;
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
   children?: ReactNode;
 }
 
@@ -24,6 +26,7 @@ function EmptyState({
   message,
   icon,
   level = 2,
+  look = "card",
   children,
 }: EmptyStateProps) {
   const Heading = `h${level}` as "h2" | "h3" | "h4";
@@ -31,7 +34,8 @@ function EmptyState({
     children !== undefined && children !== null && children !== false;
   return (
     <div
-      className="flex flex-col items-center gap-2 rounded-md border border-border bg-card px-6 py-12 text-center"
+      className={`flex flex-col items-center gap-2 text-center ${look === "plain" ? "px-4 py-7" : "rounded-md border border-border bg-card px-6 py-12"}`}
+      data-look={look === "plain" ? "plain" : undefined}
       data-slot="empty-state"
     >
       {icon && (

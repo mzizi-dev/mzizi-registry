@@ -30,6 +30,8 @@ interface StateMessageProps {
   rows?: number;
   /** Heading level of the empty state's title (default 2). */
   level?: 2 | 3 | 4;
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
   children?: ReactNode;
 }
 
@@ -50,6 +52,7 @@ function StateMessage({
   message,
   rows = 4,
   level = 2,
+  look,
   children,
 }: StateMessageProps) {
   const d = defaults[kind];
@@ -76,7 +79,12 @@ function StateMessage({
   if (kind === "empty") {
     return (
       <div data-slot="state-empty">
-        <EmptyState title={title ?? d.title} message={message} level={level}>
+        <EmptyState
+          title={title ?? d.title}
+          message={message}
+          level={level}
+          look={look}
+        >
           {children}
         </EmptyState>
       </div>
@@ -88,7 +96,11 @@ function StateMessage({
       role="alert"
       data-slot="alert"
       data-state={kind}
-      className={cn(alertVariants({ variant: d.variant }))}
+      data-look={look === "plain" ? "plain" : undefined}
+      className={cn(
+        alertVariants({ variant: d.variant }),
+        look === "plain" && "border-0 bg-transparent px-1 py-1",
+      )}
     >
       <p data-slot="alert-title" className={alertTitleClasses}>
         {title ?? d.title}

@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/side-panel",
   "title": "SidePanel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "More about what is on the page: a column beside it on a desktop, a sheet over its lower part on a phone.",
@@ -39,6 +39,12 @@
       "required": false,
       "default": "Close",
       "description": "Names the button that closes it, in the reader's language."
+    },
+    {
+      "name": "wideLabel",
+      "type": "string",
+      "required": false,
+      "description": "Draws a button that makes the panel wider on a desktop, and names it, in the reader's language."
     }
   ],
   "slots": [
@@ -53,6 +59,8 @@
   ],
   "behaviour": [
     "From 64rem it is a column, and `app-main` makes room for it. Below that it is a sheet with a backdrop.",
+    "As a sheet it takes the page under it out of reach (`inert`) until it closes. Notices, menus and dialogs beside it stay in reach.",
+    "With `wideLabel`, a button toggles `data-wide` on the panel, and `app-main` makes the same room. It shows once its script runs.",
     "Its script closes it on Escape, and on a press outside on a phone, unless a menu or dialog is open over it.",
     "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
     "It is in the browser's top layer: a dialog, a menu or a notice that must show over it is a `<dialog>` or a popover too."
@@ -66,6 +74,13 @@
       "slots": {
         "default": "<p id='x'>Files</p>",
         "foot": "<button type='button' id='f'>Add</button>"
+      }
+    },
+    "wide": {
+      "props": {
+        "id": "w",
+        "title": "File",
+        "wideLabel": "Wider"
       }
     }
   },
@@ -89,7 +104,8 @@
       "--muted",
       "--radius-unit",
       "--ring",
-      "--space-control-gap"
+      "--space-control-gap",
+      "--scrim"
     ],
     "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
     "statusColours": []
@@ -115,6 +131,17 @@
       "say": "Its actions stay in view.",
       "select": "[data-slot=\"side-panel-foot\"] #f",
       "count": 1
+    },
+    {
+      "say": "The button that widens it is named, and waits for its script.",
+      "state": "wide",
+      "select": "button[data-slot=\"side-panel-wide\"][aria-label=\"Wider\"][aria-pressed=\"false\"][hidden]",
+      "count": 1
+    },
+    {
+      "say": "No name, no button to widen it.",
+      "select": "[data-slot=\"side-panel-wide\"]",
+      "absent": true
     }
   ]
 }

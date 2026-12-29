@@ -43,6 +43,7 @@ const { id, label, items, icon = "more", text } = Astro.props;
 <span data-slot="mzizi-action-menu">
   <button type="button" popovertarget={id} aria-label={label} data-slot="action-menu-button"><Icon name={icon} />{text && <span aria-hidden="true">{text}</span>}</button>
   <span id={id} popover="auto" role="group" aria-label={label} data-slot="action-menu-list">
+    <span aria-hidden="true" data-slot="action-menu-title">{label}</span>
     {
       items.map((item) => {
         const tone = item.tone ?? "default";
