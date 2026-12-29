@@ -29,11 +29,11 @@ Refs #913.
 
 Refs #910. Contract `app/icon-picker` 1.0.0, in Astro and React. Two sets of radio buttons post the ids of `project-icons` with their form, and the chosen icon shows in the chosen colour with no script.
 
-### Added — `app-copy-button`, and a group of checkboxes in `app-form-field` (2026-12-29, #945)
+### Added — `mzizi-copy-button`, and a group of checkboxes in `app-form-field` (2026-12-29, #945)
 
 Refs mzizi-dev/bundu-sdk#40.
 
-- `app-copy-button`, contract `app/copy-button` 1.0.0, in Astro and React: copies the text of an element that the page shows, says so in words, and selects the text where the browser refuses. It stays hidden until its script runs.
+- `mzizi-copy-button`, contract `app/copy-button` 1.0.0, in Astro and React: copies the text of an element that the page shows, says so in words, and selects the text where the browser refuses. It stays hidden until its script runs.
 - `app-form-field` 1.3.0: `as="checkbox-group"` with `options` and `values`. A choice in a checkbox or radio group can carry a `hint`, and `columns` sets a group in two or three columns.
 
 ### Changed — the count of a view in `app-tab-nav` is read with its name (2026-12-29, #945)

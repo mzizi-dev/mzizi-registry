@@ -1,8 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  closeOnSwipe,
-  copyFrom,
-} from "@/components/registry/n7-shell/app-nav";
+import { closeOnSwipe, copyFrom } from "@/components/registry/n7-shell/app-nav";
 
 describe("closeOnSwipe", () => {
   let shell: HTMLElement;
@@ -17,7 +14,9 @@ describe("closeOnSwipe", () => {
     side = document.getElementById("side")!;
     open = true;
     // jsdom has no popovers and no layout.
-    side.matches = (selector) => selector === ":popover-open" && open;
+    vi.spyOn(side, "matches").mockImplementation(
+      (selector: string) => selector === ":popover-open" && open,
+    );
     side.hidePopover = () => {
       open = false;
     };

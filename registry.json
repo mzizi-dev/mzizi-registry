@@ -1149,48 +1149,6 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "pages"],
       "dependencies": [],
-      "description": "Copies the text of an element on the page, such as a client secret, and says in words what came of it.",
-      "docs": "Use it for: Copying a client secret, an address or a command that the page shows.\nIncludes: Hidden until its script runs, Selects the text and says so where the browser refuses the clipboard, Holds with a CSP of script-src 'self'.\nAccessibility: The outcome is a polite live region, With no words it still has a name.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-copy-button",
-      "files": [
-        {
-          "path": "components/registry/n6-pages/app-copy-button.tsx",
-          "target": "components/ui/app-copy-button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "a11y": [
-          "The outcome is a polite live region",
-          "With no words it still has a name"
-        ],
-        "collection": "app",
-        "contract": "app/copy-button",
-        "features": [
-          "Hidden until its script runs",
-          "Selects the text and says so where the browser refuses the clipboard",
-          "Holds with a CSP of script-src 'self'"
-        ],
-        "hasDemo": false,
-        "owner": "mzizi",
-        "targets": ["astro", "tsx"],
-        "useCases": [
-          "Copying a client secret, an address or a command that the page shows"
-        ]
-      },
-      "name": "app-copy-button",
-      "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/app-nav",
-        "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/ui-utils",
-        "https://api.mzizi.dev/v1/ui/ui-variants"
-      ],
-      "title": "App Copy Button",
-      "type": "registry:ui"
-    },
-    {
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
-      "categories": ["app", "pages"],
-      "dependencies": [],
       "description": "A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways. Cells are data, never markup; a cell can be a person (avatar, name, secondary line), and rows can carry their own actions (links or small POST forms, one inline or several in a <details> menu) that work without script.",
       "docs": "Use it for: A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways (Mzizi Dashboard Standard).\nIncludes: Cell text is escaped: a row cannot inject markup., An empty cell shows a dash to the eye and \"none\" to a screen reader., A cell with `current` marks its row aria-current=\"true\"., A cell with `tone` is a status pill (data-slot=\"status\", data-tone) in a fixed status colour: success malachite, warning gold, info cobalt, accent terracotta, premium tanzanite, neutral muted. Its text is escaped like any cell's. `tone` wins over `badge`., Filtering and paging are server-side (`@bundu/ui/lib/table`); pair with FilterBar or Toolbar and Pagination., A `person` cell: an avatar (image, or initials) beside the name and a secondary line., `actions` per row, keyed by rowKey: one action is a button in the row, more are a <details> menu; each is a link or a small form, so it works with no script. Destructive actions are listed last..\nAccessibility: <caption> always present., Phone card labels are aria-hidden duplicates of the headers., aria-current=\"true\" on the current row., Row actions are named for their row (\"Actions for Tendai Moyo\")..\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-data-table",
       "files": [
@@ -12713,6 +12671,47 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness"
       ],
       "title": "Mzizi Conversation Row",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "Copies the text of an element on the page, such as a client secret, and says in words what came of it.",
+      "docs": "Use it for: Copying a client secret, an address or a command that the page shows.\nIncludes: Hidden until its script runs, Selects the text and says so where the browser refuses the clipboard, Holds with a CSP of script-src 'self', It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: The outcome is a polite live region, With no words it still has a name.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-copy-button",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-copy-button.tsx",
+          "target": "components/ui/mzizi-copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The outcome is a polite live region",
+          "With no words it still has a name"
+        ],
+        "collection": "app",
+        "contract": "app/copy-button",
+        "features": [
+          "Hidden until its script runs",
+          "Selects the text and says so where the browser refuses the clipboard",
+          "Holds with a CSP of script-src 'self'",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Copying a client secret, an address or a command that the page shows"
+        ]
+      },
+      "name": "mzizi-copy-button",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-nav",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Copy Button",
       "type": "registry:ui"
     },
     {

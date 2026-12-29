@@ -122,12 +122,15 @@ describe("MziziHeader", () => {
       />,
     );
     const group = box.querySelector('[data-slot="mzizi-header-icons"]')!;
-    expect([...group.children].map((e) => e.getAttribute("aria-label"))).toEqual([
-      "Search",
-      "Create event",
-    ]);
-    expect([...group.children].every((e) => !/(^| )bg-/.test(e.className))).toBe(true);
-    expect(box.querySelector('[data-slot="mzizi-header-logo"] [data-own-mark]')).not.toBeNull();
+    expect(
+      [...group.children].map((e) => e.getAttribute("aria-label")),
+    ).toEqual(["Search", "Create event"]);
+    expect(
+      [...group.children].every((e) => !/(^| )bg-/.test(e.className)),
+    ).toBe(true);
+    expect(
+      box.querySelector('[data-slot="mzizi-header-logo"] [data-own-mark]'),
+    ).not.toBeNull();
     expect(box.querySelector('[data-slot="mzizi-header-logo"] img')).toBeNull();
   });
 
@@ -262,7 +265,9 @@ describe("MziziBottomNav", () => {
       expect(links).toHaveLength(n);
       expect(box.querySelector("[data-aside]")).toBeNull();
       const share = { 2: "50cqi", 3: "33.33cqi", 4: "25cqi", 5: "20cqi" }[n]!;
-      expect(links.every((a) => a.classList.contains(`before:w-[${share}]`))).toBe(true);
+      expect(
+        links.every((a) => a.classList.contains(`before:w-[${share}]`)),
+      ).toBe(true);
       // A long name takes a little from the others, and none runs past the pill.
       expect(links.every((a) => a.classList.contains("min-w-0"))).toBe(true);
     }
@@ -275,11 +280,15 @@ describe("MziziBottomNav", () => {
     const apart = box.querySelector("[data-aside]")!;
     expect(apart.closest('[data-slot="mzizi-bottom-nav-group"]')).toBeNull();
     // Its name stays in the link for a screen reader.
-    expect(apart.querySelector("span")!.classList.contains("sr-only")).toBe(true);
+    expect(apart.querySelector("span")!.classList.contains("sr-only")).toBe(
+      true,
+    );
   });
 
   it("keeps every item in the docked bar", () => {
-    const { box } = render(<MziziBottomNav items={places(5, 4)} variant="docked" />);
+    const { box } = render(
+      <MziziBottomNav items={places(5, 4)} variant="docked" />,
+    );
     const links = [...box.querySelectorAll("nav a")];
     expect(links).toHaveLength(5);
     expect(links.every((a) => a.classList.contains("flex-1"))).toBe(true);

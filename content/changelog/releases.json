@@ -2,7 +2,7 @@
   {
     "version": "4.84.0",
     "title": "v4.84.0 — The side menu, icon picker and copy button",
-    "description": "Releases the changes merged since v4.83.0 as the next minor (nyuchi/.github#80). Added: with drawer=\"slide\", app-shell's one button opens and closes the side menu and a swipe to the left closes it; sidebarWidth=\"quarter\"; a place for small buttons beside the workspace; mzizi-search-field takes reveal; mzizi-sidebar takes nested=\"fold\"; mzizi-dashboard-layout takes linkAs and nested; two new components, mzizi-icon-picker and app-copy-button; app-form-field takes a group of checkboxes, hints on choices and columns. Changed: a count in app-tab-nav is read with the view's name. With drawer=\"slide\" there is no second close button at the foot of the menu.",
+    "description": "Releases the changes merged since v4.83.0 as the next minor (nyuchi/.github#80). Added: with drawer=\"slide\", app-shell's one button opens and closes the side menu and a swipe to the left closes it; sidebarWidth=\"quarter\"; a place for small buttons beside the workspace; mzizi-search-field takes reveal; mzizi-sidebar takes nested=\"fold\"; mzizi-dashboard-layout takes linkAs and nested; two new components, mzizi-icon-picker and mzizi-copy-button; app-form-field takes a group of checkboxes, hints on choices and columns. Changed: a count in app-tab-nav is read with the view's name. With drawer=\"slide\" there is no second close button at the foot of the menu.",
     "line": "public",
     "line_rank": 1,
     "major": 4,

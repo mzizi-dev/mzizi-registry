@@ -107,7 +107,7 @@ Every format that exists is tested against the contract, here:
 | `app/side-panel`         | SidePanel         | N6   | 1.1.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)       | —                            |
 | `app/action-menu`        | ActionMenu        | N6   | 1.1.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)      | —                            |
 | `app/icon-picker`        | IconPicker        | N6   | 1.0.0   | `mzizi-icon-picker`         | `mzizi-icon-picker` (contract)      | —                            |
-| `app/copy-button`        | CopyButton        | N6   | 1.0.0   | `app-copy-button`           | `app-copy-button` (contract)        | —                            |
+| `app/copy-button`        | CopyButton        | N6   | 1.0.0   | `mzizi-copy-button`         | `mzizi-copy-button` (contract)      | —                            |
 
 ### The Discover Standard (`discover/`)
 

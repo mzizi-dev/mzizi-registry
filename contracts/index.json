@@ -943,8 +943,8 @@
       "title": "CopyButton",
       "version": "1.0.0",
       "file": "app/copy-button.contract.json",
-      "astro": "app-copy-button",
-      "tsx": "app-copy-button",
+      "astro": "mzizi-copy-button",
+      "tsx": "mzizi-copy-button",
       "rs": null
     }
   ]

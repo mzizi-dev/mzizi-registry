@@ -9,15 +9,16 @@
  *
  * To copy a value that is not on the page, use the registry's `copy-button`.
  *
- * Implements contract `app/copy-button` beside `app-copy-button.astro`, with
- * the same markup and classes.
+ * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
+ * which an app loads once.
+ *
+ * Implements contract `app/copy-button` beside `mzizi-copy-button.astro`, with
+ * the same markup.
  */
 import { useEffect, useRef, useState } from "react";
 
 import { Icon } from "@/components/ui/site-icon";
 import { copyFrom } from "@/lib/app-nav";
-import { cn } from "@/lib/ui-utils";
-import { appButtonVariants } from "@/lib/ui-variants";
 
 interface CopyButtonProps {
   /** The id of the element whose text, or whose value, is copied. */
@@ -30,7 +31,6 @@ interface CopyButtonProps {
   failedLabel?: string;
   /** Draws the picture only. The label stays its name. */
   iconOnly?: boolean;
-  className?: string;
 }
 
 function CopyButton({
@@ -39,7 +39,6 @@ function CopyButton({
   copiedLabel = "Copied",
   failedLabel = "Selected. Copy it with your keyboard.",
   iconOnly = false,
-  className,
 }: CopyButtonProps) {
   const root = useRef<HTMLSpanElement>(null);
   const clear = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -60,31 +59,23 @@ function CopyButton({
   return (
     <span
       ref={root}
-      data-slot="copy-button"
+      data-slot="mzizi-copy-button"
       data-target={target}
       data-copied={copiedLabel}
       data-failed={failedLabel}
-      className={cn(
-        "inline-flex items-center gap-control-between",
-        className,
-      )}
       hidden
     >
       <button
         type="button"
         aria-label={iconOnly ? label : undefined}
         title={iconOnly ? label : undefined}
-        className={appButtonVariants({ variant: "outline", size: "sm" })}
+        data-slot="copy-button-press"
         onClick={copy}
       >
-        <Icon name="copy" className="h-4 w-4" />
+        <Icon name="copy" />
         {!iconOnly && <span>{label}</span>}
       </button>
-      <span
-        role="status"
-        data-slot="copy-said"
-        className="text-body-sm text-muted-foreground"
-      >
+      <span role="status" data-slot="copy-said">
         {said}
       </span>
     </span>

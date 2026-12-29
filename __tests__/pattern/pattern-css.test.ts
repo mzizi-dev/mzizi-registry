@@ -239,7 +239,7 @@ describe.each([
   ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
   [
     "mzizi-workspace.css",
-    "n6-pages/mzizi-search-field.tsx n6-pages/mzizi-task-item.tsx n6-pages/mzizi-task-column.tsx n6-pages/mzizi-plugin-item.tsx n6-pages/mzizi-side-panel.tsx n6-pages/mzizi-action-menu.tsx n6-pages/mzizi-icon-picker.tsx n7-shell/app-shell.tsx",
+    "n6-pages/mzizi-search-field.tsx n6-pages/mzizi-task-item.tsx n6-pages/mzizi-task-column.tsx n6-pages/mzizi-plugin-item.tsx n6-pages/mzizi-side-panel.tsx n6-pages/mzizi-action-menu.tsx n6-pages/mzizi-icon-picker.tsx n6-pages/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
     [
       "search-field",
       "search-field-input",
@@ -250,6 +250,7 @@ describe.each([
       "action-menu-item",
       "icon-picker-tone",
       "icon-picker-icon",
+      "copy-button-press",
     ],
   ],
   [

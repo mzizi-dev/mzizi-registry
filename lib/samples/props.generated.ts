@@ -779,33 +779,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
-  "app-copy-button": [
-    {
-      "name": "target",
-      "type": "string",
-      "required": true
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "required": true
-    },
-    {
-      "name": "copiedLabel",
-      "type": "string",
-      "required": false
-    },
-    {
-      "name": "failedLabel",
-      "type": "string",
-      "required": false
-    },
-    {
-      "name": "iconOnly",
-      "type": "boolean",
-      "required": false
-    }
-  ],
   "app-data-table": [
     {
       "name": "caption",
@@ -7577,6 +7550,33 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onClick",
       "type": "() => void",
+      "required": false
+    }
+  ],
+  "mzizi-copy-button": [
+    {
+      "name": "target",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
       "required": false
     }
   ],
