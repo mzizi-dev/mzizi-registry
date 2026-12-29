@@ -10,6 +10,23 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — cards, buttons, menus and fields stand apart from what is under them (2026-12-29, #PRNUM)
+
+Closes #943. In dark, a card was 1.04:1 from the page, and an outline button, an app field and `@bundu/ui`'s popover had the card's own colour. The ladder (`base`, `surface`, `container`, `overlay`, `raised`) keeps its values. The roles now take steps a person can tell apart, 1.1:1 or more:
+
+- **`--card` and `--sidebar`:** `container` in dark, and white in light, as `@bundu/ui` has always drawn it.
+- **`--popover`:** `raised` in dark. Light stays `overlay`.
+- **`--secondary`, `--sidebar-accent` and the neutral status container:** `raised` in dark. Light stays `container`.
+- **`--border`:** `#393734` in dark (was `#2A2927`), so a line still shows on a menu.
+- **`--text-secondary`:** `#D3D3D1` in dark (was `#CCCCCA`). **`--text-tertiary`:** `#BABAB8` in dark (was `#B3B3B1`) and `#626160` in light (was `#6B6A69`). Both hold their floor on a card and a menu too.
+- **Outline buttons and app fields** have their own fill and the 3:1 `--border-control` edge, in React, Astro and Rust. No size changes.
+- **Menu rows** tint with the text colour under a pointer, which shows on every fill. The confirm dialog's backdrop is `--scrim`: it was a tint of the text colour, which lit up the page in dark.
+- **`styles/globals.css`** (the `mzizi-tokens` theme): `--popover` and `--secondary` stand apart from `--card`.
+
+An app that installs `mzizi-tokens-globals` or `styles/pattern/tokens.css` gets this when it refreshes its copy. An app that sets `--card`, `--popover` or `--secondary` itself keeps its own.
+
+`__tests__/tokens-surface-layers.test.ts` holds every pair, and the contrast gate now measures text and status colours on a card.
+
 ### Added — `mzizi-dashboard-layout` passes on the app's own link component (2026-12-29, #942)
 
 Refs #903. It takes `linkAs` and gives it to the header, the sidebar and the phone menu, which take it since 4.83.0. An app that uses the whole layout can now change pages with no full load.

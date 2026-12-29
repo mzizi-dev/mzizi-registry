@@ -17,7 +17,7 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 ### Surfaces
 
 - The page is `background`, a warm grey (`#f3f2ee` / `#1b1a17`) covered in the **engineering dot grid**: 1px dots in `dot-color` at the 24px `dot-pitch`, fixed to the viewport. The grid only shows between opaque surfaces.
-- Content sits on `card` (white in light; darker than the page in dark). Popovers use `popover`, and modals and sheets use `overlay` over a `scrim`.
+- Content sits on `card` (white in light; darker than the page in dark). A menu uses `popover`, a step above the card it opens over, and modals and sheets use `overlay` over a `scrim`. A quiet button is `secondary` with a `border-control` edge, never the card's own colour.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
 - Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows.** The `elevation-*` tokens are only for things that float above the page: menus, sheets, toasts and dialogs.

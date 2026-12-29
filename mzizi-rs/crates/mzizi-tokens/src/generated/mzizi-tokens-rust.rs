@@ -758,9 +758,9 @@ pub struct RoleColors {
     pub on_surface_qr: &'static str,
     /// Body and heading text. APCA Lc 90 on `base`.
     pub text_primary: &'static str,
-    /// Secondary text, descriptions. APCA Lc 75 on `base` and `surface` (#399).
+    /// Secondary text, descriptions. APCA Lc 75 on the page and a card, and on a menu in dark (#399, #943).
     pub text_secondary: &'static str,
-    /// Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body text) and WCAG 4.5:1 (1.4.3) on `base` and `surface`, the surfaces `text-secondary` is held to; lighter than `text-secondary` (Lc 75), which body copy uses.
+    /// Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body text) and WCAG 4.5:1 (1.4.3) on the page, a card and a menu, the surfaces `text-secondary` is held to; lighter than `text-secondary` (Lc 75), which body copy uses.
     pub text_tertiary: &'static str,
     /// Text over photography, always with `--hero-text-shadow`.
     pub hero_text: &'static str,
@@ -1004,15 +1004,15 @@ pub struct RoleColors {
     pub background: &'static str,
     /// shadcn's text colour. An alias of `text-primary`.
     pub foreground: &'static str,
-    /// Card surface.
+    /// Card surface: `container` in dark, white in light.
     pub card: &'static str,
     /// Text on `card`.
     pub card_foreground: &'static str,
-    /// Popover surface.
+    /// Menus and popovers, which open over a card: `raised` in dark, `overlay` in light.
     pub popover: &'static str,
     /// Text on `popover`.
     pub popover_foreground: &'static str,
-    /// Secondary button fill.
+    /// A quiet button's fill, on the page or on a card.
     pub secondary: &'static str,
     /// Text on `secondary`.
     pub secondary_foreground: &'static str,
@@ -1036,7 +1036,7 @@ pub struct RoleColors {
     pub border_control: &'static str,
     /// Form input background — same as surface. Pill-shape provides visual distinction.
     pub input: &'static str,
-    /// Sidebar surface.
+    /// Sidebar surface. Follows `card`.
     pub sidebar: &'static str,
     /// Text on `sidebar`.
     pub sidebar_foreground: &'static str,
@@ -1089,7 +1089,7 @@ impl Roles {
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#373635",
                 text_secondary: "#504F4E",
-                text_tertiary: "#6B6A69",
+                text_tertiary: "#626160",
                 hero_text: "#FFFFFF",
                 muted_foreground: "#504F4E",
                 success: "#004D40",
@@ -1211,7 +1211,7 @@ impl Roles {
                 category_7: "#BF5A36",
                 background: "#F3F3F1",
                 foreground: "#373635",
-                card: "#EEEEEC",
+                card: "#FFFFFF",
                 card_foreground: "#373635",
                 popover: "#E0DFDC",
                 popover_foreground: "#373635",
@@ -1227,7 +1227,7 @@ impl Roles {
                 border: "#E7E5E0",
                 border_control: "#787774",
                 input: "#FFFFFF",
-                sidebar: "#EEEEEC",
+                sidebar: "#FFFFFF",
                 sidebar_foreground: "#373635",
                 sidebar_primary: "#546E7A",
                 sidebar_primary_foreground: "#FFFFFF",
@@ -1257,10 +1257,10 @@ impl Roles {
                 surface_qr: "#FFFFFF",
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#E5E5E3",
-                text_secondary: "#CCCCCA",
-                text_tertiary: "#B3B3B1",
+                text_secondary: "#D3D3D1",
+                text_tertiary: "#BABAB8",
                 hero_text: "#FFFFFF",
-                muted_foreground: "#CCCCCA",
+                muted_foreground: "#D3D3D1",
                 success: "#64FFDA",
                 warning: "#FFD866",
                 error: "#F2B8B5",
@@ -1290,9 +1290,9 @@ impl Roles {
                 status_premium_on_container: "#E3C2E8",
                 status_premium_text: "#DCC8FF",
                 status_neutral: "#A09C93",
-                status_neutral_container: "#1E1D1A",
+                status_neutral_container: "#2E2C29",
                 status_neutral_on_container: "#E5E5E3",
-                status_neutral_text: "#CCCCCA",
+                status_neutral_text: "#D3D3D1",
                 status_stable: "#64FFDA",
                 status_stable_container: "#00251A",
                 status_stable_on_container: "#A7FFEB",
@@ -1310,14 +1310,14 @@ impl Roles {
                 status_deprecated_on_container: "#F5E6D3",
                 status_deprecated_text: "#EBCCA3",
                 assurance_none: "#A09C93",
-                assurance_none_container: "#1E1D1A",
+                assurance_none_container: "#2E2C29",
                 assurance_none_on_container: "#E5E5E3",
-                assurance_none_text: "#CCCCCA",
+                assurance_none_text: "#D3D3D1",
                 assurance_otp: "#00B0FF",
                 assurance_otp_container: "#001F3F",
                 assurance_otp_on_container: "#B3E5FC",
                 assurance_otp_text: "#86DCFF",
-                assurance_documented: "#4B66FE",
+                assurance_documented: "#4E69FE",
                 assurance_documented_container: "#0D1442",
                 assurance_documented_on_container: "#C7CCEA",
                 assurance_documented_text: "#C6CFFF",
@@ -1342,9 +1342,9 @@ impl Roles {
                 attestation_domain_on_container: "#FFD3C2",
                 attestation_domain_text: "#FFC3B0",
                 tier_unverified: "#A09C93",
-                tier_unverified_container: "#1E1D1A",
+                tier_unverified_container: "#2E2C29",
                 tier_unverified_on_container: "#E5E5E3",
-                tier_unverified_text: "#CCCCCA",
+                tier_unverified_text: "#D3D3D1",
                 tier_community: "#E1B07E",
                 tier_community_container: "#3E2817",
                 tier_community_on_container: "#F5E6D3",
@@ -1380,29 +1380,29 @@ impl Roles {
                 category_7: "#FF8A65",
                 background: "#0E0D0C",
                 foreground: "#E5E5E3",
-                card: "#131211",
+                card: "#1E1D1A",
                 card_foreground: "#E5E5E3",
-                popover: "#23221F",
+                popover: "#2E2C29",
                 popover_foreground: "#E5E5E3",
-                secondary: "#1E1D1A",
+                secondary: "#2E2C29",
                 secondary_foreground: "#E5E5E3",
                 destructive: "#F3BDBA",
                 destructive_foreground: "#0E0D0C",
-                destructive_text: "#F3C0BD",
+                destructive_text: "#F4C2BF",
                 status_error: "#F3BDBA",
                 overlay_foreground: "#E5E5E3",
                 accent: "#20201F",
                 accent_foreground: "#E5E5E3",
-                border: "#2A2927",
-                border_control: "#818180",
+                border: "#393734",
+                border_control: "#807F7D",
                 input: "#100F0E",
-                sidebar: "#131211",
+                sidebar: "#1E1D1A",
                 sidebar_foreground: "#E5E5E3",
                 sidebar_primary: "#C9D2D7",
                 sidebar_primary_foreground: "#0E0D0C",
-                sidebar_accent: "#1E1D1A",
+                sidebar_accent: "#2E2C29",
                 sidebar_accent_foreground: "#E5E5E3",
-                sidebar_border: "#2A2927",
+                sidebar_border: "#393734",
                 sidebar_ring: "#86DCFF",
             },
         }

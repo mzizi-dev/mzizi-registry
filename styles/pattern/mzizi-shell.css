@@ -280,7 +280,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  &:hover { background-color: var(--muted); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 10%, transparent); }
   & > svg { width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); }
 }
 @media (min-width: 48rem) { [data-slot="account-panel"][data-look="shell"] { inset-inline-end: 1.75rem; } }
@@ -540,7 +540,7 @@
   padding: 1.0625rem;
   border: 1px solid var(--border);
   border-radius: 17px;
-  background-color: var(--card);
+  background-color: var(--popover);
   color: var(--foreground);
   font-size: 0.875rem;
   line-height: 1.5;

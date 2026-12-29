@@ -430,7 +430,28 @@ export const WCAG_BODY = BUNDU_FLOOR.contrast.body;
 export const WCAG_NON_BODY = BUNDU_FLOOR.contrast.nonBody;
 /** WCAG 2 ratio 3:1 (1.4.11, non-text contrast): the `UI` rule, focus rings and control edges. */
 export const WCAG_UI = BUNDU_FLOOR.contrast.ui;
-const ON_PAGE = ["base", "surface"] as const;
+/** What text and status marks sit on: the page, a panel on the ladder's next step, and a card. */
+const ON_PAGE = ["base", "surface", "card"] as const;
+
+/**
+ * The roles that stand on one another, each on a rung a person can tell from its neighbour
+ * (#943). In dark, `surface` is 1.04:1 from `base`, so a card there takes `container`, and what
+ * stands on a card (a quiet button, a menu) takes `raised`. In light the card is white, as
+ * `@bundu/ui` has always drawn it, and the steps above it get darker.
+ * `__tests__/tokens-surface-layers.test.ts` holds every pair at `LAYER_STEP`.
+ */
+const CARD_FILL: ThemedValue = {
+  light: { literal: "#FFFFFF" },
+  dark: { role: "container" },
+};
+const ON_CARD_FILL: ThemedValue = {
+  light: { role: "container" },
+  dark: { role: "raised" },
+};
+/** Where non-body text stands as well: a menu, the furthest step from the page. */
+const ON_PAGE_OR_MENU = [...ON_PAGE, "popover"] as const;
+/** The least WCAG ratio between two fills that touch: under it they read as one surface. */
+export const LAYER_STEP = 1.1;
 
 /**
  * Every surface a control can sit on: the neutral ladder from `pitch` to `raised`, the
@@ -683,7 +704,7 @@ const STATUS_ROLES: Role[] = [
     "neutral",
     {
       fill: { role: "neutral" },
-      container: { role: "container" },
+      container: ON_CARD_FILL,
       on: { role: "text-primary" },
       text: { role: "muted-foreground" },
     },
@@ -1143,7 +1164,7 @@ export const ROLES: readonly Role[] = [
     kind: "text",
     required: true,
     description:
-      "Secondary text, descriptions. APCA Lc 75 on `base` and `surface` (#399).",
+      "Secondary text, descriptions. APCA Lc 75 on the page and a card, and on a menu in dark (#399, #943).",
     contrast: { against: ON_PAGE, min: BODY },
     default: { ramp: "secondary" },
     block: "text",
@@ -1155,10 +1176,10 @@ export const ROLES: readonly Role[] = [
     required: true,
     description:
       "Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body " +
-      "text) and WCAG 4.5:1 (1.4.3) on `base` and `surface`, the surfaces `text-secondary` is held to; lighter than " +
+      "text) and WCAG 4.5:1 (1.4.3) on the page, a card and a menu, the surfaces `text-secondary` is held to; lighter than " +
       "`text-secondary` (Lc 75), which body copy uses.",
     contrast: {
-      against: ON_PAGE,
+      against: ON_PAGE_OR_MENU,
       nonBody:
         "a sub-body tier by design: placeholders, captions, timestamps and metadata, never body copy. " +
         "Its own floor of Lc 60, so it stays lighter than text-secondary (owner decision 2026-10-20, #484).",
@@ -1260,8 +1281,8 @@ export const ROLES: readonly Role[] = [
     group: "shadcn",
     kind: "surface",
     required: true,
-    description: "Card surface.",
-    default: { role: "surface" },
+    description: "Card surface: `container` in dark, white in light.",
+    default: CARD_FILL,
     block: "shadcn",
   },
   {
@@ -1279,8 +1300,8 @@ export const ROLES: readonly Role[] = [
     group: "shadcn",
     kind: "surface",
     required: true,
-    description: "Popover surface.",
-    default: { role: "overlay" },
+    description: "Menus and popovers, which open over a card: `raised` in dark, `overlay` in light.",
+    default: { light: { role: "overlay" }, dark: { role: "raised" } },
     block: "shadcn",
   },
   {
@@ -1298,8 +1319,8 @@ export const ROLES: readonly Role[] = [
     group: "shadcn",
     kind: "fill",
     required: true,
-    description: "Secondary button fill.",
-    default: { role: "container" },
+    description: "A quiet button's fill, on the page or on a card.",
+    default: ON_CARD_FILL,
     block: "shadcn",
   },
   {
@@ -1406,7 +1427,7 @@ export const ROLES: readonly Role[] = [
       "that is `border-control`.",
     contrast: {
       decorative:
-        "a soft hairline (#E7E5E0 / #2A2927, under Lc 15 on base) that is never the only cue: a card also steps the " +
+        "a soft hairline (#E7E5E0 / #393734, under Lc 15 on base) that is never the only cue: a card also steps the " +
         "surface, and a divider or table rule separates content its spacing already groups. The edge that identifies a " +
         "control is border-control (Lc 30 and 3:1; owner decision 2026-10-20, #484).",
     },
@@ -1446,8 +1467,8 @@ export const ROLES: readonly Role[] = [
     group: "sidebar",
     kind: "surface",
     required: true,
-    description: "Sidebar surface.",
-    default: { role: "surface" },
+    description: "Sidebar surface. Follows `card`.",
+    default: { role: "card" },
     block: "sidebar",
   },
   {
@@ -1485,7 +1506,7 @@ export const ROLES: readonly Role[] = [
     kind: "surface",
     required: true,
     description: "The sidebar's hover fill.",
-    default: { role: "container" },
+    default: ON_CARD_FILL,
     block: "sidebar",
   },
   {

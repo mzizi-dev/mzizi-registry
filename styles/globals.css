@@ -222,11 +222,11 @@
   --foreground: #141413;
   --card: #ffffff;
   --card-foreground: #141413;
-  --popover: #ffffff;
+  --popover: #e0dfdc;
   --popover-foreground: #141413;
   --primary: #141413;
   --primary-foreground: #ffffff;
-  --secondary: #faf9f5;
+  --secondary: var(--container);
   --secondary-foreground: #141413;
   --muted: #faf9f5;
   --muted-foreground: #494840;
@@ -378,11 +378,13 @@
   --foreground: #f5f5f4;
   --card: #100f0e;
   --card-foreground: #f5f5f4;
-  --popover: #100f0e;
+  --popover: var(
+    --raised
+  ); /* a menu opens over a card, so it stands a step above it (#943) */
   --popover-foreground: #f5f5f4;
   --primary: #f5f5f4;
   --primary-foreground: #1b1a17;
-  --secondary: #050504;
+  --secondary: var(--raised);
   --secondary-foreground: #f5f5f4;
   --muted: #050504;
   --muted-foreground: #b2afa8;

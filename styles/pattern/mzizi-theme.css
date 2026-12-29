@@ -100,18 +100,14 @@
   }
 
   &[data-variant="outline"] {
-    border-color: var(--border);
-    background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    /* Its own fill and a 3:1 edge, so it reads as a button on a card and on the page (#943). */
+    border-color: var(--border-control);
+    background-color: var(--secondary);
+    color: var(--foreground);
     @media (hover: hover) {
-      &:hover {
-        background-color: color-mix(in oklab, var(--input) 50%, transparent);
-        color: var(--foreground);
-      }
+      &:hover { background-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
     }
-    &[aria-expanded="true"] {
-      background-color: var(--muted);
-      color: var(--foreground);
-    }
+    &[aria-expanded="true"] { background-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
   }
 
   &[data-variant="secondary"] {

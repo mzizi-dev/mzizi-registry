@@ -664,6 +664,9 @@ export function a11yTier(
 
 const SURFACE_LIGHT = LADDER.find(([n]) => n === "surface")![1];
 const SURFACE_DARK = LADDER.find(([n]) => n === "surface")![2];
+/** A menu's fill (#943), the furthest rung from the page that text stands on: a bar cleared here is cleared on a card and a dialog. */
+const MENU_LIGHT = LADDER.find(([n]) => n === "overlay")![1];
+const MENU_DARK = LADDER.find(([n]) => n === "raised")![2];
 
 /** APCA Lc 75, the body-text bar (`BODY` in the role manifest). `textRamp()` walks `--text-secondary` to the same bar. */
 const BODY_TEXT = BODY;
@@ -782,6 +785,11 @@ export function onContainerMeasure(m: Mineral) {
  * alone fell under the bar on every card: light `--text-secondary`, which is
  * `--muted-foreground`, measured Lc 72.5 there. Primary is walked on base to
  * Lc 90 and keeps more than Lc 85 on surface, so it is not moved.
+ *
+ * They clear it on a menu's fill too (#943), `--raised` in dark and `--overlay` in light, the
+ * furthest step from the page that text stands on. One exception: in light, secondary stops at
+ * `--surface`. On a menu it is an address, a hint or a shortcut, which is non-body text, and it
+ * holds that floor there (Lc 69.5, 6.13:1). Walked to the body bar it would be almost primary.
  */
 export function textRamp() {
   const surface = (mode: "light" | "dark") =>
@@ -805,11 +813,12 @@ export function textRamp() {
         (b) => Math.abs(apca(c, b)) >= bar && (!ratio || wcag(c, b) >= ratio),
       ),
     );
-  const build = (bg: string, toward: string, surf: string) => {
+  const build = (bg: string, toward: string, surf: string, menu: string) => {
+    const secondaryOn = bg === BASE_DARK ? [surf, menu] : [surf];
     const t = {
       primary: ramp(bg, toward, 90, [], ratioOf("text-primary")),
-      secondary: ramp(bg, toward, BODY, [surf], ratioOf("text-secondary")),
-      tertiary: ramp(bg, toward, NON_BODY, [surf], ratioOf("text-tertiary")),
+      secondary: ramp(bg, toward, BODY, secondaryOn, ratioOf("text-secondary")),
+      tertiary: ramp(bg, toward, NON_BODY, [surf, menu], ratioOf("text-tertiary")),
     };
     return {
       ...t,
@@ -826,8 +835,8 @@ export function textRamp() {
     };
   };
   return {
-    light: build(BASE_LIGHT, BASE_DARK, surface("light")),
-    dark: build(BASE_DARK, BASE_LIGHT, surface("dark")),
+    light: build(BASE_LIGHT, BASE_DARK, surface("light"), MENU_LIGHT),
+    dark: build(BASE_DARK, BASE_LIGHT, surface("dark"), MENU_DARK),
   };
 }
 
@@ -2470,12 +2479,12 @@ function disputed(mode: "light" | "dark", defaultPrimary: string): string {
      Aliasing it picks no brand and keeps the two from drifting apart. */`);
     out.push(`  --brand-accent: var(--primary);`);
   }
-  out.push(`  /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#E7E5E0", "#2A2927")}
+  out.push(`  /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#E7E5E0", "#393734")}
      A translucent hairline versus warm stone. Not per-brand — a skin choice.
      /v1/brand's value ships because this file's other surface values are
      /v1/brand's and mixing the two vocabularies is what produced the drift.
      TO REVERSE: one line in LOCAL OVERRIDES. */`);
-  out.push(`  --border: ${lo(pick("#E7E5E0", "#2A2927"))};`);
+  out.push(`  --border: ${lo(pick("#E7E5E0", "#393734"))};`);
   out.push(
     `  /* --input  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#FFFFFF", "#100F0E")} */`,
   );
@@ -2820,7 +2829,7 @@ export function renderGlobalsJson(
         },
         border: {
           registry: "rgba(10,10,10,0.06)",
-          brandApi: "#E7E5E0 / #2A2927",
+          brandApi: "#E7E5E0 / #393734",
           resolution: "/v1/brand value shipped",
         },
         input: {
