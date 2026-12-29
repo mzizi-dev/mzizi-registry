@@ -41,8 +41,10 @@ architecture it's also public so mzizi should never limit to our providers."
 
 ## Where it applies
 
-`money`, `app/money`, `app/plan-summary` and the parts of a pay page (`ui/order-summary`,
-`ui/payment-method-picker`, `ui/payment-status`, `ui/payment-receipt`) follow it, and
+`money`, `app/money`, `app/plan-summary`, the parts of a pay page (`ui/order-summary`,
+`ui/payment-method-picker`, `ui/payment-status`, `ui/payment-receipt`) and the parts of a
+plan (`ui/plan-picker`, `ui/subscription-status`, `ui/usage-meter`, `ui/invoice`,
+`ui/payment-method-card`) follow it, and
 `__tests__/components/provider-neutral-billing.test.ts` scans them for provider names,
 platform tokens and currency or locale defaults.
 

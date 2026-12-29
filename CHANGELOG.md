@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the parts for a plan and what is owed (2026-12-29, #950)
+
+Refs #569. Five parts in Rust, Astro and React with one contract and one markup each, drawn by `mzizi-payment.css`. They take any currency and any provider: `currency` and `locale` are required where there is an amount, amounts are integers in the minor unit, and every word can be the app's own.
+
+- `plan-picker`: which plan a person wants, as a group of radio buttons inside the app's own form. It works with no script, and none is chosen unless the app says so.
+- `subscription-status`: on trial, active, a payment due, on hold, cancelled or ended, with the date that matters next. A plan nobody could check, or a state it does not know, reads as not confirmed and never as ended.
+- `usage-meter`: how much of a limit is used, on the browser's own `<meter>`. It says in words when the limit is close, reached or passed. With no limit there is no bar.
+- `invoice`: what is owed, to whom, for what and by when, with what is still to pay. It prints in black on white without its buttons.
+- `payment-method-card` has a contract and Rust and Astro builds. Pass `label` and `detail` ("Ends in 4242"); there is no place for a whole number. An app that passes `brand`, `lastFour` and `expiry` gets the card it had before, now deprecated.
+
+An app that has a copy of `mzizi-payment.css` installs it again before it uses these.
+
 ### Changed — **Breaking**: no part guesses a currency, a payment provider or a token (2026-12-29, #950)
 
 Refs #569. Thirty-four older React parts fell back to US dollars, a platform token or a list of mobile money services when an app passed none, so a forgotten setting showed the wrong money. Now the app always says. An app that copied a part keeps its copy as it is until it installs the part again.
@@ -22,6 +34,10 @@ Refs #569. Thirty-four older React parts fell back to US dollars, a platform tok
 - `wallet-card`: `tokenType` is replaced by `symbol`, `name` and `mineral`. `token-balance-card`: `symbol` is any text, and each balance takes its own `mineral` and `fiatCurrency`. Both need `fiatCurrency` with a fiat value, and draw in cobalt when no mineral is given.
 - `gas-estimator`: `estimatedNhc` is `estimatedFee`, `isMitHolder` is `isStaticPrice`, and `feeUnit` is required.
 - `mzizi-wallet-gate`: `requiredToken` is `{ label, description, color }` in the app's words, and `networks` names where to switch to.
+
+### Fixed — an amount can be typed with cents (2026-12-29, #950)
+
+Refs #956. `currency-input`, `send-money-flow` and `split-bill` dropped the dot as it was typed, so 12.50 became 1250. The field now keeps what was typed while it still stands for the amount, through `readAmount` and `amountText`, new in `money`. In `send-money-flow` an amount can also be cleared.
 
 ### Fixed — two prices always read as US dollars (2026-12-29, #950)
 

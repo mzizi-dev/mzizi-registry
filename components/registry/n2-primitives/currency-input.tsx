@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { requireCurrency } from "@/lib/money"
+import { amountText, readAmount, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface CurrencyInputProps extends Omit<React.ComponentProps<"input">, "value" | "onChange"> {
@@ -28,11 +28,11 @@ function CurrencyInput({
   const currency = requireCurrency(currencyProp, "currency-input")
   if (onCurrencyChange && !currencies?.length)
     throw new TypeError("currency-input: `onCurrencyChange` needs `currencies`, the list to choose from; there is no default.")
+  const [typed, setTyped] = React.useState<string>()
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value.replace(/[^0-9.]/g, "")
-    const parsed = parseFloat(raw)
-    if (!isNaN(parsed)) onChange?.(parsed)
-    else if (raw === "" || raw === ".") onChange?.(0)
+    const { text, amount } = readAmount(e.target.value)
+    setTyped(text)
+    onChange?.(amount)
   }
 
   return (
@@ -65,7 +65,7 @@ function CurrencyInput({
       <input
         type="text"
         inputMode="decimal"
-        value={value !== undefined ? value.toString() : ""}
+        value={amountText(typed ?? (value === 0 ? "0" : undefined), value)}
         onChange={handleChange}
         placeholder={placeholder}
         className="h-full flex-1 bg-transparent px-3 text-right font-mono text-sm outline-none placeholder:text-muted-foreground"

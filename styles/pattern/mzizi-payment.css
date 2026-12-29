@@ -406,7 +406,7 @@ section[data-slot="order-summary"],
 [data-slot="usage-meter-text"] { font-variant-numeric: tabular-nums; }
 /* The browser's own bar. Chrome and Safari draw it with one set of names and Firefox with another. */
 [data-slot="usage-meter-bar"] {
-  --_used: var(--primary);
+  color: var(--primary);
   appearance: none;
   display: block;
   box-sizing: border-box;
@@ -417,12 +417,12 @@ section[data-slot="order-summary"],
   background: var(--muted);
   overflow: hidden;
   [data-state="full"] > &,
-  [data-state="over"] > & { --_used: var(--destructive-text); }
+  [data-state="over"] > & { color: var(--destructive-text); }
 }
 [data-slot="usage-meter-bar"]::-webkit-meter-inner-element { display: block; height: 100%; }
 [data-slot="usage-meter-bar"]::-webkit-meter-bar { height: 100%; border: 0; border-radius: 999px; background: var(--muted); }
-[data-slot="usage-meter-bar"]::-webkit-meter-optimum-value { border-radius: 999px; background: var(--_used); }
-[data-slot="usage-meter-bar"]::-moz-meter-bar { border-radius: 999px; background: var(--_used); }
+[data-slot="usage-meter-bar"]::-webkit-meter-optimum-value { border-radius: 999px; background: currentColor; }
+[data-slot="usage-meter-bar"]::-moz-meter-bar { border-radius: 999px; background: currentColor; }
 [data-slot="usage-meter-state"],
 [data-slot="usage-meter-note"] { margin: 0; font-size: var(--fs-small); }
 [data-slot="usage-meter-state"] {
