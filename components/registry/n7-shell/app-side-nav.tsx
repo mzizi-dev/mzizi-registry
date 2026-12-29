@@ -11,11 +11,14 @@
  * (`requestUrl`, the Astro build's `Astro.url`) is at or below. No script:
  * the disclosures are <details>. The tooltip styles are a hoisted <style>.
  *
+ * An item's `count` is what waits behind it. A `locked` item says why it can't
+ * be opened: it is no link, it carries no address, and Tab still reaches it.
+ *
  * Implements contract `app/side-nav` beside `app-side-nav.astro`, with the
  * same markup and classes.
  */
 import { Icon } from "@/components/ui/site-icon"
-import { containsHref, currentHref, type NavGroup, type NavItem } from "@/lib/app-nav"
+import { containsHref, countText, currentHref, type NavGroup, type NavItem } from "@/lib/app-nav"
 
 /** 0.3 name of a flat item. */
 type SideNavItem = NavItem
@@ -39,6 +42,9 @@ const here =
   "bg-muted font-medium before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-[var(--app-accent,var(--primary))]"
 const icon = "h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground"
 const badge = "shrink-0 rounded-sm border border-border px-3.5 text-caption leading-4 font-medium text-muted-foreground"
+const locked =
+  "relative flex min-h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min"
+const count = "shrink-0 text-caption font-medium tabular-nums text-muted-foreground"
 const tip =
   "pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-snug text-background shadow-md"
 
@@ -70,6 +76,27 @@ const CSS = `
 }
 [data-slot="nav-branch"][open] > summary [data-icon="chevron-right"] {
   transform: rotate(90deg);
+}
+@media (min-width: 64rem) {
+  /* A locked row in the rail keeps one picture, its own. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-nav-row] > svg ~ [data-slot="nav-lock"] {
+    display: none;
+  }
+  /* A place with no picture, such as a chat, has nothing to show in the rail. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-slot="nav-group"], [data-slot="nav-item"]):not(:has([data-nav-row] > svg)) {
+    display: none;
+  }
+  /* The rail has no room for a count: a dot says that something waits. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-nav-row]:has(> [data-slot="nav-count"])::after {
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    right: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--app-accent, var(--primary));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-slot="side-nav"] * {
@@ -124,6 +151,26 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                     {desc && <span id={descId}>{desc}</span>}
                   </span>
                 )
+                if (item.locked) {
+                  return (
+                    <li key={ii} className="relative" data-slot="nav-item">
+                      <span role="tooltip" id={tipId} data-slot="nav-tip" data-empty="" className={tip}>
+                        <span data-tip-label className="block font-medium">
+                          {item.label}
+                        </span>
+                        <span>{item.locked}</span>
+                      </span>
+                      <a role="link" aria-disabled="true" tabIndex={0} aria-labelledby={`${tipId}-l`} aria-describedby={`${tipId}-r`} className={locked} data-nav-row data-slot="nav-locked">
+                        {item.icon && <Icon name={item.icon} className="h-4 w-4 shrink-0" />}
+                        <span data-nav-text className="min-w-0 flex-1" data-slot="nav-text">
+                          <span id={`${tipId}-l`} className="block truncate" data-slot="nav-label">{item.label}</span>
+                          <span id={`${tipId}-r`} className="block text-caption" data-slot="nav-note">{item.locked}</span>
+                        </span>
+                        <span className="shrink-0" data-slot="nav-lock"><Icon name="lock" className="h-3.5 w-3.5" /></span>
+                      </a>
+                    </li>
+                  )
+                }
                 if (kids.length === 0) {
                   const isHere = item.href === current
                   return (
@@ -137,12 +184,18 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                         data-nav-row
                       >
                         {item.icon && <Icon name={item.icon} className={icon} />}
-                        <span data-nav-text className="min-w-0 flex-1 truncate">
+                        <span data-nav-text className="min-w-0 flex-1 truncate" data-slot="nav-label">
                           {item.label}
                         </span>
                         {item.badge && (
-                          <span data-nav-text className={badge}>
+                          <span data-nav-text className={badge} data-slot="nav-badge">
                             {item.badge}
+                          </span>
+                        )}
+                        {(item.count ?? 0) > 0 && (
+                          <span data-nav-text className={count} data-slot="nav-count">
+                            <span aria-hidden="true">{countText(item.count ?? 0)}</span>
+                            <span className="sr-only" data-slot="nav-count-label">{item.countLabel ?? item.count}</span>
                           </span>
                         )}
                       </a>
@@ -154,7 +207,7 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                 const own = item.href !== "" && !kids.some((k) => k.href === item.href)
                 const branch: NavItem[] = own ? [{ href: item.href, label: item.overviewLabel ?? "Overview" }, ...kids] : kids
                 const open = containsHref(item, current)
-                const railHref = item.href !== "" ? item.href : (kids[0]?.href ?? "#")
+                const railHref = item.href !== "" ? item.href : (kids.find((k) => !k.locked)?.href ?? "#")
                 return (
                   <li key={ii} className="relative" data-slot="nav-item">
                     {tooltip}
@@ -165,12 +218,18 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                         data-nav-row
                       >
                         {item.icon && <Icon name={item.icon} className={icon} />}
-                        <span data-nav-text className="min-w-0 flex-1 truncate">
+                        <span data-nav-text className="min-w-0 flex-1 truncate" data-slot="nav-label">
                           {item.label}
                         </span>
                         {item.badge && (
-                          <span data-nav-text className={badge}>
+                          <span data-nav-text className={badge} data-slot="nav-badge">
                             {item.badge}
+                          </span>
+                        )}
+                        {(item.count ?? 0) > 0 && (
+                          <span data-nav-text className={count} data-slot="nav-count">
+                            <span aria-hidden="true">{countText(item.count ?? 0)}</span>
+                            <span className="sr-only" data-slot="nav-count-label">{item.countLabel ?? item.count}</span>
                           </span>
                         )}
                         <Icon name="chevron-right" className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -181,6 +240,20 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                           const childTip = nextId()
                           const childDescId = `${childTip}-d`
                           const childHere = child.href === current
+                          if (child.locked) {
+                            return (
+                              <li key={ci} className="relative" data-slot="nav-item">
+                                <a role="link" aria-disabled="true" tabIndex={0} aria-labelledby={`${childTip}-l`} aria-describedby={`${childTip}-r`} className={locked} data-nav-row data-slot="nav-locked">
+                                  {child.icon && <Icon name={child.icon} className="h-4 w-4 shrink-0" />}
+                                  <span data-nav-text className="min-w-0 flex-1" data-slot="nav-text">
+                                    <span id={`${childTip}-l`} className="block truncate" data-slot="nav-label">{child.label}</span>
+                                    <span id={`${childTip}-r`} className="block text-caption" data-slot="nav-note">{child.locked}</span>
+                                  </span>
+                                  <span className="shrink-0" data-slot="nav-lock"><Icon name="lock" className="h-3.5 w-3.5" /></span>
+                                </a>
+                              </li>
+                            )
+                          }
                           return (
                             <li key={ci} className="relative" data-slot="nav-item">
                               {childDesc && (
@@ -195,8 +268,14 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                                 className={`${row} ${childHere ? here : ""}`}
                                 data-nav-row
                               >
-                                <span className="min-w-0 flex-1 truncate">{child.label}</span>
-                                {child.badge && <span className={badge}>{child.badge}</span>}
+                                <span className="min-w-0 flex-1 truncate" data-slot="nav-label">{child.label}</span>
+                                {child.badge && <span className={badge} data-slot="nav-badge">{child.badge}</span>}
+                                {(child.count ?? 0) > 0 && (
+                                  <span data-nav-text className={count} data-slot="nav-count">
+                                    <span aria-hidden="true">{countText(child.count ?? 0)}</span>
+                                    <span className="sr-only" data-slot="nav-count-label">{child.countLabel ?? child.count}</span>
+                                  </span>
+                                )}
                               </a>
                             </li>
                           )
@@ -212,7 +291,7 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                       data-nav-row
                     >
                       {item.icon && <Icon name={item.icon} className={icon} />}
-                      <span data-nav-text className="min-w-0 flex-1 truncate">
+                      <span data-nav-text className="min-w-0 flex-1 truncate" data-slot="nav-label">
                         {item.label}
                       </span>
                     </a>

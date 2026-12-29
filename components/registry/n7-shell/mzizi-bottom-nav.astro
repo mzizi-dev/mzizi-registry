@@ -43,7 +43,9 @@ interface Props {
   /** The width from which it is hidden, because the sidebar takes over: 48rem or 64rem. */
   hideFrom?: "md" | "lg" | "never";
 }
-const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
+const { items: given, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
+// A locked place is for the sidebar, which has room for the reason.
+const items = given.filter((item) => !item.locked);
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
 const mark = (item: BottomNavItem) =>
   item.current === undefined

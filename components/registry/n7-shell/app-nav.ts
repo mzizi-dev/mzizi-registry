@@ -21,6 +21,16 @@ export interface NavItem {
   icon?: IconName;
   /** A short tag after the label, e.g. "New" or "Beta". */
   badge?: string;
+  /** How many wait behind it, such as unread messages. 0 draws nothing. */
+  count?: number;
+  /** The count in words, for a screen reader: "3 unread". */
+  countLabel?: string;
+  /**
+   * Why the person can't open it, in a few words: "Ask the family owner". The
+   * row says so, is not a link and carries no address; the command palette
+   * leaves it out. The server still has to refuse the page.
+   */
+  locked?: string;
   /** Nested items, shown under a disclosure with a chevron. */
   children?: NavItem[];
   /**
@@ -81,6 +91,7 @@ export function currentHref(path: string, groups: NavGroup[]): string | null {
   let best: string | null = null;
   const visit = (items: NavItem[]) => {
     for (const item of items) {
+      if (item.locked) continue;
       if (
         isCurrentHref(path, item.href, item.exact) &&
         (best === null || item.href.length > best.length)
@@ -179,7 +190,11 @@ export function groupNav(
   return groups;
 }
 
-/** Every item in the tree, depth first, with its group label: the palette's list. */
+/** What a count shows in its small space. */
+export const countText = (count: number): string =>
+  count > 99 ? "99+" : String(count);
+
+/** Every item a person can open, depth first, with its group label: the palette's list. */
 export function flattenNav(
   groups: NavGroup[],
 ): (NavItem & { group?: string; trail: string[] })[] {
@@ -190,6 +205,7 @@ export function flattenNav(
     trail: string[],
   ) => {
     for (const item of items) {
+      if (item.locked) continue;
       out.push({ ...item, group, trail });
       if (item.children) visit(item.children, group, [...trail, item.label]);
     }

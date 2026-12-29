@@ -20,7 +20,8 @@
  * it. The `brand`, `actions` and `account` slots are then not drawn. Put a
  * MziziBottomNav in `overlay`.
  *
- * Below 64rem the sidebar is an off-canvas drawer: the same element, a
+ * Below 64rem the sidebar is an off-canvas drawer (over the page, or with
+ * `drawer="slide"` beside it as the page moves aside): the same element, a
  * Popover API popover opened by the top bar's menu button, so Escape and a
  * click outside close it and it needs no script. Its close control stays
  * at the bottom-left, outside the independently scrolling nav. From 64rem up it is always
@@ -53,17 +54,23 @@ interface Props {
    * contrast-safe variants.
    */
   accent?: "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta" | "sodalite" | "copper";
+  /**
+   * On a phone: "over" lays the sidebar over the page, "slide" moves the page
+   * aside, so that its edge stays in view.
+   */
+  drawer?: "over" | "slide";
   /** Prefix for the shell's ids; unique per page. */
   id?: string;
 }
-const { navLabel = "Navigation", sidebarLabel = "Sidebar", collapsed = false, persist, footerLinks = [], accent, id = "app" } = Astro.props;
+const { navLabel = "Navigation", sidebarLabel = "Sidebar", collapsed = false, persist, footerLinks = [], accent, drawer = "over", id = "app" } = Astro.props;
 const drawerId = `${id}-sidebar`;
 const collapseId = `${id}-collapse`;
 const hasHeader = Astro.slots.has("header");
+const hasSidebarFooter = Astro.slots.has("sidebar-footer");
 const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 ---
 
-<div data-slot="app-shell" data-persist={persist} data-accent={accent} data-look={hasHeader ? "shell" : undefined}>
+<div data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={drawer === "slide" ? "slide" : undefined} data-look={hasHeader ? "shell" : undefined}>
   <aside id={drawerId} popover aria-label={sidebarLabel} data-slot="app-sidebar">
     <div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
       <div class="min-w-0 flex-1"><slot name="workspace" /></div>
@@ -73,12 +80,12 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       <slot name="nav" />
     </div>
     {
-      (!hasHeader || Astro.slots.has("sidebar-footer")) && (
-        <div class="hidden items-center gap-control-between border-t border-border px-2 py-1.5 lg:flex" data-slot="sidebar-foot">
+      (!hasHeader || hasSidebarFooter) && (
+        <div class={`${hasSidebarFooter ? "flex" : "hidden lg:flex"} shrink-0 items-center gap-control-between border-t border-border px-2 py-1.5`} data-slot="sidebar-foot" data-wide={hasSidebarFooter ? undefined : ""}>
           {!hasHeader && (
             <Fragment>
-              <input type="checkbox" id={collapseId} data-shell-collapse checked={collapsed} class="peer sr-only" />
-              <label for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="inline-flex size-control-sm pointer-coarse:size-touch-min cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+              <input type="checkbox" id={collapseId} data-shell-collapse checked={collapsed} class="peer sr-only max-lg:hidden" />
+              <label data-slot="sidebar-collapse" for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
                 <Icon name="panel-left" class="h-4 w-4" />
                 <span class="sr-only">Collapse {navLabel.toLowerCase()}</span>
               </label>
@@ -101,11 +108,11 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         <slot name="header" />
       ) : (
         <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
-          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" aria-label={`Open ${navLabel.toLowerCase()}`}>
+          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" data-slot="topbar-menu" aria-label={`Open ${navLabel.toLowerCase()}`}>
             <Icon name="menu" class="h-5 w-5" />
           </button>
-          <div class="min-w-0 lg:hidden"><slot name="brand" /></div>
-          <div class="ml-auto flex min-w-0 items-center gap-control-between">
+          <div class="min-w-0 lg:hidden" data-slot="topbar-brand"><slot name="brand" /></div>
+          <div class="ml-auto flex min-w-0 items-center gap-control-between" data-slot="topbar-end">
             <slot name="actions" />
             <slot name="account" />
           </div>
@@ -113,8 +120,8 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       )
     }
 
-    <main id="main" tabindex="-1" class="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6">
-      <div class="grid min-w-0 gap-5">
+    <main id="main" tabindex="-1" class="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
+      <div class="grid min-w-0 gap-5" data-slot="app-page-body">
         <slot />
       </div>
     </main>
@@ -217,6 +224,46 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     border-top: 1px solid var(--border);
   }
 
+  /* drawer="slide": on a phone the page moves aside instead of being covered,
+     and its edge stays in view beside the drawer. */
+  @media (max-width: 63.99rem) {
+    [data-slot="app-shell"][data-drawer="slide"] {
+      --app-drawer-w: min(20rem, 85vw);
+      overflow-x: clip;
+    }
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
+      width: var(--app-drawer-w);
+    }
+    /* An offset, not a transform: a bar the app pins to the screen stays pinned. */
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
+      position: relative;
+      left: 0;
+    }
+    [data-slot="app-shell"][data-drawer="slide"]:has(> [data-slot="app-sidebar"]:popover-open) > [data-slot="app-main"] {
+      left: var(--app-drawer-w);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
+        transition: left 200ms ease;
+      }
+      [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
+        translate: -100% 0;
+        transition:
+          translate 200ms ease,
+          display 200ms allow-discrete,
+          overlay 200ms allow-discrete;
+      }
+      [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+        translate: 0 0;
+      }
+      @starting-style {
+        [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+          translate: -100% 0;
+        }
+      }
+    }
+  }
+
   /* From 64rem: a fixed sidebar column and a main column filling the rest. */
   @media (min-width: 64rem) {
     [data-slot="sidebar-mobile-foot"] {
@@ -307,6 +354,12 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
           document.cookie = `${cookie}=${toggle.checked ? "collapsed" : "expanded"}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
         });
       }
+      // A place chosen in the drawer closes it, also where the app changes the page itself.
+      const side = shell.querySelector<HTMLElement>('[data-slot="app-sidebar"]');
+      side?.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(e.target as Element).closest('a[href]:not([target="_blank"])')) return;
+        if (side.matches(":popover-open")) side.hidePopover();
+      });
       // WCAG 1.4.13: a tooltip can be dismissed without moving the pointer
       // or focus. Escape hides tooltips until the pointer or focus moves.
       document.addEventListener("keydown", (e) => {

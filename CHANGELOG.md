@@ -10,6 +10,26 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.76.0] - 2026-12-29
+
+Releases the changes merged since 4.75.0 as the next minor (nyuchi/.github#80). One shared sidebar serves an app with Tailwind and an app without it. The Mzizi Roots crates stay at 0.24.0.
+
+### Added — the sidebar shows what waits and what is locked, and the page can move aside (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913), [#903](https://github.com/mzizi-dev/mzizi-registry/issues/903))
+
+- `app-shell` takes `drawer="slide"`: on a phone the page moves aside and its edge stays in view, instead of the sidebar lying over it. It moves at once for someone who asked for less motion. The default is as before.
+- A link chosen in the open drawer closes it, also in an app that changes the page itself. A link that opens a new tab leaves it open.
+- `app-side-nav` takes `count` and `countLabel` on an item, such as 3 with "3 unread". In the icon rail a dot stands for it.
+- `app-side-nav` takes `locked` on an item: the reason a person can't open it. The row says so, is no link and carries no address, and the command palette and `mzizi-bottom-nav` leave it out.
+- `styles/pattern/mzizi-sidebar.css` draws the frame, the sidebar and its list for an app that does not use Tailwind.
+
+### Changed — the foot of the sidebar is there on a phone (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913))
+
+What an app puts in `app-shell`'s `sidebar-footer` slot is now drawn at every width, above the button that closes the drawer. It was drawn from 64rem only.
+
+### Changed — the icon rail leaves out places with no picture (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913))
+
+A collapsed `app-shell` drew an empty row for an item without `icon`. It now leaves the item out, and a group with no pictures at all. They are there again when the sidebar is opened. Give an item an icon to keep it in the rail.
+
 ## [4.75.0] - 2026-12-29
 
 Releases the changes merged since 4.74.0 as the next minor (nyuchi/.github#80). The parts of a page of work are shared: an app takes its search box, task rows and board from here instead of drawing its own. The Mzizi Roots crates stay at 0.24.0.

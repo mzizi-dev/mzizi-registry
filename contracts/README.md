@@ -51,11 +51,11 @@ Every format that exists is tested against the contract, here:
 
 | Contract                 | Component         | Node | Version | Astro `.astro`              | React `.tsx`                        | Rust `.rs`                   |
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ---------------------------- |
-| `app/app-shell`          | AppShell          | N7   | 1.3.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
+| `app/app-shell`          | AppShell          | N7   | 1.4.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
 | `app/header`             | Header            | N7   | 1.1.0   | `mzizi-header`              | —                                   | —                            |
 | `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                   | —                            |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)        | `mzizi-update-prompt` (slot) |
-| `app/side-nav`           | SideNav           | N7   | 1.0.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                            |
+| `app/side-nav`           | SideNav           | N7   | 1.1.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                            |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract) | —                            |
 | `app/quick-search`       | QuickSearch       | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)       | —                            |
 | `app/command-palette`    | CommandPalette    | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)    | —                            |
