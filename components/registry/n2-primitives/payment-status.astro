@@ -1,0 +1,45 @@
+---
+/**
+ * PaymentStatus — how a payment is doing, in words and a picture, in a live
+ * region a screen reader hears. Six states, and one rule: a payment nobody could
+ * confirm is never shown as failed, because a person who reads "failed" pays
+ * again. A word that is no state is that one, for the same reason.
+ *
+ * It holds no script. A page with none can ask the server again by itself with
+ * `<meta http-equiv="refresh">`. A page with one changes the words in place, and
+ * the live region says them; after a full load, move focus to the title.
+ *
+ * Slots: the default one for more about the payment (an order summary), which is
+ * not read out when the state changes, and `actions` for what a person can do.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
+ * an app loads once.
+ */
+import { PAYMENT_STATES, headingTag, paymentState, type PaymentState } from "./payment-parts";
+import Icon from "./site-icon.astro";
+
+interface Props {
+  state: PaymentState;
+  /** The heading, in the reader's language. Without it, the state's own in English. */
+  title?: string;
+  /** The sentence under it. Without it, the state's own in English; "" for none. */
+  message?: string;
+  /** The id the heading's is built from. */
+  id?: string;
+  headingLevel?: 2 | 3 | 4;
+}
+const state = paymentState(Astro.props.state);
+const words = PAYMENT_STATES[state];
+const { title = words.title, message = words.message, id = "payment-status", headingLevel = 2 } = Astro.props;
+const H = headingTag(headingLevel);
+---
+
+<section data-slot="payment-status" data-state={state} aria-labelledby={`${id}-title`}>
+  <div data-slot="payment-status-words" role="status" aria-live="polite" aria-atomic="true">
+    <span data-slot="payment-status-mark"><Icon name={words.icon} /></span>
+    <H data-slot="payment-status-title" id={`${id}-title`} tabindex="-1">{title}</H>
+    {message && <p data-slot="payment-status-message">{message}</p>}
+  </div>
+  {Astro.slots.has("default") && <div data-slot="payment-status-details"><slot /></div>}
+  {Astro.slots.has("actions") && <div data-slot="payment-status-actions"><slot name="actions" /></div>}
+</section>

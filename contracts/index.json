@@ -356,11 +356,11 @@
     {
       "name": "app/money",
       "title": "Money",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "app/money.contract.json",
       "astro": "app-money",
       "tsx": "app-money",
-      "rs": null
+      "rs": "app-money"
     },
     {
       "name": "app/profile-card",
@@ -883,6 +883,42 @@
       "astro": "mzizi-plugin-item",
       "tsx": "mzizi-plugin-item",
       "rs": null
+    },
+    {
+      "name": "ui/order-summary",
+      "title": "OrderSummary",
+      "version": "1.0.0",
+      "file": "ui/order-summary.contract.json",
+      "astro": "order-summary",
+      "tsx": "order-summary",
+      "rs": "order-summary"
+    },
+    {
+      "name": "ui/payment-method-picker",
+      "title": "PaymentMethodPicker",
+      "version": "1.0.0",
+      "file": "ui/payment-method-picker.contract.json",
+      "astro": "payment-method-picker",
+      "tsx": "payment-method-picker",
+      "rs": "payment-method-picker"
+    },
+    {
+      "name": "ui/payment-status",
+      "title": "PaymentStatus",
+      "version": "1.0.0",
+      "file": "ui/payment-status.contract.json",
+      "astro": "payment-status",
+      "tsx": "payment-status",
+      "rs": "payment-status"
+    },
+    {
+      "name": "ui/payment-receipt",
+      "title": "PaymentReceipt",
+      "version": "1.0.0",
+      "file": "ui/payment-receipt.contract.json",
+      "astro": "payment-receipt",
+      "tsx": "payment-receipt",
+      "rs": "payment-receipt"
     }
   ]
 }

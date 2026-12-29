@@ -1,0 +1,76 @@
+/// <reference types="vite/client" />
+/**
+ * The Astro build of each payment part is the Rust build: in every state its
+ * contract declares, the same elements, attributes and words. The Rust markup
+ * is the goldens `mzizi-rs/crates/mzizi-roots/tests/components.rs` holds it to
+ * (`tests/goldens/<name>/<state>.html`). Classes are left out: Roots writes none.
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { isTag, isText, type AnyNode } from "domhandler";
+import { parseDocument } from "htmlparser2";
+import { describe, expect, test } from "vitest";
+
+import { loadContracts } from "../contracts/contract-files";
+
+const GOLDENS = path.resolve(
+  __dirname,
+  "../../mzizi-rs/crates/mzizi-roots/tests/goldens",
+);
+const PARTS = [
+  "app-money",
+  "order-summary",
+  "payment-method-picker",
+  "payment-receipt",
+  "payment-status",
+];
+const modules = import.meta.glob<{ default: unknown }>(
+  "/components/registry/n2-primitives/*.astro",
+  { eager: true },
+);
+
+/** An element as its tag, its attributes in name order and its children; spaces between elements left out. */
+function tree(nodes: AnyNode[]): unknown[] {
+  return nodes.flatMap((n): unknown[] => {
+    if (isText(n)) return n.data.trim() ? [n.data.trim()] : [];
+    if (!isTag(n)) return [];
+    const attrs = Object.entries(n.attribs)
+      // The styled icon sizes itself with a class, the Roots icon with width and height.
+      .filter(
+        ([k]) =>
+          k !== "class" &&
+          !k.startsWith("data-astro-") &&
+          !(n.name === "svg" && (k === "width" || k === "height")),
+      )
+      .sort(([a], [b]) => (a < b ? -1 : 1));
+    return [[n.name, attrs, tree(n.children)]];
+  });
+}
+const parse = (html: string) => tree(parseDocument(html).children);
+
+const contracts = loadContracts();
+const states = PARTS.flatMap((name) => {
+  const contract = contracts.find(
+    (c) => c.implementations.astro?.registry === name,
+  )!;
+  return Object.entries(contract.states).map(
+    ([state, body]) => [name, state, body] as const,
+  );
+});
+
+describe("the Astro build is the Rust build", () => {
+  test.each(states)("%s, %s", async (name, state, body) => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(
+      modules[`/components/registry/n2-primitives/${name}.astro`]!
+        .default as Parameters<AstroContainer["renderToString"]>[0],
+      { props: body.props ?? {}, slots: body.slots ?? {} },
+    );
+    const golden = readFileSync(
+      path.join(GOLDENS, name, `${state}.html`),
+      "utf8",
+    );
+    expect(parse(html)).toEqual(parse(golden));
+  });
+});
