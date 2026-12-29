@@ -111,7 +111,7 @@ class MziziRolesLight:
     RAISED: str = "#D6D5D1"
     SCRIM: str = "rgba(0, 0, 0, 0.4)"
     WASH: str = "#E3E5E4"
-    MUTED: str = "#FAF9F5"
+    MUTED: str = "#EEEEEC"
     SURFACE_QR: str = "#FFFFFF"
     ON_SURFACE_QR: str = "#0E0D0C"
     TEXT_PRIMARY: str = "#373635"

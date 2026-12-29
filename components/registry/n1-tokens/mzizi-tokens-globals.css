@@ -676,7 +676,7 @@
     var(--surface) 93%,
     var(--brand-accent)
   ); /* Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark) */
-  --muted: #faf9f5; /* Deepest inset fill — not a ladder rung */
+  --muted: #eeeeec; /* Deepest inset fill — not a ladder rung */
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #373635; /* APCA Lc 90.4 on --base, 87.4 on --surface */

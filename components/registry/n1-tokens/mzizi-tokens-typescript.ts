@@ -1909,7 +1909,7 @@ export const roles = {
   muted: {
     kind: "surface",
     cssVar: "--muted",
-    light: "#FAF9F5",
+    light: "#EEEEEC",
     dark: "#050504",
   },
   "surface-qr": {

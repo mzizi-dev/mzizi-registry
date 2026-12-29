@@ -17,6 +17,7 @@ Closes #943. In dark, a card was 1.04:1 from the page, and an outline button, an
 - **`--card` and `--sidebar`:** `container` in dark, and white in light, as `@bundu/ui` has always drawn it.
 - **`--popover`:** `raised` in dark. In light it is `surface` (was `overlay`), a step from the white card, so that its quieter text holds the floor.
 - **`--secondary`, `--sidebar-accent` and the neutral status container:** `raised` in dark. Light stays `container`.
+- **`--muted`:** `surface` in light (was `#FAF9F5`, 1.05:1 on the white card), so a chosen tab or a chip still shows. Dark does not change.
 - **`--border`:** `#393734` in dark (was `#2A2927`), so a line still shows on a menu.
 - **`--text-secondary`:** `#D3D3D1` in dark (was `#CCCCCA`). **`--text-tertiary`:** `#BABAB8` in dark (was `#B3B3B1`). Both hold their floor on a card and a menu too. Light does not change.
 - **Outline buttons and app fields** have their own fill and the 3:1 `--border-control` edge, in React, Astro and Rust. No size changes.

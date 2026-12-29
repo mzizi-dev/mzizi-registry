@@ -18241,7 +18241,7 @@
           "mineral-terracotta": "#a0522d",
           "mineral-terracotta-container": "#f5e6d3",
           "mineral-terracotta-on-container": "#5d2906",
-          "muted": "#faf9f5",
+          "muted": "var(--surface)",
           "muted-foreground": "#494840",
           "neutral": "#55514b",
           "offline": "#674c32",

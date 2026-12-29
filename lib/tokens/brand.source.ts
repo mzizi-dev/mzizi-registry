@@ -301,7 +301,8 @@ export const backgroundColors: BrandColorToken[] = [
     usage: "Deepest fill — inset sections, metadata rows, maximum text contrast",
     colorType: "background",
     darkValue: "#050504",
-    lightValue: "#FAF9F5",
+    // The surface step, so a chosen tab or a chip shows on a white card (#943); #FAF9F5 was 1.05:1 there.
+    lightValue: "#EEEEEC",
     hcDarkValue: null,
     hcLightValue: null,
   },

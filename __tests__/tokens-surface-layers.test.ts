@@ -35,6 +35,8 @@ const PAIRS: [string, string][] = [
   ["secondary", "card"],
   ["sidebar-accent", "sidebar"],
   ["status-neutral-container", "card"],
+  ["muted", "card"],
+  ["muted", "sidebar"],
   ["input", "card"],
   ["border", "card"],
 ]
@@ -59,7 +61,7 @@ describe("neighbouring layers can be told apart", () => {
   }
 
   it.each(["light", "dark"] as const)("%s: text holds its floor on every layer it stands on", (mode) => {
-    for (const on of mode === "dark" ? ["background", "card", "overlay", "popover"] : ["background", "card", "popover"]) {
+    for (const on of mode === "dark" ? ["background", "card", "overlay", "popover", "muted"] : ["background", "card", "popover", "muted"]) {
       for (const text of ["text-primary", "text-secondary"]) {
         expect(Math.abs(apca(paint(text, mode), paint(on, mode))), `${text} on ${on}`).toBeGreaterThanOrEqual(BODY)
         expect(wcag(paint(text, mode), paint(on, mode)), `${text} on ${on}`).toBeGreaterThanOrEqual(WCAG_BODY)

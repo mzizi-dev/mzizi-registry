@@ -102,7 +102,7 @@ export const MziziRoles = {
     raised: "#D6D5D1",
     scrim: "rgba(0, 0, 0, 0.4)",
     wash: "#E3E5E4",
-    muted: "#FAF9F5",
+    muted: "#EEEEEC",
     surfaceQr: "#FFFFFF",
     onSurfaceQr: "#0E0D0C",
     textPrimary: "#373635",

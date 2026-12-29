@@ -1084,7 +1084,7 @@ impl Roles {
                 raised: "#D6D5D1",
                 scrim: "rgba(0, 0, 0, 0.4)",
                 wash: "#E3E5E4",
-                muted: "#FAF9F5",
+                muted: "#EEEEEC",
                 surface_qr: "#FFFFFF",
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#373635",
