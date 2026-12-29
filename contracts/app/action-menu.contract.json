@@ -1,0 +1,166 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/action-menu",
+  "title": "ActionMenu",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "A button that opens a short list of things to do: under the button on a desktop, a sheet at the bottom of the screen on a phone.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-action-menu",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ActionMenu.astro",
+      "since": "2.3.0"
+    },
+    "tsx": {
+      "registry": "mzizi-action-menu",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the button and the list, such as \"Options for Buy seed\"."
+    },
+    {
+      "name": "items",
+      "type": "ActionMenuItem[]",
+      "required": true,
+      "description": "Each has a `label`, and `href` for a link or `value` for a button (on `data-action`). `note`, `icon`, `current`, `disabled` and `tone` are optional."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "default": "more",
+      "description": "The picture on the button."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Drawn on the button beside the picture."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Choosing a button closes it. A disabled link is drawn as a disabled button, so it cannot be followed.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
+    "Two menus with one `id` open one list: make the `id` from the record's own id, never its title."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "m1",
+        "label": "Options for Buy seed",
+        "items": [
+          {
+            "label": "Edit",
+            "href": "/edit",
+            "icon": "pencil"
+          },
+          {
+            "label": "Pin",
+            "value": "pin",
+            "current": true
+          },
+          {
+            "label": "Share",
+            "href": "/share",
+            "disabled": true,
+            "note": "Only the owner can share"
+          },
+          {
+            "label": "Delete",
+            "value": "delete",
+            "tone": "danger"
+          },
+          {
+            "label": "Trick",
+            "href": "javascript:alert(1)"
+          }
+        ]
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["button", "group", "link"],
+    "keyboard": [
+      "Tab reaches the button, then each item.",
+      "Escape closes it."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The button and the list carry the same name. A choice that is on says so with aria-pressed or aria-current."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--destructive",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "A sheet below 48rem, or where the browser cannot tie it to its button."
+  ],
+  "contract": "contract\n  slot is \"mzizi-action-menu\"\n  uses action-menu-list\n  when default shows a \"Edit\"\nend",
+  "checks": [
+    {
+      "say": "The button opens the list and is named.",
+      "select": "button[popovertarget=\"m1\"][aria-label=\"Options for Buy seed\"]:not([popovertargetaction])",
+      "count": 1
+    },
+    {
+      "say": "The list closes on a press outside.",
+      "select": "[id=\"m1\"][popover=\"auto\"]",
+      "count": 1
+    },
+    {
+      "say": "A button says what it does and closes the list.",
+      "select": "button[data-action=\"delete\"][popovertargetaction=\"hide\"][data-tone=\"danger\"]",
+      "count": 1
+    },
+    {
+      "say": "A choice that is on says so.",
+      "select": "button[data-action=\"pin\"][aria-pressed=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "What cannot be done cannot be followed.",
+      "select": "a[href=\"/share\"]",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is not a link.",
+      "select": "a",
+      "count": 1
+    }
+  ]
+}

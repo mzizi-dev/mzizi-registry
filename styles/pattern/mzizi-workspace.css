@@ -1,0 +1,390 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-workspace.css: the Mzizi look of a page of work: its search box, its
+ * tasks as rows or cards, the columns of a board, a panel beside it and a menu.
+ *
+ * It targets the attributes that mzizi-search-field, mzizi-task-item,
+ * mzizi-task-column, mzizi-side-panel and mzizi-action-menu emit, and reads values only from tokens.css. Load it once
+ * in the app's global stylesheet. Those components carry no class of their own,
+ * so without this sheet they are plain. A row stands well inside a
+ * mzizi-settings-group with `rows`, which draws the line between rows.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive --foreground --fs-body
+ *   --fs-small --muted --muted-foreground --primary --radius-unit --ring
+ *   --space-control-gap --status-success-text --status-warning-text
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The search box ───────────────────────────────────────────────────────── */
+
+[data-slot="search-field"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--muted-foreground);
+  cursor: text;
+  & svg { display: block; flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="search-field-label"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-slot="search-field-input"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the box around it carries the inset */
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+}
+
+/* ── A task ───────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-task-item"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.75rem;
+  min-width: 0;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &[data-look="card"] {
+    align-items: flex-start;
+    padding: 0.875rem;
+    border-radius: calc(var(--radius-unit) * 2);
+    background-color: var(--card);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+}
+[data-slot="task-mark"] {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  [data-state="running"] > & { color: var(--primary); }
+  [data-state="done"] > & { color: var(--status-success-text); }
+  [data-state="failed"] > & { color: var(--destructive); }
+  [data-state="needs-input"] > &,
+  [data-state="review"] > & { color: var(--status-warning-text); }
+  [data-look="card"] > & { margin-block-start: 0.1875rem; } /* mzizi-spacing-exempt: stands on the title's first line */
+}
+/* 45px to press, and the drawn box stands where the picture would. */
+[data-slot="task-tick"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0 -0.75rem;
+  cursor: pointer;
+  & > input {
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  [data-look="card"] > & { margin-block-start: -0.5625rem; }
+}
+[data-slot="task-text"] {
+  display: flex;
+  flex: 1 1 min(9rem, 50%);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1875rem; /* mzizi-spacing-exempt: a title and its own line of facts, one press target */
+  min-width: 0;
+  min-height: 2.8125rem;
+  color: inherit;
+  text-decoration-line: none;
+  overflow-wrap: anywhere;
+  [data-look="card"] > & { justify-content: flex-start; }
+}
+a[data-slot="task-text"] {
+  border-radius: var(--radius-unit);
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (hover: hover) {
+    &:hover > [data-slot="task-title"] { text-decoration-line: underline; text-underline-offset: 0.1875rem; }
+  }
+}
+[data-slot="task-title"] {
+  font-weight: 500;
+  [data-state="done"] > [data-slot="task-text"] > & { color: var(--muted-foreground); text-decoration-line: line-through; }
+}
+[data-slot="task-about"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > span + span::before { content: "· "; content: "· " / ""; }
+}
+[data-slot="task-state"] {
+  :is([data-state="needs-input"], [data-state="review"], [data-state="failed"]) > [data-slot="task-text"] & { color: var(--foreground); font-weight: 600; }
+}
+[data-slot="task-control"] {
+  display: flex;
+  flex-wrap: wrap;
+  order: 1;
+  align-items: center;
+  gap: var(--space-control-gap);
+  min-width: 0;
+}
+[data-slot="task-progress"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > progress { flex-shrink: 1; width: 5.25rem; min-width: 0; height: 0.4375rem; accent-color: var(--primary); }
+  [data-look="card"] > & {
+    order: 2;
+    flex-basis: 100%;
+    & > progress { flex: 1; width: auto; min-width: 0; }
+  }
+}
+[data-slot="task-preview"],
+[data-slot="task-review"] {
+  order: 2;
+  flex-basis: 100%;
+  min-width: 0;
+}
+[data-slot="task-review"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-gap);
+}
+
+/* ── A board ──────────────────────────────────────────────────────────────── */
+
+/* The element an app puts round the columns: beside each other where there is room, under each other on a phone. */
+[data-slot="task-columns"]:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 1.3125rem 0.875rem;
+}
+[data-slot="mzizi-task-column"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  min-width: 0;
+  color: var(--foreground);
+  &[hidden] { display: none; }
+}
+[data-slot="task-column-title"] {
+  margin: 0;
+  padding-inline: 0.875rem;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-slot="task-column-count"] { font-weight: 400; font-variant-numeric: tabular-nums; }
+[data-slot="task-column-list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the cards carry the inset */
+  list-style: none;
+}
+[data-slot="task-column-empty"] {
+  margin: 0;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* ── A panel beside the page ──────────────────────────────────────────────── */
+
+/* A phone: a sheet over the lower part of the page. */
+[data-slot="mzizi-side-panel"] {
+  position: fixed;
+  inset: auto 0 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: its head and body carry the inset */
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 3) calc(var(--radius-unit) * 3) 0 0;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &:popover-open { display: flex; }
+  &::backdrop { background-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+}
+[data-slot="side-panel-head"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  padding: 0.4375rem 0.4375rem 0.4375rem 1.0625rem; /* mzizi-spacing-exempt: the close button carries its own inset */
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="side-panel-title"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-slot="side-panel-close"],
+[data-slot="action-menu-button"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  min-width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  & > svg { display: block; flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (hover: hover) { &:hover { background-color: var(--muted); } }
+}
+[data-slot="side-panel-body"] {
+  flex: 1;
+  min-height: 0;
+  padding: 1.0625rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+[data-slot="side-panel-foot"] {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-control-gap);
+  padding: 0.875rem 1.0625rem;
+  border-top: 1px solid var(--border);
+}
+[data-slot="mzizi-side-panel"] > :last-child { padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px)); }
+/* A desktop: a column of its own, and the page makes room for it. */
+@media (min-width: 64rem) {
+  [data-slot="mzizi-side-panel"] {
+    inset: 0 0 0 auto;
+    width: min(26.25rem, 40vw);
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: inset 1px 0 0 var(--border);
+    &::backdrop { display: none; }
+  }
+  :root:has([data-slot="mzizi-side-panel"]:popover-open) [data-slot="app-main"] { margin-inline-end: min(26.25rem, 40vw); }
+}
+
+/* ── A short list of things to do ─────────────────────────────────────────── */
+
+[data-slot="mzizi-action-menu"] { display: inline-flex; }
+[data-slot="action-menu-list"] {
+  position: fixed;
+  inset: auto 0 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0.4375rem 0.4375rem calc(0.4375rem + env(safe-area-inset-bottom, 0px)); /* mzizi-spacing-exempt: each item carries its own inset */
+  overflow-y: auto;
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 3) calc(var(--radius-unit) * 3) 0 0;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  &:popover-open { display: flex; }
+  &::backdrop { background-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+}
+[data-slot="action-menu-item"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0.4375rem 0.875rem;
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: start;
+  text-decoration-line: none;
+  cursor: pointer;
+  & > svg { display: block; flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; }
+  &[data-tone="danger"] { color: var(--destructive); }
+  &:disabled { color: var(--muted-foreground); cursor: default; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (hover: hover) { &:not(:disabled):hover { background-color: var(--muted); } }
+}
+[data-slot="action-menu-text"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="action-menu-note"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+/* Under its button, where the browser can tie the two together. Elsewhere it stays the sheet. */
+@supports (position-area: block-end) {
+  @media (min-width: 48rem) {
+    [data-slot="action-menu-list"] {
+      inset: auto;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      width: max-content;
+      min-width: 12rem;
+      max-width: 21rem;
+      max-height: 24rem;
+      margin-block: 0.3125rem; /* mzizi-spacing-exempt: a hair of room between a button and its own list */
+      padding-bottom: 0.4375rem; /* mzizi-spacing-exempt: each item carries its own inset */
+      border-radius: calc(var(--radius-unit) * 2);
+      box-shadow: inset 0 0 0 1px var(--border), 0 7px 21px color-mix(in oklab, var(--foreground) 14%, transparent);
+      &::backdrop { display: none; }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="mzizi-side-panel"]:popover-open,
+  [data-slot="action-menu-list"]:popover-open { animation: workspace-in 180ms ease-out; }
+}
+@keyframes workspace-in { from { opacity: 0; transform: translateY(12px); } }

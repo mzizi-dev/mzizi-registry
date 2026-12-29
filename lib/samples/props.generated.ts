@@ -6655,6 +6655,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-action-menu": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "items",
+      "type": "ActionMenuItem[]",
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onAction",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  ],
   "mzizi-action-sheet": [
     {
       "name": "open",
@@ -10897,6 +10929,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-search-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    }
+  ],
   "mzizi-search-view": [
     {
       "name": "query",
@@ -11096,6 +11135,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "copied",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-side-panel": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "foot",
+      "type": "ReactNode",
       "required": false
     }
   ],
@@ -11329,6 +11390,110 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onRetry",
       "type": "() => void",
+      "required": false
+    }
+  ],
+  "mzizi-task-column": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "level",
+      "type": "2 | 3",
+      "required": false
+    }
+  ],
+  "mzizi-task-item": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "state",
+      "type": "TaskState",
+      "required": true
+    },
+    {
+      "name": "stateLabel",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"row\" | \"card\"",
+      "required": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "project",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "when",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "assignee",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "progress",
+      "type": "TaskProgress | null",
+      "required": false
+    },
+    {
+      "name": "tick",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onTick",
+      "type": "(done: boolean) => void",
+      "required": false
+    },
+    {
+      "name": "task",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "preview",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "review",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "control",
+      "type": "ReactNode",
       "required": false
     }
   ],

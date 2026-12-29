@@ -1,0 +1,120 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/side-panel",
+  "title": "SidePanel",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "More about what is on the page: a column beside it on a desktop, a sheet over its lower part on a phone.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-side-panel",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/SidePanel.astro",
+      "since": "2.3.0"
+    },
+    "tsx": {
+      "registry": "mzizi-side-panel",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page: a button opens the panel with `popovertarget`."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What it shows."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Close",
+      "description": "Names the button that closes it, in the reader's language."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What it shows. It scrolls on its own."
+    },
+    {
+      "name": "foot",
+      "description": "Actions that stay in view."
+    }
+  ],
+  "behaviour": [
+    "From 64rem it is a column, and `app-main` makes room for it. Below that it is a sheet with a backdrop.",
+    "Its script closes it on Escape, and on a press outside on a phone, unless a menu or dialog is open over it.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
+    "It is in the browser's top layer: a dialog, a menu or a notice that must show over it is a `<dialog>` or a popover too."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "ctx",
+        "title": "Context"
+      },
+      "slots": {
+        "default": "<p id='x'>Files</p>",
+        "foot": "<button type='button' id='f'>Add</button>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["complementary"],
+    "keyboard": [
+      "Tab reaches the close button, then what it shows.",
+      "Escape closes it."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["Named by its heading."],
+    "wcag": ["1.4.10", "2.1.1", "2.4.3", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--muted",
+      "--radius-unit",
+      "--ring",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "It opens and closes with its buttons."
+  },
+  "responsive": ["A sheet below 64rem, a column from there."],
+  "contract": "contract\n  slot is \"mzizi-side-panel\"\n  uses side-panel-body\n  when default shows h2 \"Context\"\nend",
+  "checks": [
+    {
+      "say": "It is a popover named by its heading.",
+      "select": "aside[popover=\"manual\"][aria-labelledby=\"ctx-title\"]",
+      "count": 1
+    },
+    {
+      "say": "Its button closes it with no script.",
+      "select": "button[popovertarget=\"ctx\"][popovertargetaction=\"hide\"][aria-label=\"Close\"]",
+      "count": 1
+    },
+    {
+      "say": "Its actions stay in view.",
+      "select": "[data-slot=\"side-panel-foot\"] #f",
+      "count": 1
+    }
+  ]
+}

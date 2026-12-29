@@ -1,0 +1,136 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/task-column",
+  "title": "TaskColumn",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "One column of a board: its name, how many tasks are in it, and the tasks. Columns stand side by side where there is room and under each other on a phone.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-task-column",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/TaskColumn.astro",
+      "since": "2.3.0"
+    },
+    "tsx": {
+      "registry": "mzizi-task-column",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What the column holds."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page: it names the column."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "How many are in it."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "description": "Said when the column holds nothing. The slot is then not drawn."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3",
+      "required": false,
+      "default": 2,
+      "description": "The heading level."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The tasks: `<li>` elements, each holding a TaskItem."
+    }
+  ],
+  "behaviour": [
+    "Columns inside an element with `data-slot=\"task-columns\"` stand side by side where there is room and under each other on a phone.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Doing",
+        "id": "doing",
+        "count": 3
+      },
+      "slots": {
+        "default": "<li id='x'>One</li>"
+      }
+    },
+    "empty": {
+      "props": {
+        "title": "Done",
+        "id": "done",
+        "empty": "Nothing done yet",
+        "level": 3
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "list"],
+    "keyboard": ["Tab reaches each control in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The column is a region named by its heading."],
+    "wcag": ["1.3.1", "1.4.10", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["Under each other below two columns of 15rem."],
+  "contract": "contract\n  slot is \"mzizi-task-column\"\n  when default shows h2 \"Doing\"\n  uses task-column-title\nend",
+  "checks": [
+    {
+      "say": "The heading names the region.",
+      "select": "section[aria-labelledby=\"doing\"] h2[id=\"doing\"]",
+      "count": 1
+    },
+    {
+      "say": "The tasks are in its list.",
+      "select": "[data-slot=\"task-column-list\"] #x",
+      "count": 1
+    },
+    {
+      "say": "An empty column says so.",
+      "state": "empty",
+      "select": "[data-slot=\"task-column-empty\"]",
+      "count": 1,
+      "text": "Nothing done yet"
+    },
+    {
+      "say": "An empty column has no list.",
+      "state": "empty",
+      "select": "ul",
+      "absent": true
+    }
+  ]
+}

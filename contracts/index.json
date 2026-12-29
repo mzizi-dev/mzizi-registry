@@ -408,6 +408,51 @@
       "rs": null
     },
     {
+      "name": "app/search-field",
+      "title": "SearchField",
+      "version": "1.0.0",
+      "file": "app/search-field.contract.json",
+      "astro": "mzizi-search-field",
+      "tsx": "mzizi-search-field",
+      "rs": null
+    },
+    {
+      "name": "app/task-item",
+      "title": "TaskItem",
+      "version": "1.0.0",
+      "file": "app/task-item.contract.json",
+      "astro": "mzizi-task-item",
+      "tsx": "mzizi-task-item",
+      "rs": null
+    },
+    {
+      "name": "app/task-column",
+      "title": "TaskColumn",
+      "version": "1.0.0",
+      "file": "app/task-column.contract.json",
+      "astro": "mzizi-task-column",
+      "tsx": "mzizi-task-column",
+      "rs": null
+    },
+    {
+      "name": "app/side-panel",
+      "title": "SidePanel",
+      "version": "1.0.0",
+      "file": "app/side-panel.contract.json",
+      "astro": "mzizi-side-panel",
+      "tsx": "mzizi-side-panel",
+      "rs": null
+    },
+    {
+      "name": "app/action-menu",
+      "title": "ActionMenu",
+      "version": "1.0.0",
+      "file": "app/action-menu.contract.json",
+      "astro": "mzizi-action-menu",
+      "tsx": "mzizi-action-menu",
+      "rs": null
+    },
+    {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
       "version": "1.1.0",
