@@ -11,7 +11,7 @@
       "registry": "order-summary",
       "package": "@bundu/ui",
       "export": "@bundu/ui/OrderSummary.astro",
-      "since": "2.5.0"
+      "since": "2.7.0"
     },
     "tsx": {
       "registry": "order-summary",
