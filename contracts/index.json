@@ -948,6 +948,24 @@
       "rs": null
     },
     {
+      "name": "app/error-page",
+      "title": "ErrorPage",
+      "version": "1.0.0",
+      "file": "app/error-page.contract.json",
+      "astro": "mzizi-error-page",
+      "tsx": "mzizi-error-page",
+      "rs": null
+    },
+    {
+      "name": "app/connection-notice",
+      "title": "ConnectionNotice",
+      "version": "1.0.0",
+      "file": "app/connection-notice.contract.json",
+      "astro": "mzizi-connection-notice",
+      "tsx": "mzizi-connection-notice",
+      "rs": null
+    },
+    {
       "name": "ui/map-zoom",
       "title": "MapZoomControls",
       "version": "1.0.0",

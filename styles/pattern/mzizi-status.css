@@ -1,0 +1,174 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-status.css: the Mzizi look of the page that says why a page can't be
+ * shown, and of the line that says the device is offline.
+ *
+ * It targets the attributes that mzizi-error-page and mzizi-connection-notice
+ * emit, and reads values only from tokens.css. Load it once in the app's global
+ * stylesheet. Those components carry no class of their own, so without this
+ * sheet they are plain.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks; without a popover fill it uses the card's):
+ *   --border-control --card --font-family-serif --foreground --fs-body --fs-h1
+ *   --fs-small --muted --muted-foreground --popover --primary
+ *   --primary-foreground --ring --space-page-x --status-success-text
+ *   --status-warning-text
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The page ─────────────────────────────────────────────────────────────── */
+
+[data-slot="error-page"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  box-sizing: border-box;
+  min-height: 70dvh;
+  max-width: 35rem;
+  margin-inline: auto;
+  padding: 2.625rem var(--space-page-x);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[data-slot="error-page-picture"] {
+  display: grid;
+  place-items: center;
+  width: 4.375rem;
+  height: 4.375rem;
+  border-radius: 9999px;
+  background-color: var(--card);
+  color: var(--muted-foreground);
+  & > svg { display: block; width: 1.75rem; height: 1.75rem; }
+}
+[data-slot="error-page-title"] {
+  margin: 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.15; /* mzizi-spacing-exempt: a heading, not body text */
+  text-wrap: balance;
+}
+[data-slot="error-page-message"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+[data-slot="error-page-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+  margin: 0.4375rem 0 0;
+}
+[data-slot="error-page-action"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  padding: 0.4375rem 1.3125rem; /* mzizi-spacing-exempt: the height is the button's own */
+  border-radius: 9999px;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  &:hover { background-color: var(--muted); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &[data-main] {
+    background-color: var(--primary);
+    box-shadow: none;
+    color: var(--primary-foreground);
+    &:hover { background-color: color-mix(in oklab, var(--primary) 88%, var(--foreground)); }
+  }
+}
+[data-slot="error-page-code"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+}
+
+/* ── The connection ───────────────────────────────────────────────────────── */
+
+/* It takes no room and no press of its own, so what is under it still works. */
+[data-slot="connection-notice"] {
+  position: fixed;
+  right: var(--space-page-x);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.3125rem);
+  left: calc(var(--space-page-x) + var(--strip-room, 0px));
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+[data-slot="connection-notice-line"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  box-sizing: border-box;
+  max-width: 35rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: the close button carries its own height */
+  border-radius: 1.3125rem;
+  background-color: var(--popover, var(--card));
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  pointer-events: auto;
+  &[hidden] { display: none; }
+}
+[data-slot="connection-notice-picture"] {
+  flex-shrink: 0;
+  color: var(--status-warning-text);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  &[data-online] { color: var(--status-success-text); }
+  &[hidden] { display: none; }
+}
+[data-slot="connection-notice-text"] { min-width: 0; overflow-wrap: anywhere; }
+[data-slot="connection-notice-close"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  margin-block: -0.4375rem; /* mzizi-spacing-exempt: a 45px press inside a 45px line */
+  margin-inline-end: -0.875rem; /* mzizi-spacing-exempt: as above, to the line's end */
+  padding: 0; /* mzizi-spacing-exempt: a round button around one picture */
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  & > svg { display: block; width: 1.0625rem; height: 1.0625rem; }
+  &:hover { background-color: var(--muted); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  &[hidden] { display: none; }
+}
+/* Above the phone menu, at the widths that show one. */
+:root:has([data-slot="mzizi-bottom-nav"][data-look="shell"]:not([data-hide-from])) [data-slot="connection-notice"] {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5625rem);
+}
+@media (width < 48rem) {
+  :root:has([data-slot="mzizi-bottom-nav"][data-look="shell"]) [data-slot="connection-notice"] {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5625rem);
+  }
+}
+@media (width < 64rem) {
+  :root:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="lg"]) [data-slot="connection-notice"] {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5625rem);
+  }
+}
+@media (pointer: fine) and (hover: hover) and (width >= 64rem) {
+  [data-slot="error-page-action"] { min-height: 2.25rem; padding-block: 0; } /* mzizi-spacing-exempt: the height is the button's own */
+}
+@media print {
+  [data-slot="connection-notice"] { display: none; }
+}

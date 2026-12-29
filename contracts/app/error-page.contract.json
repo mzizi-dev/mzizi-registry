@@ -1,0 +1,210 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/error-page",
+  "title": "ErrorPage",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "pattern",
+  "summary": "The page a person sees when the one they asked for can't be shown: what happened, what to do next, and one or two ways on.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-error-page",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ErrorPage.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "mzizi-error-page",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["error-page", "mzizi-error-screen", "app-state-message"]
+  },
+  "props": [
+    {
+      "name": "code",
+      "type": "403 | 404 | 500 | 503 | \"offline\"",
+      "required": false,
+      "default": 404,
+      "values": [403, 404, 500, 503, "offline"],
+      "description": "What went wrong. It picks the picture and the words."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "The heading, in place of the code's own."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "What to do next, in place of the code's own words."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false,
+      "default": "/",
+      "description": "Where the start page is."
+    },
+    {
+      "name": "homeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Go to the start page",
+      "description": "The words of that link."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "The address to try again: the page's own. With it, trying again is the main button."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "required": false,
+      "default": "Try again",
+      "description": "The words of that link."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "More ways on: a search box, or links to the places people look for most."
+    }
+  ],
+  "behaviour": [
+    "Each code has its own words, and an app in another language passes its own.",
+    "It never says that someone has been told of the fault, because it can't know that.",
+    "Send it with the status it names, and a 503 with `Retry-After`. A page that is briefly away is not a page that is gone.",
+    "It needs no script, so an app can save it on the device and show it with no connection.",
+    "It carries no class: `styles/pattern/mzizi-status.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {}
+    },
+    "fault": {
+      "description": "A fault on the server, with the address to try again.",
+      "props": {
+        "code": 500,
+        "retryHref": "/reports"
+      }
+    },
+    "away": {
+      "props": {
+        "code": 503,
+        "retryHref": "/reports"
+      }
+    },
+    "forbidden": {
+      "props": {
+        "code": 403
+      }
+    },
+    "offline": {
+      "props": {
+        "code": "offline",
+        "retryHref": "/reports"
+      }
+    },
+    "words": {
+      "description": "The app's own words, and more ways on.",
+      "props": {
+        "title": "This event has moved",
+        "message": "Look for it by name, or see what is on this week.",
+        "homeHref": "/events",
+        "homeLabel": "See all events"
+      },
+      "slots": {
+        "default": "<p><a href=\"/events/this-week\">On this week</a></p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["heading", "link"],
+    "keyboard": ["Tab reaches each link."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The title is the page's h1. The picture is hidden from screen readers, because the title says it."
+    ],
+    "wcag": ["1.3.1", "2.4.6", "2.5.8", "3.1.5"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "The main button is the brand's `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: the component is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "One column, 35rem at most. The buttons wrap on a narrow phone."
+  ],
+  "contract": "contract\n  slot is \"error-page\"\n  when default shows h1 \"We can't find that page\"\n  when fault shows a \"Try again\"\nend",
+  "checks": [
+    {
+      "say": "It says what happened.",
+      "select": "h1[data-slot=\"error-page-title\"]",
+      "count": 1,
+      "text": "We can't find that page"
+    },
+    {
+      "say": "The start page is the main way on.",
+      "select": "a[data-slot=\"error-page-action\"][data-main=\"true\"][href=\"/\"]",
+      "count": 1,
+      "text": "Go to the start page"
+    },
+    {
+      "say": "The number is there for whoever reports it.",
+      "select": "[data-slot=\"error-page-code\"]",
+      "count": 1,
+      "text": "Error 404"
+    },
+    {
+      "say": "One title in every state.",
+      "state": "*",
+      "select": "h1",
+      "count": 1
+    },
+    {
+      "say": "Trying again is the main way on after a fault.",
+      "state": "fault",
+      "select": "a[data-main=\"true\"][href=\"/reports\"]",
+      "count": 1,
+      "text": "Try again"
+    },
+    {
+      "say": "Being offline has no number.",
+      "state": "offline",
+      "select": "[data-slot=\"error-page-code\"]",
+      "absent": true
+    },
+    {
+      "say": "The app's own words win.",
+      "state": "words",
+      "select": "h1",
+      "count": 1,
+      "text": "This event has moved"
+    },
+    {
+      "say": "More ways on stand in the page.",
+      "state": "words",
+      "select": "[data-slot=\"error-page\"] a[href=\"/events/this-week\"]",
+      "count": 1
+    }
+  ]
+}

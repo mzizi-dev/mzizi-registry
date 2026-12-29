@@ -14,6 +14,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Refs #959. `mzizi-roots::components::chat_message` renders the existing chat message contract without Dioxus, with explicit receipts, escaped text, and host-provided attachments and actions. The same Mzizi styling hooks serve human and AI conversations. Unknown receipts stay absent, and the app owns permissions and delivery state.
 
+### Added — `mzizi-error-page` and `mzizi-connection-notice`: what an app shows when something fails (2026-12-29, #953)
+
+Refs #472. No resilience component had an Astro build, so a site on Astro wrote its own. Both are in Astro and React with one contract each (`app/error-page` and `app/connection-notice` 1.0.0), carry no class, and are drawn by the new `styles/pattern/mzizi-status.css`.
+
+- **`mzizi-error-page`:** 403, 404, 500, 503 and offline, each in plain words that say what to do next, with a link to try again and one to the start page. It needs no script, so an app can save it on the device. It never claims that someone has been told of the fault.
+- **`mzizi-connection-notice`:** a line at the foot of the screen, above the phone menu. It says when the connection drops and when it is back, or what the app itself knows: this is a saved copy, or changes wait to be sent. It covers no control, and a person can close it.
+- **`mzizi-status-words`:** the words of both, in one place.
+
+The older `error-page` and `offline-banner` do not change.
+
 ### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 
 Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.

@@ -254,6 +254,11 @@ describe.each([
     ],
   ],
   [
+    "mzizi-status.css",
+    "n5-resilience/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx",
+    ["error-page-action", "connection-notice-close"],
+  ],
+  [
     "mzizi-page.css",
     "n6-pages/app-page-header.tsx n6-pages/app-empty-state.tsx n6-pages/app-state-message.tsx",
     ["docs-pill"],
@@ -302,7 +307,8 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        .filter((v) => !TOKENS.has(v)),
+        // Set by the mineral strip where a page has one, not by the app.
+        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -589,13 +595,17 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
       const css = read(`${name}.css`);
       const used = [
         ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1])),
-      ].sort();
+      ]
+        // Set by the mineral strip where a page has one, not by the app.
+        .filter((v) => v !== "--strip-room")
+        .sort();
       const list = css.slice(
         css.indexOf("Tokens an app must define"),
         css.indexOf("*/"),
