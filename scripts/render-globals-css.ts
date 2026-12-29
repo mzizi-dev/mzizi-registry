@@ -787,6 +787,9 @@ export function onContainerMeasure(m: Mineral) {
  *
  * They clear it on a menu's fill too (#943): `--raised` in dark, where the values that stopped at
  * `--surface` measured Lc 71.3 and 56.8. In light a menu is `--surface`, so nothing moves.
+ *
+ * Secondary also clears it on `--container` in light, the tinted band (`--secondary`) a section and its
+ * lead stand on: 7:1 on the page left it at 6.4:1 there, and mzizi.dev carried an override for it.
  */
 export function textRamp() {
   const surface = (mode: "light" | "dark") =>
@@ -810,10 +813,23 @@ export function textRamp() {
         (b) => Math.abs(apca(c, b)) >= bar && (!ratio || wcag(c, b) >= ratio),
       ),
     );
-  const build = (bg: string, toward: string, surf: string, menu: string) => {
+  const container = LADDER.find(([n]) => n === "container")![1];
+  const build = (
+    bg: string,
+    toward: string,
+    surf: string,
+    menu: string,
+    band: string[] = [],
+  ) => {
     const t = {
       primary: ramp(bg, toward, 90, [], ratioOf("text-primary")),
-      secondary: ramp(bg, toward, BODY, [surf, menu], ratioOf("text-secondary")),
+      secondary: ramp(
+        bg,
+        toward,
+        BODY,
+        [surf, menu, ...band],
+        ratioOf("text-secondary"),
+      ),
       tertiary: ramp(bg, toward, NON_BODY, [surf, menu], ratioOf("text-tertiary")),
     };
     return {
@@ -831,7 +847,9 @@ export function textRamp() {
     };
   };
   return {
-    light: build(BASE_LIGHT, BASE_DARK, surface("light"), surface("light")),
+    light: build(BASE_LIGHT, BASE_DARK, surface("light"), surface("light"), [
+      container,
+    ]),
     dark: build(BASE_DARK, BASE_LIGHT, surface("dark"), MENU_DARK),
   };
 }

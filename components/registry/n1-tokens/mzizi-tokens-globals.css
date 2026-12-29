@@ -680,7 +680,7 @@
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #373635; /* APCA Lc 90.4 on --base, 87.4 on --surface */
-  --text-secondary: #504f4e; /* APCA Lc 81.1 on --base, 78.1 on --surface */
+  --text-secondary: #494847; /* APCA Lc 83.8 on --base, 80.9 on --surface */
   --text-tertiary: #6b6a69; /* APCA Lc 69.7 on --base, 66.8 on --surface; WCAG 4.86:1 and 4.65:1 */
   --hero-text: #ffffff; /* Text over photography — pair with --hero-text-shadow, never bare */
   --hero-text-shadow:

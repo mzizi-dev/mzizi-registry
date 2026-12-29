@@ -27,6 +27,22 @@ Refs #569. Thirty-four older React parts fell back to US dollars, a platform tok
 
 Refs #569. `mzizi-ticket-card` and the token values in `wallet-page` wrote `$` whatever the currency was. They now format in the currency they are given. `mzizi-ticket-card` also takes `locale`.
 
+### Changed — quieter text holds 7:1 on a tinted band in light (2026-12-29, #949)
+
+Refs mzizi-dev/mzizi-site#109.
+
+`--text-secondary`, and `--muted-foreground` with it, is `#494847` in light (was `#504F4E`). It held the floor on the page and on a card, and measured 6.4:1 on `--secondary`, the band a section heading and its lead stand on. Dark does not change. An app that darkens the lead itself can take its own rule out.
+
+### Added — each colour family carries its text pair in the palette (2026-12-29, #949)
+
+Refs mzizi-dev/mzizi-api#80.
+
+`textLight` and `textDark` are fields of every family in `lib/tokens/palette.generated.ts`, written by `pnpm tokens:sync` from the function that writes `--{mineral,heritage,exp}-<name>-text`, and a test holds the two equal. The API served the pair by calling a build script and reading the stylesheet with a pattern.
+
+### Fixed — the README and AGENTS say what is on disk (2026-12-29, #949)
+
+Closes #583. They say why `registry.json` lists one file for each item while the Astro, Rust and Mzizi builds sit beside it, which `.rs` files have no React build, and how the `.mz` files here arrive and are checked. The README links the latest release where it named an old version.
+
 ## [4.85.0] - 2026-12-29
 
 Releases the changes merged since 4.84.0 as the next minor (nyuchi/.github#80), with the Rust crates 0.28.0. In dark, each layer has its own step, so cards, buttons and menus stand apart. On a phone the page's edge is 21px clear on both sides, and the coloured strip takes its own room beside it.
