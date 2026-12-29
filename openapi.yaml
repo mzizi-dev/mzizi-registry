@@ -781,6 +781,30 @@ paths:
         "500":
           $ref: "#/components/responses/InternalError"
 
+  /engineering-constraints:
+    get:
+      summary: Engineering constraints
+      description: |
+        The seven engineering constraints, in order: what each one asks for, the
+        principles behind it, how it is met and how it is checked. Read from
+        `content/doctrine/genetic-code-engineering-constraints`.
+      operationId: getEngineeringConstraints
+      tags: [Ubuntu]
+      responses:
+        "200":
+          description: Engineering constraints
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CachePublic"
+            Access-Control-Allow-Origin:
+              $ref: "#/components/headers/CorsWildcard"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EngineeringConstraintsResponse"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
   /docs:
     get:
       summary: "GONE — long-form documentation moved into the repo as MDX"
@@ -2418,6 +2442,34 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/UbuntuPrinciple"
+
+    EngineeringConstraint:
+      type: object
+      required: [name, title, description, principles, expression, check, source, version, doctrineVersion, sortOrder]
+      properties:
+        name: {type: string, example: "bundu-floor"}
+        title: {type: string}
+        description: {type: string}
+        principles: {type: array, items: {type: string}, description: "The Ubuntu principles behind it"}
+        expression: {type: string, description: "How the constraint is met"}
+        check: {type: string, description: "How the constraint is checked"}
+        source: {type: string}
+        version: {type: integer, description: "The record's own version"}
+        doctrineVersion: {type: string, example: "4.2.0"}
+        sortOrder: {type: integer}
+
+    EngineeringConstraintsResponse:
+      type: object
+      required: ["@context", "@type", name, itemListElement]
+      properties:
+        "@context": {type: string}
+        "@type": {type: string, example: "ItemList"}
+        name: {type: string}
+        description: {type: string}
+        itemListElement:
+          type: array
+          items:
+            $ref: "#/components/schemas/EngineeringConstraint"
 
     # ── Content (docs + changelog) ────────────────────────────────
 

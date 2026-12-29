@@ -318,6 +318,25 @@ describe("DashboardLayout", () => {
     expect(target.className).toContain("6.5625rem");
     expect(box.textContent).not.toContain("v4.0.1");
   });
+
+  it("gives the app's own link to the header, the sidebar and the bottom menu", () => {
+    const { box } = render(
+      <DashboardLayout
+        appName="Events"
+        icons={icons}
+        navItems={[{ label: "Venues", href: "/venues" }]}
+        bottomNav={items}
+        linkAs={AppLink}
+        sidebarSections={[{ label: "Your day", items }]}
+      >
+        <p>Page</p>
+      </DashboardLayout>,
+    );
+    const links = [...box.querySelectorAll("a[href^='/']")];
+    expect(links.length).toBeGreaterThan(3);
+    for (const link of links)
+      expect(link.hasAttribute("data-app-link")).toBe(true);
+  });
 });
 
 describe("brand and sidebar", () => {

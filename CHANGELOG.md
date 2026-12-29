@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-dashboard-layout` passes on the app's own link component (2026-12-29, #PRNUM)
+
+Refs #903. It takes `linkAs` and gives it to the header, the sidebar and the phone menu, which take it since 4.83.0. An app that uses the whole layout can now change pages with no full load.
+
+### Added — the API description lists `GET /v1/engineering-constraints` (2026-12-29, #PRNUM)
+
+Refs mzizi-dev/mzizi-api#161. The API serves the seven engineering constraints; `openapi.yaml` describes the answer.
+
 ## [4.83.0] - 2026-12-29
 
 Releases the changes merged since 4.82.0 as the next minor (nyuchi/.github#80). The React shell takes an app's own link component, and five older faults are fixed. The Mzizi Roots crates move to 0.27.0.
