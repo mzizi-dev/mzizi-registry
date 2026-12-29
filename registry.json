@@ -15854,7 +15854,8 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-identity"
+        "https://api.mzizi.dev/v1/ui/mzizi-identity",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
       ],
       "title": "Mzizi Profile Card",
       "type": "registry:ui"
@@ -16039,7 +16040,8 @@
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/mzizi-identity",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-card"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-card",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
       ],
       "title": "Mzizi Profile Parts",
       "type": "registry:ui"
@@ -16130,8 +16132,41 @@
         ]
       },
       "name": "mzizi-profile-tabs",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
+      ],
       "title": "Mzizi Profile Tabs",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity"],
+      "dependencies": [],
+      "description": "Every word the profile and settings pages say by themselves, in one list, so that they can be in the reader's language.",
+      "docs": "Use it for: Profile and settings pages in another language.\nIncludes: English is used for any word left out, Whole sentences, so word order can differ, Words given further in win over those further out.\nAccessibility: Names and spoken lines are translated with the rest.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-profile-words",
+      "files": [
+        {
+          "path": "components/registry/n13-identity/mzizi-profile-words.tsx",
+          "target": "components/ui/mzizi-profile-words.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": ["Names and spoken lines are translated with the rest"],
+        "collection": "identity",
+        "features": [
+          "English is used for any word left out",
+          "Whole sentences, so word order can differ",
+          "Words given further in win over those further out"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": ["Profile and settings pages in another language"]
+      },
+      "name": "mzizi-profile-words",
+      "registryDependencies": [],
+      "title": "Mzizi Profile Words",
       "type": "registry:ui"
     },
     {
@@ -19933,6 +19968,40 @@
       "registryDependencies": [],
       "title": "Progress",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Forty subjects a person can pick for a project, each with its own icon and a colour from the palette.",
+      "docs": "Use it for: Choosing an icon and a colour for a project, Showing interests by subject.\nIncludes: Forty icons, all different, The same ids as Mukoko's interests, Five palette colours.\nAccessibility: Each icon has a written name.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/project-icons",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/project-icons.ts",
+          "target": "lib/project-icons.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Each icon has a written name"],
+        "collection": "lib",
+        "features": [
+          "Forty icons, all different",
+          "The same ids as Mukoko's interests",
+          "Five palette colours"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Choosing an icon and a colour for a project",
+          "Showing interests by subject"
+        ]
+      },
+      "name": "project-icons",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Project Icons",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

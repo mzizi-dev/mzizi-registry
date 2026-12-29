@@ -454,18 +454,18 @@ export function MziziFooter({
                   <li key={`${link.href}|${link.label}`}>
                     {link.external ? (
                       <a
+                        {...link.attributes}
                         href={link.href}
                         target="_blank"
                         rel="noopener"
                         className={FOOTER_LINK}
-                        {...link.attributes}
                       >
                         {link.label}
                         <ExternalLink aria-hidden="true" className="size-[14px] shrink-0" />{" "}
                         <span className="sr-only">({labels.newTab})</span>
                       </a>
                     ) : (
-                      <AppLink href={link.href} className={FOOTER_LINK} {...link.attributes}>
+                      <AppLink {...link.attributes} href={link.href} className={FOOTER_LINK}>
                         {link.label}
                       </AppLink>
                     )}

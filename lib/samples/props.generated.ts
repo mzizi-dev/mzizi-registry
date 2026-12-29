@@ -10284,7 +10284,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "mzizi-profile-parts": [
     {
-      "name": "what",
+      "name": "loadingText",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "failedText",
       "type": "string",
       "required": true
     },
@@ -10335,6 +10340,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "columns",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-profile-words": [
+    {
+      "name": "words",
+      "type": "Partial<ProfileWords>",
       "required": false
     }
   ],

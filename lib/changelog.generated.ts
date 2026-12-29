@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.74.0",
+    title: "v4.74.0 — Profile pages in any language, and icons for projects",
+    description:
+      "Releases the changes merged since v4.73.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.24.0. Added: mzizi-profile-words, every word of the profile and settings parts, replaceable through ProfileWordsProvider; project-icons, 40 subjects with an icon and a palette colour; thirteen icons (laugh, gamepad, bitcoin, football, dumbbell, drum, shirt, paw-print, plane, route, car, scroll-text, baby) in Astro, React and Rust. Fixed: mzizi-tokens-globals carries the open, checked and active variants and the default border colour; SidebarProvider includes TooltipProvider. Security: the trust gate no longer logs a person's score; footer link attributes cannot replace href, target or rel. CHANGELOG.md section [4.74.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 74,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.73.0",
     title: "v4.73.0 — Fields you can see, and parts that install whole",
     description:

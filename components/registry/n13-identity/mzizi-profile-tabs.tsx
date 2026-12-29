@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useProfileWords } from "@/components/ui/mzizi-profile-words"
 import { ChevronLeft } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -51,13 +52,14 @@ export function MziziProfileTabs({
   tabs,
   activeTab,
   onTabChange,
-  label = "Profile",
+  label,
   section,
   columns = false,
   className,
   children,
   ...props
 }: MziziProfileTabsProps) {
+  const words = useProfileWords()
   const base = React.useId()
   // An address can name a tab that is not there: the first one then takes the keyboard's place in the bar.
   const reachable = tabs.some((tab) => tab.id === activeTab) ? activeTab : tabs[0]?.id
@@ -116,7 +118,7 @@ export function MziziProfileTabs({
       <div
         ref={list}
         role="tablist"
-        aria-label={label}
+        aria-label={label ?? words.profile}
         data-slot="profile-tab-list"
         onKeyDown={onKeyDown}
       >
@@ -153,7 +155,7 @@ export function MziziProfileTabs({
           <div data-slot="profile-section">
             <button type="button" data-slot="profile-section-back" onClick={section.onBack}>
               <ChevronLeft aria-hidden="true" />
-              {section.backLabel ?? tabs.find((tab) => tab.id === activeTab)?.label ?? "Back"}
+              {section.backLabel ?? tabs.find((tab) => tab.id === activeTab)?.label ?? words.back}
             </button>
             <h2 ref={heading} tabIndex={-1}>
               {section.title}

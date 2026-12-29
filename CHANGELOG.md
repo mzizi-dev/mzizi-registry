@@ -10,6 +10,30 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.74.0] - 2026-12-29
+
+Releases the changes merged since 4.73.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.24.0. The profile and settings pages can be in any language, a project can have an icon and a colour of its own, and an app that installs from the registry sees which switch is on and which tab is open.
+
+### Added — profile and settings pages in any language (2026-12-29, bundu-sdk#205)
+
+`mzizi-profile-card`, `mzizi-profile-parts` and `mzizi-profile-tabs` had their own words written into them, in English. Every one of those words is now in `mzizi-profile-words`. Put `ProfileWordsProvider` round the page and pass the words in the reader's language. A word you leave out stays in English, so nothing changes for an app that passes none.
+
+### Added — forty subjects for a project, and thirteen icons (2026-12-29)
+
+`project-icons` lists 40 subjects a person can pick for a project, each with an icon of its own and one of five palette colours. The ids are Mukoko's interest categories, so farming looks the same as a project and as an interest. The set gains `laugh`, `gamepad`, `bitcoin`, `football`, `dumbbell`, `drum`, `shirt`, `paw-print`, `plane`, `route`, `car`, `scroll-text` and `baby`, drawn by Mzizi for Astro, React and Rust.
+
+### Fixed — on, off, open and closed show in apps that install from the registry (2026-12-29, bundu-sdk#206)
+
+The stylesheet that apps copy, `mzizi-tokens-globals`, left out the rules behind `data-open:`, `data-checked:` and `data-active:`. A switch, a tab or a menu then looked the same in both states, though it was right on this site. The rules are now in it, and so is the default border colour: a border with no colour class was drawn in the text colour. An app that added either by hand can remove its own copy.
+
+### Fixed — the sidebar brings what its tooltips need (2026-12-29, bundu-sdk#206)
+
+`SidebarProvider` now puts `TooltipProvider` round its content. An app that used the sidebar without one crashed on the first closed-sidebar name.
+
+### Security — two notes from a review of the shared parts (2026-12-29)
+
+`mzizi-trust-gate` no longer writes a person's trust score to the browser console. The footer's extra link attributes can no longer replace a link's address, `target` or `rel`.
+
 ## [4.73.0] - 2026-12-29
 
 Releases the changes merged since 4.72.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.23.0. Fields have an edge you can see, a progress bar fills by its own maximum, a Markdown table has a size limit, and every item installs all the files it imports.
