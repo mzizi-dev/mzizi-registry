@@ -36,6 +36,10 @@ Refs mzizi-dev/bundu-sdk#40.
 - `mzizi-copy-button`, contract `app/copy-button` 1.0.0, in Astro and React: copies the text of an element that the page shows, says so in words, and selects the text where the browser refuses. It stays hidden until its script runs.
 - `app-form-field` 1.3.0: `as="checkbox-group"` with `options` and `values`. A choice in a checkbox or radio group can carry a `hint`, and `columns` sets a group in two or three columns.
 
+### Added — the API description lists `GET /v1/brand/marks/{file}` (2026-12-29, #945)
+
+Refs #903. An email or a store page needs the address of a picture. The API serves each brand's mark as a PNG file, such as `mukoko-light.png`, once it moves to this release.
+
 ### Changed — the count of a view in `app-tab-nav` is read with its name (2026-12-29, #945)
 
 `app-tab-nav` 1.1.0. "Invited, 3" in place of "Invited3" in some screen readers.
