@@ -76,7 +76,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 57, discover: 16, site: 9, ui: 23 } as const
+const FAMILIES = { app: 57, discover: 16, site: 9, ui: 26 } as const
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>

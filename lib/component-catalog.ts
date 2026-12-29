@@ -9,7 +9,7 @@ export const purposes = {
   pricing: ["money", "app-money", "currency-input", "exchange-rate", "app-plan-summary", "mzizi-registration-card", "mzizi-rsvp-button", "mzizi-payment-summary"],
   navigation: ["app-nav", "app-side-nav", "app-tab-nav", "app-shell", "mzizi-bottom-nav", "mzizi-sidebar-nav", "mzizi-tv-nav", "discover-shell", "breadcrumb"],
   messaging: ["ai-chat", "chat-bubble", "chat-input", "chat-layout", "chat-list", "chat-page", "message-thread", "mzizi-message-bubble", "mzizi-conversation-row"],
-  weather: ["mzizi-forecast-card", "mzizi-gauge-card", "arc-gauge", "time-series-chart"],
+  weather: ["mzizi-forecast-card", "mzizi-gauge-card", "arc-gauge", "time-series-chart", "mzizi-timeline-scrubber", "mzizi-map-sheet"],
   forms: ["app-input", "app-label", "mzizi-icon-picker", "address-input", "currency-input", "input", "label", "checkbox", "checklist", "combobox", "date-picker", "switch"],
   charts: ["canvas-chart", "arc-gauge", "time-series-chart", "app-bar-chart", "mzizi-gauge-card"],
 }
