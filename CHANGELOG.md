@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #NNN)
+### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #939)
 
 - The chat, page, shell and workspace styles say why nine lines go under a spacing or leading floor on purpose, such as an icon-only button or a heading. No value changed, so nothing looks different (#938).
 
