@@ -1,15 +1,15 @@
-"use client";
-import * as React from "react";
-import { cn } from "@/lib/utils";
-import { useMziziHarness } from "@/lib/harness";
-import { LayoutDashboard } from "@/lib/icons";
+"use client"
+import * as React from "react"
+import { cn } from "@/lib/utils"
+import { useMziziHarness } from "@/lib/harness"
+import { LayoutDashboard } from "@/lib/icons"
 
 interface MziziEmptyScreenProps {
-  title?: string;
-  description?: string;
-  icon?: React.ReactNode;
-  action?: { label: string; onClick: () => void };
-  className?: string;
+  title?: string
+  description?: string
+  icon?: React.ReactNode
+  action?: { label: string; onClick: () => void }
+  className?: string
 }
 
 export function MziziEmptyScreen({
@@ -19,7 +19,7 @@ export function MziziEmptyScreen({
   action,
   className,
 }: MziziEmptyScreenProps) {
-  const { motion } = useMziziHarness("empty-screen");
+  const { motion } = useMziziHarness("empty-screen")
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -27,8 +27,8 @@ export function MziziEmptyScreen({
         : {
             animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
           },
-    [motion],
-  );
+    [motion]
+  )
 
   return (
     <div
@@ -36,20 +36,13 @@ export function MziziEmptyScreen({
       data-portal="https://mzizi.dev/components/mzizi-empty-screen"
       role="status"
       style={animStyle}
-      className={cn(
-        "flex flex-col items-center justify-center px-6 py-16 text-center",
-        className,
-      )}
+      className={cn("flex flex-col items-center justify-center px-6 py-16 text-center", className)}
     >
       <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-        {icon || (
-          <LayoutDashboard size={32} color="var(--color-muted-foreground)" />
-        )}
+        {icon || <LayoutDashboard size={32} color="var(--color-muted-foreground)" />}
       </div>
       <h2 className="mt-4 text-lg font-semibold text-foreground">{title}</h2>
-      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-        {description}
-      </p>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
       {action && (
         <button
           onClick={action.onClick}
@@ -59,7 +52,7 @@ export function MziziEmptyScreen({
         </button>
       )}
     </div>
-  );
+  )
 }
 
-export type { MziziEmptyScreenProps };
+export type { MziziEmptyScreenProps }

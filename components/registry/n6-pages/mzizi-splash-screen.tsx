@@ -1,12 +1,12 @@
-"use client";
-import * as React from "react";
-import { cn } from "@/lib/utils";
+"use client"
+import * as React from "react"
+import { cn } from "@/lib/utils"
 
 interface MziziSplashScreenProps {
-  progress?: number;
-  message?: string;
-  showLogo?: boolean;
-  className?: string;
+  progress?: number
+  message?: string
+  showLogo?: boolean
+  className?: string
 }
 
 export function MziziSplashScreen({
@@ -23,14 +23,12 @@ export function MziziSplashScreen({
       aria-label={message || "Loading Mukoko"}
       className={cn(
         "flex min-h-screen flex-col items-center justify-center gap-6 bg-background",
-        className,
+        className
       )}
     >
       {showLogo && (
         <div className="animate-pulse">
-          <p className="text-3xl font-bold tracking-tight text-foreground">
-            Mukoko
-          </p>
+          <p className="text-3xl font-bold tracking-tight text-foreground">Mukoko</p>
         </div>
       )}
       <div className="flex flex-col items-center gap-3">
@@ -45,7 +43,7 @@ export function MziziSplashScreen({
         {message && <p className="text-xs text-muted-foreground">{message}</p>}
       </div>
     </div>
-  );
+  )
 }
 
-export type { MziziSplashScreenProps };
+export type { MziziSplashScreenProps }

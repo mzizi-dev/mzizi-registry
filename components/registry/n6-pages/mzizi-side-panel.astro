@@ -6,13 +6,17 @@
  * page beside it stays in use, so only its own button or Escape closes it. On a
  * phone a press outside closes it as well (the part's one small script).
  *
+ * It is in the browser's top layer, over everything that is not: what must show
+ * over it (a dialog, a menu, a notice) is a `<dialog>` or a popover too. The page
+ * makes room for it where its main part has `data-slot="app-main"`.
+ *
  * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
  * which an app loads once.
  */
 import Icon from "./site-icon.astro";
 
 interface Props {
-  /** Unique on the page: a button opens the panel with `popovertarget`. */
+  /** Unique on the page and with no space: a button opens the panel with `popovertarget`. */
   id: string;
   title: string;
   /** Names the button that closes it, in the reader's language. */
@@ -35,6 +39,9 @@ const { id, title, closeLabel = "Close" } = Astro.props;
     for (const panel of document.querySelectorAll<HTMLElement>('[data-slot="mzizi-side-panel"]')) {
       if (panel.dataset.ready) continue;
       panel.dataset.ready = "1";
+      // Gone from the page (a view transition): stop listening.
+      const heard = new AbortController();
+      const { signal } = heard;
       // The stylesheet decides when it is a sheet: it is then as wide as the page.
       const isSheet = () => panel.offsetWidth >= document.documentElement.clientWidth;
       const isOpen = () => panel.matches(":popover-open");
@@ -47,22 +54,27 @@ const { id, title, closeLabel = "Close" } = Astro.props;
         if (isOpen() && isSheet()) panel.querySelector<HTMLElement>('[data-slot="side-panel-close"]')?.focus();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key !== "Escape" || e.defaultPrevented || !isOpen()) return;
+        if (!panel.isConnected) return heard.abort();
+        if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !isOpen()) return;
+        // Escape empties a search box first.
+        if (e.target instanceof HTMLInputElement && e.target.type === "search" && e.target.value) return;
         // Something opened over it (a menu, a dialog) closes first.
         if (document.querySelector("[popover=auto]:popover-open") || document.querySelector("dialog[open]")) return;
         if (isSheet() || panel.contains(document.activeElement)) panel.hidePopover();
-      });
-      // A press outside the sheet closes it, and does nothing to what lies under it.
+      }, { signal });
+      // A press outside the sheet closes it, and its click goes no further. One in something
+      // that opened over the page (a notice, a list, a dialog) is left alone.
       document.addEventListener(
         "click",
         (e) => {
+          if (!panel.isConnected) return heard.abort();
           if (!isOpen() || !isSheet() || panel.contains(e.target as Node)) return;
-          if ((e.target as Element).closest("[popover], dialog")) return;
+          if ((e.target as Element).closest('[popover], dialog, [aria-live], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="status"], [role="alert"]')) return;
           e.preventDefault();
           e.stopPropagation();
           panel.hidePopover();
         },
-        true,
+        { capture: true, signal },
       );
     }
   }

@@ -56,7 +56,8 @@
   "slots": [],
   "behaviour": [
     "Choosing a button closes it. A disabled link is drawn as a disabled button, so it cannot be followed.",
-    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
+    "Two menus with one `id` open one list: make the `id` from the record's own id, never its title."
   ],
   "states": {
     "default": {

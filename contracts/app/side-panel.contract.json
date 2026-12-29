@@ -54,7 +54,8 @@
   "behaviour": [
     "From 64rem it is a column, and `app-main` makes room for it. Below that it is a sheet with a backdrop.",
     "Its script closes it on Escape, and on a press outside on a phone, unless a menu or dialog is open over it.",
-    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
+    "It is in the browser's top layer: a dialog, a menu or a notice that must show over it is a `<dialog>` or a popover too."
   ],
   "states": {
     "default": {

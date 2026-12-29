@@ -1,7 +1,7 @@
-"use client";
-import * as React from "react";
-import { cn } from "@/lib/utils";
-import { useMziziHarness } from "@/lib/harness";
+"use client"
+import * as React from "react"
+import { cn } from "@/lib/utils"
+import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI AUTH LAYOUT — Layer 6 Page Composition
@@ -9,22 +9,22 @@ import { useMziziHarness } from "@/lib/harness";
    ═══════════════════════════════════════════════════════════════ */
 
 interface MziziAuthLayoutProps {
-  children: React.ReactNode;
+  children: React.ReactNode
   /** Which auth step is being displayed */
-  variant?: "login" | "signup" | "onboarding" | "reset" | "verify";
+  variant?: "login" | "signup" | "onboarding" | "reset" | "verify"
   /** Show the mineral gradient background */
-  showBackground?: boolean;
+  showBackground?: boolean
   /** Show the logo */
-  showLogo?: boolean;
+  showLogo?: boolean
   /** Show language selector */
-  showLanguage?: boolean;
+  showLanguage?: boolean
   /** Show legal links (terms, privacy) */
-  showLegal?: boolean;
+  showLegal?: boolean
   /** Available languages */
-  languages?: { code: string; label: string }[];
-  onLanguageChange?: (code: string) => void;
-  loading?: boolean;
-  className?: string;
+  languages?: { code: string; label: string }[]
+  onLanguageChange?: (code: string) => void
+  loading?: boolean
+  className?: string
 }
 
 const DEFAULT_LANGUAGES = [
@@ -34,7 +34,7 @@ const DEFAULT_LANGUAGES = [
   { code: "sw", label: "Kiswahili" },
   { code: "fr", label: "Français" },
   { code: "pt", label: "Português" },
-];
+]
 
 export function MziziAuthLayout({
   children,
@@ -48,7 +48,7 @@ export function MziziAuthLayout({
   loading = false,
   className,
 }: MziziAuthLayoutProps) {
-  const { motion } = useMziziHarness("auth-layout");
+  const { motion } = useMziziHarness("auth-layout")
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -56,8 +56,8 @@ export function MziziAuthLayout({
         : {
             animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
           },
-    [motion],
-  );
+    [motion]
+  )
 
   return (
     <div
@@ -66,17 +66,12 @@ export function MziziAuthLayout({
       data-variant={variant}
       role="main"
       aria-label={
-        variant === "login"
-          ? "Sign in"
-          : variant === "signup"
-            ? "Create account"
-            : variant
+        variant === "login" ? "Sign in" : variant === "signup" ? "Create account" : variant
       }
       className={cn(
         "flex min-h-screen flex-col items-center justify-center p-4",
-        showBackground &&
-          "bg-gradient-to-br from-background via-background to-primary/5",
-        className,
+        showBackground && "bg-gradient-to-br from-background via-background to-primary/5",
+        className
       )}
     >
       {/* Logo */}
@@ -92,11 +87,7 @@ export function MziziAuthLayout({
       <div className="w-full max-w-md" style={animStyle}>
         <div className="rounded-[var(--radius-xl,17px)] border border-border bg-card p-6 shadow-lg sm:p-8">
           {loading ? (
-            <div
-              className="animate-pulse space-y-4"
-              role="status"
-              aria-label="Loading"
-            >
+            <div className="animate-pulse space-y-4" role="status" aria-label="Loading">
               <div className="h-8 w-2/3 rounded bg-muted" />
               <div className="h-10 rounded bg-muted" />
               <div className="h-10 rounded bg-muted" />
@@ -110,10 +101,7 @@ export function MziziAuthLayout({
 
       {/* Language selector */}
       {showLanguage && (
-        <div
-          className="mt-6 flex flex-wrap justify-center gap-2"
-          style={animStyle}
-        >
+        <div className="mt-6 flex flex-wrap justify-center gap-2" style={animStyle}>
           {languages.map((lang) => (
             <button
               key={lang.code}
@@ -129,28 +117,19 @@ export function MziziAuthLayout({
       {/* Legal links */}
       {showLegal && (
         <div className="mt-4 flex gap-4 text-xs text-muted-foreground/60">
-          <a
-            href="/legal/terms"
-            className="transition-colors hover:text-muted-foreground"
-          >
+          <a href="/legal/terms" className="transition-colors hover:text-muted-foreground">
             Terms
           </a>
-          <a
-            href="/legal/privacy"
-            className="transition-colors hover:text-muted-foreground"
-          >
+          <a href="/legal/privacy" className="transition-colors hover:text-muted-foreground">
             Privacy
           </a>
-          <a
-            href="/legal/cookies"
-            className="transition-colors hover:text-muted-foreground"
-          >
+          <a href="/legal/cookies" className="transition-colors hover:text-muted-foreground">
             Cookies
           </a>
         </div>
       )}
     </div>
-  );
+  )
 }
 
-export type { MziziAuthLayoutProps };
+export type { MziziAuthLayoutProps }

@@ -31,13 +31,13 @@ interface ActionMenuItem {
 }
 
 interface ActionMenuProps {
-  /** Unique on the page. */
+  /** Unique on the page, with no space. Make it from the record's own id, never its title: two rows with one title would open one menu. */
   id: string;
   /** Names the button and the list, such as "Options for Buy seed". */
   label: string;
   items: ActionMenuItem[];
   icon?: IconName;
-  /** Drawn on the button beside the picture. The label still names it. */
+  /** Drawn on the button beside the picture. `label` starts with the same words. */
   text?: string;
   onAction?: (value: string) => void;
 }
@@ -89,7 +89,7 @@ function ActionMenu({
           );
           return href !== null ? (
             <a
-              key={item.label}
+              key={item.value ?? item.href ?? item.label}
               href={href}
               aria-current={item.current ? "true" : undefined}
               data-slot="action-menu-item"
@@ -99,7 +99,7 @@ function ActionMenu({
             </a>
           ) : (
             <button
-              key={item.label}
+              key={item.value ?? item.href ?? item.label}
               type="button"
               popoverTarget={id}
               popoverTargetAction="hide"

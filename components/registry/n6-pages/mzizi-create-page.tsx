@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CREATE PAGE — Layer 6 Page Orchestrator
@@ -12,19 +12,19 @@ import { cn } from "@/lib/utils";
    ═══════════════════════════════════════════════════════════════ */
 
 interface MziziCreatePageProps {
-  title: string;
-  onCancel?: () => void;
-  onSubmit?: () => void;
-  submitLabel?: string;
-  submitting?: boolean;
+  title: string
+  onCancel?: () => void
+  onSubmit?: () => void
+  submitLabel?: string
+  submitting?: boolean
   /** Step indicator for multi-step flows */
-  currentStep?: number;
-  totalSteps?: number;
+  currentStep?: number
+  totalSteps?: number
   /** Cover/theme picker area */
-  coverSlot?: React.ReactNode;
+  coverSlot?: React.ReactNode
   /** Form sections */
-  children: React.ReactNode;
-  className?: string;
+  children: React.ReactNode
+  className?: string
 }
 
 export function MziziCreatePage({
@@ -68,7 +68,7 @@ export function MziziCreatePage({
               "min-h-[48px] rounded-full px-4 py-1.5 text-sm font-semibold",
               submitting
                 ? "text-muted-foreground"
-                : "text-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]",
+                : "text-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]"
             )}
           >
             {submitting ? "Saving..." : submitLabel}
@@ -86,7 +86,7 @@ export function MziziCreatePage({
                 "h-1 flex-1 rounded-full transition-colors",
                 i <= (currentStep ?? 0)
                   ? "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]"
-                  : "bg-muted",
+                  : "bg-muted"
               )}
             />
           ))}
@@ -97,9 +97,7 @@ export function MziziCreatePage({
       {coverSlot}
 
       {/* Form sections */}
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">
-        {children}
-      </div>
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">{children}</div>
 
       {/* Sticky bottom submit (mobile) */}
       {onSubmit && (
@@ -111,7 +109,7 @@ export function MziziCreatePage({
               "flex h-14 w-full items-center justify-center rounded-full text-[15px] font-semibold transition-opacity",
               submitting
                 ? "bg-muted text-muted-foreground"
-                : "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80",
+                : "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
             )}
           >
             {submitting ? "Saving..." : submitLabel}
@@ -119,5 +117,5 @@ export function MziziCreatePage({
         </div>
       )}
     </div>
-  );
+  )
 }

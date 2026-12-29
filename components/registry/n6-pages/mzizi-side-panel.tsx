@@ -7,6 +7,10 @@
  * beside it stays in use, so only its own button or Escape closes it. On a
  * phone a press outside closes it as well.
  *
+ * It is in the browser's top layer, over everything that is not: what must show
+ * over it (a dialog, a menu, a notice) is a `<dialog>` or a popover too. The page
+ * makes room for it where its main part has `data-slot="app-main"`.
+ *
  * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
  * which an app loads once.
  *
@@ -18,7 +22,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Icon } from "@/components/ui/site-icon";
 
 interface SidePanelProps {
-  /** Unique on the page: a button opens the panel with `popoverTarget`. */
+  /** Unique on the page and with no space: a button opens the panel with `popoverTarget`. */
   id: string;
   title: string;
   /** Names the button that closes it, in the reader's language. */
@@ -73,7 +77,20 @@ function SidePanel({
     document.addEventListener(
       "keydown",
       (e) => {
-        if (e.key !== "Escape" || e.defaultPrevented || !isOpen()) return;
+        if (
+          e.key !== "Escape" ||
+          e.defaultPrevented ||
+          e.isComposing ||
+          !isOpen()
+        )
+          return;
+        // Escape empties a search box first.
+        if (
+          e.target instanceof HTMLInputElement &&
+          e.target.type === "search" &&
+          e.target.value
+        )
+          return;
         // Something opened over it (a menu, a dialog) closes first.
         if (
           document.querySelector("[popover=auto]:popover-open") ||
@@ -85,12 +102,18 @@ function SidePanel({
       },
       { signal },
     );
-    // A press outside the sheet closes it, and does nothing to what lies under it.
+    // A press outside the sheet closes it, and its click goes no further. One in something
+    // that opened over the page (a notice, a list, a dialog) is left alone.
     document.addEventListener(
       "click",
       (e) => {
         if (!isOpen() || !isSheet() || panel.contains(e.target as Node)) return;
-        if ((e.target as Element).closest("[popover], dialog")) return;
+        if (
+          (e.target as Element).closest(
+            '[popover], dialog, [aria-live], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="status"], [role="alert"]',
+          )
+        )
+          return;
         e.preventDefault();
         e.stopPropagation();
         panel.hidePopover();

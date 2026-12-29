@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI DETAIL PAGE — Layer 6 Page Orchestrator
@@ -14,29 +14,29 @@ import { cn } from "@/lib/utils";
 
 interface MziziDetailPageProps {
   /** Cover image URL */
-  coverUrl?: string;
+  coverUrl?: string
   /** Cover gradient fallback (mineral-tinted) */
-  coverGradient?: string;
+  coverGradient?: string
   /** Back navigation handler */
-  onBack?: () => void;
+  onBack?: () => void
   /** Share handler */
-  onShare?: () => void;
+  onShare?: () => void
   /** Like/save handler */
-  onSave?: () => void;
+  onSave?: () => void
   /** Whether item is saved */
-  saved?: boolean;
+  saved?: boolean
   /** Main content — rendered in the body area */
-  children: React.ReactNode;
+  children: React.ReactNode
   /** Sticky bottom CTA */
-  ctaLabel?: string;
-  ctaAction?: () => void;
+  ctaLabel?: string
+  ctaAction?: () => void
   /** Secondary CTA */
-  secondaryLabel?: string;
-  secondaryAction?: () => void;
+  secondaryLabel?: string
+  secondaryAction?: () => void
   /** Related items section */
-  relatedTitle?: string;
-  relatedItems?: React.ReactNode;
-  className?: string;
+  relatedTitle?: string
+  relatedItems?: React.ReactNode
+  className?: string
 }
 
 export function MziziDetailPage({
@@ -93,7 +93,7 @@ export function MziziDetailPage({
                   "flex size-10 items-center justify-center rounded-full backdrop-blur-sm",
                   saved
                     ? "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)]"
-                    : "bg-background/80 text-foreground",
+                    : "bg-background/80 text-foreground"
                 )}
                 aria-label={saved ? "Unsave" : "Save"}
               >
@@ -123,9 +123,7 @@ export function MziziDetailPage({
         <div className="mt-6 border-t border-border">
           <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
             {relatedTitle && (
-              <h3 className="mb-4 text-sm font-semibold text-foreground">
-                {relatedTitle}
-              </h3>
+              <h3 className="mb-4 text-sm font-semibold text-foreground">{relatedTitle}</h3>
             )}
             {relatedItems}
           </div>
@@ -154,5 +152,5 @@ export function MziziDetailPage({
         </div>
       )}
     </div>
-  );
+  )
 }
