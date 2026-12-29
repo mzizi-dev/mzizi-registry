@@ -7882,6 +7882,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "bottomNav",
       "type": "BottomNavItem[]",
       "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
+      "required": false
     }
   ],
   "mzizi-deep-link-handler": [

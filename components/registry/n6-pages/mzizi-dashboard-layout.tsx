@@ -46,6 +46,8 @@ interface DashboardLayoutProps {
   /** The product's version, at the foot of the sidebar. */
   version?: string
   bottomNav?: BottomNavItem[]
+  /** Draws the app's own links: Next.js's `Link`, so that a page change needs no full load. */
+  linkAs?: React.ElementType
   children: React.ReactNode
   className?: string
 }
@@ -61,6 +63,7 @@ export function DashboardLayout({
   headerActions,
   version,
   bottomNav,
+  linkAs,
   children,
   className,
 }: DashboardLayoutProps) {
@@ -87,6 +90,7 @@ export function DashboardLayout({
           version={version}
           mineralStrip={false}
           collapsible="icon"
+          linkAs={linkAs}
         />
         <SidebarInset>
           {/* One name on the screen: the sidebar carries it from the md breakpoint. */}
@@ -99,6 +103,7 @@ export function DashboardLayout({
             navItems={navItems}
             icons={icons}
             actions={headerActions}
+            linkAs={linkAs}
           />
 
           {/* L3: A11Y — SidebarInset is the page's <main>; this is the skip target inside it */}
@@ -122,7 +127,9 @@ export function DashboardLayout({
         </SidebarInset>
 
         {/* L5: RESILIENCE — Only render bottom nav if items exist */}
-        {bottomNav && bottomNav.length > 0 && <MziziBottomNav items={bottomNav} />}
+        {bottomNav && bottomNav.length > 0 && (
+          <MziziBottomNav items={bottomNav} linkAs={linkAs} />
+        )}
       </SidebarProvider>
     </TooltipProvider>
   )
