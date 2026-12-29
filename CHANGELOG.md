@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #0000)
+### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 
 Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
 
@@ -21,7 +21,7 @@ Closes #946 and #488. Each comes in Astro, React and Rust from one contract, car
 - **A recipe for MapLibre** in the same sheet draws `NavigationControl` and its other buttons the same way, for a map that can't mount a component.
 - **`map-view`** draws `map-zoom` in place of two square 32px buttons that did nothing, and takes `onZoomIn`, `onZoomOut`, `canZoomIn`, `canZoomOut` and `zoomLabels`. An app that uses it loads `mzizi-map.css`.
 
-### Fixed — a round icon button is round on touch again (2026-12-29, #0000)
+### Fixed — a round icon button is round on touch again (2026-12-29, #951)
 
 Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--target-floor`, 45px on touch, so a 42px icon button was drawn 42 by 45: an oval. The drawn minimum is now the smallest standard control, 42px on touch and 28px on a desktop, and the tap area keeps its 45px round it. An app that copies `floor.css` gets this when it refreshes its copy.
 

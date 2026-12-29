@@ -202,7 +202,7 @@ export function setupMapSheets(): void {
       document.getElementById(button.getAttribute("aria-controls") ?? "");
     const root = body?.closest<HTMLElement>('[data-slot="map-sheet"]');
     if (!body || !root || body.dataset.slot !== "map-sheet-body") return;
-    const open = body.hidden;
+    const open = Boolean(body.hidden);
     showSheet(root, open);
     root.dispatchEvent(
       new CustomEvent("map-sheet-toggle", { bubbles: true, detail: { open } }),

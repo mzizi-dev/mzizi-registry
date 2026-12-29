@@ -5,7 +5,7 @@
  * and layout guarantees, not the Mzizi look (that is mzizi-theme.css):
  *   - the Bundu hit region: the hit area is never below --target-floor (45px on touch, 24px
  *     on a desktop with a fine pointer; owner 2026-11-19). A pseudo-element grows it when the
- *     drawn box is smaller, so the box itself is never stretched to it (#947);
+ *     drawn box is smaller, so the box itself is never stretched to it (issue 947);
  *   - a drawn minimum: the smallest standard control, 42px on touch (owner 2026-12-22), and
  *     28px on a desktop;
  *   - a visible focus indicator on keyboard focus, reading --ring;

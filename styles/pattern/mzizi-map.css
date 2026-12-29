@@ -134,6 +134,7 @@
   font-variant-numeric: tabular-nums;
 }
 [data-slot="timeline-zone"] {
+  display: inline-block;
   color: var(--muted-foreground);
   font-size: var(--fs-small);
 }
@@ -308,6 +309,8 @@
   flex-direction: column;
   gap: 0.875rem;
   min-height: 0;
+  margin: -5px;
+  padding: 5px; /* mzizi-spacing-exempt: room for a focus ring, which the scrolling box would cut */
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -421,9 +424,16 @@
   position: relative;
   width: var(--size-control-icon);
   height: var(--size-control-icon);
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
   border: 0;
   border-radius: 9999px;
+  background-color: transparent;
   color: inherit;
+}
+@media (hover: hover) {
+  .maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button:hover:enabled {
+    background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
 }
 .maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button::after {
   content: "";
