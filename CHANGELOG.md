@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — browse across nodes by purpose, source and contract (2026-12-29, #912)
+
+Run `pnpm registry:catalog --purpose pricing` or `pnpm registry:catalog --source astro --contract app/update-prompt`. Combine these with `--node 7` or `--collection shell`. With no filters the command returns every registered item. Purpose labels are curated and partial. A source file indicates implementation availability, while contracts are listed separately. Routing, installation, extension preference and node numbers are unchanged.
+
 ### Added — the parts of a pay page, for Rust, Astro and React (2026-12-29, #933)
 
 Refs #569, #932. A pay page or an event ticket checkout takes these from here instead of drawing its own. All three builds have the same markup, held to one contract each.
