@@ -11,6 +11,7 @@ import {
   useSaveProgress,
   type ProfileSignIn,
 } from "@/components/ui/mzizi-profile-card"
+import { fillWords, useProfileWords } from "@/components/ui/mzizi-profile-words"
 import { Camera, Check, ChevronRight, Plus, Smartphone, type LucideIcon } from "@/lib/icons"
 import { activityGroups } from "@/lib/mzizi-identity"
 
@@ -26,6 +27,8 @@ export type { ProfileSignIn }
    Every part that shows something the app has to fetch takes `loading`,
    `failed` and `onRetry`. A read that failed never says "none".
 
+   The words the parts say themselves come from `mzizi-profile-words`.
+
    The rows are marked for a TV remote, as `use-remote-navigation` describes.
 
    The look is in `styles/pattern/mzizi-profile.css`.
@@ -39,7 +42,8 @@ export interface ProfilePartState {
 
 /** Loading, failed or empty, in place of a part's content. Returns the content when there is some. */
 function PartState({
-  what,
+  loadingText,
+  failedText,
   loading,
   failed,
   onRetry,
@@ -47,16 +51,17 @@ function PartState({
   emptyText,
   children,
 }: ProfilePartState & {
-  /** What is being read, as in "Your devices". */
-  what: string
+  loadingText: string
+  failedText: string
   empty?: boolean
   emptyText?: string
   children: React.ReactNode
 }) {
+  const words = useProfileWords()
   if (loading)
     return (
       <div role="status" data-slot="profile-loading">
-        <span data-slot="profile-spoken">Loading. {what}</span>
+        <span data-slot="profile-spoken">{loadingText}</span>
         <span aria-hidden="true" data-slot="profile-bone" />
         <span aria-hidden="true" data-slot="profile-bone" />
       </div>
@@ -64,10 +69,10 @@ function PartState({
   if (failed)
     return (
       <div role="alert" data-slot="profile-failed" data-remote-row="">
-        <p>{what} did not load.</p>
+        <p>{failedText}</p>
         {onRetry && (
           <Button type="button" variant="outline" onClick={onRetry}>
-            Try again
+            {words.retry}
           </Button>
         )}
       </div>
@@ -80,17 +85,17 @@ function PartState({
 
 export type ThemeValue = "light" | "dark" | "system"
 
-const THEMES: { value: ThemeValue; label: string }[] = [
-  { value: "system", label: "Device" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-]
+const THEMES = [
+  { value: "system", word: "themeSystem" },
+  { value: "light", word: "themeLight" },
+  { value: "dark", word: "themeDark" },
+] as const
 
 /** The theme as three small previews, so that every choice is on the screen. */
 export function ThemeChoice({
   value,
   onValueChange,
-  label = "Theme",
+  label,
   labels,
   className,
 }: {
@@ -102,10 +107,11 @@ export function ThemeChoice({
   className?: string
 }) {
   const name = React.useId()
+  const words = useProfileWords()
   return (
     <div
       role="radiogroup"
-      aria-label={label}
+      aria-label={label ?? words.theme}
       data-slot="theme-choice"
       data-remote-row=""
       className={className}
@@ -124,7 +130,7 @@ export function ThemeChoice({
             {theme.value !== "dark" && <span data-theme-preview="light" />}
             {theme.value !== "light" && <span data-theme-preview="dark" />}
           </span>
-          <span data-slot="theme-choice-label">{labels?.[theme.value] ?? theme.label}</span>
+          <span data-slot="theme-choice-label">{labels?.[theme.value] ?? words[theme.word]}</span>
         </label>
       ))}
     </div>
@@ -154,12 +160,14 @@ export function DeviceList({
   className?: string
 }) {
   const { progress, saving, run } = useSaveProgress()
+  const words = useProfileWords()
   return (
     <PartState
       {...state}
-      what="Your devices"
+      loadingText={words.devicesLoading}
+      failedText={words.devicesFailed}
       empty={!devices.length}
-      emptyText="No other devices are signed in."
+      emptyText={words.devicesEmpty}
     >
       <ul data-slot="device-list" className={className}>
         {devices.map((device) => (
@@ -170,7 +178,7 @@ export function DeviceList({
             <span data-slot="profile-row-text">
               <span>{device.name}</span>
               <span data-slot="profile-hint">
-                {[device.current && "This device", device.detail].filter(Boolean).join(", ")}
+                {[device.current && words.thisDevice, device.detail].filter(Boolean).join(", ")}
               </span>
             </span>
             {onSignOut && !device.current && (
@@ -178,16 +186,16 @@ export function DeviceList({
                 type="button"
                 variant="outline"
                 disabled={saving}
-                aria-label={`Sign out ${device.name}`}
+                aria-label={fillWords(words.signOutDevice, { name: device.name })}
                 onClick={() =>
                   run(
                     () => onSignOut(device.id),
-                    `${device.name} is signed out`,
-                    `${device.name} was not signed out. Try again.`
+                    fillWords(words.signedOutDevice, { name: device.name }),
+                    fillWords(words.signOutFailed, { name: device.name })
                   )
                 }
               >
-                Sign out
+                {words.signOut}
               </Button>
             )}
           </li>
@@ -219,12 +227,14 @@ export function OrganizationList({
   organizations?: ProfileOrganization[]
   className?: string
 }) {
+  const words = useProfileWords()
   return (
     <PartState
       {...state}
-      what="Your organizations"
+      loadingText={words.organizationsLoading}
+      failedText={words.organizationsFailed}
       empty={!organizations.length}
-      emptyText="You are not in an organization."
+      emptyText={words.organizationsEmpty}
     >
       <ul data-slot="organization-list" className={className}>
         {organizations.map((organization) => {
@@ -302,9 +312,10 @@ function Chips({
 
 /** For someone who is signed out: their choices work, and this says how to keep them. */
 function SignInLine({ href, onSignIn, text }: ProfileSignIn) {
+  const words = useProfileWords()
   return (
     <div data-slot="profile-sign-in">
-      <p>{text ?? "Sign in to keep these in News, Events and Weather"}</p>
+      <p>{text ?? words.signInToKeep}</p>
       <SignInButton href={href} onSignIn={onSignIn} variant="outline" />
     </div>
   )
@@ -315,7 +326,7 @@ export function InterestPicker({
   interests = [],
   selected = [],
   onToggle,
-  label = "Interests",
+  label,
   signIn,
   className,
   ...state
@@ -329,23 +340,25 @@ export function InterestPicker({
   className?: string
 }) {
   const { progress, run } = useSaveProgress()
+  const words = useProfileWords()
   return (
     <PartState
       {...state}
-      what="Your interests"
+      loadingText={words.interestsLoading}
+      failedText={words.interestsFailed}
       empty={!interests.length}
-      emptyText="There are no interests to choose from yet."
+      emptyText={words.interestsEmpty}
     >
       <div data-slot="interest-picker" className={className}>
         {signIn && <SignInLine {...signIn} />}
         <Chips
-          label={label}
+          label={label ?? words.interests}
           options={interests}
           selected={selected}
           onToggle={
             onToggle &&
             ((id, on) =>
-              run(() => onToggle(id, on), "Saved", "That change was not saved. Try again."))
+              run(() => onToggle(id, on), words.saved, words.changeFailed))
           }
         />
         <SaveStatus progress={progress} />
@@ -386,6 +399,7 @@ export function ActivityPicker({
   className?: string
 }) {
   const { progress, run } = useSaveProgress()
+  const words = useProfileWords()
   const heading = React.useId()
   const chosen = interests ?? groups.map((group) => group.id)
   const shown = activityGroups(groups, chosen, selected)
@@ -394,20 +408,24 @@ export function ActivityPicker({
         ...shown.groups,
         {
           id: `${heading}-others`,
-          label: "Other activities you chose",
+          label: words.activitiesOther,
           activities: shown.others,
         },
       ]
     : shown.groups
   return (
-    <PartState {...state} what="Your activities">
+    <PartState
+      {...state}
+      loadingText={words.activitiesLoading}
+      failedText={words.activitiesFailed}
+    >
       <div data-slot="activity-picker" className={className}>
         {signIn && <SignInLine {...signIn} />}
         {!shown.groups.length && (
           <p data-slot="profile-hint">
             {chosen.length
-              ? "The interests you chose have no activities yet. Add another to see more."
-              : "Choose an interest first. Its activities show here."}
+              ? words.activitiesNone
+              : words.activitiesFirst}
           </p>
         )}
         {sections.map((group) => (
@@ -420,7 +438,7 @@ export function ActivityPicker({
               onToggle={
                 onToggle &&
                 ((id, on) =>
-                  run(() => onToggle(id, on), "Saved", "That change was not saved. Try again."))
+                  run(() => onToggle(id, on), words.saved, words.changeFailed))
               }
             />
           </div>
@@ -428,7 +446,7 @@ export function ActivityPicker({
         {onAddInterest && (
           <Button type="button" variant="outline" onClick={onAddInterest}>
             <Plus aria-hidden="true" />
-            Add an interest
+            {words.addInterest}
           </Button>
         )}
         <SaveStatus progress={progress} />
@@ -467,6 +485,7 @@ export function AddressForm({
   const [saved, setSaved] = React.useState(value)
   const [sent, setSent] = React.useState<{ text: string; before: string }>()
   const [finding, setFinding] = React.useState(false)
+  const words = useProfileWords()
   const { progress, saving, run, clear } = useSaveProgress()
   // Follow the app's value when it changes, without losing what is being typed.
   if (saved !== value) {
@@ -480,16 +499,22 @@ export function AddressForm({
   }
   const clean = draft.trim()
   const busy = saving || finding
+  // "Home address" inside a sentence: "Your home address did not load."
+  const inside = { label: label.charAt(0).toLowerCase() + label.slice(1) }
 
   return (
-    <PartState {...state} what={`Your ${label.charAt(0).toLowerCase()}${label.slice(1)}`}>
+    <PartState
+      {...state}
+      loadingText={fillWords(words.addressLoading, inside)}
+      failedText={fillWords(words.addressFailed, inside)}
+    >
       <form
         data-slot="address-form"
         className={className}
         onSubmit={(event) => {
           event.preventDefault()
           if (!clean || clean === value || busy) return
-          void run(() => onSave(clean), "Saved", "The address was not saved. Try again.").then(
+          void run(() => onSave(clean), words.saved, words.addressNotSaved).then(
             (ok) => ok && setSent({ text: clean, before: value })
           )
         }}
@@ -514,7 +539,7 @@ export function AddressForm({
         <div data-slot="profile-actions">
           {clean !== "" && clean !== value && (
             <Button type="submit" disabled={busy}>
-              Save
+              {words.save}
             </Button>
           )}
           {onUseLocation && (
@@ -531,14 +556,14 @@ export function AddressForm({
                   await run(
                     () => Promise.reject(new Error("location")),
                     "",
-                    "Your location was not found. You can type the address."
+                    words.locationFailed
                   )
                 } finally {
                   setFinding(false)
                 }
               }}
             >
-              {finding ? "Finding your location" : "Use my location"}
+              {finding ? words.findingLocation : words.useLocation}
             </Button>
           )}
           {onRemove && value && (
@@ -547,11 +572,11 @@ export function AddressForm({
               variant="ghost"
               disabled={busy}
               onClick={async () => {
-                if (await run(onRemove, "The address is removed", "It was not removed. Try again."))
+                if (await run(onRemove, words.addressRemoved, words.addressNotRemoved))
                   setDraft("")
               }}
             >
-              Remove
+              {words.remove}
             </Button>
           )}
         </div>
@@ -583,6 +608,7 @@ export function AppList({
   currentApp?: string
   className?: string
 }) {
+  const words = useProfileWords()
   return (
     <ul data-slot="app-list" className={className}>
       {apps.map((app) => {
@@ -595,7 +621,7 @@ export function AppList({
             </span>
             <span data-slot="profile-row-text">
               <span>{app.name}</span>
-              {here && <span data-slot="profile-hint">You are here</span>}
+              {here && <span data-slot="profile-hint">{words.youAreHere}</span>}
             </span>
             {!here && <ChevronRight aria-hidden="true" />}
           </>
@@ -639,9 +665,9 @@ export function WelcomeStep({
   photo,
   onDone,
   allowPhoto = true,
-  title = "Welcome",
-  description = "This is how people see you.",
-  submitLabel = "Continue",
+  title,
+  description,
+  submitLabel,
   className,
 }: {
   /** Filled in when it is known. */
@@ -662,6 +688,7 @@ export function WelcomeStep({
   const [preview, setPreview] = React.useState<string>()
   const [unreadable, setUnreadable] = React.useState(false)
   const [reading, setReading] = React.useState(false)
+  const words = useProfileWords()
   const { progress, saving, run, clear } = useSaveProgress()
   // A name that arrives late is filled in, without losing what is being typed.
   if (known !== name) {
@@ -703,14 +730,14 @@ export function WelcomeStep({
         if (clean && !saving && !reading)
           void run(
             () => onDone({ name: clean, photo: chosen }),
-            "Saved",
-            "Your details were not saved. Try again."
+            words.saved,
+            words.welcomeFailed
           )
       }}
     >
       <div data-slot="welcome-step-intro">
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{title ?? words.welcome}</h1>
+        <p>{description ?? words.welcomeReason}</p>
       </div>
       <ProfilePhoto name={clean} photo={preview ?? photo} />
       {allowPhoto && (
@@ -722,7 +749,7 @@ export function WelcomeStep({
             onClick={() => file.current?.click()}
           >
             <Camera aria-hidden="true" />
-            {(preview ?? photo) ? "Change the photo" : "Add a photo, if you like"}
+            {(preview ?? photo) ? words.welcomeChangePhoto : words.welcomeAddPhoto}
           </Button>
           <input
             ref={file}
@@ -740,13 +767,13 @@ export function WelcomeStep({
           />
           {unreadable && (
             <p role="alert" data-slot="profile-hint">
-              That photo could not be opened. Try another one.
+              {words.photoUnreadable}
             </p>
           )}
         </>
       )}
       <div data-slot="welcome-step-field">
-        <label htmlFor={id}>Full name</label>
+        <label htmlFor={id}>{words.fullName}</label>
         <Input
           id={id}
           required
@@ -760,7 +787,7 @@ export function WelcomeStep({
         />
       </div>
       <Button type="submit" size="lg" disabled={!clean || saving || reading}>
-        {submitLabel}
+        {submitLabel ?? words.welcomeContinue}
       </Button>
       <SaveStatus progress={progress} />
     </form>

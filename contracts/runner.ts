@@ -1,5 +1,5 @@
 /**
- * The contract runner. Canonical here, in mzizi-registry; mzizi-dev/packages-npm
+ * The contract runner. Canonical here, in mzizi-registry; mzizi-dev/bundu-sdk
  * syncs a copy (`pnpm registry:sync`) so its package tests run offline.
  *
  * Evaluates a Mzizi component contract (contracts/schema/

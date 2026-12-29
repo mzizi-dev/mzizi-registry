@@ -169,12 +169,9 @@ describe("the contrast gate on the Mzizi pack", () => {
     expect(results.length).toBeGreaterThan(150)
   })
 
-  it("leaves only the control edge controls draw today pending: input, until slice 4 (#484)", () => {
-    expect([...new Set(pending.map((p) => p.role))]).toEqual(["input"])
-    // Every one of its measurements: no surface a control sits on lets it pass.
-    expect(pending).toHaveLength(CONTROL_SURFACES.length * 2)
-    expect(pending[0]!.pending).toMatch(/Slice 4 of #484/)
-    expect(results.filter((r) => r.role === "input" && r.pass)).toEqual([])
+  it("leaves nothing pending: every control draws its edge with border-control (#484)", () => {
+    expect(pending).toEqual([])
+    expect(results.filter((r) => r.role === "border-control" && !r.pass)).toEqual([])
   })
 
   it("exempts exactly the decorative hairlines, and says why each is never the only cue", () => {

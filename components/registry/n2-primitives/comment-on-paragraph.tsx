@@ -107,7 +107,7 @@ function CommentOnParagraph({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
           placeholder="Add a comment…"
-          className="h-8 pointer-coarse:h-touch-min flex-1 rounded-full border border-input bg-input/30 px-3 text-xs outline-none focus:border-ring"
+          className="h-8 pointer-coarse:h-touch-min flex-1 rounded-full border border-border-control bg-input/30 px-3 text-xs outline-none focus:border-ring"
         />
         <button
           onClick={handleSubmit}

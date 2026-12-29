@@ -12,16 +12,16 @@ import { Label } from "@/components/ui/label"
 import { ArrowLeft, ArrowRight, Check, Sparkles, Upload } from "@/lib/icons"
 
 const interests = [
-  { label: "Farming", color: "bg-malachite/15 text-malachite border-malachite/30" },
-  { label: "Mining", color: "bg-terracotta/15 text-terracotta border-terracotta/30" },
-  { label: "Travel", color: "bg-cobalt/15 text-cobalt border-cobalt/30" },
-  { label: "Tourism", color: "bg-tanzanite/15 text-tanzanite border-tanzanite/30" },
-  { label: "Sports", color: "bg-gold/15 text-gold border-gold/30" },
-  { label: "Technology", color: "bg-cobalt/15 text-cobalt border-cobalt/30" },
-  { label: "Music", color: "bg-tanzanite/15 text-tanzanite border-tanzanite/30" },
-  { label: "Food", color: "bg-malachite/15 text-malachite border-malachite/30" },
-  { label: "Business", color: "bg-terracotta/15 text-terracotta border-terracotta/30" },
-  { label: "Education", color: "bg-gold/15 text-gold border-gold/30" },
+  { label: "Farming", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
+  { label: "Mining", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
+  { label: "Travel", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
+  { label: "Tourism", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
+  { label: "Sports", color: "bg-gold/15 text-gold-text border-gold/30" },
+  { label: "Technology", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
+  { label: "Music", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
+  { label: "Food", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
+  { label: "Business", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
+  { label: "Education", color: "bg-gold/15 text-gold-text border-gold/30" },
 ]
 
 const steps = ["Welcome", "Profile", "Interests", "Complete"]
@@ -172,7 +172,7 @@ function OnboardingFlow() {
           {step === 3 && (
             <div className="space-y-4 text-center">
               <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold/15">
-                <Sparkles className="size-8 text-gold" />
+                <Sparkles className="size-8 text-gold-text" />
               </div>
               <CardTitle className="font-serif text-2xl">You are all set!</CardTitle>
               <p className="text-sm text-muted-foreground">

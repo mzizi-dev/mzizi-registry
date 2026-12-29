@@ -23,9 +23,9 @@ const navItems = [
 ]
 
 const quickActions = [
-  { icon: Plus, label: "New project", color: "text-cobalt" },
-  { icon: Upload, label: "Upload file", color: "text-tanzanite" },
-  { icon: Download, label: "Export data", color: "text-malachite" },
+  { icon: Plus, label: "New project", color: "text-cobalt-text" },
+  { icon: Upload, label: "Upload file", color: "text-tanzanite-text" },
+  { icon: Download, label: "Export data", color: "text-malachite-text" },
 ]
 
 function Sidebar13() {
@@ -37,7 +37,7 @@ function Sidebar13() {
       className="flex h-screen w-60 flex-col border-r border-border bg-card"
     >
       <div className="flex h-14 items-center gap-2 px-4">
-        <Zap className="size-5 text-cobalt" />
+        <Zap className="size-5 text-cobalt-text" />
         <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
       </div>
       <Separator />

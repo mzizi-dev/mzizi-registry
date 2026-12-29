@@ -1068,6 +1068,106 @@ const CornerDownLeftGlyph = /* @__PURE__ */ glyph(
   "corner-down-left",
   "M9 10l-4.5 4.5L9 19M4.5 14.5H17a2.5 2.5 0 0 0 2.5-2.5V5"
 )
+const ListChecksGlyph = /* @__PURE__ */ glyph(
+  "list-checks",
+  "M3.8 7l1.7 1.7L8.8 5M3.8 16.8l1.7 1.7 3.3-3.7M12.5 7h8M12.5 16.8h8"
+)
+const FilesGlyph = /* @__PURE__ */ glyph(
+  "files",
+  "M15 3h-5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-5-5zM15 3v3a2 2 0 0 0 2 2h3M4 7.5V18a3 3 0 0 0 3 3h8.5"
+)
+const PuzzleGlyph = /* @__PURE__ */ glyph(
+  "puzzle",
+  "M9.5 6.5V6a2.25 2.25 0 1 1 4.5 0v0.5h2.5a2 2 0 0 1 2 2V11h0.5a2.25 2.25 0 1 1 0 4.5h-0.5v3a2 2 0 0 1-2 2H14v-0.7a2.25 2.25 0 1 0-4.5 0v0.7H6a2 2 0 0 1-2-2v-3h0.6a2.25 2.25 0 1 0 0-4.5H4V8.5a2 2 0 0 1 2-2h3.5z"
+)
+const HammerGlyph = /* @__PURE__ */ glyph(
+  "hammer",
+  "M9.8 5.6c2.2-1.9 5.4-1.8 7.4 0.2l3.3 3.3a1.4 1.4 0 0 1 0 2l-1.6 1.6a1.4 1.4 0 0 1-2 0l-4.2-4.2a5.4 5.4 0 0 0-2.9-2.9zM13.4 9.2l-8.6 8.6a1.77 1.77 0 0 0 2.5 2.5l8.6-8.6"
+)
+const GaugeGlyph = /* @__PURE__ */ glyph(
+  "gauge",
+  "M5.2 18.5a9 9 0 1 1 13.6 0M12 12.6l3.8-3.8M12 12.6h0.01"
+)
+const SignalGlyph = /* @__PURE__ */ glyph(
+  "signal",
+  "M5 19.5V17M9.7 19.5v-6M14.3 19.5v-10M19 19.5V5"
+)
+const LanguagesGlyph = /* @__PURE__ */ glyph(
+  "languages",
+  "M3.5 6h9.5M8.3 4v2M10.8 6c-0.7 3.6-3.2 6.4-6.8 8M5.8 9c1 2.2 2.8 3.8 5.2 5M12 20.5l4.3-10 4.3 10M13.5 17h5.6"
+)
+const PlugGlyph = /* @__PURE__ */ glyph(
+  "plug",
+  "M9 3v4.5M15 3v4.5M7.5 7.5h9a1 1 0 0 1 1 1V11a5.5 5.5 0 0 1-11 0V8.5a1 1 0 0 1 1-1zM12 16.5V21"
+)
+const GraduationCapGlyph = /* @__PURE__ */ glyph(
+  "graduation-cap",
+  "M11.1 5.1a2 2 0 0 1 1.8 0l8 4a0.6 0.6 0 0 1 0 1.1l-8 4a2 2 0 0 1-1.8 0l-8-4a0.6 0.6 0 0 1 0-1.1l8-4zM6.5 12v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4M21.2 9.8v5.7"
+)
+const FolderInputGlyph = /* @__PURE__ */ glyph(
+  "folder-input",
+  "M3 10.2V8a2.5 2.5 0 0 1 2.5-2.5h3.3a2 2 0 0 1 1.6 0.8l0.6 0.8a2 2 0 0 0 1.6 0.8h5.9A2.5 2.5 0 0 1 21 10.4V16a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16M3 13.1h9M9.5 10.6l2.5 2.5-2.5 2.5"
+)
+const PinOffGlyph = /* @__PURE__ */ glyph(
+  "pin-off",
+  "M9 3.5h6M14 3.5v5.2l3 3.7M10 9l-3 3.4a0.8 0.8 0 0 0 0.6 1.3h6.1M12 13.7v6.8M4 4l16 16"
+)
+const AudioLinesGlyph = /* @__PURE__ */ glyph(
+  "audio-lines",
+  "M4 10.5v3M8 7v10M12 4v16M16 8v8M20 10.5v3"
+)
+const LaughGlyph = /* @__PURE__ */ glyph(
+  "laugh",
+  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM7.5 13h9a4.5 4.5 0 0 1-9 0zM9 9h0.01M15 9h0.01"
+)
+const GamepadGlyph = /* @__PURE__ */ glyph(
+  "gamepad",
+  "M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7zM8 10v4M6 12h4M15 13.6h0.01M17.8 10.6h0.01"
+)
+const BitcoinGlyph = /* @__PURE__ */ glyph(
+  "bitcoin",
+  "M8.5 5v14M6.5 5h7a3.5 3.5 0 0 1 0 7h-5M13.5 12h0.8a3.5 3.5 0 0 1 0 7H6.5M10 3v2M13.5 3v2M10 19v2M13.5 19v2"
+)
+const FootballGlyph = /* @__PURE__ */ glyph(
+  "football",
+  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8.6l3.2 2.3-1.2 3.8h-4l-1.2-3.8L12 8.6zM12 8.6V3M15.2 10.9l5.4-1.7M14 14.7l3.3 4.6M10 14.7l-3.3 4.6M8.8 10.9L3.4 9.2"
+)
+const DumbbellGlyph = /* @__PURE__ */ glyph(
+  "dumbbell",
+  "M5.5 7.5H7A1.5 1.5 0 0 1 8.5 9v6A1.5 1.5 0 0 1 7 16.5H5.5A1.5 1.5 0 0 1 4 15V9a1.5 1.5 0 0 1 1.5-1.5zM17 7.5h1.5A1.5 1.5 0 0 1 20 9v6a1.5 1.5 0 0 1-1.5 1.5H17a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 17 7.5zM8.5 12h7M1.8 10.5v3M22.2 10.5v3"
+)
+const DrumGlyph = /* @__PURE__ */ glyph(
+  "drum",
+  "M12 8.5c3.9 0 7-1.1 7-2.5s-3.1-2.5-7-2.5S5 4.6 5 6s3.1 2.5 7 2.5zM5 6c0 4.5 4.6 5.4 4.6 9 0 2-1 3.4-2.1 5.5h9c-1.1-2.1-2.1-3.5-2.1-5.5 0-3.6 4.6-4.5 4.6-9M9.2 8.3l1.2 4.4M14.8 8.3l-1.2 4.4"
+)
+const ShirtGlyph = /* @__PURE__ */ glyph(
+  "shirt",
+  "M8.5 4L4.2 6.1a1.5 1.5 0 0 0-0.8 1.7l0.7 2.9a1 1 0 0 0 1.2 0.7L7 11v7.5A1.5 1.5 0 0 0 8.5 20h7a1.5 1.5 0 0 0 1.5-1.5V11l1.7 0.4a1 1 0 0 0 1.2-0.7l0.7-2.9a1.5 1.5 0 0 0-0.8-1.7L15.5 4a3.5 3.5 0 0 1-7 0z"
+)
+const PawPrintGlyph = /* @__PURE__ */ glyph(
+  "paw-print",
+  "M12 12.3c2.6 0 5 2.8 5 5.2 0 1.7-1.2 2.7-2.6 2.7-1 0-1.6-0.5-2.4-0.5s-1.4 0.5-2.4 0.5C8.2 20.2 7 19.2 7 17.5c0-2.4 2.4-5.2 5-5.2zM4.8 13.6a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM9 8.3a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM15 8.3a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19.2 13.6a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"
+)
+const PlaneGlyph = /* @__PURE__ */ glyph(
+  "plane",
+  "M12 2.8c1 0 1.7 1 1.7 2.4V9l7 4.4v2.1l-7-2.1v4.2l2.3 1.7v1.6L12 19.9l-4 1v-1.6l2.3-1.7v-4.2l-7 2.1v-2.1l7-4.4V5.2c0-1.4 0.7-2.4 1.7-2.4z"
+)
+const RouteGlyph = /* @__PURE__ */ glyph(
+  "route",
+  "M6 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 18.5h8a3.25 3.25 0 0 0 0-6.5h-9a3.25 3.25 0 0 1 0-6.5h8"
+)
+const CarGlyph = /* @__PURE__ */ glyph(
+  "car",
+  "M5 16.5H4A1.5 1.5 0 0 1 2.5 15v-2.2A2 2 0 0 1 4 10.9l1.5-0.4 2-3.3a2 2 0 0 1 1.7-1h4.5a2 2 0 0 1 1.5 0.7l3 3.6 1.8 0.4a2 2 0 0 1 1.5 1.9V15a1.5 1.5 0 0 1-1.5 1.5h-1M9 16.5h6M7 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 10.5h12.7M11.8 6.2v4.3"
+)
+const ScrollTextGlyph = /* @__PURE__ */ glyph(
+  "scroll-text",
+  "M7 7H3V5.5a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V15h10v3.5a2 2 0 0 1-2 2H9M5 3.5h11.5a2 2 0 0 1 2 2V15M10.5 7.5H15M10.5 11H15"
+)
+const BabyGlyph = /* @__PURE__ */ glyph(
+  "baby",
+  "M12 20a7.6 7.6 0 0 0 7.3-5.5 2 2 0 0 0 0-4 7.6 7.6 0 0 0-14.6 0 2 2 0 0 0 0 4A7.6 7.6 0 0 0 12 20zM12 4.8c1.4 0 2.2 0.8 2.2 1.8s-0.8 1.6-1.6 1.6M9 12h0.01M15 12h0.01M10 15.7c1.2 0.8 2.8 0.8 4 0"
+)
 
 export {
   ArrowRightGlyph as ArrowRight,
@@ -1688,6 +1788,58 @@ export {
   ShuffleGlyph as ShuffleIcon,
   CornerDownLeftGlyph as CornerDownLeft,
   CornerDownLeftGlyph as CornerDownLeftIcon,
+  ListChecksGlyph as ListChecks,
+  ListChecksGlyph as ListChecksIcon,
+  FilesGlyph as Files,
+  FilesGlyph as FilesIcon,
+  PuzzleGlyph as Puzzle,
+  PuzzleGlyph as PuzzleIcon,
+  HammerGlyph as Hammer,
+  HammerGlyph as HammerIcon,
+  GaugeGlyph as Gauge,
+  GaugeGlyph as GaugeIcon,
+  SignalGlyph as Signal,
+  SignalGlyph as SignalIcon,
+  LanguagesGlyph as Languages,
+  LanguagesGlyph as LanguagesIcon,
+  PlugGlyph as Plug,
+  PlugGlyph as PlugIcon,
+  GraduationCapGlyph as GraduationCap,
+  GraduationCapGlyph as GraduationCapIcon,
+  FolderInputGlyph as FolderInput,
+  FolderInputGlyph as FolderInputIcon,
+  PinOffGlyph as PinOff,
+  PinOffGlyph as PinOffIcon,
+  AudioLinesGlyph as AudioLines,
+  AudioLinesGlyph as AudioLinesIcon,
+  LaughGlyph as Laugh,
+  LaughGlyph as LaughIcon,
+  LaughGlyph as FaceGrinning,
+  LaughGlyph as FaceGrinningIcon,
+  GamepadGlyph as Gamepad2,
+  GamepadGlyph as Gamepad2Icon,
+  BitcoinGlyph as Bitcoin,
+  BitcoinGlyph as BitcoinIcon,
+  FootballGlyph as Football,
+  FootballGlyph as FootballIcon,
+  DumbbellGlyph as Dumbbell,
+  DumbbellGlyph as DumbbellIcon,
+  DrumGlyph as Drum,
+  DrumGlyph as DrumIcon,
+  ShirtGlyph as Shirt,
+  ShirtGlyph as ShirtIcon,
+  PawPrintGlyph as PawPrint,
+  PawPrintGlyph as PawPrintIcon,
+  PlaneGlyph as Plane,
+  PlaneGlyph as PlaneIcon,
+  RouteGlyph as Route,
+  RouteGlyph as RouteIcon,
+  CarGlyph as Car,
+  CarGlyph as CarIcon,
+  ScrollTextGlyph as ScrollText,
+  ScrollTextGlyph as ScrollTextIcon,
+  BabyGlyph as Baby,
+  BabyGlyph as BabyIcon,
 }
 
 // END GENERATED: icons

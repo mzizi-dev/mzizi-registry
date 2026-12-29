@@ -169,6 +169,7 @@
 }
 
 [data-slot="menu-trigger"] {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,6 +182,13 @@
   background-color: transparent;
   color: inherit;
   cursor: pointer;
+}
+
+/* The tap area keeps to the floor, however small the button is drawn. */
+[data-slot="menu-trigger"]::after {
+  position: absolute;
+  inset: calc((min(var(--size-control-icon), var(--target-floor)) - var(--target-floor)) / 2 - 1px);
+  content: "";
 }
 
 /* Three bars drawn from one element, so no icon font or image is needed. */
@@ -407,9 +415,9 @@
 
 /* ── Desktop: the sidebar sits in place and the header shows its links. ───── */
 @media (min-width: 50rem) {
-  [data-slot="menu-trigger"],
-  [data-slot="sidebar-brand"],
-  [data-slot="sidebar-separator"] {
+  /* As specific as the rule that draws the brand, so the sidebar's copy stays hidden here. */
+  [data-slot="docs-shell"]
+    :is([data-slot="menu-trigger"], [data-slot="sidebar-brand"], [data-slot="sidebar-separator"]) {
     display: none;
   }
 

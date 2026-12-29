@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -71,6 +71,14 @@
       "description": "The brand's mineral. Its brand fill (`--color-<mineral>-brand`, text `-on-brand`) colours primary actions and the current nav indicator inside the shell, through `--app-accent` / `--app-accent-foreground`. Text links and the focus ring keep the contrast-safe `--primary` / `--ring`."
     },
     {
+      "name": "drawer",
+      "type": "\"over\" | \"slide\"",
+      "required": false,
+      "default": "over",
+      "values": ["over", "slide"],
+      "description": "Below 64rem: \"over\" lays the sidebar over the page, \"slide\" moves the page aside so that its edge stays in view."
+    },
+    {
       "name": "id",
       "type": "string",
       "required": false,
@@ -96,7 +104,7 @@
     },
     {
       "name": "sidebar-footer",
-      "description": "Beside the collapse toggle at the foot of the sidebar."
+      "description": "At the foot of the sidebar, on a phone as well, such as the account and a button for a new chat. On a desktop it is beside the collapse toggle."
     },
     {
       "name": "header",
@@ -134,12 +142,14 @@
   ],
   "behaviour": [
     "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
-    "Below 64rem the same <aside> is a Popover API drawer, opened by the top bar's menu button and closed by its close button, Escape or a click outside (light dismiss). The nav is never rendered twice.",
+    "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by its bottom-left close button (outside the scrolling navigation, with safe-area clearance), Escape or a click outside (light dismiss). The nav is never rendered twice.",
     "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
     "The footer renders only when there are `footerLinks` or a `footer` slot.",
-    "With a `header` the shell draws no top bar and no collapse toggle of its own, and carries data-look=\"shell\"."
+    "With a `header` the shell draws no top bar and no collapse toggle of its own, and carries data-look=\"shell\".",
+    "Choosing a link in the open drawer closes it, also where the app changes the page itself.",
+    "With `drawer=\"slide\"` the page moves aside in 200ms, and at once for someone who asked for less motion."
   ],
   "states": {
     "default": {
@@ -218,6 +228,24 @@
         "nav": "<nav aria-label='Sections'><a href='/a'>A</a></nav>",
         "default": "<h1>Page</h1>"
       }
+    },
+    "slide": {
+      "description": "The page moves aside on a phone, and the foot is there too.",
+      "props": {
+        "id": "c",
+        "drawer": "slide"
+      },
+      "slots": {
+        "brand": "<a href='/'>Brand</a>",
+        "workspace": "<a href='/'>Workspace</a>",
+        "search": "<button type='button'>Search</button>",
+        "nav": "<nav aria-label='Sections'><a href='/a'>A</a></nav>",
+        "actions": "<a href='/ai'>Ask AI</a>",
+        "account": "<span>account</span>",
+        "default": "<h1>Page</h1>",
+        "footer": "Footer text",
+        "sidebar-footer": "<a href='/me'>Tendai</a>"
+      }
     }
   },
   "accessibility": {
@@ -253,6 +281,12 @@
     ]
   },
   "density": [
+    {
+      "part": "drawer close button",
+      "select": "[data-slot=\"sidebar-mobile-foot\"] > button",
+      "fine": 33,
+      "coarse": 45
+    },
     {
       "part": "top bar",
       "select": "header[data-slot=\"app-topbar\"]",
@@ -328,12 +362,18 @@
       "count": 1
     },
     {
-      "say": "The close button hides the drawer.",
-      "select": "button[popovertarget=\"c-sidebar\"][popovertargetaction=\"hide\"]",
+      "say": "The close button hides the drawer from its dedicated mobile footer.",
+      "select": "[data-slot=\"sidebar-mobile-foot\"] > button[popovertarget=\"c-sidebar\"][popovertargetaction=\"hide\"]",
       "count": 1,
       "attr": {
         "aria-label": "Close menu"
       }
+    },
+    {
+      "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
+      "state": "*",
+      "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
     },
     {
       "say": "Collapse is a checkbox, unchecked by default.",
@@ -425,6 +465,18 @@
       "attr": {
         "data-look": false
       }
+    },
+    {
+      "say": "The page moves aside.",
+      "state": "slide",
+      "select": "[data-slot=\"app-shell\"][data-drawer=\"slide\"]",
+      "count": 1
+    },
+    {
+      "say": "Its foot is drawn at every width.",
+      "state": "slide",
+      "select": "[data-slot=\"sidebar-foot\"]:not([data-wide]) a[href=\"/me\"]",
+      "count": 1
     }
   ],
   "gaps": [

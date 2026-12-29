@@ -78,3 +78,16 @@ export function formatMoney(money: Money, locale: string, display: CurrencyDispl
   // A decimal string keeps the exact value (Intl.NumberFormat v3).
   return format.format(value as unknown as number)
 }
+
+/**
+ * Display-only adapter for legacy ticket controls, whose prices are expressed
+ * in major units. Do not use for payment arithmetic. Preserve a malformed
+ * currency label rather than silently displaying the amount in another unit.
+ */
+export function formatTicketPrice(amount: number, currency: string, locale: string | undefined): string {
+  const code = currency.trim().toUpperCase()
+  if (!isCurrencyCode(code)) {
+    return [code, new Intl.NumberFormat(locale).format(amount)].filter(Boolean).join(" ")
+  }
+  return new Intl.NumberFormat(locale, { style: "currency", currency: code }).format(amount)
+}

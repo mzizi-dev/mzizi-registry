@@ -96,7 +96,7 @@ function SymptomChecker({
         onChange={(e) => setDescription(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && addSymptom()}
         placeholder="What are you experiencing?"
-        className="h-12 w-full rounded-full border border-input bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+        className="h-12 w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
       />
 
       {/* Severity */}
@@ -116,7 +116,7 @@ function SymptomChecker({
       <select
         value={duration}
         onChange={(e) => setDuration(e.target.value)}
-        className="h-control-lg pointer-coarse:h-touch-min w-full rounded-full border border-input bg-input/30 px-4 text-sm outline-none"
+        className="h-control-lg pointer-coarse:h-touch-min w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none"
         aria-label="Duration"
       >
         {durations.map((d) => (

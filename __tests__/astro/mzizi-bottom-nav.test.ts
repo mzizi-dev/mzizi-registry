@@ -29,6 +29,24 @@ const marks = (html: string) =>
   );
 
 describe("mzizi-bottom-nav.astro", () => {
+  it("leaves out a locked place, with its address", async () => {
+    const html = await container.renderToString(BottomNav, {
+      props: {
+        items: [
+          ...items,
+          {
+            href: "/admin",
+            label: "Admin",
+            icon: "settings",
+            locked: "Admins only",
+          },
+        ],
+      },
+    });
+    expect(marks(html)).toHaveLength(3);
+    expect(html).not.toContain("/admin");
+  });
+
   it("marks the place the menu's current names", async () => {
     const html = await container.renderToString(BottomNav, {
       props: { items, current: "/events" },
@@ -48,14 +66,21 @@ describe("mzizi-bottom-nav.astro", () => {
   });
 
   it("holds five places in the pill, and sets one apart only when it says aside", async () => {
-    const five = ["a", "b", "c", "d", "e"].map((id) => ({ href: `/${id}`, label: id }));
+    const five = ["a", "b", "c", "d", "e"].map((id) => ({
+      href: `/${id}`,
+      label: id,
+    }));
     const inPill = (html: string) =>
       html.split("</div>")[0]!.match(/data-slot="bottom-nav-item"/g)!.length;
-    const plain = await container.renderToString(BottomNav, { props: { items: five } });
+    const plain = await container.renderToString(BottomNav, {
+      props: { items: five },
+    });
     expect(inPill(plain)).toBe(5);
     expect(plain).not.toContain("data-aside");
     const apart = await container.renderToString(BottomNav, {
-      props: { items: five.map((item) => ({ ...item, aside: item.label === "c" })) },
+      props: {
+        items: five.map((item) => ({ ...item, aside: item.label === "c" })),
+      },
     });
     expect(inPill(apart)).toBe(4);
     expect(apart).toMatch(/href="\/c"[^>]*data-aside/);

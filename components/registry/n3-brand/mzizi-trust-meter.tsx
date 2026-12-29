@@ -218,7 +218,7 @@ function MziziTrustMeter({
       label: "Ubuntu",
       icon: "heart",
       value: ubuntuScore,
-      text: "text-tanzanite",
+      text: "text-tanzanite-text",
       fill: "fill-tanzanite",
       detail: ubuntuPoints != null ? `${ubuntuPoints.toLocaleString()} points` : undefined,
     },

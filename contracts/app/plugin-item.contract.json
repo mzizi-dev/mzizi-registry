@@ -1,0 +1,247 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/plugin-item",
+  "title": "PluginItem",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "One plugin or outside service: what it is, whether it is connected, in words and a picture, and the one thing to do about it.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-plugin-item",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/PluginItem.astro",
+      "since": "2.6.0"
+    },
+    "tsx": {
+      "registry": "mzizi-plugin-item",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "What it is called."
+    },
+    {
+      "name": "summary",
+      "type": "string | null",
+      "required": false,
+      "description": "What it is for, in a few words."
+    },
+    {
+      "name": "state",
+      "type": "\"available\" | \"connecting\" | \"connected\" | \"reconnect\" | \"failed\" | \"off\"",
+      "required": false,
+      "values": [
+        "available",
+        "connecting",
+        "connected",
+        "reconnect",
+        "failed",
+        "off"
+      ],
+      "description": "Whether it is connected. Leave it out when there is nothing to connect. An app says which of its own states is which."
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false,
+      "description": "The state in words, in the reader's language."
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "required": false,
+      "description": "Short words after the state, such as who is signed in."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "default": "plug",
+      "description": "Its picture, when it has no brand mark of its own."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "The plugin's own page."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The words on the button, such as \"Connect\"."
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names the button. Starts with the same words as `action`, and says which plugin."
+    },
+    {
+      "name": "actionHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the button goes, such as a sign-in page. It is then a link."
+    },
+    {
+      "name": "plugin",
+      "type": "string",
+      "required": false,
+      "description": "The app's own id for it, on `data-plugin`."
+    }
+  ],
+  "slots": [
+    {
+      "name": "mark",
+      "description": "The plugin's own brand mark, in place of the icon."
+    },
+    {
+      "name": "control",
+      "description": "A menu or a switch."
+    }
+  ],
+  "behaviour": [
+    "What is not given is not drawn.",
+    "`action` is a button that the app listens for, or a link with `actionHref`.",
+    "An `actionHref` that runs a script leaves a button that can't be pressed.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "name": "Kweli",
+        "summary": "Businesses and places.",
+        "state": "reconnect",
+        "note": "Tariro",
+        "href": "/plugins/kweli",
+        "action": "Sign in",
+        "plugin": "kweli"
+      },
+      "slots": {
+        "control": "<button type='button' id='x'>More</button>"
+      }
+    },
+    "listed": {
+      "props": {
+        "name": "News",
+        "href": "javascript:alert(1)"
+      },
+      "slots": {
+        "mark": "<img id='m' src='/news.svg' alt='' />"
+      }
+    },
+    "link": {
+      "props": {
+        "name": "Events",
+        "state": "available",
+        "stateLabel": "Haina kubatanidzwa",
+        "action": "Batanidza",
+        "actionLabel": "Batanidza Events",
+        "actionHref": "/sign-in"
+      }
+    },
+    "unsafe": {
+      "props": {
+        "name": "Events",
+        "action": "Connect",
+        "actionHref": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["link (with `href` or `actionHref`)", "button (with `action`)"],
+    "keyboard": [
+      "Tab reaches the plugin's link, the button and each control in order."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The button is named by its words and the plugin's name, so that a list of them can be told apart.",
+      "The state's picture is decorative: its words stand beside it.",
+      "The row says nothing by itself when its state changes: an app that changes it in place says so in a live region."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.4.4", "2.5.3", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--destructive",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--space-control-gap",
+      "--status-success-text",
+      "--status-warning-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the button: the app listens for it. With `actionHref` it works."
+  },
+  "responsive": [
+    "The button goes under the text where there is no room beside it."
+  ],
+  "contract": "contract\n  slot is \"mzizi-plugin-item\"\n  when default shows span \"Kweli\"\n  when default shows span \"Signed out\"\n  uses plugin-text\nend",
+  "checks": [
+    {
+      "say": "The state is in words.",
+      "select": "[data-slot=\"plugin-state\"]",
+      "count": 1,
+      "text": "Signed out"
+    },
+    {
+      "say": "The text is the link.",
+      "select": "a[href=\"/plugins/kweli\"][data-slot=\"plugin-text\"]",
+      "count": 1
+    },
+    {
+      "say": "The button says which plugin.",
+      "select": "button[aria-label=\"Sign in: Kweli\"][data-slot=\"plugin-action\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "listed",
+      "select": "[data-slot=\"plugin-about\"], [data-slot=\"plugin-action\"]",
+      "absent": true
+    },
+    {
+      "say": "Its own mark stands in place of the icon.",
+      "state": "listed",
+      "select": "[data-slot=\"plugin-mark\"] > #m",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is not a link.",
+      "state": "listed",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "The button can be a link, in the reader's language.",
+      "state": "link",
+      "select": "a[href=\"/sign-in\"][aria-label=\"Batanidza Events\"]",
+      "count": 1
+    },
+    {
+      "say": "A button to an unsafe address can't be pressed.",
+      "state": "unsafe",
+      "select": "button[disabled][data-slot=\"plugin-action\"]",
+      "count": 1
+    }
+  ]
+}

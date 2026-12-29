@@ -525,6 +525,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "state",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false
     }
   ],
   "app-bar-chart": [
@@ -863,6 +868,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "level",
       "type": "2 | 3 | 4",
       "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false
     }
   ],
   "app-filter-bar": [
@@ -1092,6 +1102,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "titleId",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "description",
       "type": "string",
       "required": false
@@ -1257,6 +1272,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "accent",
       "type": "Accent",
+      "required": false
+    },
+    {
+      "name": "drawer",
+      "type": "\"over\" | \"slide\"",
       "required": false
     },
     {
@@ -1440,6 +1460,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "level",
       "type": "2 | 3 | 4",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
       "required": false
     }
   ],
@@ -6655,6 +6680,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-action-menu": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "items",
+      "type": "ActionMenuItem[]",
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onAction",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  ],
   "mzizi-action-sheet": [
     {
       "name": "open",
@@ -7132,6 +7189,58 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "config",
       "type": "Partial<ChaosConfig>",
+      "required": false
+    }
+  ],
+  "mzizi-chat-message": [
+    {
+      "name": "from",
+      "type": "\"me\" | \"other\" | \"assistant\"",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "showName",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "receipt",
+      "type": "MessageReceipt | null",
+      "required": false
+    },
+    {
+      "name": "receiptLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "attachments",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
       "required": false
     }
   ],
@@ -8228,12 +8337,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "mzizi-footer": [
     {
-      "name": "sections",
-      "type": "FooterSection[]",
-      "required": false
+      "name": "appName",
+      "type": "string",
+      "required": true
     },
     {
-      "name": "companyName",
+      "name": "currentApp",
       "type": "string",
       "required": false
     },
@@ -8243,8 +8352,63 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "showMineralStrip",
-      "type": "boolean",
+      "name": "brand",
+      "type": "BrandName",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "sections",
+      "type": "readonly FooterSection[]",
+      "required": false
+    },
+    {
+      "name": "apps",
+      "type": "readonly BunduApp[]",
+      "required": false
+    },
+    {
+      "name": "languages",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "controls",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "notice",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "credits",
+      "type": "React.ReactNode",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<FooterLabels>",
+      "required": false
+    },
+    {
+      "name": "searchKeys",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "year",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "linkAs",
+      "type": "React.ElementType",
       "required": false
     }
   ],
@@ -9073,6 +9237,103 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-message-box": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false
+    },
+    {
+      "name": "maxlength",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "sendLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "stopLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "method",
+      "type": "\"get\" | \"post\"",
+      "required": false
+    },
+    {
+      "name": "onSend",
+      "type": "(value: string) => boolean | void",
+      "required": false
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "picks",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "notes",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "attachments",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "tools",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "end",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "mzizi-message-bubble": [
     {
       "name": "loading",
@@ -9770,6 +10031,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-pick-list": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "items",
+      "type": "PickItem[]",
+      "required": false
+    },
+    {
+      "name": "field",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onPick",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  ],
   "mzizi-place-card": [
     {
       "name": "loading",
@@ -9913,6 +10211,78 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-plugin-item": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "summary",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "PluginState",
+      "required": false
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "actionHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onAction",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "plugin",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "mark",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "control",
+      "type": "ReactNode",
       "required": false
     }
   ],
@@ -10229,7 +10599,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "mzizi-profile-parts": [
     {
-      "name": "what",
+      "name": "loadingText",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "failedText",
       "type": "string",
       "required": true
     },
@@ -10280,6 +10655,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "columns",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-profile-words": [
+    {
+      "name": "words",
+      "type": "Partial<ProfileWords>",
       "required": false
     }
   ],
@@ -10471,6 +10853,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "tiers",
       "type": "RegistrationTier[]",
       "required": true
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false
     },
     {
       "name": "selectedTierId",
@@ -10780,6 +11172,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "spotsRemaining",
       "type": "number",
       "required": false
@@ -10808,6 +11210,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "full",
       "type": "boolean",
       "required": false
+    }
+  ],
+  "mzizi-search-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
     }
   ],
   "mzizi-search-view": [
@@ -11009,6 +11418,33 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "copied",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-side-panel": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "wideLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "foot",
+      "type": "ReactNode",
       "required": false
     }
   ],
@@ -11242,6 +11678,110 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onRetry",
       "type": "() => void",
+      "required": false
+    }
+  ],
+  "mzizi-task-column": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "level",
+      "type": "2 | 3",
+      "required": false
+    }
+  ],
+  "mzizi-task-item": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "state",
+      "type": "TaskState",
+      "required": true
+    },
+    {
+      "name": "stateLabel",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"row\" | \"card\"",
+      "required": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "project",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "when",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "assignee",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "progress",
+      "type": "TaskProgress | null",
+      "required": false
+    },
+    {
+      "name": "tick",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onTick",
+      "type": "(done: boolean) => void",
+      "required": false
+    },
+    {
+      "name": "task",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "preview",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "review",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "control",
+      "type": "ReactNode",
       "required": false
     }
   ],
@@ -14616,6 +15156,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onChange",
       "type": "(size: TextSize) => void",
+      "required": false
+    }
+  ],
+  "theme-toggle": [
+    {
+      "name": "labels",
+      "type": "Partial<Record<Theme, string>>",
       "required": false
     }
   ],

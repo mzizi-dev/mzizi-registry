@@ -195,6 +195,57 @@ function indexDisk() {
 
 // ─── Checks ─────────────────────────────────────────────────────────────────
 
+/**
+ * `architecture` re-exports this repository's own database readers, which are not for an app to
+ * install. What becomes of them is #403.
+ */
+const KNOWN_UNRESOLVED = new Set(["architecture lib/db"])
+
+/** `lib/utils/index.tsx` and `lib/utils` name the same import. */
+const importPath = (p) => p.replace(/\.(tsx?|astro)$/, "").replace(/\/index$/, "")
+
+/** Which items install which import path, and everything each item brings with it. */
+function installIndex(items) {
+  const byName = new Map(items.map((i) => [i.name, i]))
+  const byPath = new Map()
+  for (const item of items)
+    for (const { target } of item.files ?? [])
+      if (target) byPath.set(importPath(target), [...(byPath.get(importPath(target)) ?? []), item.name])
+  const brings = (name) => {
+    const seen = new Set()
+    const queue = [name]
+    while (queue.length) {
+      const next = queue.pop()
+      if (seen.has(next) || !byName.has(next)) continue
+      seen.add(next)
+      for (const dep of byName.get(next).registryDependencies ?? []) queue.push(dep.split("/").pop())
+    }
+    return seen
+  }
+  return { byPath, brings }
+}
+
+/**
+ * The `@/…` imports of an item that neither it nor anything it depends on installs, each with the
+ * item that would. `lib/utils` is left out: `shadcn init` writes it in every project.
+ */
+function missingImports(item, { byPath, brings }) {
+  const out = []
+  let brought
+  for (const { path } of item.files ?? []) {
+    if (!/\.tsx?$/.test(path ?? "") || !existsSync(join(ROOT, path))) continue
+    for (const { fileName } of ts.preProcessFile(readFileSync(join(ROOT, path), "utf8")).importedFiles) {
+      if (!fileName.startsWith("@/")) continue
+      const spec = importPath(fileName.slice(2))
+      if (spec === "lib/utils") continue
+      const owners = byPath.get(spec) ?? []
+      brought ??= brings(item.name)
+      if (!owners.some((o) => brought.has(o))) out.push([spec, owners[0]])
+    }
+  }
+  return out
+}
+
 function main() {
   if (!existsSync(REGISTRY_JSON)) {
     console.error("✗ registry.json is missing. It is authored — restore it from git.")
@@ -210,6 +261,7 @@ function main() {
 
   const disk = indexDisk()
   const names = new Set(items.map((i) => i.name))
+  const install = installIndex(items)
 
   for (const item of items) {
     const n = item.name ?? "(unnamed)"
@@ -276,6 +328,17 @@ function main() {
         "carries both cssVars/css and files[]. Keep the token DATA and the typed accessor " +
           "as separate items (mzizi-tokens vs mzizi-tokens-typescript) so a non-React " +
           "consumer can take the tokens without the TypeScript."
+      )
+    }
+
+    // — everything a component imports must be installed with it —
+    for (const [spec, owner] of missingImports(item, install)) {
+      if (KNOWN_UNRESOLVED.has(`${n} ${spec}`)) continue
+      err(
+        n,
+        owner
+          ? `imports "@/${spec}" but does not install it. Add ${owner} to its registryDependencies.`
+          : `imports "@/${spec}", which no registry item installs. An app that adds it does not compile.`
       )
     }
 

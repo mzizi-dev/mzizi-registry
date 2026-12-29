@@ -12,7 +12,7 @@ Four families, all in one format. Astro is the default web UI, so every contract
 
 **One contract per component, whatever the language** (owner, 2026-10-05; [#427](https://github.com/mzizi-dev/mzizi-registry/issues/427)). The contract is the only place a component's clauses, checks and density are written, and every format is held to that one file. Where a `contract`-identity `.rs` needs the clauses inline (`pub const CONTRACT`, which its crate exports), `pnpm contracts:sync` writes them from here and `pnpm contracts:sync:check` fails CI if the copy drifts; the `.rs` never carries contract text of its own.
 
-`@bundu/ui` (`mzizi-dev/packages-npm`) is built from these files at a pinned registry commit (`pnpm registry:sync` there), and its CI fails if the package drifts from the registry.
+`@bundu/ui` (`mzizi-dev/bundu-sdk`) is built from these files at a pinned registry commit (`pnpm registry:sync` there), and its CI fails if the package drifts from the registry.
 
 ## What a contract is
 
@@ -43,7 +43,7 @@ Every format that exists is tested against the contract, here:
 - **Astro (every contract).** `__tests__/astro/contracts.test.ts` (`pnpm test:astro`) renders each contract's `.astro` (`implementations.astro.registry`) in every state through Astro's container API, with no framework renderer registered, and evaluates the clauses, checks, density and the brand-overlay rule, the no-JS rule, and that the `.astro` file's props and slots are exactly the contract's. It also fails if a registry `.astro` implements no contract.
 - **React (every contract).** Where `implementations.tsx.identity` is `contract`, `__tests__/contracts/tsx-contracts.test.tsx` renders the `.tsx` in every state (react-dom/server) and holds it to the whole contract with the same runner, `runner.ts`. Its header documents how a contract maps onto React props (`class` → `className`, named slots → camelCase props, `requestUrl` where Astro reads the request). The seven app primitives' `.tsx` are the registry's own `button`, `badge`, `card`, `alert`, `input`, `label` and `skeleton`: they keep the registry's variants and share only the identity their contract names (`slot`, `slot+role` or `slot+variants`), which `__tests__/contracts/contracts.test.tsx` checks.
 - **Rust (where it exists).** `contracts.test.tsx` checks each declared `.rs` sibling emits the same `data-slot`, variants and role; the crates' own `tests/contract.rs` check each `.rs` against its `.tsx`. Where `implementations.rs.identity` is `contract`, `mzizi-rs/crates/mzizi-ui/tests/contracts_json.rs` renders the `.rs` in every state (server-side render) and holds it to the whole contract (every clause, check and density row) through the shared evaluator in `mzizi-rs/contract-eval/`.
-- **The package.** `mzizi-dev/packages-npm` ships a copy of this directory and of `runner.ts` in `@bundu/ui` and runs the same contracts against the built package. Never edit the copies there: change them here and bump that repo's registry pin.
+- **The package.** `mzizi-dev/bundu-sdk` ships a copy of this directory and of `runner.ts` in `@bundu/ui` and runs the same contracts against the built package. Never edit the copies there: change them here and bump that repo's registry pin.
 
 ## Coverage
 
@@ -51,22 +51,22 @@ Every format that exists is tested against the contract, here:
 
 | Contract                 | Component         | Node | Version | Astro `.astro`              | React `.tsx`                        | Rust `.rs`                   |
 | ------------------------ | ----------------- | ---- | ------- | --------------------------- | ----------------------------------- | ---------------------------- |
-| `app/app-shell`          | AppShell          | N7   | 1.2.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
+| `app/app-shell`          | AppShell          | N7   | 1.4.0   | `app-shell`                 | `app-shell` (contract)              | —                            |
 | `app/header`             | Header            | N7   | 1.1.0   | `mzizi-header`              | —                                   | —                            |
 | `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                   | —                            |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)        | `mzizi-update-prompt` (slot) |
-| `app/side-nav`           | SideNav           | N7   | 1.0.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                            |
+| `app/side-nav`           | SideNav           | N7   | 1.1.0   | `app-side-nav`              | `app-side-nav` (contract)           | —                            |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract) | —                            |
 | `app/quick-search`       | QuickSearch       | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)       | —                            |
 | `app/command-palette`    | CommandPalette    | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)    | —                            |
 | `app/top-bar-action`     | TopBarAction      | N7   | 1.0.0   | `app-top-bar-action`        | `app-top-bar-action` (contract)     | —                            |
-| `app/page-header`        | PageHeader        | N6   | 1.0.0   | `app-page-header`           | `app-page-header` (contract)        | —                            |
+| `app/page-header`        | PageHeader        | N6   | 1.1.0   | `app-page-header`           | `app-page-header` (contract)        | —                            |
 | `app/toolbar`            | Toolbar           | N6   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)            | —                            |
 | `app/toolbar-menu`       | ToolbarMenu       | N6   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)       | —                            |
 | `app/stat-tiles`         | StatTiles         | N6   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)         | —                            |
 | `app/stat-tile`          | StatTile          | N6   | 1.0.0   | `app-stat-tile`             | `app-stat-tile` (contract)          | —                            |
 | `app/info-tip`           | InfoTip           | N6   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)           | —                            |
-| `app/empty-state`        | EmptyState        | N6   | 1.0.0   | `app-empty-state`           | `app-empty-state` (contract)        | —                            |
+| `app/empty-state`        | EmptyState        | N6   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)        | —                            |
 | `app/brand-mark`         | BrandMark         | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)         | —                            |
 | `app/data-table`         | DataTable         | N6   | 1.2.0   | `app-data-table`            | `app-data-table` (contract)         | —                            |
 | `app/plan-summary`       | PlanSummary       | N6   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)       | —                            |
@@ -77,7 +77,7 @@ Every format that exists is tested against the contract, here:
 | `app/detail-panel`       | DetailPanel       | N6   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)       | —                            |
 | `app/form-layout`        | FormLayout        | N6   | 1.1.0   | `app-form-layout`           | `app-form-layout` (contract)        | —                            |
 | `app/form-field`         | FormField         | N6   | 1.2.0   | `app-form-field`            | `app-form-field` (contract)         | —                            |
-| `app/state-message`      | StateMessage      | N6   | 1.0.0   | `app-state-message`         | `app-state-message` (contract)      | —                            |
+| `app/state-message`      | StateMessage      | N6   | 1.1.0   | `app-state-message`         | `app-state-message` (contract)      | —                            |
 | `app/toast`              | Toast             | N6   | 1.0.0   | `app-toast`                 | `app-toast` (contract)              | —                            |
 | `app/account-menu`       | AccountMenu       | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)       | —                            |
 | `app/account-panel`      | AccountPanel      | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)      | —                            |
@@ -86,7 +86,7 @@ Every format that exists is tested against the contract, here:
 | `app/button`             | Button            | N2   | 1.0.0   | `app-button`                | `app-button` (contract)             | —                            |
 | `app/badge`              | Badge             | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)             | `badge` (slot+variants)      |
 | `app/card`               | Card              | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)               | —                            |
-| `app/alert`              | Alert             | N2   | 1.0.0   | `app-alert`                 | `app-alert` (contract)              | —                            |
+| `app/alert`              | Alert             | N2   | 1.1.0   | `app-alert`                 | `app-alert` (contract)              | —                            |
 | `app/input`              | Input             | N2   | 1.0.0   | `app-input`                 | `app-input` (contract)              | —                            |
 | `app/label`              | Label             | N2   | 1.0.0   | `app-label`                 | `app-label` (contract)              | —                            |
 | `app/skeleton`           | Skeleton          | N2   | 1.0.0   | `app-skeleton`              | `app-skeleton` (contract)           | —                            |
@@ -96,6 +96,15 @@ Every format that exists is tested against the contract, here:
 | `app/profile-page`       | ProfilePage       | N13  | 1.0.0   | `mzizi-profile-page-layout` | —                                   | —                            |
 | `app/settings-group`     | SettingsGroup     | N13  | 1.0.0   | `mzizi-settings-group`      | `mzizi-settings-group` (contract)   | —                            |
 | `app/settings-row`       | SettingsRow       | N13  | 1.0.0   | `mzizi-settings-row`        | `mzizi-settings-row` (contract)     | —                            |
+| `app/pick-list`          | PickList          | N6   | 1.0.0   | `mzizi-pick-list`           | `mzizi-pick-list` (contract)        | —                            |
+| `app/plugin-item`        | PluginItem        | N6   | 1.0.0   | `mzizi-plugin-item`         | `mzizi-plugin-item` (contract)      | —                            |
+| `app/chat-message`       | ChatMessage       | N6   | 1.0.0   | `mzizi-chat-message`        | `mzizi-chat-message` (contract)     | —                            |
+| `app/message-box`        | MessageBox        | N6   | 1.0.0   | `mzizi-message-box`         | `mzizi-message-box` (contract)      | —                            |
+| `app/search-field`       | SearchField       | N6   | 1.0.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)     | —                            |
+| `app/task-item`          | TaskItem          | N6   | 1.0.0   | `mzizi-task-item`           | `mzizi-task-item` (contract)        | —                            |
+| `app/task-column`        | TaskColumn        | N6   | 1.0.0   | `mzizi-task-column`         | `mzizi-task-column` (contract)      | —                            |
+| `app/side-panel`         | SidePanel         | N6   | 1.1.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)       | —                            |
+| `app/action-menu`        | ActionMenu        | N6   | 1.1.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)      | —                            |
 
 ### The Discover Standard (`discover/`)
 
@@ -184,6 +193,6 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 
 ## Adding or changing a contract
 
-1. Edit or add `<family>/<name>.contract.json`; bump its `version`. Change its `.astro` and its `.tsx` in the same pull request. A new family also needs its directory in `FAMILIES` in `__tests__/contracts/contracts.test.tsx` and in `mzizi-dev/packages-npm`'s `scripts/contract-paths.mjs`.
+1. Edit or add `<family>/<name>.contract.json`; bump its `version`. Change its `.astro` and its `.tsx` in the same pull request. A new family also needs its directory in `FAMILIES` in `__tests__/contracts/contracts.test.tsx` and in `mzizi-dev/bundu-sdk`'s `scripts/contract-paths.mjs`.
 2. Update `index.json` (the test fails if a file or version is missing from it) and the coverage table above (the test fails if a row disagrees).
-3. `pnpm test` here (it runs `pnpm test:astro` too): every format must pass the contract before it merges. Then bump `mzizi-dev/packages-npm`'s registry pin and run `pnpm registry:sync` and `pnpm contracts:fetch` there.
+3. `pnpm test` here (it runs `pnpm test:astro` too): every format must pass the contract before it merges. Then bump `mzizi-dev/bundu-sdk`'s registry pin and run `pnpm registry:sync` and `pnpm contracts:fetch` there.

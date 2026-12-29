@@ -22,7 +22,7 @@ component of the Mzizi Dashboard Standard: 45 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`,
 with the coverage table in [`contracts/README.md`](./contracts/README.md) and the reference
 at [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts). Change a
-contract here, never the copy in `mzizi-dev/packages-npm`; `__tests__/contracts/contracts.test.tsx`
+contract here, never the copy in `mzizi-dev/bundu-sdk`; `__tests__/contracts/contracts.test.tsx`
 keeps the index and the coverage table honest.
 
 **One contract per component, whatever the language** (owner, 2026-10-05; #427). The contract
@@ -84,7 +84,7 @@ tsx-contracts.test.tsx` renders every `.tsx` whose contract `identity` is `contr
   holds it to the whole contract with the same runner (`contracts/runner.ts`);
   `__tests__/contracts/contracts.test.tsx` and the crates' `tests/contract.rs` hold the
   identity of the `.rs` siblings.
-- **Packages are built from here.** `mzizi-dev/packages-npm` builds `@bundu/ui`'s `.astro`
+- **Packages are built from here.** `mzizi-dev/bundu-sdk` builds `@bundu/ui`'s `.astro`
   components and modules, `@bundu/server`'s helpers (the TypeScript mirror of
   `mzizi-roots-server`, in `n4-safety/server-*.ts`), the brand assets and the contract runner
   from this repo at a pinned commit (`pnpm registry:sync`), and its CI fails on any drift
@@ -281,7 +281,7 @@ ones, we need to adjust Mzizi so the design is always updating so we maintain co
 
 - **A component an app needs that Mzizi does not have, or a change to one Mzizi has (a
   prop, a variant, a state, a fix), goes upstream to Mzizi immediately**: its contract in
-  this registry (`contracts/`), its build in `@bundu/ui` (`mzizi-dev/packages-npm`), and
+  this registry (`contracts/`), its build in `@bundu/ui` (`mzizi-dev/bundu-sdk`), and
   its page on docs.mzizi.dev, in the same piece of work.
 - **An app keeps a local copy only while that upstream PR is open**, marked at the top of
   the file with `TODO(mzizi): <upstream PR URL>`, and deletes it when the release that

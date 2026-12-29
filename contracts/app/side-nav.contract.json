@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/side-nav",
   "title": "SideNav",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 7,
   "kind": "shell",
   "summary": "An app's navigation, dense like a product console: quiet group labels, one 32px row per item (45px on touch) with an icon and the label, a badge, nested items under a disclosure, and the current item filled with a brand-coloured indicator. Descriptions are tooltips and accessible descriptions, never printed.",
@@ -13,7 +13,10 @@
       "export": "@bundu/ui/app/SideNav.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-side-nav", "identity": "contract" },
+    "tsx": {
+      "registry": "app-side-nav",
+      "identity": "contract"
+    },
     "rs": null,
     "related": ["mzizi-sidebar", "sidebar"]
   },
@@ -62,7 +65,10 @@
     "Exactly one item, the current one, carries aria-current=\"page\" and the filled row with a 2px `--primary` indicator.",
     "An item with children is a <details> disclosure, open when it contains the current page. A parent that is a page itself is listed first among its children (\"Overview\", or `overviewLabel`).",
     "An item's `description` (0.3: `summary`) is a role=\"tooltip\" element and the link's aria-describedby; it is shown on hover and keyboard focus from 64rem, and never printed in the list.",
-    "In AppShell's collapsed rail each tooltip also shows the label, and a nested group is replaced by one rail link to its first item."
+    "In AppShell's collapsed rail each tooltip also shows the label, and a nested group is replaced by one rail link to its first item.",
+    "An item's `count` is drawn after its label (`99+` above 99, nothing at 0), and `countLabel` says it in words. In the rail a dot stands for it.",
+    "An item with `locked` is no link and carries no address: its name and the reason, a lock, aria-disabled=\"true\", still reached with Tab. The command palette leaves it out. The server still refuses the page.",
+    "A group whose items have no picture, such as a day of chats, is not drawn in the rail."
   ],
   "states": {
     "default": {
@@ -120,6 +126,56 @@
           {
             "href": "/b",
             "label": "B"
+          }
+        ]
+      }
+    },
+    "waiting": {
+      "description": "A count, a locked item and a locked item under a branch.",
+      "props": {
+        "current": "/chat",
+        "groups": [
+          {
+            "items": [
+              {
+                "href": "/chat",
+                "label": "Chat",
+                "icon": "message",
+                "count": 3,
+                "countLabel": "3 unread"
+              },
+              {
+                "href": "/tasks",
+                "label": "Tasks",
+                "count": 128
+              },
+              {
+                "href": "/quiet",
+                "label": "Quiet",
+                "count": 0
+              },
+              {
+                "href": "/billing",
+                "label": "Billing",
+                "icon": "wallet",
+                "locked": "Ask the family owner"
+              },
+              {
+                "href": "/farm",
+                "label": "Farm",
+                "children": [
+                  {
+                    "href": "/farm/costs",
+                    "label": "Costs",
+                    "locked": "Not shared with you"
+                  },
+                  {
+                    "href": "/farm/plan",
+                    "label": "Plan"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -183,7 +239,7 @@
     "Fills the sidebar's width; labels truncate rather than wrap.",
     "Tooltips are drawn from 64rem only; on phones the description is still the accessible description."
   ],
-  "contract": "contract\n  slot is \"side-nav\"\n  label is \"Sections\"\n  a \"Home\" min_height 33\n  when default shows a \"News\"\n  when default shows summary \"Content\"\n  when flat shows a \"B\"\nend",
+  "contract": "contract\n  slot is \"side-nav\"\n  label is \"Sections\"\n  a \"Home\" min_height 33\n  when default shows a \"News\"\n  when default shows summary \"Content\"\n  when flat shows a \"B\"\n  when waiting shows span \"Ask the family owner\"\nend",
   "checks": [
     {
       "say": "Exactly one link is the current page.",
@@ -221,6 +277,31 @@
     {
       "say": "A badge is text beside the label.",
       "select": "a[href=\"/analytics\"] span[data-nav-text]",
+      "count": 2
+    },
+    {
+      "say": "A count is drawn, and said in words.",
+      "state": "waiting",
+      "select": "a[href=\"/chat\"] [data-slot=\"nav-count-label\"]",
+      "count": 1,
+      "text": "3 unread"
+    },
+    {
+      "say": "A count of nothing is not drawn.",
+      "state": "waiting",
+      "select": "a[href=\"/quiet\"] [data-slot=\"nav-count\"]",
+      "count": 0
+    },
+    {
+      "say": "A locked place is no link: its address is nowhere.",
+      "state": "waiting",
+      "select": "a[href=\"/billing\"], a[href=\"/farm/costs\"]",
+      "count": 0
+    },
+    {
+      "say": "A locked place says why, and Tab reaches it.",
+      "state": "waiting",
+      "select": "[role=\"link\"][aria-disabled=\"true\"][tabindex=\"0\"][aria-describedby]",
       "count": 2
     }
   ]

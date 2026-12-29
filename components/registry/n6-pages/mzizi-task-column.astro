@@ -1,0 +1,34 @@
+---
+/**
+ * TaskColumn — one column of a board: its name, how many are in it, and its
+ * tasks (`<li>` elements in the default slot, each holding a TaskItem). Put the
+ * columns in one element with `data-slot="task-columns"`: they stand beside each
+ * other where there is room and under each other on a phone, so nothing scrolls
+ * sideways.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
+ * which an app loads once.
+ */
+interface Props {
+  title: string;
+  /** Unique on the page: it names the column. */
+  id: string;
+  count?: number;
+  /** Said when the column holds nothing. */
+  empty?: string;
+  level?: 2 | 3;
+}
+const { title, id, count, empty, level = 2 } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+---
+
+<section data-slot="mzizi-task-column" aria-labelledby={id}>
+  <Heading id={id} data-slot="task-column-title">{title}{count !== undefined && <Fragment>{" "}<span data-slot="task-column-count">{count}</span></Fragment>}</Heading>
+  {
+    empty === undefined ? (
+      <ul role="list" data-slot="task-column-list"><slot /></ul>
+    ) : (
+      <p data-slot="task-column-empty">{empty}</p>
+    )
+  }
+</section>

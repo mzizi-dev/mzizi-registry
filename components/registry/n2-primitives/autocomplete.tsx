@@ -88,7 +88,7 @@ function Autocomplete({
             activeIndex >= 0 ? `autocomplete-option-${activeIndex}` : undefined
           }
           className={cn(
-            "h-12 w-full min-w-0 rounded-full border border-input bg-input/30 px-3 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 md:text-sm"
+            "h-12 w-full min-w-0 rounded-full border border-border-control bg-input/30 px-3 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 md:text-sm"
           )}
           placeholder={placeholder}
           value={value}

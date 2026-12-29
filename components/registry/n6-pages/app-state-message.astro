@@ -20,8 +20,10 @@ interface Props {
   rows?: number;
   /** Heading level of the empty state's title (default 2). */
   level?: 2 | 3 | 4;
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
 }
-const { kind, title, message, rows = 4, level = 2 } = Astro.props;
+const { kind, title, message, rows = 4, level = 2, look } = Astro.props;
 const defaults = {
   empty: { title: "Nothing here yet", variant: "default" },
   error: { title: "Something went wrong", variant: "destructive" },
@@ -43,15 +45,15 @@ const d = defaults[kind];
   ) : kind === "empty" ? (
     <div data-slot="state-empty">
       {Astro.slots.has("default") ? (
-        <EmptyState title={title ?? d.title} message={message} level={level}>
+        <EmptyState title={title ?? d.title} message={message} level={level} look={look}>
           <slot />
         </EmptyState>
       ) : (
-        <EmptyState title={title ?? d.title} message={message} level={level} />
+        <EmptyState title={title ?? d.title} message={message} level={level} look={look} />
       )}
     </div>
   ) : (
-    <Alert variant={d.variant} title={title ?? d.title} state={kind}>
+    <Alert variant={d.variant} title={title ?? d.title} state={kind} look={look}>
       {message && <p>{message}</p>}
       <slot />
     </Alert>

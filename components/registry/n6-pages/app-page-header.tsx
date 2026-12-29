@@ -14,6 +14,8 @@ interface PageHeaderCrumb {
 
 interface PageHeaderProps {
   title: string;
+  /** Put on the <h1>, so a section or a dialog can be named by it (`aria-labelledby`). */
+  titleId?: string;
   description?: string;
   crumbs?: PageHeaderCrumb[];
   /** Link to the page's documentation, shown as a small pill. */
@@ -25,6 +27,7 @@ interface PageHeaderProps {
 
 function PageHeader({
   title,
+  titleId,
   description,
   crumbs = [],
   docsHref,
@@ -38,12 +41,19 @@ function PageHeader({
       className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
       data-slot="page-header"
     >
-      <div className="min-w-0">
+      <div className="min-w-0" data-slot="page-header-text">
         {crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-1">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-1"
+            data-slot="page-header-crumbs"
+          >
             <ol className="flex flex-wrap items-center gap-control-between text-caption text-muted-foreground">
               {crumbs.map((c, i) => (
-                <li key={`${i}-${c.label}`} className="flex items-center gap-control-between">
+                <li
+                  key={`${i}-${c.label}`}
+                  className="flex items-center gap-control-between"
+                >
                   {i > 0 && <span aria-hidden="true">/</span>}
                   {c.href ? (
                     <a
@@ -61,7 +71,13 @@ function PageHeader({
           </nav>
         )}
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-control-between">
-          <h1 className="text-h5 font-semibold tracking-tight">{title}</h1>
+          <h1
+            id={titleId}
+            className="text-h5 font-semibold tracking-tight"
+            data-slot="page-header-title"
+          >
+            {title}
+          </h1>
           {docsHref && (
             <a
               href={String(docsHref)}
@@ -74,13 +90,21 @@ function PageHeader({
           )}
         </div>
         {description && (
-          <p className="mt-1 max-w-prose text-body-sm text-muted-foreground">
+          <p
+            className="mt-1 max-w-prose text-body-sm text-muted-foreground"
+            data-slot="page-header-description"
+          >
             {description}
           </p>
         )}
       </div>
       {hasActions && (
-        <div className="flex shrink-0 flex-wrap gap-control-between">{actions}</div>
+        <div
+          className="flex shrink-0 flex-wrap gap-control-between"
+          data-slot="page-header-actions"
+        >
+          {actions}
+        </div>
       )}
     </header>
   );

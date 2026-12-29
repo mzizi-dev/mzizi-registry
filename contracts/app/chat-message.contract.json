@@ -1,0 +1,224 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/chat-message",
+  "title": "ChatMessage",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "One message in a chat, between people or with an assistant: who wrote it in words, what it says, when, how it is doing, and room for attachments and actions.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-chat-message",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ChatMessage.astro",
+      "since": "2.4.0"
+    },
+    "tsx": {
+      "registry": "mzizi-chat-message",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "from",
+      "type": "\"me\" | \"other\" | \"assistant\"",
+      "required": true,
+      "values": ["me", "other", "assistant"],
+      "description": "Who it is from: the reader, another person or an AI."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Who wrote it, such as \"You\" or \"Tendai\". Read out always, drawn for another person."
+    },
+    {
+      "name": "showName",
+      "type": "boolean",
+      "required": false,
+      "description": "Draw the name. True for another person when it is left out."
+    },
+    {
+      "name": "receipt",
+      "type": "\"queued\" | \"sending\" | \"sent\" | \"delivered\" | \"read\" | \"failed\" | \"kept\" | \"working\" | \"answered\" | null",
+      "required": false,
+      "values": [
+        "queued",
+        "sending",
+        "sent",
+        "delivered",
+        "read",
+        "failed",
+        "kept",
+        "working",
+        "answered"
+      ],
+      "description": "How it is doing. An app says which of its own states is which."
+    },
+    {
+      "name": "receiptLabel",
+      "type": "string",
+      "required": false,
+      "description": "The receipt in the reader's language."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "description": "When, in short words."
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false,
+      "description": "The same moment for a machine."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "The app's own id for it, on `data-message`."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What it says: words, or an answer already set out in paragraphs."
+    },
+    {
+      "name": "attachments",
+      "description": "Files and pictures, over the text."
+    },
+    {
+      "name": "actions",
+      "description": "Copy, share and rate, under it."
+    }
+  ],
+  "behaviour": [
+    "What is not given is not drawn.",
+    "The receipt is out of the flow, so a change of state moves nothing.",
+    "Put messages in one element with `data-slot=\"chat-messages\"` and `role=\"log\"`.",
+    "It carries no class: `styles/pattern/mzizi-chat.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "from": "me",
+        "name": "You",
+        "receipt": "read",
+        "time": "14:05",
+        "datetime": "2026-12-29T14:05+02:00",
+        "message": "m1"
+      },
+      "slots": {
+        "default": "When do I plant?"
+      }
+    },
+    "other": {
+      "props": {
+        "from": "other",
+        "name": "Tendai"
+      },
+      "slots": {
+        "default": "After the first rain.",
+        "attachments": "<a href='/f' id='f'>Photo</a>"
+      }
+    },
+    "answer": {
+      "props": {
+        "from": "assistant",
+        "name": "Shamwari",
+        "receipt": "answered",
+        "receiptLabel": "Yapindurwa"
+      },
+      "slots": {
+        "default": "<p>In November.</p>",
+        "actions": "<button type='button' id='c'>Copy</button>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["None of its own: the list it stands in is the log."],
+    "keyboard": ["Tab reaches each action in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The receipt's picture is decorative: its words are beside it, for a screen reader."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--destructive",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "A block is at most 85% of the width, and an answer takes all of it."
+  ],
+  "contract": "contract\n  slot is \"mzizi-chat-message\"\n  when default shows span \"You\"\n  when other shows span \"Tendai\"\n  uses message-text\nend",
+  "checks": [
+    {
+      "say": "How it is doing is in words.",
+      "select": "[data-slot=\"message-receipt-label\"]",
+      "count": 1,
+      "text": "Read"
+    },
+    {
+      "say": "When is said to a machine too.",
+      "select": "time[datetime=\"2026-12-29T14:05+02:00\"]",
+      "count": 1
+    },
+    {
+      "say": "The reader's own name is not drawn.",
+      "select": "[data-slot=\"message-name\"][data-drawn]",
+      "absent": true
+    },
+    {
+      "say": "Another person's is.",
+      "state": "other",
+      "select": "[data-slot=\"message-name\"][data-drawn]",
+      "count": 1
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "other",
+      "select": "[data-slot=\"message-receipt\"]",
+      "absent": true
+    },
+    {
+      "say": "Its files are shown.",
+      "state": "other",
+      "select": "[data-slot=\"message-attachments\"] #f",
+      "count": 1
+    },
+    {
+      "say": "The receipt is in the reader's language.",
+      "state": "answer",
+      "select": "[data-slot=\"message-receipt-label\"]",
+      "count": 1,
+      "text": "Yapindurwa"
+    },
+    {
+      "say": "An answer has its actions.",
+      "state": "answer",
+      "select": "[data-slot=\"message-actions\"] #c",
+      "count": 1
+    }
+  ]
+}

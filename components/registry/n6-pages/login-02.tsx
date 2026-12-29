@@ -46,7 +46,7 @@ function Login02() {
       <div className="hidden flex-1 items-center justify-center bg-muted lg:flex">
         <div className="space-y-4 px-12 text-center">
           <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-cobalt/10">
-            <span className="font-serif text-2xl font-bold text-cobalt">m</span>
+            <span className="font-serif text-2xl font-bold text-cobalt-text">m</span>
           </div>
           <h2 className="font-serif text-2xl font-semibold text-foreground">Mukoko</h2>
           <p className="max-w-xs text-sm text-muted-foreground">

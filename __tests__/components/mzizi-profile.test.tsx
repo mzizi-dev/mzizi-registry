@@ -407,8 +407,8 @@ describe("the parts", () => {
     const { box } = render(
       <AppList apps={bunduAppsFor(["bundu-family"])} currentApp="news" />,
     );
-    expect(box.querySelectorAll("li")).toHaveLength(4);
-    expect(box.querySelectorAll("a")).toHaveLength(3);
+    expect(box.querySelectorAll("li")).toHaveLength(7);
+    expect(box.querySelectorAll("a")).toHaveLength(6);
     expect(box.querySelector('[aria-current="true"]')!.textContent).toContain(
       "Mukoko News",
     );

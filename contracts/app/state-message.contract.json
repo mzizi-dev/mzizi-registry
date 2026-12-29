@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/state-message",
   "title": "StateMessage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "The empty, error, not-configured, unavailable and loading states every section needs, so no page invents its own wording or colours.",
@@ -13,7 +13,10 @@
       "export": "@bundu/ui/app/StateMessage.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-state-message", "identity": "contract" },
+    "tsx": {
+      "registry": "app-state-message",
+      "identity": "contract"
+    },
     "rs": null,
     "related": [
       "mzizi-error-screen",
@@ -55,6 +58,14 @@
       "default": 2,
       "values": [2, 3, 4],
       "description": "Heading level of the empty state."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "card",
+      "values": ["card", "plain"],
+      "description": "`plain` draws no edge or fill, for standing inside a card."
     }
   ],
   "slots": [
@@ -96,6 +107,12 @@
       "props": {
         "kind": "loading",
         "rows": 2
+      }
+    },
+    "plain": {
+      "props": {
+        "kind": "error",
+        "look": "plain"
       }
     }
   },
@@ -159,6 +176,12 @@
       "attr": {
         "aria-hidden": "true"
       }
+    },
+    {
+      "say": "Plain is passed on.",
+      "state": "plain",
+      "select": "[role=\"alert\"][data-look=\"plain\"]",
+      "count": 1
     }
   ]
 }

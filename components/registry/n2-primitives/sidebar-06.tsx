@@ -21,7 +21,7 @@ function Sidebar06() {
       className="flex h-screen w-14 flex-col items-center border-r border-border bg-card py-3"
     >
       <div className="mb-1 flex size-9 items-center justify-center rounded-[var(--radius-lg,14px)] bg-cobalt/10">
-        <Zap className="size-4 text-cobalt" />
+        <Zap className="size-4 text-cobalt-text" />
       </div>
       <Separator className="my-2 w-8" />
       <nav className="flex flex-1 flex-col items-center gap-2">

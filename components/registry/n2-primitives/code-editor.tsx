@@ -41,7 +41,7 @@ function CodeEditor({
       data-portal="https://mzizi.dev/components/code-editor"
       data-language={language}
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-input bg-input/30 font-mono text-sm transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border-control bg-input/30 font-mono text-sm transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         className
       )}
     >

@@ -48,7 +48,7 @@ function NumberInput({
       data-slot="number-input"
       data-portal="https://mzizi.dev/components/number-input"
       className={cn(
-        "inline-flex items-center rounded-full border border-input bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        "inline-flex items-center rounded-full border border-border-control bg-input/30 transition-colors focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         disabled && "pointer-events-none opacity-50",
         className
       )}

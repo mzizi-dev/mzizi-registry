@@ -58,6 +58,27 @@
 
 @custom-variant dark (&:is(.dark *), &:is([data-theme="dark"] *));
 
+/* The state of a control: open, checked, active. Radix writes it as data-state="open", which
+ * Tailwind's own `data-open:` does not match, so without these a switch, a tab or a menu looks
+ * the same on and off. Base UI, and the sidebar, set a bare data-open or data-active, so both forms
+ * count. */
+@custom-variant data-open (&[data-state="open"], &[data-open]:not([data-open="false"]));
+@custom-variant data-closed (&[data-state="closed"], &[data-closed]:not([data-closed="false"]));
+@custom-variant data-active (&[data-state="active"], &[data-active]:not([data-active="false"]));
+@custom-variant data-inactive (&[data-state="inactive"], &[data-inactive]:not([data-inactive="false"]));
+@custom-variant data-checked (&[data-state="checked"], &[data-checked]:not([data-checked="false"]));
+@custom-variant data-unchecked (&[data-state="unchecked"], &[data-unchecked]:not([data-unchecked="false"]));
+@custom-variant data-indeterminate (&[data-state="indeterminate"], &[data-indeterminate]:not([data-indeterminate="false"]));
+@custom-variant data-horizontal (&[data-orientation="horizontal"], &[data-horizontal]:not([data-horizontal="false"]));
+@custom-variant data-vertical (&[data-orientation="vertical"], &[data-vertical]:not([data-vertical="false"]));
+
+/* A border with no colour class takes the border role, not the text colour. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
 @theme inline {
   /* ── FAMILIES ────────────────────────────────────────────────────────────── */
   --color-cobalt: var(--mineral-cobalt);

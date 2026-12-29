@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useProfileWords } from "@/components/ui/mzizi-profile-words"
 import { Camera, Pencil, Settings, User } from "@/lib/icons"
 import { MINERAL_HEXAGONS, profileInitials } from "@/lib/mzizi-identity"
 
@@ -22,6 +23,7 @@ export { profileInitials }
    - Leave a callback out and its control is not drawn, as on a TV.
    - Pass `signIn` when nobody is signed in: the card says so and offers the
      button, so that no app has to invent a guest's name.
+   - Its own words come from `mzizi-profile-words`, so a page can be in any language.
    - No words are drawn on the hexagons; the corner button has its own
      solid surface.
    - It carries no look of its own: `styles/pattern/mzizi-profile.css`
@@ -86,10 +88,11 @@ export function useSaveProgress() {
   const [progress, setProgress] = React.useState<SaveProgress>()
   const pending = React.useRef(0)
   const failure = React.useRef<string>(undefined)
+  const words = useProfileWords()
   const run = async (work: () => unknown, saved: string, unsaved: string): Promise<boolean> => {
     if (!pending.current) failure.current = undefined
     pending.current += 1
-    setProgress({ kind: "saving", text: "Saving" })
+    setProgress({ kind: "saving", text: words.saving })
     let ok = true
     try {
       await work()
@@ -139,15 +142,16 @@ export function SignInButton({
   onSignIn,
   variant,
 }: Omit<ProfileSignIn, "text"> & Pick<React.ComponentProps<typeof Button>, "variant">) {
+  const words = useProfileWords()
   return href !== undefined ? (
     <Button asChild variant={variant}>
       <a href={href} onClick={onSignIn}>
-        Sign in
+        {words.signIn}
       </a>
     </Button>
   ) : (
     <Button type="button" variant={variant} onClick={onSignIn}>
-      Sign in
+      {words.signIn}
     </Button>
   )
 }
@@ -175,7 +179,7 @@ export interface MziziProfileCardProps extends Omit<React.ComponentProps<"sectio
   onPhotoChange?: (file: File) => void | Promise<unknown>
   /** Draws the pencil. Called with the new name, only when it changed. */
   onNameSave?: (name: string) => void | Promise<unknown>
-  /** Said once the name is saved, for example "Saved. Every Bundu app shows this name." */
+  /** Said once the name is saved. "Saved" when left out, or for example "Saved. Every Bundu app shows this name." */
   nameSavedText?: string
   /** Nobody is signed in. The card says so, and draws no photo, name or pencil of a person. */
   signIn?: ProfileSignIn
@@ -199,13 +203,13 @@ function Card({
   email,
   handle,
   badge,
-  title = "Settings",
+  title: titleProp,
   switchHref,
   onSwitch,
-  switchLabel = view === "settings" ? "Profile" : "Settings",
+  switchLabel,
   onPhotoChange,
   onNameSave,
-  nameSavedText = "Saved",
+  nameSavedText,
   signIn,
   loading = false,
   failed = false,
@@ -213,7 +217,9 @@ function Card({
   className,
   ...props
 }: MziziProfileCardProps) {
+  const words = useProfileWords()
   const settings = view === "settings"
+  const title = titleProp ?? words.settings
   const [draft, setDraft] = React.useState<string>()
   const { progress, saving, run, clear } = useSaveProgress()
   const pencil = React.useRef<HTMLButtonElement>(null)
@@ -234,7 +240,7 @@ function Card({
   const saveName = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!changed || saving || !onNameSave) return
-    if (await run(() => onNameSave(clean), nameSavedText, "Your name was not saved. Try again."))
+    if (await run(() => onNameSave(clean), nameSavedText ?? words.saved, words.nameFailed))
       closeEditor()
   }
 
@@ -242,7 +248,7 @@ function Card({
   const cornerInner = (
     <>
       <SwitchIcon aria-hidden="true" />
-      {switchLabel}
+      {switchLabel ?? (settings ? words.profile : words.settings)}
     </>
   )
 
@@ -250,7 +256,7 @@ function Card({
   if (loading)
     who = (
       <div role="status" data-slot="profile-loading">
-        <span data-slot="profile-spoken">Loading your details</span>
+        <span data-slot="profile-spoken">{words.detailsLoading}</span>
         <span aria-hidden="true" data-slot="profile-bone" />
         <span aria-hidden="true" data-slot="profile-bone" />
       </div>
@@ -258,10 +264,10 @@ function Card({
   else if (failed)
     who = (
       <div role="alert" data-slot="profile-failed">
-        <p>Your details did not load.</p>
+        <p>{words.detailsFailed}</p>
         {onRetry && (
           <Button type="button" variant="outline" onClick={onRetry}>
-            Try again
+            {words.retry}
           </Button>
         )}
       </div>
@@ -269,10 +275,10 @@ function Card({
   else if (signIn)
     who = (
       <>
-        <h1>{settings ? title : "You are not signed in"}</h1>
+        <h1>{settings ? title : words.signedOut}</h1>
         <p data-slot="profile-card-note">
           {signIn.text ??
-            (settings ? "You are not signed in" : "Sign in to see your profile in every app")}
+            (settings ? words.signedOut : words.signInReason)}
         </p>
         <div data-slot="profile-actions">
           <SignInButton href={signIn.href} onSignIn={signIn.onSignIn} />
@@ -295,7 +301,7 @@ function Card({
             onSubmit={saveName}
             onKeyDown={(event) => event.key === "Escape" && !saving && closeEditor()}
           >
-            <label htmlFor={inputId}>Full name</label>
+            <label htmlFor={inputId}>{words.fullName}</label>
             <Input
               id={inputId}
               autoFocus
@@ -310,11 +316,11 @@ function Card({
             <div data-slot="profile-actions">
               {changed && (
                 <Button type="submit" disabled={saving}>
-                  Save
+                  {words.save}
                 </Button>
               )}
               <Button type="button" variant="ghost" disabled={saving} onClick={closeEditor}>
-                Cancel
+                {words.cancel}
               </Button>
             </div>
           </form>
@@ -327,7 +333,7 @@ function Card({
                 ref={pencil}
                 type="button"
                 data-slot="profile-card-pencil"
-                aria-label="Change your name"
+                aria-label={words.changeName}
                 disabled={saving}
                 onClick={() => {
                   clear()
@@ -355,7 +361,7 @@ function Card({
       data-slot="mzizi-profile-card"
       data-portal="https://mzizi.dev/components/mzizi-profile-card"
       data-view={view}
-      aria-label={settings ? title : "Your profile"}
+      aria-label={settings ? title : words.yourProfile}
       aria-busy={loading || undefined}
       className={className}
       {...props}
@@ -369,7 +375,7 @@ function Card({
               <button
                 type="button"
                 data-slot="profile-card-camera"
-                aria-label={photo ? "Change your photo" : "Add a photo"}
+                aria-label={photo ? words.changePhoto : words.addPhoto}
                 disabled={saving}
                 onClick={() => file.current?.click()}
               >
@@ -387,8 +393,8 @@ function Card({
                   if (chosen)
                     void run(
                       () => onPhotoChange(chosen),
-                      "Your photo is saved",
-                      "Your photo was not saved. Try again."
+                      words.photoSaved,
+                      words.photoFailed
                     )
                 }}
               />

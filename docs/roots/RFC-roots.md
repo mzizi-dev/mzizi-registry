@@ -352,7 +352,7 @@ A clause the runner cannot evaluate fails, as in §2.3 (RFC-0006 FM-12).
 
 The registry holds every format of every component. Nothing is authored anywhere else:
 
-- **`mzizi-dev/packages-npm`** builds `@bundu/ui` (the `.astro` components and modules, the
+- **`mzizi-dev/bundu-sdk`** builds `@bundu/ui` (the `.astro` components and modules, the
   brand assets, the contract runner) and `@bundu/server` (the `n4-safety/server-*.ts`
   helpers, the TypeScript mirror of `mzizi-roots-server`) from this repo at a pinned commit
   (`pnpm registry:sync`). Its CI fails on any drift from that commit (`pnpm registry:check`;

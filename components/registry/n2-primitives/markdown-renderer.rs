@@ -21,6 +21,8 @@
 //! rule 1). Unstyled: the output carries `data-slot`, `data-align` and the semantic elements, and
 //! no class names; a stylesheet decides the look.
 
+use std::cell::Cell;
+
 use crate::node::{Node, render_to_string};
 
 // ─── The tree ───────────────────────────────────────────────────────────────────────────────
@@ -150,6 +152,12 @@ pub enum MarkdownSource {
 
 /// How deep blockquotes and lists nest before deeper ones are read flat.
 pub const MAX_NESTING: usize = 8;
+/// The widest table drawn. A wider one is read as text.
+pub const MAX_TABLE_COLUMNS: usize = 64;
+/// How many missing cells one text may have filled in. Short rows are padded to the header's
+/// width, so without a limit a few characters could draw thousands of cells. A row that needs
+/// more than is left ends its table, and is read as text.
+pub const MAX_PADDED_CELLS: usize = 10_000;
 const MAX_INLINE_DEPTH: usize = 16;
 const MAX_LABEL: usize = 1000;
 const MAX_DEST: usize = 2048;
@@ -1062,7 +1070,7 @@ fn table_starts(lines: &[String], i: usize) -> Option<Vec<Option<Align>>> {
         return None;
     }
     let align = delimiter_row(&lines[i + 1])?;
-    (cells(&lines[i]).len() == align.len()).then_some(align)
+    (align.len() <= MAX_TABLE_COLUMNS && cells(&lines[i]).len() == align.len()).then_some(align)
 }
 
 fn untab(line: &str) -> String {
@@ -1100,6 +1108,8 @@ fn starts_block(lines: &[String], i: usize, paragraph: bool) -> bool {
 
 struct BlockParser {
     policy: MarkdownLinks,
+    /// The missing table cells this text may still have filled in.
+    padding: Cell<usize>,
 }
 
 impl BlockParser {
@@ -1199,7 +1209,14 @@ impl BlockParser {
                     && lines[i].contains('|')
                     && !starts_block(lines, i, false)
                 {
-                    rows.push(fit(cells(&lines[i])));
+                    let row = cells(&lines[i]);
+                    let missing = width.saturating_sub(row.len());
+                    let left = self.padding.get();
+                    if missing > left {
+                        break;
+                    }
+                    self.padding.set(left - missing);
+                    rows.push(fit(row));
                     i += 1;
                 }
                 out.push(Block::Table { align, head, rows });
@@ -1360,7 +1377,11 @@ pub fn parse_markdown(text: &str, policy: MarkdownLinks) -> Vec<Block> {
         .split('\n')
         .map(untab)
         .collect();
-    BlockParser { policy }.parse(&lines, 0)
+    BlockParser {
+        policy,
+        padding: Cell::new(MAX_PADDED_CELLS),
+    }
+    .parse(&lines, 0)
 }
 
 // ─── Rich text ──────────────────────────────────────────────────────────────────────────────

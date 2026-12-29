@@ -10,6 +10,180 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.80.0] - 2026-12-29
+
+Releases the changes merged since 4.79.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.25.0.
+
+### Added — `mzizi-plugin-item`, a row that says whether a plugin is connected (2026-12-29, #910)
+
+- One plugin or outside service as a row: its mark, what it is for, its state in words and a picture, and one button (`action`), which is a link with `actionHref`. Six states in `mzizi-plugin-state`: not connected, connecting, connected, signed out, not working, turned off. A list with nothing to connect leaves out the state and the button.
+- Astro and React builds with the same markup and no class, contract `app/plugin-item`, drawn by `styles/pattern/mzizi-workspace.css`.
+
+### Fixed — a very long line of text costs the Markdown reader less (2026-12-29, #910)
+
+- `markdown-parse` adds plain text a run at a time. One character at a time made a string for each one, so a line over about 160,000 characters slowed down by more than its length. What it draws is the same.
+
+## [4.79.0] - 2026-12-29
+
+Releases the changes merged since 4.78.0 as the next minor (nyuchi/.github#80). The side panel, the menu and the page parts take what the first app to use them needed. The Mzizi Roots crates stay at 0.25.0.
+
+### Added — what the first app to use the working parts had to work around (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-side-panel`: as a sheet on a phone it takes the page under it out of reach of keys and screen readers until it closes. `wideLabel` draws a button that makes the panel wider on a desktop.
+- `mzizi-action-menu`: as a sheet it shows its `label` over the items, so a person sees which card or row it is for.
+- `app-page-header`: `titleId` puts an id on the title, so a section can be named by it.
+- `app-empty-state`, `app-state-message` and `app-alert`: `look="plain"` draws no edge or fill, for standing inside a card.
+
+### Changed — the page behind a sheet is dimmed, in dark too (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-workspace.css` and `mzizi-chat.css` read `--scrim`, which is black in both themes. They mixed the text colour, so in dark the page turned grey and lighter. An app with its own token file adds `--scrim`.
+- The buttons at the top of a side panel stand 14px in from the edge.
+
+## [4.78.0] - 2026-12-29
+
+Releases the changes merged since 4.77.0 as the next minor (nyuchi/.github#80). Words and small icons in a colour are readable in light and dark everywhere. The Mzizi Roots crates move to 0.25.0.
+
+### Fixed — colours used for words and small icons are the readable ones (2026-12-29, [#315](https://github.com/mzizi-dev/mzizi-registry/issues/315), [#312](https://github.com/mzizi-dev/mzizi-registry/issues/312))
+
+- 120 places in 52 files still painted a mineral's fill colour as text with the plain `text-<mineral>` class. They now use `text-<mineral>-text`, which reads at APCA Lc 75 on the page in light and dark. Among them: `status-badge`, `notification-center`, `search-results`, `mzizi-command-palette`, `mzizi-profile-page`, `ai-chat` and the `sidebar-*` blocks, in React, Astro and Rust.
+- `pnpm lint:colors` now rejects the plain class too, and reads `.astro` files.
+
+### Fixed — a listing card's cover no longer names a colour that does not exist (2026-12-29, [#288](https://github.com/mzizi-dev/mzizi-registry/issues/288))
+
+- `mzizi-listing-card` read `--color-malachite-dark`, which nothing defines, and ended on a fixed hex. Both ends now come from `--color-malachite-light`, the shade that stays the same in both themes.
+
+### Fixed — the button on a task card stands on the title's line (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- On a card, `task-control` sat a little under the title while the box to tick stood on its first line. Both now centre on that line, at any button height.
+
+## [4.77.0] - 2026-12-29
+
+Releases the changes merged since 4.76.0 as the next minor (nyuchi/.github#80). A chat is drawn from here, between people and with an assistant alike. The Mzizi Roots crates stay at 0.24.0.
+
+### Added — a message, the box it is written in and the list "/" opens, for Astro and React (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-chat-message`: one message, the reader's own, another person's or an assistant's answer. Who wrote it is always in words. It has room for attachments and actions, and what is not given is not drawn.
+- `mzizi-message-receipt`: how a message is doing, in nine states with the picture and words of each. It hangs off the message's corner, so a change of state moves nothing.
+- `mzizi-message-box`: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written. Enter sends, Shift+Enter starts a new line, and the Enter that picks a word in a keyboard does neither. While an answer is written nothing is sent and the words wait. It is a form, so it sends with no script.
+- `mzizi-pick-list`: what "/" offers in a message box, or an app's commands under a search box. It narrows as a person types, finds without accents, and focus stays in the field. `fillPicks` changes its items from a script.
+- `styles/pattern/mzizi-chat.css` draws them, with no Tailwind.
+
+## [4.76.0] - 2026-12-29
+
+Releases the changes merged since 4.75.0 as the next minor (nyuchi/.github#80). One shared sidebar serves an app with Tailwind and an app without it. The Mzizi Roots crates stay at 0.24.0.
+
+### Added — the sidebar shows what waits and what is locked, and the page can move aside (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913), [#903](https://github.com/mzizi-dev/mzizi-registry/issues/903))
+
+- `app-shell` takes `drawer="slide"`: on a phone the page moves aside and its edge stays in view, instead of the sidebar lying over it. It moves at once for someone who asked for less motion. The default is as before.
+- A link chosen in the open drawer closes it, also in an app that changes the page itself. A link that opens a new tab leaves it open.
+- `app-side-nav` takes `count` and `countLabel` on an item, such as 3 with "3 unread". In the icon rail a dot stands for it.
+- `app-side-nav` takes `locked` on an item: the reason a person can't open it. The row says so, is no link and carries no address, and the command palette and `mzizi-bottom-nav` leave it out.
+- `styles/pattern/mzizi-sidebar.css` draws the frame, the sidebar and its list for an app that does not use Tailwind.
+
+### Changed — the foot of the sidebar is there on a phone (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913))
+
+What an app puts in `app-shell`'s `sidebar-footer` slot is now drawn at every width, above the button that closes the drawer. It was drawn from 64rem only.
+
+### Changed — the icon rail leaves out places with no picture (2026-12-29, [#913](https://github.com/mzizi-dev/mzizi-registry/issues/913))
+
+A collapsed `app-shell` drew an empty row for an item without `icon`. It now leaves the item out, and a group with no pictures at all. They are there again when the sidebar is opened. Give an item an icon to keep it in the rail.
+
+## [4.75.0] - 2026-12-29
+
+Releases the changes merged since 4.74.0 as the next minor (nyuchi/.github#80). The parts of a page of work are shared: an app takes its search box, task rows and board from here instead of drawing its own. The Mzizi Roots crates stay at 0.24.0.
+
+### Added — a search box, a task, a board column, a side panel and a menu, for Astro and React (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-task-item`: one task as a row in a list or a card on a board, with the same markup. Its state is words and a picture, never colour alone. It has a box to tick where a person may finish it, and room for a preview, a review and a control. What is not given is not drawn.
+- `mzizi-task-state`: the eight states with the picture and words of each, tied to no product's records.
+- `mzizi-task-column`: one column of a board. Columns in one element with `data-slot="task-columns"` stand side by side where there is room and under each other on a phone.
+- `mzizi-search-field`: the box that searches one page's list.
+- `mzizi-side-panel`: more about what is on the page, as a column beside it on a desktop and a sheet over its lower part on a phone.
+- `mzizi-action-menu`: a button that opens a short list of links and buttons, under it on a desktop and as a sheet on a phone.
+- A task's or a menu item's address that would run a script is not drawn as a link.
+- `styles/pattern/mzizi-workspace.css` draws them. None carries a class, and only the side panel has a small script. There is no Rust build yet.
+
+### Added — page headers and empty, error and loading states without Tailwind (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `styles/pattern/mzizi-page.css` draws `app-page-header`, `app-empty-state` and `app-state-message` for an app that does not use Tailwind. An app that does use it changes nothing and does not load the sheet.
+- `app-page-header` and `app-empty-state` name their inner parts with `data-slot`, so a stylesheet can reach them.
+
+## [4.74.0] - 2026-12-29
+
+Releases the changes merged since 4.73.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.24.0. The profile and settings pages can be in any language, a project can have an icon and a colour of its own, and an app that installs from the registry sees which switch is on and which tab is open.
+
+### Added — profile and settings pages in any language (2026-12-29, bundu-sdk#205)
+
+`mzizi-profile-card`, `mzizi-profile-parts` and `mzizi-profile-tabs` had their own words written into them, in English. Every one of those words is now in `mzizi-profile-words`. Put `ProfileWordsProvider` round the page and pass the words in the reader's language. A word you leave out stays in English, so nothing changes for an app that passes none.
+
+### Added — forty subjects for a project, and thirteen icons (2026-12-29)
+
+`project-icons` lists 40 subjects a person can pick for a project, each with an icon of its own and one of five palette colours. The ids are Mukoko's interest categories, so farming looks the same as a project and as an interest. The set gains `laugh`, `gamepad`, `bitcoin`, `football`, `dumbbell`, `drum`, `shirt`, `paw-print`, `plane`, `route`, `car`, `scroll-text` and `baby`, drawn by Mzizi for Astro, React and Rust.
+
+### Fixed — on, off, open and closed show in apps that install from the registry (2026-12-29, bundu-sdk#206)
+
+The stylesheet that apps copy, `mzizi-tokens-globals`, left out the rules behind `data-open:`, `data-checked:` and `data-active:`. A switch, a tab or a menu then looked the same in both states, though it was right on this site. The rules are now in it, and so is the default border colour: a border with no colour class was drawn in the text colour. An app that added either by hand can remove its own copy.
+
+### Fixed — the sidebar brings what its tooltips need (2026-12-29, bundu-sdk#206)
+
+`SidebarProvider` now puts `TooltipProvider` round its content. An app that used the sidebar without one crashed on the first closed-sidebar name.
+
+### Security — two notes from a review of the shared parts (2026-12-29)
+
+`mzizi-trust-gate` no longer writes a person's trust score to the browser console. The footer's extra link attributes can no longer replace a link's address, `target` or `rel`.
+
+## [4.73.0] - 2026-12-29
+
+Releases the changes merged since 4.72.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.23.0. Fields have an edge you can see, a progress bar fills by its own maximum, a Markdown table has a size limit, and every item installs all the files it imports.
+
+### Fixed — every item installs the files it imports (2026-12-29, #867)
+
+Refs #532. 263 items imported something they did not list, 319 imports in all, so an app that added one of them alone did not compile. Mostly this was the icons, `card`, `separator` and the harness. Each now lists what it needs, and `pnpm registry:validate` fails on an import that nothing installs. The button that switches the theme, which `mzizi-header` and `mzizi-sidebar` import, is now an item of its own, `theme-toggle`. Its words can be given in any language. An app that wrote `components/theme-toggle` by hand can keep its own.
+
+### Fixed — a visible edge on every field (2026-12-29, bundu-sdk#207)
+
+A box to type in had almost no edge: its border was `border-input`, the same colour as its fill, so it all but disappeared in the dark theme. Every field, select, checkbox, radio and outline toggle now draws its edge with `border-control`, which meets 3:1 (WCAG 1.4.11) in both themes, in the React, Astro and Rust builds. An off switch takes the same colour in the dark theme, where it was nearly invisible. This is slice 4 of #484, and the contrast gate has nothing left pending.
+
+### Fixed — a progress bar fills by its own maximum (2026-12-29, #718)
+
+The React `Progress` read `value` as a percentage, so 25 of 50 drew a quarter instead of a half. It now fills `value / max`, held between empty and full, and tells a screen reader the same reading. Before, it reported none. The Rust build already filled correctly.
+
+### Fixed — the docs shell's brand and menu button (2026-12-29, #860)
+
+On a desktop the brand no longer shows twice, and the phone menu button's tap area is 45px while it is still drawn at 42px. `page.css` workarounds for either can go.
+
+### Security — a limit on the size of a Markdown table (2026-12-29, #717)
+
+A few characters of Markdown could draw thousands of table cells, because every short row is padded to the header's width. A table wider than 64 columns is now read as text, and one text may have 10,000 missing cells filled in. The rows after that are read as text. The Rust and TypeScript parsers share both limits.
+
+## [4.72.0] - 2026-12-28
+
+Releases the changes merged since 4.71.0 as the next minor (nyuchi/.github#80), with the Mzizi Roots crates 0.22.0. Twelve new icons for chat and workspace apps, one footer and one app list for every Mukoko app, a phone drawer that closes from the bottom left, an update prompt that names both releases, and ticket prices in the event's own currency.
+
+**Breaking:** `MziziFooter` requires `appName` (Rust: `app_name`), and loses `companyName` and `showMineralStrip` (Rust: `company_name`, `show_mineral_strip`) and the built-in Platform, Developers and Company links. In Rust, `default_sections` goes too. Pass your own `sections`.
+
+### Added — twelve icons for chat and workspace apps (2026-12-29, #922)
+
+Refs #839. The set gains `list-checks`, `files`, `puzzle`, `hammer`, `gauge`, `signal`, `languages`, `plug`, `graduation-cap`, `folder-input`, `pin-off` and `audio-lines`, for tasks, saved work, plugins, building, usage, language and voice. Shamwari was standing in for them with icons that meant something else. Each is Mzizi's own drawing, and the Astro, React and Rust builds get the same paths. `@/lib/icons` now answers those names with Mzizi's icon instead of Lucide's.
+
+### Changed — one footer and one app list for every Mukoko app (2026-12-28, #920)
+
+`MziziFooter` is rebuilt from Mukoko Weather's footer, so that Weather, Events and Kweli can share it. From top to bottom: a row of the Mukoko apps with the one a person is in marked, the app's name and own columns, an Ecosystem column that is the same everywhere, the languages and the theme button, the credits an app owes, and the company line with the registered name and number. Every text is a prop, so it reads in any language. It has no hook, so it draws on the server. `MziziFooterLanguages` draws the language links. **Breaking** for the props: `companyName`, `showMineralStrip` and the built-in Platform, Developers and Company links are gone, and `appName` is required. No app used them. The Rust footer in `mzizi-shell` follows.
+
+The one list of apps moves from `app-switcher` to `mzizi-footer`, because a server component cannot call into a client one. It gains Mukoko Kweli, Mukoko Lingo and BushTrade. `app-switcher` still exports `BUNDU_APPS`, `bunduAppsFor` and `BunduApp`.
+
+### Changed — Bundu SDK repository references (2026-12-27, #915)
+
+Updated active references to the renamed `mzizi-dev/bundu-sdk` repository, including the canonical contract runner comment. Mzizi remains the source of components and contracts. Historical links remain unchanged.
+
+### Fixed — the mobile application shell closes from the bottom-left (2026-12-27, #913)
+
+Refs #913. Astro and React AppShell keep the close control at the foot of the drawer, outside the scrolling navigation, with clearance for the phone safe area. The desktop collapse control is unchanged. Contract `app/app-shell` 1.3.0.
+
+### Added — event ticket prices use the event currency (2026-12-27, #569)
+
+The registration card and RSVP button take optional `currency` and `locale`. Numeric ticket prices and the total use the same currency. Existing callers keep USD and their runtime locale. The RSVP button announces status changes. The separate minor-unit Money contract is unchanged.
+
 ### Added — the update prompt names both releases (2026-12-27, #905)
 
 Pass `currentVersion` alongside `version` to show “Version 0.25.0 is ready. You have 0.24.1.” on the card or badge. React, Astro and Rust use foreground text at 14px. Critical updates keep their instruction. React apps can share `useUpdateFormGuard(pageKey)` to hold back an update while someone is filling in a form.

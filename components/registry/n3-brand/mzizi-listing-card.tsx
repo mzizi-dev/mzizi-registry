@@ -173,7 +173,7 @@ function MziziListingCard({
           style={{
             background: heroGradient
               ? `linear-gradient(135deg, ${heroGradient[0]}, ${heroGradient[1]})`
-              : "linear-gradient(135deg, var(--color-malachite-dark, var(--color-malachite-light,#004D40)), #00695C)",
+              : "linear-gradient(135deg, var(--color-malachite-light,#004D40), color-mix(in oklab, var(--color-malachite-light,#004D40) 88%, white))",
           }}
         >
           <div
