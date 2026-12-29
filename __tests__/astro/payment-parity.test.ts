@@ -37,7 +37,8 @@ const modules = import.meta.glob<{ default: unknown }>(
 function tree(nodes: AnyNode[]): unknown[] {
   return nodes.flatMap((n): unknown[] => {
     if (isText(n)) return n.data.trim() ? [n.data.trim()] : [];
-    if (!isTag(n)) return [];
+    // Astro writes the part's script beside it. A Rust page loads its own.
+    if (!isTag(n) || n.name === "script") return [];
     const attrs = Object.entries(n.attribs)
       // The styled icon sizes itself with a class, the Roots icon with width and height.
       .filter(
