@@ -9,7 +9,7 @@
  * sheet they are plain, and still work. Nothing moves and nothing is loaded.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
- * token file adds the ones it lacks; --input falls back to --card):
+ * token file adds the ones it lacks; without an input fill it uses the card's):
  *   --border --border-control --card --destructive-text --foreground --fs-body
  *   --fs-body-lg --fs-small --input --muted --muted-foreground --primary
  *   --radius-unit

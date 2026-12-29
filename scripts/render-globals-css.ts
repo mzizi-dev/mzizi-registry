@@ -664,8 +664,7 @@ export function a11yTier(
 
 const SURFACE_LIGHT = LADDER.find(([n]) => n === "surface")![1];
 const SURFACE_DARK = LADDER.find(([n]) => n === "surface")![2];
-/** A menu's fill (#943), the furthest rung from the page that text stands on: a bar cleared here is cleared on a card and a dialog. */
-const MENU_LIGHT = LADDER.find(([n]) => n === "overlay")![1];
+/** A menu's fill in dark (#943), the furthest rung from the page that text stands on: a bar cleared here is cleared on a card and a dialog. */
 const MENU_DARK = LADDER.find(([n]) => n === "raised")![2];
 
 /** APCA Lc 75, the body-text bar (`BODY` in the role manifest). `textRamp()` walks `--text-secondary` to the same bar. */
@@ -786,10 +785,8 @@ export function onContainerMeasure(m: Mineral) {
  * `--muted-foreground`, measured Lc 72.5 there. Primary is walked on base to
  * Lc 90 and keeps more than Lc 85 on surface, so it is not moved.
  *
- * They clear it on a menu's fill too (#943), `--raised` in dark and `--overlay` in light, the
- * furthest step from the page that text stands on. One exception: in light, secondary stops at
- * `--surface`. On a menu it is an address, a hint or a shortcut, which is non-body text, and it
- * holds that floor there (Lc 69.5, 6.13:1). Walked to the body bar it would be almost primary.
+ * They clear it on a menu's fill too (#943): `--raised` in dark, where the values that stopped at
+ * `--surface` measured Lc 71.3 and 56.8. In light a menu is `--surface`, so nothing moves.
  */
 export function textRamp() {
   const surface = (mode: "light" | "dark") =>
@@ -814,10 +811,9 @@ export function textRamp() {
       ),
     );
   const build = (bg: string, toward: string, surf: string, menu: string) => {
-    const secondaryOn = bg === BASE_DARK ? [surf, menu] : [surf];
     const t = {
       primary: ramp(bg, toward, 90, [], ratioOf("text-primary")),
-      secondary: ramp(bg, toward, BODY, secondaryOn, ratioOf("text-secondary")),
+      secondary: ramp(bg, toward, BODY, [surf, menu], ratioOf("text-secondary")),
       tertiary: ramp(bg, toward, NON_BODY, [surf, menu], ratioOf("text-tertiary")),
     };
     return {
@@ -835,7 +831,7 @@ export function textRamp() {
     };
   };
   return {
-    light: build(BASE_LIGHT, BASE_DARK, surface("light"), MENU_LIGHT),
+    light: build(BASE_LIGHT, BASE_DARK, surface("light"), surface("light")),
     dark: build(BASE_DARK, BASE_LIGHT, surface("dark"), MENU_DARK),
   };
 }

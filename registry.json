@@ -18248,7 +18248,7 @@
           "overlay": "#e0dfdc",
           "overlay-foreground": "#141413",
           "pitch": "#fafafa",
-          "popover": "#e0dfdc",
+          "popover": "var(--surface)",
           "popover-foreground": "#141413",
           "primary": "#141413",
           "primary-foreground": "#ffffff",

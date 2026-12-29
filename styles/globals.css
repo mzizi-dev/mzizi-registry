@@ -222,7 +222,7 @@
   --foreground: #141413;
   --card: #ffffff;
   --card-foreground: #141413;
-  --popover: #e0dfdc;
+  --popover: var(--surface);
   --popover-foreground: #141413;
   --primary: #141413;
   --primary-foreground: #ffffff;

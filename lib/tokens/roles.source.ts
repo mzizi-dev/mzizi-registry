@@ -437,19 +437,24 @@ const ON_PAGE = ["base", "surface", "card"] as const;
  * The roles that stand on one another, each on a rung a person can tell from its neighbour
  * (#943). In dark, `surface` is 1.04:1 from `base`, so a card there takes `container`, and what
  * stands on a card (a quiet button, a menu) takes `raised`. In light the card is white, as
- * `@bundu/ui` has always drawn it, and the steps above it get darker.
+ * `@bundu/ui` has always drawn it, and what stands on it is darker. Each is a value and not an
+ * alias, because the two themes name different rungs (see ALIAS CHAINS in the stylesheet).
  * `__tests__/tokens-surface-layers.test.ts` holds every pair at `LAYER_STEP`.
  */
 const CARD_FILL: ThemedValue = {
   light: { literal: "#FFFFFF" },
-  dark: { role: "container" },
+  dark: { background: "container" },
 };
 const ON_CARD_FILL: ThemedValue = {
-  light: { role: "container" },
-  dark: { role: "raised" },
+  light: { background: "container" },
+  dark: { background: "raised" },
 };
-/** Where non-body text stands as well: a menu, the furthest step from the page. */
+/** Where the quieter text tiers stand as well: a menu. */
 const ON_PAGE_OR_MENU = [...ON_PAGE, "popover"] as const;
+const MENU_FILL: ThemedValue = {
+  light: { background: "surface" },
+  dark: { background: "raised" },
+};
 /** The least WCAG ratio between two fills that touch: under it they read as one surface. */
 export const LAYER_STEP = 1.1;
 
@@ -1164,8 +1169,8 @@ export const ROLES: readonly Role[] = [
     kind: "text",
     required: true,
     description:
-      "Secondary text, descriptions. APCA Lc 75 on the page and a card, and on a menu in dark (#399, #943).",
-    contrast: { against: ON_PAGE, min: BODY },
+      "Secondary text, descriptions. APCA Lc 75 on the page, a card and a menu (#399, #943).",
+    contrast: { against: ON_PAGE_OR_MENU, min: BODY },
     default: { ramp: "secondary" },
     block: "text",
   },
@@ -1208,7 +1213,7 @@ export const ROLES: readonly Role[] = [
     kind: "text",
     required: true,
     description: "shadcn's secondary text. An alias of `text-secondary`.",
-    contrast: { against: ON_PAGE, min: BODY },
+    contrast: { against: ON_PAGE_OR_MENU, min: BODY },
     default: { role: "text-secondary" },
     block: "text",
   },
@@ -1300,8 +1305,8 @@ export const ROLES: readonly Role[] = [
     group: "shadcn",
     kind: "surface",
     required: true,
-    description: "Menus and popovers, which open over a card: `raised` in dark, `overlay` in light.",
-    default: { light: { role: "overlay" }, dark: { role: "raised" } },
+    description: "Menus and popovers, which open over a card: `raised` in dark, `surface` in light.",
+    default: MENU_FILL,
     block: "shadcn",
   },
   {

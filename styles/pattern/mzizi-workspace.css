@@ -11,7 +11,7 @@
  * mzizi-settings-group with `rows`, which draws the line between rows.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
- * token file adds the ones it lacks; --popover falls back to --card):
+ * token file adds the ones it lacks; without a popover fill it uses the card's):
  *   --border --border-control --card --destructive --foreground --fs-body
  *   --fs-small --muted --muted-foreground --popover --primary --radius-unit
  *   --ring --scrim

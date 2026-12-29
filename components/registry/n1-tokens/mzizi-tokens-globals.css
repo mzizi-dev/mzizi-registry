@@ -681,7 +681,7 @@
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #373635; /* APCA Lc 90.4 on --base, 87.4 on --surface */
   --text-secondary: #504f4e; /* APCA Lc 81.1 on --base, 78.1 on --surface */
-  --text-tertiary: #626160; /* APCA Lc 73.6 on --base, 70.7 on --surface; WCAG 5.56:1 and 5.32:1 */
+  --text-tertiary: #6b6a69; /* APCA Lc 69.7 on --base, 66.8 on --surface; WCAG 4.86:1 and 4.65:1 */
   --hero-text: #ffffff; /* Text over photography — pair with --hero-text-shadow, never bare */
   --hero-text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 12px rgba(0, 0, 0, 0.4);
@@ -721,9 +721,9 @@
   --foreground: var(--text-primary);
   --card: #ffffff;
   --card-foreground: var(--text-primary);
-  --popover: var(--overlay);
+  --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: var(--container);
+  --secondary: #e5e4e1;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e; /* var(--error), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
   --destructive-foreground: #ffffff;
@@ -735,7 +735,7 @@
   --sidebar-foreground: var(--text-primary);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--container);
+  --sidebar-accent: #e5e4e1;
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
@@ -766,7 +766,7 @@
   --status-premium-on-container: #2e004d; /* var(--mineral-tanzanite-on-container), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
-  --status-neutral-container: var(--container);
+  --status-neutral-container: #e5e4e1;
   --status-neutral-on-container: var(--text-primary);
   --status-neutral-text: var(--muted-foreground);
   --status-stable: var(--status-success);
@@ -1278,11 +1278,11 @@
     --base
   ); /* ALIAS. /v1/brand calls this step `base`; shadcn calls it `background`. */
   --foreground: var(--text-primary);
-  --card: var(--container);
+  --card: #1e1d1a;
   --card-foreground: var(--text-primary);
-  --popover: var(--raised);
+  --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: var(--raised);
+  --secondary: #2e2c29;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba; /* derived: destructive-foreground measures Lc 72.9 on #F2B8B5; fill walked toward #FFFFFF to Lc 75 and 4.5:1 */
   --destructive-foreground: #0e0d0c;
@@ -1294,7 +1294,7 @@
   --sidebar-foreground: var(--text-primary);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--raised);
+  --sidebar-accent: #2e2c29;
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
@@ -1323,7 +1323,7 @@
   --status-premium-on-container: #e3c2e8; /* derived: #E1BEE7 measures Lc 73.3 against status-premium-container; walked toward #FFFFFF to Lc 75 and 7:1 */
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
-  --status-neutral-container: var(--raised);
+  --status-neutral-container: #2e2c29;
   --status-neutral-on-container: var(--text-primary);
   --status-neutral-text: var(--muted-foreground);
   --status-stable: var(--status-success);

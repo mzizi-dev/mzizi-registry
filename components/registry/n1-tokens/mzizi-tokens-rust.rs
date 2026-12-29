@@ -749,7 +749,7 @@ pub struct RoleColors {
     pub on_surface_qr: &'static str,
     /// Body and heading text. APCA Lc 90 on `base`.
     pub text_primary: &'static str,
-    /// Secondary text, descriptions. APCA Lc 75 on the page and a card, and on a menu in dark (#399, #943).
+    /// Secondary text, descriptions. APCA Lc 75 on the page, a card and a menu (#399, #943).
     pub text_secondary: &'static str,
     /// Placeholders, captions, timestamps and metadata that are not body copy. APCA Lc 60 (APCA's minimum for non-body text) and WCAG 4.5:1 (1.4.3) on the page, a card and a menu, the surfaces `text-secondary` is held to; lighter than `text-secondary` (Lc 75), which body copy uses.
     pub text_tertiary: &'static str,
@@ -999,7 +999,7 @@ pub struct RoleColors {
     pub card: &'static str,
     /// Text on `card`.
     pub card_foreground: &'static str,
-    /// Menus and popovers, which open over a card: `raised` in dark, `overlay` in light.
+    /// Menus and popovers, which open over a card: `raised` in dark, `surface` in light.
     pub popover: &'static str,
     /// Text on `popover`.
     pub popover_foreground: &'static str,
@@ -1080,7 +1080,7 @@ impl Roles {
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#373635",
                 text_secondary: "#504F4E",
-                text_tertiary: "#626160",
+                text_tertiary: "#6B6A69",
                 hero_text: "#FFFFFF",
                 muted_foreground: "#504F4E",
                 success: "#004D40",
@@ -1204,7 +1204,7 @@ impl Roles {
                 foreground: "#373635",
                 card: "#FFFFFF",
                 card_foreground: "#373635",
-                popover: "#E0DFDC",
+                popover: "#EEEEEC",
                 popover_foreground: "#373635",
                 secondary: "#E5E4E1",
                 secondary_foreground: "#373635",

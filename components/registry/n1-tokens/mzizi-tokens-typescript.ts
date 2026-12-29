@@ -1939,7 +1939,7 @@ export const roles = {
   "text-tertiary": {
     kind: "text",
     cssVar: "--text-tertiary",
-    light: "#626160",
+    light: "#6B6A69",
     dark: "#BABAB8",
   },
   "hero-text": {
@@ -2673,7 +2673,7 @@ export const roles = {
   popover: {
     kind: "surface",
     cssVar: "--popover",
-    light: "#E0DFDC",
+    light: "#EEEEEC",
     dark: "#2E2C29",
   },
   "popover-foreground": {
