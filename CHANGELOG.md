@@ -10,6 +10,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — `mzizi-error-page` and `mzizi-connection-notice`: what an app shows when something fails (2026-12-29, #PRNUM)
+
+Refs #472. No resilience component had an Astro build, so a site on Astro wrote its own. Both are in Astro and React with one contract each (`app/error-page` and `app/connection-notice` 1.0.0), carry no class, and are drawn by the new `styles/pattern/mzizi-status.css`.
+
+- **`mzizi-error-page`:** 403, 404, 500, 503 and offline, each in plain words that say what to do next, with a link to try again and one to the start page. It needs no script, so an app can save it on the device. It never claims that someone has been told of the fault.
+- **`mzizi-connection-notice`:** a line at the foot of the screen, above the phone menu. It says when the connection drops and when it is back, or what the app itself knows: this is a saved copy, or changes wait to be sent. It covers no control, and a person can close it.
+- **`mzizi-status-words`:** the words of both, in one place.
+
+The older `error-page` and `offline-banner` do not change.
+
 ### Changed — quieter text holds 7:1 on a tinted band in light (2026-12-29, #949)
 
 Refs mzizi-dev/mzizi-site#109.

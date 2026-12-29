@@ -7405,6 +7405,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-connection-notice": [
+    {
+      "name": "state",
+      "type": "ConnectionState",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onlineMessage",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    }
+  ],
   "mzizi-connectivity-bar": [
     {
       "name": "state",
@@ -8254,6 +8276,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "compact",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-error-page": [
+    {
+      "name": "code",
+      "type": "ErrorPageCode",
+      "required": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
       "required": false
     }
   ],

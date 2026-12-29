@@ -12519,6 +12519,48 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "resilience"],
+      "dependencies": [],
+      "description": "A line that says the device is offline, that the page is a saved copy, or that changes wait to be sent.",
+      "docs": "Use it for: Saying that the device is offline, Saying that a page is a saved copy, Saying that changes wait to be sent.\nIncludes: Watches the browser's connection, Stands above the phone menu, It carries no class: styles/pattern/mzizi-status.css draws it.\nAccessibility: A polite live region that never takes the focus, The close button has a name.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-connection-notice",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/mzizi-connection-notice.tsx",
+          "target": "components/ui/mzizi-connection-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A polite live region that never takes the focus",
+          "The close button has a name"
+        ],
+        "collection": "app",
+        "contract": "app/connection-notice",
+        "features": [
+          "Watches the browser's connection",
+          "Stands above the phone menu",
+          "It carries no class: styles/pattern/mzizi-status.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Saying that the device is offline",
+          "Saying that a page is a saved copy",
+          "Saying that changes wait to be sent"
+        ]
+      },
+      "name": "mzizi-connection-notice",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-status-words",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Connection Notice",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
       "description": "Network connectivity status bar. Shows connection state: online, syncing, cached, offline. Auto-hides when online. Uses L1 connection tokens and L5 offline-banner pattern. Placed at top of app by root layout.",
@@ -13524,6 +13566,47 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness"
       ],
       "title": "Mzizi Empty State",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "resilience"],
+      "dependencies": [],
+      "description": "The page a person sees when the one they asked for can't be shown: what happened, what to do next, and one or two ways on.",
+      "docs": "Use it for: A 404, 403, 500 or 503 page, The page an app shows with no connection.\nIncludes: Its own words for each status, Works with no script, It carries no class: styles/pattern/mzizi-status.css draws it.\nAccessibility: The title is the page's h1, Each way on is a link with words.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-error-page",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/mzizi-error-page.tsx",
+          "target": "components/ui/mzizi-error-page.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The title is the page's h1",
+          "Each way on is a link with words"
+        ],
+        "collection": "app",
+        "contract": "app/error-page",
+        "features": [
+          "Its own words for each status",
+          "Works with no script",
+          "It carries no class: styles/pattern/mzizi-status.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A 404, 403, 500 or 503 page",
+          "The page an app shows with no connection"
+        ]
+      },
+      "name": "mzizi-error-page",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-status-words",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Error Page",
       "type": "registry:ui"
     },
     {
@@ -17726,6 +17809,33 @@
       ],
       "title": "Mzizi Stats Row",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "resilience"],
+      "dependencies": [],
+      "description": "The words and pictures of the error page and the connection notice, in one place for the Astro and React builds.",
+      "docs": "Use it for: An app's own error page in the same words.\nIncludes: Five faults and four connection states.\nAccessibility: Plain words that say what to do next.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-status-words",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/mzizi-status-words.ts",
+          "target": "lib/mzizi-status-words.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Plain words that say what to do next"],
+        "collection": "lib",
+        "features": ["Five faults and four connection states"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["An app's own error page in the same words"]
+      },
+      "name": "mzizi-status-words",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Mzizi Status Words",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
