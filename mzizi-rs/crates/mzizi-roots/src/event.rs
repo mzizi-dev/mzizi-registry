@@ -8,7 +8,7 @@
 //! ```
 //!
 //! `data-on-<event>` is the action's name and `data-arg` is what it is about. A host finds them with
-//! one listener on the page, not one for each button: [`crate::client`] does that in the browser
+//! one listener on the page, not one for each button: `mzizi_roots::client` does that in the browser
 //! (feature `client`), and a page with its own script can read the same two attributes.
 //!
 //! Each component that a person can act on has an `Action` enum, and `Action::read` turns the
@@ -36,7 +36,8 @@ pub struct Event<'a> {
     pub action: &'a str,
     /// What it is about, from `data-arg`: empty when the element has none.
     pub arg: &'a str,
-    /// What the control holds now, for a control that has a value: empty for any other.
+    /// What the control holds now, for a control that has a value (`true` or `false` for a checkbox):
+    /// empty for any other.
     pub value: &'a str,
 }
 

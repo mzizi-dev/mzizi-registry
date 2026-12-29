@@ -11,6 +11,7 @@
 //! - [`components`]: the N2 primitives.
 //! - `brand`: the N3 brand components (feature `brand`).
 //! - `shell`: the N7 app shell (feature `shell`).
+//! - `client`: a page that answers to its events, in the browser (feature `client`).
 //!
 //! ```
 //! use mzizi_roots::components::button::{ButtonVariant, RenderProps, render};
@@ -33,14 +34,17 @@
 //! | `brand` | the N3 brand components | yes |
 //! | `shell` | the N7 app shell, which brings `regex` | yes |
 //! | `tailwind` | the components' own Tailwind classes | yes |
+//! | `client` | the browser side, which brings `web-sys` on `wasm32-unknown-unknown` | no |
 //!
 //! Without `tailwind` a component writes its attributes and no class, so a project can style it from
 //! `tokens.css` alone. Take only what you use:
 //!
 //! ```toml
-//! mzizi-roots = { version = "0.28", default-features = false, features = ["brand"] }
+//! mzizi-roots = { version = "0.29", default-features = false, features = ["brand"] }
 //! ```
 
+#[cfg(feature = "client")]
+pub mod client;
 pub mod components;
 pub mod event;
 pub mod node;

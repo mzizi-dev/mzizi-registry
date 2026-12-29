@@ -315,10 +315,23 @@ pub(crate) fn safe_css(css: &str) -> String {
 /// Whether `name` is a plain HTML name, for an attribute or a tag: an ASCII letter, then ASCII
 /// letters, digits and `-`. Nothing else (no space, quote, `=`, `>` or `/`) can end a tag or an
 /// attribute early.
-fn is_plain_name(name: &str) -> bool {
+pub(crate) fn is_plain_name(name: &str) -> bool {
     let mut chars = name.chars();
     matches!(chars.next(), Some(c) if c.is_ascii_alphabetic())
         && chars.all(|c| c.is_ascii_alphanumeric() || c == '-')
+}
+
+/// Whether an element with this tag is written at all: see the module docs.
+pub(crate) fn is_written(tag: &str) -> bool {
+    is_plain_name(tag)
+        && !RAW_TEXT_TAGS
+            .iter()
+            .any(|raw| tag.eq_ignore_ascii_case(raw))
+}
+
+/// Whether an element with this tag has no children and no closing tag.
+pub(crate) fn is_void(tag: &str) -> bool {
+    VOID_TAGS.contains(&tag)
 }
 
 /// Escape `value` for text and for double-quoted attribute values.
@@ -384,11 +397,7 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
             attrs,
             children,
         } => {
-            if !is_plain_name(tag)
-                || RAW_TEXT_TAGS
-                    .iter()
-                    .any(|raw| tag.eq_ignore_ascii_case(raw))
-            {
+            if !is_written(tag) {
                 return;
             }
             out.push('<');
@@ -404,7 +413,7 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
                 out.push('"');
             }
             out.push('>');
-            if VOID_TAGS.contains(tag) {
+            if is_void(tag) {
                 return;
             }
             for child in children {
