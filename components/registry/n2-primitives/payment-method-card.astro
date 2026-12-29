@@ -1,0 +1,55 @@
+---
+/**
+ * PaymentMethodCard — a way to pay that a person has saved: its name, enough of
+ * its number to know it by, and whether it is the one used first. The app passes
+ * the words; this names no provider. It has no place for a whole card or account
+ * number: `detail` is the end of one at most.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
+ * an app loads once. Server-rendered, no script.
+ *
+ * Slot `actions`: what a person can do with it. Name the method in each button
+ * ("Remove Blue Bank card"), because a list has several.
+ */
+import { safeHref } from "./markdown-parse";
+import type { IconName } from "./site-icons";
+import Icon from "./site-icon.astro";
+
+interface Props {
+  /** Its name, as the person knows it. */
+  label: string;
+  /** Enough of its number to know it by ("Ends in 4242"). Never the whole number. */
+  detail?: string;
+  icon?: IconName;
+  /** The address of the app's own picture for it, drawn in place of `icon`. */
+  image?: string;
+  /** More about it, such as when it expires. */
+  note?: string;
+  /** What is wrong with it, such as that it has expired. */
+  problem?: string;
+  /** Whether it is the one used first. */
+  isDefault?: boolean;
+  defaultLabel?: string;
+}
+const { label, detail, icon, image, note, problem, isDefault = false, defaultLabel = "Default" } = Astro.props;
+// An address that is not a web address is never loaded.
+const picture = image ? safeHref(image) : null;
+---
+
+<div data-slot="payment-method-card" role="group" aria-label={detail ? `${label}, ${detail}` : label} data-default={isDefault ? "" : undefined} data-problem={problem ? "" : undefined}>
+  {
+    (picture || icon) && (
+      <span data-slot="payment-method-mark">
+        {picture ? <img src={picture} alt="" width="28" height="28" /> : <Icon name={icon!} />}
+      </span>
+    )
+  }
+  <div data-slot="payment-method-text">
+    <span data-slot="payment-method-label">{label}</span>
+    {detail && <span data-slot="payment-method-detail">{detail}</span>}
+    {note && <span data-slot="payment-method-note">{note}</span>}
+    {problem && <span data-slot="payment-method-problem">{problem}</span>}
+  </div>
+  {isDefault && <span data-slot="payment-tag">{defaultLabel}</span>}
+  {Astro.slots.has("actions") && <div data-slot="payment-method-actions"><slot name="actions" /></div>}
+</div>

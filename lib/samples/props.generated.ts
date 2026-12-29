@@ -5761,6 +5761,148 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "invoice": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "state",
+      "type": "InvoiceState",
+      "required": false
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "dateText",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "due",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dueText",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "from",
+      "type": "InvoiceParty",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "InvoiceParty",
+      "required": true
+    },
+    {
+      "name": "details",
+      "type": "{ label: string; value: string }[]",
+      "required": false
+    },
+    {
+      "name": "lines",
+      "type": "OrderLine[]",
+      "required": true
+    },
+    {
+      "name": "totalMinor",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "owedMinor",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "linesTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "numberLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dueLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "fromLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "toLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "owedLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "invoice-row": [
     {
       "name": "loading",
@@ -13065,24 +13207,34 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "payment-method-card": [
     {
-      "name": "loading",
-      "type": "boolean",
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "detail",
+      "type": "string",
       "required": false
     },
     {
-      "name": "brand",
-      "type": "string",
-      "required": true
+      "name": "icon",
+      "type": "IconName",
+      "required": false
     },
     {
-      "name": "lastFour",
+      "name": "image",
       "type": "string",
-      "required": true
+      "required": false
     },
     {
-      "name": "expiry",
+      "name": "note",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "problem",
+      "type": "string",
+      "required": false
     },
     {
       "name": "isDefault",
@@ -13090,8 +13242,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "onSetDefault",
-      "type": "() => void",
+      "name": "defaultLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "React.ReactNode",
       "required": false
     }
   ],
@@ -13363,6 +13520,53 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "canUnpin",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "plan-picker": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "plans",
+      "type": "PlanOption[]",
+      "required": true
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "per",
+      "type": "Partial<Record<PlanInterval, string>>",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
       "required": false
     }
   ],
@@ -15325,6 +15529,53 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "subscription-status": [
+    {
+      "name": "state",
+      "type": "SubscriptionState",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dateText",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
   "suggested-prompts": [
     {
       "name": "prompts",
@@ -15892,6 +16143,48 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "name",
       "type": "string",
+      "required": false
+    }
+  ],
+  "usage-meter": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "words",
+      "type": "Partial<Record<UsageState, string>>",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
       "required": false
     }
   ],

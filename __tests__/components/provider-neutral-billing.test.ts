@@ -12,7 +12,18 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { OrderSummary } from "@/components/registry/n2-primitives/order-summary"
-import { PAYMENT_STATES, paymentState } from "@/components/registry/n2-primitives/payment-parts"
+import { PaymentMethodCard } from "@/components/registry/n2-primitives/payment-method-card"
+import {
+  INVOICE_STATES,
+  PAYMENT_STATES,
+  PLAN_PER,
+  SUBSCRIPTION_STATES,
+  USAGE_WORDS,
+  invoiceState,
+  paymentState,
+  subscriptionState,
+  usageState,
+} from "@/components/registry/n2-primitives/payment-parts"
 
 import CASES from "../fixtures/money.cases.json"
 import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n2-primitives/money"
@@ -26,7 +37,7 @@ const FILES = [
   "components/registry/n6-pages/app-plan-summary.tsx",
   "components/registry/n2-primitives/money.rs",
   "components/registry/n2-primitives/payment-parts.ts",
-  ...["order-summary", "payment-method-picker", "payment-status", "payment-receipt"].flatMap((name) =>
+  ...["order-summary", "payment-method-picker", "payment-status", "payment-receipt", "payment-method-card", "subscription-status", "invoice", "plan-picker", "usage-meter"].flatMap((name) =>
     ["astro", "tsx", "rs"].map((ext) => `components/registry/n2-primitives/${name}.${ext}`),
   ),
 ]
@@ -96,6 +107,45 @@ describe("a payment's state", () => {
     const rust = readFileSync(path.join(ROOT, "components/registry/n2-primitives/payment-status.rs"), "utf8")
     for (const { icon, title, message } of Object.values(PAYMENT_STATES))
       for (const word of [icon, title, message]) expect(rust).toContain(`"${word}"`)
+  })
+})
+
+describe("a plan's states", () => {
+  const rust = (name: string) => readFileSync(path.join(ROOT, `components/registry/n2-primitives/${name}.rs`), "utf8")
+
+  it("is not checked when its word is not a state, and never ended", () => {
+    for (const word of ["", "incomplete", "EXPIRED", "none", "toString", "__proto__"]) expect(subscriptionState(word), word).toBe("unconfirmed")
+    for (const state of Object.keys(SUBSCRIPTION_STATES)) expect(subscriptionState(state)).toBe(state)
+    expect(JSON.stringify(SUBSCRIPTION_STATES.unconfirmed)).not.toMatch(/ended|expired/i)
+  })
+
+  it("an invoice in a state nobody knows has none", () => {
+    for (const word of [undefined, "", "uncollectible", "toString"]) expect(invoiceState(word)).toBeUndefined()
+    for (const state of Object.keys(INVOICE_STATES)) expect(invoiceState(state)).toBe(state)
+  })
+
+  it("has the pictures and the words the Rust builds have", () => {
+    const status = rust("subscription-status")
+    for (const [slug, words] of Object.entries(SUBSCRIPTION_STATES))
+      for (const word of [slug, ...Object.values(words)]) expect(status).toContain(`"${word}"`)
+    for (const [slug, word] of Object.entries(INVOICE_STATES)) for (const w of [slug, word]) expect(rust("invoice")).toContain(`"${w}"`)
+    for (const word of Object.values(PLAN_PER)) expect(rust("plan-picker")).toContain(`"${word}"`)
+    for (const word of Object.values(USAGE_WORDS).filter(Boolean)) expect(rust("usage-meter")).toContain(`"${word}"`)
+  })
+
+  it("a limit is near from four fifths of it, and none is never near", () => {
+    const cases: [number, number | undefined, string][] = [
+      [7, 10, "ok"], [8, 10, "near"], [10, 10, "full"], [11, 10, "over"], [0, 0, "full"], [1, 0, "over"], [9, undefined, "ok"], [9, NaN, "ok"], [9, -1, "ok"],
+    ]
+    for (const [value, max, state] of cases) expect(usageState(value, max), `${value} of ${max}`).toBe(state)
+  })
+})
+
+describe("PaymentMethodCard's deprecated props", () => {
+  it("draw what they drew before the contract", () => {
+    const html = renderToStaticMarkup(createElement(PaymentMethodCard, { brand: "Blue Bank", lastFour: "4242", expiry: "04/28", className: "mine" }))
+    expect(html).toMatch(/^<div data-slot="payment-method-card" role="article" class="[^"]*mine">/)
+    expect(html).toContain("•••• •••• •••• 4242")
   })
 })
 

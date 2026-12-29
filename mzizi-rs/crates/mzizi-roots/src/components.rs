@@ -23,6 +23,9 @@ pub mod chart;
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
+#[path = "generated/invoice.rs"]
+pub mod invoice;
+
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
@@ -32,6 +35,9 @@ pub mod money;
 #[path = "generated/order-summary.rs"]
 pub mod order_summary;
 
+#[path = "generated/payment-method-card.rs"]
+pub mod payment_method_card;
+
 #[path = "generated/payment-method-picker.rs"]
 pub mod payment_method_picker;
 
@@ -40,6 +46,9 @@ pub mod payment_receipt;
 
 #[path = "generated/payment-status.rs"]
 pub mod payment_status;
+
+#[path = "generated/plan-picker.rs"]
+pub mod plan_picker;
 
 #[path = "generated/progress.rs"]
 pub mod progress;
@@ -56,16 +65,27 @@ pub mod site_icon;
 #[path = "generated/site-icons.rs"]
 pub mod site_icons;
 
+#[path = "generated/subscription-status.rs"]
+pub mod subscription_status;
+
+#[path = "generated/usage-meter.rs"]
+pub mod usage_meter;
+
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
+    ("invoice", invoice::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
+    ("payment-method-card", payment_method_card::CONTRACT),
     ("payment-method-picker", payment_method_picker::CONTRACT),
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
+    ("plan-picker", plan_picker::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("subscription-status", subscription_status::CONTRACT),
+    ("usage-meter", usage_meter::CONTRACT),
 ];

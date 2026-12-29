@@ -946,6 +946,51 @@
       "astro": "mzizi-copy-button",
       "tsx": "mzizi-copy-button",
       "rs": null
+    },
+    {
+      "name": "ui/payment-method-card",
+      "title": "PaymentMethodCard",
+      "version": "1.0.0",
+      "file": "ui/payment-method-card.contract.json",
+      "astro": "payment-method-card",
+      "tsx": "payment-method-card",
+      "rs": "payment-method-card"
+    },
+    {
+      "name": "ui/subscription-status",
+      "title": "SubscriptionStatus",
+      "version": "1.0.0",
+      "file": "ui/subscription-status.contract.json",
+      "astro": "subscription-status",
+      "tsx": "subscription-status",
+      "rs": "subscription-status"
+    },
+    {
+      "name": "ui/invoice",
+      "title": "Invoice",
+      "version": "1.0.0",
+      "file": "ui/invoice.contract.json",
+      "astro": "invoice",
+      "tsx": "invoice",
+      "rs": "invoice"
+    },
+    {
+      "name": "ui/plan-picker",
+      "title": "PlanPicker",
+      "version": "1.0.0",
+      "file": "ui/plan-picker.contract.json",
+      "astro": "plan-picker",
+      "tsx": "plan-picker",
+      "rs": "plan-picker"
+    },
+    {
+      "name": "ui/usage-meter",
+      "title": "UsageMeter",
+      "version": "1.0.0",
+      "file": "ui/usage-meter.contract.json",
+      "astro": "usage-meter",
+      "tsx": "usage-meter",
+      "rs": "usage-meter"
     }
   ]
 }

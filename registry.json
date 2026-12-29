@@ -9659,6 +9659,49 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
+      "description": "What is owed, to whom, for what and by when: its number, its state in a word, its dates, who it is from and to, the lines and the total, and what is still to pay. It prints.",
+      "docs": "Use it for: An invoice to pay, print or save.\nIncludes: Integer minor units and an ISO 4217 code, with no default currency or locale, It adds nothing up and knows no tax rule, Prints black on white without its buttons, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A section named by its heading, Each fact and each party is tied to its word in a description list, Its state is a word, not a colour alone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/invoice",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/invoice.tsx",
+          "target": "components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its heading",
+          "Each fact and each party is tied to its word in a description list",
+          "Its state is a word, not a colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/invoice",
+        "features": [
+          "Integer minor units and an ISO 4217 code, with no default currency or locale",
+          "It adds nothing up and knows no tax rule",
+          "Prints black on white without its buttons",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["An invoice to pay, print or save"]
+      },
+      "name": "invoice",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-money",
+        "https://api.mzizi.dev/v1/ui/order-summary",
+        "https://api.mzizi.dev/v1/ui/payment-parts"
+      ],
+      "title": "Invoice",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
       "description": "Invoice line item with date, amount, status badge, and download.",
       "docs": "Use it for: Billing history in account settings, Invoice line display in admin panel, Payment record with downloadable PDF, Subscription billing cycle history, Refund and credit note display.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/invoice-row",
       "files": [
@@ -20092,8 +20135,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Payment method display with card brand and last four digits.",
-      "docs": "Use it for: Saved cards in checkout flow, Payment method management in account, Default payment selection, Mobile money display, Wallet balance with alternative payment options.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-method-card",
+      "description": "A way to pay that a person has saved: its name, enough of its number to know it by, what is wrong with it if anything, and whether it is the one used first. It names no provider and has no place for a whole card or account number.",
+      "docs": "Use it for: The ways to pay an account has saved, Choosing the one used first.\nIncludes: No provider named, and no place for a whole card or account number, The older brand and lastFour props still work and are deprecated, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A group named by the method and the end of its number, What is wrong is in words, not in colour alone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-method-card",
       "files": [
         {
           "path": "components/registry/n2-primitives/payment-method-card.tsx",
@@ -20102,22 +20145,34 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
-        "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
-        "hasDemo": true,
-        "owner": "mzizi",
-        "useCases": [
-          "Saved cards in checkout flow",
-          "Payment method management in account",
-          "Default payment selection",
-          "Mobile money display",
-          "Wallet balance with alternative payment options"
+        "a11y": [
+          "A group named by the method and the end of its number",
+          "What is wrong is in words, not in colour alone"
         ],
-        "variants": ["default", "sm", "lg"]
+        "collection": "primitives",
+        "contract": "ui/payment-method-card",
+        "features": [
+          "No provider named, and no place for a whole card or account number",
+          "The older brand and lastFour props still work and are deprecated",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The ways to pay an account has saved",
+          "Choosing the one used first"
+        ]
       },
       "name": "payment-method-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
       "title": "Payment Method Card",
       "type": "registry:ui"
     },
@@ -20212,8 +20267,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "primitives"],
       "dependencies": [],
-      "description": "What the payment parts share: the shape of an order's line and of a way to pay, and the six states of a payment with the picture and the words of each. A word that is no state is \"unconfirmed\", never \"failed\". It names no provider.",
-      "docs": "Use it for: Saying how a payment is doing, the same way in every app.\nIncludes: Six states: waiting, paid, failed, cancelled, expired, unconfirmed, Framework-free, so Astro, React and servers share it.\nAccessibility: Every state has words as well as a picture.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-parts",
+      "description": "What the payment and plan parts share: the shape of an order's line, a way to pay, a plan and an invoice's parties, and the states of a payment, a subscription, an invoice and a limit with the picture and the words of each. A word that is no state is never \"failed\" and never \"ended\". It names no provider.",
+      "docs": "Use it for: Saying how a payment or a plan is doing, the same way in every app.\nIncludes: Six states of a payment, seven of a subscription, five of an invoice, four of a limit, Framework-free, so Astro, React and servers share it.\nAccessibility: Every state has words as well as a picture.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-parts",
       "files": [
         {
           "path": "components/registry/n2-primitives/payment-parts.ts",
@@ -20225,13 +20280,15 @@
         "a11y": ["Every state has words as well as a picture"],
         "collection": "lib",
         "features": [
-          "Six states: waiting, paid, failed, cancelled, expired, unconfirmed",
+          "Six states of a payment, seven of a subscription, five of an invoice, four of a limit",
           "Framework-free, so Astro, React and servers share it"
         ],
         "hasDemo": false,
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
-        "useCases": ["Saying how a payment is doing, the same way in every app"]
+        "useCases": [
+          "Saying how a payment or a plan is doing, the same way in every app"
+        ]
       },
       "name": "payment-parts",
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
@@ -20451,6 +20508,49 @@
         "https://api.mzizi.dev/v1/ui/button"
       ],
       "title": "Pinned Message",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "Which plan a person wants: each with its name, who it is for, its price and what it includes, as radio buttons in the app's own form. A plain form control with no script. It chooses and pushes no plan, and has no default currency.",
+      "docs": "Use it for: Choosing a plan, Changing a plan.\nIncludes: A plain form control with no script, Integer minor units and an ISO 4217 code, with no default currency or locale, None is chosen or pushed unless the app says so, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A fieldset named by its question, What a plan includes describes its radio button, The arrow keys move between plans.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/plan-picker",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/plan-picker.tsx",
+          "target": "components/ui/plan-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A fieldset named by its question",
+          "What a plan includes describes its radio button",
+          "The arrow keys move between plans"
+        ],
+        "collection": "primitives",
+        "contract": "ui/plan-picker",
+        "features": [
+          "A plain form control with no script",
+          "Integer minor units and an ISO 4217 code, with no default currency or locale",
+          "None is chosen or pushed unless the app says so",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Choosing a plan", "Changing a plan"]
+      },
+      "name": "plan-picker",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-money",
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Plan Picker",
       "type": "registry:ui"
     },
     {
@@ -25091,6 +25191,47 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
+      "description": "How a person's plan is doing, in words and a picture: on trial, active, a payment due, on hold, cancelled, ended, or not checked, which is never shown as ended. With the date that matters next.",
+      "docs": "Use it for: An account's billing page, A page a plan opens.\nIncludes: Seven states, and a word that is no state is never shown as ended, The date is given by the app, so no time zone is guessed, No provider named, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A section named by its heading, The state is in words, not in colour alone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/subscription-status",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/subscription-status.tsx",
+          "target": "components/ui/subscription-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its heading",
+          "The state is in words, not in colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/subscription-status",
+        "features": [
+          "Seven states, and a word that is no state is never shown as ended",
+          "The date is given by the app, so no time zone is guessed",
+          "No provider named",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["An account's billing page", "A page a plan opens"]
+      },
+      "name": "subscription-status",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Subscription Status",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
       "description": "Scrollable prompt chips for AI conversations.",
       "docs": "Use it for: Quick-start prompts for new AI chat sessions, Context-aware follow-up suggestions, Onboarding guided prompts for first-time users, Discovery surface for AI capabilities, Category-filtered prompt libraries.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/suggested-prompts",
       "files": [
@@ -26295,6 +26436,44 @@
       "registryDependencies": [],
       "title": "UI Variants",
       "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "How much of something a plan includes has been used, in the app's words and the browser's own <meter>. A limit that is close, reached or passed is said in words. With no limit there is no bar.",
+      "docs": "Use it for: What is left of a plan: members, messages, storage.\nIncludes: Any unit: the app writes the words, The browser's own meter, with no script, No limit, no bar, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: The meter is named by its label and read as the app's words, A limit that is close, reached or passed is in words, not in colour alone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/usage-meter",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/usage-meter.tsx",
+          "target": "components/ui/usage-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The meter is named by its label and read as the app's words",
+          "A limit that is close, reached or passed is in words, not in colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/usage-meter",
+        "features": [
+          "Any unit: the app writes the words",
+          "The browser's own meter, with no script",
+          "No limit, no bar",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["What is left of a plan: members, messages, storage"]
+      },
+      "name": "usage-meter",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/payment-parts"],
+      "title": "Usage Meter",
+      "type": "registry:ui"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

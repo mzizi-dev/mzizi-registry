@@ -1,0 +1,241 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/usage-meter",
+  "title": "UsageMeter",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "How much of something a plan includes has been used, in the app's words and the browser's own <meter>. A limit that is close, reached or passed is said in words. With no limit there is no bar.",
+  "implementations": {
+    "astro": {
+      "registry": "usage-meter",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/UsageMeter.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "usage-meter",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "usage-meter",
+      "identity": "contract"
+    },
+    "related": ["api-usage-meter", "pod-storage-meter", "progress"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "How much is used, in any unit."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "The limit, in the same unit. Without it there is none, and no bar."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The amount in words, in the reader's language (\"4 of 5 members\"). The app writes it, so any unit works."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": "More about it, such as when it starts again."
+    },
+    {
+      "name": "words",
+      "type": "{ ok?: string; near?: string; full?: string; over?: string }",
+      "required": false,
+      "default": {},
+      "description": "The words for a limit that is close, reached or passed. Without them, English (\"Nearly used up\", \"All used\", \"Over the limit\")."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "The id the label's is built from. Each meter on a page needs its own."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "What a person can do about it: get more, see what uses it."
+    }
+  ],
+  "behaviour": [
+    "Near is four fifths of the limit or more, full is all of it, over is more. Each is said in words as well as drawn.",
+    "The bar is a <meter>, so a screen reader reads it as an amount in `text`, not as a bare percentage.",
+    "With no `max` only the words are drawn. A limit of 0 is all used.",
+    "It counts nothing and knows no price: what happens past a limit is the app's to say in `note`.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Room left.",
+      "props": {
+        "id": "projects",
+        "label": "Projects",
+        "value": 3,
+        "max": 10,
+        "text": "3 of 10"
+      }
+    },
+    "near": {
+      "description": "Four fifths used.",
+      "props": {
+        "id": "members",
+        "label": "Members",
+        "value": 4,
+        "max": 5,
+        "text": "4 of 5"
+      },
+      "slots": {
+        "actions": "Add members"
+      }
+    },
+    "full": {
+      "description": "All used.",
+      "props": {
+        "id": "messages",
+        "label": "Messages",
+        "value": 1000,
+        "max": 1000,
+        "text": "1,000 of 1,000",
+        "note": "Starts again on 1 January"
+      }
+    },
+    "over": {
+      "description": "More than the limit, in tenths.",
+      "props": {
+        "id": "storage",
+        "label": "Storage",
+        "value": 5.5,
+        "max": 5,
+        "text": "5.5 GB of 5 GB"
+      }
+    },
+    "no-limit": {
+      "description": "No limit, so no bar.",
+      "props": {
+        "id": "visits",
+        "label": "Visits",
+        "value": 812,
+        "text": "812 this month"
+      }
+    },
+    "none-included": {
+      "description": "A plan that includes none.",
+      "props": {
+        "id": "calls",
+        "label": "Calls",
+        "value": 0,
+        "max": 0,
+        "text": "None in this plan"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "id": "nhengo",
+        "label": "Nhengo",
+        "value": 5,
+        "max": 5,
+        "text": "5 pa5",
+        "words": {
+          "full": "Zvapera"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["meter"],
+    "keyboard": ["What stands in `actions`."],
+    "focus": ["Not focusable of itself."],
+    "aria": [
+      "The meter is named by the label (aria-labelledby) and read as `text` (aria-valuetext).",
+      "A limit that is close, reached or passed is in words, never colour alone."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.11"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--space-control-gap",
+      "--space-label-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered."
+  },
+  "responsive": [
+    "The words go under the label where both do not fit on one line."
+  ],
+  "contract": "contract\n  slot is \"usage-meter\"\n  uses usage-meter-label\n  uses usage-meter-bar\n  when near shows p \"Nearly used up\"\n  when full shows p \"All used\"\n  when over shows p \"Over the limit\"\n  when localised shows p \"Zvapera\"\nend",
+  "checks": [
+    {
+      "say": "The meter is named by its label and read as its words.",
+      "select": "meter[aria-labelledby=\"projects-label\"]",
+      "count": 1,
+      "attr": {
+        "value": "3",
+        "max": "10",
+        "aria-valuetext": "3 of 10"
+      }
+    },
+    {
+      "say": "While there is room nothing more is said.",
+      "select": "[data-slot=\"usage-meter-state\"]",
+      "absent": true
+    },
+    {
+      "say": "Close to the limit is a state and words.",
+      "state": "near",
+      "select": "[data-state=\"near\"] > [data-slot=\"usage-meter-state\"]",
+      "count": 1
+    },
+    {
+      "say": "Past the limit is a state and words.",
+      "state": "over",
+      "select": "[data-state=\"over\"] > [data-slot=\"usage-meter-state\"]",
+      "count": 1
+    },
+    {
+      "say": "No limit, no bar.",
+      "state": "no-limit",
+      "select": "meter",
+      "absent": true
+    },
+    {
+      "say": "None included is a full bar.",
+      "state": "none-included",
+      "select": "[data-state=\"full\"] > meter",
+      "count": 1,
+      "attr": {
+        "value": "1",
+        "max": "1"
+      }
+    }
+  ]
+}

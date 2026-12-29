@@ -516,6 +516,36 @@ fn payment_cases() -> Vec<Case> {
                     "name": PROBE, "label": PROBE, "hint": PROBE, "value": PROBE, "error": PROBE,
                 },
             }),
+            "payment-method-card" => json!({
+                "label": PROBE, "detail": PROBE, "note": PROBE, "problem": PROBE,
+                "isDefault": true, "defaultLabel": PROBE,
+            }),
+            "subscription-status" => json!({
+                "state": PROBE, "title": PROBE, "message": PROBE, "date": PROBE,
+                "dateText": PROBE, "dateLabel": PROBE, "id": PROBE,
+            }),
+            "invoice" => json!({
+                "title": PROBE, "number": PROBE, "numberLabel": PROBE, "state": "open",
+                "stateLabel": PROBE, "date": PROBE, "dateText": PROBE, "dateLabel": PROBE,
+                "due": PROBE, "dueText": PROBE, "dueLabel": PROBE,
+                "from": { "name": PROBE, "lines": [PROBE] }, "fromLabel": PROBE,
+                "to": { "name": PROBE, "lines": [PROBE] }, "toLabel": PROBE,
+                "details": [{ "label": PROBE, "value": PROBE }], "linesTitle": PROBE,
+                "lines": [line], "totalMinor": 1, "totalLabel": PROBE, "owedMinor": 1,
+                "owedLabel": PROBE, "note": PROBE, "currency": "USD", "locale": "en", "id": PROBE,
+            }),
+            "plan-picker" => json!({
+                "legend": PROBE, "name": PROBE, "selected": PROBE, "error": PROBE, "id": PROBE,
+                "plans": [{
+                    "id": PROBE, "label": PROBE, "note": PROBE, "tag": PROBE, "amountMinor": 1,
+                    "interval": "month", "features": [PROBE],
+                }],
+                "per": { "month": PROBE }, "currency": "USD", "locale": "en",
+            }),
+            "usage-meter" => json!({
+                "id": PROBE, "label": PROBE, "value": 1, "max": 1, "text": PROBE, "note": PROBE,
+                "words": { "full": PROBE },
+            }),
             "payment-status" => json!({
                 "state": PROBE, "title": PROBE, "message": PROBE, "id": PROBE,
             }),
@@ -705,6 +735,41 @@ fn every_icon_is_found_by_name_and_an_unknown_one_renders_nothing() {
         ..site_icon::RenderProps::default()
     };
     assert_eq!(site_icon::render(&unknown), "");
+}
+
+#[test]
+fn a_plan_nobody_could_check_is_never_ended() {
+    use mzizi_roots::components::subscription_status::{RenderProps, SubscriptionState, render};
+    for word in ["", "incomplete", "EXPIRED", "none"] {
+        assert_eq!(
+            SubscriptionState::from_slug(word),
+            SubscriptionState::Unconfirmed
+        );
+    }
+    for state in SubscriptionState::ALL {
+        assert_eq!(SubscriptionState::from_slug(state.slug()), state);
+        assert!(site_icons::icon_path(state.icon()).is_some(), "{state:?}");
+    }
+    let html = render(&RenderProps::new(SubscriptionState::Unconfirmed));
+    assert!(!html.to_lowercase().contains("ended"), "{html}");
+}
+
+#[test]
+fn a_limit_is_near_from_four_fifths_of_it() {
+    use mzizi_roots::components::usage_meter::UsageState;
+    for (value, max, state) in [
+        (7.0, Some(10.0), UsageState::Ok),
+        (8.0, Some(10.0), UsageState::Near),
+        (10.0, Some(10.0), UsageState::Full),
+        (11.0, Some(10.0), UsageState::Over),
+        (0.0, Some(0.0), UsageState::Full),
+        (1.0, Some(0.0), UsageState::Over),
+        (9.0, None, UsageState::Ok),
+        (9.0, Some(f64::NAN), UsageState::Ok),
+        (9.0, Some(-1.0), UsageState::Ok),
+    ] {
+        assert_eq!(UsageState::of(value, max), state, "{value} of {max:?}");
+    }
 }
 
 #[test]

@@ -1,0 +1,52 @@
+---
+/**
+ * SubscriptionStatus — how a person's plan is doing, in words and a picture: on
+ * trial, active, a payment due, on hold, cancelled or ended, with the date that
+ * matters next. One rule: a plan nobody could check is never shown as ended,
+ * because a person who reads "ended" pays for a second one. A word that is no
+ * state is that one, for the same reason.
+ *
+ * `app/plan-summary` says what the plan is and costs; this says how it is doing
+ * and what to do. The app says which of its provider's answers is which state.
+ *
+ * The date is two texts, one for machines and one for the reader, because only
+ * the app knows the reader's time zone.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
+ * an app loads once. Server-rendered, no script. Slot `actions`: what a person
+ * can do next.
+ */
+import { SUBSCRIPTION_STATES, headingTag, subscriptionState, type SubscriptionState } from "./payment-parts";
+import Icon from "./site-icon.astro";
+
+interface Props {
+  state: SubscriptionState;
+  /** The heading, in the reader's language. Without it, the state's own in English. */
+  title?: string;
+  /** The sentence under it. Without it, the state's own in English; "" for none. */
+  message?: string;
+  /** The date that matters next, for machines: an ISO 8601 date. */
+  date?: string;
+  /** The same date for the reader. The date is drawn when both are given. */
+  dateText?: string;
+  /** The word beside it. Without it, the state's own in English. */
+  dateLabel?: string;
+  /** The id the heading's is built from. */
+  id?: string;
+  headingLevel?: 2 | 3 | 4;
+}
+const state = subscriptionState(Astro.props.state);
+const words = SUBSCRIPTION_STATES[state];
+const { title = words.title, message = words.message, date, dateText, dateLabel = words.dateLabel, id = "subscription-status", headingLevel = 2 } = Astro.props;
+const H = headingTag(headingLevel);
+---
+
+<section data-slot="subscription-status" data-state={state} aria-labelledby={`${id}-title`}>
+  <span data-slot="subscription-status-mark"><Icon name={words.icon} /></span>
+  <div data-slot="subscription-status-words">
+    <H data-slot="subscription-status-title" id={`${id}-title`}>{title}</H>
+    {message && <p data-slot="subscription-status-message">{message}</p>}
+    {date && dateText && <p data-slot="subscription-status-date">{dateLabel && `${dateLabel} `}<time datetime={date}>{dateText}</time></p>}
+  </div>
+  {Astro.slots.has("actions") && <div data-slot="subscription-status-actions"><slot name="actions" /></div>}
+</section>

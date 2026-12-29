@@ -270,8 +270,8 @@ describe.each([
   ],
   [
     "mzizi-payment.css",
-    "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx",
-    ["payment-method", "payment-phone-input"],
+    "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx n2-primitives/payment-method-card.tsx n2-primitives/plan-picker.tsx n2-primitives/subscription-status.tsx n2-primitives/usage-meter.tsx n2-primitives/invoice.tsx",
+    ["payment-method", "payment-phone-input", "plan-option-choice"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);

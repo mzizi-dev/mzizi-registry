@@ -1,0 +1,324 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/plan-picker",
+  "title": "PlanPicker",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Which plan a person wants: each with its name, who it is for, its price and what it includes, as radio buttons in the app's own form. A plain form control with no script. It chooses and pushes no plan, and has no default currency.",
+  "implementations": {
+    "astro": {
+      "registry": "plan-picker",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PlanPicker.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "plan-picker",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "plan-picker",
+      "identity": "contract"
+    },
+    "related": [
+      "app-plan-summary",
+      "pricing-card",
+      "subscription-card",
+      "payment-method-picker"
+    ]
+  },
+  "props": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true,
+      "description": "The question it asks."
+    },
+    {
+      "name": "plans",
+      "type": "{ id: string; label: string; note?: string; tag?: string; amountMinor?: number; priceText?: string; interval?: \"day\" | \"week\" | \"month\" | \"year\"; features?: string[] }[]",
+      "required": true,
+      "description": "The plans, in the order they are shown. `amountMinor` is an integer in the currency's minor unit, `priceText` the words in place of a price (\"Free\", \"Ask us\"), `tag` a word or two about the plan (\"Your plan\")."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "description": "An ISO 4217 code for every price. Required: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true,
+      "description": "A BCP 47 locale (\"en-ZW\", \"sn-ZW\"). Required: there is no default."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "plan",
+      "description": "The plan's name in the form."
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false,
+      "description": "The id of the plan that is chosen already. Without it none is."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the choice, from the server."
+    },
+    {
+      "name": "per",
+      "type": "{ day?: string; week?: string; month?: string; year?: string }",
+      "required": false,
+      "default": {},
+      "description": "The words after a price (\"per month\"), in the reader's language. Without them, English."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "plan",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <fieldset> to stand inside the app's own <form>, which brings the button, the address and any token. The form sends `name` (the chosen plan's id).",
+    "No plan is chosen unless `selected` names it, and the browser asks for one before it sends the form.",
+    "Every plan is drawn the same. What sets one apart is a word the app passes in `tag`.",
+    "The price is Money (`app/money`) formatted for `locale`, with the interval in words after it. `priceText` takes its place. With neither, no price is shown.",
+    "What a plan includes is the description of its radio button.",
+    "The server checks the plan and its price again: what the page shows is not proof of either.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Three plans, one of them the person's own; none chosen.",
+      "props": {
+        "legend": "Choose a plan",
+        "plans": [
+          {
+            "id": "starter",
+            "label": "Starter",
+            "note": "For one person",
+            "priceText": "Free",
+            "features": ["1 project"]
+          },
+          {
+            "id": "team",
+            "label": "Team",
+            "note": "For a small group",
+            "tag": "Your plan",
+            "amountMinor": 1500,
+            "interval": "month",
+            "features": ["10 projects", "5 members"]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "amountMinor": 15000,
+            "interval": "year"
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-ZW"
+      }
+    },
+    "selected": {
+      "description": "One chosen already, under a name and id of its own.",
+      "props": {
+        "legend": "Choose a plan",
+        "plans": [
+          {
+            "id": "starter",
+            "label": "Starter",
+            "note": "For one person",
+            "priceText": "Free",
+            "features": ["1 project"]
+          },
+          {
+            "id": "team",
+            "label": "Team",
+            "note": "For a small group",
+            "tag": "Your plan",
+            "amountMinor": 1500,
+            "interval": "month",
+            "features": ["10 projects", "5 members"]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "amountMinor": 15000,
+            "interval": "year"
+          }
+        ],
+        "currency": "KES",
+        "locale": "en-KE",
+        "name": "tier",
+        "selected": "team",
+        "id": "p"
+      }
+    },
+    "error": {
+      "description": "Given back by the server with what is wrong.",
+      "props": {
+        "legend": "Choose a plan",
+        "plans": [
+          {
+            "id": "team",
+            "label": "Team",
+            "note": "For a small group",
+            "tag": "Your plan",
+            "amountMinor": 1500,
+            "interval": "month",
+            "features": ["10 projects", "5 members"]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "amountMinor": 15000,
+            "interval": "year"
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-ZW",
+        "error": "Choose one plan"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "legend": "Sarudzai chirongwa",
+        "plans": [
+          {
+            "id": "a",
+            "label": "Chikwata",
+            "amountMinor": 1500,
+            "interval": "month"
+          }
+        ],
+        "per": {
+          "month": "pamwedzi"
+        },
+        "currency": "USD",
+        "locale": "sn-ZW"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "group (fieldset, named by its legend)",
+      "radio",
+      "list (what a plan includes)"
+    ],
+    "keyboard": [
+      "Tab reaches the group.",
+      "The arrow keys move between plans."
+    ],
+    "focus": ["`--ring` focus ring on the radio button."],
+    "aria": [
+      "Each radio button is named by its plan's name, tag, note and price, and described by what it includes.",
+      "The group's error is the group's description.",
+      "The ticks are decorative."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.10",
+      "2.1.1",
+      "2.5.8",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: a form control the browser sends."
+  },
+  "responsive": [
+    "One column on a phone. Plans stand side by side where each has room."
+  ],
+  "contract": "contract\n  slot is \"plan-picker\"\n  uses plan-option\n  uses money\n  when default shows legend \"Choose a plan\"\n  when default shows span \"Your plan\"\n  when error shows p \"Choose one plan\"\n  when localised shows span \"pamwedzi\"\nend",
+  "checks": [
+    {
+      "say": "A group named by its question.",
+      "select": "fieldset[data-slot=\"plan-picker\"] > legend",
+      "count": 1,
+      "text": "Choose a plan"
+    },
+    {
+      "say": "One radio button for each plan, and the browser asks for one.",
+      "select": "input[type=\"radio\"][name=\"plan\"][required]",
+      "count": 3
+    },
+    {
+      "say": "None is chosen.",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "What a plan includes describes its button.",
+      "select": "input[value=\"team\"][aria-describedby=\"plan-1-features\"]",
+      "count": 1
+    },
+    {
+      "say": "The list is there to describe it.",
+      "select": "ul[id=\"plan-1-features\"] > li",
+      "count": 2
+    },
+    {
+      "say": "The price is exact, in the caller's currency.",
+      "select": "[data-slot=\"plan-option-price\"] data[value=\"15.00\"][data-currency=\"USD\"]",
+      "count": 1
+    },
+    {
+      "say": "Each has its price, or words in place of one.",
+      "select": "[data-slot=\"plan-option-price\"]",
+      "count": 3
+    },
+    {
+      "say": "The chosen one is chosen.",
+      "state": "selected",
+      "select": "input[name=\"tier\"][value=\"team\"][checked]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong describes the group.",
+      "state": "error",
+      "select": "fieldset[aria-describedby=\"plan-error\"] > [id=\"plan-error\"]",
+      "count": 1,
+      "text": "Choose one plan"
+    }
+  ],
+  "gaps": [
+    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+  ]
+}

@@ -1,10 +1,12 @@
 //! The parts of a pay page, rendered from the states their contracts declare
-//! (`contracts/ui/order-summary`, `payment-method-picker`, `payment-status`, `payment-receipt`, and
+//! (`contracts/ui/order-summary`, `payment-method-picker`, `payment-status`, `payment-receipt`,
+//! `payment-method-card`, `subscription-status`, `invoice`, `plan-picker`, `usage-meter`, and
 //! `contracts/app/money`). `contracts.rs` holds that markup to the contracts and `components.rs` to
 //! its goldens, which the Astro suite compares its own build with.
 
 use mzizi_roots::components::{
-    app_money, money, order_summary, payment_method_picker, payment_receipt, payment_status,
+    app_money, invoice, money, order_summary, payment_method_card, payment_method_picker,
+    payment_receipt, payment_status, plan_picker, subscription_status, usage_meter,
 };
 use mzizi_roots::node::Node;
 use serde_json::Value;
@@ -12,10 +14,15 @@ use serde_json::Value;
 /// The registry builds [`render`] draws.
 pub const RENDERED: &[&str] = &[
     "app-money",
+    "invoice",
     "order-summary",
+    "payment-method-card",
     "payment-method-picker",
     "payment-receipt",
     "payment-status",
+    "plan-picker",
+    "subscription-status",
+    "usage-meter",
 ];
 
 fn text(v: &Value) -> Option<String> {
@@ -43,6 +50,33 @@ fn lines(props: &Value) -> Vec<order_summary::OrderLine> {
             },
         })
         .collect()
+}
+
+fn details(props: &Value) -> Vec<payment_receipt::ReceiptDetail> {
+    props["details"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|d| payment_receipt::ReceiptDetail {
+            label: text(&d["label"]).expect("label"),
+            value: text(&d["value"]).expect("value"),
+        })
+        .collect()
+}
+
+fn texts(list: &Value) -> Vec<String> {
+    list.as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(text)
+        .collect()
+}
+
+fn party(party: &Value) -> invoice::InvoiceParty {
+    invoice::InvoiceParty {
+        name: text(&party["name"]).expect("name"),
+        lines: texts(&party["lines"]),
+    }
 }
 
 fn level(props: &Value) -> u8 {
@@ -132,15 +166,7 @@ pub fn render(registry: &str, state: &Value) -> Option<String> {
             date: or("date", ""),
             date_text: or("dateText", ""),
             date_label: or("dateLabel", "Date"),
-            details: p["details"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .map(|d| payment_receipt::ReceiptDetail {
-                    label: text(&d["label"]).expect("label"),
-                    value: text(&d["value"]).expect("value"),
-                })
-                .collect(),
+            details: details(p),
             lines_title: text(&p["linesTitle"]),
             lines: lines(p),
             total_minor: p["totalMinor"].as_i64().expect("totalMinor"),
@@ -151,6 +177,130 @@ pub fn render(registry: &str, state: &Value) -> Option<String> {
             heading_level: level(p),
             actions: slot("actions"),
         }),
+        "payment-method-card" => payment_method_card::render(&payment_method_card::RenderProps {
+            detail: text(&p["detail"]),
+            icon: text(&p["icon"]),
+            image: text(&p["image"]),
+            note: text(&p["note"]),
+            problem: text(&p["problem"]),
+            is_default: p["isDefault"] == true,
+            default_label: or("defaultLabel", "Default"),
+            actions: slot("actions"),
+            ..payment_method_card::RenderProps::new(or("label", ""))
+        }),
+        "subscription-status" => {
+            let state = subscription_status::SubscriptionState::from_slug(
+                p["state"].as_str().expect("state"),
+            );
+            subscription_status::render(&subscription_status::RenderProps {
+                title: text(&p["title"]),
+                message: text(&p["message"]),
+                date: text(&p["date"]),
+                date_text: text(&p["dateText"]),
+                date_label: text(&p["dateLabel"]),
+                id: or("id", "subscription-status"),
+                heading_level: level(p),
+                actions: slot("actions"),
+                ..subscription_status::RenderProps::new(state)
+            })
+        }
+        "invoice" => {
+            let base = invoice::RenderProps::new(
+                or("number", ""),
+                party(&p["from"]),
+                party(&p["to"]),
+                currency(p),
+                or("locale", ""),
+            );
+            invoice::render(&invoice::RenderProps {
+                title: or("title", ""),
+                state: p["state"]
+                    .as_str()
+                    .and_then(invoice::InvoiceState::from_slug),
+                state_label: text(&p["stateLabel"]),
+                date: or("date", ""),
+                date_text: or("dateText", ""),
+                due: text(&p["due"]),
+                due_text: text(&p["dueText"]),
+                details: details(p),
+                lines: lines(p),
+                total_minor: p["totalMinor"].as_i64().expect("totalMinor"),
+                owed_minor: p["owedMinor"].as_i64(),
+                note: text(&p["note"]),
+                lines_title: text(&p["linesTitle"]),
+                number_label: or("numberLabel", &base.number_label),
+                date_label: or("dateLabel", &base.date_label),
+                due_label: or("dueLabel", &base.due_label),
+                from_label: or("fromLabel", &base.from_label),
+                to_label: or("toLabel", &base.to_label),
+                total_label: or("totalLabel", &base.total_label),
+                owed_label: or("owedLabel", &base.owed_label),
+                id: or("id", "invoice"),
+                heading_level: level(p),
+                actions: slot("actions"),
+                ..base
+            })
+        }
+        "plan-picker" => {
+            let plans = p["plans"]
+                .as_array()
+                .expect("plans")
+                .iter()
+                .map(|plan| plan_picker::PlanOption {
+                    id: text(&plan["id"]).expect("id"),
+                    label: text(&plan["label"]).expect("label"),
+                    note: text(&plan["note"]),
+                    tag: text(&plan["tag"]),
+                    amount_minor: plan["amountMinor"].as_i64(),
+                    price_text: text(&plan["priceText"]),
+                    interval: plan["interval"]
+                        .as_str()
+                        .and_then(plan_picker::PlanInterval::from_slug),
+                    features: texts(&plan["features"]),
+                })
+                .collect();
+            let per = |name: &str, default: String| text(&p["per"][name]).unwrap_or(default);
+            let base = plan_picker::PerWords::default();
+            plan_picker::render(&plan_picker::RenderProps {
+                name: or("name", "plan"),
+                selected: text(&p["selected"]),
+                error: text(&p["error"]),
+                per: plan_picker::PerWords {
+                    day: per("day", base.day),
+                    week: per("week", base.week),
+                    month: per("month", base.month),
+                    year: per("year", base.year),
+                },
+                id: or("id", "plan"),
+                ..plan_picker::RenderProps::new(
+                    or("legend", ""),
+                    plans,
+                    currency(p),
+                    or("locale", ""),
+                )
+            })
+        }
+        "usage-meter" => {
+            let word = |name: &str, default: String| text(&p["words"][name]).unwrap_or(default);
+            let base = usage_meter::UsageWords::default();
+            usage_meter::render(&usage_meter::RenderProps {
+                max: p["max"].as_f64(),
+                note: text(&p["note"]),
+                words: usage_meter::UsageWords {
+                    ok: word("ok", base.ok),
+                    near: word("near", base.near),
+                    full: word("full", base.full),
+                    over: word("over", base.over),
+                },
+                actions: slot("actions"),
+                ..usage_meter::RenderProps::new(
+                    or("id", ""),
+                    or("label", ""),
+                    p["value"].as_f64().expect("value"),
+                    or("text", ""),
+                )
+            })
+        }
         _ => return None,
     })
 }

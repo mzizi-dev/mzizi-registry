@@ -20,10 +20,15 @@ const GOLDENS = path.resolve(
 );
 const PARTS = [
   "app-money",
+  "invoice",
   "order-summary",
+  "payment-method-card",
   "payment-method-picker",
   "payment-receipt",
   "payment-status",
+  "plan-picker",
+  "subscription-status",
+  "usage-meter",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
   "/components/registry/n2-primitives/*.astro",
