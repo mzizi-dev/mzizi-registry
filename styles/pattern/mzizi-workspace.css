@@ -96,7 +96,7 @@
   place-items: center;
   min-width: 2.8125rem;
   min-height: 2.8125rem;
-  margin: 0 -0.75rem;
+  margin: 0 -0.75rem; /* mzizi-spacing-exempt: the 45px tap area round a 21px box */
   cursor: pointer;
   & > input {
     width: 1.3125rem;
@@ -106,7 +106,7 @@
     cursor: inherit;
     &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   }
-  [data-look="card"] > & { margin-block-start: -0.5625rem; }
+  [data-look="card"] > & { margin-block-start: -0.5625rem; } /* mzizi-spacing-exempt: centred on the title's first line */
 }
 [data-slot="task-text"] {
   display: flex;
@@ -148,7 +148,7 @@ a[data-slot="task-text"] {
   gap: var(--space-control-gap);
   min-width: 0;
   /* Its first row is centred on the title's first line, as the box to tick is. */
-  [data-look="card"] > & { min-height: 2.8125rem; margin-block-start: -0.5625rem; }
+  [data-look="card"] > & { min-height: 2.8125rem; margin-block-start: -0.5625rem; } /* mzizi-spacing-exempt: centred on the title's first line */
 }
 [data-slot="task-progress"] {
   display: flex;
@@ -370,7 +370,7 @@ a[data-slot="plugin-text"] {
   min-width: 2.8125rem;
   min-height: 2.8125rem;
   margin: 0;
-  padding: 0 0.75rem;
+  padding: 0 0.75rem; /* mzizi-spacing-exempt: one icon or a short label in a 45px box */
   border: 0;
   border-radius: calc(var(--radius-unit) * 2);
   background: none;
