@@ -8,7 +8,7 @@ Four families, all in one format. Astro is the default web UI, so every contract
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
 - `site/`: the marketing-site components (hero, sections, container, breadcrumb, head metadata, icons, the mineral strip).
 - `lib/`: the non-visual libraries (N5 resilience: circuit breaker, breaker set, retry, bulkhead, rate limiter, fallback chain, last good answer, deadline; N8: the chaos engine), in their own format (`schema/lib-contract.schema.json`): config, operations, and named invariants each held by a test in the implementing crate, plus the shared vectors in `__tests__/fixtures/resilience/`. `mzizi-rs/crates/mzizi-resilience/tests/contract.rs` fails if a contract names a test or fixture that does not exist. **Every new build starts from its contract**, library or component (owner, 2026-10-31).
-- `ui/`: registry primitives in every format (button, card, input, label, alert, skeleton, status badge, native select, segmented control, toaster, safe-area frame, markdown renderer, device code), and the Kweli Address primitives (address code, address share card with QR, the "deliver to" address selector, the private-address row), the parts of a pay page (order summary, payment method picker, payment status, payment receipt), the trust meter (`mzizi-trust-meter`) and the verified badge (`mzizi-verified-badge`). Where a Dashboard Standard build of the same primitive exists, it is `app-<name>` (`app-button.astro` / `app-button.tsx`) and keeps `app/<name>`; the registry primitive `<name>` keeps `ui/<name>`, and each lists the other under `related`.
+- `ui/`: registry primitives in every format (button, card, input, label, alert, skeleton, status badge, native select, segmented control, toaster, safe-area frame, markdown renderer, device code), and the Kweli Address primitives (address code, address share card with QR, the "deliver to" address selector, the private-address row), the parts of a pay page (order summary, payment method picker, payment status, payment receipt), what lies on a map (zoom, time slider, sheet), the trust meter (`mzizi-trust-meter`) and the verified badge (`mzizi-verified-badge`). Where a Dashboard Standard build of the same primitive exists, it is `app-<name>` (`app-button.astro` / `app-button.tsx`) and keeps `app/<name>`; the registry primitive `<name>` keeps `ui/<name>`, and each lists the other under `related`.
 
 **One contract per component, whatever the language** (owner, 2026-10-05; [#427](https://github.com/mzizi-dev/mzizi-registry/issues/427)). The contract is the only place a component's clauses, checks and density are written, and every format is held to that one file. Where a `contract`-identity `.rs` needs the clauses inline (`pub const CONTRACT`, which its crate exports), `pnpm contracts:sync` writes them from here and `pnpm contracts:sync:check` fails CI if the copy drifts; the `.rs` never carries contract text of its own.
 
@@ -154,31 +154,34 @@ Every Discover component also works in a server-filled shell (an Astro page buil
 
 Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Where a build is marked `contract` it keeps the whole contract; the older ports share only what their `identity` says, or nothing yet (`—`), and their contracts list the divergences and gaps.
 
-| Contract                   | Component           | Node | Version | Astro `.astro`          | React `.tsx`                       | Rust `.rs`                         |
-| -------------------------- | ------------------- | ---- | ------- | ----------------------- | ---------------------------------- | ---------------------------------- |
-| `ui/alert`                 | Alert               | N2   | 1.0.0   | `alert`                 | `alert` (contract)                 | `alert` (contract)                 |
-| `ui/button`                | Button              | N2   | 1.0.0   | `button`                | `button` (contract)                | `button` (contract)                |
-| `ui/card`                  | Card                | N2   | 1.0.0   | `card`                  | `card` (contract)                  | `card` (contract)                  |
-| `ui/device-code`           | DeviceCode          | N2   | 1.0.0   | `device-code`           | `device-code` (contract)           | `device-code` (contract)           |
-| `ui/input`                 | Input               | N2   | 1.0.0   | `input`                 | `input` (contract)                 | `input` (contract)                 |
-| `ui/label`                 | Label               | N2   | 1.0.0   | `label`                 | `label` (contract)                 | `label` (contract)                 |
-| `ui/markdown-renderer`     | MarkdownRenderer    | N2   | 1.3.0   | `markdown-renderer`     | `markdown-renderer` (contract)     | `markdown-renderer` (contract)     |
-| `ui/native-select`         | NativeSelect        | N2   | 2.0.0   | `native-select`         | `native-select` (contract)         | —                                  |
-| `ui/safe-area-frame`       | SafeAreaFrame       | N2   | 1.0.0   | `safe-area-frame`       | `safe-area-frame` (contract)       | `safe-area-frame` (contract)       |
-| `ui/segmented-control`     | SegmentedControl    | N2   | 1.1.0   | `segmented-control`     | `segmented-control` (contract)     | —                                  |
-| `ui/skeleton`              | Skeleton            | N2   | 1.0.0   | `skeleton`              | `skeleton` (contract)              | `skeleton` (contract)              |
-| `ui/status-badge`          | StatusBadge         | N2   | 1.1.0   | `status-badge`          | `status-badge` (contract)          | `status-badge` (contract)          |
-| `ui/toaster`               | Toaster             | N2   | 1.1.0   | `toaster`               | `toaster` (contract)               | —                                  |
-| `ui/address-code`          | AddressCode         | N2   | 1.0.0   | `address-code`          | `address-code` (contract)          | —                                  |
-| `ui/address-private-row`   | AddressPrivateRow   | N2   | 1.0.0   | `address-private-row`   | `address-private-row` (contract)   | —                                  |
-| `ui/address-selector`      | AddressSelector     | N2   | 1.0.0   | `address-selector`      | `address-selector` (contract)      | —                                  |
-| `ui/address-share-card`    | AddressShareCard    | N3   | 1.1.0   | `address-share-card`    | `address-share-card` (contract)    | —                                  |
-| `ui/mzizi-trust-meter`     | MziziTrustMeter     | N3   | 2.2.0   | `mzizi-trust-meter`     | `mzizi-trust-meter` (contract)     | —                                  |
-| `ui/mzizi-verified-badge`  | MziziVerifiedBadge  | N3   | 1.2.0   | `mzizi-verified-badge`  | `mzizi-verified-badge` (contract)  | —                                  |
-| `ui/order-summary`         | OrderSummary        | N2   | 1.0.0   | `order-summary`         | `order-summary` (contract)         | `order-summary` (contract)         |
-| `ui/payment-method-picker` | PaymentMethodPicker | N2   | 1.0.0   | `payment-method-picker` | `payment-method-picker` (contract) | `payment-method-picker` (contract) |
-| `ui/payment-status`        | PaymentStatus       | N2   | 1.0.0   | `payment-status`        | `payment-status` (contract)        | `payment-status` (contract)        |
-| `ui/payment-receipt`       | PaymentReceipt      | N2   | 1.0.0   | `payment-receipt`       | `payment-receipt` (contract)       | `payment-receipt` (contract)       |
+| Contract                   | Component           | Node | Version | Astro `.astro`            | React `.tsx`                         | Rust `.rs`                           |
+| -------------------------- | ------------------- | ---- | ------- | ------------------------- | ------------------------------------ | ------------------------------------ |
+| `ui/alert`                 | Alert               | N2   | 1.0.0   | `alert`                   | `alert` (contract)                   | `alert` (contract)                   |
+| `ui/button`                | Button              | N2   | 1.0.0   | `button`                  | `button` (contract)                  | `button` (contract)                  |
+| `ui/card`                  | Card                | N2   | 1.0.0   | `card`                    | `card` (contract)                    | `card` (contract)                    |
+| `ui/device-code`           | DeviceCode          | N2   | 1.0.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
+| `ui/input`                 | Input               | N2   | 1.0.0   | `input`                   | `input` (contract)                   | `input` (contract)                   |
+| `ui/label`                 | Label               | N2   | 1.0.0   | `label`                   | `label` (contract)                   | `label` (contract)                   |
+| `ui/markdown-renderer`     | MarkdownRenderer    | N2   | 1.3.0   | `markdown-renderer`       | `markdown-renderer` (contract)       | `markdown-renderer` (contract)       |
+| `ui/native-select`         | NativeSelect        | N2   | 2.0.0   | `native-select`           | `native-select` (contract)           | —                                    |
+| `ui/safe-area-frame`       | SafeAreaFrame       | N2   | 1.0.0   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
+| `ui/segmented-control`     | SegmentedControl    | N2   | 1.1.0   | `segmented-control`       | `segmented-control` (contract)       | —                                    |
+| `ui/skeleton`              | Skeleton            | N2   | 1.0.0   | `skeleton`                | `skeleton` (contract)                | `skeleton` (contract)                |
+| `ui/status-badge`          | StatusBadge         | N2   | 1.1.0   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
+| `ui/toaster`               | Toaster             | N2   | 1.1.0   | `toaster`                 | `toaster` (contract)                 | —                                    |
+| `ui/address-code`          | AddressCode         | N2   | 1.0.0   | `address-code`            | `address-code` (contract)            | —                                    |
+| `ui/address-private-row`   | AddressPrivateRow   | N2   | 1.0.0   | `address-private-row`     | `address-private-row` (contract)     | —                                    |
+| `ui/address-selector`      | AddressSelector     | N2   | 1.0.0   | `address-selector`        | `address-selector` (contract)        | —                                    |
+| `ui/address-share-card`    | AddressShareCard    | N3   | 1.1.0   | `address-share-card`      | `address-share-card` (contract)      | —                                    |
+| `ui/mzizi-trust-meter`     | MziziTrustMeter     | N3   | 2.2.0   | `mzizi-trust-meter`       | `mzizi-trust-meter` (contract)       | —                                    |
+| `ui/mzizi-verified-badge`  | MziziVerifiedBadge  | N3   | 1.2.0   | `mzizi-verified-badge`    | `mzizi-verified-badge` (contract)    | —                                    |
+| `ui/order-summary`         | OrderSummary        | N2   | 1.0.0   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
+| `ui/payment-method-picker` | PaymentMethodPicker | N2   | 1.0.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
+| `ui/map-zoom`              | MapZoomControls     | N2   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
+| `ui/timeline-scrubber`     | TimelineScrubber    | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
+| `ui/map-sheet`             | MapSheet            | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
+| `ui/payment-status`        | PaymentStatus       | N2   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
+| `ui/payment-receipt`       | PaymentReceipt      | N2   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

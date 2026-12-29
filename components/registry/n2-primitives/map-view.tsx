@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { MapZoomControls, type MapZoomControlsProps } from "@/components/ui/map-zoom"
 import { cn } from "@/lib/utils"
 
 interface MapViewProps extends React.ComponentProps<"div"> {
@@ -14,6 +15,14 @@ interface MapViewProps extends React.ComponentProps<"div"> {
   showUserLocation?: boolean
   /** Interactive or static display */
   interactive?: boolean
+  onZoomIn?: () => void
+  onZoomOut?: () => void
+  /** False at the nearest the map goes */
+  canZoomIn?: boolean
+  /** False at the farthest the map goes */
+  canZoomOut?: boolean
+  /** The zoom buttons' names, for another language */
+  zoomLabels?: Pick<MapZoomControlsProps, "label" | "inLabel" | "outLabel">
   /** Called when user taps/clicks the map */
   onMapClick?: (coords: { lat: number; lng: number }) => void
   /** Min height */
@@ -25,6 +34,11 @@ function MapView({
   zoom = 13,
   variant = "default",
   interactive = true,
+  onZoomIn,
+  onZoomOut,
+  canZoomIn,
+  canZoomOut,
+  zoomLabels,
   showUserLocation = false,
   // Underscore-prefixed deliberately (the repo's eslint config reserves `_` for
   // intentionally-unused bindings). Unlike the other dropped props in this
@@ -109,22 +123,16 @@ function MapView({
         </div>
       )}
 
-      {/* Controls */}
+      {/* Controls: drawn by styles/pattern/mzizi-map.css */}
       {interactive && loaded && (
-        <div className="absolute top-2 right-2 flex flex-col gap-2">
-          <button
-            className="flex size-8 items-center justify-center rounded-[var(--radius-sm,7px)] bg-background/90 text-sm font-bold shadow-sm backdrop-blur-sm hover:bg-background"
-            aria-label="Zoom in"
-          >
-            +
-          </button>
-          <button
-            className="flex size-8 items-center justify-center rounded-[var(--radius-sm,7px)] bg-background/90 text-sm font-bold shadow-sm backdrop-blur-sm hover:bg-background"
-            aria-label="Zoom out"
-          >
-            −
-          </button>
-        </div>
+        <MapZoomControls
+          onZoomIn={onZoomIn}
+          onZoomOut={onZoomOut}
+          canZoomIn={canZoomIn}
+          canZoomOut={canZoomOut}
+          {...zoomLabels}
+          className="absolute top-3 right-3"
+        />
       )}
 
       {/* Child markers / overlays render here */}

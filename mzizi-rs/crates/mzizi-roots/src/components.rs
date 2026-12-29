@@ -1,7 +1,7 @@
 //! The N2 primitives.
 //!
 //! Each module is the component's registry source, copied by `pnpm rust:generate` from
-//! `components/registry/n2-primitives/<name>.rs`. Edit the registry file; the copy is overwritten.
+//! `components/registry/n<N>-*/<name>.rs`. Edit the registry file; the copy is overwritten.
 //!
 //! A module has the props its render takes, `node` for the element tree and `render` for the HTML.
 //! Most are unstyled: they carry `data-slot`, `data-variant`, `data-size`, `data-state` and ARIA, and
@@ -43,6 +43,12 @@ pub mod input;
 #[path = "generated/label.rs"]
 pub mod label;
 
+#[path = "generated/mzizi-map-sheet.rs"]
+pub mod map_sheet;
+
+#[path = "generated/map-zoom.rs"]
+pub mod map_zoom;
+
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
@@ -82,6 +88,9 @@ pub mod skeleton;
 #[path = "generated/status-badge.rs"]
 pub mod status_badge;
 
+#[path = "generated/mzizi-timeline-scrubber.rs"]
+pub mod timeline_scrubber;
+
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
@@ -92,7 +101,10 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("device-code", device_code::CONTRACT),
     ("input", input::CONTRACT),
     ("label", label::CONTRACT),
+    ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
+    ("mzizi-map-sheet", map_sheet::CONTRACT),
+    ("mzizi-timeline-scrubber", timeline_scrubber::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
     ("payment-method-picker", payment_method_picker::CONTRACT),
     ("payment-receipt", payment_receipt::CONTRACT),

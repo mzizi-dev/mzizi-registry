@@ -35,6 +35,29 @@ Refs #702.
 - **No classes:** without the new `tailwind` feature of `mzizi-roots` (on by default) a component writes its attributes and no class, for a project that styles it from `tokens.css`. The README says which components write classes.
 - **Contracts:** the checker the crates' own suites use is `mzizi_roots::contract`, behind the `contract` feature. Give it a component's `CONTRACT` and the HTML of any renderer, and `Case::failures` lists what that HTML breaks.
 
+### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
+
+Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
+
+- **`map-zoom`** (`MapZoomControls`): two round buttons in one upright pill, 42px on touch in a 45px tap area. Each turns off at the end of its range.
+- **`mzizi-timeline-scrubber`** (`TimelineScrubber`): play and pause, one step earlier or later, and the browser's own slider. The app gives each step its words, in the time of the place the map shows, so it never shows the viewer's clock. The time is read out while it is paused, and not while it plays.
+- **`mzizi-map-sheet`** (`MapSheet`): what the map shows, its unit and its scale, the layers to choose from, the app's own rows and the map's credit. The scale and the credit stay in view when it is closed. It goes in `map-page`'s `bottomSheet`.
+- **`map-parts`**: the types they share, and `setupTimelines` and `setupMapSheets`, the script of the Astro and Rust builds.
+- **A recipe for MapLibre** in the same sheet draws `NavigationControl` and its other buttons the same way, for a map that can't mount a component.
+- **`map-view`** draws `map-zoom` in place of two square 32px buttons that did nothing, and takes `onZoomIn`, `onZoomOut`, `canZoomIn`, `canZoomOut` and `zoomLabels`. An app that uses it loads `mzizi-map.css`.
+
+### Fixed — a round icon button is round on touch again (2026-12-29, #951)
+
+Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--target-floor`, 45px on touch, so a 42px icon button was drawn 42 by 45: an oval. The drawn minimum is now the smallest standard control, 42px on touch and 28px on a desktop, and the tap area keeps its 45px round it. An app that copies `floor.css` gets this when it refreshes its copy.
+
+`mzizi-css --check` also prints what a stale file should hold.
+
+### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
+
+Refs mzizi-dev/mzizi-cli#3.
+
+The **Mzizi components** CI job installs `@nyuchi/mzizi-cli` at the version in `scripts/mz-pin` (0.18.0) and runs its `mz check` and `mz contract`. It built an older copy of the command from the language repository, which no longer has one. All 12 files check clean and their 37 contract clauses hold, as before. `pnpm mz:check` reads the same command: `scripts/check-mz.mjs` says how to install it.
+
 ### Changed — quieter text holds 7:1 on a tinted band in light (2026-12-29, #949)
 
 Refs mzizi-dev/mzizi-site#109.

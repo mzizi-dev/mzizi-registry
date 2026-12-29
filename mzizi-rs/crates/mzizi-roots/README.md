@@ -54,9 +54,10 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`compiler/src/render.rs` in `mzizi-dev/mzizi`), so a component written in Rust and one compiled
   from `.mz` produce the same tree.
 - **`components`**: the primitives. alert, app-money, avatar, badge, button, card, chart, device-code,
-  docs-shell, input, label, markdown-renderer, order-summary, payment-method-picker, payment-receipt,
-  payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon set), skeleton
-  and status-badge.
+  docs-shell, input, label, map-zoom, markdown-renderer, mzizi-map-sheet (`map_sheet`),
+  mzizi-timeline-scrubber (`timeline_scrubber`), order-summary, payment-method-picker,
+  payment-receipt, payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon
+  set), skeleton and status-badge.
 - **`brand`**: alert banner, avatar stack, cover header, empty state, escalation card, gauge card,
   hero stat, meta tile, stats row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
@@ -75,8 +76,8 @@ every brand component and every shell component. Turn the feature off and they w
 so you can style them from `tokens.css` with your own rules.
 
 The other primitives never write a class. Their look is a plain stylesheet built on the tokens: `button`
-in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css` and `docs-shell` in
-`docs-shell.css`.
+in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map
+in `mzizi-map.css` and `docs-shell` in `docs-shell.css`.
 
 A `class` you pass in is always written, last and as given.
 
