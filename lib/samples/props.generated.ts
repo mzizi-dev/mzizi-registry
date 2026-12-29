@@ -6655,6 +6655,38 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-action-menu": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "items",
+      "type": "ActionMenuItem[]",
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onAction",
+      "type": "(value: string) => void",
+      "required": false
+    }
+  ],
   "mzizi-action-sheet": [
     {
       "name": "open",
@@ -11103,6 +11135,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "copied",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-side-panel": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "foot",
+      "type": "ReactNode",
       "required": false
     }
   ],

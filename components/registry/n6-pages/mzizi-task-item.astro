@@ -14,6 +14,7 @@
  * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
  * which an app loads once.
  */
+import { safeHref } from "./markdown-parse";
 import Icon from "./site-icon.astro";
 import { TASK_STATES, type TaskProgress, type TaskState } from "./mzizi-task-state";
 
@@ -36,7 +37,9 @@ interface Props {
   /** The app's own id for it, on `data-task`. */
   task?: string;
 }
-const { title, state, look = "row", href, project = null, when = null, assignee = null, progress = null, tick, task } = Astro.props;
+const { title, state, look = "row", project = null, when = null, assignee = null, progress = null, tick, task } = Astro.props;
+// An address that runs a script is never drawn as a link.
+const href = Astro.props.href === undefined ? undefined : (safeHref(Astro.props.href) ?? undefined);
 const { icon, label } = TASK_STATES[state];
 const stateLabel = Astro.props.stateLabel === undefined ? label : Astro.props.stateLabel;
 const Text = href === undefined ? "div" : "a";

@@ -2,8 +2,8 @@
  * mzizi-page.css: the Mzizi look of a page's header and of its empty, error and
  * loading states, for an app that does not use Tailwind.
  *
- * It targets the attributes that app-page-header, app-empty-state,
- * app-state-message, app-alert and app-skeleton emit, and reads values only from
+ * It targets the attributes that app-page-header, app-empty-state
+ * and app-state-message emit, and reads values only from
  * tokens.css. Those components also carry Tailwind classes: an app that uses
  * Tailwind is already drawn by them and does not load this sheet.
  *
@@ -121,7 +121,8 @@
 
 /* ── Something went wrong, or it is still loading ─────────────────────────── */
 
-[data-slot="alert"] {
+/* Only the alert that a state message draws: it says which state it is. */
+[data-slot="alert"][data-state] {
   display: flex;
   flex-direction: column;
   gap: 0.4375rem;
@@ -136,12 +137,12 @@
   &[data-state="error"] { box-shadow: inset 0 0 0 1px var(--destructive); }
   &:is([data-state="unavailable"], [data-state="unconfigured"]) { box-shadow: inset 0 0 0 1px var(--status-warning-text); }
 }
-[data-slot="alert-title"] {
+[data-state] > [data-slot="alert-title"] {
   margin: 0;
   font-weight: 600;
   [data-state="error"] > & { color: var(--destructive); }
 }
-[data-slot="alert-description"] {
+[data-state] > [data-slot="alert-description"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -151,7 +152,7 @@
   & > p { flex: 1 1 15rem; margin: 0; }
 }
 [data-slot="state-loading"] { display: flex; flex-direction: column; gap: 0.875rem; }
-[data-slot="skeleton"] {
+[data-slot="state-loading"] > [data-slot="skeleton"] {
   min-height: 2.625rem;
   border-radius: var(--radius-unit);
   background-color: color-mix(in oklab, var(--foreground) 9%, transparent);

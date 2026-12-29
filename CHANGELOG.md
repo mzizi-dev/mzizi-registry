@@ -14,13 +14,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Releases the changes merged since 4.74.0 as the next minor (nyuchi/.github#80). The parts of a page of work are shared: an app takes its search box, task rows and board from here instead of drawing its own. The Mzizi Roots crates stay at 0.24.0.
 
-### Added — a search box, a task and a board column, for Astro and React (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+### Added — a search box, a task, a board column, a side panel and a menu, for Astro and React (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
 
 - `mzizi-task-item`: one task as a row in a list or a card on a board, with the same markup. Its state is words and a picture, never colour alone. It has a box to tick where a person may finish it, and room for a preview, a review and a control. What is not given is not drawn.
 - `mzizi-task-state`: the eight states with the picture and words of each, tied to no product's records.
-- `mzizi-task-column`: one column of a board. Columns stand side by side where there is room and under each other on a phone.
+- `mzizi-task-column`: one column of a board. Columns in one element with `data-slot="task-columns"` stand side by side where there is room and under each other on a phone.
 - `mzizi-search-field`: the box that searches one page's list.
-- `styles/pattern/mzizi-workspace.css` draws them. None carries a class or a script. There is no Rust build yet.
+- `mzizi-side-panel`: more about what is on the page, as a column beside it on a desktop and a sheet over its lower part on a phone.
+- `mzizi-action-menu`: a button that opens a short list of links and buttons, under it on a desktop and as a sheet on a phone.
+- A task's or a menu item's address that would run a script is not drawn as a link.
+- `styles/pattern/mzizi-workspace.css` draws them. None carries a class, and only the side panel has a small script. There is no Rust build yet.
 
 ### Added — page headers and empty, error and loading states without Tailwind (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
 

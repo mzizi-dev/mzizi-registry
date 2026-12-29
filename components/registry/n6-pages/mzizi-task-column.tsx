@@ -1,8 +1,9 @@
 /**
  * TaskColumn (React) — one column of a board: its name, how many are in it, and
- * its tasks (`<li>` elements as the children, each holding a TaskItem). Columns
- * placed side by side in one element stand beside each other where there is room
- * and under each other on a phone, so nothing scrolls sideways.
+ * its tasks (`<li>` elements as the children, each holding a TaskItem). Put the
+ * columns in one element with `data-slot="task-columns"`: they stand beside each
+ * other where there is room and under each other on a phone, so nothing scrolls
+ * sideways.
  *
  * It carries no class: the look is in `styles/pattern/mzizi-workspace.css`,
  * which an app loads once.

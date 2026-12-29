@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
 // ── INFRASTRUCTURE HARNESS (auto-wired) ──
 // Every brand component participates in observability, motion, a11y,
 // and health monitoring via the harness. Zero manual config.
 
-import * as React from "react"
-import { ArrowLeft, Heart, Share2 } from "@/lib/icons"
-import { cn } from "@/lib/utils"
-import { Separator } from "@/components/ui/separator"
+import * as React from "react";
+import { ArrowLeft, Heart, Share2 } from "@/lib/icons";
+import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 /* ═══════════════════════════════════════════════════════════════
    MUKOKO DETAIL LAYOUT — Brand Listing Component
@@ -30,38 +30,38 @@ import { Separator } from "@/components/ui/separator"
 
 interface DetailLayoutProps {
   /* ── Content ────────────────────────────────────────────── */
-  title: string
-  subtitle?: string
-  category?: string
-  metadata?: React.ReactNode
-  children: React.ReactNode
-  aside?: React.ReactNode
+  title: string;
+  subtitle?: string;
+  category?: string;
+  metadata?: React.ReactNode;
+  children: React.ReactNode;
+  aside?: React.ReactNode;
 
   /* ── Hero ───────────────────────────────────────────────── */
   /** Hero image URL */
-  heroImage?: string
+  heroImage?: string;
   /** Hero gradient — [from, to] hex colors. If set, uses gradient mode */
-  heroGradient?: [string, string]
+  heroGradient?: [string, string];
   /** Minimum height of hero area (default 220) */
-  heroMinHeight?: number
+  heroMinHeight?: number;
 
   /* ── Actions ────────────────────────────────────────────── */
   /** Show floating action buttons on hero (back, like, share) */
-  showHeroActions?: boolean
-  onBack?: () => void
-  onLike?: () => void
-  onShare?: () => void
-  liked?: boolean
+  showHeroActions?: boolean;
+  onBack?: () => void;
+  onLike?: () => void;
+  onShare?: () => void;
+  liked?: boolean;
   /** Right-side actions slot (desktop header) */
-  actions?: React.ReactNode
+  actions?: React.ReactNode;
   /** Sticky bottom CTA bar content */
-  bottomCta?: React.ReactNode
+  bottomCta?: React.ReactNode;
 
   /* ── Navigation ─────────────────────────────────────────── */
-  backHref?: string
-  backLabel?: string
+  backHref?: string;
+  backLabel?: string;
 
-  className?: string
+  className?: string;
 }
 
 /* ── Floating glass button for hero overlay ─────────────────── */
@@ -70,9 +70,9 @@ function HeroButton({
   children,
   label,
 }: {
-  onClick?: () => void
-  children: React.ReactNode
-  label: string
+  onClick?: () => void;
+  children: React.ReactNode;
+  label: string;
 }) {
   return (
     <button
@@ -80,12 +80,12 @@ function HeroButton({
       aria-label={label}
       className={cn(
         "flex size-10 items-center justify-center rounded-full",
-        "bg-black/25 backdrop-blur-lg transition-colors hover:bg-black/40"
+        "bg-black/25 backdrop-blur-lg transition-colors hover:bg-black/40",
       )}
     >
       {children}
     </button>
-  )
+  );
 }
 
 export function DetailLayout({
@@ -109,8 +109,8 @@ export function DetailLayout({
   backLabel = "Back",
   className,
 }: DetailLayoutProps) {
-  const hasHero = !!(heroImage || heroGradient)
-  const isGradientHero = !!heroGradient
+  const hasHero = !!(heroImage || heroGradient);
+  const isGradientHero = !!heroGradient;
 
   return (
     <article
@@ -125,7 +125,9 @@ export function DetailLayout({
           style={{
             minHeight: heroMinHeight,
             ...(isGradientHero
-              ? { background: `linear-gradient(135deg, ${heroGradient[0]}, ${heroGradient[1]})` }
+              ? {
+                  background: `linear-gradient(135deg, ${heroGradient[0]}, ${heroGradient[1]})`,
+                }
               : {}),
           }}
         >
@@ -143,7 +145,11 @@ export function DetailLayout({
           {/* Image (used as bg in gradient mode, as hero in image mode) */}
           {heroImage && !isGradientHero && (
             <>
-              <img src={heroImage} alt="" className="absolute inset-0 size-full object-cover" />
+              <img
+                src={heroImage}
+                alt=""
+                className="absolute inset-0 size-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
             </>
           )}
@@ -163,7 +169,10 @@ export function DetailLayout({
               </HeroButton>
               <div className="flex gap-2">
                 {onLike && (
-                  <HeroButton onClick={onLike} label={liked ? "Unlike" : "Like"}>
+                  <HeroButton
+                    onClick={onLike}
+                    label={liked ? "Unlike" : "Like"}
+                  >
                     <Heart
                       className="size-5"
                       color={liked ? "var(--status-error, #FF5252)" : "#fff"}
@@ -190,7 +199,9 @@ export function DetailLayout({
             <h1 className="inherit text-2xl leading-tight font-bold text-white sm:text-3xl">
               {title}
             </h1>
-            {subtitle && <p className="mt-1 text-sm text-white/70">{subtitle}</p>}
+            {subtitle && (
+              <p className="mt-1 text-sm text-white/70">{subtitle}</p>
+            )}
           </div>
         </div>
       )}
@@ -205,8 +216,8 @@ export function DetailLayout({
               onClick={
                 onBack
                   ? (e) => {
-                      e.preventDefault()
-                      onBack()
+                      e.preventDefault();
+                      onBack();
                     }
                   : undefined
               }
@@ -216,18 +227,31 @@ export function DetailLayout({
               {backLabel}
             </a>
           )}
-          <h1 className="inherit text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-          {subtitle && <p className="mt-2 text-lg text-muted-foreground">{subtitle}</p>}
+          <h1 className="inherit text-3xl font-bold tracking-tight sm:text-4xl">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-2 text-lg text-muted-foreground">{subtitle}</p>
+          )}
         </div>
       )}
 
       {/* ═══ BODY ════════════════════════════════════════════ */}
-      <div className={cn("flex flex-col gap-8 px-4 py-4 sm:px-6", aside && "lg:flex-row")}>
+      <div
+        className={cn(
+          "flex flex-col gap-8 px-4 py-4 sm:px-6",
+          aside && "lg:flex-row",
+        )}
+      >
         <div className="min-w-0 flex-1">
-          {metadata && <div className="flex flex-wrap items-center gap-3">{metadata}</div>}
+          {metadata && (
+            <div className="flex flex-wrap items-center gap-3">{metadata}</div>
+          )}
           {actions && (
             <>
-              <div className="mt-4 flex flex-wrap items-center gap-2">{actions}</div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {actions}
+              </div>
               <Separator className="my-6" />
             </>
           )}
@@ -247,12 +271,12 @@ export function DetailLayout({
           data-slot="detail-cta"
           className={cn(
             "fixed inset-x-0 bottom-0 z-20 px-5 pt-4 pb-7",
-            "bg-gradient-to-t from-background via-background/95 to-transparent"
+            "bg-gradient-to-t from-background via-background/95 to-transparent",
           )}
         >
           {bottomCta}
         </div>
       )}
     </article>
-  )
+  );
 }

@@ -19,7 +19,7 @@ export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
     version: "4.75.0",
     title: "v4.75.0 — Shared task rows, a board and a search box",
     description:
-      "Releases the changes merged since v4.74.0 as the next minor (nyuchi/.github#80). Added: mzizi-task-item, mzizi-task-column, mzizi-task-state and mzizi-search-field in Astro and React, drawn by styles/pattern/mzizi-workspace.css; styles/pattern/mzizi-page.css draws page headers and empty, error and loading states without Tailwind. The Mzizi Roots crates stay at 0.24.0. CHANGELOG.md section [4.75.0] is the narrative.",
+      "Releases the changes merged since v4.74.0 as the next minor (nyuchi/.github#80). Added: mzizi-task-item, mzizi-task-column, mzizi-task-state, mzizi-search-field, mzizi-side-panel and mzizi-action-menu in Astro and React, drawn by styles/pattern/mzizi-workspace.css; styles/pattern/mzizi-page.css draws page headers and empty, error and loading states without Tailwind. The Mzizi Roots crates stay at 0.24.0. CHANGELOG.md section [4.75.0] is the narrative.",
     line: "public",
     line_rank: 1,
     major: 4,

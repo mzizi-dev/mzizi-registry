@@ -143,7 +143,8 @@
         "state": "done",
         "stateLabel": null,
         "tick": "Mark Buy seed as done",
-        "look": "card"
+        "look": "card",
+        "href": "javascript:alert(1)"
       },
       "slots": {
         "preview": "<p id='p'>A list</p>",
@@ -189,7 +190,7 @@
   },
   "noJs": {
     "script": "none",
-    "without": "Everything: it is server-rendered HTML with no script."
+    "without": "Everything but the tick: the app listens for the box."
   },
   "responsive": ["A wide control goes under the text on a narrow screen."],
   "contract": "contract\n  slot is \"mzizi-task-item\"\n  when default shows span \"Write the report\"\n  when default shows span \"Needs an answer\"\n  uses task-text\nend",
@@ -238,6 +239,12 @@
       "state": "ticked",
       "select": "[data-slot=\"task-review\"] #r",
       "count": 1
+    },
+    {
+      "say": "An address that runs a script is not a link.",
+      "state": "ticked",
+      "select": "a",
+      "absent": true
     }
   ]
 }

@@ -435,6 +435,24 @@
       "rs": null
     },
     {
+      "name": "app/side-panel",
+      "title": "SidePanel",
+      "version": "1.0.0",
+      "file": "app/side-panel.contract.json",
+      "astro": "mzizi-side-panel",
+      "tsx": "mzizi-side-panel",
+      "rs": null
+    },
+    {
+      "name": "app/action-menu",
+      "title": "ActionMenu",
+      "version": "1.0.0",
+      "file": "app/action-menu.contract.json",
+      "astro": "mzizi-action-menu",
+      "tsx": "mzizi-action-menu",
+      "rs": null
+    },
+    {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
       "version": "1.1.0",

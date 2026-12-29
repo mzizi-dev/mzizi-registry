@@ -18,6 +18,7 @@
 import type { ReactNode } from "react";
 
 import { Icon } from "@/components/ui/site-icon";
+import { safeHref } from "@/lib/markdown-parse";
 import {
   TASK_STATES,
   type TaskProgress,
@@ -56,7 +57,7 @@ function TaskItem({
   state,
   stateLabel = TASK_STATES[state].label,
   look = "row",
-  href,
+  href: address,
   project,
   when,
   assignee,
@@ -69,6 +70,9 @@ function TaskItem({
   control,
 }: TaskItemProps) {
   const done = state === "done";
+  // An address that runs a script is never drawn as a link.
+  const href =
+    address === undefined ? undefined : (safeHref(address) ?? undefined);
   const about = [
     { slot: "task-state", text: stateLabel },
     { slot: "task-project", text: project },
@@ -112,7 +116,12 @@ function TaskItem({
               onChange={(e) => onTick(e.currentTarget.checked)}
             />
           ) : (
-            <input type="checkbox" aria-label={tick} defaultChecked={done} />
+            <input
+              key={state}
+              type="checkbox"
+              aria-label={tick}
+              defaultChecked={done}
+            />
           )}
         </label>
       )}

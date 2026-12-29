@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI FEED PAGE — Layer 6 Page Orchestrator
@@ -20,47 +20,47 @@ import { cn } from "@/lib/utils"
    ═══════════════════════════════════════════════════════════════ */
 
 interface FilterConfig {
-  key: string
-  label: string
-  options: { value: string; label: string }[]
+  key: string;
+  label: string;
+  options: { value: string; label: string }[];
 }
 
 interface MziziFeedPageProps<T = unknown> {
   /** Page title shown in header area */
-  title: string
+  title: string;
   /** Subtitle or description */
-  subtitle?: string
+  subtitle?: string;
   /** Data items to render */
-  items: T[]
+  items: T[];
   /** Render function for each item */
-  renderItem: (item: T, index: number) => React.ReactNode
+  renderItem: (item: T, index: number) => React.ReactNode;
   /** Loading state */
-  loading?: boolean
+  loading?: boolean;
   /** Load more handler for infinite scroll */
-  onLoadMore?: () => void
+  onLoadMore?: () => void;
   /** Whether there are more items to load */
-  hasMore?: boolean
+  hasMore?: boolean;
   /** Pull-to-refresh handler */
   /** Search handler */
-  onSearch?: (query: string) => void
+  onSearch?: (query: string) => void;
   /** Filter configuration */
-  filters?: FilterConfig[]
+  filters?: FilterConfig[];
   /** Active filters */
-  activeFilters?: Record<string, string>
+  activeFilters?: Record<string, string>;
   /** Filter change handler */
-  onFilterChange?: (key: string, value: string) => void
+  onFilterChange?: (key: string, value: string) => void;
   /** FAB create action */
-  onCreateAction?: () => void
+  onCreateAction?: () => void;
   /** FAB label */
-  createLabel?: string
+  createLabel?: string;
   /** Empty state props */
-  emptyIcon?: React.ReactNode
-  emptyTitle?: string
-  emptyDescription?: string
+  emptyIcon?: React.ReactNode;
+  emptyTitle?: string;
+  emptyDescription?: string;
   /** Skeleton count when loading */
-  skeletonCount?: number
-  className?: string
-  children?: React.ReactNode
+  skeletonCount?: number;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export function MziziFeedPage<T>({
@@ -94,7 +94,9 @@ export function MziziFeedPage<T>({
         {/* Page header */}
         <div className="sticky top-14 z-40 bg-background/80 py-4 backdrop-blur-xl">
           <h1 className="text-xl font-bold text-foreground">{title}</h1>
-          {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
+          {subtitle && (
+            <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>
+          )}
         </div>
 
         {/* Search + filters */}
@@ -167,9 +169,13 @@ export function MziziFeedPage<T>({
                 {emptyIcon}
               </div>
             )}
-            <h3 className="text-base font-semibold text-foreground">{emptyTitle}</h3>
+            <h3 className="text-base font-semibold text-foreground">
+              {emptyTitle}
+            </h3>
             {emptyDescription && (
-              <p className="mt-2 max-w-[280px] text-sm text-muted-foreground">{emptyDescription}</p>
+              <p className="mt-2 max-w-[280px] text-sm text-muted-foreground">
+                {emptyDescription}
+              </p>
             )}
             {onCreateAction && (
               <button
@@ -194,5 +200,5 @@ export function MziziFeedPage<T>({
         </button>
       )}
     </div>
-  )
+  );
 }

@@ -11493,6 +11493,46 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "A button that opens a short list of things to do: under the button on a desktop, a sheet at the bottom of the screen on a phone.",
+      "docs": "Use it for: What can be done to one row, card or chat.\nIncludes: Links and buttons in one list, Works with no script, It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: The button and the list are named by what they act on, Escape or a press outside closes it, 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-action-menu",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-action-menu.tsx",
+          "target": "components/ui/mzizi-action-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The button and the list are named by what they act on",
+          "Escape or a press outside closes it",
+          "45px to press"
+        ],
+        "collection": "app",
+        "contract": "app/action-menu",
+        "features": [
+          "Links and buttons in one list",
+          "Works with no script",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["What can be done to one row, card or chat"]
+      },
+      "name": "mzizi-action-menu",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
+      "title": "Mzizi Action Menu",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded bottom action sheet for contextual actions on any content across the ecosystem. Share, save, report, copy link, block, follow — the standard set of actions available on listings, posts, profiles, and messages. Renders as a bottom sheet on mobile with mineral accent on destructive/primary actions. Composes sheet and share-dialog primitives.",
@@ -16987,6 +17027,45 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "More about what is on the page: a column beside it on a desktop, a sheet over its lower part on a phone.",
+      "docs": "Use it for: A chat's context, tasks or open file beside the chat, A record beside its list.\nIncludes: Any button opens it with popovertarget, On a desktop the page beside it stays in use, It carries no class: styles/pattern/mzizi-workspace.css draws it.\nAccessibility: Named by its heading, Escape closes it, and the focus goes back to what opened it, 45px to press.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-side-panel",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-side-panel.tsx",
+          "target": "components/ui/mzizi-side-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Named by its heading",
+          "Escape closes it, and the focus goes back to what opened it",
+          "45px to press"
+        ],
+        "collection": "app",
+        "contract": "app/side-panel",
+        "features": [
+          "Any button opens it with popovertarget",
+          "On a desktop the page beside it stays in use",
+          "It carries no class: styles/pattern/mzizi-workspace.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A chat's context, tasks or open file beside the chat",
+          "A record beside its list"
+        ]
+      },
+      "name": "mzizi-side-panel",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "title": "Mzizi Side Panel",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The sidebar of a product with sections: its mark and name, grouped links with icons and badges, and a foot with the theme button and an optional version. The mineral strip runs across the top unless the page draws it down its left edge.",
@@ -17462,6 +17541,7 @@
       },
       "name": "mzizi-task-item",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/mzizi-task-state",
         "https://api.mzizi.dev/v1/ui/site-icon"
       ],

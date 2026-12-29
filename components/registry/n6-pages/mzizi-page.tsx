@@ -1,46 +1,47 @@
-"use client"
+"use client";
 
 /* COMPOSITION: Should compose L2 breadcrumb primitive instead of
    rendering breadcrumbs inline. Currently approved for use as-is. */
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { useMziziHarness } from "@/lib/harness"
-import { ArrowLeft } from "@/lib/icons"
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { useMziziHarness } from "@/lib/harness";
+import { ArrowLeft } from "@/lib/icons";
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PAGE — Layer 6 Page Composition
    Canonical page wrapper. SEO, metadata, layout presets.
    ═══════════════════════════════════════════════════════════════ */
 
-type PageLayout = "feed" | "detail" | "settings" | "dashboard" | "auth" | "blank"
+type PageLayout =
+  "feed" | "detail" | "settings" | "dashboard" | "auth" | "blank";
 
 interface SEOMetadata {
-  title: string
-  description?: string
-  canonicalUrl?: string
-  ogImage?: string
-  ogType?: "website" | "article" | "profile" | "product"
-  schemaType?: string
-  schemaData?: Record<string, unknown>
-  noIndex?: boolean
+  title: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogType?: "website" | "article" | "profile" | "product";
+  schemaType?: string;
+  schemaData?: Record<string, unknown>;
+  noIndex?: boolean;
 }
 
 interface MziziPageProps {
-  layout?: PageLayout
-  seo?: SEOMetadata
+  layout?: PageLayout;
+  seo?: SEOMetadata;
   /** Breadcrumb items */
-  breadcrumbs?: { label: string; href?: string }[]
+  breadcrumbs?: { label: string; href?: string }[];
   /** Page heading */
-  heading?: string
+  heading?: string;
   /** Sub heading */
-  subheading?: string
+  subheading?: string;
   /** Show back button */
-  showBack?: boolean
-  onBack?: () => void
+  showBack?: boolean;
+  onBack?: () => void;
   /** Page-level loading state */
-  loading?: boolean
-  children: React.ReactNode
-  className?: string
+  loading?: boolean;
+  children: React.ReactNode;
+  className?: string;
 }
 
 const LAYOUT_CLASSES: Record<PageLayout, string> = {
@@ -50,7 +51,7 @@ const LAYOUT_CLASSES: Record<PageLayout, string> = {
   dashboard: "max-w-7xl mx-auto",
   auth: "min-h-screen flex items-center justify-center",
   blank: "",
-}
+};
 
 export function MziziPage({
   layout = "blank",
@@ -64,7 +65,7 @@ export function MziziPage({
   children,
   className,
 }: MziziPageProps) {
-  const { motion } = useMziziHarness(`page-${seo?.title || layout}`)
+  const { motion } = useMziziHarness(`page-${seo?.title || layout}`);
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -72,12 +73,12 @@ export function MziziPage({
         : {
             animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
           },
-    [motion]
-  )
+    [motion],
+  );
 
   React.useEffect(() => {
-    if (seo?.title) document.title = `${seo.title} — Mukoko`
-  }, [seo?.title])
+    if (seo?.title) document.title = `${seo.title} — Mukoko`;
+  }, [seo?.title]);
 
   if (loading) {
     return (
@@ -95,7 +96,7 @@ export function MziziPage({
           <div className="h-32 rounded-[var(--radius-lg,14px)] bg-muted" />
         </div>
       </main>
-    )
+    );
   }
 
   return (
@@ -119,7 +120,10 @@ export function MziziPage({
                 )}
                 <li>
                   {crumb.href ? (
-                    <a href={crumb.href} className="transition-colors hover:text-foreground">
+                    <a
+                      href={crumb.href}
+                      className="transition-colors hover:text-foreground"
+                    >
                       {crumb.label}
                     </a>
                   ) : (
@@ -145,15 +149,19 @@ export function MziziPage({
             </button>
           )}
           <div>
-            {heading && <h1 className="text-2xl font-bold text-foreground">{heading}</h1>}
-            {subheading && <p className="mt-1 text-sm text-muted-foreground">{subheading}</p>}
+            {heading && (
+              <h1 className="text-2xl font-bold text-foreground">{heading}</h1>
+            )}
+            {subheading && (
+              <p className="mt-1 text-sm text-muted-foreground">{subheading}</p>
+            )}
           </div>
         </header>
       )}
 
       {children}
     </main>
-  )
+  );
 }
 
-export type { PageLayout, SEOMetadata, MziziPageProps }
+export type { PageLayout, SEOMetadata, MziziPageProps };
