@@ -77,7 +77,7 @@ which still need Dioxus. Turn them off to take only the core:
 
 ```toml
 [dependencies]
-mzizi-roots = { version = "0.25", default-features = false }
+mzizi-roots = { version = "0.26", default-features = false }
 ```
 
 ## Tests

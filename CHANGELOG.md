@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.81.0] - 2026-12-29
+
+Releases the changes merged since 4.80.0 as the next minor (nyuchi/.github#80). A pay page or a ticket checkout takes its order summary, ways to pay, payment status and receipt from here. The Mzizi Roots crates move to 0.26.0.
+
 ### Added — browse across nodes by purpose, source and contract (2026-12-29, #912)
 
 Run `pnpm registry:catalog --purpose pricing` or `pnpm registry:catalog --source astro --contract app/update-prompt`. Combine these with `--node 7` or `--collection shell`. With no filters the command returns every registered item. Purpose labels are curated and partial. A source file indicates implementation availability, while contracts are listed separately. Routing, installation, extension preference and node numbers are unchanged.
