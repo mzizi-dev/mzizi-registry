@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2026-12-29, #PRNUM)
+### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2026-12-29, #957)
 
 Refs #710. Refs #702.
 
@@ -24,11 +24,11 @@ What a Rust caller changes, for the crates after 0.28.0:
 
 The README of `mzizi-roots` has the table of what to write instead. CI fails when any crate depends on Dioxus.
 
-### Added — a Rust component answers in the browser (2026-12-29, #PRNUM)
+### Added — a Rust component answers in the browser (2026-12-29, #957)
 
 Refs #710. With the `client` feature of `mzizi-roots`, an app is its state, how that state is drawn and what an event does to it. `mzizi_roots::client::mount` takes over the markup the server wrote, listens at its root, and after an event changes only what is drawn differently, so a field keeps its focus and what was typed. It uses `web-sys` and no framework, and `tests/browser.rs` runs it with the real components in Chrome.
 
-### Added — Rust components without Tailwind, and a contract any build can be held to (2026-12-29, #PRNUM)
+### Added — Rust components without Tailwind, and a contract any build can be held to (2026-12-29, #957)
 
 Refs #702.
 
