@@ -1,0 +1,231 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-payment.css: the Mzizi look of the parts of a pay page: what is paid
+ * for, how to pay, how the payment is doing and the receipt.
+ *
+ * It targets the attributes that order-summary, payment-method-picker,
+ * payment-status and payment-receipt emit, in Rust, Astro and React alike, and
+ * reads values only from tokens.css. Load it once in the app's global
+ * stylesheet. Those components carry no class of their own, so without this
+ * sheet they are plain, and still work. Nothing moves and nothing is loaded.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive-text --foreground --fs-body
+ *   --fs-body-lg --fs-small --muted --muted-foreground --primary --radius-unit
+ *   --ring --space-card --space-control-gap --space-field-x --space-label-gap
+ *   --status-danger-container --status-danger-on-container
+ *   --status-info-container --status-info-on-container
+ *   --status-success-container --status-success-on-container
+ *   --status-warning-container --status-warning-on-container
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A card for each, and none inside another ─────────────────────────────── */
+
+section[data-slot="order-summary"],
+[data-slot="payment-status"],
+[data-slot="payment-receipt"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+:is([data-slot="payment-status"], [data-slot="payment-receipt"]) section[data-slot="order-summary"] {
+  padding: 0; /* mzizi-spacing-exempt: the card round it carries the inset */
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+[data-slot="order-summary-title"],
+[data-slot="payment-receipt-title"],
+[data-slot="payment-status-title"] {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ── What is paid for ─────────────────────────────────────────────────────── */
+
+[data-slot="order-summary-lines"],
+[data-slot="payment-receipt-facts"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+}
+/* A long word wraps on its own side; the amount goes under it when both do not fit. */
+[data-slot="order-summary-line"],
+[data-slot="order-summary-total"],
+[data-slot="payment-receipt-fact"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: a word and its own amount, one line in two halves */
+  & > dt { flex: 1 1 9rem; min-width: 0; }
+  & > dd { margin: 0; margin-inline-start: auto; text-align: end; }
+}
+[data-slot="order-summary-line"] > dd,
+[data-slot="order-summary-total"] > dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-slot="order-summary-label"],
+[data-slot="order-summary-detail"] { display: block; }
+[data-slot="order-summary-detail"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="order-summary-total"] {
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--border);
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+
+/* ── How to pay ───────────────────────────────────────────────────────────── */
+
+[data-slot="payment-method-picker"] {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a group with no edge; each method carries its own inset */
+  border: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="payment-method-legend"] {
+  margin-block-end: 0.5625rem;
+  padding: 0; /* mzizi-spacing-exempt: words with no edge */
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+[data-slot="payment-method-list"] { display: flex; flex-direction: column; gap: 0.5625rem; }
+[data-slot="payment-method"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: 0.5625rem 0.875rem;
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  cursor: pointer;
+  & > input {
+    flex-shrink: 0;
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  &:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  @media (hover: hover) { &:hover { background-color: var(--muted); } }
+}
+[data-slot="payment-method-mark"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--muted-foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  & > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+}
+[data-slot="payment-method-text"] { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+[data-slot="payment-method-label"],
+[data-slot="payment-method-note"] { display: block; }
+[data-slot="payment-method-label"] { font-weight: 500; }
+[data-slot="payment-method-note"],
+[data-slot="payment-phone-hint"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+
+[data-slot="payment-phone"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-label-gap);
+  margin-block-start: 0.875rem;
+}
+/* Shown while a method that needs it is chosen, with no script. A browser that cannot tell shows it always. */
+@supports selector(:has(*)) {
+  [data-slot="payment-method-picker"]:not(:has([data-phone]:checked)) > [data-slot="payment-phone"][data-when="chosen"] { display: none; }
+}
+[data-slot="payment-phone-label"] { font-weight: 500; }
+[data-slot="payment-phone-hint"] { margin: 0; }
+[data-slot="payment-phone-input"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.0625rem;
+  margin: 0;
+  padding: 0.5625rem var(--space-field-x);
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &[aria-invalid="true"] { border-color: var(--destructive-text); box-shadow: inset 0 0 0 1px var(--destructive-text); }
+}
+[data-slot="payment-error"] {
+  margin: 0;
+  color: var(--destructive-text);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  [data-slot="payment-method-picker"] > & { margin-block-end: 0.5625rem; }
+}
+
+/* ── How the payment is doing ─────────────────────────────────────────────── */
+
+[data-slot="payment-status-words"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5625rem;
+  text-align: center;
+}
+[data-slot="payment-status-mark"] {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background-color: var(--muted);
+  color: var(--foreground);
+  & > svg { display: block; width: 1.75rem; height: 1.75rem; }
+  [data-state="waiting"] & { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  [data-state="paid"] & { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  [data-state="failed"] & { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  [data-state="unconfirmed"] & { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+}
+[data-slot="payment-status-title"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+[data-slot="payment-status-message"] { max-width: 28rem; margin: 0; }
+[data-slot="payment-status-details"] { min-width: 0; padding-block-start: 0.875rem; border-block-start: 1px solid var(--border); }
+[data-slot="payment-status-actions"],
+[data-slot="payment-receipt-actions"] { display: flex; flex-wrap: wrap; gap: var(--space-control-gap); }
+[data-slot="payment-status-actions"] { justify-content: center; }
+
+/* ── The receipt ──────────────────────────────────────────────────────────── */
+
+[data-slot="payment-receipt-fact"] > dt { color: var(--muted-foreground); }
+[data-slot="payment-receipt-reference"] { font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
+[data-slot="payment-receipt"] > section[data-slot="order-summary"] { padding-block-start: 0.875rem; border-block-start: 1px solid var(--border); }
+
+/* On paper: black on white, kept on one page where it fits, and nothing to press. The app hides the rest of its own page. */
+@media print {
+  [data-slot="payment-receipt"] {
+    padding: 0; /* mzizi-spacing-exempt: the paper has its own margin */
+    border: 0;
+    background: none;
+    color: CanvasText;
+    color-scheme: light;
+    break-inside: avoid;
+    & :is(dt, dd, span, time, data) { color: inherit; }
+  }
+  [data-slot="payment-receipt-actions"] { display: none; }
+}

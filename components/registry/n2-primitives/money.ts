@@ -11,8 +11,13 @@
  * charges in or where its reader is. Amounts are integers in the currency's
  * minor unit (cents for USD, none for JPY, fils for KWD), never floats, so
  * nothing is lost to rounding; the decimal is placed by the currency's own
- * digits from `Intl`. A code that is not three capital letters is refused
+ * digits from ISO 4217. A code that is not three capital letters is refused
  * (RangeError) rather than shown wrongly.
+ *
+ * The digits are a table here and not `Intl`'s answer: `Intl` gives the digits
+ * a currency is usually WRITTEN with, which is 0 for COP, PKR or SOS in some
+ * engines and 2 in others, so the same amount could read a hundred times too
+ * large. The Rust build (`money.rs`) has the same table.
  */
 
 /** An amount of money: integer minor units and an ISO 4217 code. */
@@ -39,11 +44,18 @@ function assertMoney(money: Money): void {
     throw new RangeError(`money: amountMinor must be an integer number of minor units, not ${String(a)}`)
 }
 
+/** Codes whose minor unit is not two digits, from ISO 4217. */
+const MINOR_DIGITS: Readonly<Record<string, number>> = {
+  BHD: 3, BIF: 0, CLF: 4, CLP: 0, DJF: 0, GNF: 0, IQD: 3, ISK: 0, JOD: 3,
+  JPY: 0, KMF: 0, KRW: 0, KWD: 3, LYD: 3, OMR: 3, PYG: 0, RWF: 0, TND: 3,
+  UGX: 0, UYI: 0, UYW: 4, VND: 0, VUV: 0, XAF: 0, XOF: 0, XPF: 0,
+}
+
 /** The number of minor-unit digits a currency uses (2 for USD, 0 for JPY, 3 for KWD). */
 export function currencyDigits(currency: string): number {
   if (!isCurrencyCode(currency))
     throw new RangeError(`money: "${currency}" is not an ISO 4217 currency code (three capital letters)`)
-  return new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2
+  return MINOR_DIGITS[currency] ?? 2
 }
 
 /**

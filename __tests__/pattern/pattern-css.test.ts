@@ -8,7 +8,8 @@
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
  *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css, mzizi-reading-page.css,
- *                  card-deck.css, mzizi-workspace.css, mzizi-page.css and mzizi-sidebar.css do the same.
+ *                  card-deck.css, mzizi-workspace.css, mzizi-page.css, mzizi-sidebar.css and
+ *                  mzizi-payment.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -263,6 +264,11 @@ describe.each([
     "mzizi-chat.css",
     "n6-pages/mzizi-chat-message.tsx n6-pages/mzizi-message-box.tsx n6-pages/mzizi-pick-list.tsx n6-pages/mzizi-pick-list-control.ts",
     ["message-box-text", "message-box-send", "pick-item"],
+  ],
+  [
+    "mzizi-payment.css",
+    "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx",
+    ["payment-method", "payment-phone-input"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
@@ -548,6 +554,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-page",
     "mzizi-sidebar",
     "mzizi-chat",
+    "mzizi-payment",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {

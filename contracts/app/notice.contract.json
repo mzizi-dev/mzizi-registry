@@ -11,7 +11,7 @@
       "registry": "app-notice",
       "package": "@bundu/ui",
       "export": "@bundu/ui/app/Notice.astro",
-      "since": "2.7.0"
+      "since": "2.8.0"
     },
     "tsx": {
       "registry": "app-notice",

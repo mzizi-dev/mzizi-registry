@@ -10,9 +10,9 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-## [4.81.0] - 2026-12-29
+## [4.82.0] - 2026-12-29
 
-Releases the changes merged since 4.80.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.25.0.
+Releases the changes merged since 4.81.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.26.0.
 
 ### Added — `app-notice`, one thing a person still has to do (2026-12-29, #910)
 
@@ -22,6 +22,30 @@ Releases the changes merged since 4.80.0 as the next minor (nyuchi/.github#80). 
 ### Security — the lowest `dompurify` the registry accepts is 3.5.0 (2026-12-29, #910)
 
 - The stated minimum was 3.4.17, which has two known faults. The installed version was already 3.5.1.
+
+## [4.81.0] - 2026-12-29
+
+Releases the changes merged since 4.80.0 as the next minor (nyuchi/.github#80). A pay page or a ticket checkout takes its order summary, ways to pay, payment status and receipt from here. The Mzizi Roots crates move to 0.26.0.
+
+### Added — browse across nodes by purpose, source and contract (2026-12-29, #912)
+
+Run `pnpm registry:catalog --purpose pricing` or `pnpm registry:catalog --source astro --contract app/update-prompt`. Combine these with `--node 7` or `--collection shell`. With no filters the command returns every registered item. Purpose labels are curated and partial. A source file indicates implementation availability, while contracts are listed separately. Routing, installation, extension preference and node numbers are unchanged.
+
+### Added — the parts of a pay page, for Rust, Astro and React (2026-12-29, #933)
+
+Refs #569, #932. A pay page or an event ticket checkout takes these from here instead of drawing its own. All three builds have the same markup, held to one contract each.
+
+- `order-summary`: what a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. It takes `lines` and `totalMinor` in minor units, with `currency` and `locale`. In React the older `items` and `total` still work and look as they did; they are deprecated.
+- `payment-method-picker`: the app's own ways to pay as radio buttons, and a phone number where one is needed. It is a plain form control with no script. It has no default list and chooses nothing.
+- `payment-status`: waiting for approval on the phone, paid, failed, cancelled, expired, or not confirmed yet. A payment nobody could confirm is never shown as failed, and neither is a state it does not know. The words are in a live region, so a screen reader says them when they change.
+- `payment-receipt`: the reference, the date, what was paid for and the total. It prints without its buttons.
+- `payment-parts`: the types they share and the six states with their picture and English words. Every word can be passed in, for any language.
+- `styles/pattern/mzizi-payment.css` draws them, with no Tailwind.
+- `mzizi-roots`: `components::money`, `app_money`, `order_summary`, `payment_method_picker`, `payment_status` and `payment_receipt`. They are on crates.io with the next crate release. `money` writes English, Shona and Ndebele amounts as the TypeScript build does, and any other language with the currency's code.
+
+### Fixed — an amount in some currencies read a hundred times too large (2026-12-29, #933)
+
+`money.ts` asked `Intl` how many digits a currency's minor unit has. `Intl` answers with the digits a currency is usually written with, which some engines give as 0 for 17 currencies whose minor unit has more, among them COP, HUF, IDR, PKR and SOS: 1250 COP cents read as 1,250 pesos, not 12.50. The digits now come from ISO 4217. An app that passed whole units in one of these currencies must now pass minor units. Nothing changes for USD, ZWG, ZAR, KES, UGX or any currency not on that list.
 
 ## [4.80.0] - 2026-12-29
 

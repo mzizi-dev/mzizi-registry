@@ -22,6 +22,9 @@ use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_f
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
+#[path = "common/payment.rs"]
+mod payment;
+
 #[path = "../../../contract-eval/contract_eval.rs"]
 mod contract_eval;
 use contract_eval::{Case, Rendered, select};
@@ -147,7 +150,9 @@ fn render_state(registry: &str) -> String {
             title: prop("title"),
             class: class(),
         }),
-        other => panic!("no Roots renderer for `{other}.rs`"),
+        other => STATE
+            .with(|s| payment::render(other, &s.borrow()))
+            .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
 }
 
@@ -305,15 +310,15 @@ fn roots_contracts() -> Vec<(String, Value)> {
 fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
     let found = roots_contracts();
     assert!(
-        found.len() >= 5,
-        "expected the five contracts with Roots builds, found {}",
+        found.len() >= 10,
+        "expected the ten contracts with Roots builds, found {}",
         found.len()
     );
     for (name, c) in &found {
         let registry = c["implementations"]["rs"]["registry"].as_str().unwrap();
         // A declared build with no renderer here would be skipped silently, so it must be listed.
         assert!(
-            RENDERED.contains(&registry),
+            RENDERED.contains(&registry) || payment::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

@@ -11373,7 +11373,7 @@
       "categories": ["lib", "primitives"],
       "dependencies": [],
       "description": "Money, provider-neutral: Money ({ amountMinor, currency }), isCurrencyCode, currencyDigits, moneyValue (the exact decimal, built from the integer, never a float) and formatMoney(money, locale, display). No default currency and no default locale: the caller passes an ISO 4217 code and a BCP 47 locale. Framework-free, so Astro, React and servers share it.",
-      "docs": "Use it for: Formatting a price or a balance for the reader's locale, The machine-readable value of an amount.\nIncludes: Integer minor units plus an ISO 4217 code, never floats, The currency's own minor-unit digits from Intl (0 for JPY and XOF, 3 for KWD), No default currency and no default locale, A malformed code or a non-integer amount is refused (RangeError).\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/money",
+      "docs": "Use it for: Formatting a price or a balance for the reader's locale, The machine-readable value of an amount.\nIncludes: Integer minor units plus an ISO 4217 code, never floats, The currency's own minor-unit digits from ISO 4217 (0 for JPY and XOF, 3 for KWD), No default currency and no default locale, A malformed code or a non-integer amount is refused (RangeError).\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/money",
       "files": [
         {
           "path": "components/registry/n2-primitives/money.ts",
@@ -11386,7 +11386,7 @@
         "collection": "lib",
         "features": [
           "Integer minor units plus an ISO 4217 code, never floats",
-          "The currency's own minor-unit digits from Intl (0 for JPY and XOF, 3 for KWD)",
+          "The currency's own minor-unit digits from ISO 4217 (0 for JPY and XOF, 3 for KWD)",
           "No default currency and no default locale",
           "A malformed code or a non-integer amount is refused (RangeError)"
         ],
@@ -19790,8 +19790,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Order total breakdown with line items and total.",
-      "docs": "Use it for: Checkout total calculation display, Order confirmation summary, Pre-payment review step, Shopping cart totals with tax breakdown, Subscription upgrade cost comparison.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/order-summary",
+      "description": "What a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. No default currency or locale. The older items and total props still work in React.",
+      "docs": "Use it for: What a person sees before they pay, An event ticket checkout, Order confirmation summary.\nIncludes: Integer minor units and an ISO 4217 code, never floats, Fees, tax and discounts as lines of their own, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A description list: each amount is tied to its words, A section named by its heading.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/order-summary",
       "files": [
         {
           "path": "components/registry/n2-primitives/order-summary.tsx",
@@ -19800,22 +19800,33 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "A description list: each amount is tied to its words",
+          "A section named by its heading"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/order-summary",
+        "features": [
+          "Integer minor units and an ISO 4217 code, never floats",
+          "Fees, tax and discounts as lines of their own",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "tsx"],
         "useCases": [
-          "Checkout total calculation display",
-          "Order confirmation summary",
-          "Pre-payment review step",
-          "Shopping cart totals with tax breakdown",
-          "Subscription upgrade cost comparison"
-        ],
-        "variants": ["default"]
+          "What a person sees before they pay",
+          "An event ticket checkout",
+          "Order confirmation summary"
+        ]
       },
       "name": "order-summary",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-money",
+        "https://api.mzizi.dev/v1/ui/payment-parts"
+      ],
       "title": "Order Summary",
       "type": "registry:ui"
     },
@@ -19996,6 +20007,52 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "How a person wants to pay: the app's own methods as radio buttons, and a phone number where one is needed. A plain form control with no script. It names, orders and chooses no provider.",
+      "docs": "Use it for: The payment step of a checkout, Asking for a mobile money number.\nIncludes: Works as a plain HTML form with no JavaScript, The phone number shows while a method that needs it is chosen, No default list of methods, no method chosen, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A fieldset named by its question, with native radio buttons, 45px or more to press, What is wrong is in words and tied to its field.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-method-picker",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/payment-method-picker.tsx",
+          "target": "components/ui/payment-method-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A fieldset named by its question, with native radio buttons",
+          "45px or more to press",
+          "What is wrong is in words and tied to its field"
+        ],
+        "collection": "primitives",
+        "contract": "ui/payment-method-picker",
+        "features": [
+          "Works as a plain HTML form with no JavaScript",
+          "The phone number shows while a method that needs it is chosen",
+          "No default list of methods, no method chosen",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The payment step of a checkout",
+          "Asking for a mobile money number"
+        ]
+      },
+      "name": "payment-method-picker",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Payment Method Picker",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
       "description": "Payment page composition. Amount input, recipient selection, payment method, confirmation. Supports fiat (EcoCash, bank), crypto (MXT, NHC), and cross-border via Mukoko Events. Competitors: M-Pesa, Revolut.",
@@ -20036,6 +20093,36 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "What the payment parts share: the shape of an order's line and of a way to pay, and the six states of a payment with the picture and the words of each. A word that is no state is \"unconfirmed\", never \"failed\". It names no provider.",
+      "docs": "Use it for: Saying how a payment is doing, the same way in every app.\nIncludes: Six states: waiting, paid, failed, cancelled, expired, unconfirmed, Framework-free, so Astro, React and servers share it.\nAccessibility: Every state has words as well as a picture.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-parts",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/payment-parts.ts",
+          "target": "lib/payment-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Every state has words as well as a picture"],
+        "collection": "lib",
+        "features": [
+          "Six states: waiting, paid, failed, cancelled, expired, unconfirmed",
+          "Framework-free, so Astro, React and servers share it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Saying how a payment is doing, the same way in every app"]
+      },
+      "name": "payment-parts",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Payment Parts",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Secure numeric keypad for transaction PIN confirmation. Full-screen overlay with biometric fallback option. Mineral accent on confirm button. Never logs PIN values. Used before any financial transaction in Wallet.",
@@ -20062,6 +20149,91 @@
         "https://api.mzizi.dev/v1/ui/dialog"
       ],
       "title": "Payment Pin Pad",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "What a person keeps after paying: its reference, when it was paid, further facts, what it was for and the total. It prints.",
+      "docs": "Use it for: The page after a payment, A receipt to print or save.\nIncludes: Integer minor units and an ISO 4217 code, with no default currency or locale, The date is given by the app, so no time zone is guessed, Prints black on white without its buttons, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A section named by its heading, Each fact is tied to its word in a description list.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-receipt",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/payment-receipt.tsx",
+          "target": "components/ui/payment-receipt.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its heading",
+          "Each fact is tied to its word in a description list"
+        ],
+        "collection": "primitives",
+        "contract": "ui/payment-receipt",
+        "features": [
+          "Integer minor units and an ISO 4217 code, with no default currency or locale",
+          "The date is given by the app, so no time zone is guessed",
+          "Prints black on white without its buttons",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["The page after a payment", "A receipt to print or save"]
+      },
+      "name": "payment-receipt",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/order-summary",
+        "https://api.mzizi.dev/v1/ui/payment-parts"
+      ],
+      "title": "Payment Receipt",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "How a payment is doing, in words and a picture: waiting for approval on the phone, paid, failed, cancelled, expired, or not confirmed yet, which is never shown as failed. Announced to screen readers.",
+      "docs": "Use it for: The page a person waits on while they approve a payment on their phone, The result of a payment.\nIncludes: Six states, each with English words an app can replace, A payment nobody could confirm is never shown as failed, A state it does not know is not confirmed, never failed and never paid, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: The words are one polite live region in every state, The state is words and a picture, never colour alone, The heading can take focus after a page load.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-status",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/payment-status.tsx",
+          "target": "components/ui/payment-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The words are one polite live region in every state",
+          "The state is words and a picture, never colour alone",
+          "The heading can take focus after a page load"
+        ],
+        "collection": "primitives",
+        "contract": "ui/payment-status",
+        "features": [
+          "Six states, each with English words an app can replace",
+          "A payment nobody could confirm is never shown as failed",
+          "A state it does not know is not confirmed, never failed and never paid",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The page a person waits on while they approve a payment on their phone",
+          "The result of a payment"
+        ]
+      },
+      "name": "payment-status",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Payment Status",
       "type": "registry:ui"
     },
     {

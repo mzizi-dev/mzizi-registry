@@ -1,0 +1,305 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/payment-receipt",
+  "title": "PaymentReceipt",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "What a person keeps after paying: its reference, when it was paid, further facts, what it was for and the total. It prints.",
+  "implementations": {
+    "astro": {
+      "registry": "payment-receipt",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PaymentReceipt.astro",
+      "since": "2.7.0"
+    },
+    "tsx": {
+      "registry": "payment-receipt",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "payment-receipt",
+      "identity": "contract"
+    },
+    "related": ["transaction-receipt"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The heading."
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "required": true,
+      "description": "The reference a person gives when they ask about the payment."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true,
+      "description": "When it was paid, for machines: an ISO 8601 date, or date and time with its offset."
+    },
+    {
+      "name": "dateText",
+      "type": "string",
+      "required": true,
+      "description": "The same moment for the reader, in their language and time zone, which only the app knows."
+    },
+    {
+      "name": "lines",
+      "type": "{ label: string; detail?: string; amountMinor: number; kind?: \"item\" | \"fee\" | \"tax\" | \"discount\" }[]",
+      "required": true,
+      "description": "What was paid for, in order, as in `ui/order-summary`."
+    },
+    {
+      "name": "totalMinor",
+      "type": "number",
+      "required": true,
+      "description": "What was paid, as an integer in the currency's minor unit."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "description": "An ISO 4217 code for every amount. Required: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true,
+      "description": "A BCP 47 locale (\"en-ZW\", \"sn-ZW\"). Required: there is no default."
+    },
+    {
+      "name": "details",
+      "type": "{ label: string; value: string }[]",
+      "required": false,
+      "default": [],
+      "description": "More facts, in order, such as who was paid and how. Give only what the payer may see."
+    },
+    {
+      "name": "linesTitle",
+      "type": "string",
+      "required": false,
+      "description": "The heading over what was paid for."
+    },
+    {
+      "name": "referenceLabel",
+      "type": "string",
+      "required": false,
+      "default": "Reference",
+      "description": "The word beside the reference."
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false,
+      "default": "Date",
+      "description": "The word beside the date."
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "default": "Total",
+      "description": "The word beside the total."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "payment-receipt",
+      "description": "The id the headings' are built from."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3",
+      "required": false,
+      "default": 2,
+      "values": [2, 3],
+      "description": "The heading's level."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "What a person can do next: keep it, go back. Not printed."
+    }
+  ],
+  "behaviour": [
+    "The reference, the date and the further facts are one description list; what was paid for is an order summary under it.",
+    "The date is two texts, one for machines (<time datetime>) and one for the reader. No time zone is guessed.",
+    "On paper it is black on white with no frame and no buttons, on one page where it fits. The app hides the rest of its own page.",
+    "It shows what it is given and nothing more: no card number, account number or provider's own message has a place in it.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Two tickets, paid in US dollars.",
+      "props": {
+        "title": "Receipt",
+        "reference": "7F3K-29QD",
+        "date": "2026-12-29T10:05:00+02:00",
+        "dateText": "29 December 2026, 10:05",
+        "details": [
+          {
+            "label": "Paid to",
+            "value": "Riverside Jazz Evening"
+          },
+          {
+            "label": "Paid with",
+            "value": "Mobile money"
+          }
+        ],
+        "linesTitle": "What you paid for",
+        "lines": [
+          {
+            "label": "Early bird ticket",
+            "detail": "2 × US$10.00",
+            "amountMinor": 2000
+          },
+          {
+            "label": "Booking fee",
+            "amountMinor": 50,
+            "kind": "fee"
+          }
+        ],
+        "totalMinor": 2050,
+        "currency": "USD",
+        "locale": "en-ZW"
+      },
+      "slots": {
+        "actions": "Back to the event"
+      }
+    },
+    "bare": {
+      "description": "The least a receipt has, h3.",
+      "props": {
+        "title": "Receipt",
+        "reference": "A1",
+        "date": "2026-12-29",
+        "dateText": "29/12/2026",
+        "lines": [],
+        "totalMinor": 500,
+        "currency": "ZAR",
+        "locale": "en-ZA",
+        "headingLevel": 3,
+        "id": "r"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "title": "Risiti",
+        "reference": "A1",
+        "referenceLabel": "Nhamba",
+        "date": "2026-12-29",
+        "dateText": "29 Zvita 2026",
+        "dateLabel": "Zuva",
+        "lines": [
+          {
+            "label": "Tiketi",
+            "amountMinor": 2000
+          }
+        ],
+        "totalMinor": 2000,
+        "totalLabel": "Mari yese",
+        "currency": "USD",
+        "locale": "sn-ZW"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "region (section labelled by its heading)",
+      "term and definition (dl)",
+      "time"
+    ],
+    "keyboard": ["What stands in `actions`."],
+    "focus": ["Not focusable of itself."],
+    "aria": [
+      "aria-labelledby to the heading.",
+      "Each fact is the description of its own word."
+    ],
+    "wcag": ["1.3.1", "1.4.10", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit",
+      "--space-card",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "None.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered. The browser's own Print prints it."
+  },
+  "responsive": [
+    "A fact goes under its word where both do not fit on one line."
+  ],
+  "contract": "contract\n  slot is \"payment-receipt\"\n  uses payment-receipt-reference\n  uses order-summary\n  uses money\n  when default shows h2 \"Receipt\"\n  when default shows h3 \"What you paid for\"\n  when bare shows h3 \"Receipt\"\n  when localised shows dt \"Nhamba\"\n  when localised shows dt \"Mari yese\"\nend",
+  "checks": [
+    {
+      "say": "A section named by its heading.",
+      "select": "section[data-slot=\"payment-receipt\"][aria-labelledby=\"payment-receipt-title\"] > h2[id=\"payment-receipt-title\"]",
+      "count": 1
+    },
+    {
+      "say": "The reference is there to read and copy.",
+      "select": "[data-slot=\"payment-receipt-reference\"]",
+      "count": 1,
+      "text": "7F3K-29QD"
+    },
+    {
+      "say": "The date is for a machine and for the reader.",
+      "select": "time[datetime=\"2026-12-29T10:05:00+02:00\"]",
+      "count": 1,
+      "text": "29 December 2026, 10:05"
+    },
+    {
+      "say": "Two facts of its own and two more.",
+      "select": "[data-slot=\"payment-receipt-fact\"]",
+      "count": 4
+    },
+    {
+      "say": "The total is exact, in the caller's currency.",
+      "select": "[data-slot=\"order-summary-total\"] data",
+      "count": 1,
+      "attr": {
+        "value": "20.50",
+        "data-currency": "USD"
+      }
+    },
+    {
+      "say": "What it was for has a heading under the receipt's.",
+      "select": "h3[id=\"payment-receipt-lines-title\"]",
+      "count": 1
+    },
+    {
+      "say": "What a person can do next is a part of its own, which is not printed.",
+      "select": "[data-slot=\"payment-receipt-actions\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"payment-receipt-actions\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+  ]
+}

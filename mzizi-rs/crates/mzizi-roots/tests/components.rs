@@ -14,9 +14,13 @@ use mzizi_roots::components::{
     site_icons,
 };
 use mzizi_roots::node::Node;
+use serde_json::{Value, json};
 
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
+
+#[path = "common/payment.rs"]
+mod payment;
 
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
@@ -483,6 +487,59 @@ fn docs_shell_cases() -> Vec<Case> {
     ]
 }
 
+/// Every state the contracts of the payment parts declare, and one more with the probe in every text.
+/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
+fn payment_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let line = json!({ "label": PROBE, "detail": PROBE, "amountMinor": 1 });
+    let mut out = Vec::new();
+    for registry in payment::RENDERED {
+        let file = match *registry {
+            "app-money" => "app/money".to_owned(),
+            name => format!("ui/{name}"),
+        };
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{file}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let props = match *registry {
+            "app-money" => Value::Null, // it shows no text of the caller's
+            "order-summary" => json!({
+                "title": PROBE, "lines": [line], "totalMinor": 1, "totalLabel": PROBE,
+                "currency": "USD", "locale": PROBE, "id": PROBE,
+            }),
+            "payment-method-picker" => json!({
+                "legend": PROBE, "name": PROBE, "selected": PROBE, "error": PROBE, "id": PROBE,
+                "methods": [{ "id": PROBE, "label": PROBE, "note": PROBE, "needsPhone": true }],
+                "phone": {
+                    "name": PROBE, "label": PROBE, "hint": PROBE, "value": PROBE, "error": PROBE,
+                },
+            }),
+            "payment-status" => json!({
+                "state": PROBE, "title": PROBE, "message": PROBE, "id": PROBE,
+            }),
+            _ => json!({
+                "title": PROBE, "reference": PROBE, "referenceLabel": PROBE, "date": PROBE,
+                "dateText": PROBE, "dateLabel": PROBE, "linesTitle": PROBE, "lines": [line],
+                "details": [{ "label": PROBE, "value": PROBE }], "totalMinor": 1,
+                "totalLabel": PROBE, "currency": "USD", "locale": "en", "id": PROBE,
+            }),
+        };
+        if !props.is_null() {
+            states.insert("escaped-text".to_owned(), json!({ "props": props }));
+        }
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                payment::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -490,6 +547,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(card_cases());
     all.extend(chart_cases());
     all.extend(markdown_cases());
+    all.extend(payment_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());
@@ -647,4 +705,18 @@ fn every_icon_is_found_by_name_and_an_unknown_one_renders_nothing() {
         ..site_icon::RenderProps::default()
     };
     assert_eq!(site_icon::render(&unknown), "");
+}
+
+#[test]
+fn a_payment_nobody_could_confirm_is_never_failed() {
+    use mzizi_roots::components::payment_status::{PaymentState, RenderProps, render};
+    for word in ["", "settling", "FAILED", "Paid", "error"] {
+        assert_eq!(PaymentState::from_slug(word), PaymentState::Unconfirmed);
+    }
+    for state in PaymentState::ALL {
+        assert_eq!(PaymentState::from_slug(state.slug()), state);
+        assert!(site_icons::icon_path(state.icon()).is_some(), "{state:?}");
+    }
+    let html = render(&RenderProps::new(PaymentState::Unconfirmed));
+    assert!(!html.to_lowercase().contains("fail"), "{html}");
 }

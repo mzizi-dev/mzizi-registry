@@ -1,0 +1,242 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/payment-status",
+  "title": "PaymentStatus",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "How a payment is doing, in words and a picture: waiting for approval on the phone, paid, failed, cancelled, expired, or not confirmed yet, which is never shown as failed. Announced to screen readers.",
+  "implementations": {
+    "astro": {
+      "registry": "payment-status",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PaymentStatus.astro",
+      "since": "2.7.0"
+    },
+    "tsx": {
+      "registry": "payment-status",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "payment-status",
+      "identity": "contract"
+    },
+    "related": ["mzizi-success-screen", "payment-page"]
+  },
+  "props": [
+    {
+      "name": "state",
+      "type": "\"waiting\" | \"paid\" | \"failed\" | \"cancelled\" | \"expired\" | \"unconfirmed\"",
+      "required": true,
+      "values": [
+        "waiting",
+        "paid",
+        "failed",
+        "cancelled",
+        "expired",
+        "unconfirmed"
+      ],
+      "description": "How the payment is doing. A word that is none of these is drawn as \"unconfirmed\"."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "The heading. Without it, the state's own in English."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "The sentence under it. Without it, the state's own in English; an empty one draws none."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "payment-status",
+      "description": "The id the heading (`<id>-title`) is built from."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "values": [2, 3, 4],
+      "description": "The heading's level."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "What a person can do next: try again, get the ticket."
+    },
+    {
+      "name": "default",
+      "expects": "ui/order-summary",
+      "description": "More about the payment. Not read out when the state changes."
+    }
+  ],
+  "behaviour": [
+    "The heading, the sentence and the picture stand in one polite live region that is the same element in every state, so a page that changes them in place is heard.",
+    "After a full page load no live region speaks. The heading takes focus from a script or a link (`#<id>-title`), and it is what the page is about.",
+    "\"unconfirmed\" is for a payment nobody could confirm: a time-out, an answer that did not come. It has its own words and colours and is never drawn as failed, because a person who reads \"failed\" pays again.",
+    "A state it does not know is \"unconfirmed\", never \"failed\" and never \"paid\".",
+    "It asks no server anything and moves nothing. The app decides the state.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Waiting for the person to approve it.",
+      "props": {
+        "state": "waiting"
+      },
+      "slots": {
+        "default": "US$20.50"
+      }
+    },
+    "paid": {
+      "props": {
+        "state": "paid",
+        "headingLevel": 3,
+        "id": "p"
+      },
+      "slots": {
+        "actions": "See your tickets"
+      }
+    },
+    "failed": {
+      "props": {
+        "state": "failed"
+      }
+    },
+    "cancelled": {
+      "props": {
+        "state": "cancelled"
+      }
+    },
+    "expired": {
+      "props": {
+        "state": "expired"
+      }
+    },
+    "unconfirmed": {
+      "props": {
+        "state": "unconfirmed"
+      }
+    },
+    "unknown": {
+      "description": "A word that is no state.",
+      "props": {
+        "state": "settling"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona, and no sentence.",
+      "props": {
+        "state": "paid",
+        "title": "Mubhadharo watambirwa",
+        "message": ""
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region (section labelled by its heading)", "status (the words)"],
+    "keyboard": ["What stands in `actions`."],
+    "focus": [
+      "The heading takes focus from a script or a link (tabindex -1), with a `--ring` focus ring."
+    ],
+    "aria": [
+      "role=\"status\", aria-live=\"polite\" and aria-atomic=\"true\" on the words alone.",
+      "The state is in words; its picture is decorative and its colour adds nothing the words do not say."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.4.3", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--muted",
+      "--radius-unit",
+      "--ring",
+      "--space-card",
+      "--space-control-gap",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered. A page with no script loads itself again to ask how the payment is doing."
+  },
+  "responsive": ["One column at every width."],
+  "contract": "contract\n  slot is \"payment-status\"\n  uses payment-status-words\n  when default shows h2 \"Approve the payment on your phone\"\n  when paid shows h3 \"Payment received\"\n  when failed shows h2 \"The payment did not go through\"\n  when cancelled shows h2 \"Payment cancelled\"\n  when expired shows h2 \"ran out of time\"\n  when unconfirmed shows h2 \"We could not confirm the payment yet\"\n  when unconfirmed shows p \"do not pay again\"\n  when localised shows h2 \"Mubhadharo watambirwa\"\nend",
+  "checks": [
+    {
+      "say": "The words are one polite live region, in every state.",
+      "state": "*",
+      "select": "[data-slot=\"payment-status-words\"][role=\"status\"][aria-live=\"polite\"][aria-atomic=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "The section is named by the heading, which can take focus.",
+      "state": "*",
+      "select": "[data-slot=\"payment-status\"][aria-labelledby] [data-slot=\"payment-status-title\"][id][tabindex=\"-1\"]",
+      "count": 1
+    },
+    {
+      "say": "The picture is decorative.",
+      "state": "*",
+      "select": "svg[aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "More about the payment is outside the live region.",
+      "select": "[data-slot=\"payment-status\"] > [data-slot=\"payment-status-details\"]",
+      "count": 1,
+      "text": "US$20.50"
+    },
+    {
+      "say": "So is what a person can do.",
+      "state": "paid",
+      "select": "[data-slot=\"payment-status\"] > [data-slot=\"payment-status-actions\"]",
+      "count": 1
+    },
+    {
+      "say": "Not confirmed is its own state.",
+      "state": "unconfirmed",
+      "select": "[data-state=\"unconfirmed\"] svg[data-icon=\"clock\"]",
+      "count": 1
+    },
+    {
+      "say": "Not confirmed never has the picture of failed.",
+      "state": "unconfirmed",
+      "select": "svg[data-icon=\"close-circle\"]",
+      "absent": true
+    },
+    {
+      "say": "A word that is no state is not confirmed.",
+      "state": "unknown",
+      "select": "[data-state=\"unconfirmed\"]",
+      "count": 1
+    },
+    {
+      "say": "An empty sentence is not drawn.",
+      "state": "localised",
+      "select": "[data-slot=\"payment-status-message\"]",
+      "absent": true
+    }
+  ]
+}

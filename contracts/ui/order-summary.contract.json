@@ -1,0 +1,267 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/order-summary",
+  "title": "OrderSummary",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "What a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. Provider-neutral: no default currency or locale.",
+  "implementations": {
+    "astro": {
+      "registry": "order-summary",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/OrderSummary.astro",
+      "since": "2.7.0"
+    },
+    "tsx": {
+      "registry": "order-summary",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "order-summary",
+      "identity": "contract"
+    },
+    "related": ["mzizi-payment-summary", "app-plan-summary"]
+  },
+  "props": [
+    {
+      "name": "lines",
+      "type": "{ label: string; detail?: string; amountMinor: number; kind?: \"item\" | \"fee\" | \"tax\" | \"discount\" }[]",
+      "required": true,
+      "description": "What is paid for, in order. Amounts are integers in the currency's minor unit; what is taken off is negative."
+    },
+    {
+      "name": "totalMinor",
+      "type": "number",
+      "required": true,
+      "description": "What is paid, as an integer in the currency's minor unit. The app gives it; nothing is added up here."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "description": "An ISO 4217 code for every amount. Required: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true,
+      "description": "A BCP 47 locale (\"en-ZW\", \"sn-ZW\"). Required: there is no default."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "The heading. Leave it out where something round it already names it."
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "default": "Total",
+      "description": "The word beside the total."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "order-summary",
+      "description": "The id the heading (`<id>-title`) is built from."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "values": [2, 3, 4],
+      "description": "The heading's level."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A description list: each line's words are its term and its amount, as Money (`app/money`), is its description. The total is the last row.",
+    "One currency for the whole order, so two cannot be mixed.",
+    "It takes the total and adds nothing up: what is shown is what the payment is made for.",
+    "The React build still takes the props it had before the contract (`items`, `total`), and draws them as it did.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Two tickets and a fee, in US dollars.",
+      "props": {
+        "title": "Your order",
+        "lines": [
+          {
+            "label": "Early bird ticket",
+            "detail": "2 × US$10.00",
+            "amountMinor": 2000
+          },
+          {
+            "label": "Booking fee",
+            "amountMinor": 50,
+            "kind": "fee"
+          }
+        ],
+        "totalMinor": 2050,
+        "currency": "USD",
+        "locale": "en-ZW"
+      }
+    },
+    "discount": {
+      "description": "With a discount and tax, in rand, h3.",
+      "props": {
+        "title": "Your order",
+        "lines": [
+          {
+            "label": "Two nights",
+            "amountMinor": 180000
+          },
+          {
+            "label": "Low season",
+            "amountMinor": -18000,
+            "kind": "discount"
+          },
+          {
+            "label": "VAT",
+            "amountMinor": 24300,
+            "kind": "tax"
+          }
+        ],
+        "totalMinor": 186300,
+        "currency": "ZAR",
+        "locale": "en-ZA",
+        "id": "stay",
+        "headingLevel": 3
+      }
+    },
+    "zero-digit": {
+      "description": "A currency with no minor unit, and no heading.",
+      "props": {
+        "lines": [
+          {
+            "label": "Ticket",
+            "amountMinor": 45000
+          }
+        ],
+        "totalMinor": 45000,
+        "currency": "UGX",
+        "locale": "en-UG"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "title": "Zvamuri kutenga",
+        "lines": [
+          {
+            "label": "Tiketi",
+            "amountMinor": 2000
+          }
+        ],
+        "totalMinor": 2000,
+        "currency": "USD",
+        "locale": "sn-ZW",
+        "totalLabel": "Mari yese"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "region (section labelled by its heading, when it has one)",
+      "term and definition (dl)"
+    ],
+    "keyboard": ["Nothing in it is interactive."],
+    "focus": ["Not focusable."],
+    "aria": [
+      "aria-labelledby to the heading.",
+      "Each amount is the description of its own line."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit",
+      "--space-card"
+    ],
+    "brandOverlay": "None.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered."
+  },
+  "responsive": [
+    "An amount goes under its words where both do not fit on one line."
+  ],
+  "contract": "contract\n  slot is \"order-summary\"\n  uses money\n  uses order-summary-total\n  when default shows h2 \"Your order\"\n  when discount shows h3 \"Your order\"\n  when localised shows dt \"Mari yese\"\nend",
+  "checks": [
+    {
+      "say": "A section named by its heading.",
+      "select": "section[data-slot=\"order-summary\"][aria-labelledby=\"order-summary-title\"] [id=\"order-summary-title\"]",
+      "count": 1
+    },
+    {
+      "say": "Every line is a row, with what kind it is.",
+      "select": "[data-slot=\"order-summary-line\"]",
+      "count": 2
+    },
+    {
+      "say": "A line is an item unless it says otherwise.",
+      "select": "[data-slot=\"order-summary-line\"][data-kind=\"item\"]",
+      "count": 1
+    },
+    {
+      "say": "The total is exact, in the caller's currency.",
+      "select": "[data-slot=\"order-summary-total\"] data",
+      "count": 1,
+      "attr": {
+        "value": "20.50",
+        "data-currency": "USD"
+      }
+    },
+    {
+      "say": "The total is written for the locale.",
+      "select": "[data-slot=\"order-summary-total\"] data",
+      "count": 1,
+      "text": "US$20.50"
+    },
+    {
+      "say": "What is taken off keeps its minus sign.",
+      "state": "discount",
+      "select": "[data-kind=\"discount\"] data",
+      "count": 1,
+      "text": "-R"
+    },
+    {
+      "say": "A currency with no minor unit has no decimals.",
+      "state": "zero-digit",
+      "select": "[data-slot=\"order-summary-total\"] data",
+      "count": 1,
+      "attr": {
+        "value": "45000"
+      }
+    },
+    {
+      "say": "With no heading it names nothing that is not there.",
+      "state": "zero-digit",
+      "select": "[aria-labelledby]",
+      "absent": true
+    },
+    {
+      "say": "More about a line stands with its words.",
+      "select": "dt [data-slot=\"order-summary-detail\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+  ]
+}

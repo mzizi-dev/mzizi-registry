@@ -1,6 +1,6 @@
 {
   "name": "mzizi",
-  "version": "4.81.0",
+  "version": "4.82.0",
   "private": true,
   "description": "Mzizi \u2014 an independent open-architecture project. The component registry, design tokens and Rust components (Mzizi Roots), operated and developed by Nyuchi.",
   "homepage": "https://mzizi.dev",
@@ -37,6 +37,7 @@
     "prepare": "husky",
     "props:extract": "tsx scripts/extract-props.ts",
     "props:verify": "tsx scripts/extract-props.ts --check",
+    "registry:catalog": "tsx scripts/component-catalog.ts",
     "registry:index": "node scripts/generate-registry-index.mjs",
     "registry:index:check": "node scripts/generate-registry-index.mjs --check",
     "registry:metadata": "node scripts/generate-item-metadata.mjs",

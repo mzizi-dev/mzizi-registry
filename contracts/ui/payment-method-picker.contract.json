@@ -1,0 +1,344 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/payment-method-picker",
+  "title": "PaymentMethodPicker",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "How a person wants to pay: the app's own methods as radio buttons, and a phone number where one is needed. A plain form control with no script. It names, orders and chooses no provider.",
+  "implementations": {
+    "astro": {
+      "registry": "payment-method-picker",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PaymentMethodPicker.astro",
+      "since": "2.7.0"
+    },
+    "tsx": {
+      "registry": "payment-method-picker",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "payment-method-picker",
+      "identity": "contract"
+    },
+    "related": [
+      "mobile-money-selector",
+      "payment-method-card",
+      "segmented-control"
+    ]
+  },
+  "props": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true,
+      "description": "The question it asks."
+    },
+    {
+      "name": "methods",
+      "type": "{ id: string; label: string; icon?: IconName; image?: string; note?: string; needsPhone?: boolean }[]",
+      "required": true,
+      "description": "The ways to pay, in the order they are shown. `icon` is a glyph of the set, `image` the address of the app's own picture. There is no default list."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "method",
+      "description": "The method's name in the form."
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false,
+      "description": "The id of the method that is chosen already. Without it none is."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the choice, from the server."
+    },
+    {
+      "name": "phone",
+      "type": "{ name?: string; label?: string; hint?: string; value?: string; error?: string }",
+      "required": false,
+      "default": {},
+      "description": "The phone number field, drawn when a method needs one: its name in the form (\"phone\"), its words, what was typed before and what is wrong with it."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "payment-method",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <fieldset> to stand inside the app's own <form>, which brings the button, the address and any token. The form sends `name` (the chosen method's id) and the phone number.",
+    "No method is chosen unless `selected` names it, and the browser asks for one before it sends the form.",
+    "The phone number field is in the markup when a method needs one. The stylesheet shows it while such a method is chosen (`:has()`), with no script; a browser that cannot, or a page without the sheet, shows it always.",
+    "The browser asks for the number only where every method needs it, because a field that is hidden and required stops the form with nothing to see. The server checks the number and gives the page back with `phone.error`.",
+    "An `image` address that is not a web address is not loaded; the icon is drawn, if there is one.",
+    "It asks for no card number, PIN or password.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "Three methods, one of which needs a phone number; none chosen.",
+      "props": {
+        "legend": "How do you want to pay?",
+        "methods": [
+          {
+            "id": "mobile-money",
+            "label": "Mobile money",
+            "icon": "smartphone",
+            "note": "You approve it on your phone",
+            "needsPhone": true
+          },
+          {
+            "id": "bank",
+            "label": "Bank transfer",
+            "icon": "landmark"
+          },
+          {
+            "id": "voucher",
+            "label": "Voucher",
+            "image": "/voucher.png"
+          }
+        ],
+        "phone": {
+          "hint": "The number the request goes to"
+        }
+      }
+    },
+    "phone-only": {
+      "description": "Every method needs the number, so the browser asks for it.",
+      "props": {
+        "legend": "Mobile money",
+        "methods": [
+          {
+            "id": "a",
+            "label": "Operator A",
+            "needsPhone": true
+          },
+          {
+            "id": "b",
+            "label": "Operator B",
+            "needsPhone": true
+          }
+        ],
+        "selected": "b",
+        "name": "operator",
+        "phone": {
+          "name": "msisdn"
+        },
+        "id": "op"
+      }
+    },
+    "errors": {
+      "description": "Given back by the server with what is wrong.",
+      "props": {
+        "legend": "How do you want to pay?",
+        "methods": [
+          {
+            "id": "mobile-money",
+            "label": "Mobile money",
+            "icon": "smartphone",
+            "note": "You approve it on your phone",
+            "needsPhone": true
+          },
+          {
+            "id": "bank",
+            "label": "Bank transfer",
+            "icon": "landmark"
+          },
+          {
+            "id": "voucher",
+            "label": "Voucher",
+            "image": "/voucher.png"
+          }
+        ],
+        "selected": "mobile-money",
+        "error": "That way to pay is not working now. Choose another.",
+        "phone": {
+          "hint": "The number the request goes to",
+          "value": "0771",
+          "error": "Enter the whole number"
+        }
+      }
+    },
+    "no-phone": {
+      "description": "No method needs a phone number, and an address that runs a script is not a picture.",
+      "props": {
+        "legend": "How do you want to pay?",
+        "methods": [
+          {
+            "id": "bank",
+            "label": "Bank transfer",
+            "image": "javascript:alert(1)",
+            "icon": "landmark"
+          }
+        ]
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "legend": "Sarudza nzira yekubhadhara",
+        "methods": [
+          {
+            "id": "mobile-money",
+            "label": "Mari yefoni",
+            "needsPhone": true
+          },
+          {
+            "id": "bank",
+            "label": "Bhanga"
+          }
+        ],
+        "phone": {
+          "label": "Nhamba yefoni"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "group (fieldset, named by its legend)",
+      "radio",
+      "textbox (the phone number)"
+    ],
+    "keyboard": [
+      "Tab reaches the group, then the phone number while it is shown.",
+      "The arrow keys move between methods."
+    ],
+    "focus": ["`--ring` focus ring on the radio button and the field."],
+    "aria": [
+      "Each radio button is named by its label and note; its picture is decorative.",
+      "The hint and the error are the field's description, and a wrong field is aria-invalid.",
+      "The group's error is the group's description."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.3.5",
+      "1.4.1",
+      "2.1.1",
+      "2.5.8",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--space-field-x",
+      "--space-label-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: native radio buttons and a native field in the app's own form."
+  },
+  "responsive": ["One method to a row at every width, 56px tall or more."],
+  "contract": "contract\n  slot is \"payment-method-picker\"\n  uses payment-method\n  uses payment-phone\n  when default shows legend \"How do you want to pay?\"\n  when localised shows label \"Nhamba yefoni\"\n  when errors shows p \"Enter the whole number\"\nend",
+  "checks": [
+    {
+      "say": "A radio button for each method, in one group.",
+      "select": "fieldset label > input[type=\"radio\"][name=\"method\"][required]",
+      "count": 3
+    },
+    {
+      "say": "None is chosen for the person.",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "The method that is named is chosen.",
+      "state": "phone-only",
+      "select": "input[value=\"b\"][name=\"operator\"][checked]",
+      "count": 1
+    },
+    {
+      "say": "Only a method that needs a phone number says so.",
+      "select": "input[data-phone]",
+      "count": 1,
+      "attr": {
+        "value": "mobile-money"
+      }
+    },
+    {
+      "say": "The phone number is a native phone field.",
+      "select": "input[type=\"tel\"][name=\"phone\"][autocomplete=\"tel\"]",
+      "count": 1
+    },
+    {
+      "say": "The field is named by its label.",
+      "select": "label[for=\"payment-method-phone\"]",
+      "count": 1,
+      "text": "Phone number"
+    },
+    {
+      "say": "A field that may be hidden is not required by the browser.",
+      "select": "[data-when=\"chosen\"] input[required]",
+      "absent": true
+    },
+    {
+      "say": "A field every method needs is.",
+      "state": "phone-only",
+      "select": "[data-when=\"always\"] input[required][name=\"msisdn\"]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong with the number is tied to it.",
+      "state": "errors",
+      "select": "input[type=\"tel\"][aria-invalid=\"true\"][value=\"0771\"][aria-describedby=\"payment-method-phone-hint payment-method-phone-error\"]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong with the choice is tied to the group.",
+      "state": "errors",
+      "select": "fieldset[aria-describedby=\"payment-method-error\"] [id=\"payment-method-error\"]",
+      "count": 1
+    },
+    {
+      "say": "No phone field where no method needs one.",
+      "state": "no-phone",
+      "select": "input[type=\"tel\"]",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is not loaded.",
+      "state": "no-phone",
+      "select": "img",
+      "absent": true
+    },
+    {
+      "say": "The app's own picture is decorative: the name stands beside it.",
+      "select": "img[src=\"/voucher.png\"][alt=\"\"]",
+      "count": 1
+    },
+    {
+      "say": "It asks for no password or PIN.",
+      "state": "*",
+      "select": "input[type=\"password\"]",
+      "absent": true
+    }
+  ]
+}

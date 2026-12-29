@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/money",
   "title": "Money",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "node": 2,
   "kind": "primitive",
   "summary": "An amount of money formatted for a locale, from integer minor units and an ISO 4217 code, inside a <data> element whose value is the exact decimal. No default currency and no default locale: the caller passes both.",
@@ -17,7 +17,10 @@
       "registry": "app-money",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-money",
+      "identity": "contract"
+    },
     "related": ["money", "price-display", "currency-input"]
   },
   "props": [
@@ -179,5 +182,8 @@
       "select": "data.tabular-nums",
       "count": 1
     }
+  ],
+  "gaps": [
+    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\"). It shows a currency by symbol or by code, not by `narrowSymbol` or `name`."
   ]
 }

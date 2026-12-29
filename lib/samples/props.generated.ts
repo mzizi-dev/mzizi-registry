@@ -12796,18 +12796,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "order-summary": [
     {
-      "name": "items",
-      "type": "OrderSummaryItem[]",
+      "name": "lines",
+      "type": "OrderLine[]",
       "required": true
     },
     {
-      "name": "total",
+      "name": "totalMinor",
       "type": "number",
       "required": true
     },
     {
       "name": "currency",
       "type": "string",
+      "required": true
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
       "required": false
     }
   ],
@@ -12921,6 +12946,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "payment-method-picker": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "methods",
+      "type": "PaymentMethod[]",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "phone",
+      "type": "PhoneField",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    }
+  ],
   "payment-page": [
     {
       "name": "step",
@@ -12982,6 +13044,120 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "title",
       "type": "string",
+      "required": false
+    }
+  ],
+  "payment-receipt": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "dateText",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "lines",
+      "type": "OrderLine[]",
+      "required": true
+    },
+    {
+      "name": "totalMinor",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "details",
+      "type": "{ label: string; value: string }[]",
+      "required": false
+    },
+    {
+      "name": "linesTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "referenceLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    }
+  ],
+  "payment-status": [
+    {
+      "name": "state",
+      "type": "PaymentState",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
       "required": false
     }
   ],
