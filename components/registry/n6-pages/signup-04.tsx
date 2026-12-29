@@ -46,7 +46,7 @@ function Signup04() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-gold/10">
-            <Lock className="size-6 text-gold" />
+            <Lock className="size-6 text-gold-text" />
           </div>
           <CardTitle className="font-serif text-xl">Invite only</CardTitle>
           <CardDescription>Enter your invitation code to create an account</CardDescription>
@@ -82,7 +82,7 @@ function Signup04() {
           <Button className="w-full">Activate account</Button>
           <p className="text-center text-xs text-muted-foreground">
             Need an invite?{" "}
-            <a href="#" className="text-cobalt hover:underline">
+            <a href="#" className="text-cobalt-text hover:underline">
               Request access
             </a>
           </p>

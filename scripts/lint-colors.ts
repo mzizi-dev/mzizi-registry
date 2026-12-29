@@ -152,12 +152,12 @@ const HEX = /#[0-9a-fA-F]{6}\b/g
  * that used it rendered below APCA Lc 75. Text on the page uses `text-<name>-text`
  * (the per-family `--color-<name>-text`, Lc 75 on `--base` in both themes). Matches
  * `text-[var(--color-<name>)]`, never `text-<name>-text`,
- * `-on-container` or any other suffixed token. The bare `text-<name>` utility is a wider
- * migration and is not flagged here yet.
+ * `-on-container` or any other suffixed token. The bare `text-<name>` utility paints the
+ * same accent, so it is flagged too, with or without an opacity (`text-<name>/80`).
  */
 const FAMILIES = [...minerals, ...heritageColors].map((f) => f.name).join("|")
 const ACCENT_AS_TEXT = new RegExp(
-  `(?<![\\w-])text-\\[var\\(--color-(?:${FAMILIES})(?:,[^)]*)?\\)\\]`,
+  `(?<![\\w-])text-(?:\\[var\\(--color-(?:${FAMILIES})(?:,[^)]*)?\\)\\]|(?:${FAMILIES})(?![\\w-]))`,
   "g"
 )
 
@@ -200,7 +200,7 @@ async function* walk(dir: string): AsyncGenerator<string> {
     if (e.isDirectory()) {
       if (e.name === "node_modules" || e.name === ".next") continue
       yield* walk(full)
-    } else if (/\.(ts|tsx)$/.test(e.name) && !GENERATED.test(e.name)) {
+    } else if (/\.(ts|tsx|astro)$/.test(e.name) && !GENERATED.test(e.name)) {
       yield full
     }
   }
@@ -221,7 +221,7 @@ async function main() {
       text.split("\n").forEach((line, i) => {
         const code = line.replace(/\/\/.*$/, "")
         for (const match of code.matchAll(ACCENT_AS_TEXT)) {
-          const name = /--color-([a-z]+)/.exec(match[0])?.[1]
+          const name = /(?:--color-|^text-)([a-z]+)/.exec(match[0])?.[1]
           violations.push(
             `  ${rel}:${i + 1}  ${match[0]} paints the accent as text — use text-${name}-text (APCA Lc 75 on the page, both themes)`
           )

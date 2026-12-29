@@ -56,7 +56,7 @@ function Signup02() {
                 <div
                   className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
                     i < step
-                      ? "bg-malachite/20 text-malachite"
+                      ? "bg-malachite/20 text-malachite-text"
                       : i === step
                         ? "bg-cobalt text-white"
                         : "bg-muted text-muted-foreground"

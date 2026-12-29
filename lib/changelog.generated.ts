@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.78.0",
+    title: "v4.78.0 — Colours that read as text, everywhere",
+    description:
+      "Releases the changes merged since v4.77.0 as the next minor (nyuchi/.github#80). Fixed: words and small icons painted with a mineral's fill colour now use its text shade, in 52 files; lint:colors rejects the plain class; mzizi-listing-card names only colours that exist; the button on a task card stands on the title's line. The Mzizi Roots crates move to 0.25.0. CHANGELOG.md section [4.78.0] is the narrative.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 78,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.77.0",
     title: "v4.77.0 — A shared message, message box and command list",
     description:

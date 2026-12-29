@@ -2,7 +2,7 @@
  * THE ROLE MANIFEST — what a component may name, and what the Mzizi pack maps it to.
  *
  * Epic #484 ("switchable N1"), slice 1. Components and contracts are moving from
- * palette names (`text-malachite`, `bg-gold-container`, `rounded-full`, `h-14`) to
+ * palette names (`text-malachite-text`, `bg-gold-container`, `rounded-full`, `h-14`) to
  * ROLES (`text-status-success-text`, `bg-status-warning-container`,
  * `rounded-control`, `h-touch`). A role is a name with a job. A brand pack maps
  * each role to a value; this file holds every role and the DEFAULT mapping, which

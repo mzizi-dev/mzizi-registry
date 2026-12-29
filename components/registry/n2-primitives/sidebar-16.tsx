@@ -49,7 +49,7 @@ const navGroups = [
   },
 ]
 
-const quickActions = [{ icon: Plus, label: "New project", color: "text-cobalt" }]
+const quickActions = [{ icon: Plus, label: "New project", color: "text-cobalt-text" }]
 
 function Sidebar16() {
   const [activeWs, setActiveWs] = useState("mukoko")
@@ -94,7 +94,7 @@ function Sidebar16() {
               >
                 <span className={`size-4 shrink-0 rounded ${ws.color}`} />
                 <span className="flex-1 text-foreground">{ws.label}</span>
-                {activeWs === ws.id && <Check className="size-4 text-malachite" />}
+                {activeWs === ws.id && <Check className="size-4 text-malachite-text" />}
               </button>
             ))}
           </div>

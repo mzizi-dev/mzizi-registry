@@ -83,7 +83,7 @@ function Stepper({
                   "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors",
                   "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                   "disabled:cursor-default",
-                  status === "completed" && "bg-malachite/20 text-malachite",
+                  status === "completed" && "bg-malachite/20 text-malachite-text",
                   status === "active" && "bg-cobalt text-white",
                   status === "upcoming" && "bg-muted text-muted-foreground"
                 )}

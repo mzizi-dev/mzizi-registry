@@ -28,7 +28,7 @@ function AiMessageBubble({ message }: { message: AiMessage }) {
       <Avatar size="sm" className="mt-0.5 shrink-0">
         <AvatarFallback
           className={cn(
-            isUser ? "bg-primary text-primary-foreground" : "bg-tanzanite/20 text-tanzanite"
+            isUser ? "bg-primary text-primary-foreground" : "bg-tanzanite/20 text-tanzanite-text"
           )}
         >
           {isUser ? <User className="size-3.5" /> : <Bot className="size-3.5" />}
@@ -53,7 +53,7 @@ function StreamingIndicator() {
   return (
     <div className="flex items-start gap-3">
       <Avatar size="sm" className="mt-0.5 shrink-0">
-        <AvatarFallback className="bg-tanzanite/20 text-tanzanite">
+        <AvatarFallback className="bg-tanzanite/20 text-tanzanite-text">
           <Bot className="size-3.5" />
         </AvatarFallback>
       </Avatar>
@@ -97,7 +97,7 @@ function AiChat({
           {showSuggestions && (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 py-12">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Bot className="size-5 text-tanzanite" />
+                <Bot className="size-5 text-tanzanite-text" />
                 <span className="text-sm font-medium">How can Shamwari help you?</span>
               </div>
               <div className="flex flex-wrap justify-center gap-2">

@@ -21,24 +21,24 @@ const stats = [
     label: "Total Users",
     value: "12,483",
     change: "+14%",
-    color: "text-cobalt",
+    color: "text-cobalt-text",
     bg: "bg-cobalt/10",
   },
   {
     label: "Revenue",
     value: "$48.2K",
     change: "+8.2%",
-    color: "text-tanzanite",
+    color: "text-tanzanite-text",
     bg: "bg-tanzanite/10",
   },
   {
     label: "Active Now",
     value: "1,024",
     change: "+22%",
-    color: "text-malachite",
+    color: "text-malachite-text",
     bg: "bg-malachite/10",
   },
-  { label: "Conversions", value: "3.6%", change: "+1.2%", color: "text-gold", bg: "bg-gold/10" },
+  { label: "Conversions", value: "3.6%", change: "+1.2%", color: "text-gold-text", bg: "bg-gold/10" },
 ]
 
 const navItems = [
@@ -67,7 +67,7 @@ function Dashboard01() {
       {/* Sidebar */}
       <aside className="hidden w-60 flex-col border-r border-border bg-card p-4 md:flex">
         <div className="mb-6 flex items-center gap-2 px-2">
-          <Zap className="size-5 text-cobalt" />
+          <Zap className="size-5 text-cobalt-text" />
           <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
         </div>
         <nav data-slot="dashboard-01" role="main" className="flex flex-1 flex-col gap-2">

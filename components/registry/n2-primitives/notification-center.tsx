@@ -31,7 +31,7 @@ const notifications: Notification[] = [
   {
     id: "1",
     icon: Heart,
-    iconColor: "text-terracotta",
+    iconColor: "text-terracotta-text",
     title: "Farai liked your post",
     description: "Exploring Matobo Hills this weekend",
     time: "10m ago",
@@ -42,7 +42,7 @@ const notifications: Notification[] = [
   {
     id: "2",
     icon: AtSign,
-    iconColor: "text-cobalt",
+    iconColor: "text-cobalt-text",
     title: "Kuda mentioned you",
     description: "in the Harare Developers thread",
     time: "32m ago",
@@ -53,7 +53,7 @@ const notifications: Notification[] = [
   {
     id: "3",
     icon: UserPlus,
-    iconColor: "text-tanzanite",
+    iconColor: "text-tanzanite-text",
     title: "Noma started following you",
     description: "You now have 2,848 followers",
     time: "1h ago",
@@ -64,7 +64,7 @@ const notifications: Notification[] = [
   {
     id: "4",
     icon: MessageCircle,
-    iconColor: "text-malachite",
+    iconColor: "text-malachite-text",
     title: "New comment on your post",
     description: "Tendai replied: Great insights on the maize season!",
     time: "3h ago",
@@ -75,7 +75,7 @@ const notifications: Notification[] = [
   {
     id: "5",
     icon: Heart,
-    iconColor: "text-terracotta",
+    iconColor: "text-terracotta-text",
     title: "Rudo liked your comment",
     description: "on Best maize varieties for this season",
     time: "1d ago",
@@ -86,7 +86,7 @@ const notifications: Notification[] = [
   {
     id: "6",
     icon: AtSign,
-    iconColor: "text-cobalt",
+    iconColor: "text-cobalt-text",
     title: "Tanya mentioned you",
     description: "in the Open Source Africa discussion",
     time: "1d ago",
@@ -97,7 +97,7 @@ const notifications: Notification[] = [
   {
     id: "7",
     icon: UserPlus,
-    iconColor: "text-tanzanite",
+    iconColor: "text-tanzanite-text",
     title: "Chipo started following you",
     description: "You now have 2,847 followers",
     time: "3d ago",
@@ -108,7 +108,7 @@ const notifications: Notification[] = [
   {
     id: "8",
     icon: MessageCircle,
-    iconColor: "text-malachite",
+    iconColor: "text-malachite-text",
     title: "New reply to your thread",
     description: "Shamwari community discussion",
     time: "5d ago",
