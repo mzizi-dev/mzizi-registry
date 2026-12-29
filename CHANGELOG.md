@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — `mzizi-error-page` and `mzizi-connection-notice`: what an app shows when something fails (2026-12-29, #PRNUM)
+### Added — `mzizi-error-page` and `mzizi-connection-notice`: what an app shows when something fails (2026-12-29, #953)
 
 Refs #472. No resilience component had an Astro build, so a site on Astro wrote its own. Both are in Astro and React with one contract each (`app/error-page` and `app/connection-notice` 1.0.0), carry no class, and are drawn by the new `styles/pattern/mzizi-status.css`.
 
