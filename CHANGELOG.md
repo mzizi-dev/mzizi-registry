@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.77.0] - 2026-12-29
+
+Releases the changes merged since 4.76.0 as the next minor (nyuchi/.github#80). A chat is drawn from here, between people and with an assistant alike. The Mzizi Roots crates stay at 0.24.0.
+
+### Added — a message, the box it is written in and the list "/" opens, for Astro and React (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-chat-message`: one message, the reader's own, another person's or an assistant's answer. Who wrote it is always in words. It has room for attachments and actions, and what is not given is not drawn.
+- `mzizi-message-receipt`: how a message is doing, in nine states with the picture and words of each. It hangs off the message's corner, so a change of state moves nothing.
+- `mzizi-message-box`: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written. Enter sends, Shift+Enter starts a new line, and the Enter that picks a word in a keyboard does neither. While an answer is written nothing is sent and the words wait. It is a form, so it sends with no script.
+- `mzizi-pick-list`: what "/" offers in a message box, or an app's commands under a search box. It narrows as a person types, finds without accents, and focus stays in the field. `fillPicks` changes its items from a script.
+- `styles/pattern/mzizi-chat.css` draws them, with no Tailwind.
+
 ## [4.76.0] - 2026-12-29
 
 Releases the changes merged since 4.75.0 as the next minor (nyuchi/.github#80). One shared sidebar serves an app with Tailwind and an app without it. The Mzizi Roots crates stay at 0.24.0.

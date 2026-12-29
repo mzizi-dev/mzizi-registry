@@ -12302,6 +12302,48 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "One message in a chat, between people or with an assistant: who wrote it in words, what it says, when, how it is doing, and room for attachments and actions.",
+      "docs": "Use it for: A chat between people, A question to an assistant and its answer.\nIncludes: One markup for a person's message and an assistant's answer, A receipt that changes without moving anything, What is not given is not drawn, It carries no class: styles/pattern/mzizi-chat.css draws it.\nAccessibility: Who wrote it is in words, also where it is not drawn, A receipt is a picture and words, never colour alone.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-chat-message",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-chat-message.tsx",
+          "target": "components/ui/mzizi-chat-message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Who wrote it is in words, also where it is not drawn",
+          "A receipt is a picture and words, never colour alone"
+        ],
+        "collection": "app",
+        "contract": "app/chat-message",
+        "features": [
+          "One markup for a person's message and an assistant's answer",
+          "A receipt that changes without moving anything",
+          "What is not given is not drawn",
+          "It carries no class: styles/pattern/mzizi-chat.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "A chat between people",
+          "A question to an assistant and its answer"
+        ]
+      },
+      "name": "mzizi-chat-message",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-message-receipt",
+        "https://api.mzizi.dev/v1/ui/site-icon"
+      ],
+      "title": "Mzizi Chat Message",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": [],
       "description": "Global command palette (Cmd+K / Ctrl+K). Search across mini-apps, navigate to pages, run actions. Competitors: Vercel, Linear, Raycast. Overlay with fuzzy search, recent items, and categorized results.",
@@ -14787,6 +14829,43 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "Where a message is written: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written.",
+      "docs": "Use it for: Writing to a person, a group or an assistant.\nIncludes: It is a form: it sends with no script, Enter sends and Shift+Enter starts a new line, The round button becomes stop while an answer is written, It carries no class: styles/pattern/mzizi-chat.css draws it.\nAccessibility: The box is named by a label, Every button is 45px and named, Enter that picks a word in a keyboard does not send.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-message-box",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-message-box.tsx",
+          "target": "components/ui/mzizi-message-box.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The box is named by a label",
+          "Every button is 45px and named",
+          "Enter that picks a word in a keyboard does not send"
+        ],
+        "collection": "app",
+        "contract": "app/message-box",
+        "features": [
+          "It is a form: it sends with no script",
+          "Enter sends and Shift+Enter starts a new line",
+          "The round button becomes stop while an answer is written",
+          "It carries no class: styles/pattern/mzizi-chat.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Writing to a person, a group or an assistant"]
+      },
+      "name": "mzizi-message-box",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "title": "Mzizi Message Box",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Brand-styled chat message bubble for Campfire messaging. Supports sent/received variants, delivery status indicators (sent/delivered/read), emoji reactions, reply threading, and verified sender badge. Maps to campfire.message and campfire.reaction tables. The Mukoko chat identity: pill-shaped bubbles with malachite accent on sent messages.",
@@ -14824,6 +14903,35 @@
       ],
       "title": "Mzizi Message Bubble",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "How a message is doing, with the picture and the words of each: waiting, sending, sent, delivered, read, not sent, kept on this device, being answered, answered.",
+      "docs": "Use it for: Saying how a message is doing, the same way in every app.\nVariants: default.\nIncludes: Nine states, for people and for an assistant.\nAccessibility: Every state has words as well as a picture.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-message-receipt",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-message-receipt.ts",
+          "target": "lib/mzizi-message-receipt.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Every state has words as well as a picture"],
+        "collection": "app",
+        "features": ["Nine states, for people and for an assistant"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Saying how a message is doing, the same way in every app"
+        ],
+        "variants": ["default"]
+      },
+      "name": "mzizi-message-receipt",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
+      "title": "Mzizi Message Receipt",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -15546,6 +15654,76 @@
       ],
       "title": "Mzizi Phrase Card",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "A list to pick from while typing: what \"/\" offers in a message box, or an app's commands under a search box. It narrows as a person types, and focus stays in the field.",
+      "docs": "Use it for: Choosing a skill, a plugin or a person with \"/\" or \"@\" in a message, The commands of an app, in a dialog under a search box.\nIncludes: Opens over its field while a /word is typed, or is always there, Finds without capitals and accents, Up, Down, Enter and Escape, The app gets one event with the item's value, It carries no class: styles/pattern/mzizi-chat.css draws it.\nAccessibility: A listbox with an active option: focus never leaves the field, The active row has a bar as well as a tint, Every row is 45px.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-pick-list",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-pick-list.tsx",
+          "target": "components/ui/mzizi-pick-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A listbox with an active option: focus never leaves the field",
+          "The active row has a bar as well as a tint",
+          "Every row is 45px"
+        ],
+        "collection": "app",
+        "contract": "app/pick-list",
+        "features": [
+          "Opens over its field while a /word is typed, or is always there",
+          "Finds without capitals and accents",
+          "Up, Down, Enter and Escape",
+          "The app gets one event with the item's value",
+          "It carries no class: styles/pattern/mzizi-chat.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Choosing a skill, a plugin or a person with \"/\" or \"@\" in a message",
+          "The commands of an app, in a dialog under a search box"
+        ]
+      },
+      "name": "mzizi-pick-list",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-pick-list-control"
+      ],
+      "title": "Mzizi Pick List",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["app", "pages"],
+      "dependencies": [],
+      "description": "What mzizi-pick-list does, for its Astro and React builds and for an app that fills the list from a script.",
+      "docs": "Use it for: Filling a list from a script, with fillPicks.\nVariants: default.\nIncludes: One behaviour for every build.\nAccessibility: Follows the WAI-ARIA listbox pattern.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-pick-list-control",
+      "files": [
+        {
+          "path": "components/registry/n6-pages/mzizi-pick-list-control.ts",
+          "target": "lib/mzizi-pick-list-control.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Follows the WAI-ARIA listbox pattern"],
+        "collection": "app",
+        "features": ["One behaviour for every build"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": ["Filling a list from a script, with fillPicks"],
+        "variants": ["default"]
+      },
+      "name": "mzizi-pick-list-control",
+      "registryDependencies": [],
+      "title": "Mzizi Pick List Control",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

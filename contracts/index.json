@@ -453,6 +453,33 @@
       "rs": null
     },
     {
+      "name": "app/chat-message",
+      "title": "ChatMessage",
+      "version": "1.0.0",
+      "file": "app/chat-message.contract.json",
+      "astro": "mzizi-chat-message",
+      "tsx": "mzizi-chat-message",
+      "rs": null
+    },
+    {
+      "name": "app/message-box",
+      "title": "MessageBox",
+      "version": "1.0.0",
+      "file": "app/message-box.contract.json",
+      "astro": "mzizi-message-box",
+      "tsx": "mzizi-message-box",
+      "rs": null
+    },
+    {
+      "name": "app/pick-list",
+      "title": "PickList",
+      "version": "1.0.0",
+      "file": "app/pick-list.contract.json",
+      "astro": "mzizi-pick-list",
+      "tsx": "mzizi-pick-list",
+      "rs": null
+    },
+    {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
       "version": "1.1.0",

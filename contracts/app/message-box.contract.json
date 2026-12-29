@@ -1,0 +1,208 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/message-box",
+  "title": "MessageBox",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "Where a message is written: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-message-box",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/MessageBox.astro",
+      "since": "2.4.0"
+    },
+    "tsx": {
+      "registry": "mzizi-message-box",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": []
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the box. Not drawn."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page: the id of the text. The form's is `<id>-form`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "message",
+      "description": "The field in the form."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Drawn while it is empty."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "What it starts with."
+    },
+    {
+      "name": "maxlength",
+      "type": "number",
+      "required": false,
+      "description": "The most it takes."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "An answer is being written: the round button stops it."
+    },
+    {
+      "name": "sendLabel",
+      "type": "string",
+      "required": false,
+      "default": "Send",
+      "description": "Names the button that sends."
+    },
+    {
+      "name": "stopLabel",
+      "type": "string",
+      "required": false,
+      "default": "Stop",
+      "description": "Names the button that stops."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form goes with no script."
+    },
+    {
+      "name": "method",
+      "type": "\"get\" | \"post\"",
+      "required": false,
+      "default": "post",
+      "values": ["get", "post"],
+      "description": "How it goes there. \"get\" puts the message in the address, where histories and logs keep it: leave it for words that are not private."
+    }
+  ],
+  "slots": [
+    {
+      "name": "picks",
+      "description": "A `mzizi-pick-list` that \"/\" opens over the box."
+    },
+    {
+      "name": "notes",
+      "description": "Chips over the text: offline, a picked skill."
+    },
+    {
+      "name": "attachments",
+      "description": "What goes with it. With something here, a message with no words can be sent."
+    },
+    {
+      "name": "tools",
+      "description": "Under the text: add, choose a model."
+    },
+    {
+      "name": "end",
+      "description": "Beside the round button: a microphone."
+    }
+  ],
+  "behaviour": [
+    "Enter sends, Shift+Enter starts a new line, and the Enter that picks a word in a keyboard does neither.",
+    "A message of spaces is not sent.",
+    "Both round buttons are in the page and `data-state` says which is drawn, so a script changes one attribute. Stop carries `data-action=\"stop\"`.",
+    "It carries no class: `styles/pattern/mzizi-chat.css` draws it.",
+    "While it is busy nothing is sent, and the words wait in the box."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Message Shamwari",
+        "id": "q",
+        "placeholder": "Ask a question",
+        "action": "/chat"
+      },
+      "slots": {
+        "tools": "<button type='button' id='plus'>Add</button>",
+        "end": "<button type='button' id='mic'>Speak</button>"
+      }
+    },
+    "busy": {
+      "props": {
+        "label": "Message Shamwari",
+        "id": "q",
+        "busy": true,
+        "stopLabel": "Mira"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["textbox", "button"],
+    "keyboard": [
+      "Enter sends.",
+      "Shift+Enter starts a new line.",
+      "Tab reaches the text, the tools and the round button in order."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The label names the text. Each round button has a name."],
+    "wcag": ["1.3.1", "2.5.8", "3.3.2", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "It sends as a form: only Enter to send is missing."
+  },
+  "responsive": [
+    "It grows to 40% of the screen, then scrolls. The tools wrap on a narrow screen."
+  ],
+  "contract": "contract\n  slot is \"mzizi-message-box\"\n  when default shows label \"Message Shamwari\"\n  uses message-box-text\nend",
+  "checks": [
+    {
+      "say": "The label names the text.",
+      "select": "label[for=\"q\"] ~ textarea[id=\"q\"][name=\"message\"]",
+      "count": 1
+    },
+    {
+      "say": "It is a form that sends.",
+      "select": "form[id=\"q-form\"][action=\"/chat\"][method=\"post\"] button[type=\"submit\"][aria-label=\"Send\"]",
+      "count": 1
+    },
+    {
+      "say": "Its tools are there.",
+      "select": "[data-slot=\"message-box-tools\"] #plus",
+      "count": 1
+    },
+    {
+      "say": "Busy, it can be stopped.",
+      "state": "busy",
+      "select": "[data-state=\"busy\"] button[data-action=\"stop\"][aria-label=\"Mira\"]",
+      "count": 1
+    }
+  ]
+}

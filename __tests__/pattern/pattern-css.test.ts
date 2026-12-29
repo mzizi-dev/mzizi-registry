@@ -257,6 +257,11 @@ describe.each([
     "n7-shell/app-shell.tsx n7-shell/app-side-nav.tsx",
     ["topbar-menu"],
   ],
+  [
+    "mzizi-chat.css",
+    "n6-pages/mzizi-chat-message.tsx n6-pages/mzizi-message-box.tsx n6-pages/mzizi-pick-list.tsx n6-pages/mzizi-pick-list-control.ts",
+    ["message-box-text", "message-box-send", "pick-item"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -539,6 +544,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-workspace",
     "mzizi-page",
     "mzizi-sidebar",
+    "mzizi-chat",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
