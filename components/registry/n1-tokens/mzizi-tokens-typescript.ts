@@ -212,7 +212,7 @@ const paletteColors = {
     description: "Text on tanzanite container (light)",
   },
   tanzaniteOnContainerDark: {
-    value: "#E1BEE7",
+    value: "#E3C2E8",
     description: "Text on tanzanite container (dark)",
   },
   malachiteOnContainer: {
@@ -244,7 +244,7 @@ const paletteColors = {
     description: "Text on sodalite container (light)",
   },
   sodaliteOnContainerDark: {
-    value: "#C5CAE9",
+    value: "#C7CCEA",
     description: "Text on sodalite container (dark)",
   },
   copperOnContainer: {

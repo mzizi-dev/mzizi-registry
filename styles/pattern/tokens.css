@@ -192,7 +192,7 @@
   --status-danger-text: var(--mineral-terracotta-text);
   --status-premium: var(--mineral-tanzanite);
   --status-premium-container: var(--mineral-tanzanite-container);
-  --status-premium-on-container: #2e004d;
+  --status-premium-on-container: var(--mineral-tanzanite-on-container);
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
   --status-neutral-container: #e5e4e1;
@@ -224,7 +224,7 @@
   --assurance-otp-text: var(--mineral-cobalt-text);
   --assurance-documented: #283593;
   --assurance-documented-container: var(--mineral-sodalite-container);
-  --assurance-documented-on-container: #141a5c;
+  --assurance-documented-on-container: var(--mineral-sodalite-on-container);
   --assurance-documented-text: var(--mineral-sodalite-text);
   --assurance-government: var(--mineral-gold);
   --assurance-government-container: var(--mineral-gold-container);
@@ -232,7 +232,7 @@
   --assurance-government-text: var(--mineral-gold-text);
   --assurance-licensed: var(--mineral-tanzanite);
   --assurance-licensed-container: var(--mineral-tanzanite-container);
-  --assurance-licensed-on-container: #2e004d;
+  --assurance-licensed-on-container: var(--mineral-tanzanite-on-container);
   --assurance-licensed-text: var(--mineral-tanzanite-text);
   --attestation-community: var(--mineral-terracotta);
   --attestation-community-container: var(--mineral-terracotta-container);
@@ -467,7 +467,7 @@
   --mineral-cobalt-light: #0047ab;
   --mineral-tanzanite: #b388ff;
   --mineral-tanzanite-container: #1a0033;
-  --mineral-tanzanite-on-container: #e1bee7;
+  --mineral-tanzanite-on-container: #e3c2e8;
   --mineral-tanzanite-aa: #dcc8ff;
   --mineral-tanzanite-text: #dcc8ff;
   --mineral-tanzanite-light: #4b0082;
@@ -491,7 +491,7 @@
   --mineral-terracotta-light: #a0522d;
   --mineral-sodalite: #3d5afe;
   --mineral-sodalite-container: #0d1442;
-  --mineral-sodalite-on-container: #c5cae9;
+  --mineral-sodalite-on-container: #c7ccea;
   --mineral-sodalite-aa: #c6cfff;
   --mineral-sodalite-text: #c6cfff;
   --mineral-sodalite-light: #283593;
@@ -647,7 +647,7 @@
   --status-danger-text: var(--mineral-terracotta-text);
   --status-premium: var(--mineral-tanzanite);
   --status-premium-container: var(--mineral-tanzanite-container);
-  --status-premium-on-container: #e3c2e8;
+  --status-premium-on-container: var(--mineral-tanzanite-on-container);
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
   --status-neutral-container: #2e2c29;
@@ -679,7 +679,7 @@
   --assurance-otp-text: var(--mineral-cobalt-text);
   --assurance-documented: #4e69fe;
   --assurance-documented-container: var(--mineral-sodalite-container);
-  --assurance-documented-on-container: #c7ccea;
+  --assurance-documented-on-container: var(--mineral-sodalite-on-container);
   --assurance-documented-text: var(--mineral-sodalite-text);
   --assurance-government: var(--mineral-gold);
   --assurance-government-container: var(--mineral-gold-container);
@@ -687,7 +687,7 @@
   --assurance-government-text: var(--mineral-gold-text);
   --assurance-licensed: var(--mineral-tanzanite);
   --assurance-licensed-container: var(--mineral-tanzanite-container);
-  --assurance-licensed-on-container: #e3c2e8;
+  --assurance-licensed-on-container: var(--mineral-tanzanite-on-container);
   --assurance-licensed-text: var(--mineral-tanzanite-text);
   --attestation-community: var(--mineral-terracotta);
   --attestation-community-container: var(--mineral-terracotta-container);
@@ -744,7 +744,7 @@
     --mineral-cobalt-light: #0047ab;
     --mineral-tanzanite: #b388ff;
     --mineral-tanzanite-container: #1a0033;
-    --mineral-tanzanite-on-container: #e1bee7;
+    --mineral-tanzanite-on-container: #e3c2e8;
     --mineral-tanzanite-aa: #dcc8ff;
     --mineral-tanzanite-text: #dcc8ff;
     --mineral-tanzanite-light: #4b0082;
@@ -768,7 +768,7 @@
     --mineral-terracotta-light: #a0522d;
     --mineral-sodalite: #3d5afe;
     --mineral-sodalite-container: #0d1442;
-    --mineral-sodalite-on-container: #c5cae9;
+    --mineral-sodalite-on-container: #c7ccea;
     --mineral-sodalite-aa: #c6cfff;
     --mineral-sodalite-text: #c6cfff;
     --mineral-sodalite-light: #283593;
@@ -924,7 +924,7 @@
     --status-danger-text: var(--mineral-terracotta-text);
     --status-premium: var(--mineral-tanzanite);
     --status-premium-container: var(--mineral-tanzanite-container);
-    --status-premium-on-container: #e3c2e8;
+    --status-premium-on-container: var(--mineral-tanzanite-on-container);
     --status-premium-text: var(--mineral-tanzanite-text);
     --status-neutral: var(--neutral);
     --status-neutral-container: #2e2c29;
@@ -956,7 +956,7 @@
     --assurance-otp-text: var(--mineral-cobalt-text);
     --assurance-documented: #4e69fe;
     --assurance-documented-container: var(--mineral-sodalite-container);
-    --assurance-documented-on-container: #c7ccea;
+    --assurance-documented-on-container: var(--mineral-sodalite-on-container);
     --assurance-documented-text: var(--mineral-sodalite-text);
     --assurance-government: var(--mineral-gold);
     --assurance-government-container: var(--mineral-gold-container);
@@ -964,7 +964,7 @@
     --assurance-government-text: var(--mineral-gold-text);
     --assurance-licensed: var(--mineral-tanzanite);
     --assurance-licensed-container: var(--mineral-tanzanite-container);
-    --assurance-licensed-on-container: #e3c2e8;
+    --assurance-licensed-on-container: var(--mineral-tanzanite-on-container);
     --assurance-licensed-text: var(--mineral-tanzanite-text);
     --attestation-community: var(--mineral-terracotta);
     --attestation-community-container: var(--mineral-terracotta-container);
