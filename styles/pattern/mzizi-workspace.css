@@ -11,11 +11,11 @@
  * mzizi-settings-group with `rows`, which draws the line between rows.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
- * token file adds the ones it lacks):
+ * token file adds the ones it lacks; without a popover fill it uses the card's):
  *   --border --border-control --card --destructive --foreground --fs-body
  *   --fs-small --mineral-cobalt-text --mineral-gold-text --mineral-malachite-text
  *   --mineral-tanzanite-text --mineral-terracotta-text --muted
- *   --muted-foreground --primary --radius-unit --ring --scrim
+ *   --muted-foreground --popover --primary --radius-unit --ring --scrim
  *   --space-control-gap --status-success-text --status-warning-text
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -458,7 +458,7 @@ a[data-slot="plugin-text"] {
   overflow-y: auto;
   border: 0;
   border-radius: calc(var(--radius-unit) * 3) calc(var(--radius-unit) * 3) 0 0;
-  background-color: var(--card);
+  background-color: var(--popover, var(--card));
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--foreground);
   &:popover-open { display: flex; }
@@ -494,7 +494,7 @@ a[data-slot="plugin-text"] {
   &[data-tone="danger"] { color: var(--destructive); }
   &:disabled { color: var(--muted-foreground); cursor: default; }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-  @media (hover: hover) { &:not(:disabled):hover { background-color: var(--muted); } }
+  @media (hover: hover) { &:not(:disabled):hover { background-color: color-mix(in oklab, var(--foreground) 10%, transparent); } }
 }
 [data-slot="action-menu-text"] {
   display: flex;

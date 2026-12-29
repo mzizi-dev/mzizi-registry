@@ -4,7 +4,7 @@
  * and page layout uses multiples of 7. `lib/tokens/roles.source.ts` (THE NUMBER RULE) is the record.
  *
  * This holds the token sources: the spacing ladder (canon and the CSS renderer, which must agree), the radii, every
- * size role and its desktop step, and the page-margin scale 17 / 28 / 35 / 42. Stage two (2026-12-22, #838): the type
+ * size role and its desktop step, and the page-margin scale 21 / 28 / 35 / 42 (its phone step was 17 until 2026-12-29). Stage two (2026-12-22, #838): the type
  * scale and its density steps, content widths and chrome lengths (in 7s), shadow offsets and the component tokens.
  * Component class names (Tailwind's 4px steps) are stage three.
  */
@@ -83,7 +83,7 @@ describe("the Bundu Order", () => {
       expect(onOrder(px), `${name} on a desktop is ${px}px`).toBe(true);
   });
 
-  it("has one page-margin scale, 17 / 28 / 35 / 42", () => {
+  it("has one page-margin scale, 21 / 28 / 35 / 42", () => {
     const px = (n: string) => pxOf(ROLES.find((r) => r.name === n)?.default);
     expect(
       [
@@ -92,7 +92,7 @@ describe("the Bundu Order", () => {
         "spacing-page-x-lg",
         "spacing-page-x-xl",
       ].map(px),
-    ).toEqual([17, 28, 35, 42]);
+    ).toEqual([21, 28, 35, 42]);
   });
 
   it("puts every type size and density step on the Order (stage two, 2026-12-22)", () => {

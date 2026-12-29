@@ -534,7 +534,7 @@ export const CONTAINERS = [
 
 /**
  * The container utilities: width, centring, and the responsive side gutters,
- * on the page-margin scale (owner 2026-12-22): `--space-page-x` 17px, `--space-page-x-wide` 28px at `sm`
+ * on the page-margin scale (owner 2026-12-22): `--space-page-x` 21px (17 until 2026-12-29), `--space-page-x-wide` 28px at `sm`
  * (40rem), `--space-page-x-lg` 35px at `lg` (64rem) and `--space-page-x-xl` 42px at `xl` (80rem). Until
  * 2026-12-22 these were 24/32/40 (`@bundu/ui` 0.5.0's `px-6 sm:px-8 lg:px-10`); 32 and 40 are off the Bundu Order.
  */
@@ -664,6 +664,8 @@ export function a11yTier(
 
 const SURFACE_LIGHT = LADDER.find(([n]) => n === "surface")![1];
 const SURFACE_DARK = LADDER.find(([n]) => n === "surface")![2];
+/** A menu's fill in dark (#943), the furthest rung from the page that text stands on: a bar cleared here is cleared on a card and a dialog. */
+const MENU_DARK = LADDER.find(([n]) => n === "raised")![2];
 
 /** APCA Lc 75, the body-text bar (`BODY` in the role manifest). `textRamp()` walks `--text-secondary` to the same bar. */
 const BODY_TEXT = BODY;
@@ -782,6 +784,12 @@ export function onContainerMeasure(m: Mineral) {
  * alone fell under the bar on every card: light `--text-secondary`, which is
  * `--muted-foreground`, measured Lc 72.5 there. Primary is walked on base to
  * Lc 90 and keeps more than Lc 85 on surface, so it is not moved.
+ *
+ * They clear it on a menu's fill too (#943): `--raised` in dark, where the values that stopped at
+ * `--surface` measured Lc 71.3 and 56.8. In light a menu is `--surface`, so nothing moves.
+ *
+ * Secondary also clears it on `--container` in light, the tinted band (`--secondary`) a section and its
+ * lead stand on: 7:1 on the page left it at 6.4:1 there, and mzizi.dev carried an override for it.
  */
 export function textRamp() {
   const surface = (mode: "light" | "dark") =>
@@ -805,11 +813,24 @@ export function textRamp() {
         (b) => Math.abs(apca(c, b)) >= bar && (!ratio || wcag(c, b) >= ratio),
       ),
     );
-  const build = (bg: string, toward: string, surf: string) => {
+  const container = LADDER.find(([n]) => n === "container")![1];
+  const build = (
+    bg: string,
+    toward: string,
+    surf: string,
+    menu: string,
+    band: string[] = [],
+  ) => {
     const t = {
       primary: ramp(bg, toward, 90, [], ratioOf("text-primary")),
-      secondary: ramp(bg, toward, BODY, [surf], ratioOf("text-secondary")),
-      tertiary: ramp(bg, toward, NON_BODY, [surf], ratioOf("text-tertiary")),
+      secondary: ramp(
+        bg,
+        toward,
+        BODY,
+        [surf, menu, ...band],
+        ratioOf("text-secondary"),
+      ),
+      tertiary: ramp(bg, toward, NON_BODY, [surf, menu], ratioOf("text-tertiary")),
     };
     return {
       ...t,
@@ -826,8 +847,10 @@ export function textRamp() {
     };
   };
   return {
-    light: build(BASE_LIGHT, BASE_DARK, surface("light")),
-    dark: build(BASE_DARK, BASE_LIGHT, surface("dark")),
+    light: build(BASE_LIGHT, BASE_DARK, surface("light"), surface("light"), [
+      container,
+    ]),
+    dark: build(BASE_DARK, BASE_LIGHT, surface("dark"), MENU_DARK),
   };
 }
 
@@ -2470,12 +2493,12 @@ function disputed(mode: "light" | "dark", defaultPrimary: string): string {
      Aliasing it picks no brand and keeps the two from drifting apart. */`);
     out.push(`  --brand-accent: var(--primary);`);
   }
-  out.push(`  /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#E7E5E0", "#2A2927")}
+  out.push(`  /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#E7E5E0", "#393734")}
      A translucent hairline versus warm stone. Not per-brand — a skin choice.
      /v1/brand's value ships because this file's other surface values are
      /v1/brand's and mixing the two vocabularies is what produced the drift.
      TO REVERSE: one line in LOCAL OVERRIDES. */`);
-  out.push(`  --border: ${lo(pick("#E7E5E0", "#2A2927"))};`);
+  out.push(`  --border: ${lo(pick("#E7E5E0", "#393734"))};`);
   out.push(
     `  /* --input  registry: rgba(10,10,10,0.06) | /v1/brand: ${pick("#FFFFFF", "#100F0E")} */`,
   );
@@ -2820,7 +2843,7 @@ export function renderGlobalsJson(
         },
         border: {
           registry: "rgba(10,10,10,0.06)",
-          brandApi: "#E7E5E0 / #2A2927",
+          brandApi: "#E7E5E0 / #393734",
           resolution: "/v1/brand value shipped",
         },
         input: {

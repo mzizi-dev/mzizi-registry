@@ -197,7 +197,7 @@ export function DetailLayout({
 
       {/* ═══ NON-HERO HEADER ═════════════════════════════════ */}
       {!hasHero && (
-        <div className="px-4 py-6 sm:px-6">
+        <div className="px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">
           {/* Back navigation */}
           {(backHref || onBack) && (
             <a
@@ -222,7 +222,7 @@ export function DetailLayout({
       )}
 
       {/* ═══ BODY ════════════════════════════════════════════ */}
-      <div className={cn("flex flex-col gap-8 px-4 py-4 sm:px-6", aside && "lg:flex-row")}>
+      <div className={cn("flex flex-col gap-8 px-[min(var(--space-page-x,1.3125rem),21px)] py-4 sm:px-6", aside && "lg:flex-row")}>
         <div className="min-w-0 flex-1">
           {metadata && <div className="flex flex-wrap items-center gap-3">{metadata}</div>}
           {actions && (
@@ -246,7 +246,7 @@ export function DetailLayout({
         <div
           data-slot="detail-cta"
           className={cn(
-            "fixed inset-x-0 bottom-0 z-20 px-5 pt-4 pb-7",
+            "fixed inset-x-0 bottom-0 z-20 pr-[min(var(--space-page-x,1.3125rem),21px)] pl-[calc(min(var(--space-page-x,1.3125rem),21px)+var(--strip-room,0px))] pt-4 sm:px-5 pb-7",
             "bg-gradient-to-t from-background via-background/95 to-transparent"
           )}
         >

@@ -17,7 +17,7 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 ### Surfaces
 
 - The page is `background`, a warm grey (`#f3f2ee` / `#1b1a17`) covered in the **engineering dot grid**: 1px dots in `dot-color` at the 24px `dot-pitch`, fixed to the viewport. The grid only shows between opaque surfaces.
-- Content sits on `card` (white in light; darker than the page in dark). Popovers use `popover`, and modals and sheets use `overlay` over a `scrim`.
+- Content sits on `card` (white in light; darker than the page in dark). A menu uses `popover`, a step above the card it opens over, and modals and sheets use `overlay` over a `scrim`. A quiet button is `secondary` with a `border-control` edge, never the card's own colour.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
 - Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows.** The `elevation-*` tokens are only for things that float above the page: menus, sheets, toasts and dialogs.
@@ -76,7 +76,7 @@ There are three groups of seven, and each colour works in both themes.
 ### Spacing and density
 
 - **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. So do the sizes inside the components.
-- **Page margins:** `space-page-x` (17px) on a phone, `space-page-x-wide` (28px) on a tablet, `space-page-x-lg` (35px) on a desktop and `space-page-x-xl` (42px) on a wide desktop. Leave `space-section` (49px) between sections.
+- **Page margins:** `space-page-x` (21px) on a phone, `space-page-x-wide` (28px) on a tablet, `space-page-x-lg` (35px) on a desktop and `space-page-x-xl` (42px) on a wide desktop. Leave `space-section` (49px) between sections.
 - **Cards** pad with `space-lg` (24px), or `space-base` (17px) when compact. Leave `space-card-gap` (14px) between cards. Dialogs, sheets and panels pad with `space-container` (28px).
 - **Controls:** buttons pad with `space-control-x` (17px). Leave `space-control-between` (9px) between neighbouring controls and `space-label-gap` (7px) from a label to its field.
 - For anything without a layer of its own, use the `space-*` scale, from 2px to 133px.

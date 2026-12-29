@@ -90,7 +90,7 @@ export function MziziFeedPage<T>({
       data-portal="https://mzizi.dev/components/mzizi-feed-page"
       className={cn("min-h-screen bg-background", className)}
     >
-      <div className="mx-auto max-w-2xl px-4 pb-24 sm:px-6">
+      <div className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] pb-24 sm:px-6">
         {/* Page header */}
         <div className="sticky top-14 z-40 bg-background/80 py-4 backdrop-blur-xl">
           <h1 className="text-xl font-bold text-foreground">{title}</h1>

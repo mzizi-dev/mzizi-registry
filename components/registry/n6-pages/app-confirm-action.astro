@@ -101,7 +101,7 @@ const Heading = headingLevel === 3 ? "h3" : "h2";
     aria-labelledby={`${id}-title`}
     aria-describedby={describedBy}
     data-slot="confirm-panel"
-    class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-foreground/30"
+    class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-card-foreground shadow-lg backdrop:bg-scrim"
   >
     <Heading id={`${id}-title`} class="text-body font-semibold text-foreground">{title}</Heading>
     {description && <p id={`${id}-description`} class="mt-1 text-body-sm text-muted-foreground">{description}</p>}

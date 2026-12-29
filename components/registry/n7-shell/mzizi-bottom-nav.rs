@@ -58,15 +58,15 @@ const NAV: &str = "fixed z-50 flex border-border md:hidden";
 const DOCKED: &str = "inset-x-0 bottom-0 h-20 items-center border-t bg-card/90 backdrop-blur-xl \
      px-[var(--space-control-gap-dense,7px)] pb-[env(safe-area-inset-bottom)]";
 
-/// The pill and an item set apart, 8px apart, 18px in from the
-/// screen's sides (8px under 360px) and 1rem off its foot; neither grows with text.
-const FLOATING: &str = "inset-x-[min(1.125rem,18px)] max-[359.98px]:inset-x-[min(0.5rem,8px)] \
+/// The pill and an item set apart, 8px apart, 21px in from the
+/// screen's sides, and from the mineral strip, (8px under 360px) and 1rem off its foot; neither grows with text.
+const FLOATING: &str = "right-[min(var(--space-page-x,1.3125rem),21px)] left-[calc(min(var(--space-page-x,1.3125rem),21px)+var(--strip-room,0px))] max-[359.98px]:right-[min(0.5rem,8px)] max-[359.98px]:left-[calc(min(0.5rem,8px)+var(--strip-room,0px))] \
      bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] mx-auto max-w-md items-stretch gap-[min(0.5rem,8px)] max-[359.98px]:gap-[min(0.375rem,6px)]";
 
 /// The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the
 /// foot of the screen, so no row shows through, beside or between its parts.
 const STRIP: &str = "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] \
-     before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t \
+     before:left-[calc(50%-var(--strip-room,0px)/2)] before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t \
      before:border-border before:bg-background before:content-['']";
 
 /// The pill: up to five places, a 5px inset round the current one; neither grows with text.

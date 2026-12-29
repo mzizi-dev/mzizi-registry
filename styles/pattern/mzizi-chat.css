@@ -12,9 +12,9 @@
  * and is the page's log (role="log").
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
- * token file adds the ones it lacks):
+ * token file adds the ones it lacks; without a popover fill it uses the card's):
  *   --background --border --border-control --card --destructive --foreground
- *   --fs-body --fs-small --muted --muted-foreground --primary
+ *   --fs-body --fs-small --muted --muted-foreground --popover --primary
  *   --primary-foreground --radius-unit --ring --scrim
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -211,7 +211,7 @@
     bottom: calc(100% + 0.4375rem);
     border: 1px solid var(--border);
     border-radius: calc(var(--radius-unit) * 3);
-    background-color: var(--card);
+    background-color: var(--popover, var(--card));
     box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, var(--foreground) 16%, transparent);
   }
   &[hidden],
@@ -234,7 +234,7 @@
   border-radius: calc(var(--radius-unit) * 2);
   cursor: pointer;
   /* A bar as well as a tint, so it does not lean on colour alone. */
-  &[aria-selected="true"] { background-color: var(--muted); box-shadow: inset 3px 0 0 var(--primary); }
+  &[aria-selected="true"] { background-color: color-mix(in oklab, var(--foreground) 10%, transparent); box-shadow: inset 3px 0 0 var(--primary); }
 }
 [data-slot="pick-text"] { flex: 1 1 5rem; display: grid; min-width: 0; overflow-wrap: anywhere; }
 [data-slot="pick-about"],

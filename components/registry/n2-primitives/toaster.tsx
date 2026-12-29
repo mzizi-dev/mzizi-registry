@@ -23,7 +23,7 @@ declare global {
 }
 
 const TOAST =
-  "pointer-events-auto max-w-sm rounded-[14px] border bg-card px-4 py-3 text-body-sm text-foreground shadow-lg "
+  "pointer-events-auto max-w-sm rounded-[14px] border bg-popover px-4 py-3 text-body-sm text-foreground shadow-lg "
 
 /** Show `message` in the page's Toaster. Does nothing when no Toaster is rendered. */
 function toast(message: string, kind?: ToastKind) {

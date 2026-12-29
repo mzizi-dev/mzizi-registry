@@ -37,7 +37,7 @@ workspace = true
 # changelog timeline and the documentation portal write an element tree, which is `mzizi-roots`
 # with none of its component features.
 [dependencies]
-mzizi-roots = { path = "../mzizi-roots", version = "0.27.0", default-features = false }
+mzizi-roots = { path = "../mzizi-roots", version = "0.28.0", default-features = false }
 
 [features]
 default = ["tailwind"]

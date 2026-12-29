@@ -47,6 +47,15 @@ const minerals = [
     flex-direction: column;
     pointer-events: none;
   }
+  /* On a phone the page starts after the strip, so the page's edge stays clear on both sides
+     (mzizi-registry#948). A strip in an open drawer is the drawer's own. A bar fixed to the screen
+     adds --strip-room itself. */
+  @media (width < 48rem) {
+    :global(body:has(.mineral-strip:not([role="dialog"] *, [popover] *))) {
+      --strip-room: 6px;
+      padding-left: var(--strip-room);
+    }
+  }
 
   .mineral-strip span {
     flex: 1 1 0;

@@ -274,7 +274,7 @@ pub fn node(props: &MziziFooterProps) -> Node {
                 .text("Ndiri nekuti tiri."),
         );
     let inner = el("div")
-        .class("mx-auto w-full max-w-7xl px-[17px] py-[42px] sm:px-[24px] md:px-[33px]")
+        .class("mx-auto w-full max-w-7xl px-[min(var(--space-page-x,1.3125rem),21px)] py-[42px] sm:px-[24px] md:px-[33px]")
         .child(apps)
         .child(
             el("div")

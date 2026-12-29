@@ -57,6 +57,13 @@ describe("mzizi-tokens-globals.css text-on-base tier", () => {
     }
   })
 
+  it("carries the pair in the palette, so an API reads it there and not from a script or the stylesheet", () => {
+    for (const [prefix, f] of FAMILIES) {
+      expect(f.textLight.toLowerCase(), f.name).toBe(value(ROOT, `--${prefix}-${f.name}-text`))
+      expect(f.textDark.toLowerCase(), f.name).toBe(value(DARK, `--${prefix}-${f.name}-text`))
+    }
+  })
+
   it("emits a -text value for all 21 families, clearing Lc 75 and WCAG 7:1 on --base and --surface in both themes", () => {
     expect(FAMILIES).toHaveLength(21)
     for (const [prefix, f] of FAMILIES) {

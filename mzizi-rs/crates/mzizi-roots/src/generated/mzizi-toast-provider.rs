@@ -179,7 +179,7 @@ pub fn node(props: &MziziToastProviderProps) -> Node {
                         .attr("role", "alert")
                         .class(format_args!(
                             "pointer-events-auto rounded-[var(--radius-lg,14px)] \
-                            border bg-card p-4 shadow-lg {}",
+                            border bg-popover p-4 shadow-lg {}",
                             type_style_class(toast.kind)
                         ))
                         .child(

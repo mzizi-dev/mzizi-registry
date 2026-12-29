@@ -419,12 +419,12 @@ function AppShell({
           </header>
         )}
 
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
+        <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-[min(var(--space-page-x,1.3125rem),21px)] py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
           <div className="grid min-w-0 gap-5" data-slot="app-page-body">{children}</div>
         </main>
 
         {hasFooter && (
-          <footer className="border-t border-border px-4 py-3 text-caption text-muted-foreground sm:px-6 lg:px-8" data-slot="app-footer">
+          <footer className="border-t border-border px-[min(var(--space-page-x,1.3125rem),21px)] py-3 text-caption text-muted-foreground sm:px-6 lg:px-8" data-slot="app-footer">
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-control-between">
               {footerLinks.length > 0 && (
                 <ul role="list" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-control-between">

@@ -48,7 +48,7 @@ export function MziziCreatePage({
       className={cn("min-h-screen bg-background pb-28", className)}
     >
       {/* Header bar */}
-      <div className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2 border-b border-border bg-card/90 px-4 backdrop-blur-xl">
+      <div className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2 border-b border-border bg-card/90 px-[min(var(--space-page-x,1.3125rem),21px)] backdrop-blur-xl sm:px-4">
         {onCancel && (
           <button
             onClick={onCancel}
@@ -78,7 +78,7 @@ export function MziziCreatePage({
 
       {/* Step indicator */}
       {currentStep != null && totalSteps != null && totalSteps > 1 && (
-        <div className="flex gap-2 px-4 pt-3">
+        <div className="flex gap-2 px-[min(var(--space-page-x,1.3125rem),21px)] pt-3 sm:px-4">
           {Array.from({ length: totalSteps }).map((_, i) => (
             <div
               key={i}
@@ -97,11 +97,11 @@ export function MziziCreatePage({
       {coverSlot}
 
       {/* Form sections */}
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">{children}</div>
+      <div className="mx-auto max-w-2xl space-y-4 px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">{children}</div>
 
       {/* Sticky bottom submit (mobile) */}
       {onSubmit && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 px-4 py-3 pb-[env(safe-area-inset-bottom,12px)] backdrop-blur-xl md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 pr-[min(var(--space-page-x,1.3125rem),21px)] pl-[calc(min(var(--space-page-x,1.3125rem),21px)+var(--strip-room,0px))] py-3 pb-[env(safe-area-inset-bottom,12px)] backdrop-blur-xl md:hidden">
           <button
             onClick={onSubmit}
             disabled={submitting}

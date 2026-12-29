@@ -313,7 +313,7 @@ export function MziziReaderMode({
       )}
 
       {/* Content */}
-      <article className="mx-auto max-w-2xl px-5 pb-20">
+      <article className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] pb-20">
         <h1
           className="font-serif text-3xl leading-tight font-bold"
           style={{ fontSize: fontSize + 12 }}

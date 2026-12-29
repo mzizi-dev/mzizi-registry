@@ -18,7 +18,7 @@ workspace = true
 # `markdown-renderer` shows a link's host the way the WHATWG URL parser serialises it (see the
 # registry source).
 url = "2.5.4"
-mzizi-tokens = { path = "../mzizi-tokens", version = "0.27.0" }
+mzizi-tokens = { path = "../mzizi-tokens", version = "0.28.0" }
 # `device-code` draws its QR code on the device, never through a network service. The encoder only:
 # default features off, so no `image`, `svg` or `pic` renderers come along (the component draws its
 # own SVG), and the crate brings in no dependencies of its own.
