@@ -2,7 +2,7 @@
   "$schema": "../schema/lib-contract.schema.json",
   "name": "lib/circuit-breaker",
   "title": "Circuit breaker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 5,
   "kind": "lib",
   "summary": "Decides whether a call may go to a failing dependency: closed, open, half-open. Sans-IO: the host passes the time in milliseconds.",
@@ -32,6 +32,12 @@
       "type": "u64",
       "min": 1,
       "description": "How long the circuit stays open before one probe."
+    },
+    {
+      "name": "probe_timeout_ms",
+      "type": "u64",
+      "min": 1,
+      "description": "How long the half-open probe may take before the next call becomes the probe instead. Optional: the default is cooldown_ms."
     }
   ],
   "operations": [
@@ -39,6 +45,11 @@
       "signature": "new(config)",
       "returns": "Result<Breaker, ConfigError>",
       "description": "A closed breaker, or the reason the settings are invalid."
+    },
+    {
+      "signature": "with_probe_timeout(probe_timeout_ms)",
+      "returns": "Result<Breaker, ConfigError>",
+      "description": "The same breaker with its own probe timeout."
     },
     {
       "signature": "acquire(now)",
@@ -84,7 +95,7 @@
     },
     {
       "id": "one-probe",
-      "text": "Half-open admits exactly one probe; its success closes the circuit.",
+      "text": "Half-open admits exactly one probe at a time; its success closes the circuit.",
       "test": "half_open_admits_exactly_one_probe"
     },
     {
@@ -96,6 +107,21 @@
       "id": "released-probe",
       "text": "A released probe frees the slot without judging the dependency.",
       "test": "a_released_probe_frees_the_slot_without_judging_the_dependency"
+    },
+    {
+      "id": "lost-probe",
+      "text": "A probe that never reports holds its place for probe_timeout_ms only; then the next call is the probe.",
+      "test": "a_probe_that_never_reports_does_not_wedge_the_circuit"
+    },
+    {
+      "id": "probe-timeout",
+      "text": "The probe timeout can be set, and zero is refused.",
+      "test": "the_probe_timeout_can_be_set_and_zero_is_refused"
+    },
+    {
+      "id": "replaced-probe",
+      "text": "A replaced probe's own success or failure still counts in the same half-open period, but it cannot free its successor's place.",
+      "test": "a_replaced_probe_can_still_answer_but_not_free_the_place"
     },
     {
       "id": "late-outcome",

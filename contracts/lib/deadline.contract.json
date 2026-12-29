@@ -2,7 +2,7 @@
   "$schema": "../schema/lib-contract.schema.json",
   "name": "lib/deadline",
   "title": "Deadline",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 5,
   "kind": "lib",
   "summary": "How much of a time budget is left, so the remaining budget can be passed down instead of a fresh timeout at every layer.",
@@ -37,6 +37,16 @@
       "signature": "expired(now)",
       "returns": "bool",
       "description": "Whether the budget is spent."
+    },
+    {
+      "signature": "child(now, budget_ms)",
+      "returns": "Deadline",
+      "description": "A budget for one part of the work, cut to what this one has left."
+    },
+    {
+      "signature": "min(other)",
+      "returns": "Deadline",
+      "description": "Whichever of the two ends first."
     }
   ],
   "invariants": [
@@ -54,6 +64,16 @@
       "id": "zero-budget",
       "text": "A zero budget is refused.",
       "test": "a_zero_budget_is_refused"
+    },
+    {
+      "id": "child",
+      "text": "A child never outlives its parent.",
+      "test": "a_child_never_outlives_its_parent"
+    },
+    {
+      "id": "min",
+      "text": "min is the budget that ends first.",
+      "test": "min_is_the_budget_that_ends_first"
     }
   ],
   "fixtures": [],

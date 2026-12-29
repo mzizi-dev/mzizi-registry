@@ -45,10 +45,10 @@ impl RateLimiter {
     /// A full bucket at time `now`, or the reason the settings are invalid.
     pub fn new(cfg: Config, now: u64) -> Result<Self, ConfigError> {
         if cfg.limit == 0 {
-            return Err(ConfigError("limit must be at least 1"));
+            return Err(ConfigError::Limit);
         }
         if cfg.window_ms == 0 {
-            return Err(ConfigError("window_ms must be at least 1"));
+            return Err(ConfigError::Window);
         }
         let capacity = f64::from(cfg.limit) + f64::from(cfg.burst);
         Ok(Self {

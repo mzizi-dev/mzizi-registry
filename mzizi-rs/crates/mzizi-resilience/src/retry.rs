@@ -39,13 +39,13 @@ impl Backoff {
         jitter: Jitter,
     ) -> Result<Self, ConfigError> {
         if base_ms == 0 {
-            return Err(ConfigError("base_ms must be at least 1"));
+            return Err(ConfigError::BaseDelay);
         }
         if factor == 0 {
-            return Err(ConfigError("factor must be at least 1"));
+            return Err(ConfigError::Factor);
         }
         if max_ms < base_ms {
-            return Err(ConfigError("max_ms must be at least base_ms"));
+            return Err(ConfigError::MaxDelayBelowBase);
         }
         Ok(Self {
             base_ms,
@@ -86,7 +86,7 @@ impl Backoff {
 /// function at all, so it is refused instead of reported as "retries exhausted".
 pub fn max_attempts(n: u32) -> Result<u32, ConfigError> {
     if n == 0 {
-        Err(ConfigError("max_attempts must be at least 1"))
+        Err(ConfigError::MaxAttempts)
     } else {
         Ok(n)
     }

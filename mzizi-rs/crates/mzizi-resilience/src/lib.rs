@@ -13,38 +13,30 @@
 //! | Module | What it decides |
 //! | --- | --- |
 //! | [`breaker`] | Whether a call may go to a failing dependency (closed, open, half-open). |
+//! | [`breaker_set`] | Which breaker belongs to which dependency, and where a host keeps them. |
 //! | [`retry`] | How long to wait before attempt *n*, with jitter that never exceeds the cap. |
 //! | [`bulkhead`] | How many calls may run at once, how many may wait, and who is turned away. |
 //! | [`rate_limit`] | A token bucket whose sustained rate is exactly `limit` per `window`. |
 //! | [`chain`] | The first fallback stage that works, and whether the answer is degraded. |
-//! | [`deadline`] | How much time is left of a budget. |
+//! | [`last_good`] | Whether an earlier good answer may still be served, and for how long. |
+//! | [`deadline`] | How much time is left of a budget, and what part one call may use. |
 //!
 //! The behaviour is held by the shared vectors in `__tests__/fixtures/resilience/`,
 //! which the TypeScript and Python builds run too (mzizi-registry#472).
 //!
-//! Nothing here records a payload or an error message: outcomes are counts and
-//! indexes, so the core cannot carry personal data into a log.
+//! No outcome here records a payload or an error message: outcomes are counts, indexes
+//! and [`chain::Reason`]s, so the core cannot carry personal data into a log. The one type
+//! that holds a payload is [`last_good::LastGood`], which exists to, and its `Debug` prints
+//! only how many it holds.
 
 pub mod breaker;
+pub mod breaker_set;
 pub mod bulkhead;
 pub mod chain;
 pub mod deadline;
+mod error;
+pub mod last_good;
 pub mod rate_limit;
 pub mod retry;
 
-use core::fmt;
-
-/// A configuration that could not be valid (a zero threshold, a zero window).
-///
-/// Every constructor validates, so a bad number is refused at start-up and never
-/// becomes a division by zero or a breaker that can never open.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct ConfigError(pub &'static str);
-
-impl fmt::Display for ConfigError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "invalid resilience configuration: {}", self.0)
-    }
-}
-
-impl std::error::Error for ConfigError {}
+pub use error::ConfigError;

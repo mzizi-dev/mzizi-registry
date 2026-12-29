@@ -44,6 +44,30 @@ Refs #866.
 
 Refs #706. N4 (safety) has no Rust yet, and its page no longer says that it does. N5 (resilience) said that no Rust ships; the crate `mzizi-resilience` does, and its state is now `shipped`. The TypeScript primitives are not rewritten to it yet.
 
+### Changed — `mzizi-resilience` fills the gaps found in a Cloudflare Worker (2026-12-29, #PRNUM)
+
+Refs #711, #472. The crate is still below 1.0, so this ships in a minor. **Breaking** for code that does one of these:
+
+- **Builds or reads `ConfigError` as text.** It is now an enum with one variant per rule, such as `ConfigError::Window`. `err.0` and `ConfigError("...")` no longer compile. Match on the variant, or use `to_string()`, whose words are the same.
+- **Builds `AllFailed { stages }` or matches it without `..`.** It now also holds why each stage failed. Compare `err.stages` instead.
+- **Relies on a half-open probe holding its place for ever.** After the cooldown, a probe that has not reported gives up its place and the next call becomes the probe. If your calls can take longer than the cooldown, set a longer time with `Breaker::with_probe_timeout`.
+
+A build that denies warnings may also stop on an ignored `Permit` or `Admission`: both are now `#[must_use]`.
+
+Added:
+
+- `chain::Chain`, a fallback chain that takes one result at a time, so a stage can be a fetch you await. `run` works as before, and `run_with` turns each error into a reason.
+- `chain::Reason`: `BreakerOpen`, `Timeout`, `Rejected`, `Failed` or `Empty`. `AllFailed` gives one per stage, for the first eight, and never any error text.
+- `breaker_set::BreakerSet`, one breaker per dependency up to a maximum, with a documented way to keep it in a Worker that leaks nothing. A full set refuses a new key and never forgets an open circuit.
+- `last_good::LastGood`, a bounded store for the last good answer. It cannot store "not found", because then anyone could push out the real answers by asking for made-up URLs.
+- `Deadline::child` and `Deadline::min`, for a smaller budget inside a request's budget.
+- Contracts `lib/breaker-set` and `lib/last-good`. The breaker, fallback chain and deadline contracts are at 1.1.0.
+
+### Fixed — the registry says where the Rust resilience code is (2026-12-29, #PRNUM)
+
+- `mzizi-rs/crate-for-node.json` maps `n5-resilience` to `mzizi-resilience`, not `mzizi-data`. No N5 item has a `.rs` file yet, so no API answer changes.
+- `mzizi-resilience`, `circuit-breaker`, `retry`, `bulkhead`, `rate-limiter` and `fallback-chain` name the crate in their descriptions. `mzizi-resilience` said that no Rust crate existed, and so did the N5 doctrine page.
+
 ### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #939)
 
 - The chat, page, shell and workspace styles say why nine lines go under a spacing or leading floor on purpose, such as an icon-only button or a heading. No value changed, so nothing looks different (#938).

@@ -3031,7 +3031,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Concurrency isolation pattern inspired by Resilience4j Bulkhead. Limits how many concurrent calls can hit a single dependency so one slow service cannot consume all available connections and starve other operations. Named after ship bulkheads that prevent a single hull breach from sinking the whole vessel. Supports both semaphore-style (max concurrent) and queue-style (max waiting) isolation. Integrates with observability for tracking concurrent call counts and rejection rates.",
+      "description": "Concurrency isolation pattern inspired by Resilience4j Bulkhead. Limits how many concurrent calls can hit a single dependency so one slow service cannot consume all available connections and starve other operations. Named after ship bulkheads that prevent a single hull breach from sinking the whole vessel. Supports both semaphore-style (max concurrent) and queue-style (max waiting) isolation. Integrates with observability for tracking concurrent call counts and rejection rates. This item is TypeScript; the Rust build is the module bulkhead of the mzizi-resilience crate on crates.io, held to contracts/lib/bulkhead.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Isolating slow external API calls (Tomorrow.io, Anthropic), Preventing connection exhaustion to payment providers, Limiting concurrent database queries per service, Protecting AI service calls during traffic spikes, Third-party registry lookups with concurrency caps.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/bulkhead",
       "files": [
         {
@@ -6529,7 +6529,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Netflix Hystrix-inspired circuit breaker with CLOSED/OPEN/HALF_OPEN state machine.",
+      "description": "Netflix Hystrix-inspired circuit breaker with CLOSED/OPEN/HALF_OPEN state machine. This item is TypeScript; the Rust build is the module breaker of the mzizi-resilience crate on crates.io, held to contracts/lib/circuit-breaker.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Protecting calls to third-party APIs that may fail, Guarding payment gateway calls during outages, Preventing cascade failures when a service is degraded, AI service call protection during model outages, Fallback coordination during dependency failures.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/circuit-breaker",
       "files": [
         {
@@ -8813,7 +8813,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Sequential fallback strategy — try stages in order, return first success.",
+      "description": "Sequential fallback strategy — try stages in order, return first success. This item is TypeScript; the Rust build is the module chain of the mzizi-resilience crate on crates.io, held to contracts/lib/fallback-chain.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Degraded-mode content delivery (full → cache → placeholder), Multi-source data retrieval with fallbacks, Weather data with primary and backup providers, Payment processing with backup gateway, Translation with fallback language models.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/fallback-chain",
       "files": [
         {
@@ -16722,7 +16722,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "Self-monitoring, self-healing resilience node that wires observability, circuit-breaker, bulkhead, rate-limiter, retry, timeout, fallback-chain, and chaos testing into a single composition for brand components. Implements all 7 Resilience4j patterns (Netflix Hystrix successor): CircuitBreaker, Retry, RateLimiter, Bulkhead, TimeLimiter, FallbackChain, and ChaosInjection. Exports MziziSection (wraps any UI section with error boundary + skeleton + observability + health tracking), useResilientFetch (data fetching with full resilience stack), MziziHealthMonitor (singleton aggregating health across all sections), MziziHealthPanel (admin health visualization), and the withResilience decorator that composes all patterns in the correct order. Every brand component renders inside a MziziSection so the infrastructure permanently monitors itself. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
+      "description": "Self-monitoring, self-healing resilience node that wires observability, circuit-breaker, bulkhead, rate-limiter, retry, timeout, fallback-chain, and chaos testing into a single composition for brand components. Implements all 7 Resilience4j patterns (Netflix Hystrix successor): CircuitBreaker, Retry, RateLimiter, Bulkhead, TimeLimiter, FallbackChain, and ChaosInjection. Exports MziziSection (wraps any UI section with error boundary + skeleton + observability + health tracking), useResilientFetch (data fetching with full resilience stack), MziziHealthMonitor (singleton aggregating health across all sections), MziziHealthPanel (admin health visualization), and the withResilience decorator that composes all patterns in the correct order. Every brand component renders inside a MziziSection so the infrastructure permanently monitors itself. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. This item is the React build. The Rust crate mzizi-resilience, on crates.io, holds the state machines underneath (circuit breaker, retry backoff, bulkhead, rate limiter, fallback chain, deadline) and has no health panel or section wrapper; this React build does not run on it, and there is no WASM build.",
       "docs": "Use it for: Design token infrastructure, All layers consume L1.\nVariants: default.\nIncludes: Y-axis vertical spine, CSS custom properties, Multi-platform generators.\nAccessibility: Defines focus ring tokens, Touch target minimums, Contrast-safe pairings.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-resilience",
       "files": [
         {
@@ -20930,7 +20930,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Token bucket rate limiter inspired by Resilience4j RateLimiter. Controls request frequency to protect API quotas (Tomorrow.io, Anthropic, government registries) and prevent thundering herd problems. Supports configurable limits per time window, burst allowance, and queue-based waiting. Integrates with observability for tracking request rates, rejections, and quota utilization. Critical for the Nyuchi 7-layer architecture where multiple data sources have different rate limits.",
+      "description": "Token bucket rate limiter inspired by Resilience4j RateLimiter. Controls request frequency to protect API quotas (Tomorrow.io, Anthropic, government registries) and prevent thundering herd problems. Supports configurable limits per time window, burst allowance, and queue-based waiting. Integrates with observability for tracking request rates, rejections, and quota utilization. Critical for the Nyuchi 7-layer architecture where multiple data sources have different rate limits. This item is TypeScript; the Rust build is the module rate_limit of the mzizi-resilience crate on crates.io, held to contracts/lib/rate-limiter.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Protecting API quotas (Tomorrow.io, Anthropic, government registries), User-side rate limiting to prevent abuse, Preventing thundering herd on popular endpoints, Burst-allowing limits for legitimate spikes, Quota tracking for multi-tenant services.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/rate-limiter",
       "files": [
         {
@@ -21770,7 +21770,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Retry with exponential backoff, jitter, and configurable retry predicates.",
+      "description": "Retry with exponential backoff, jitter, and configurable retry predicates. This item is TypeScript; the Rust build is the module retry of the mzizi-resilience crate on crates.io, held to contracts/lib/retry.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Transient network failure recovery, Retrying flaky third-party API calls, Database query retry on deadlock, Upload retry with exponential backoff, Idempotent operation retry after timeout.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/retry",
       "files": [
         {

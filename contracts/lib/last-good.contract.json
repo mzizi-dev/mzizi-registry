@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/lib-contract.schema.json",
+  "name": "lib/last-good",
+  "title": "Last good answer",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "lib",
+  "summary": "A bounded store of good answers to serve while a dependency is failing. Absences are never stored, so made-up requests cannot push a real answer out.",
+  "implementations": {
+    "rs": {
+      "crate": "mzizi-resilience",
+      "module": "last_good"
+    },
+    "ts": null,
+    "py": null
+  },
+  "config": [
+    {
+      "name": "max_entries",
+      "type": "usize",
+      "min": 1,
+      "description": "The most answers held at once."
+    },
+    {
+      "name": "fresh_ms",
+      "type": "u64",
+      "min": 0,
+      "description": "How long an answer counts as fresh."
+    },
+    {
+      "name": "keep_ms",
+      "type": "u64",
+      "min": 1,
+      "description": "How long an answer may still be served; at least fresh_ms."
+    }
+  ],
+  "operations": [
+    {
+      "signature": "new(config)",
+      "returns": "Result<LastGood, ConfigError>",
+      "description": "An empty store, or why the settings are invalid."
+    },
+    {
+      "signature": "store(now, key, value)",
+      "returns": "()",
+      "description": "Keep a good answer. When full, expired answers go first, then the oldest."
+    },
+    {
+      "signature": "get(now, key)",
+      "returns": "Option<Hit>",
+      "description": "The answer, its age and whether it is fresh; None from keep_ms on."
+    },
+    {
+      "signature": "remove(key)",
+      "returns": "()",
+      "description": "Forget one answer, for when the dependency says it is gone."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "ages",
+      "text": "An answer is fresh, then stale, then gone.",
+      "test": "an_answer_is_fresh_then_stale_then_gone"
+    },
+    {
+      "id": "renews",
+      "text": "Storing again replaces the answer and starts its age again.",
+      "test": "storing_again_replaces_and_renews"
+    },
+    {
+      "id": "bounded",
+      "text": "The store never holds more than max_entries and drops the oldest answer.",
+      "test": "the_store_is_bounded_and_drops_the_oldest_answer"
+    },
+    {
+      "id": "expired-first",
+      "text": "Expired answers go before live ones.",
+      "test": "expired_answers_go_before_live_ones"
+    },
+    {
+      "id": "no-absences",
+      "text": "Not-found answers cannot push out a real answer.",
+      "test": "made_up_urls_cannot_push_out_a_real_answer"
+    },
+    {
+      "id": "clock-steps-back",
+      "text": "A clock that steps back keeps the answer.",
+      "test": "a_clock_that_steps_back_keeps_the_answer"
+    },
+    {
+      "id": "no-payload-in-debug",
+      "text": "Debug output holds no key and no value.",
+      "test": "debug_prints_no_key_and_no_value"
+    }
+  ],
+  "fixtures": [],
+  "gaps": [
+    "No TypeScript or Python build (mzizi-registry#472): this contract is held by the Rust crate only."
+  ]
+}

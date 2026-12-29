@@ -2,10 +2,10 @@
   "$schema": "../schema/lib-contract.schema.json",
   "name": "lib/fallback-chain",
   "title": "Fallback chain",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 5,
   "kind": "lib",
-  "summary": "Try stages in order and serve the first that works, saying whether the answer is degraded.",
+  "summary": "Take the results of stages in order and serve the first that works, saying whether the answer is degraded, or why every stage failed.",
   "implementations": {
     "rs": {
       "crate": "mzizi-resilience",
@@ -17,9 +17,29 @@
   "config": [],
   "operations": [
     {
+      "signature": "Chain::new()",
+      "returns": "Chain",
+      "description": "A chain at its first stage. It calls no stage itself, so a stage can be awaited."
+    },
+    {
+      "signature": "Chain::settle(result)",
+      "returns": "Option<Served<T>>",
+      "description": "The answer when the current stage worked; None when it failed and the next is up."
+    },
+    {
+      "signature": "Chain::finish()",
+      "returns": "AllFailed",
+      "description": "How many stages were tried and a Reason for each of the first eight."
+    },
+    {
       "signature": "run(stages)",
       "returns": "Result<Served<T>, AllFailed>",
-      "description": "The first working stage, its index and whether it is degraded."
+      "description": "The first working stage, its index and whether it is degraded, for stages that are plain functions."
+    },
+    {
+      "signature": "run_with(stages, reason)",
+      "returns": "Result<Served<T>, AllFailed>",
+      "description": "The same, turning each stage's error into a Reason."
     }
   ],
   "invariants": [
@@ -35,13 +55,28 @@
     },
     {
       "id": "no-error-text",
-      "text": "A total failure carries counts, never error text.",
+      "text": "A total failure carries counts and fixed reasons, never error text.",
       "test": "a_total_failure_carries_no_error_text"
     },
     {
       "id": "no-stages",
       "text": "No stages is a failure of zero stages.",
       "test": "no_stages_is_a_failure_of_zero_stages"
+    },
+    {
+      "id": "reasons",
+      "text": "A total failure says why each stage failed: circuit-open, timeout, rejected, failed or empty.",
+      "test": "a_total_failure_says_why_each_stage_failed"
+    },
+    {
+      "id": "awaited-stage",
+      "text": "A stage can be awaited between two steps of the chain.",
+      "test": "a_stage_can_be_awaited"
+    },
+    {
+      "id": "bounded-reasons",
+      "text": "Every stage is counted; reasons are kept for the first eight.",
+      "test": "a_long_chain_counts_every_stage_and_keeps_the_first_reasons"
     }
   ],
   "fixtures": [],

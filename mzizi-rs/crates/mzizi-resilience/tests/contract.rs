@@ -66,7 +66,7 @@ fn every_lib_contract_is_held_by_real_tests_and_fixtures() {
         }
     }
     assert_eq!(
-        seen, 6,
-        "breaker, retry, bulkhead, rate limiter, chain, deadline"
+        seen, 8,
+        "breaker, breaker set, retry, bulkhead, rate limiter, chain, last good, deadline"
     );
 }
