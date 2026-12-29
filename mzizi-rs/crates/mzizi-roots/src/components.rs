@@ -8,6 +8,9 @@
 #[path = "generated/alert.rs"]
 pub mod alert;
 
+#[path = "generated/app-money.rs"]
+pub mod app_money;
+
 #[path = "generated/badge.rs"]
 pub mod badge;
 
@@ -22,6 +25,21 @@ pub mod docs_shell;
 
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
+
+#[path = "generated/money.rs"]
+pub mod money;
+
+#[path = "generated/order-summary.rs"]
+pub mod order_summary;
+
+#[path = "generated/payment-method-picker.rs"]
+pub mod payment_method_picker;
+
+#[path = "generated/payment-receipt.rs"]
+pub mod payment_receipt;
+
+#[path = "generated/payment-status.rs"]
+pub mod payment_status;
 
 #[path = "generated/progress.rs"]
 pub mod progress;
@@ -41,8 +59,13 @@ pub mod site_icons;
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
+    ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
+    ("order-summary", order_summary::CONTRACT),
+    ("payment-method-picker", payment_method_picker::CONTRACT),
+    ("payment-receipt", payment_receipt::CONTRACT),
+    ("payment-status", payment_status::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
 ];

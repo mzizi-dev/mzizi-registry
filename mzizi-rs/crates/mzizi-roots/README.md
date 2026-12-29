@@ -14,8 +14,9 @@ The core has no dependency and no renderer. It has two parts:
 - **`components`**: the components that render through the core, each unstyled. They carry the hooks
   a stylesheet keys off (`data-slot`, `data-variant`, `data-size`, `data-state`, `data-loading`, ARIA)
   and no class names. A `class` passed in is a pass-through for the adopter's own styling, written
-  last, as given. The ten are alert, badge, card, chart, docs-shell, progress, separator,
-  safe-area-frame, markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
+  last, as given. They are alert, app-money, badge, card, chart, docs-shell, order-summary,
+  payment-method-picker, payment-receipt, payment-status, progress, separator, safe-area-frame,
+  markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
 
@@ -31,6 +32,35 @@ assert_eq!(
     html,
     r#"<span data-slot="badge" data-portal="https://mzizi.dev/components/badge" data-variant="destructive">Revoked</span>"#
 );
+```
+
+The four parts of a pay page are the same components as the Astro and React builds, and
+`styles/pattern/mzizi-payment.css` draws them all. Money is integer minor units and an ISO 4217 code
+(`components::money`), with no default currency or locale, and every word can be passed in:
+
+```rust
+use mzizi_roots::components::money::Currency;
+use mzizi_roots::components::order_summary::{self, LineKind, OrderLine, RenderProps};
+
+let usd = Currency::parse("USD").expect("three capital letters");
+let html = order_summary::render(&RenderProps {
+    title: Some("Your order".to_owned()),
+    ..RenderProps::new(
+        vec![
+            OrderLine { label: "Ticket".to_owned(), amount_minor: 2000, ..OrderLine::default() },
+            OrderLine {
+                label: "Booking fee".to_owned(),
+                amount_minor: 50,
+                kind: LineKind::Fee,
+                ..OrderLine::default()
+            },
+        ],
+        2050,
+        usd,
+        "en-ZW",
+    )
+});
+assert!(html.contains(r#"<data data-slot="money" data-currency="USD" value="20.50">US$20.50</data>"#));
 ```
 
 Each component also exposes `node(&RenderProps) -> Node`, so a parent can compose its tree
@@ -56,6 +86,8 @@ mzizi-roots = { version = "0.25", default-features = false }
 writes no class of its own. `tests/contracts.rs` evaluates the registry contracts for these builds
 with the shared evaluator in `mzizi-rs/contract-eval/`; the class clauses of a contract cannot hold
 for an unstyled build, so they are dropped there and the no-class rule covers them.
+`tests/money.rs` holds the money module to the case list the TypeScript suite runs, and the Astro
+suite compares its payment parts with the goldens here.
 `tests/markdown_parity.rs` holds the Markdown parser to the shared fixture the TypeScript suite runs.
 
 ## Links
