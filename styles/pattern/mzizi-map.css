@@ -1,0 +1,463 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-map.css: the Mzizi look of what lies on a map: the zoom buttons, the
+ * slider that moves it through time, and the sheet that floats over its foot.
+ *
+ * It targets the attributes that map-zoom, mzizi-timeline-scrubber and
+ * mzizi-map-sheet emit, in Rust, Astro and React alike, and reads values only
+ * from tokens.css. Load it once in the app's global stylesheet. Those components
+ * carry no class of their own, so without this sheet they are plain.
+ *
+ * Everything on the map shares one solid surface and one round button: drawn at
+ * 42px on touch and 36px on a desktop, with the whole tap area round it.
+ *
+ * At its foot is a recipe for MapLibre's own buttons, for a map that cannot
+ * mount a component. Load this sheet after MapLibre's.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --elevation-md --foreground --fs-body
+ *   --fs-body-lg --fs-small --muted-foreground --primary --primary-foreground
+ *   --radius-unit --ring --size-control-icon --space-page-x --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── One surface, one round button ────────────────────────────────────────── */
+
+[data-slot="map-zoom"],
+[data-slot="map-sheet"] {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--elevation-md);
+}
+
+[data-slot="map-zoom-button"],
+[data-slot="map-sheet-toggle"],
+[data-slot="timeline-play"],
+[data-slot="timeline-move"] {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-icon);
+  height: var(--size-control-icon);
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+/* The tap area: 45px on touch. Two buttons 3px apart meet, and never overlap. */
+[data-slot="map-zoom-button"]::after,
+[data-slot="map-sheet-toggle"]::after,
+[data-slot="timeline-play"]::after,
+[data-slot="timeline-move"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--target-floor));
+  height: max(100%, var(--target-floor));
+  transform: translate(-50%, -50%);
+}
+[data-slot="map-zoom-button"] > svg,
+[data-slot="map-sheet-toggle"] > svg,
+[data-slot="timeline-play"] > svg,
+[data-slot="timeline-move"] > svg {
+  display: block;
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+[data-slot="map-zoom-button"]:focus-visible,
+[data-slot="map-sheet-toggle"]:focus-visible,
+[data-slot="timeline-play"]:focus-visible,
+[data-slot="timeline-move"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="map-zoom-button"]:disabled,
+[data-slot="timeline-move"]:disabled {
+  color: var(--muted-foreground);
+  cursor: default;
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  [data-slot="map-zoom-button"]:hover:enabled,
+  [data-slot="map-sheet-toggle"]:hover,
+  [data-slot="timeline-move"]:hover:enabled {
+    background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+}
+
+/* ── Zoom: two round buttons in one pill ──────────────────────────────────── */
+
+[data-slot="map-zoom"] {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px; /* mzizi-spacing-exempt: two round buttons in one pill, each its own 45px target */
+  padding: 3px; /* mzizi-spacing-exempt: the pill's rim holds no text */
+  border-radius: 9999px;
+}
+
+/* ── Time: play, one step at a time, and a slider ─────────────────────────── */
+
+[data-slot="timeline-scrubber"] {
+  position: relative;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="timeline-row"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+[data-slot="timeline-play"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-state="playing"] > [data-slot="timeline-row"] > [data-slot="timeline-play"] > [data-icon="play"],
+[data-state="paused"] > [data-slot="timeline-row"] > [data-slot="timeline-play"] > [data-icon="pause"] {
+  display: none;
+}
+[data-slot="timeline-readout"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="timeline-label"] {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="timeline-zone"] {
+  display: inline-block;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+}
+
+/* The slider is the browser's own, so keys, touch and a screen reader all work. Only the
+   line and the thumb are drawn here. */
+[data-slot="timeline-range"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8125rem;
+  margin: 0;
+  appearance: none;
+  background-color: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+[data-slot="timeline-range"]:focus-visible {
+  outline: none;
+}
+[data-slot="timeline-range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--border-control);
+}
+[data-slot="timeline-range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--border-control);
+}
+[data-slot="timeline-range"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-top: -9.5px;
+  appearance: none;
+  border: 3px solid var(--card);
+  border-radius: 9999px;
+  background-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--border-control);
+}
+[data-slot="timeline-range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--card);
+  border-radius: 9999px;
+  background-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--border-control);
+}
+[data-slot="timeline-range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="timeline-range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* One mark for each step, each of no width: from the middle of the thumb at one end to the
+   middle of the thumb at the other, so a mark's word is centred under its place. */
+[data-slot="timeline-steps"] {
+  display: flex;
+  justify-content: space-between;
+  min-height: 1.3125rem;
+  padding-inline: 12px; /* mzizi-spacing-exempt: half the thumb, where the line's ends are */
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+[data-slot="timeline-step"] {
+  display: flex;
+  justify-content: center;
+  width: 0;
+  white-space: nowrap;
+}
+[data-slot="timeline-step"]:first-child {
+  justify-content: flex-start;
+  margin-inline-start: -12px;
+  margin-inline-end: 12px;
+}
+[data-slot="timeline-step"]:last-child {
+  justify-content: flex-end;
+  margin-inline-start: 12px;
+  margin-inline-end: -12px;
+}
+[data-slot="timeline-step"][data-current] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── The sheet that floats over the map's foot ────────────────────────────── */
+
+[data-slot="map-sheet"] {
+  position: absolute;
+  z-index: 10;
+  right: min(var(--space-page-x), 21px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  left: min(var(--space-page-x), 21px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  box-sizing: border-box;
+  max-width: 36.75rem;
+  max-height: calc(100dvh - 6rem);
+  margin-inline: auto;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="map-sheet-head"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+[data-slot="map-sheet-head"] > svg {
+  display: block;
+  flex-shrink: 0;
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+[data-slot="map-sheet-title"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-slot="map-sheet-unit"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+[data-slot="map-sheet-toggle"][aria-expanded="false"] > svg {
+  transform: rotate(180deg);
+}
+[data-slot="map-legend"] {
+  position: relative;
+}
+[data-slot="map-legend-scale"] {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 9999px;
+}
+[data-slot="map-legend-ticks"] {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.3125rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="map-legend-text"],
+[data-slot="map-layers-legend"],
+[data-slot="timeline-said"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: read out, not seen */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-slot="map-sheet-body"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-height: 0;
+  margin: -5px;
+  padding: 5px; /* mzizi-spacing-exempt: room for a focus ring, which the scrolling box would cut */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-slot="map-sheet-body"][hidden] {
+  display: none;
+}
+
+/* What the map shows. The row runs past the sheet's edge and is moved with a finger. */
+[data-slot="map-layers"] {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a group with no edge of its own */
+  border: 0;
+}
+[data-slot="map-layers-row"] {
+  display: flex;
+  gap: 0.5625rem;
+  padding: 0.1875rem 0.875rem 0.1875rem 0.1875rem; /* mzizi-spacing-exempt: room for the focus ring, and for the faded end */
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - 1.3125rem), transparent);
+}
+[data-slot="map-layer"] {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+[data-slot="map-layer"] > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-slot="map-layer"] > svg {
+  display: block;
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+[data-slot="map-layer"]:has(:checked) {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: none;
+}
+[data-slot="map-layer"]:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+/* A credit that a licence asks for stays, open or closed. */
+[data-slot="map-sheet-credit"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+[data-slot="map-sheet-credit"] a {
+  color: inherit;
+}
+
+@media (min-width: 64rem) and (pointer: fine) {
+  [data-slot="timeline-range"] { min-height: 2.0625rem; }
+  [data-slot="map-layer"] { min-height: 2.25rem; }
+}
+/* A phone on its side: the map keeps the right half. */
+@media (max-height: 31.25rem) {
+  [data-slot="map-sheet"] {
+    right: auto;
+    width: 24.5rem;
+    max-width: calc(100% - 2.625rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+}
+/* No script, no map to move: what needs one is not shown, and nothing stays folded away. */
+@media (scripting: none) {
+  [data-slot="map-zoom"],
+  [data-slot="map-sheet-toggle"],
+  [data-slot="timeline-play"],
+  [data-slot="timeline-move"] { display: none; }
+  [data-slot="map-sheet-body"][hidden] { display: flex; }
+}
+@media (forced-colors: active) {
+  [data-slot="map-layer"]:has(:checked) { outline: 2px solid Highlight; }
+}
+
+/* ── MapLibre's own buttons, for a map that cannot mount a component ──────── */
+
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px; /* mzizi-spacing-exempt: round buttons in one pill, each its own 45px target */
+  padding: 3px; /* mzizi-spacing-exempt: the pill's rim holds no text */
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--elevation-md);
+}
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button {
+  position: relative;
+  width: var(--size-control-icon);
+  height: var(--size-control-icon);
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: inherit;
+}
+@media (hover: hover) {
+  .maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button:hover:enabled {
+    background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+}
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--target-floor));
+  height: max(100%, var(--target-floor));
+  transform: translate(-50%, -50%);
+}
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 2px, 2px 14px;
+}
+.maplibregl-ctrl.maplibregl-ctrl-group:not(:empty) .maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 2px;
+}

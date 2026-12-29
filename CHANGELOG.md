@@ -10,16 +10,22 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Security — a breadcrumb's name can no longer close its data block (2026-12-29)
+### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 
-Refs #471.
+Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
 
-- **Fixed, `site-breadcrumb` (Astro):** the trail is also written as search-engine data in a `<script>` element, and a crumb whose name held `</script>` could close that element and put its own markup on the page. `<` is now escaped, as the React build already did. An app that shows names people typed in a breadcrumb should take this version.
-- **Fixed, `discover-meta` (Astro and React):** a string passed as `jsonLd` is escaped the same way as an object. Its contract already said so.
-- **Changed, contract `site/breadcrumb`:** a new state holds markup in a name, and a check that it stays text.
-- **Fixed, the Rust crates' lockfile:** `serde_json` is 1.0.157 (was 1.0.151), clearing RUSTSEC-2026-0649, -0650 and -0659. `hono` 4.13.28 clears a low one in the tooling.
-- **Changed:** the five other places that write HTML directly carry a note saying why each is safe, so a scan stops at new ones only.
-- **Added:** a pull request can no longer add a package with a known high or critical flaw, and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. The Husky hook runs them when `pre-commit` is on the machine. They stop a secret or a new Semgrep finding before it is committed.
+- **`map-zoom`** (`MapZoomControls`): two round buttons in one upright pill, 42px on touch in a 45px tap area. Each turns off at the end of its range.
+- **`mzizi-timeline-scrubber`** (`TimelineScrubber`): play and pause, one step earlier or later, and the browser's own slider. The app gives each step its words, in the time of the place the map shows, so it never shows the viewer's clock. The time is read out while it is paused, and not while it plays.
+- **`mzizi-map-sheet`** (`MapSheet`): what the map shows, its unit and its scale, the layers to choose from, the app's own rows and the map's credit. The scale and the credit stay in view when it is closed. It goes in `map-page`'s `bottomSheet`.
+- **`map-parts`**: the types they share, and `setupTimelines` and `setupMapSheets`, the script of the Astro and Rust builds.
+- **A recipe for MapLibre** in the same sheet draws `NavigationControl` and its other buttons the same way, for a map that can't mount a component.
+- **`map-view`** draws `map-zoom` in place of two square 32px buttons that did nothing, and takes `onZoomIn`, `onZoomOut`, `canZoomIn`, `canZoomOut` and `zoomLabels`. An app that uses it loads `mzizi-map.css`.
+
+### Fixed — a round icon button is round on touch again (2026-12-29, #951)
+
+Closes #947. `styles/pattern/floor.css` gave every button a drawn minimum of `--target-floor`, 45px on touch, so a 42px icon button was drawn 42 by 45: an oval. The drawn minimum is now the smallest standard control, 42px on touch and 28px on a desktop, and the tap area keeps its 45px round it. An app that copies `floor.css` gets this when it refreshes its copy.
+
+`mzizi-css --check` also prints what a stale file should hold.
 
 ### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
 
@@ -42,6 +48,17 @@ Refs mzizi-dev/mzizi-api#80.
 ### Fixed — the README and AGENTS say what is on disk (2026-12-29, #949)
 
 Closes #583. They say why `registry.json` lists one file for each item while the Astro, Rust and Mzizi builds sit beside it, which `.rs` files have no React build, and how the `.mz` files here arrive and are checked. The README links the latest release where it named an old version.
+
+### Security — a breadcrumb's name can no longer close its data block (2026-12-29)
+
+Refs #471.
+
+- **Fixed, `site-breadcrumb` (Astro):** the trail is also written as search-engine data in a `<script>` element, and a crumb whose name held `</script>` could close that element and put its own markup on the page. `<` is now escaped, as the React build already did. An app that shows names people typed in a breadcrumb should take this version.
+- **Fixed, `discover-meta` (Astro and React):** a string passed as `jsonLd` is escaped the same way as an object. Its contract already said so.
+- **Changed, contract `site/breadcrumb`:** a new state holds markup in a name, and a check that it stays text.
+- **Fixed, the Rust crates' lockfile:** `serde_json` is 1.0.157 (was 1.0.151), clearing RUSTSEC-2026-0649, -0650 and -0659. `hono` 4.13.28 clears a low one in the tooling.
+- **Changed:** the five other places that write HTML directly carry a note saying why each is safe, so a scan stops at new ones only.
+- **Added:** a pull request can no longer add a package with a known high or critical flaw, and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. The Husky hook runs them when `pre-commit` is on the machine. They stop a secret or a new Semgrep finding before it is committed.
 
 ## [4.85.0] - 2026-12-29
 

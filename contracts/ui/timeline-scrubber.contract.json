@@ -1,0 +1,328 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/timeline-scrubber",
+  "title": "TimelineScrubber",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Moves a map through time: play and pause, one step earlier or later, and the browser's own slider.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-timeline-scrubber",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ui/TimelineScrubber.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "mzizi-timeline-scrubber",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "mzizi-timeline-scrubber",
+      "identity": "contract"
+    },
+    "related": []
+  },
+  "props": [
+    {
+      "name": "steps",
+      "type": "TimelineStep[]",
+      "required": true,
+      "description": "The steps, first to last: `label`, `valueText`, and for a few `tick` and `current`. The words are already in the time of the place the map shows."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "The number of the step shown, from 0. One past the end shows the last."
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Whether it is playing."
+    },
+    {
+      "name": "zoneLabel",
+      "type": "string",
+      "required": false,
+      "description": "Whose time it is: \"Harare time\"."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<TimelineLabels>",
+      "required": false,
+      "description": "The words a screen reader says, for another language: `group`, `slider`, `play`, `pause`, `earlier`, `later`, `playing`, `paused`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "The slider's name in a form. It posts the step's number."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It does no arithmetic on time and never reads the viewer's clock: the app gives the words.",
+    "Moving the slider, or going one step, stops it playing.",
+    "While it plays, the app moves it, because the app knows when the next picture is there: with `value` in React, and with `showStep` from `map-parts` on a page that Astro or Rust drew.",
+    "The Astro build tells the app what was asked with two events that bubble from it: `timeline-change` (`detail.value`) and `timeline-play` (`detail.playing`). The Rust build does the same once the page runs `setupTimelines` from `map-parts`.",
+    "Playing is the person's own choice, so it is not stopped for a reader who asked for less motion. The thumb jumps from step to step and never glides.",
+    "It carries no class: `styles/pattern/mzizi-map.css` draws it. The round buttons are 42px on touch inside a 45px tap area, the slider is 45px high and its thumb 24px."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "steps": [
+          {
+            "label": "Tue 10:00",
+            "valueText": "Tuesday 10:00 Harare time, now",
+            "tick": "Now",
+            "current": true
+          },
+          {
+            "label": "Tue 13:00",
+            "valueText": "Tuesday 13:00 Harare time, in 3 hours"
+          },
+          {
+            "label": "Tue 22:00",
+            "valueText": "Tuesday 22:00 Harare time, in 12 hours"
+          },
+          {
+            "label": "Wed 01:00",
+            "valueText": "Wednesday 01:00 Harare time, in 15 hours",
+            "tick": "Wed"
+          },
+          {
+            "label": "Wed 04:00",
+            "valueText": "Wednesday 04:00 Harare time, in 18 hours"
+          }
+        ],
+        "zoneLabel": "Harare time"
+      }
+    },
+    "playing": {
+      "props": {
+        "steps": [
+          {
+            "label": "Tue 10:00",
+            "valueText": "Tuesday 10:00 Harare time, now",
+            "tick": "Now",
+            "current": true
+          },
+          {
+            "label": "Tue 13:00",
+            "valueText": "Tuesday 13:00 Harare time, in 3 hours"
+          },
+          {
+            "label": "Tue 22:00",
+            "valueText": "Tuesday 22:00 Harare time, in 12 hours"
+          },
+          {
+            "label": "Wed 01:00",
+            "valueText": "Wednesday 01:00 Harare time, in 15 hours",
+            "tick": "Wed"
+          },
+          {
+            "label": "Wed 04:00",
+            "valueText": "Wednesday 04:00 Harare time, in 18 hours"
+          }
+        ],
+        "value": 1,
+        "playing": true,
+        "zoneLabel": "Harare time"
+      }
+    },
+    "last": {
+      "description": "At the last step, posting with a form.",
+      "props": {
+        "steps": [
+          {
+            "label": "Tue 10:00",
+            "valueText": "Tuesday 10:00 Harare time, now",
+            "tick": "Now",
+            "current": true
+          },
+          {
+            "label": "Tue 13:00",
+            "valueText": "Tuesday 13:00 Harare time, in 3 hours"
+          },
+          {
+            "label": "Tue 22:00",
+            "valueText": "Tuesday 22:00 Harare time, in 12 hours"
+          },
+          {
+            "label": "Wed 01:00",
+            "valueText": "Wednesday 01:00 Harare time, in 15 hours",
+            "tick": "Wed"
+          },
+          {
+            "label": "Wed 04:00",
+            "valueText": "Wednesday 04:00 Harare time, in 18 hours"
+          }
+        ],
+        "value": 9,
+        "name": "step"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in.",
+      "props": {
+        "steps": [
+          {
+            "label": "Chipiri 10:00",
+            "valueText": "Chipiri 10:00 nguva yeHarare",
+            "tick": "Iye zvino",
+            "current": true
+          },
+          {
+            "label": "Chipiri 13:00",
+            "valueText": "Chipiri 13:00 nguva yeHarare"
+          }
+        ],
+        "labels": {
+          "group": "Nguva pamepu",
+          "slider": "Nguva",
+          "play": "Tamba",
+          "pause": "Mira",
+          "earlier": "Kumashure",
+          "later": "Mberi",
+          "playing": "Yatanga",
+          "paused": "Yamira"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "button", "slider", "status"],
+    "keyboard": [
+      "Tab reaches play, earlier, later and the slider.",
+      "The arrow keys, Home and End move the slider."
+    ],
+    "focus": ["`--ring` focus ring, on the slider's thumb."],
+    "aria": [
+      "The slider says the whole time, with the day and the place, through `aria-valuetext`.",
+      "The time shown is read out as it changes, and not while it plays (`aria-live` is `off`).",
+      "The play button's name says what a press does. It carries no `aria-pressed`.",
+      "Starting and stopping are read out by a status line of its own."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.2.2",
+      "2.4.7",
+      "2.5.7",
+      "2.5.8",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--ring",
+      "--size-control-icon",
+      "--target-floor"
+    ],
+    "brandOverlay": "The play button, the thumb and the word for now take `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "A map needs a script. The slider still moves, and posts its step with a form; the buttons are not shown.",
+    "with": "The buttons work, and the app hears every move."
+  },
+  "responsive": ["As wide as the box it is in, from 280px."],
+  "contract": "contract\n  slot is \"timeline-scrubber\"\n  role is \"group\"\n  label is \"Time on the map\"\n  uses timeline-play\n  uses timeline-range\n  uses timeline-steps\n  when default shows span \"Tue 10:00\"\n  when playing shows span \"Tue 13:00\"\n  when localised label is \"Nguva pamepu\"\nend",
+  "checks": [
+    {
+      "say": "The slider is the browser's own, and says the time in words.",
+      "select": "input[type=\"range\"][aria-label=\"Time\"][aria-valuetext=\"Tuesday 10:00 Harare time, now\"][min=\"0\"][max=\"4\"][value=\"0\"]",
+      "count": 1
+    },
+    {
+      "say": "At the first step there is no earlier.",
+      "select": "button[data-move=\"earlier\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "At the first step there is a later.",
+      "select": "button[data-move=\"later\"][disabled]",
+      "count": 0
+    },
+    {
+      "say": "Paused, the button plays, and the time is read out.",
+      "select": "[data-state=\"paused\"] button[aria-label=\"Play\"]",
+      "count": 1
+    },
+    {
+      "say": "The time is read out while it is paused.",
+      "select": "[data-slot=\"timeline-readout\"][aria-live=\"polite\"]",
+      "count": 1
+    },
+    {
+      "say": "Playing, the button pauses.",
+      "state": "playing",
+      "select": "[data-state=\"playing\"] button[aria-label=\"Pause\"]",
+      "count": 1
+    },
+    {
+      "say": "The time is not read out while it plays.",
+      "state": "playing",
+      "select": "[data-slot=\"timeline-readout\"][aria-live=\"off\"]",
+      "count": 1
+    },
+    {
+      "say": "The button's name says what it does, so it carries no pressed state.",
+      "state": "*",
+      "select": "[aria-pressed]",
+      "count": 0
+    },
+    {
+      "say": "In the middle both ways are open.",
+      "state": "playing",
+      "select": "button[disabled]",
+      "count": 0
+    },
+    {
+      "say": "There is one mark for each step, and a screen reader skips them.",
+      "select": "[data-slot=\"timeline-steps\"][aria-hidden=\"true\"] > [data-slot=\"timeline-step\"]",
+      "count": 5
+    },
+    {
+      "say": "The step that is now is marked.",
+      "select": "[data-slot=\"timeline-step\"][data-current]",
+      "count": 1
+    },
+    {
+      "say": "A number past the end is the last step.",
+      "state": "last",
+      "select": "input[type=\"range\"][name=\"step\"][value=\"4\"]",
+      "count": 1
+    },
+    {
+      "say": "At the last step there is no later.",
+      "state": "last",
+      "select": "button[data-move=\"later\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "The place for what starts and stops is there from the start, and empty.",
+      "state": "*",
+      "select": "[role=\"status\"][data-slot=\"timeline-said\"]",
+      "count": 1,
+      "text": ""
+    }
+  ]
+}
