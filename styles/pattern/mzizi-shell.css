@@ -14,7 +14,7 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
  *   --background --border --card --foreground --muted --muted-foreground
  *   --popover --popover-foreground --primary --primary-foreground --ring
- *   --space-page-x --space-pill-x-dense
+ *   --space-page-x --space-pill-x-dense --strip-room
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
