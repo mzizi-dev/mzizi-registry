@@ -6,7 +6,16 @@
 import type { IconName } from "./site-icons";
 
 export type PluginState =
-  "available" | "connecting" | "connected" | "reconnect" | "failed" | "off";
+  // It can be connected, and is not.
+  | "available"
+  | "connecting"
+  | "connected"
+  // It was connected, and the person has to sign in again.
+  | "reconnect"
+  // It is connected and does not answer.
+  | "failed"
+  // The person turned it off and it stays connected.
+  | "off";
 
 export const PLUGIN_STATES: Record<
   PluginState,
