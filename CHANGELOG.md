@@ -14,14 +14,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Releases the changes merged since 4.82.0 as the next minor (nyuchi/.github#80). The React shell takes an app's own link component, and five older faults are fixed. The Mzizi Roots crates move to 0.27.0.
 
-### Added — the React shell takes the app's own link component, and the sidebar shows a locked place (2026-12-29, #PRNUM)
+### Added — the React shell takes the app's own link component, and the sidebar shows a locked place (2026-12-29, #941)
 
 Refs #903.
 
 - `mzizi-header`, `mzizi-sidebar` and `mzizi-bottom-nav` take `linkAs`, as `mzizi-footer` does: pass Next.js's `Link`, so that a page change needs no full load. Without it they draw a plain `<a>`, with the same markup as before. A header section marked `external` stays a plain link.
 - `mzizi-sidebar`: an item takes `locked`, the reason in a few words, as in `app-side-nav`. The row shows its name, the reason and a padlock. It is no link and carries no address, Tab reaches it, and a screen reader reads the reason. The app's server still has to refuse the page.
 
-### Added — `mzizi-discovery`: article dates, theme colour, icons, manifest and blog posts (2026-12-29, #PRNUM)
+### Added — `mzizi-discovery`: article dates, theme colour, icons, manifest and blog posts (2026-12-29, #941)
 
 Refs #707.
 
@@ -29,14 +29,14 @@ Refs #707.
 - `blog_posting(...)` builds a `BlogPosting` for JSON-LD.
 - `SeoConfig` and `Metadata` have public fields, so a struct literal that lists every field and does not end in `..Default::default()` needs it now.
 
-### Fixed — a chat no longer says a message was read when nobody said so (2026-12-29, #PRNUM)
+### Fixed — a chat no longer says a message was read when nobody said so (2026-12-29, #941)
 
 Refs #910.
 
 - `mzizi-message-bubble`: with no `deliveryStatus` it shows no delivery mark. It used to show "read". An app that relied on that must now pass `deliveryStatus="read"`.
 - `mzizi-conversation-row`: the unread count shows when there is no message preview too.
 
-### Fixed — `mzizi-settings-page` follows the section it is given, and can leave the main landmark to the shell (2026-12-29, #PRNUM)
+### Fixed — `mzizi-settings-page` follows the section it is given, and can leave the main landmark to the shell (2026-12-29, #941)
 
 Refs #866.
 
@@ -44,11 +44,11 @@ Refs #866.
 - Inside a shell that draws the page's `<main>`, pass `landmark={false}`, so that the page has one main landmark. The default is as before. The landmark is now named by `title`.
 - A section button is at least 45px tall on touch (`min-h-touch-min`), in place of 48px. The notes no longer say that it is an accordion on a phone, which it never was.
 
-### Fixed — the N4 and N5 pages say what ships in Rust (2026-12-29, #PRNUM)
+### Fixed — the N4 and N5 pages say what ships in Rust (2026-12-29, #941)
 
 Refs #706. N4 (safety) has no Rust yet, and its page no longer says that it does. N5 (resilience) said that no Rust ships; the crate `mzizi-resilience` does, and its state is now `shipped`. The TypeScript primitives are not rewritten to it yet.
 
-### Changed — `mzizi-resilience` fills the gaps found in a Cloudflare Worker (2026-12-29, #PRNUM)
+### Changed — `mzizi-resilience` fills the gaps found in a Cloudflare Worker (2026-12-29, #941)
 
 Refs #711, #472. The crate is still below 1.0, so this ships in a minor. **Breaking** for code that does one of these:
 
@@ -67,7 +67,7 @@ Added:
 - `Deadline::child` and `Deadline::min`, for a smaller budget inside a request's budget.
 - Contracts `lib/breaker-set` and `lib/last-good`. The breaker, fallback chain and deadline contracts are at 1.1.0.
 
-### Fixed — the registry says where the Rust resilience code is (2026-12-29, #PRNUM)
+### Fixed — the registry says where the Rust resilience code is (2026-12-29, #941)
 
 - `mzizi-rs/crate-for-node.json` maps `n5-resilience` to `mzizi-resilience`, not `mzizi-data`. No N5 item has a `.rs` file yet, so no API answer changes.
 - `mzizi-resilience`, `circuit-breaker`, `retry`, `bulkhead`, `rate-limiter` and `fallback-chain` name the crate in their descriptions. `mzizi-resilience` said that no Rust crate existed, and so did the N5 doctrine page.
