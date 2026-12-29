@@ -1,0 +1,9 @@
+# Security checks at commit time, shared across mzizi-dev: no secret, and no
+# new Semgrep finding, in what you are about to commit. .husky/pre-commit runs
+# them when pre-commit is on the machine. CI runs the same scans on every pull request.
+repos:
+  - repo: https://github.com/mzizi-dev/.github
+    rev: v0.31.0
+    hooks:
+      - id: secrets
+      - id: semgrep

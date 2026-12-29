@@ -809,6 +809,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n6-pages/mzizi-action-menu.tsx",
   "n6-pages/mzizi-auth-layout.tsx",
   "n6-pages/mzizi-chat-message.astro",
+  "n6-pages/mzizi-chat-message.rs",
   "n6-pages/mzizi-chat-message.tsx",
   "n6-pages/mzizi-copy-button.astro",
   "n6-pages/mzizi-copy-button.tsx",

@@ -128,7 +128,7 @@ export function MziziThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+      <style dangerouslySetInnerHTML={{ __html: cssVars /* nosemgrep (built from the token files, never from input) */ }} />
       {children}
     </ThemeContext.Provider>
   )

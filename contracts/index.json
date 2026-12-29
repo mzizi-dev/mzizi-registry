@@ -459,7 +459,7 @@
       "file": "app/chat-message.contract.json",
       "astro": "mzizi-chat-message",
       "tsx": "mzizi-chat-message",
-      "rs": null
+      "rs": "mzizi-chat-message"
     },
     {
       "name": "app/message-box",

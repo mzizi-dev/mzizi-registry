@@ -5,9 +5,9 @@
  * title, description, robots and canonical URL; Open Graph and the X card
  * (a large image when there is one); and JSON-LD.
  *
- * Put it in <head>. `jsonLd` is an object (serialised here, with `<`
- * escaped so it can never close the element) or a string of JSON a
- * server-filled shell supplies (e.g. `{{{json_ld}}}`), written verbatim.
+ * Put it in <head>. `jsonLd` is an object, or a string of JSON such as a
+ * server-filled shell supplies (e.g. `{{{json_ld}}}`). `<` is escaped in both,
+ * so neither can close the element.
  * JSON-LD is data, not script: a CSP of `script-src 'none'` does not block
  * it.
  *
@@ -53,9 +53,7 @@ const robotsValue = robots ?? (noindex ? "noindex, follow" : "index, follow");
 const ld =
   jsonLd === undefined
     ? undefined
-    : typeof jsonLd === "string"
-      ? jsonLd
-      : JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+    : (typeof jsonLd === "string" ? jsonLd : JSON.stringify(jsonLd)).replace(/</g, "\\u003c");
 ---
 
 <title data-slot="discover-meta">{title}</title>

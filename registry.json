@@ -12462,7 +12462,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "tsx", "rs"],
         "useCases": [
           "A chat between people",
           "A question to an assistant and its answer"

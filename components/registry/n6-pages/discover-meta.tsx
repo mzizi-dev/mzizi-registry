@@ -6,9 +6,8 @@
  * The React build of contract `discover/discover-meta`, beside
  * `discover-meta.astro`. It renders the same elements as a fragment: React 19
  * hoists <title>, <meta> and <link> into <head>; a static render emits them
- * in place. `jsonLd` is an object (serialised, with `<` escaped so it can
- * never close the element) or a string of JSON, written verbatim. JSON-LD is
- * data, not script.
+ * in place. `jsonLd` is an object or a string of JSON; `<` is escaped in both,
+ * so neither can close the element. JSON-LD is data, not script.
  */
 export interface DiscoverMetaProps {
   /** The whole <title>. */
@@ -45,9 +44,7 @@ export function DiscoverMeta({
   const ld =
     jsonLd === undefined
       ? undefined
-      : typeof jsonLd === "string"
-        ? jsonLd
-        : JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+      : (typeof jsonLd === "string" ? jsonLd : JSON.stringify(jsonLd)).replace(/</g, "\\u003c")
   return (
     <>
       <title data-slot="discover-meta">{title}</title>
@@ -68,7 +65,7 @@ export function DiscoverMeta({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       {image && <meta name="twitter:image" content={image} />}
-      {ld !== undefined && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
+      {ld !== undefined && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld /* nosemgrep (`<` is escaped above) */ }} />}
     </>
   )
 }
