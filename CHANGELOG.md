@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.78.0] - 2026-12-29
+
+Releases the changes merged since 4.77.0 as the next minor (nyuchi/.github#80). Words and small icons in a colour are readable in light and dark everywhere. The Mzizi Roots crates move to 0.25.0.
+
 ### Fixed — colours used for words and small icons are the readable ones (2026-12-29, [#315](https://github.com/mzizi-dev/mzizi-registry/issues/315), [#312](https://github.com/mzizi-dev/mzizi-registry/issues/312))
 
 - 120 places in 52 files still painted a mineral's fill colour as text with the plain `text-<mineral>` class. They now use `text-<mineral>-text`, which reads at APCA Lc 75 on the page in light and dark. Among them: `status-badge`, `notification-center`, `search-results`, `mzizi-command-palette`, `mzizi-profile-page`, `ai-chat` and the `sidebar-*` blocks, in React, Astro and Rust.
