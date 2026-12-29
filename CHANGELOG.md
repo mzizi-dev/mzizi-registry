@@ -10,11 +10,11 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — `mzizi-dashboard-layout` passes on the app's own link component (2026-12-29, #PRNUM)
+### Added — `mzizi-dashboard-layout` passes on the app's own link component (2026-12-29, #942)
 
 Refs #903. It takes `linkAs` and gives it to the header, the sidebar and the phone menu, which take it since 4.83.0. An app that uses the whole layout can now change pages with no full load.
 
-### Added — the API description lists `GET /v1/engineering-constraints` (2026-12-29, #PRNUM)
+### Added — the API description lists `GET /v1/engineering-constraints` (2026-12-29, #942)
 
 Refs mzizi-dev/mzizi-api#161. The API serves the seven engineering constraints; `openapi.yaml` describes the answer.
 
