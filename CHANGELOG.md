@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — a breadcrumb's name can no longer close its data block (2026-12-29)
+
+Refs #471.
+
+- **Fixed, `site-breadcrumb` (Astro):** the trail is also written as search-engine data in a `<script>` element, and a crumb whose name held `</script>` could close that element and put its own markup on the page. `<` is now escaped, as the React build already did. An app that shows names people typed in a breadcrumb should take this version.
+- **Fixed, `discover-meta` (Astro and React):** a string passed as `jsonLd` is escaped the same way as an object. Its contract already said so.
+- **Changed, contract `site/breadcrumb`:** a new state holds markup in a name, and a check that it stays text.
+- **Fixed, the Rust crates' lockfile:** `serde_json` is 1.0.157 (was 1.0.151), clearing RUSTSEC-2026-0649, -0650 and -0659. `hono` 4.13.28 clears a low one in the tooling.
+- **Changed:** the five other places that write HTML directly carry a note saying why each is safe, so a scan stops at new ones only.
+- **Added:** a pull request can no longer add a package with a known high or critical flaw, and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. The Husky hook runs them when `pre-commit` is on the machine. They stop a secret or a new Semgrep finding before it is committed.
+
 ## [4.84.0] - 2026-12-29
 
 Releases the changes merged since 4.83.0 as the next minor (nyuchi/.github#80). An app's side menu opens and closes from one button, follows a swipe, and can take a quarter of a desktop. Two new parts: choosing an icon and a colour, and copying text from the page.

@@ -329,7 +329,7 @@ export function MziziReaderMode({
         <div
           className="mt-8 font-serif"
           style={{ fontSize, lineHeight }}
-          dangerouslySetInnerHTML={{ __html: sanitize(content) }}
+          dangerouslySetInnerHTML={{ __html: sanitize(content) /* nosemgrep (DOMPurify, above) */ }}
         />
       </article>
     </div>
