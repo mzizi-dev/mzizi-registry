@@ -1,16 +1,16 @@
-//! NYUCHI COMMAND PALETTE — N7 shell, Dioxus.
+//! NYUCHI COMMAND PALETTE — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-command-palette.tsx`: global search + actions, Cmd+K / Ctrl+K,
 //! sharing its contract — same `data-slot`, same node-mineral colour map, same grouping.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{El, Node, el, render_to_string};
 
-/// A single result/action row. Selection is dispatched by `id` through
-/// `MziziCommandPaletteProps::on_select` rather than a per-item closure,
-/// so the item list stays plain data (Clone/PartialEq, easy to test).
+/// A single result/action row. Choosing it sends [`Action::Select`] with its `id`, so the item list
+/// stays plain data (Clone/PartialEq, easy to test).
 #[derive(Clone, Debug, PartialEq)]
 pub struct CommandItem {
-    /// Unique identifier, passed back through `on_select`.
+    /// Unique identifier, carried by [`Action::Select`].
     pub id: String,
     /// Display label.
     pub label: String,
@@ -70,8 +70,38 @@ pub fn should_close_on_escape(key: &str, open: bool) -> bool {
     open && key == "Escape"
 }
 
+const DIALOG: &str = "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl";
+const INPUT: &str =
+    "flex-1 bg-transparent px-3 py-4 text-sm outline-none placeholder:text-muted-foreground";
+const RECENT: &str = "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none";
+const OPTION: &str = "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none";
+
+/// What a person can do on the palette. The markup names each one: see [`crate::event`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The query changed: what the field holds now.
+    Search(String),
+    /// An item was chosen: its id. The host closes the palette.
+    Select(String),
+    /// The page behind the palette was pressed.
+    Close,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "search" => Self::Search(event.value.to_owned()),
+            "select" => Self::Select(event.arg.to_owned()),
+            "close" => Self::Close,
+            _ => return None,
+        })
+    }
+}
+
 /// Props for [`MziziCommandPalette`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziCommandPaletteProps {
     /// Whether the palette is currently shown.
     pub open: bool,
@@ -80,97 +110,104 @@ pub struct MziziCommandPaletteProps {
     /// Shown instead of `items` while the query is empty.
     pub recent_items: Vec<CommandItem>,
     /// Placeholder text for the search input.
-    #[props(default = "Search or type a command...".to_string())]
     pub placeholder: String,
     /// The current search query, controlled by the host.
     pub query: String,
     /// Whether a search is in flight.
     pub loading: bool,
-    /// Fired as the query text changes.
-    #[props(default)]
-    pub on_query_change: EventHandler<String>,
-    /// Fired with an item's `id` when it is chosen.
-    #[props(default)]
-    pub on_select: EventHandler<String>,
-    /// Fired to open or close the palette (backdrop click, selection, Escape).
-    #[props(default)]
-    pub on_open_change: EventHandler<bool>,
+}
+
+impl Default for MziziCommandPaletteProps {
+    fn default() -> Self {
+        Self {
+            open: false,
+            items: Vec::new(),
+            recent_items: Vec::new(),
+            placeholder: "Search or type a command...".to_owned(),
+            query: String::new(),
+            loading: false,
+        }
+    }
+}
+
+/// One result: a full-width row that chooses it.
+fn option(item: &CommandItem, class: &str) -> El {
+    el("button")
+        .attr("role", "option")
+        .class(class)
+        .on("click", "select")
+        .arg(&item.id)
+        .text(&item.label)
+}
+
+/// A heading over a group of results.
+fn heading(text: &str) -> El {
+    el("p")
+        .class("px-2 py-1.5 text-xs font-medium text-muted-foreground")
+        .text(text)
 }
 
 /// Global search / command dialog, Cmd+K-style.
-#[component]
-pub fn MziziCommandPalette(props: MziziCommandPaletteProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziCommandPaletteProps) -> Node {
     if !props.open {
-        return rsx! {};
+        return Node::empty();
     }
     let grouped = group_by_category(&props.items);
+    let show_recent = props.query.is_empty() && !props.recent_items.is_empty();
+    let nothing = !props.query.is_empty() && props.items.is_empty() && !props.loading;
 
-    rsx! {
-        div {
-            class: "fixed inset-0 z-50 bg-black/50",
-            "aria-hidden": "true",
-            onclick: move |_| props.on_open_change.call(false),
-        }
-        div {
-            "data-slot": "mzizi-command-palette",
-            "data-portal": "https://mzizi.dev/components/mzizi-command-palette",
-            role: "dialog",
-            "aria-label": "Command palette",
-            "aria-modal": "true",
-            class: "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl",
+    let scrim = el("div")
+        .class("fixed inset-0 z-50 bg-black/50")
+        .attr("aria-hidden", "true")
+        .on("click", "close");
+    let search = el("input")
+        .attr("value", &props.query)
+        .attr("placeholder", &props.placeholder)
+        .attr("aria-label", "Search commands")
+        .class(INPUT)
+        .on("input", "search");
+    let results = el("div")
+        .class("max-h-[60vh] overflow-y-auto p-2")
+        .attr("role", "listbox")
+        .child(show_recent.then(|| {
+            el("div")
+                .child(heading("Recent"))
+                .child(Node::each(&props.recent_items, |item| option(item, RECENT)))
+        }))
+        .child(Node::each(&grouped, |(category, items)| {
+            el("div")
+                .child(heading(category))
+                .child(Node::each(items, |item| option(item, OPTION)))
+        }))
+        .child(nothing.then(|| {
+            el("p")
+                .class("py-8 text-center text-sm text-muted-foreground")
+                .text("No results found")
+        }));
+    let dialog = el("div")
+        .attr("data-slot", "mzizi-command-palette")
+        .attr(
+            "data-portal",
+            "https://mzizi.dev/components/mzizi-command-palette",
+        )
+        .attr("role", "dialog")
+        .attr("aria-label", "Command palette")
+        .attr("aria-modal", "true")
+        .class(DIALOG)
+        .child(
+            el("div")
+                .class("flex items-center border-b border-border px-4")
+                .child(search),
+        )
+        .child(results);
+    Node::fragment(vec![scrim.into(), dialog.into()])
+}
 
-            div { class: "flex items-center border-b border-border px-4",
-                input {
-                    value: "{props.query}",
-                    placeholder: "{props.placeholder}",
-                    "aria-label": "Search commands",
-                    class: "flex-1 bg-transparent px-3 py-4 text-sm outline-none placeholder:text-muted-foreground",
-                    oninput: move |e| props.on_query_change.call(e.value()),
-                }
-            }
-
-            div { class: "max-h-[60vh] overflow-y-auto p-2", role: "listbox",
-                if props.query.is_empty() && !props.recent_items.is_empty() {
-                    div {
-                        p { class: "px-2 py-1.5 text-xs font-medium text-muted-foreground", "Recent" }
-                        for item in props.recent_items.iter() {
-                            button {
-                                key: "{item.id}",
-                                role: "option",
-                                class: "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
-                                onclick: {
-                                    let id = item.id.clone();
-                                    move |_| { props.on_select.call(id.clone()); props.on_open_change.call(false); }
-                                },
-                                "{item.label}"
-                            }
-                        }
-                    }
-                }
-                for (cat, cat_items) in grouped.iter() {
-                    div {
-                        key: "{cat}",
-                        p { class: "px-2 py-1.5 text-xs font-medium text-muted-foreground", "{cat}" }
-                        for item in cat_items.iter() {
-                            button {
-                                key: "{item.id}",
-                                role: "option",
-                                class: "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
-                                onclick: {
-                                    let id = item.id.clone();
-                                    move |_| { props.on_select.call(id.clone()); props.on_open_change.call(false); }
-                                },
-                                "{item.label}"
-                            }
-                        }
-                    }
-                }
-                if !props.query.is_empty() && props.items.is_empty() && !props.loading {
-                    p { class: "py-8 text-center text-sm text-muted-foreground", "No results found" }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziCommandPaletteProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

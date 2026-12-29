@@ -26,8 +26,8 @@ mzizi-discovery = { path = "../mzizi-discovery", version = "0.27.0", optional = 
 mzizi-activitypub = { path = "../mzizi-activitypub", version = "0.27.0", optional = true }
 
 [features]
-# All four by default. `assurance`, `fundi` and `discovery` have no dependencies at all;
-# `docs` brings `dioxus` in, because `mzizi-docs` also carries the two docs renderers.
+# All four by default. `assurance`, `fundi` and `discovery` have no dependencies at all; `docs`
+# brings `mzizi-roots` in with none of its component features, for the two docs renderers.
 default = ["assurance", "fundi", "docs", "discovery"]
 # N8 probes, telemetry and the OTLP exporter.
 assurance = ["dep:mzizi-assurance"]

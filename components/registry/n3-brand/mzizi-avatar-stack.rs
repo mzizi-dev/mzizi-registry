@@ -1,4 +1,4 @@
-//! MZIZI AVATAR STACK — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI AVATAR STACK — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-avatar-stack.tsx`: an overlapping social-proof stack that shows
 //! up to `max` avatars, then a `+N` overflow bubble, then an optional "<total> <label>" line.
@@ -14,7 +14,7 @@
 //! takes the first `char` of each word instead. For every name the `.tsx` handles correctly,
 //! the two agree.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
 /// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
@@ -134,40 +134,41 @@ pub fn stack_layout(
     }
 }
 
-/// Join a base class string with a consumer's extra classes, without a trailing space.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
-}
-
 /// Props for [`MziziAvatarStack`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziAvatarStackProps {
     /// The people to draw, in order.
     pub people: Vec<AvatarPerson>,
     /// Max avatars before collapsing into a `+N` bubble.
-    #[props(default = 4)]
     pub max: usize,
     /// Total count for the bubble and summary; defaults to `people.len()`.
-    #[props(default)]
     pub total: Option<usize>,
     /// Trailing label after the count. `None` or empty hides the visible line.
-    #[props(default = Some("going".to_string()))]
     pub label: Option<String>,
     /// Avatar diameter.
-    #[props(default)]
     pub size: AvatarStackSize,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziAvatarStackProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(people: Vec<AvatarPerson>) -> Self {
+        Self {
+            people,
+            max: 4,
+            total: None,
+            label: Some("going".to_string()),
+            size: AvatarStackSize::default(),
+            class: String::new(),
+        }
+    }
+}
+
 /// Overlapping avatars with a `+N` overflow bubble and a count label.
-#[component]
-pub fn MziziAvatarStack(props: MziziAvatarStackProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziAvatarStackProps) -> Node {
     let layout = stack_layout(
         props.people.len(),
         props.max,
@@ -177,29 +178,46 @@ pub fn MziziAvatarStack(props: MziziAvatarStackProps) -> Element {
     let bubble = props.size.bubble_classes();
     let image = props.size.image_classes();
     let show_label = props.label.as_deref().is_some_and(|l| !l.is_empty());
-    rsx! {
-        div {
-            "data-slot": "mzizi-avatar-stack",
-            role: "group",
-            "aria-label": "{layout.summary}",
-            class: join("flex items-center gap-2", &props.class),
-            div { class: "flex -space-x-2", "aria-hidden": "true",
-                for (i, person) in props.people.iter().take(layout.shown).enumerate() {
-                    if let Some(src) = &person.src {
-                        img { key: "{i}", src: "{src}", alt: "", class: "{image}" }
-                    } else {
-                        span { key: "{i}", class: "{bubble}", {initials(&person.name)} }
-                    }
-                }
-                if layout.overflow > 0 {
-                    span { class: "{bubble}", "+{layout.overflow}" }
-                }
-            }
-            if show_label {
-                span { class: "text-sm text-muted-foreground", "aria-hidden": "true", "{layout.summary}" }
-            }
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-avatar-stack")
+            .attr("role", "group")
+            .attr("aria-label", &layout.summary)
+            .class("flex items-center gap-2")
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class("flex -space-x-2")
+                    .attr("aria-hidden", "true")
+                    .child(Node::each(
+                        props.people.iter().take(layout.shown),
+                        |person| {
+                            if let Some(src) = &person.src {
+                                Node::from(el("img").attr("src", src).attr("alt", "").class(&image))
+                            } else {
+                                Node::from(el("span").class(&bubble).child(initials(&person.name)))
+                            }
+                        },
+                    ))
+                    .child((layout.overflow > 0).then(|| {
+                        el("span")
+                            .class(&bubble)
+                            .text(format_args!("+{}", layout.overflow))
+                    })),
+            )
+            .child(show_label.then(|| {
+                el("span")
+                    .class("text-sm text-muted-foreground")
+                    .attr("aria-hidden", "true")
+                    .text(&layout.summary)
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziAvatarStackProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

@@ -94,7 +94,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, props.children.clone())
 }
 
-/// Render a card to an HTML string, with no Dioxus and no WASM.
+/// Render a card to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

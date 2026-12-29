@@ -20,6 +20,9 @@
 //! and then hardcodes the entire node list, which duly went stale at N10 while
 //! the node set ran on to N12. Each port turns those literals into parameters.
 
+// The registry files write `crate::node` and `crate::event`, wherever they are compiled.
+use mzizi_roots::{event, node};
+
 #[path = "generated/mzizi-ai-context.rs"]
 pub mod mzizi_ai_context;
 

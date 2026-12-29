@@ -1,4 +1,4 @@
-//! NYUCHI MINI-APP RUNTIME — N7 shell, Dioxus.
+//! NYUCHI MINI-APP RUNTIME — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-mini-app-runtime.tsx`: the lifecycle host for a tiered mini-app,
 //! sharing its contract — same `data-slot`, same state set.
@@ -14,7 +14,7 @@
 //!
 //! **The `.tsx` sibling still has this.**
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// Lifecycle state of a hosted mini-app.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -80,70 +80,100 @@ pub fn render_outcome(state: MiniAppState) -> RenderOutcome {
 }
 
 /// Props for [`MziziMiniAppRuntime`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziMiniAppRuntimeProps {
     /// Static mini-app identity and constraints.
     pub config: MiniAppConfig,
     /// Current lifecycle state.
-    #[props(default = MiniAppState::Loading)]
     pub state: MiniAppState,
-    /// Fired whenever `state` changes.
-    #[props(default)]
-    pub on_state_change: EventHandler<MiniAppState>,
     /// Replaces `useMziziHarness(...).motion.prefersReduced` — the one bit
     /// of the harness this component actually reads.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra content shown alongside the error panel.
-    pub fallback: Option<Element>,
+    pub fallback: Option<Node>,
     /// The mini-app's own UI, shown only while mounted.
-    pub children: Element,
+    pub children: Vec<Node>,
+}
+
+impl MziziMiniAppRuntimeProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(config: MiniAppConfig) -> Self {
+        Self {
+            config,
+            state: MiniAppState::Loading,
+            prefers_reduced_motion: false,
+            fallback: None,
+            children: Vec::new(),
+        }
+    }
 }
 
 /// Lifecycle host for a tiered mini-app: loading, error, suspended, or mounted.
-#[component]
-pub fn MziziMiniAppRuntime(props: MziziMiniAppRuntimeProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziMiniAppRuntimeProps) -> Node {
     match render_outcome(props.state) {
-        RenderOutcome::Loading => rsx! {
-            div {
-                "data-slot": "mzizi-mini-app-runtime",
-                "data-portal": "https://mzizi.dev/components/mzizi-mini-app-runtime",
-                "data-app": "{props.config.id}",
-                "data-state": "loading",
-                role: "status",
-                "aria-label": "Loading {props.config.name}",
-                class: "flex min-h-screen items-center justify-center",
-                div { class: "flex flex-col items-center gap-3",
-                    p { class: "text-sm text-muted-foreground", "{props.config.name}" }
-                }
-            }
-        },
-        RenderOutcome::Error => rsx! {
-            div {
-                "data-slot": "mzizi-mini-app-runtime",
-                "data-app": "{props.config.id}",
-                "data-state": "error",
-                role: "alert",
-                class: "flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center",
-                p { class: "text-lg font-semibold", "Something went wrong" }
-                p { class: "text-sm text-muted-foreground", "{props.config.name} encountered an error" }
-                {props.fallback.clone().unwrap_or(rsx! {})}
-            }
-        },
-        RenderOutcome::Nothing => rsx! {},
-        RenderOutcome::Mounted => rsx! {
-            div {
-                "data-slot": "mzizi-mini-app-runtime",
-                "data-app": "{props.config.id}",
-                "data-state": "{props.state.as_str()}",
-                "data-tier": "{props.config.tier}",
-                role: "application",
-                "aria-label": "{props.config.name}",
-                class: "flex min-h-screen flex-col",
-                {props.children.clone()}
-            }
-        },
+        RenderOutcome::Loading => Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-mini-app-runtime")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-mini-app-runtime",
+                )
+                .attr("data-app", &props.config.id)
+                .attr("data-state", "loading")
+                .attr("role", "status")
+                .attr("aria-label", format_args!("Loading {}", props.config.name))
+                .class("flex min-h-screen items-center justify-center")
+                .child(
+                    el("div").class("flex flex-col items-center gap-3").child(
+                        el("p")
+                            .class("text-sm text-muted-foreground")
+                            .text(&props.config.name),
+                    ),
+                ),
+        ),
+        RenderOutcome::Error => Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-mini-app-runtime")
+                .attr("data-app", &props.config.id)
+                .attr("data-state", "error")
+                .attr("role", "alert")
+                .class(
+                    "flex min-h-screen flex-col items-center justify-center \
+                    gap-4 p-6 text-center",
+                )
+                .child(
+                    el("p")
+                        .class("text-lg font-semibold")
+                        .text("Something went wrong"),
+                )
+                .child(
+                    el("p")
+                        .class("text-sm text-muted-foreground")
+                        .text(format_args!("{} encountered an error", props.config.name)),
+                )
+                .child(&props.fallback),
+        ),
+        RenderOutcome::Nothing => Node::empty(),
+        RenderOutcome::Mounted => Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-mini-app-runtime")
+                .attr("data-app", &props.config.id)
+                .attr("data-state", props.state.as_str())
+                .attr("data-tier", props.config.tier)
+                .attr("role", "application")
+                .attr("aria-label", &props.config.name)
+                .class("flex min-h-screen flex-col")
+                .child(&props.children),
+        ),
     }
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziMiniAppRuntimeProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

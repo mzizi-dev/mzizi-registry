@@ -37,7 +37,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("data", &attrs, vec![Node::text(words)])
 }
 
-/// Render an amount to an HTML string, with no Dioxus and no WASM.
+/// Render an amount to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

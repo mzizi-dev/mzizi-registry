@@ -1,17 +1,15 @@
 //! The RFC-0006 contract evaluator shared by the Mzizi Roots contract suites.
 //!
-//! Each crate's `tests/contract.rs` includes this file with
+//! A suite includes this file with
 //! `#[path = "../../../contract-eval/contract_eval.rs"] mod contract_eval;`, renders its
-//! components with `dioxus-ssr` in named states, and evaluates every `CONTRACT` clause against
-//! the markup. A clause this evaluator cannot resolve FAILS (RFC-0006 FM-12). The subset it
-//! evaluates is documented at the top of `crates/mzizi-brand/tests/contract.rs`.
+//! components in named states, and evaluates every `CONTRACT` clause against the markup
+//! ([`Rendered::from_html`]). A clause this evaluator cannot resolve FAILS (RFC-0006 FM-12). The subset it
+//! evaluates is documented at the top of `crates/mzizi-roots/tests/brand.rs`.
 //!
 //! Test support only: it lives outside every crate's package root, and the suites that
 //! include it are excluded from the published crates.
 
 #![allow(dead_code)]
-
-use dioxus::prelude::*;
 
 // ─── A small HTML reader for server-rendered markup ─────────────────────────────────────────
 
@@ -72,7 +70,7 @@ impl Node {
 
 pub const VOID: &[&str] = &["img", "input", "br", "hr", "meta", "link"];
 
-/// Decode the character references `dioxus-ssr` writes: the five named ones and numeric ones
+/// Decode the character references a renderer writes: the five named ones and numeric ones
 /// (`&#60;`, `&#x3C;`), which it uses for `<`, `>` and `&` in text and attributes. One pass,
 /// left to right, so `&#38;lt;` decodes to `&lt;` and not to `<`.
 pub fn unescape(s: &str) -> String {
@@ -114,7 +112,7 @@ pub fn unescape(s: &str) -> String {
     out
 }
 
-/// Parse `dioxus-ssr` output. It is well-formed by construction, so this does not need to
+/// Parse a component's markup. It is well-formed by construction, so this does not need to
 /// be a general HTML parser: tags, double-quoted attributes, the unquoted `name=true` form
 /// boolean attributes take, text and comments.
 pub fn parse(html: &str) -> Vec<Node> {
@@ -203,7 +201,7 @@ pub fn parse(html: &str) -> Vec<Node> {
     parse_nodes(html, &mut i, None)
 }
 
-/// A rendered component: every top-level node `dioxus-ssr` emitted, so a rule that must see
+/// A rendered component: every top-level node it wrote, so a rule that must see
 /// the whole output (the CSP rule) does not stop at the first element. It derefs to
 /// [`Rendered::root`], the first element, which is what every clause reads.
 #[derive(Debug, Clone)]
@@ -246,23 +244,11 @@ impl std::ops::Deref for Rendered {
     }
 }
 
-/// Render a component: every top-level node, its root first among the elements.
-///
-/// Takes a function rather than an `Element` because props holding an [`EventHandler`] can
-/// only be built inside a Dioxus runtime, which the `VirtualDom` provides while it runs `app`.
-pub fn render(app: fn() -> Element) -> Rendered {
-    let mut dom = VirtualDom::new(app);
-    dom.rebuild_in_place();
-    Rendered::from_html(&dioxus_ssr::render(&dom))
-}
-
 /// The CSP rule (#444): every element in the whole rendered output, every top-level node and
 /// everything under it, that carries an inline `style` attribute, as `<tag> style="…"`. A
 /// build held to a contract must have none, so an app's Content-Security-Policy keeps
 /// `style-src 'self'` with no `'unsafe-inline'`; custom properties and sizes go through
-/// classes, data attributes or SVG geometry. It reads the final markup, so it also sees Dioxus
-/// CSS-property attributes (`background_color: …`, `width: …`), which `dioxus-ssr` merges into
-/// `style`. The same rule as `inlineStyles` in `contracts/runner.ts`, which holds the Astro and
+/// classes, data attributes or SVG geometry. The same rule as `inlineStyles` in `contracts/runner.ts`, which holds the Astro and
 /// React builds. [`Case::check`] applies it to every state.
 pub fn inline_styles(rendered: &Rendered) -> Vec<String> {
     rendered

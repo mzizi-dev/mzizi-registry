@@ -1,4 +1,4 @@
-//! MZIZI COVER HEADER — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI COVER HEADER — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-cover-header.tsx`: a cover image with an overlapping avatar,
 //! a serif name, an optional badge and a trailing action. Same `data-slot`, same opt-in
@@ -18,7 +18,7 @@
 //! `role="banner"` is set only with [`MziziCoverHeaderProps::banner`]: the header usually sits
 //! inside `<main>`, where a second banner landmark duplicates the page's own.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
 /// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
@@ -114,112 +114,151 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 }
 
 /// Props for [`MziziCoverHeader`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziCoverHeaderProps {
     /// Cover image URL, drawn as an `<img>`.
-    #[props(default)]
     pub cover_image: Option<String>,
     /// The cover's alt text; empty (decorative) by default.
-    #[props(default)]
     pub cover_alt: String,
     /// Load the cover eagerly with `fetchpriority="high"` (the page's LCP image).
-    #[props(default)]
     pub priority: bool,
     /// Avatar image URL.
-    #[props(default)]
     pub avatar: Option<String>,
     /// Avatar mask.
-    #[props(default)]
     pub avatar_shape: AvatarShape,
     /// Display name, in the serif face.
-    #[props(into)]
     pub name: String,
     /// Muted line under the name.
-    #[props(default)]
     pub subtitle: Option<String>,
     /// Badge after the name, e.g. a verified mark.
-    #[props(default)]
-    pub badge: Option<Element>,
+    pub badge: Option<Node>,
     /// Trailing action beside the avatar, e.g. a Follow button.
-    #[props(default)]
-    pub action: Option<Element>,
+    pub action: Option<Node>,
     /// Cover height.
-    #[props(default)]
     pub cover_height: CoverHeight,
     /// Give the root `role="banner"`; off by default (see the module docs).
-    #[props(default)]
     pub banner: bool,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziCoverHeaderProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            cover_image: None,
+            cover_alt: String::new(),
+            priority: false,
+            avatar: None,
+            avatar_shape: AvatarShape::default(),
+            subtitle: None,
+            badge: None,
+            action: None,
+            cover_height: CoverHeight::default(),
+            banner: false,
+            prefers_reduced_motion: false,
+            class: String::new(),
+        }
+    }
+}
+
 /// A cover image with an overlapping avatar and a name.
-#[component]
-pub fn MziziCoverHeader(props: MziziCoverHeaderProps) -> Element {
-    let root = if props.class.is_empty() {
-        "relative".to_owned()
-    } else {
-        format!("relative {}", props.class)
-    };
+#[must_use]
+pub fn node(props: &MziziCoverHeaderProps) -> Node {
     let (loading, decoding, fetchpriority) = if props.priority {
         ("eager", None, Some("high"))
     } else {
         ("lazy", Some("async"), None)
     };
-    rsx! {
-        div {
-            "data-slot": "mzizi-cover-header",
-            "data-portal": "https://mzizi.dev/components/mzizi-cover-header",
-            role: if props.banner { Some("banner") } else { None },
-            style: entrance_style(props.prefers_reduced_motion),
-            class: "{root}",
-            div {
-                "data-slot": "mzizi-cover-header-cover",
-                class: "{props.cover_height.classes()} overflow-hidden bg-muted",
-                if let Some(cover) = &props.cover_image {
-                    img {
-                        src: "{cover}",
-                        alt: "{props.cover_alt}",
-                        loading,
-                        "decoding": decoding,
-                        "fetchpriority": fetchpriority,
-                        class: "size-full object-cover",
-                    }
-                }
-            }
-            div { class: "px-4 pb-4",
-                if let Some(avatar) = &props.avatar {
-                    div { class: "-mt-10 flex items-end justify-between",
-                        div {
-                            "data-slot": "mzizi-cover-header-avatar",
-                            class: "size-20 overflow-hidden border-4 border-background bg-muted {props.avatar_shape.classes()}",
-                            img { src: "{avatar}", alt: "", class: "size-full object-cover", loading: "lazy", decoding: "async" }
-                        }
-                        if let Some(action) = &props.action {
-                            {action}
-                        }
-                    }
-                } else if let Some(action) = &props.action {
-                    div { class: "mt-3 flex justify-end", {action} }
-                }
-                div { class: "mt-3",
-                    div { class: "flex items-center gap-2",
-                        h1 { class: "text-xl font-bold text-foreground", style: "font-family: var(--font-serif);",
-                            "{props.name}"
-                        }
-                        if let Some(badge) = &props.badge {
-                            {badge}
-                        }
-                    }
-                    if let Some(subtitle) = &props.subtitle {
-                        p { class: "text-sm text-muted-foreground", "{subtitle}" }
-                    }
-                }
-            }
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-cover-header")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-cover-header",
+            )
+            .attr_opt("role", props.banner.then_some("banner"))
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class("relative")
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .attr("data-slot", "mzizi-cover-header-cover")
+                    .class(format_args!(
+                        "{} overflow-hidden bg-muted",
+                        props.cover_height.classes()
+                    ))
+                    .child(props.cover_image.as_ref().map(|cover| {
+                        el("img")
+                            .attr("src", cover)
+                            .attr("alt", &props.cover_alt)
+                            .attr("loading", loading)
+                            .attr_opt("decoding", decoding)
+                            .attr_opt("fetchpriority", fetchpriority)
+                            .class("size-full object-cover")
+                    })),
+            )
+            .child(
+                el("div")
+                    .class("px-4 pb-4")
+                    .child(if let Some(avatar) = &props.avatar {
+                        Node::from(
+                            el("div")
+                                .class("-mt-10 flex items-end justify-between")
+                                .child(
+                                    el("div")
+                                        .attr("data-slot", "mzizi-cover-header-avatar")
+                                        .class(format_args!(
+                                            "size-20 overflow-hidden border-4 border-background \
+                                            bg-muted {}",
+                                            props.avatar_shape.classes()
+                                        ))
+                                        .child(
+                                            el("img")
+                                                .attr("src", avatar)
+                                                .attr("alt", "")
+                                                .class("size-full object-cover")
+                                                .attr("loading", "lazy")
+                                                .attr("decoding", "async"),
+                                        ),
+                                )
+                                .child(&props.action),
+                        )
+                    } else if let Some(action) = &props.action {
+                        Node::from(el("div").class("mt-3 flex justify-end").child(action))
+                    } else {
+                        Node::empty()
+                    })
+                    .child(
+                        el("div")
+                            .class("mt-3")
+                            .child(
+                                el("div")
+                                    .class("flex items-center gap-2")
+                                    .child(
+                                        el("h1")
+                                            .class("text-xl font-bold text-foreground")
+                                            .attr("style", "font-family: var(--font-serif);")
+                                            .text(&props.name),
+                                    )
+                                    .child(&props.badge),
+                            )
+                            .child(props.subtitle.as_ref().map(|subtitle| {
+                                el("p")
+                                    .class("text-sm text-muted-foreground")
+                                    .text(subtitle)
+                            })),
+                    ),
+            ),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziCoverHeaderProps) -> String {
+    render_to_string(&[node(props)])
 }

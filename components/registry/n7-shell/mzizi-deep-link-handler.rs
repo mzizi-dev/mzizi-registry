@@ -1,4 +1,4 @@
-//! NYUCHI DEEP LINK HANDLER — N7 shell, Dioxus.
+//! NYUCHI DEEP LINK HANDLER — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-deep-link-handler.tsx`: match an incoming URL against a list
 //! of routes and dispatch the first one that fits.
@@ -7,12 +7,12 @@
 //!
 //! The `.tsx` component is thin — `<div>{children}</div>` plus two `useEffect`s wiring
 //! `window.addEventListener` for `popstate`/a custom event and the initial URL. Browser event
-//! wiring is not something a registry crate can usefully abstract across Dioxus's web/desktop/
+//! wiring is not something a registry crate can usefully abstract across web, desktop and
 //! mobile targets without guessing which one the consumer is building for. What is genuinely
 //! portable, and what this actually ports, is the MATCHING ALGORITHM: given a URL and a route
 //! table, which handler fires and with what captured parameters. [`resolve`] is that function,
-//! fully unit-testable with no DOM. The `#[component]` wrapper renders the same
-//! `data-slot`/`data-portal` div and takes the resolved outcome as a prop, so a host wires
+//! fully unit-testable with no DOM. [`node`] renders the same
+//! `data-slot`/`data-portal` div around the content, so a host wires
 //! its own event source (`window.addEventListener`, a router's location, a deep-link intent
 //! on mobile) and calls [`resolve`] itself.
 //!
@@ -39,7 +39,7 @@
 
 use std::collections::BTreeMap;
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 use regex::Regex;
 
 /// Named parameters captured out of a URL by a matching route.
@@ -167,22 +167,30 @@ pub fn resolve(routes: &[Route], url: &str) -> ResolveOutcome {
 /// Deliberately thin: this component renders the wrapper div. The host performs its own
 /// event wiring (`popstate`, a custom event, a mobile deep-link intent) and calls [`resolve`]
 /// itself — see the module docs.
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct DeepLinkHandlerProps {
     /// Wrapped content.
-    pub children: Element,
+    pub children: Vec<Node>,
 }
 
 /// The wrapper a deep-link-aware app renders its content inside.
-#[component]
-pub fn DeepLinkHandler(props: DeepLinkHandlerProps) -> Element {
-    rsx! {
-        div {
-            "data-slot": "mzizi-deep-link-handler",
-            "data-portal": "https://mzizi.dev/components/mzizi-deep-link-handler",
-            {props.children}
-        }
-    }
+#[must_use]
+pub fn node(props: &DeepLinkHandlerProps) -> Node {
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-deep-link-handler")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-deep-link-handler",
+            )
+            .child(&props.children),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &DeepLinkHandlerProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

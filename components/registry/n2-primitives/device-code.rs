@@ -1,4 +1,4 @@
-//! DEVICE CODE — N2 primitive, Dioxus.
+//! DEVICE CODE — N2 primitive, Mzizi Roots.
 //!
 //! The device side of OAuth 2.0 Device Authorization (RFC 8628 §3.3): the user code (large,
 //! monospace, read across a room), the short verification address, a QR code of the complete
@@ -14,7 +14,8 @@
 //! It does not tick on its own: an app that shows it live re-renders each second, from its
 //! own timer, with a new `now`.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 use qrcode::bits::Bits;
 use qrcode::{Color, EcLevel, QrCode, Version};
 
@@ -412,9 +413,27 @@ pub const CONTRACT: &str = r#"contract
   button "Get a new code" min_height 48
 end"#;
 
-/// Props for [`DeviceCode`].
-#[derive(Props, Clone, PartialEq)]
-pub struct DeviceCodeProps {
+/// What a person can do on a device code. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The control for a new code was pressed. With `refresh_href` it is a link and works by itself.
+    Refresh,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "refresh" => Self::Refresh,
+            _ => return None,
+        })
+    }
+}
+
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RenderProps {
     /// RFC 8628 `user_code`. Shown upper case in groups of four (`KTQB-4RMX`).
     pub user_code: String,
     /// RFC 8628 `verification_uri`: the short address a person types.
@@ -424,28 +443,43 @@ pub struct DeviceCodeProps {
     /// When the code lapses, in Unix ms ([`rfc3339_to_unix_ms`] reads an RFC 3339 string).
     pub expires_at: i64,
     /// Where the pairing stands.
-    #[props(default)]
     pub status: DeviceCodeStatus,
     /// `Phone` or `Tv`.
-    #[props(default)]
     pub size: DeviceCodeSize,
     /// The clock for this frame, in Unix ms; the platform clock when omitted.
-    #[props(default)]
     pub now: Option<i64>,
     /// Makes the refresh control a link to this address.
-    #[props(default)]
     pub refresh_href: Option<String>,
-    /// Called when the person asks for a new code.
-    #[props(default)]
-    pub on_refresh: Option<EventHandler<MouseEvent>>,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl RenderProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(
+        user_code: impl Into<String>,
+        verification_uri: impl Into<String>,
+        verification_uri_complete: impl Into<String>,
+        expires_at: i64,
+    ) -> Self {
+        Self {
+            user_code: user_code.into(),
+            verification_uri: verification_uri.into(),
+            verification_uri_complete: verification_uri_complete.into(),
+            expires_at,
+            status: DeviceCodeStatus::default(),
+            size: DeviceCodeSize::default(),
+            now: None,
+            refresh_href: None,
+            class: String::new(),
+        }
+    }
+}
+
 /// The device side of an RFC 8628 pairing: code, address, QR code, countdown and status.
-#[component]
-pub fn DeviceCode(props: DeviceCodeProps) -> Element {
+#[must_use]
+pub fn node(props: &RenderProps) -> Node {
     let s = usize::from(props.size == DeviceCodeSize::Tv);
     let remaining = props.expires_at - props.now.unwrap_or_else(clock_ms);
     let shown = effective_status(props.status, remaining);
@@ -455,12 +489,6 @@ pub fn DeviceCode(props: DeviceCodeProps) -> Element {
     } else {
         None
     };
-    let root_class = [classes::ROOT, classes::ROOT_SIZE[s], props.class.as_str()]
-        .iter()
-        .filter(|c| !c.is_empty())
-        .copied()
-        .collect::<Vec<_>>()
-        .join(" ");
     let code = format_user_code(&props.user_code);
     let spoken = format!(
         "{}{}",
@@ -469,86 +497,129 @@ pub fn DeviceCode(props: DeviceCodeProps) -> Element {
     );
     let uri = display_uri(&props.verification_uri);
     let qr_label = format!("QR code for {}", props.verification_uri_complete);
-    let on_refresh = props.on_refresh;
-    let click = move |e: MouseEvent| {
-        if let Some(handler) = &on_refresh {
-            handler.call(e);
-        }
-    };
-    rsx! {
-        div {
-            "data-slot": "device-code",
-            "data-portal": "https://mzizi.dev/components/device-code",
-            "data-status": shown.slug(),
-            "data-size": props.size.slug(),
-            "data-expires-at": "{props.expires_at}",
-            role: "group",
-            "aria-label": text::LABEL,
-            class: root_class,
-            if pending {
-                div { "data-slot": "device-code-pending", class: classes::PENDING[s],
-                    div { class: classes::STEPS,
-                        p { class: classes::STEP[s], {text::GO_TO} }
-                        p { "data-slot": "device-code-uri", class: classes::URI[s], "{uri}" }
-                        p { class: classes::STEP[s], {text::ENTER} }
-                        p {
-                            "data-slot": "device-code-user-code",
-                            "aria-hidden": "true",
-                            class: classes::CODE[s],
-                            "{code}"
-                        }
-                        p { "data-slot": "device-code-spoken", class: "sr-only", "{spoken}" }
-                        p { "data-slot": "device-code-countdown", class: classes::COUNTDOWN[s],
-                            {text::EXPIRES_IN}
-                            span {
-                                "data-slot": "device-code-timer",
-                                role: "timer",
-                                class: classes::TIMER,
-                                {format_remaining(remaining)}
-                            }
-                        }
-                    }
-                    if let Some(m) = qr {
-                        figure { class: classes::FIGURE,
-                            svg {
-                                "data-slot": "device-code-qr",
-                                role: "img",
-                                "aria-label": "{qr_label}",
-                                "viewBox": qr_view_box(m.size, 4),
-                                "shape-rendering": "crispEdges",
-                                class: classes::QR[s],
-                                path { "fill": "currentColor", "d": qr_path(&m, 4) }
-                            }
-                            figcaption { class: classes::CAPTION[s], {text::SCAN} }
-                        }
-                    }
-                }
-            }
-            p { "data-slot": "device-code-status", role: "status", class: classes::STATUS[s],
-                span { "aria-hidden": "true", class: classes::DOT[s] }
-                span { "data-slot": "device-code-message", {status_message(shown, remaining)} }
-            }
-            if shown != DeviceCodeStatus::Approved {
-                div { "data-slot": "device-code-ended", hidden: pending, class: classes::ENDED,
-                    if let Some(href) = props.refresh_href.clone() {
-                        a {
-                            href,
-                            "data-device-code-refresh": "",
-                            class: classes::REFRESH[s],
-                            onclick: click,
-                            {text::REFRESH}
-                        }
+    Node::from(
+        el("div")
+            .attr("data-slot", "device-code")
+            .attr("data-portal", "https://mzizi.dev/components/device-code")
+            .attr("data-status", shown.slug())
+            .attr("data-size", props.size.slug())
+            .attr("data-expires-at", props.expires_at)
+            .attr("role", "group")
+            .attr("aria-label", text::LABEL)
+            .class(format_args!("{} {}", classes::ROOT, classes::ROOT_SIZE[s]))
+            .extra_class(&props.class)
+            .child(pending.then(|| {
+                el("div")
+                    .attr("data-slot", "device-code-pending")
+                    .class(classes::PENDING[s])
+                    .child(
+                        el("div")
+                            .class(classes::STEPS)
+                            .child(el("p").class(classes::STEP[s]).child(text::GO_TO))
+                            .child(
+                                el("p")
+                                    .attr("data-slot", "device-code-uri")
+                                    .class(classes::URI[s])
+                                    .text(uri),
+                            )
+                            .child(el("p").class(classes::STEP[s]).child(text::ENTER))
+                            .child(
+                                el("p")
+                                    .attr("data-slot", "device-code-user-code")
+                                    .attr("aria-hidden", "true")
+                                    .class(classes::CODE[s])
+                                    .text(code),
+                            )
+                            .child(
+                                el("p")
+                                    .attr("data-slot", "device-code-spoken")
+                                    .class("sr-only")
+                                    .text(spoken),
+                            )
+                            .child(
+                                el("p")
+                                    .attr("data-slot", "device-code-countdown")
+                                    .class(classes::COUNTDOWN[s])
+                                    .child(text::EXPIRES_IN)
+                                    .child(
+                                        el("span")
+                                            .attr("data-slot", "device-code-timer")
+                                            .attr("role", "timer")
+                                            .class(classes::TIMER)
+                                            .child(format_remaining(remaining)),
+                                    ),
+                            ),
+                    )
+                    .child(qr.map(|m| {
+                        el("figure")
+                            .class(classes::FIGURE)
+                            .child(
+                                el("svg")
+                                    .attr("data-slot", "device-code-qr")
+                                    .attr("role", "img")
+                                    .attr("aria-label", qr_label)
+                                    .attr("viewBox", qr_view_box(m.size, 4))
+                                    .attr("shape-rendering", "crispEdges")
+                                    .class(classes::QR[s])
+                                    .child(
+                                        el("path")
+                                            .attr("fill", "currentColor")
+                                            .attr("d", qr_path(&m, 4)),
+                                    ),
+                            )
+                            .child(
+                                el("figcaption")
+                                    .class(classes::CAPTION[s])
+                                    .child(text::SCAN),
+                            )
+                    }))
+            }))
+            .child(
+                el("p")
+                    .attr("data-slot", "device-code-status")
+                    .attr("role", "status")
+                    .class(classes::STATUS[s])
+                    .child(
+                        el("span")
+                            .attr("aria-hidden", "true")
+                            .class(classes::DOT[s]),
+                    )
+                    .child(
+                        el("span")
+                            .attr("data-slot", "device-code-message")
+                            .child(status_message(shown, remaining)),
+                    ),
+            )
+            .child((shown != DeviceCodeStatus::Approved).then(|| {
+                el("div")
+                    .attr("data-slot", "device-code-ended")
+                    .flag("hidden", pending)
+                    .class(classes::ENDED)
+                    .child(if let Some(href) = &props.refresh_href {
+                        Node::from(
+                            el("a")
+                                .attr("href", href)
+                                .attr("data-device-code-refresh", "")
+                                .class(classes::REFRESH[s])
+                                .on("click", "refresh")
+                                .child(text::REFRESH),
+                        )
                     } else {
-                        button {
-                            r#type: "button",
-                            "data-device-code-refresh": "",
-                            class: classes::REFRESH[s],
-                            onclick: click,
-                            {text::REFRESH}
-                        }
-                    }
-                }
-            }
-        }
-    }
+                        Node::from(
+                            el("button")
+                                .attr("type", "button")
+                                .attr("data-device-code-refresh", "")
+                                .class(classes::REFRESH[s])
+                                .on("click", "refresh")
+                                .child(text::REFRESH),
+                        )
+                    })
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &RenderProps) -> String {
+    render_to_string(&[node(props)])
 }

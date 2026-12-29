@@ -1,4 +1,4 @@
-//! MZIZI STATS ROW — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI STATS ROW — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-stats-row.tsx`: the compact metrics bar on home screens and
 //! dashboards — two to four stats, each with an icon in a translucent mineral square, a value,
@@ -13,7 +13,7 @@
 //! # The icon is an element
 //!
 //! The `.tsx` takes a Lucide component type per stat and renders it at `size-4` in the
-//! stat's colour. [`StatItem::icon`] is an [`Element`]: the host passes its own icon, and the
+//! stat's colour. [`StatItem::icon`] is a [`Node`]: the host passes its own icon, and the
 //! square still tints it through `color`.
 //!
 //! # The harness's motion preference is a prop
@@ -27,7 +27,7 @@
 //! view too, so the link from rendered markup back to the registry page does not depend on
 //! whether the data has arrived.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
 /// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
@@ -154,10 +154,10 @@ impl TrendDirection {
 pub const DEFAULT_COLOR: &str = "var(--color-malachite)";
 
 /// One stat.
-#[derive(Clone, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StatItem {
     /// Icon, tinted with `color`.
-    pub icon: Element,
+    pub icon: Node,
     /// Short label, e.g. "Active events".
     pub label: String,
     /// Display value, e.g. "12" or "$450".
@@ -195,101 +195,200 @@ pub fn container_classes(layout: StatsLayout, columns: StatsColumns, extra: &str
 }
 
 /// Props for [`MziziStatsRow`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziStatsRowProps {
     /// Renders the skeleton instead of the stats.
-    #[props(default)]
     pub loading: bool,
     /// The stats, two to four.
     pub stats: Vec<StatItem>,
     /// Layout.
-    #[props(default)]
     pub layout: StatsLayout,
     /// Grid columns; ignored inline.
-    #[props(default)]
     pub columns: StatsColumns,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
-/// A compact row, or grid, of stats.
-#[component]
-pub fn MziziStatsRow(props: MziziStatsRowProps) -> Element {
-    if props.loading {
-        return rsx! {
-            div {
-                "data-slot": "mzizi-stats-row",
-                "data-portal": "https://mzizi.dev/components/mzizi-stats-row",
-                "data-loading": "",
-                role: "group",
-                "aria-label": "Statistics",
-                class: "flex animate-pulse gap-4",
-                for i in 0..3 {
-                    div { key: "{i}", class: "flex-1 space-y-2 rounded-[var(--radius-md,12px)] bg-muted p-3",
-                        div { class: "h-2.5 w-1/2 rounded bg-foreground/5" }
-                        div { class: "h-5 w-2/3 rounded bg-foreground/5" }
-                    }
-                }
-            }
-        };
-    }
-    let grid = props.layout == StatsLayout::Grid;
-    rsx! {
-        div {
-            "data-slot": "mzizi-stats-row",
-            "data-portal": "https://mzizi.dev/components/mzizi-stats-row",
-            style: entrance_style(props.prefers_reduced_motion),
-            role: "group",
-            "aria-label": "Statistics",
-            "data-layout": props.layout.slug(),
-            class: container_classes(props.layout, props.columns, &props.class),
-            for (i, stat) in props.stats.iter().enumerate() {
-                {
-                    let color = stat.color.clone().unwrap_or_else(|| DEFAULT_COLOR.to_owned());
-                    let square = format!("background-color: color-mix(in srgb, {color} 20%, transparent);");
-                    let tint = format!("color: {color};");
-                    let direction = stat.trend.as_deref().map(TrendDirection::of);
-                    if grid {
-                        rsx! {
-                            div { key: "{i}", class: "flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
-                                div { class: "flex items-start justify-between",
-                                    div { class: "flex size-8 items-center justify-center rounded-[var(--radius-inner,7px)]", style: "{square}",
-                                        span { class: "size-4", style: "{tint}", {stat.icon.clone()} }
-                                    }
-                                    if let (Some(trend), Some(d)) = (&stat.trend, direction) {
-                                        span { class: "text-sm font-medium {d.class()}", "{trend}" }
-                                    }
-                                }
-                                div { class: "text-2xl font-bold text-foreground", "{stat.value}" }
-                                div { class: "text-xs text-muted-foreground", "{stat.label}" }
-                            }
-                        }
-                    } else {
-                        rsx! {
-                            div { key: "{i}", class: "flex min-w-[120px] items-center gap-2",
-                                div { class: "flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]", style: "{square}",
-                                    span { class: "size-4", style: "{tint}", {stat.icon.clone()} }
-                                }
-                                div { class: "min-w-0",
-                                    div { class: "text-sm text-muted-foreground", "{stat.label}" }
-                                    div { class: "flex items-baseline gap-2",
-                                        span { class: "text-sm font-semibold text-foreground", "{stat.value}" }
-                                        if let (Some(trend), Some(d)) = (&stat.trend, direction) {
-                                            span { class: "text-sm font-medium {d.inline_class()}", "{trend}" }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+impl MziziStatsRowProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(stats: Vec<StatItem>) -> Self {
+        Self {
+            stats,
+            loading: false,
+            layout: StatsLayout::default(),
+            columns: StatsColumns::default(),
+            prefers_reduced_motion: false,
+            class: String::new(),
         }
     }
+}
+
+/// A compact row, or grid, of stats.
+#[must_use]
+pub fn node(props: &MziziStatsRowProps) -> Node {
+    if props.loading {
+        return Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-stats-row")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-stats-row",
+                )
+                .attr("data-loading", "")
+                .attr("role", "group")
+                .attr("aria-label", "Statistics")
+                .class("flex animate-pulse gap-4")
+                .child(Node::each(0..3, |_| {
+                    el("div")
+                        .class(
+                            "flex-1 space-y-2 rounded-[var(--radius-md,12px)] \
+                            bg-muted p-3",
+                        )
+                        .child(el("div").class("h-2.5 w-1/2 rounded bg-foreground/5"))
+                        .child(el("div").class("h-5 w-2/3 rounded bg-foreground/5"))
+                })),
+        );
+    }
+    let grid = props.layout == StatsLayout::Grid;
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-stats-row")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-stats-row",
+            )
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .attr("role", "group")
+            .attr("aria-label", "Statistics")
+            .attr("data-layout", props.layout.slug())
+            .class(container_classes(props.layout, props.columns, ""))
+            .extra_class(&props.class)
+            .child(Node::each(&props.stats, |stat| {
+                let color = stat
+                    .color
+                    .clone()
+                    .unwrap_or_else(|| DEFAULT_COLOR.to_owned());
+                let square = format!(
+                    "background-color: color-mix(in srgb, {color} 20%, \
+                    transparent);"
+                );
+                let tint = format!("color: {color};");
+                let direction = stat.trend.as_deref().map(TrendDirection::of);
+                if grid {
+                    Node::from(
+                        el("div")
+                            .class(
+                                "flex flex-col gap-2 rounded-[var(--radius-card,14px)] \
+                                bg-card p-4 ring-1 ring-foreground/10",
+                            )
+                            .child(
+                                el("div")
+                                    .class("flex items-start justify-between")
+                                    .child(
+                                        el("div")
+                                            .class(
+                                                "flex size-8 items-center justify-center \
+                                                rounded-[var(--radius-inner,7px)]",
+                                            )
+                                            .attr("style", square)
+                                            .child(
+                                                el("span")
+                                                    .class("size-4")
+                                                    .attr("style", tint)
+                                                    .child(&stat.icon),
+                                            ),
+                                    )
+                                    .child(
+                                        if let (Some(trend), Some(d)) = (&stat.trend, direction) {
+                                            Some(
+                                                el("span")
+                                                    .class(format_args!(
+                                                        "text-sm font-medium {}",
+                                                        d.class()
+                                                    ))
+                                                    .text(trend),
+                                            )
+                                        } else {
+                                            None
+                                        },
+                                    ),
+                            )
+                            .child(
+                                el("div")
+                                    .class("text-2xl font-bold text-foreground")
+                                    .text(&stat.value),
+                            )
+                            .child(
+                                el("div")
+                                    .class("text-xs text-muted-foreground")
+                                    .text(&stat.label),
+                            ),
+                    )
+                } else {
+                    Node::from(
+                        el("div")
+                            .class("flex min-w-[120px] items-center gap-2")
+                            .child(
+                                el("div")
+                                    .class(
+                                        "flex size-8 shrink-0 items-center justify-center \
+                                        rounded-[var(--radius-inner,7px)]",
+                                    )
+                                    .attr("style", square)
+                                    .child(
+                                        el("span")
+                                            .class("size-4")
+                                            .attr("style", tint)
+                                            .child(&stat.icon),
+                                    ),
+                            )
+                            .child(
+                                el("div")
+                                    .class("min-w-0")
+                                    .child(
+                                        el("div")
+                                            .class("text-sm text-muted-foreground")
+                                            .text(&stat.label),
+                                    )
+                                    .child(
+                                        el("div")
+                                            .class("flex items-baseline gap-2")
+                                            .child(
+                                                el("span")
+                                                    .class("text-sm font-semibold text-foreground")
+                                                    .text(&stat.value),
+                                            )
+                                            .child(
+                                                if let (Some(trend), Some(d)) =
+                                                    (&stat.trend, direction)
+                                                {
+                                                    Some(
+                                                        el("span")
+                                                            .class(format_args!(
+                                                                "text-sm font-medium {}",
+                                                                d.inline_class()
+                                                            ))
+                                                            .text(trend),
+                                                    )
+                                                } else {
+                                                    None
+                                                },
+                                            ),
+                                    ),
+                            ),
+                    )
+                }
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziStatsRowProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

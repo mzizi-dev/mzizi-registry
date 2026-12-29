@@ -263,7 +263,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("fieldset", &attrs, children)
 }
 
-/// Render a picker to an HTML string, with no Dioxus and no WASM.
+/// Render a picker to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

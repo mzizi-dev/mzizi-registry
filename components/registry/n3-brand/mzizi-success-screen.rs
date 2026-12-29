@@ -1,4 +1,4 @@
-//! MZIZI SUCCESS SCREEN — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI SUCCESS SCREEN — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-success-screen.tsx`: the confirmation shown after a payment,
 //! a booking or a submission. Same `data-slot`, same polite live `role="status"`, same default
@@ -9,7 +9,8 @@
 //! [`MziziSuccessScreenProps::prefers_reduced_motion`] replaces `useMziziHarness`'s
 //! `motion.prefersReduced`, as `mzizi-update-prompt.rs` does in N7.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
 /// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
@@ -25,12 +26,10 @@ pub const CONTRACT: &str = r#"contract
 end"#;
 
 /// A labelled action button.
-#[derive(Clone, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SuccessAction {
     /// Button label.
     pub label: String,
-    /// Fired on press.
-    pub on_press: EventHandler<()>,
 }
 
 /// The entrance animation, empty when motion is reduced — the `.tsx`'s `animStyle`, with the
@@ -50,110 +49,140 @@ pub const SUCCESS_STROKE: &str = "var(--status-success, var(--color-malachite, #
 const PRIMARY: &str = "min-h-[48px] rounded-full bg-[var(--color-cobalt,#00B0FF)] px-6 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
 const SECONDARY: &str = "min-h-[48px] rounded-full bg-muted px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
 
+/// What a person can do on the screen. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The first button was pressed.
+    Primary,
+    /// The second button was pressed.
+    Secondary,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "primary" => Self::Primary,
+            "secondary" => Self::Secondary,
+            _ => return None,
+        })
+    }
+}
+
 /// Props for [`MziziSuccessScreen`].
-#[derive(Props, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziSuccessScreenProps {
     /// Heading.
-    #[props(default = "Success".to_string(), into)]
     pub title: String,
     /// Supporting message.
-    #[props(default)]
     pub message: Option<String>,
     /// Extra detail below the message, e.g. a receipt summary.
-    #[props(default)]
-    pub detail: Option<Element>,
+    pub detail: Option<Node>,
     /// Primary action.
-    #[props(default)]
     pub primary_action: Option<SuccessAction>,
     /// Secondary action.
-    #[props(default)]
     pub secondary_action: Option<SuccessAction>,
     /// Replaces the default check mark.
-    #[props(default)]
-    pub icon: Option<Element>,
+    pub icon: Option<Node>,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
-/// A confirmation screen with a check mark and up to two actions.
-#[component]
-pub fn MziziSuccessScreen(props: MziziSuccessScreenProps) -> Element {
-    let root = if props.class.is_empty() {
-        "flex flex-col items-center gap-4 px-6 py-12 text-center".to_owned()
-    } else {
-        format!(
-            "flex flex-col items-center gap-4 px-6 py-12 text-center {}",
-            props.class
-        )
-    };
-    let has_actions = props.primary_action.is_some() || props.secondary_action.is_some();
-    rsx! {
-        div {
-            "data-slot": "mzizi-success-screen",
-            "data-portal": "https://mzizi.dev/components/mzizi-success-screen",
-            role: "status",
-            "aria-live": "polite",
-            style: entrance_style(props.prefers_reduced_motion),
-            class: "{root}",
-            div { class: "flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15",
-                if let Some(icon) = &props.icon {
-                    {icon}
-                } else {
-                    svg {
-                        width: "32",
-                        height: "32",
-                        view_box: "0 0 24 24",
-                        fill: "none",
-                        stroke: SUCCESS_STROKE,
-                        stroke_width: "2",
-                        stroke_linecap: "round",
-                        stroke_linejoin: "round",
-                        "aria-hidden": "true",
-                        path { d: "M5 12l5 5L20 7" }
-                    }
-                }
-            }
-            h2 { class: "text-xl font-bold text-foreground", style: "font-family: var(--font-serif);",
-                "{props.title}"
-            }
-            if let Some(message) = &props.message {
-                p { class: "max-w-sm text-sm text-muted-foreground", "{message}" }
-            }
-            if let Some(detail) = &props.detail {
-                {detail}
-            }
-            if has_actions {
-                div { class: "mt-4 flex gap-3",
-                    if let Some(action) = &props.primary_action {
-                        button {
-                            r#type: "button",
-                            class: PRIMARY,
-                            onclick: {
-                                let on_press = action.on_press;
-                                move |_| on_press.call(())
-                            },
-                            "{action.label}"
-                        }
-                    }
-                    if let Some(action) = &props.secondary_action {
-                        button {
-                            r#type: "button",
-                            class: SECONDARY,
-                            onclick: {
-                                let on_press = action.on_press;
-                                move |_| on_press.call(())
-                            },
-                            "{action.label}"
-                        }
-                    }
-                }
-            }
+impl Default for MziziSuccessScreenProps {
+    fn default() -> Self {
+        Self {
+            title: "Success".to_string(),
+            message: None,
+            detail: None,
+            primary_action: None,
+            secondary_action: None,
+            icon: None,
+            prefers_reduced_motion: false,
+            class: String::new(),
         }
     }
+}
+
+/// A confirmation screen with a check mark and up to two actions.
+#[must_use]
+pub fn node(props: &MziziSuccessScreenProps) -> Node {
+    let has_actions = props.primary_action.is_some() || props.secondary_action.is_some();
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-success-screen")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-success-screen",
+            )
+            .attr("role", "status")
+            .attr("aria-live", "polite")
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class("flex flex-col items-center gap-4 px-6 py-12 text-center")
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class(
+                        "flex size-16 items-center justify-center rounded-full \
+                        bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15",
+                    )
+                    .child(if let Some(icon) = &props.icon {
+                        Node::from(icon)
+                    } else {
+                        Node::from(
+                            el("svg")
+                                .attr("width", "32")
+                                .attr("height", "32")
+                                .attr("viewBox", "0 0 24 24")
+                                .attr("fill", "none")
+                                .attr("stroke", SUCCESS_STROKE)
+                                .attr("stroke-width", "2")
+                                .attr("stroke-linecap", "round")
+                                .attr("stroke-linejoin", "round")
+                                .attr("aria-hidden", "true")
+                                .child(el("path").attr("d", "M5 12l5 5L20 7")),
+                        )
+                    }),
+            )
+            .child(
+                el("h2")
+                    .class("text-xl font-bold text-foreground")
+                    .attr("style", "font-family: var(--font-serif);")
+                    .text(&props.title),
+            )
+            .child(props.message.as_ref().map(|message| {
+                el("p")
+                    .class("max-w-sm text-sm text-muted-foreground")
+                    .text(message)
+            }))
+            .child(&props.detail)
+            .child(has_actions.then(|| {
+                el("div")
+                    .class("mt-4 flex gap-3")
+                    .child(props.primary_action.as_ref().map(|action| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(PRIMARY)
+                            .on("click", "primary")
+                            .text(&action.label)
+                    }))
+                    .child(props.secondary_action.as_ref().map(|action| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(SECONDARY)
+                            .on("click", "secondary")
+                            .text(&action.label)
+                    }))
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziSuccessScreenProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

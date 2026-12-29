@@ -1,8 +1,8 @@
 {
   "n1-tokens": "mzizi-tokens",
-  "n2-primitives": "mzizi-ui",
-  "n3-brand": "mzizi-brand",
-  "n7-shell": "mzizi-shell",
+  "n2-primitives": "mzizi-roots",
+  "n3-brand": "mzizi-roots",
+  "n7-shell": "mzizi-roots",
   "n8-assurance": "mzizi-assurance",
   "n9-fundi": "mzizi-fundi",
   "n10-documentation": "mzizi-docs",
