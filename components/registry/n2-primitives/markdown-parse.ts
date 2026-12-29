@@ -408,6 +408,8 @@ export function collapseHtmlWs(s: string): string {
 // ─── Inlines ──────────────────────────────────────────────────────────────────────────────
 
 const PUNCT = new Set(Array.from("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"));
+/* The characters `parse` looks at one by one: every branch of its loop starts with one of these. */
+const INLINE_START = new Set(["\\", "`", "[", "*", "_", "~", "h"]);
 const isSpace = (c: string | undefined) => c === undefined || isWs(c);
 /** A word character: Unicode Alphabetic or Number, as Rust's `char::is_alphanumeric`. */
 const isWord = (c: string | undefined) =>
@@ -642,8 +644,12 @@ class InlineParser {
           continue;
         }
       }
-      buf += ch;
-      i++;
+      // Plain text, added a run at a time: one character at a time makes a string per character,
+      // and a long line then costs more in memory than in reading.
+      let end = i + 1;
+      while (end < to && !INLINE_START.has(s[end] ?? "")) end++;
+      buf += end === i + 1 ? ch : s.slice(i, end).join("");
+      i = end;
     }
     flush();
     return out;

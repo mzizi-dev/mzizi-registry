@@ -19,7 +19,7 @@ export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
     version: "4.80.0",
     title: "v4.80.0 — A row that says whether a plugin is connected",
     description:
-      "Releases the changes merged since v4.79.0 as the next minor (nyuchi/.github#80). Added: mzizi-plugin-item, one plugin or outside service with its state in words and a picture and one button to connect, sign in again or disconnect, and mzizi-plugin-state with its six states. Astro and React, contract app/plugin-item, drawn by mzizi-workspace.css. The Mzizi Roots crates stay at 0.25.0. CHANGELOG.md section [4.80.0] is the narrative.",
+      "Releases the changes merged since v4.79.0 as the next minor (nyuchi/.github#80). Added: mzizi-plugin-item, one plugin or outside service with its state in words and a picture and one button to connect, sign in again or disconnect, and mzizi-plugin-state with its six states. Astro and React, contract app/plugin-item, drawn by mzizi-workspace.css. Fixed: the Markdown reader takes a very long line in time that follows its length. The Mzizi Roots crates stay at 0.25.0. CHANGELOG.md section [4.80.0] is the narrative.",
     line: "public",
     line_rank: 1,
     major: 4,

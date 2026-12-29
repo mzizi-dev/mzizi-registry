@@ -19,6 +19,10 @@ Releases the changes merged since 4.79.0 as the next minor (nyuchi/.github#80). 
 - One plugin or outside service as a row: its mark, what it is for, its state in words and a picture, and one button (`action`), which is a link with `actionHref`. Six states in `mzizi-plugin-state`: not connected, connecting, connected, signed out, not working, turned off. A list with nothing to connect leaves out the state and the button.
 - Astro and React builds with the same markup and no class, contract `app/plugin-item`, drawn by `styles/pattern/mzizi-workspace.css`.
 
+### Fixed — a very long line of text costs the Markdown reader less (2026-12-29, #910)
+
+- `markdown-parse` adds plain text a run at a time. One character at a time made a string for each one, so a line over about 160,000 characters slowed down by more than its length. What it draws is the same.
+
 ## [4.79.0] - 2026-12-29
 
 Releases the changes merged since 4.78.0 as the next minor (nyuchi/.github#80). The side panel, the menu and the page parts take what the first app to use them needed. The Mzizi Roots crates stay at 0.25.0.
