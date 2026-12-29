@@ -1,0 +1,251 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-sidebar.css: the Mzizi look of an app's frame, its sidebar and the list
+ * of places in it, for an app that does not use Tailwind.
+ *
+ * It targets the attributes that app-shell and app-side-nav emit, and reads
+ * values only from tokens.css. Those components also carry Tailwind classes: an
+ * app that uses Tailwind is already drawn by them and does not load this sheet.
+ * What makes the drawer, the icon rail and the tooltips work is in the
+ * components' own styles, so it is not repeated here.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --card --foreground --fs-body --fs-small --muted
+ *   --muted-foreground --primary --radius-unit --ring
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The frame ────────────────────────────────────────────────────────────── */
+
+[data-slot="app-shell"] {
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="app-main"] {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+}
+[data-slot="app-topbar"] {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 3.5rem;
+  padding: 0.3125rem 0.875rem; /* mzizi-spacing-exempt: its buttons carry their own height */
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+[data-slot="topbar-brand"] { min-width: 0; }
+[data-slot="topbar-end"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+[data-slot="app-page"] {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1.0625rem;
+  &:focus { outline: none; }
+}
+[data-slot="app-page-body"] { display: grid; gap: 1.25rem; min-width: 0; }
+
+/* The frame's own buttons: open, close, collapse. */
+[data-slot="sidebar-mobile-foot"] > button,
+[data-slot="sidebar-collapse"],
+[data-slot="topbar-menu"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8125rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a square button around one picture */
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 2);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  & > svg { width: 1.25rem; height: 1.25rem; }
+  &:hover { background-color: var(--muted); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+
+/* ── The sidebar ──────────────────────────────────────────────────────────── */
+
+[data-slot="app-sidebar"] { background-color: var(--card); }
+[data-slot="sidebar-head"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 3.5rem;
+  padding: 0.3125rem 0.875rem; /* mzizi-spacing-exempt: what it holds carries its own height */
+  & > div { flex: 1; min-width: 0; }
+}
+[data-slot="sidebar-search"] { flex-shrink: 0; padding: 0.4375rem 0.875rem; }
+[data-slot="sidebar-body"] {
+  flex: 1;
+  min-height: 0;
+  padding: 0.4375rem 0.875rem 1.0625rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-slot="sidebar-foot"] {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  padding: 0.4375rem 0.875rem;
+  border-top: 1px solid var(--border);
+  & > [data-nav-text] { flex: 1; min-width: 0; }
+  /* The checkbox leaves the eye only: its label is the button. */
+  & > [data-shell-collapse] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & > [data-shell-collapse]:focus-visible + label { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+[data-slot="sidebar-collapse"] > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ── The places in it ─────────────────────────────────────────────────────── */
+
+[data-slot="side-nav"] { display: grid; gap: 1.0625rem; }
+[data-slot="nav-group"] {
+  min-width: 0;
+  & ul { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: rows of a list, each with its own height */
+  & ul[data-slot="nav-children"] {
+    margin-inline-start: 1.3125rem;
+    padding-inline-start: 0.5625rem; /* mzizi-spacing-exempt: the line that ties them to their parent */
+    border-inline-start: 1px solid var(--border);
+  }
+}
+[data-slot="nav-item"] { position: relative; min-width: 0; }
+[data-slot="nav-group-label"] {
+  margin: 0;
+  padding: 0.4375rem 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+}
+[data-nav-row] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.8125rem;
+  padding: 0.3125rem 0.875rem; /* mzizi-spacing-exempt: one line of words in a 45px row */
+  border-radius: calc(var(--radius-unit) * 2);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-decoration: none;
+  &:is(summary) { cursor: pointer; list-style: none; }
+  &:is(summary)::-webkit-details-marker { display: none; }
+  & > svg { flex-shrink: 0; width: 1.25rem; height: 1.25rem; color: var(--muted-foreground); }
+  & > svg:last-child:not(:first-child) { width: 1rem; height: 1rem; }
+  &:is(a[href], summary):hover { background-color: var(--muted); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  &[aria-current="page"] {
+    background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+    font-weight: 600;
+  }
+}
+[data-slot="nav-label"] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="nav-badge"] {
+  flex-shrink: 0;
+  padding-inline: 0.4375rem; /* mzizi-spacing-exempt: a tag beside a label */
+  border-radius: calc(var(--radius-unit) * 2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+[data-slot="nav-count"] {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+[data-slot="nav-count-label"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A place the person can't open: its name, and why. */
+[data-slot="nav-locked"] {
+  color: var(--muted-foreground);
+  & > [data-slot="nav-text"] { flex: 1; min-width: 0; }
+  & [data-slot="nav-label"] { display: block; }
+  & [data-slot="nav-note"] { display: block; font-size: var(--fs-small); overflow-wrap: anywhere; }
+}
+[data-slot="nav-lock"] { display: inline-flex; flex-shrink: 0; & > svg { width: 1rem; height: 1rem; } }
+[data-slot="nav-rail-link"] { display: none; }
+[data-slot="nav-tip"] {
+  z-index: 50;
+  display: none;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--foreground);
+  color: var(--background);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+@media (max-width: 63.99rem) {
+  [data-slot="sidebar-foot"][data-wide],
+  [data-slot="sidebar-foot"] > :is([data-shell-collapse], [data-slot="sidebar-collapse"]) { display: none; }
+}
+/* Large text on a small phone: names take a second line, not three letters. */
+@media (max-width: 19.99rem) {
+  [data-nav-row] { gap: 0.4375rem; padding-inline: 0.4375rem; } /* mzizi-spacing-exempt: the sidebar keeps its own inset */
+  [data-slot="nav-label"] { white-space: normal; overflow-wrap: anywhere; }
+  [data-nav-row] > svg:first-child:not(:last-child) { display: none; }
+}
+@media (min-width: 64rem) {
+  /* The rail holds pictures alone. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-slot="sidebar-body"], [data-slot="sidebar-foot"]) {
+    padding-inline: 0.3125rem; /* mzizi-spacing-exempt: one centred picture in a 56px column */
+  }
+  [data-slot="topbar-menu"],
+  [data-slot="topbar-brand"] { display: none; }
+  [data-slot="app-page"] { padding: 1.75rem 2rem; }
+}
+/* A desktop with a mouse: denser rows. */
+@media (min-width: 64rem) and (pointer: fine) {
+  [data-nav-row] { min-height: 2.25rem; }
+}

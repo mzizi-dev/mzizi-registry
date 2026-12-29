@@ -1260,6 +1260,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "drawer",
+      "type": "\"over\" | \"slide\"",
+      "required": false
+    },
+    {
       "name": "id",
       "type": "string",
       "required": false
