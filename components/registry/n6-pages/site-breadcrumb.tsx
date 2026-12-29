@@ -93,6 +93,7 @@ export function Breadcrumb({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          // nosemgrep (`<` is escaped, so a name can never close the element)
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />

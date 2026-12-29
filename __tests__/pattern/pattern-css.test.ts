@@ -8,8 +8,8 @@
  *   mzizi-theme.css  targets the button's attributes only, and reads only tokens.css variables.
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
  *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css, mzizi-reading-page.css,
- *                  card-deck.css, mzizi-workspace.css, mzizi-page.css, mzizi-sidebar.css and
- *                  mzizi-payment.css do the same.
+ *                  card-deck.css, mzizi-workspace.css, mzizi-page.css, mzizi-sidebar.css,
+ *                  mzizi-payment.css and mzizi-map.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -278,6 +278,11 @@ describe.each([
     "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx",
     ["payment-method", "payment-phone-input"],
   ],
+  [
+    "mzizi-map.css",
+    "n2-primitives/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
+    ["timeline-range", "map-layer"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -539,6 +544,30 @@ describe("the Bundu floor, resolved from tokens.css", () => {
     ]).toEqual([42, 36]);
   });
 
+  test("the floor never stretches an icon button: its drawn minimum is under every square size (#947)", () => {
+    const min = /min-height: min\(var\((--[\w-]+)\), var\((--[\w-]+)\)\);/.exec(
+      floor,
+    )!;
+    for (const tier of ["touch", "desktop"] as const) {
+      const drawn = Math.min(px(min[1]!, tier), px(min[2]!, tier));
+      expect(drawn, tier).toBe(tier === "touch" ? 42 : 28);
+      for (const size of ["--size-control-icon", "--size-control-sm"])
+        expect(drawn, `${size} on ${tier}`).toBeLessThanOrEqual(px(size, tier));
+    }
+    // The tap area is the pseudo-element's.
+    expect(floor).toMatch(
+      /::after \{[^}]*width: max\(100%, var\(--target-floor\)\);\s*height: max\(100%, var\(--target-floor\)\);/,
+    );
+  });
+
+  test("the map's round buttons are square too, and take no height from the tap area", () => {
+    const map = read("mzizi-map.css");
+    const body = /\[data-slot="timeline-move"\] \{([^}]*)/.exec(map)![1]!;
+    expect(body).toContain("width: var(--size-control-icon);");
+    expect(body).toContain("height: var(--size-control-icon);");
+    expect(body).not.toContain("min-height");
+  });
+
   test("the theme sizes the button from those tokens, never from a literal height", () => {
     const sized = rules(theme)
       .flatMap((r) => rules(r.body))
@@ -565,6 +594,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-sidebar",
     "mzizi-chat",
     "mzizi-payment",
+    "mzizi-map",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

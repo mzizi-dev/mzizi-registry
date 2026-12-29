@@ -1,0 +1,32 @@
+---
+/**
+ * MapZoomControls — the two buttons that bring a map nearer and take it farther:
+ * round buttons in one upright pill, with Mzizi's own plus and minus. It draws no
+ * map and knows no map library. The app puts it on the map, with `class` or a box
+ * of its own, and listens for a press on `[data-zoom="in"]` and `[data-zoom="out"]`.
+ * It turns a button off with `disabled` at the nearest and the farthest.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-map.css`, which an app
+ * loads once. For a map that can't mount a component, that sheet draws MapLibre's
+ * own buttons the same way.
+ */
+import Icon from "./site-icon.astro";
+
+interface Props {
+  /** False at the nearest the map goes. */
+  canZoomIn?: boolean;
+  /** False at the farthest the map goes. */
+  canZoomOut?: boolean;
+  /** The group's name. */
+  label?: string;
+  inLabel?: string;
+  outLabel?: string;
+  class?: string;
+}
+const { canZoomIn = true, canZoomOut = true, label = "Zoom", inLabel = "Zoom in", outLabel = "Zoom out", class: className } = Astro.props;
+---
+
+<div data-slot="map-zoom" role="group" aria-label={label} class={className}>
+  <button type="button" data-slot="map-zoom-button" data-zoom="in" aria-label={inLabel} disabled={!canZoomIn}><Icon name="plus" /></button>
+  <button type="button" data-slot="map-zoom-button" data-zoom="out" aria-label={outLabel} disabled={!canZoomOut}><Icon name="minus" /></button>
+</div>

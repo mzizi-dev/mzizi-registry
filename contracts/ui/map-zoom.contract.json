@@ -1,0 +1,172 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/map-zoom",
+  "title": "MapZoomControls",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "The two buttons that bring a map nearer and take it farther: round buttons in one upright pill.",
+  "implementations": {
+    "astro": {
+      "registry": "map-zoom",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ui/MapZoomControls.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "map-zoom",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "map-zoom",
+      "identity": "contract"
+    },
+    "related": []
+  },
+  "props": [
+    {
+      "name": "canZoomIn",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "False at the nearest the map goes: the button is turned off."
+    },
+    {
+      "name": "canZoomOut",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "False at the farthest the map goes: the button is turned off."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Zoom",
+      "description": "The group's name."
+    },
+    {
+      "name": "inLabel",
+      "type": "string",
+      "required": false,
+      "default": "Zoom in",
+      "description": "The name of the button that goes nearer."
+    },
+    {
+      "name": "outLabel",
+      "type": "string",
+      "required": false,
+      "default": "Zoom out",
+      "description": "The name of the button that goes farther."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes from the app, to put it in its place."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It draws no map and knows no map library, so it goes on any.",
+    "The app acts on a press: `onZoomIn` and `onZoomOut` in React, a click on `[data-zoom=\"in\"]` and `[data-zoom=\"out\"]` in the other builds.",
+    "At the nearest and the farthest the button that has nothing left to do is `disabled`.",
+    "It carries no class of its own: `styles/pattern/mzizi-map.css` draws it. Each button is drawn at 42px on touch and 36px on a desktop, and on touch its tap area is 45px. The two tap areas meet and never overlap.",
+    "The same sheet draws MapLibre's own buttons this way, for a map that cannot mount a component."
+  ],
+  "states": {
+    "default": {},
+    "nearest": {
+      "description": "The map is as near as it goes.",
+      "props": {
+        "canZoomIn": false
+      }
+    },
+    "farthest": {
+      "description": "The map is as far as it goes.",
+      "props": {
+        "canZoomOut": false
+      }
+    },
+    "localised": {
+      "description": "Every word passed in.",
+      "props": {
+        "label": "Ukuru hwemepu",
+        "inLabel": "Swedera pedyo",
+        "outLabel": "Enda kure"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "button"],
+    "keyboard": ["Tab reaches each button. Enter and Space press it."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The group and both buttons are named in words. The pictures are hidden from a screen reader."
+    ],
+    "wcag": ["1.4.11", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--elevation-md",
+      "--foreground",
+      "--muted-foreground",
+      "--ring",
+      "--size-control-icon",
+      "--target-floor"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "A map needs a script. With none the buttons are not shown.",
+    "with": "The app's own script moves the map."
+  },
+  "responsive": ["As wide as one button at every width."],
+  "contract": "contract\n  slot is \"map-zoom\"\n  role is \"group\"\n  label is \"Zoom\"\n  uses map-zoom-button\nend",
+  "checks": [
+    {
+      "say": "There are two buttons, and neither submits a form.",
+      "state": "*",
+      "select": "button[type=\"button\"][data-slot=\"map-zoom-button\"]",
+      "count": 2
+    },
+    {
+      "say": "One goes nearer, and is named.",
+      "select": "button[data-zoom=\"in\"][aria-label=\"Zoom in\"] > svg[data-icon=\"plus\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "One goes farther, and is named.",
+      "select": "button[data-zoom=\"out\"][aria-label=\"Zoom out\"] > svg[data-icon=\"minus\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "Both can be pressed.",
+      "select": "button[disabled]",
+      "count": 0
+    },
+    {
+      "say": "At the nearest only the first is off.",
+      "state": "nearest",
+      "select": "button[data-zoom=\"in\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "At the farthest only the second is off.",
+      "state": "farthest",
+      "select": "button[data-zoom=\"out\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "The names can be in another language.",
+      "state": "localised",
+      "select": "button[aria-label=\"Swedera pedyo\"]",
+      "count": 1
+    }
+  ]
+}

@@ -18,10 +18,14 @@ use std::cell::RefCell;
 use std::fs;
 use std::path::PathBuf;
 
-use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_frame, site_icon};
+use mzizi_roots::components::{
+    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, site_icon,
+};
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
+#[path = "common/map.rs"]
+mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
@@ -69,6 +73,7 @@ const RENDERED: &[&str] = &[
     "alert",
     "badge",
     "card",
+    "mzizi-chat-message",
     "markdown-renderer",
     "safe-area-frame",
     "site-icon",
@@ -107,6 +112,40 @@ fn render_state(registry: &str) -> String {
             class: class(),
             children: slot_children(),
         }),
+        "mzizi-chat-message" => {
+            use chat_message::{MessageFrom, MessageReceipt, RenderProps};
+            let from = match prop("from").as_deref() {
+                Some("me") => MessageFrom::Me,
+                Some("other") => MessageFrom::Other,
+                Some("assistant") => MessageFrom::Assistant,
+                _ => panic!("unknown speaker in contract"),
+            };
+            let mut props = RenderProps::new(from, prop("name").unwrap(), slot_children());
+            props.show_name = STATE.with(|s| s.borrow()["props"]["showName"].as_bool());
+            props.receipt = prop("receipt")
+                .as_deref()
+                .and_then(MessageReceipt::from_slug);
+            props.receipt_label = prop("receiptLabel");
+            props.time = prop("time");
+            props.datetime = prop("datetime");
+            props.message = prop("message");
+            if from == MessageFrom::Other {
+                props.attachments = vec![Node::element(
+                    "a",
+                    &[("href", "/f"), ("id", "f")],
+                    vec![Node::text("Photo")],
+                )];
+            }
+            if from == MessageFrom::Assistant {
+                props.children = vec![Node::element("p", &[], vec![Node::text("In November.")])];
+                props.actions = vec![Node::element(
+                    "button",
+                    &[("type", "button"), ("id", "c")],
+                    vec![Node::text("Copy")],
+                )];
+            }
+            chat_message::render(&props)
+        }
         "markdown-renderer" => {
             let heading_base = STATE.with(|s| s.borrow()["props"]["headingBase"].as_u64());
             markdown_renderer::render(&markdown_renderer::RenderProps {
@@ -151,7 +190,9 @@ fn render_state(registry: &str) -> String {
             class: class(),
         }),
         other => STATE
-            .with(|s| payment::render(other, &s.borrow()))
+            .with(|s| {
+                payment::render(other, &s.borrow()).or_else(|| map::render(other, &s.borrow()))
+            })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
 }
@@ -318,7 +359,9 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
         let registry = c["implementations"]["rs"]["registry"].as_str().unwrap();
         // A declared build with no renderer here would be skipped silently, so it must be listed.
         assert!(
-            RENDERED.contains(&registry) || payment::RENDERED.contains(&registry),
+            RENDERED.contains(&registry)
+                || payment::RENDERED.contains(&registry)
+                || map::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

@@ -85,7 +85,7 @@
       "name": "jsonLd",
       "type": "string | Record<string, unknown>",
       "required": false,
-      "description": "JSON-LD: an object (serialised, `<` escaped) or a JSON string written verbatim (a server-filled `{{{json_ld}}}`)."
+      "description": "JSON-LD: an object, or a string of JSON such as a server-filled `{{{json_ld}}}`. `<` is escaped in both."
     }
   ],
   "slots": [],
