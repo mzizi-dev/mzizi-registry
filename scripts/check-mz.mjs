@@ -5,12 +5,10 @@
 // contract. Like a `.rs` with no crate compiling it, a `.mz` that nothing checks is bytes
 // no toolchain verifies, so this runs in CI from the commit that adds the first one.
 //
-// `mz` is built from mzizi-dev/mzizi at the commit pinned in `scripts/mz-pin`. Point MZ at
-// the binary:
+// `mz` is the Mzizi CLI, @nyuchi/mzizi-cli at the version in `scripts/mz-pin`. Point MZ at it:
 //
-//   git clone https://github.com/mzizi-dev/mzizi ../mzizi && git -C ../mzizi checkout "$(cat scripts/mz-pin)"
-//   cargo build --release --manifest-path ../mzizi/compiler/Cargo.toml --bin mz
-//   MZ=../mzizi/target/release/mz pnpm mz:check
+//   npm install --prefix /tmp/mz "@nyuchi/mzizi-cli@$(cat scripts/mz-pin)"
+//   MZ=/tmp/mz/node_modules/.bin/mz pnpm mz:check
 //
 // Today `mz` checks a component and evaluates its contract; it does not lower a component
 // to Rust (only a `service` lowers). The `.rs` sibling stays hand-written and is held to
@@ -26,7 +24,7 @@ const MZ = process.env.MZ
 
 if (!MZ || !existsSync(MZ)) {
   console.error(
-    "✖ set MZ to the `mz` binary built from mzizi-dev/mzizi at the commit in scripts/mz-pin " +
+    "✖ set MZ to the `mz` of @nyuchi/mzizi-cli at the version in scripts/mz-pin " +
       "(see the header of scripts/check-mz.mjs)."
   )
   process.exit(1)
