@@ -448,6 +448,8 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-place-card": "n3",
   "mzizi-platform": "n1",
   "mzizi-platform-health": "n8",
+  "mzizi-plugin-item": "n6",
+  "mzizi-plugin-state": "n6",
   "mzizi-prefetch-boundary": "n5",
   "mzizi-product-card": "n3",
   "mzizi-product-results": "n3",

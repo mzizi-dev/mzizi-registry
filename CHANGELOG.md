@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.80.0] - 2026-12-29
+
+Releases the changes merged since 4.79.0 as the next minor (nyuchi/.github#80). The Mzizi Roots crates stay at 0.25.0.
+
+### Added — `mzizi-plugin-item`, a row that says whether a plugin is connected (2026-12-29, #910)
+
+- One plugin or outside service as a row: its mark, what it is for, its state in words and a picture, and one button (`action`), which is a link with `actionHref`. Six states in `mzizi-plugin-state`: not connected, connecting, connected, signed out, not working, turned off. A list with nothing to connect leaves out the state and the button.
+- Astro and React builds with the same markup and no class, contract `app/plugin-item`, drawn by `styles/pattern/mzizi-workspace.css`.
+
 ## [4.79.0] - 2026-12-29
 
 Releases the changes merged since 4.78.0 as the next minor (nyuchi/.github#80). The side panel, the menu and the page parts take what the first app to use them needed. The Mzizi Roots crates stay at 0.25.0.
