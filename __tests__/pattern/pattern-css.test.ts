@@ -346,7 +346,8 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     const used = [
       ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!)),
     ];
-    const own = ["--shell-accent", "--app-sidebar-w"]; // its own, and AppShell's
+    // its own, AppShell's, and the mineral strip's
+    const own = ["--shell-accent", "--app-sidebar-w", "--strip-room"];
     const tokens7 = used
       .filter((v) => !v.startsWith("--color-") && !own.includes(v))
       .sort();
