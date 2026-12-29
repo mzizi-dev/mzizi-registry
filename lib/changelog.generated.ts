@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.83.0",
+    title: "v4.83.0 — An app's own links, and fixes",
+    description:
+      "Releases the changes merged since v4.82.0 as the next minor (nyuchi/.github#80). Added: mzizi-header, mzizi-sidebar and mzizi-bottom-nav take linkAs, such as Next.js's Link; mzizi-sidebar shows a locked place with its reason; mzizi-discovery takes article dates, theme colour, icons and a manifest, and builds a BlogPosting; mzizi-resilience has a fallback chain that can be awaited, reasons for each failure, a set of breakers and a store for the last good answer. Fixed: a message bubble no longer shows read when no state was given; a conversation shows its unread count without a preview; mzizi-settings-page follows a changed activeSection. The Rust crates move to 0.27.0; mzizi-resilience has three breaking changes, listed in CHANGELOG.md.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 83,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2026-12-29T00:00:00.000+00:00",
+    created_at: "2026-12-29T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude-code",
+    entry_order: 0,
+  },
+  {
     version: "4.82.0",
     title: "v4.82.0 — One thing still to do, at the top of an app",
     description:

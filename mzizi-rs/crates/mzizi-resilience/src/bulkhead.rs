@@ -32,7 +32,7 @@ impl Bulkhead {
     /// A bulkhead, or the reason the settings are invalid. `max_queue` may be 0.
     pub fn new(max_concurrent: u32, max_queue: u32) -> Result<Self, ConfigError> {
         if max_concurrent == 0 {
-            return Err(ConfigError("max_concurrent must be at least 1"));
+            return Err(ConfigError::MaxConcurrent);
         }
         Ok(Self {
             max_concurrent,

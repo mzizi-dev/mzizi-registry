@@ -3031,7 +3031,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Concurrency isolation pattern inspired by Resilience4j Bulkhead. Limits how many concurrent calls can hit a single dependency so one slow service cannot consume all available connections and starve other operations. Named after ship bulkheads that prevent a single hull breach from sinking the whole vessel. Supports both semaphore-style (max concurrent) and queue-style (max waiting) isolation. Integrates with observability for tracking concurrent call counts and rejection rates.",
+      "description": "Concurrency isolation pattern inspired by Resilience4j Bulkhead. Limits how many concurrent calls can hit a single dependency so one slow service cannot consume all available connections and starve other operations. Named after ship bulkheads that prevent a single hull breach from sinking the whole vessel. Supports both semaphore-style (max concurrent) and queue-style (max waiting) isolation. Integrates with observability for tracking concurrent call counts and rejection rates. This item is TypeScript; the Rust build is the module bulkhead of the mzizi-resilience crate on crates.io, held to contracts/lib/bulkhead.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Isolating slow external API calls (Tomorrow.io, Anthropic), Preventing connection exhaustion to payment providers, Limiting concurrent database queries per service, Protecting AI service calls during traffic spikes, Third-party registry lookups with concurrency caps.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/bulkhead",
       "files": [
         {
@@ -6529,7 +6529,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Netflix Hystrix-inspired circuit breaker with CLOSED/OPEN/HALF_OPEN state machine.",
+      "description": "Netflix Hystrix-inspired circuit breaker with CLOSED/OPEN/HALF_OPEN state machine. This item is TypeScript; the Rust build is the module breaker of the mzizi-resilience crate on crates.io, held to contracts/lib/circuit-breaker.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Protecting calls to third-party APIs that may fail, Guarding payment gateway calls during outages, Preventing cascade failures when a service is degraded, AI service call protection during model outages, Fallback coordination during dependency failures.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/circuit-breaker",
       "files": [
         {
@@ -8813,7 +8813,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Sequential fallback strategy — try stages in order, return first success.",
+      "description": "Sequential fallback strategy — try stages in order, return first success. This item is TypeScript; the Rust build is the module chain of the mzizi-resilience crate on crates.io, held to contracts/lib/fallback-chain.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Degraded-mode content delivery (full → cache → placeholder), Multi-source data retrieval with fallbacks, Weather data with primary and backup providers, Payment processing with backup gateway, Translation with fallback language models.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/fallback-chain",
       "files": [
         {
@@ -12109,7 +12109,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: up to five items that share a 68px pill equally, each a button holding its icon and its name, the current one filling its share, with an optional round button to the pill's right (aside), 18px in from the sides and 16px off the bottom, on a solid strip in the page's own colour. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
-      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall, Larger text keeps the current item's name and shows the others as icons, An item set apart shows its icon only and keeps its name for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
+      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall, Larger text keeps the current item's name and shows the others as icons, An item set apart shows its icon only and keeps its name for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-bottom-nav.tsx",
@@ -12133,7 +12133,8 @@
           "hideFrom sets the width where a sidebar takes over",
           "BOTTOM_NAV_CLEARANCE keeps the last row clear",
           "Clears the home indicator (safe area)",
-          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell"
+          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell",
+          "The app's own link component (linkAs), such as Next.js's Link"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14229,7 +14230,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The Bundu header every product opens with: the seven-mineral strip down the left edge, the button that opens the sidebar, the product's mark and name in the serif, its sections, and one capsule of plain icons in the brand accent: search, the product's own action and profile, always in that order, without the ones a product does not have. The mark is the brand's, or one of the product's own (logo). 63px tall on a phone and 70px from the md breakpoint, plus the safe area. Notifications and the app switcher live in the profile, so its button carries the unread mark.",
-      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: One icon group, always in this order: search, the product's own action, profile. A product leaves out what it does not have, A mark of the product's own (logo), in place of the brand's, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections, An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
+      "docs": "Use it for: App header across all Nyuchi ecosystem apps, Desktop nav with responsive mobile pill actions, Primary brand identity header, Shared navigation bar with per-app accent colour, Sticky header with brand-aware controls.\nVariants: with sidebar button, with back button, brand on phone only.\nIncludes: One icon group, always in this order: search, the product's own action, profile. A product leaves out what it does not have, A mark of the product's own (logo), in place of the brand's, Mineral strip down the left edge (mineralStrip), Takes the page's surface once the page has scrolled, Unread mark on the profile button, No built-in links: the product passes its own sections, An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: Every control is a link or a button at least 45px on touch, in reading order, with a visible focus ring, aria-current on the current section and icon, The unread count is read out with the profile button's name, External links say they open in a new tab.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-header",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-header.tsx",
@@ -14252,7 +14253,8 @@
           "Takes the page's surface once the page has scrolled",
           "Unread mark on the profile button",
           "No built-in links: the product passes its own sections",
-          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell"
+          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell",
+          "The app's own link component (linkAs), such as Next.js's Link"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -16720,7 +16722,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "Self-monitoring, self-healing resilience node that wires observability, circuit-breaker, bulkhead, rate-limiter, retry, timeout, fallback-chain, and chaos testing into a single composition for brand components. Implements all 7 Resilience4j patterns (Netflix Hystrix successor): CircuitBreaker, Retry, RateLimiter, Bulkhead, TimeLimiter, FallbackChain, and ChaosInjection. Exports MziziSection (wraps any UI section with error boundary + skeleton + observability + health tracking), useResilientFetch (data fetching with full resilience stack), MziziHealthMonitor (singleton aggregating health across all sections), MziziHealthPanel (admin health visualization), and the withResilience decorator that composes all patterns in the correct order. Every brand component renders inside a MziziSection so the infrastructure permanently monitors itself. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
+      "description": "Self-monitoring, self-healing resilience node that wires observability, circuit-breaker, bulkhead, rate-limiter, retry, timeout, fallback-chain, and chaos testing into a single composition for brand components. Implements all 7 Resilience4j patterns (Netflix Hystrix successor): CircuitBreaker, Retry, RateLimiter, Bulkhead, TimeLimiter, FallbackChain, and ChaosInjection. Exports MziziSection (wraps any UI section with error boundary + skeleton + observability + health tracking), useResilientFetch (data fetching with full resilience stack), MziziHealthMonitor (singleton aggregating health across all sections), MziziHealthPanel (admin health visualization), and the withResilience decorator that composes all patterns in the correct order. Every brand component renders inside a MziziSection so the infrastructure permanently monitors itself. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. This item is the React build. The Rust crate mzizi-resilience, on crates.io, holds the state machines underneath (circuit breaker, retry backoff, bulkhead, rate limiter, fallback chain, deadline) and has no health panel or section wrapper; this React build does not run on it, and there is no WASM build.",
       "docs": "Use it for: Design token infrastructure, All layers consume L1.\nVariants: default.\nIncludes: Y-axis vertical spine, CSS custom properties, Multi-platform generators.\nAccessibility: Defines focus ring tokens, Touch target minimums, Contrast-safe pairings.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-resilience",
       "files": [
         {
@@ -17200,8 +17202,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["identity"],
       "dependencies": [],
-      "description": "Standard settings page orchestrator with sidebar navigation on desktop and accordion sections on mobile. Groups settings into titled sections with consistent row patterns (toggle, select, link, destructive). Every app and the global platform settings use this layout.",
-      "docs": "Use it for: pulse, campfire, events, planner, wallet.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-settings-page",
+      "description": "Standard settings page: a title, a list of sections and the section shown. The sections stand beside the content on a wide screen and are one row that scrolls sideways on a phone. It is the page's main landmark; inside a shell that draws its own, such as mzizi-dashboard-layout, pass landmark={false}. It follows a changed activeSection. For the rows, use mzizi-settings-group and mzizi-settings-row.",
+      "docs": "Use it for: pulse, campfire, events, planner, wallet.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: The page's main landmark, named by title; landmark={false} leaves it to the shell, Section buttons at least 45px tall on touch.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-settings-page",
       "files": [
         {
           "path": "components/registry/n13-identity/mzizi-settings-page.tsx",
@@ -17211,10 +17213,8 @@
       ],
       "meta": {
         "a11y": [
-          "role=main",
-          "aria-label",
-          "Loading state with skeleton",
-          "Focus management"
+          "The page's main landmark, named by title; landmark={false} leaves it to the shell",
+          "Section buttons at least 45px tall on touch"
         ],
         "collection": "identity",
         "features": [
@@ -17363,7 +17363,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The sidebar of a product with sections: its mark and name, grouped links with icons and badges, and a foot with the theme button and an optional version. The mineral strip runs across the top unless the page draws it down its left edge.",
-      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration.\nAccessibility: Focus-visible ring on interactive elements, A named nav landmark per section, aria-current=\"page\" on the current item.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
+      "docs": "Use it for: Desktop sidebar across all Nyuchi ecosystem apps, Section-based navigation with mineral accent strip, Standardized left-side app navigation, Multi-section workspace navigation, Brand-consistent desktop navigation.\nVariants: default.\nIncludes: App shell infrastructure, Cross-layer wiring (L7→L8→L9), data-slot + data-portal DOM attributes, Harness integration, An item the person may not open (locked) shows a padlock and the reason in words, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: Focus-visible ring on interactive elements, A named nav landmark per section, aria-current=\"page\" on the current item, A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-sidebar",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-sidebar.tsx",
@@ -17375,14 +17375,17 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "A named nav landmark per section",
-          "aria-current=\"page\" on the current item"
+          "aria-current=\"page\" on the current item",
+          "A locked item is no link and has no address; Tab reaches it and a screen reader reads the reason"
         ],
         "collection": "shell",
         "features": [
           "App shell infrastructure",
           "Cross-layer wiring (L7→L8→L9)",
           "data-slot + data-portal DOM attributes",
-          "Harness integration"
+          "Harness integration",
+          "An item the person may not open (locked) shows a padlock and the reason in words",
+          "The app's own link component (linkAs), such as Next.js's Link"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -20927,7 +20930,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Token bucket rate limiter inspired by Resilience4j RateLimiter. Controls request frequency to protect API quotas (Tomorrow.io, Anthropic, government registries) and prevent thundering herd problems. Supports configurable limits per time window, burst allowance, and queue-based waiting. Integrates with observability for tracking request rates, rejections, and quota utilization. Critical for the Nyuchi 7-layer architecture where multiple data sources have different rate limits.",
+      "description": "Token bucket rate limiter inspired by Resilience4j RateLimiter. Controls request frequency to protect API quotas (Tomorrow.io, Anthropic, government registries) and prevent thundering herd problems. Supports configurable limits per time window, burst allowance, and queue-based waiting. Integrates with observability for tracking request rates, rejections, and quota utilization. Critical for the Nyuchi 7-layer architecture where multiple data sources have different rate limits. This item is TypeScript; the Rust build is the module rate_limit of the mzizi-resilience crate on crates.io, held to contracts/lib/rate-limiter.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Protecting API quotas (Tomorrow.io, Anthropic, government registries), User-side rate limiting to prevent abuse, Preventing thundering herd on popular endpoints, Burst-allowing limits for legitimate spikes, Quota tracking for multi-tenant services.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/rate-limiter",
       "files": [
         {
@@ -21767,7 +21770,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Retry with exponential backoff, jitter, and configurable retry predicates.",
+      "description": "Retry with exponential backoff, jitter, and configurable retry predicates. This item is TypeScript; the Rust build is the module retry of the mzizi-resilience crate on crates.io, held to contracts/lib/retry.contract.json, and the two do not behave the same in every case yet.",
       "docs": "Use it for: Transient network failure recovery, Retrying flaky third-party API calls, Database query retry on deadlock, Upload retry with exponential backoff, Idempotent operation retry after timeout.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/retry",
       "files": [
         {

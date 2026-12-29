@@ -28,6 +28,7 @@ interface MziziMessageBubbleProps {
   content: string
   variant?: BubbleVariant
   timestamp?: string
+  /** How far a sent message got. Nothing is drawn when left out: never guess that it was read. */
   deliveryStatus?: DeliveryStatus
   senderName?: string
   senderAvatar?: string
@@ -41,7 +42,7 @@ function MziziMessageBubble({
   content,
   variant = "received",
   timestamp,
-  deliveryStatus = "read",
+  deliveryStatus,
   senderName,
   senderAvatar,
   reactions,
@@ -79,8 +80,7 @@ function MziziMessageBubble({
       .map((n) => n[0])
       .join("")
       .slice(0, 2) || ""
-  const ds = deliveryIcons[deliveryStatus]
-  const StatusIcon = ds.icon
+  const ds = deliveryStatus && deliveryIcons[deliveryStatus]
 
   return (
     <div
@@ -127,7 +127,7 @@ function MziziMessageBubble({
           )}
         >
           {timestamp && <span className="text-sm text-muted-foreground/50">{timestamp}</span>}
-          {isSent && <StatusIcon className="size-3" style={{ color: ds.color }} />}
+          {isSent && ds && <ds.icon className="size-3" style={{ color: ds.color }} />}
         </div>
         {/* Reactions */}
         {reactions && reactions.length > 0 && (

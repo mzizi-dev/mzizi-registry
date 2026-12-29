@@ -10,6 +10,68 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.83.0] - 2026-12-29
+
+Releases the changes merged since 4.82.0 as the next minor (nyuchi/.github#80). The React shell takes an app's own link component, and five older faults are fixed. The Mzizi Roots crates move to 0.27.0.
+
+### Added — the React shell takes the app's own link component, and the sidebar shows a locked place (2026-12-29, #941)
+
+Refs #903.
+
+- `mzizi-header`, `mzizi-sidebar` and `mzizi-bottom-nav` take `linkAs`, as `mzizi-footer` does: pass Next.js's `Link`, so that a page change needs no full load. Without it they draw a plain `<a>`, with the same markup as before. A header section marked `external` stays a plain link.
+- `mzizi-sidebar`: an item takes `locked`, the reason in a few words, as in `app-side-nav`. The row shows its name, the reason and a padlock. It is no link and carries no address, Tab reaches it, and a screen reader reads the reason. The app's server still has to refuse the page.
+
+### Added — `mzizi-discovery`: article dates, theme colour, icons, manifest and blog posts (2026-12-29, #941)
+
+Refs #707.
+
+- `SeoConfig` takes `published_time`, `modified_time`, `theme_colors`, `icons` and `manifest`. All are optional, and without them the head is the same as before, byte for byte.
+- `blog_posting(...)` builds a `BlogPosting` for JSON-LD.
+- `SeoConfig` and `Metadata` have public fields, so a struct literal that lists every field and does not end in `..Default::default()` needs it now.
+
+### Fixed — a chat no longer says a message was read when nobody said so (2026-12-29, #941)
+
+Refs #910.
+
+- `mzizi-message-bubble`: with no `deliveryStatus` it shows no delivery mark. It used to show "read". An app that relied on that must now pass `deliveryStatus="read"`.
+- `mzizi-conversation-row`: the unread count shows when there is no message preview too.
+
+### Fixed — `mzizi-settings-page` follows the section it is given, and can leave the main landmark to the shell (2026-12-29, #941)
+
+Refs #866.
+
+- It follows `activeSection` when it changes. It used to read it once.
+- Inside a shell that draws the page's `<main>`, pass `landmark={false}`, so that the page has one main landmark. The default is as before. The landmark is now named by `title`.
+- A section button is at least 45px tall on touch (`min-h-touch-min`), in place of 48px. The notes no longer say that it is an accordion on a phone, which it never was.
+
+### Fixed — the N4 and N5 pages say what ships in Rust (2026-12-29, #941)
+
+Refs #706. N4 (safety) has no Rust yet, and its page no longer says that it does. N5 (resilience) said that no Rust ships; the crate `mzizi-resilience` does, and its state is now `shipped`. The TypeScript primitives are not rewritten to it yet.
+
+### Changed — `mzizi-resilience` fills the gaps found in a Cloudflare Worker (2026-12-29, #941)
+
+Refs #711, #472. The crate is still below 1.0, so this ships in a minor. **Breaking** for code that does one of these:
+
+- **Builds or reads `ConfigError` as text.** It is now an enum with one variant per rule, such as `ConfigError::Window`. `err.0` and `ConfigError("...")` no longer compile. Match on the variant, or use `to_string()`, whose words are the same.
+- **Builds `AllFailed { stages }` or matches it without `..`.** It now also holds why each stage failed. Compare `err.stages` instead.
+- **Relies on a half-open probe holding its place for ever.** After the cooldown, a probe that has not reported gives up its place and the next call becomes the probe. If your calls can take longer than the cooldown, set a longer time with `Breaker::with_probe_timeout`.
+
+A build that denies warnings may also stop on an ignored `Permit` or `Admission`: both are now `#[must_use]`.
+
+Added:
+
+- `chain::Chain`, a fallback chain that takes one result at a time, so a stage can be a fetch you await. `run` works as before, and `run_with` turns each error into a reason.
+- `chain::Reason`: `BreakerOpen`, `Timeout`, `Rejected`, `Failed` or `Empty`. `AllFailed` gives one per stage, for the first eight, and never any error text.
+- `breaker_set::BreakerSet`, one breaker per dependency up to a maximum, with a documented way to keep it in a Worker that leaks nothing. A full set refuses a new key and never forgets an open circuit.
+- `last_good::LastGood`, a bounded store for the last good answer. It cannot store "not found", because then anyone could push out the real answers by asking for made-up URLs.
+- `Deadline::child` and `Deadline::min`, for a smaller budget inside a request's budget.
+- Contracts `lib/breaker-set` and `lib/last-good`. The breaker, fallback chain and deadline contracts are at 1.1.0.
+
+### Fixed — the registry says where the Rust resilience code is (2026-12-29, #941)
+
+- `mzizi-rs/crate-for-node.json` maps `n5-resilience` to `mzizi-resilience`, not `mzizi-data`. No N5 item has a `.rs` file yet, so no API answer changes.
+- `mzizi-resilience`, `circuit-breaker`, `retry`, `bulkhead`, `rate-limiter` and `fallback-chain` name the crate in their descriptions. `mzizi-resilience` said that no Rust crate existed, and so did the N5 doctrine page.
+
 ### Fixed — `mz floor` finds nothing in the pattern stylesheets again (2026-12-29, #939)
 
 - The chat, page, shell and workspace styles say why nine lines go under a spacing or leading floor on purpose, such as an icon-only button or a heading. No value changed, so nothing looks different (#938).

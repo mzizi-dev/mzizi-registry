@@ -6,8 +6,12 @@ import { cn } from "@/lib/utils"
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI SETTINGS PAGE — Layer 6 Page Orchestrator
    
-   Standard settings layout. Sidebar nav on desktop, accordion
-   on mobile. Consistent setting row patterns.
+   Standard settings layout. The sections are a list beside the
+   content from the md breakpoint, and one row that scrolls sideways
+   above it on a phone.
+
+   Inside a shell that draws the page's <main>, such as
+   `mzizi-dashboard-layout`, pass `landmark={false}`: a page has one.
    ✅ HARNESS  ✅ TOKENS  ✅ RESPONSIVE  ✅ TOUCH 45px+
    ═══════════════════════════════════════════════════════════════ */
 
@@ -19,9 +23,12 @@ interface SettingSection {
 interface MziziSettingsPageProps {
   title?: string
   sections: SettingSection[]
+  /** The section shown. The page follows it when it changes, and moves by itself on a press. */
   activeSection?: string
   onSectionChange?: (id: string) => void
   children: React.ReactNode
+  /** The page's main landmark. Turn it off inside a shell that draws its own: a page has one. */
+  landmark?: boolean
   className?: string
 }
 
@@ -31,16 +38,23 @@ export function MziziSettingsPage({
   activeSection,
   onSectionChange,
   children,
+  landmark = true,
   className,
 }: MziziSettingsPageProps) {
   const [active, setActive] = React.useState(activeSection || sections[0]?.id)
+  // The address or the app moved to another section: show that one.
+  const [given, setGiven] = React.useState(activeSection)
+  if (activeSection !== given) {
+    setGiven(activeSection)
+    if (activeSection) setActive(activeSection)
+  }
 
   return (
     <div
       data-slot="mzizi-settings-page"
       data-portal="https://mzizi.dev/components/mzizi-settings-page"
-      role="main"
-      aria-label="Settings"
+      role={landmark ? "main" : undefined}
+      aria-label={landmark ? title : undefined}
       className={cn("min-h-screen bg-background", className)}
     >
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
@@ -57,7 +71,7 @@ export function MziziSettingsPage({
                     onSectionChange?.(s.id)
                   }}
                   className={cn(
-                    "flex min-h-[48px] shrink-0 items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex min-h-touch-min shrink-0 items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-sm font-medium transition-colors",
                     active === s.id
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"

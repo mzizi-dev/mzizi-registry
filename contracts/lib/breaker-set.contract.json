@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/lib-contract.schema.json",
+  "name": "lib/breaker-set",
+  "title": "Breaker set",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "lib",
+  "summary": "One circuit breaker per dependency, in one bounded place that outlives a request.",
+  "implementations": {
+    "rs": {
+      "crate": "mzizi-resilience",
+      "module": "breaker_set"
+    },
+    "ts": null,
+    "py": null
+  },
+  "config": [
+    {
+      "name": "template",
+      "type": "Breaker",
+      "description": "The settings each new breaker starts with."
+    },
+    {
+      "name": "max_breakers",
+      "type": "usize",
+      "min": 1,
+      "description": "How many dependencies the host has."
+    }
+  ],
+  "operations": [
+    {
+      "signature": "new(template, max_breakers)",
+      "returns": "Result<BreakerSet, ConfigError>",
+      "description": "An empty set."
+    },
+    {
+      "signature": "breaker(key)",
+      "returns": "Result<&mut Breaker, SetFull>",
+      "description": "The key's breaker, made on first use."
+    },
+    {
+      "signature": "insert(key, settings)",
+      "returns": "Result<(), SetFull>",
+      "description": "Give one key settings of its own; its breaker starts closed."
+    },
+    {
+      "signature": "states(now)",
+      "returns": "iterator of (key, State)",
+      "description": "Each dependency's state, for a health report."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "isolated",
+      "text": "Each dependency has its own circuit.",
+      "test": "each_dependency_has_its_own_circuit"
+    },
+    {
+      "id": "bounded",
+      "text": "A full set refuses a new key and never drops a breaker to make room.",
+      "test": "a_full_set_refuses_a_new_key_and_forgets_nothing"
+    },
+    {
+      "id": "own-settings",
+      "text": "A dependency can have its own settings.",
+      "test": "a_dependency_can_have_its_own_settings"
+    },
+    {
+      "id": "foreign-permit",
+      "text": "A permit from another breaker is ignored.",
+      "test": "a_permit_from_another_breaker_is_ignored"
+    },
+    {
+      "id": "zero-size",
+      "text": "A set for no dependencies is refused.",
+      "test": "a_set_for_no_dependencies_is_refused"
+    }
+  ],
+  "fixtures": [],
+  "gaps": [
+    "No TypeScript or Python build (mzizi-registry#472): this contract is held by the Rust crate only."
+  ]
+}
