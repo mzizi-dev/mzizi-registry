@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface Participant {
@@ -13,7 +14,8 @@ interface Participant {
 
 interface SplitBillProps extends React.ComponentProps<"div"> {
   totalAmount: number
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   participants: Participant[]
   splitType?: "equal" | "custom"
   onSplitTypeChange?: (type: "equal" | "custom") => void
@@ -25,7 +27,7 @@ interface SplitBillProps extends React.ComponentProps<"div"> {
 
 function SplitBill({
   totalAmount,
-  currency = "MXT",
+  currency: currencyProp,
   participants,
   splitType = "equal",
   onSplitTypeChange,
@@ -36,6 +38,7 @@ function SplitBill({
   className,
   ...props
 }: SplitBillProps) {
+  const currency = requireCurrency(currencyProp, "split-bill")
   const subtotal = totalAmount + tip
   const equalShare = participants.length > 0 ? subtotal / participants.length : 0
   const paidCount = participants.filter((p) => p.paid).length

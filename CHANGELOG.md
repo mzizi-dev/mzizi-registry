@@ -10,6 +10,23 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — **Breaking**: no part guesses a currency, a payment provider or a token (2026-12-29, #PR)
+
+Refs #569. Thirty-four older React parts fell back to US dollars, a platform token or a list of mobile money services when an app passed none, so a forgotten setting showed the wrong money. Now the app always says. An app that copied a part keeps its copy as it is until it installs the part again.
+
+- **Pass `currency`** to `cart-item`, `currency-input`, `escrow-status`, `fare-calculator`, `invoice-row`, `mzizi-balance-display`, `mzizi-offer-card`, `mzizi-payment-summary`, `mzizi-product-card`, `mzizi-transaction-row`, `order-summary` (with the older `items`), `price-display`, `revenue-dashboard-widget`, `send-money-flow`, `split-bill` and `transaction-receipt`, and to `formatCurrency` from `mzizi-locale`. TypeScript asks for it.
+- **Pass `currency` when there is an amount** to `mzizi-job-card` (`salary`), `mzizi-listing-card`, `mzizi-registration-card`, `mzizi-rsvp-button` and `mzizi-ticket-card` (a price that is a number and not 0), `mzizi-route-planner` and `route-card` (`fare`), `payment-page` (`amount`), `subscription-gate` (`price`) and `vehicle-card` (`pricePerDay`). In the same way `token-row` needs `valueCurrency`, and `wallet-page` needs `valueCurrency` for a token's value unless the balance has a currency.
+- A missing currency stops the render with an error that names the part and the prop, from `requireCurrency`, new in `money`. A free or already written price needs none.
+- `currency-input`: `currencies` is required with `onCurrencyChange`. There is no built-in list.
+- `mobile-money-selector`: `providers` is required and shown in the app's order. The phone number's example comes from `phonePlaceholder`. A new page can use `payment-method-picker`, which needs no script.
+- `wallet-card`: `tokenType` is replaced by `symbol`, `name` and `mineral`. `token-balance-card`: `symbol` is any text, and each balance takes its own `mineral` and `fiatCurrency`. Both need `fiatCurrency` with a fiat value, and draw in cobalt when no mineral is given.
+- `gas-estimator`: `estimatedNhc` is `estimatedFee`, `isMitHolder` is `isStaticPrice`, and `feeUnit` is required.
+- `mzizi-wallet-gate`: `requiredToken` is `{ label, description, color }` in the app's words, and `networks` names where to switch to.
+
+### Fixed — two prices always read as US dollars (2026-12-29, #PR)
+
+Refs #569. `mzizi-ticket-card` and the token values in `wallet-page` wrote `$` whatever the currency was. They now format in the currency they are given. `mzizi-ticket-card` also takes `locale`.
+
 ## [4.84.0] - 2026-12-29
 
 Releases the changes merged since 4.83.0 as the next minor (nyuchi/.github#80). An app's side menu opens and closes from one button, follows a swipe, and can take a quarter of a desktop. Two new parts: choosing an icon and a colour, and copying text from the page.

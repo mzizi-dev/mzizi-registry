@@ -44,6 +44,11 @@ architecture it's also public so mzizi should never limit to our providers."
 `money`, `app/money`, `app/plan-summary` and the parts of a pay page (`ui/order-summary`,
 `ui/payment-method-picker`, `ui/payment-status`, `ui/payment-receipt`) follow it, and
 `__tests__/components/provider-neutral-billing.test.ts` scans them for provider names,
-platform tokens and currency or locale defaults. The older payment components
-(`price-display`, `currency-input`, `mobile-money-selector`, `wallet-card` and others)
-predate it and are brought to it in phase 2 of the payment framework.
+platform tokens and currency or locale defaults.
+
+The older React parts that show an amount (`price-display`, `currency-input`, `wallet-card`,
+`mobile-money-selector` and the rest) follow rules 2 and 5 for the currency and the
+provider: the type requires a currency, or the render stops and names the missing prop
+(`requireCurrency` in the `money` module). `__tests__/components/no-default-currency.test.tsx`
+scans every component file for a guess. They still take amounts in major units and format
+for the browser's own locale, so a new page uses the parts named above.

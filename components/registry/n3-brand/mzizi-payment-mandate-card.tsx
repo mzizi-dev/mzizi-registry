@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
+   PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
 
    Inline payment authorization rendered in the AI client. Selects a
    payment handler (rail) and authorizes an AP2 Payment Mandate — no
@@ -104,7 +104,7 @@ export function MziziPaymentMandateCard({
               <span className="font-medium">{h.label}</span>
               <input
                 type="radio"
-                name="nyuchi-payment-handler"
+                name="payment-handler"
                 value={h.id}
                 checked={active}
                 onChange={() => setHandler(h.id)}

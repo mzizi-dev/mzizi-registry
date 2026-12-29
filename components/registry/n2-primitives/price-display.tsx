@@ -4,14 +4,15 @@ import { cn } from "@/lib/utils"
 
 function PriceDisplay({
   amount,
-  currency = "USD",
+  currency,
   originalAmount,
   discount,
   className,
   ...props
 }: {
   amount: number
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   originalAmount?: number
   discount?: string
 } & React.ComponentProps<"div">) {

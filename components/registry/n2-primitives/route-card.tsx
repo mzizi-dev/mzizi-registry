@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type TransportMode = "bus" | "kombi" | "train" | "taxi" | "walk"
@@ -21,7 +22,7 @@ interface RouteCardProps extends React.ComponentProps<"div"> {
   duration: number
   /** Fare amount */
   fare?: string
-  /** Currency code */
+  /** The currency's code. Required with `fare`: there is no default. */
   currency?: string
   /** Number of stops */
   stopCount?: number
@@ -52,7 +53,7 @@ function RouteCard({
   to,
   duration,
   fare,
-  currency = "MXT",
+  currency,
   stopCount,
   frequency,
   className,
@@ -104,7 +105,7 @@ function RouteCard({
           <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
             {fare && (
               <span className="font-medium text-foreground">
-                {fare} {currency}
+                {fare} {requireCurrency(currency, "route-card")}
               </span>
             )}
             {frequency && <span>Every {frequency}</span>}

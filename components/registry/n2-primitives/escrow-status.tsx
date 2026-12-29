@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type EscrowState = "initiated" | "held" | "released" | "disputed" | "refunded"
@@ -6,7 +7,8 @@ type EscrowState = "initiated" | "held" | "released" | "disputed" | "refunded"
 interface EscrowStatusProps extends React.ComponentProps<"div"> {
   state: EscrowState
   amount: string
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   buyerName?: string
   sellerName?: string
   createdAt?: Date | string
@@ -23,13 +25,14 @@ const stateConfig: Record<EscrowState, { label: string; color: string; step: num
 function EscrowStatus({
   state,
   amount,
-  currency = "MXT",
+  currency: currencyProp,
   buyerName,
   sellerName,
   createdAt,
   className,
   ...props
 }: EscrowStatusProps) {
+  const currency = requireCurrency(currencyProp, "escrow-status")
   const config = stateConfig[state]
   const steps = [
     "Initiated",

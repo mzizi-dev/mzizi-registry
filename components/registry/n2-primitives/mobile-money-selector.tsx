@@ -8,52 +8,28 @@ interface MobileMoneyProvider {
   name: string
   shortName: string
   color: string
-  countries: string[]
+  countries?: string[]
   ussdCode?: string
 }
 
 interface MobileMoneySelectorsProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
-  providers?: MobileMoneyProvider[]
+  /** The services the app offers, in the order it wants. Required: there is no default list. */
+  providers: MobileMoneyProvider[]
   selected?: string
   onSelect?: (providerId: string) => void
   phoneNumber?: string
   onPhoneChange?: (phone: string) => void
+  /** How a number is written where the app is used. */
+  phonePlaceholder?: string
 }
 
-const defaultProviders: MobileMoneyProvider[] = [
-  {
-    id: "ecocash",
-    name: "EcoCash",
-    shortName: "EC",
-    color: "#00A651",
-    countries: ["ZW"],
-    ussdCode: "*151#",
-  },
-  {
-    id: "mtn-momo",
-    name: "MTN MoMo",
-    shortName: "MM",
-    color: "#FFCC00",
-    countries: ["GH", "UG", "CM", "RW"],
-    ussdCode: "*170#",
-  },
-  { id: "mpesa", name: "M-Pesa", shortName: "MP", color: "#4CAF50", countries: ["KE", "TZ", "MZ"] },
-  {
-    id: "airtel",
-    name: "Airtel Money",
-    shortName: "AM",
-    color: "#ED1C24",
-    countries: ["KE", "UG", "TZ", "NG"],
-  },
-  { id: "innbucks", name: "InnBucks", shortName: "IB", color: "#0066CC", countries: ["ZW"] },
-]
-
 function MobileMoneySelector({
-  providers = defaultProviders,
+  providers,
   selected,
   onSelect,
   phoneNumber,
   onPhoneChange,
+  phonePlaceholder,
   className,
   ...props
 }: MobileMoneySelectorsProps) {
@@ -104,7 +80,7 @@ function MobileMoneySelector({
             type="tel"
             value={phoneNumber || ""}
             onChange={(e) => onPhoneChange(e.target.value)}
-            placeholder="07X XXX XXXX"
+            placeholder={phonePlaceholder}
             className="mt-1 h-12 w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
           />
         </div>
@@ -114,4 +90,4 @@ function MobileMoneySelector({
 }
 
 export { MobileMoneySelector }
-export type { MobileMoneySelectorsProps }
+export type { MobileMoneyProvider, MobileMoneySelectorsProps }

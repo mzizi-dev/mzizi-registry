@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type FlowStep = "recipient" | "amount" | "confirm" | "receipt"
@@ -20,7 +21,8 @@ interface SendMoneyFlowProps extends React.ComponentProps<"div"> {
   onSelectRecipient?: (recipient: Recipient) => void
   amount?: number
   onAmountChange?: (amount: number) => void
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   fee?: number
   onConfirm?: () => void
   onCancel?: () => void
@@ -35,7 +37,7 @@ function SendMoneyFlow({
   onSelectRecipient,
   amount = 0,
   onAmountChange,
-  currency = "MXT",
+  currency: currencyProp,
   fee = 0,
   onConfirm,
   onCancel,
@@ -43,6 +45,7 @@ function SendMoneyFlow({
   className,
   ...props
 }: SendMoneyFlowProps) {
+  const currency = requireCurrency(currencyProp, "send-money-flow")
   return (
     <div
       data-slot="send-money-flow"

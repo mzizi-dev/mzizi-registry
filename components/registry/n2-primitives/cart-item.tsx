@@ -10,7 +10,7 @@ function CartItem({
   title,
   image,
   price,
-  currency = "USD",
+  currency,
   quantity,
   onQuantityChange,
   onRemove,
@@ -22,13 +22,12 @@ function CartItem({
   title: string
   image: string
   price: number
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   quantity: number
   onQuantityChange: (quantity: number) => void
   onRemove: () => void
 } & React.ComponentProps<"div">) {
-  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
-
   if (loading)
     return (
       <div
@@ -42,6 +41,8 @@ function CartItem({
         <div className="h-3 w-1/2 rounded bg-muted" />
       </div>
     )
+
+  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (
     <div

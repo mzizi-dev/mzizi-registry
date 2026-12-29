@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI PAYMENT SUMMARY — Universal Brand Component (Pre-Wired)
+   PAYMENT SUMMARY — Brand Component (Pre-Wired)
    
-   The branded checkout/payment confirmation used ecosystem-wide.
-   Multi-currency, MIT token support, escrow indicator.
+   The branded checkout and payment confirmation, in the currency the
+   app passes, with an escrow indicator.
    Dynamic mineral accent via --brand-accent.
    ✅ HARNESS  ✅ TOKENS  ✅ STRICT MINERAL RULES  ✅ TOUCH 45px+
    ═══════════════════════════════════════════════════════════════ */
@@ -29,8 +29,8 @@ interface MziziPaymentSummaryProps {
   items: LineItem[]
   /** Total amount */
   total: string
-  /** Currency code */
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   /** Payment method label */
   paymentMethod?: string
   /** Whether payment is escrow-backed */
@@ -52,7 +52,7 @@ export function MziziPaymentSummary({
   subtitle,
   items,
   total,
-  currency = "USD",
+  currency,
   paymentMethod,
   escrow,
   confirmLabel = "Pay Now",
@@ -161,7 +161,7 @@ export function MziziPaymentSummary({
         <span className="text-lg font-bold text-foreground">
           {new Intl.NumberFormat(undefined, {
             style: "currency",
-            currency: currency || "USD",
+            currency,
           }).format(Number(total) || 0)}
         </span>
       </div>

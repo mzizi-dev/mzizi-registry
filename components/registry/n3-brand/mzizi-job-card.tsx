@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
@@ -21,6 +22,7 @@ interface MziziJobCardProps {
   location?: string
   remote?: boolean
   salary?: string
+  /** The currency's code. Required with `salary`: there is no default. */
   currency?: string
   type?: "full-time" | "part-time" | "contract" | "gig" | "internship"
   skills?: string[]
@@ -41,7 +43,7 @@ export function MziziJobCard({
   location,
   remote,
   salary,
-  currency = "USD",
+  currency,
   type,
   skills = [],
   postedAt,
@@ -133,7 +135,7 @@ export function MziziJobCard({
           <span className="font-medium text-foreground">
             {new Intl.NumberFormat(undefined, {
               style: "currency",
-              currency: currency || "USD",
+              currency: requireCurrency(currency, "mzizi-job-card"),
             }).format(Number(salary) || 0)}
           </span>
         )}

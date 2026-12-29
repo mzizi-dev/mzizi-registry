@@ -1,13 +1,20 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
+type TokenMineral = "tanzanite" | "malachite" | "cobalt" | "gold"
+
 interface TokenBalance {
-  symbol: "MIT" | "MXT" | "NST" | "NHC"
+  /** A currency's code or a token's symbol. */
+  symbol: string
+  /** The mineral its mark is drawn in. */
+  mineral?: TokenMineral
   name: string
   balance: number
   fiatValue?: number
+  /** The currency of `fiatValue`, when it is not the card's `fiatCurrency`. */
   fiatCurrency?: string
   change24h?: number
 }
@@ -15,30 +22,31 @@ interface TokenBalance {
 interface TokenBalanceCardProps extends React.ComponentProps<"div"> {
   tokens: TokenBalance[]
   totalFiatValue?: number
+  /** An ISO 4217 code. Required with a fiat value: there is no default. */
   fiatCurrency?: string
 }
 
-const tokenColors: Record<string, string> = {
-  MIT: "var(--color-tanzanite, #B388FF)",
-  MXT: "var(--color-malachite, #64FFDA)",
-  NST: "var(--color-cobalt, #00B0FF)",
-  NHC: "var(--color-gold, #FFD740)",
+const mineralColors: Record<TokenMineral, string> = {
+  tanzanite: "var(--color-tanzanite, #B388FF)",
+  malachite: "var(--color-malachite, #64FFDA)",
+  cobalt: "var(--color-cobalt, #00B0FF)",
+  gold: "var(--color-gold, #FFD740)",
 }
 
 function TokenBalanceCard({
   tokens,
   totalFiatValue,
-  fiatCurrency = "USD",
+  fiatCurrency,
   className,
   ...props
 }: TokenBalanceCardProps) {
   // `fiatCurrency` was destructured and never read while both value sites
   // hardcoded "$". A consumer setting `fiatCurrency="ZWL"` was shown dollars —
   // on a balance card that is not a cosmetic slip, it misstates the amount.
-  const fiat = (value: number) =>
+  const fiat = (value: number, currency = fiatCurrency) =>
     new Intl.NumberFormat(undefined, {
       style: "currency",
-      currency: fiatCurrency,
+      currency: requireCurrency(currency, "token-balance-card", "fiatCurrency"),
       minimumFractionDigits: 2,
     }).format(value)
 
@@ -63,8 +71,8 @@ function TokenBalanceCard({
               <div
                 className="flex size-8 items-center justify-center rounded-full text-sm font-bold"
                 style={{
-                  backgroundColor: `${tokenColors[token.symbol]}20`,
-                  color: tokenColors[token.symbol],
+                  backgroundColor: `${mineralColors[token.mineral ?? "cobalt"]}20`,
+                  color: mineralColors[token.mineral ?? "cobalt"],
                 }}
               >
                 {token.symbol.charAt(0)}
@@ -80,7 +88,7 @@ function TokenBalanceCard({
               </div>
               {token.fiatValue !== undefined && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span>{fiat(token.fiatValue)}</span>
+                  <span>{fiat(token.fiatValue, token.fiatCurrency)}</span>
                   {token.change24h !== undefined && (
                     <span
                       className={
@@ -104,4 +112,4 @@ function TokenBalanceCard({
 }
 
 export { TokenBalanceCard }
-export type { TokenBalanceCardProps, TokenBalance }
+export type { TokenBalanceCardProps, TokenBalance, TokenMineral }

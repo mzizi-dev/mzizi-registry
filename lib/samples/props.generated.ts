@@ -2534,7 +2534,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "quantity",
@@ -3877,7 +3877,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "onCurrencyChange",
@@ -5084,7 +5084,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "buyerName",
@@ -5212,7 +5212,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "discount",
@@ -5369,8 +5369,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "gas-estimator": [
     {
-      "name": "estimatedNhc",
+      "name": "estimatedFee",
       "type": "number",
+      "required": true
+    },
+    {
+      "name": "feeUnit",
+      "type": "string",
       "required": true
     },
     {
@@ -5384,7 +5389,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
-      "name": "isMitHolder",
+      "name": "isStaticPrice",
       "type": "boolean",
       "required": false
     },
@@ -5780,7 +5785,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "status",
@@ -6631,7 +6636,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "providers",
       "type": "MobileMoneyProvider[]",
-      "required": false
+      "required": true
     },
     {
       "name": "selected",
@@ -6651,6 +6656,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onPhoneChange",
       "type": "(phone: string) => void",
+      "required": false
+    },
+    {
+      "name": "phonePlaceholder",
+      "type": "string",
       "required": false
     }
   ],
@@ -7084,7 +7094,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "fiatEquivalent",
@@ -9788,7 +9798,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "sellerName",
@@ -10013,7 +10023,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "paymentMethod",
@@ -10478,7 +10488,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "originalPrice",
@@ -12010,6 +12020,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "ticketCode",
       "type": "string",
       "required": false
@@ -12088,7 +12108,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "counterparty",
@@ -12470,7 +12490,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "requiredToken",
-      "type": "TokenType",
+      "type": "RequiredToken",
       "required": false
     },
     {
@@ -12481,6 +12501,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currentBalance",
       "type": "number",
+      "required": false
+    },
+    {
+      "name": "networks",
+      "type": "string[]",
       "required": false
     },
     {
@@ -13473,7 +13498,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "originalAmount",
@@ -14066,7 +14091,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "platformFee",
@@ -14390,7 +14415,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "fee",
@@ -14961,7 +14986,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "participants",
@@ -15769,7 +15794,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": false
+      "required": true
     },
     {
       "name": "txId",
@@ -16185,9 +16210,19 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "wallet-card": [
     {
-      "name": "tokenType",
-      "type": "TokenType",
+      "name": "symbol",
+      "type": "string",
       "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "mineral",
+      "type": "WalletMineral",
+      "required": false
     },
     {
       "name": "balance",
@@ -16250,7 +16285,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "tokens",
-      "type": "{ symbol: string; balance: number; value?: number }[]",
+      "type": "{ symbol: string; balance: number; value?: number; valueCurrency?: string }[]",
       "required": false
     },
     {

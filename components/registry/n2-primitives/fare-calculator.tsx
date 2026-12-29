@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface FareSegment {
@@ -8,19 +9,21 @@ interface FareSegment {
 
 interface FareCalculatorProps extends React.ComponentProps<"div"> {
   segments: FareSegment[]
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   discount?: { label: string; amount: number }
   total?: number
 }
 
 function FareCalculator({
   segments,
-  currency = "MXT",
+  currency: currencyProp,
   discount,
   total,
   className,
   ...props
 }: FareCalculatorProps) {
+  const currency = requireCurrency(currencyProp, "fare-calculator")
   const computedTotal =
     total ?? segments.reduce((sum, s) => sum + s.amount, 0) - (discount?.amount ?? 0)
 

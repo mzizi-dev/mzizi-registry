@@ -126,7 +126,7 @@ const SCALARS: Array<[RegExp, unknown[]]> = [
   [/^(?:alt|altText|ariaLabel)$/i, ["Elephants on the Zambezi floodplain at Mana Pools"]],
   [/^(?:amount|price|total|subtotal)$/i, [45, "US$45.00"]],
   [/^value$/i, [45, "mana-pools-national-park"]],
-  [/^(?:currency|priceCurrency)$/i, ["USD"]],
+  [/^(?:currency|priceCurrency|valueCurrency|fiatCurrency|feeUnit|symbol|currencies)$/i, ["USD"]],
   [/^(?:count|quantity|qty|length|total(?:Count)?)$/i, [12]],
   [/^size$/i, [40]],
   [/^(?:percent|percentage|progress|completion)$/i, [68]],

@@ -44,6 +44,17 @@ function assertMoney(money: Money): void {
     throw new RangeError(`money: amountMinor must be an integer number of minor units, not ${String(a)}`)
 }
 
+/**
+ * The currency a component was given, or a clear error when it was given none.
+ * For the older components that take a price only sometimes, or write an amount
+ * and its unit side by side: a missing currency stops the render with the name
+ * of the component and the prop, and is never replaced by a guess.
+ */
+export function requireCurrency(currency: string | null | undefined, component: string, prop = "currency"): string {
+  if (typeof currency === "string" && currency.trim() !== "") return currency
+  throw new TypeError(`${component}: \`${prop}\` is missing. Pass the currency the amount is in; there is no default.`)
+}
+
 /** Codes whose minor unit is not two digits, from ISO 4217. */
 const MINOR_DIGITS: Readonly<Record<string, number>> = {
   BHD: 3, BIF: 0, CLF: 4, CLP: 0, DJF: 0, GNF: 0, IQD: 3, ISK: 0, JOD: 3,

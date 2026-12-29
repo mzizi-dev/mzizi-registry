@@ -27,11 +27,11 @@ interface OrderSummaryProps {
   headingLevel?: 2 | 3 | 4
 }
 
-/** @deprecated Amounts in major units as floats, and US dollars when no currency is given. */
+/** @deprecated Amounts in major units as floats. The currency has no default. */
 type LegacyOrderSummaryProps = {
   items: OrderSummaryItem[]
   total: number
-  currency?: string
+  currency: string
 } & React.ComponentProps<"div">
 
 /**
@@ -44,7 +44,8 @@ type LegacyOrderSummaryProps = {
  * same markup and no class of its own: the look is in
  * `styles/pattern/mzizi-payment.css`, which an app loads once.
  *
- * An app that still passes `items` and `total` gets what it got before.
+ * An app that still passes `items` and `total` gets what it got before, in the
+ * currency it names: there is no default.
  */
 function OrderSummary(props: OrderSummaryProps | LegacyOrderSummaryProps) {
   return "lines" in props ? <Order {...props} /> : <LegacyOrder {...props} />
@@ -94,7 +95,7 @@ function Order({
 function LegacyOrder({
   items,
   total,
-  currency = "USD",
+  currency,
   className,
   ...props
 }: LegacyOrderSummaryProps) {

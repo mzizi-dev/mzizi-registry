@@ -6,7 +6,7 @@ function ProductCard({
   title,
   image,
   price,
-  currency = "USD",
+  currency,
   originalPrice,
   badge,
   className,
@@ -15,7 +15,8 @@ function ProductCard({
   title: string
   image: string
   price: number
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   originalPrice?: number
   badge?: string
 } & React.ComponentProps<"div">) {

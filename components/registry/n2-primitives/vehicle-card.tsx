@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface VehicleCardProps extends React.ComponentProps<"div"> {
@@ -8,6 +9,7 @@ interface VehicleCardProps extends React.ComponentProps<"div"> {
   seats?: number
   rating?: number
   pricePerDay?: string
+  /** The currency's code. Required with `pricePerDay`: there is no default. */
   currency?: string
   available?: boolean
   driverName?: string
@@ -22,7 +24,7 @@ function VehicleCard({
   seats,
   rating,
   pricePerDay,
-  currency = "MXT",
+  currency,
   available = true,
   driverName,
   verified,
@@ -71,7 +73,7 @@ function VehicleCard({
           {pricePerDay && (
             <div>
               <span className="text-sm font-bold">
-                {pricePerDay} {currency}
+                {pricePerDay} {requireCurrency(currency, "vehicle-card")}
               </span>
               <span className="text-xs text-muted-foreground"> /day</span>
             </div>

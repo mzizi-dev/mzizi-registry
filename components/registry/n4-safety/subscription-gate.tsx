@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
@@ -7,6 +8,7 @@ interface SubscriptionGateProps extends React.ComponentProps<"div"> {
   description?: string
   tierName?: string
   price?: string
+  /** The currency's code. Required with `price`: there is no default. */
   currency?: string
   period?: string
   features?: string[]
@@ -19,7 +21,7 @@ function SubscriptionGate({
   description,
   tierName,
   price,
-  currency = "MXT",
+  currency,
   period = "month",
   features,
   onSubscribe,
@@ -71,7 +73,7 @@ function SubscriptionGate({
             <span className="text-2xl font-bold">{price}</span>
             <span className="text-sm text-muted-foreground">
               {" "}
-              {currency}/{period}
+              {requireCurrency(currency, "subscription-gate")}/{period}
             </span>
           </div>
         )}

@@ -7,7 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Check, Clock, X, Ticket, Loader2, Users } from "@/lib/icons"
-import { formatTicketPrice } from "@/lib/money"
+import { formatTicketPrice, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type RSVPStatus = "none" | "pending" | "confirmed" | "waitlisted" | "declined"
@@ -56,7 +56,7 @@ const statusDisplay: Record<
 interface MziziRSVPButtonProps {
   status?: RSVPStatus
   price?: string | number
-  /** ISO 4217 for numeric ticket prices. Existing callers default to USD. */
+  /** ISO 4217 for numeric ticket prices. Required with a numeric price other than 0: there is no default. */
   currency?: string
   /** BCP 47 locale. Omit to keep the existing runtime locale. */
   locale?: string
@@ -72,7 +72,7 @@ interface MziziRSVPButtonProps {
 function MziziRSVPButton({
   status = "none",
   price,
-  currency = "USD",
+  currency,
   locale,
   spotsRemaining,
   loading = false,
@@ -106,8 +106,8 @@ function MziziRSVPButton({
   const isFree = price === "Free" || price === 0
 
   const priceLabel =
-    typeof price === "number"
-      ? formatTicketPrice(price, currency, locale)
+    typeof price === "number" && price !== 0
+      ? formatTicketPrice(price, requireCurrency(currency, "mzizi-rsvp-button"), locale)
       : price
 
   const label = loading

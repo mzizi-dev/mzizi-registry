@@ -17,7 +17,7 @@ function InvoiceRow({
   id,
   date,
   amount,
-  currency = "USD",
+  currency,
   status,
   onDownload,
   className,
@@ -28,12 +28,11 @@ function InvoiceRow({
   id: string
   date: string
   amount: number
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   status: "paid" | "pending" | "overdue"
   onDownload?: () => void
 } & React.ComponentProps<"div">) {
-  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
-
   if (loading)
     return (
       <div
@@ -47,6 +46,8 @@ function InvoiceRow({
         <div className="h-3 w-1/2 rounded bg-muted" />
       </div>
     )
+
+  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (
     <div

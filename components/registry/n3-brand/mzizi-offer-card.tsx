@@ -16,7 +16,8 @@ interface MziziOfferCardProps {
   image?: string
   price: number
   originalPrice?: number
-  currency?: string
+  /** An ISO 4217 code. Required: there is no default. */
+  currency: string
   sellerName?: string
   sellerVerified?: boolean
   category?: string
@@ -33,7 +34,7 @@ function MziziOfferCard({
   image,
   price,
   originalPrice,
-  currency = "USD",
+  currency,
   sellerName,
   sellerVerified,
   category,

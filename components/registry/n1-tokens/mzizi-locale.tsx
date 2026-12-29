@@ -146,7 +146,8 @@ interface LocaleContextValue {
   setLocale: (locale: LocaleCode) => void
   t: (key: string, fallback?: string) => string
   formatDate: (date: Date | string, style?: "short" | "medium" | "long" | "relative") => string
-  formatCurrency: (amount: number, currency?: string) => string
+  /** `currency` is an ISO 4217 code. Required: there is no default. */
+  formatCurrency: (amount: number, currency: string) => string
   formatNumber: (n: number) => string
   formatRelativeTime: (date: Date | string) => string
 }
@@ -220,7 +221,7 @@ export function MziziLocaleProvider({
   )
 
   const formatCurrency = React.useCallback(
-    (amount: number, currency = "USD"): string => {
+    (amount: number, currency: string): string => {
       return new Intl.NumberFormat(locale, { style: "currency", currency }).format(amount)
     },
     [locale]

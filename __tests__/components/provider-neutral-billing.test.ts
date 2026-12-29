@@ -30,8 +30,6 @@ const FILES = [
     ["astro", "tsx", "rs"].map((ext) => `components/registry/n2-primitives/${name}.${ext}`),
   ),
 ]
-/** Its deprecated props keep the default they had: an app that passes them gets what it got before. */
-const LEGACY = "components/registry/n2-primitives/order-summary.tsx"
 /** Comments explain the rule, so they are stripped before the scan. */
 const code = (f: string) =>
   readFileSync(path.join(ROOT, f), "utf8")
@@ -44,8 +42,7 @@ describe("no provider, no token, no default currency", () => {
   })
 
   it.each(FILES)("%s defaults no currency and no locale", (f) => {
-    const source = f === LEGACY ? code(f).split("function LegacyOrder(")[0] : code(f)
-    expect(source).not.toMatch(/\b(?:currency|locale)\s*(?:=|\?\?|\|\|)\s*["']/)
+    expect(code(f)).not.toMatch(/\b(?:currency|locale)\s*(?:=|\?\?|\|\|)\s*["']/)
   })
 })
 
@@ -105,7 +102,7 @@ describe("a payment's state", () => {
 describe("OrderSummary's deprecated props", () => {
   it("draw what they drew before the contract", () => {
     const html = renderToStaticMarkup(
-      createElement(OrderSummary, { items: [{ label: "Ticket", amount: 12.5 }], total: 12.5, className: "mine" }),
+      createElement(OrderSummary, { items: [{ label: "Ticket", amount: 12.5 }], total: 12.5, currency: "USD", className: "mine" }),
     )
     expect(html).toMatch(/^<div data-slot="order-summary" data-portal="[^"]+" class="flex flex-col gap-3 mine">/)
     expect(html.match(/12\.50/g)).toHaveLength(2)

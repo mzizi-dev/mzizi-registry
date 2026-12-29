@@ -16,6 +16,7 @@ import {
   Check,
   X,
 } from "@/lib/icons"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
@@ -47,7 +48,8 @@ interface MziziTransactionRowProps {
   loading?: boolean
   type: TransactionType
   amount: number
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   counterparty?: string
   description?: string
   status?: TransactionStatus
@@ -60,7 +62,7 @@ function MziziTransactionRow({
   loading = false,
   type,
   amount,
-  currency = "MIT",
+  currency,
   counterparty,
   description,
   status = "completed",
@@ -152,7 +154,7 @@ function MziziTransactionRow({
       </div>
       <span className={cn("text-sm font-semibold tabular-nums")} style={{ color: tc.color }}>
         {tc.sign}
-        {amount.toLocaleString()} {currency}
+        {amount.toLocaleString()} {requireCurrency(currency, "mzizi-transaction-row")}
       </span>
     </div>
   )

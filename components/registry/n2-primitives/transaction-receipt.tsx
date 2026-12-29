@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
@@ -6,7 +7,8 @@ type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
 interface TransactionReceiptProps extends React.ComponentProps<"div"> {
   type: TransactionType
   amount: string
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   txId: string
   from?: string
   to?: string
@@ -27,7 +29,7 @@ const typeLabels: Record<TransactionType, string> = {
 function TransactionReceipt({
   type,
   amount,
-  currency = "MXT",
+  currency: currencyProp,
   txId,
   from,
   to,
@@ -38,6 +40,7 @@ function TransactionReceipt({
   className,
   ...props
 }: TransactionReceiptProps) {
+  const currency = requireCurrency(currencyProp, "transaction-receipt")
   const d = new Date(timestamp)
   return (
     <div

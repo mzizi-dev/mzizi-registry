@@ -7195,7 +7195,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Multi-currency numeric input with currency switcher supporting MXT, ZWL, USD, ZAR, KES, and mobile money codes. Formats values per locale with proper decimal handling. The standard financial input for all payment flows across the ecosystem.",
+      "description": "An amount beside its currency's code, with a switch when the app lists more than one currency. The app passes the currency and the list: there is no default for either.",
       "docs": "Use it for: wallet, bushtrade.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/currency-input",
       "files": [
         {
@@ -7216,7 +7216,8 @@
       "name": "currency-input",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/select"
+        "https://api.mzizi.dev/v1/ui/select",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Currency Input",
       "type": "registry:ui"
@@ -8732,7 +8733,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/stepper",
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Escrow Status",
       "type": "registry:ui"
@@ -8799,7 +8801,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Currency pair display with live rate, conversion calculator, and trend indicator. Supports MXT ↔ fiat pairs across 42 African currencies. Used in Wallet swap interface and BushTrade cross-border commerce.",
+      "description": "Currency pair display with the rate, its change and when it was read. The app passes both currencies.",
       "docs": "Use it for: wallet, bushtrade.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/exchange-rate",
       "files": [
         {
@@ -8887,7 +8889,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/currency-input"
+        "https://api.mzizi.dev/v1/ui/currency-input",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Fare Calculator",
       "type": "registry:ui"
@@ -9145,7 +9148,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Transaction cost preview showing estimated gas fee in NHC with fiat equivalent. Highlights that MIT holders have static gas prices per Honeycomb protocol. Used before any on-chain transaction in Wallet.",
+      "description": "What a transaction is expected to cost, in the unit the app names, with its worth in a currency and a note when this person pays a fixed fee. Names no token and defaults no unit.",
       "docs": "Use it for: wallet.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/gas-estimator",
       "files": [
         {
@@ -9164,7 +9167,10 @@
         "variants": ["default"]
       },
       "name": "gas-estimator",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/card"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/card",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Gas Estimator",
       "type": "registry:ui"
     },
@@ -11326,7 +11332,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Payment method picker for African mobile money services — EcoCash, MTN MoMo, Airtel Money, M-Pesa, and Innbucks. Shows provider logo, phone number input, and USSD code reference. This is HOW Africa pays — the primary payment primitive for the continent.",
+      "description": "A choice of mobile money services as radio buttons, with a phone number field once one is chosen. The app passes the services it offers, in its own order: there is no built-in list and none comes first. For a plain form with no script, use payment-method-picker.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mobile-money-selector",
       "files": [
         {
@@ -12032,8 +12038,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Token balance display card for the Mukoko wallet. Shows primary balance with MIT currency, secondary fiat conversion, and quick action buttons (Send, Receive, Swap). Maps to wallet.balance table. Used at the top of wallet views and in mini wallet widgets.",
-      "docs": "Use it for: Wallet home screen hero, Mini wallet widget, Payment confirmation balance check, Transaction receipt header.\nVariants: full, compact, mini.\nIncludes: MIT currency formatting, Fiat conversion display, Quick action buttons (Send, Receive, Swap), Harness integration, Maps to wallet.balance table.\nAccessibility: aria-live for balance updates, Focus-visible on action buttons, 45px touch targets.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-balance-display",
+      "description": "Balance card for the top of a wallet: the balance in the unit the app passes, its worth in another currency, a button to hide it and quick actions (send, receive, swap). No default currency.",
+      "docs": "Use it for: Wallet home screen hero, Mini wallet widget, Payment confirmation balance check, Transaction receipt header.\nVariants: full, compact, mini.\nIncludes: Balance in the unit the app passes, Fiat conversion display, Quick action buttons (Send, Receive, Swap), Harness integration, Maps to wallet.balance table.\nAccessibility: aria-live for balance updates, Focus-visible on action buttons, 45px touch targets.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-balance-display",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-balance-display.tsx",
@@ -12049,7 +12055,7 @@
         ],
         "collection": "brand",
         "features": [
-          "MIT currency formatting",
+          "Balance in the unit the app passes",
           "Fiat conversion display",
           "Quick action buttons (Send, Receive, Swap)",
           "Harness integration",
@@ -12070,7 +12076,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Balance Display",
       "type": "registry:ui"
@@ -14609,7 +14616,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Job Card",
       "type": "registry:ui"
@@ -14780,7 +14788,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Listing Card",
       "type": "registry:ui"
@@ -15606,7 +15615,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Universal branded payment summary and confirmation card. Shows what is being purchased, price breakdown, payment method, and confirm CTA. Used across all domains with financial transactions: BushTrade (product purchase), Mukoko Events (ticket purchase), Transport (ride booking), Wallet (token transfer), Health (consultation fee), Novels (chapter unlock). Supports multi-currency (ZWL, USD, ZAR, KES) and MIT token payments.",
+      "description": "Payment summary and confirmation card. Shows what is being purchased, price breakdown, payment method, and confirm CTA. The app passes the currency: there is no default.",
       "docs": "Use it for: novels, events, wallet, transport, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-payment-summary",
       "files": [
         {
@@ -17027,7 +17036,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/route-card",
         "https://api.mzizi.dev/v1/ui/stop-card",
-        "https://api.mzizi.dev/v1/ui/itinerary-timeline"
+        "https://api.mzizi.dev/v1/ui/itinerary-timeline",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Route Planner",
       "type": "registry:ui"
@@ -18059,7 +18069,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Ticket Card",
       "type": "registry:ui"
@@ -18713,7 +18724,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Transaction history row for the Mukoko wallet. Displays transaction type (send/receive/purchase/reward), amount with MIT currency formatting, counterparty, status, and timestamp. Maps to wallet.transaction table. Used in wallet history, payment confirmations, and financial reporting.",
+      "description": "One transaction in a list: its type (send, receive, purchase, reward, swap), the amount in the unit the app passes, who it was with, its status and when. No default currency.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-transaction-row",
       "files": [
         {
@@ -18744,7 +18755,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Transaction Row",
       "type": "registry:ui"
@@ -19180,7 +19192,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["safety"],
       "dependencies": [],
-      "description": "Web3 wallet connection gate. Verifies wallet is connected and optionally checks token balance (MIT soulbound, MXT transferable, NST storage, NHC utility). Shows branded connect CTA with mineral-colored wallet icon when not connected. Supports Cosmos SDK (Nyuchi Network), Polygon, and Ethereum wallets.",
+      "description": "Shows its children once a wallet is connected and, when the app asks for one, holds enough of a token. The app names the token and the networks in its own words. Otherwise it says what is missing and offers to connect.",
       "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-wallet-gate",
       "files": [
         {
@@ -20081,7 +20093,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Payment method display with card brand and last four digits.",
-      "docs": "Use it for: Saved cards in checkout flow, Payment method management in account, Default payment selection, Mobile money display (EcoCash, OneMoney), Wallet balance with alternative payment options.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-method-card",
+      "docs": "Use it for: Saved cards in checkout flow, Payment method management in account, Default payment selection, Mobile money display, Wallet balance with alternative payment options.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-method-card",
       "files": [
         {
           "path": "components/registry/n2-primitives/payment-method-card.tsx",
@@ -20099,7 +20111,7 @@
           "Saved cards in checkout flow",
           "Payment method management in account",
           "Default payment selection",
-          "Mobile money display (EcoCash, OneMoney)",
+          "Mobile money display",
           "Wallet balance with alternative payment options"
         ],
         "variants": ["default", "sm", "lg"]
@@ -20159,7 +20171,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Payment page composition. Amount input, recipient selection, payment method, confirmation. Supports fiat (EcoCash, bank), crypto (MXT, NHC), and cross-border via Mukoko Events. Competitors: M-Pesa, Revolut.",
+      "description": "Payment page composition: steps for the amount, who it goes to, how to pay and a check, then the processing and paid screens. The app passes the currency and the ways to pay: it names no provider and defaults no currency.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/payment-page",
       "files": [
         {
@@ -20190,7 +20202,8 @@
       "name": "payment-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Payment Page",
       "type": "registry:ui"
@@ -20378,7 +20391,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Phone number input with country code selector, African countries prioritized.",
-      "docs": "Use it for: Registration forms with African country codes, Mobile money setup (EcoCash, OneMoney), SMS verification workflows, WhatsApp business contact entry, Emergency contact information.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/phone-input",
+      "docs": "Use it for: Registration forms with African country codes, Mobile money setup, SMS verification workflows, WhatsApp business contact entry, Emergency contact information.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/phone-input",
       "files": [
         {
           "path": "components/registry/n2-primitives/phone-input.tsx",
@@ -20394,7 +20407,7 @@
         "owner": "mzizi",
         "useCases": [
           "Registration forms with African country codes",
-          "Mobile money setup (EcoCash, OneMoney)",
+          "Mobile money setup",
           "SMS verification workflows",
           "WhatsApp business contact entry",
           "Emergency contact information"
@@ -21925,7 +21938,8 @@
       "name": "revenue-dashboard-widget",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/chart"
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Revenue Dashboard Widget",
       "type": "registry:ui"
@@ -22058,7 +22072,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Route Card",
       "type": "registry:ui"
@@ -22500,7 +22515,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/currency-input",
         "https://api.mzizi.dev/v1/ui/stepper",
-        "https://api.mzizi.dev/v1/ui/transaction-receipt"
+        "https://api.mzizi.dev/v1/ui/transaction-receipt",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Send Money Flow",
       "type": "registry:ui"
@@ -24638,7 +24654,8 @@
       "name": "split-bill",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/currency-input",
-        "https://api.mzizi.dev/v1/ui/avatar-group"
+        "https://api.mzizi.dev/v1/ui/avatar-group",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Split Bill",
       "type": "registry:ui"
@@ -25064,7 +25081,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Subscription Gate",
       "type": "registry:ui"
@@ -25854,7 +25872,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Multi-token balance overview showing all four Mukoko tokens (MIT, MXT, NST, NHC) with individual balances, fiat equivalents, and combined portfolio value. Maps to wallet.balance and wallet.mit_token tables.",
+      "description": "Several balances in one card, each with its symbol, name and worth in a currency, and their total. The app passes the symbols, their minerals and the currency.",
       "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/token-balance-card",
       "files": [
         {
@@ -25875,7 +25893,8 @@
       "name": "token-balance-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Token Balance Card",
       "type": "registry:ui"
@@ -25903,7 +25922,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "token-row",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Token Row",
       "type": "registry:ui"
     },
@@ -26051,7 +26070,8 @@
       "name": "transaction-receipt",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Transaction Receipt",
       "type": "registry:ui"
@@ -26504,7 +26524,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/rating",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Vehicle Card",
       "type": "registry:ui"
@@ -26768,7 +26789,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Visual card representation for digital wallet display. Shows token type (MIT/MXT/NST/NHC), balance, and card design with mineral gradient. Swipeable between multiple token cards. Maps to wallet.balance table.",
+      "description": "A balance drawn as a card in one mineral: its symbol, name, amount and worth in a currency. The app passes all of them.",
       "docs": "Use it for: wallet.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/wallet-card",
       "files": [
         {
@@ -26789,7 +26810,8 @@
       "name": "wallet-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/carousel"
+        "https://api.mzizi.dev/v1/ui/carousel",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Wallet Card",
       "type": "registry:ui"
@@ -26828,7 +26850,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Wallet page composition. Balance display, quick actions (send/receive/scan), recent transactions, and token portfolio. Competitors: M-Pesa, Revolut, Cash App. Supports MXT, MIT, NST, NHC tokens alongside fiat currencies.",
+      "description": "Wallet page composition: balance, quick actions and the balances a person holds, each worth shown in the currency the app passes.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/wallet-page",
       "files": [
         {
@@ -26857,7 +26879,10 @@
         "variants": ["default", "loading"]
       },
       "name": "wallet-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Wallet Page",
       "type": "registry:ui"
     },

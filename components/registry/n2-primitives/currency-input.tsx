@@ -1,29 +1,33 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface CurrencyInputProps extends Omit<React.ComponentProps<"input">, "value" | "onChange"> {
   value?: number
   onChange?: (value: number) => void
-  currency?: string
+  /** The currency's code or unit, written after each amount. Required: there is no default. */
+  currency: string
   onCurrencyChange?: (currency: string) => void
+  /** The currencies to choose from. Required with `onCurrencyChange`: there is no default list. */
   currencies?: string[]
   placeholder?: string
 }
 
-const defaultCurrencies = ["MXT", "ZWL", "USD", "ZAR", "KES", "GHS", "NGN", "BWP"]
-
 function CurrencyInput({
   value,
   onChange,
-  currency = "MXT",
+  currency: currencyProp,
   onCurrencyChange,
-  currencies = defaultCurrencies,
+  currencies,
   placeholder = "0.00",
   className,
   ...props
 }: CurrencyInputProps) {
+  const currency = requireCurrency(currencyProp, "currency-input")
+  if (onCurrencyChange && !currencies?.length)
+    throw new TypeError("currency-input: `onCurrencyChange` needs `currencies`, the list to choose from; there is no default.")
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value.replace(/[^0-9.]/g, "")
     const parsed = parseFloat(raw)
@@ -47,7 +51,7 @@ function CurrencyInput({
           className="h-full rounded-l-full border-r border-border bg-transparent px-3 text-xs font-bold outline-none"
           aria-label="Currency"
         >
-          {currencies.map((c) => (
+          {currencies?.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
