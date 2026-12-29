@@ -86,7 +86,7 @@
     {
       "name": "app/page-header",
       "title": "PageHeader",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/page-header.contract.json",
       "astro": "app-page-header",
       "tsx": "app-page-header",
@@ -140,7 +140,7 @@
     {
       "name": "app/empty-state",
       "title": "EmptyState",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/empty-state.contract.json",
       "astro": "app-empty-state",
       "tsx": "app-empty-state",
@@ -239,7 +239,7 @@
     {
       "name": "app/state-message",
       "title": "StateMessage",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/state-message.contract.json",
       "astro": "app-state-message",
       "tsx": "app-state-message",
@@ -320,7 +320,7 @@
     {
       "name": "app/alert",
       "title": "Alert",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/alert.contract.json",
       "astro": "app-alert",
       "tsx": "app-alert",
@@ -437,7 +437,7 @@
     {
       "name": "app/side-panel",
       "title": "SidePanel",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/side-panel.contract.json",
       "astro": "mzizi-side-panel",
       "tsx": "mzizi-side-panel",
@@ -446,7 +446,7 @@
     {
       "name": "app/action-menu",
       "title": "ActionMenu",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/action-menu.contract.json",
       "astro": "mzizi-action-menu",
       "tsx": "mzizi-action-menu",

@@ -4,7 +4,8 @@
  * sheet over its lower part on a phone: a chat's context, a task, an open file.
  * Any button opens it with `popovertarget`, with no script. On a desktop the
  * page beside it stays in use, so only its own button or Escape closes it. On a
- * phone a press outside closes it as well (the part's one small script).
+ * phone a press outside closes it as well, and the page under it can't be reached
+ * until it closes (the part's one small script).
  *
  * It is in the browser's top layer, over everything that is not: what must show
  * over it (a dialog, a menu, a notice) is a `<dialog>` or a popover too. The page
@@ -21,13 +22,16 @@ interface Props {
   title: string;
   /** Names the button that closes it, in the reader's language. */
   closeLabel?: string;
+  /** Draws a button that makes the panel wider on a desktop, and names it, in the reader's language. */
+  wideLabel?: string;
 }
-const { id, title, closeLabel = "Close" } = Astro.props;
+const { id, title, closeLabel = "Close", wideLabel } = Astro.props;
 ---
 
 <aside id={id} popover="manual" aria-labelledby={`${id}-title`} data-slot="mzizi-side-panel">
   <div data-slot="side-panel-head">
     <h2 id={`${id}-title`} data-slot="side-panel-title">{title}</h2>
+    {wideLabel && <button type="button" hidden aria-pressed="false" aria-label={wideLabel} data-slot="side-panel-wide"><Icon name="maximize" /></button>}
     <button type="button" popovertarget={id} popovertargetaction="hide" aria-label={closeLabel} data-slot="side-panel-close"><Icon name="close" /></button>
   </div>
   <div data-slot="side-panel-body"><slot /></div>
@@ -45,14 +49,50 @@ const { id, title, closeLabel = "Close" } = Astro.props;
       // The stylesheet decides when it is a sheet: it is then as wide as the page.
       const isSheet = () => panel.offsetWidth >= document.documentElement.clientWidth;
       const isOpen = () => panel.matches(":popover-open");
+      // A sheet covers the page, so what is under it can't be reached by a key or a screen
+      // reader until it closes. What opens over the page (a notice, a menu, a dialog) still can.
+      const under: HTMLElement[] = [];
+      const cover = () => {
+        uncover();
+        if (!isOpen() || !isSheet()) return;
+        for (let at: HTMLElement = panel; at.parentElement && at !== document.body; at = at.parentElement) {
+          for (const beside of at.parentElement.children) {
+            if (beside === at || !(beside instanceof HTMLElement) || beside.inert) continue;
+            if (beside.matches('script, style, template, [popover], dialog, [aria-live], [role="status"], [role="alert"]')) continue;
+            beside.inert = true;
+            under.push(beside);
+          }
+        }
+      };
+      const uncover = () => {
+        for (const el of under.splice(0)) el.inert = false;
+      };
       let opener: Element | null = null;
       panel.addEventListener("beforetoggle", (e) => {
         if ((e as ToggleEvent).newState === "open") opener = document.activeElement;
-        else if (panel.contains(document.activeElement) && opener instanceof HTMLElement) opener.focus();
+        else {
+          uncover();
+          // A press on the page takes the focus to nothing, so that counts as well.
+          const at = document.activeElement;
+          if ((panel.contains(at) || at === document.body) && opener instanceof HTMLElement) opener.focus();
+        }
       });
       panel.addEventListener("toggle", () => {
+        cover();
         if (isOpen() && isSheet()) panel.querySelector<HTMLElement>('[data-slot="side-panel-close"]')?.focus();
       });
+      window.addEventListener("resize", cover, { signal });
+      // Gone from the page while open: nothing stays out of reach.
+      document.addEventListener("astro:after-swap", () => {
+        if (!panel.isConnected) uncover();
+      }, { signal });
+      const wide = panel.querySelector<HTMLButtonElement>('[data-slot="side-panel-wide"]');
+      if (wide) {
+        wide.hidden = false;
+        wide.addEventListener("click", () => {
+          wide.setAttribute("aria-pressed", String(panel.toggleAttribute("data-wide")));
+        });
+      }
       document.addEventListener("keydown", (e) => {
         if (!panel.isConnected) return heard.abort();
         if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !isOpen()) return;

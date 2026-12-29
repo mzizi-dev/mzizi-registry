@@ -60,13 +60,13 @@ Every format that exists is tested against the contract, here:
 | `app/quick-search`       | QuickSearch       | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)       | —                            |
 | `app/command-palette`    | CommandPalette    | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)    | —                            |
 | `app/top-bar-action`     | TopBarAction      | N7   | 1.0.0   | `app-top-bar-action`        | `app-top-bar-action` (contract)     | —                            |
-| `app/page-header`        | PageHeader        | N6   | 1.0.0   | `app-page-header`           | `app-page-header` (contract)        | —                            |
+| `app/page-header`        | PageHeader        | N6   | 1.1.0   | `app-page-header`           | `app-page-header` (contract)        | —                            |
 | `app/toolbar`            | Toolbar           | N6   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)            | —                            |
 | `app/toolbar-menu`       | ToolbarMenu       | N6   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)       | —                            |
 | `app/stat-tiles`         | StatTiles         | N6   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)         | —                            |
 | `app/stat-tile`          | StatTile          | N6   | 1.0.0   | `app-stat-tile`             | `app-stat-tile` (contract)          | —                            |
 | `app/info-tip`           | InfoTip           | N6   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)           | —                            |
-| `app/empty-state`        | EmptyState        | N6   | 1.0.0   | `app-empty-state`           | `app-empty-state` (contract)        | —                            |
+| `app/empty-state`        | EmptyState        | N6   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)        | —                            |
 | `app/brand-mark`         | BrandMark         | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)         | —                            |
 | `app/data-table`         | DataTable         | N6   | 1.2.0   | `app-data-table`            | `app-data-table` (contract)         | —                            |
 | `app/plan-summary`       | PlanSummary       | N6   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)       | —                            |
@@ -77,7 +77,7 @@ Every format that exists is tested against the contract, here:
 | `app/detail-panel`       | DetailPanel       | N6   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)       | —                            |
 | `app/form-layout`        | FormLayout        | N6   | 1.1.0   | `app-form-layout`           | `app-form-layout` (contract)        | —                            |
 | `app/form-field`         | FormField         | N6   | 1.2.0   | `app-form-field`            | `app-form-field` (contract)         | —                            |
-| `app/state-message`      | StateMessage      | N6   | 1.0.0   | `app-state-message`         | `app-state-message` (contract)      | —                            |
+| `app/state-message`      | StateMessage      | N6   | 1.1.0   | `app-state-message`         | `app-state-message` (contract)      | —                            |
 | `app/toast`              | Toast             | N6   | 1.0.0   | `app-toast`                 | `app-toast` (contract)              | —                            |
 | `app/account-menu`       | AccountMenu       | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)       | —                            |
 | `app/account-panel`      | AccountPanel      | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)      | —                            |
@@ -86,7 +86,7 @@ Every format that exists is tested against the contract, here:
 | `app/button`             | Button            | N2   | 1.0.0   | `app-button`                | `app-button` (contract)             | —                            |
 | `app/badge`              | Badge             | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)             | `badge` (slot+variants)      |
 | `app/card`               | Card              | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)               | —                            |
-| `app/alert`              | Alert             | N2   | 1.0.0   | `app-alert`                 | `app-alert` (contract)              | —                            |
+| `app/alert`              | Alert             | N2   | 1.1.0   | `app-alert`                 | `app-alert` (contract)              | —                            |
 | `app/input`              | Input             | N2   | 1.0.0   | `app-input`                 | `app-input` (contract)              | —                            |
 | `app/label`              | Label             | N2   | 1.0.0   | `app-label`                 | `app-label` (contract)              | —                            |
 | `app/skeleton`           | Skeleton          | N2   | 1.0.0   | `app-skeleton`              | `app-skeleton` (contract)           | —                            |
@@ -102,8 +102,8 @@ Every format that exists is tested against the contract, here:
 | `app/search-field`       | SearchField       | N6   | 1.0.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)     | —                            |
 | `app/task-item`          | TaskItem          | N6   | 1.0.0   | `mzizi-task-item`           | `mzizi-task-item` (contract)        | —                            |
 | `app/task-column`        | TaskColumn        | N6   | 1.0.0   | `mzizi-task-column`         | `mzizi-task-column` (contract)      | —                            |
-| `app/side-panel`         | SidePanel         | N6   | 1.0.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)       | —                            |
-| `app/action-menu`        | ActionMenu        | N6   | 1.0.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)      | —                            |
+| `app/side-panel`         | SidePanel         | N6   | 1.1.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)       | —                            |
+| `app/action-menu`        | ActionMenu        | N6   | 1.1.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)      | —                            |
 
 ### The Discover Standard (`discover/`)
 

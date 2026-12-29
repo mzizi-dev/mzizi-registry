@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/action-menu",
   "title": "ActionMenu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "A button that opens a short list of things to do: under the button on a desktop, a sheet at the bottom of the screen on a phone.",
@@ -57,7 +57,8 @@
   "behaviour": [
     "Choosing a button closes it. A disabled link is drawn as a disabled button, so it cannot be followed.",
     "It carries no class: `styles/pattern/mzizi-workspace.css` draws it.",
-    "Two menus with one `id` open one list: make the `id` from the record's own id, never its title."
+    "Two menus with one `id` open one list: make the `id` from the record's own id, never its title.",
+    "As a sheet it shows its `label` over the items, so a person sees what the list is about."
   ],
   "states": {
     "default": {
@@ -118,7 +119,8 @@
       "--muted",
       "--muted-foreground",
       "--radius-unit",
-      "--ring"
+      "--ring",
+      "--scrim"
     ],
     "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
     "statusColours": []
@@ -161,6 +163,12 @@
       "say": "An address that runs a script is not a link.",
       "select": "a",
       "count": 1
+    },
+    {
+      "say": "The sheet shows what it is about.",
+      "select": "[data-slot=\"action-menu-title\"][aria-hidden=\"true\"]",
+      "count": 1,
+      "text": "Options for Buy seed"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/empty-state",
   "title": "EmptyState",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "A calm, centred card for \"nothing here yet\": a heading, one or two lines of help, and the next steps.",
@@ -13,7 +13,10 @@
       "export": "@bundu/ui/app/EmptyState.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-empty-state", "identity": "contract" },
+    "tsx": {
+      "registry": "app-empty-state",
+      "identity": "contract"
+    },
     "rs": null,
     "related": ["empty-state", "mzizi-empty-state"]
   },
@@ -43,6 +46,14 @@
       "default": 2,
       "values": [2, 3, 4],
       "description": "Heading level, so it sits in the page outline."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "card",
+      "values": ["card", "plain"],
+      "description": "`plain` draws no edge or fill, for standing inside a card."
     }
   ],
   "slots": [
@@ -71,6 +82,12 @@
       "props": {
         "title": "Nothing",
         "level": 3
+      }
+    },
+    "plain": {
+      "props": {
+        "title": "Nothing here",
+        "look": "plain"
       }
     }
   },
@@ -110,6 +127,12 @@
       "state": "h3",
       "select": "a, button",
       "absent": true
+    },
+    {
+      "say": "Plain has no edge.",
+      "state": "plain",
+      "select": "[data-slot=\"empty-state\"][data-look=\"plain\"]:not(.border)",
+      "count": 1
     }
   ]
 }

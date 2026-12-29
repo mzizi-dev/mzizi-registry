@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/alert",
   "title": "Alert",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "primitive",
   "summary": "A message with role=\"alert\": an optional title line and a description.",
@@ -46,6 +46,14 @@
       "type": "string",
       "required": false,
       "description": "data-state, e.g. which StateMessage kind it shows."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "card",
+      "values": ["card", "plain"],
+      "description": "`plain` draws no edge or fill, for standing inside a card."
     }
   ],
   "slots": [
@@ -68,6 +76,12 @@
       "props": {
         "variant": "warning",
         "title": "Careful"
+      }
+    },
+    "plain": {
+      "props": {
+        "title": "Heads up",
+        "look": "plain"
       }
     }
   },
@@ -96,6 +110,12 @@
       "state": "warning",
       "select": "[data-slot=\"alert-description\"]",
       "absent": true
+    },
+    {
+      "say": "Plain has no edge.",
+      "state": "plain",
+      "select": "[data-slot=\"alert\"][data-look=\"plain\"].border-0",
+      "count": 1
     }
   ]
 }

@@ -525,6 +525,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "state",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false
     }
   ],
   "app-bar-chart": [
@@ -863,6 +868,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "level",
       "type": "2 | 3 | 4",
       "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false
     }
   ],
   "app-filter-bar": [
@@ -1090,6 +1100,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "title",
       "type": "string",
       "required": true
+    },
+    {
+      "name": "titleId",
+      "type": "string",
+      "required": false
     },
     {
       "name": "description",
@@ -1445,6 +1460,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "level",
       "type": "2 | 3 | 4",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
       "required": false
     }
   ],
@@ -11342,6 +11362,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "closeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "wideLabel",
       "type": "string",
       "required": false
     },

@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/page-header",
   "title": "PageHeader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 6,
   "kind": "pattern",
   "summary": "A page's title with optional breadcrumbs, a \"View docs\" pill, one line of description and actions. Compact: a 20px title, no rule. The one <h1> on an app page.",
@@ -26,6 +26,12 @@
       "type": "string",
       "required": true,
       "description": "The page's <h1>."
+    },
+    {
+      "name": "titleId",
+      "type": "string",
+      "required": false,
+      "description": "Put on the <h1>, so a section or a dialog can be named by it."
     },
     {
       "name": "description",
@@ -88,7 +94,8 @@
     },
     "plain": {
       "props": {
-        "title": "People"
+        "title": "People",
+        "titleId": "people-title"
       }
     }
   },
@@ -163,6 +170,12 @@
       "select": "a[data-slot=\"docs-pill\"]",
       "count": 1,
       "text": "for People"
+    },
+    {
+      "say": "The title can name a section.",
+      "state": "plain",
+      "select": "h1[id=\"people-title\"]",
+      "count": 1
     }
   ]
 }

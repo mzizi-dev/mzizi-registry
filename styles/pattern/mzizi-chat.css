@@ -15,7 +15,7 @@
  * token file adds the ones it lacks):
  *   --background --border --border-control --card --destructive --foreground
  *   --fs-body --fs-small --muted --muted-foreground --primary
- *   --primary-foreground --radius-unit --ring
+ *   --primary-foreground --radius-unit --ring --scrim
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="chat-messages"] {
@@ -253,6 +253,6 @@
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
   color: var(--foreground);
-  &::backdrop { background-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+  &::backdrop { background-color: var(--scrim); }
   & > [data-slot="mzizi-pick-list"] { margin-block-start: 0.4375rem; padding-inline: 0; }
 }

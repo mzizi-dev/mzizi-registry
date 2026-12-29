@@ -12,12 +12,14 @@ interface Props {
   message?: string;
   icon?: IconName;
   level?: 2 | 3 | 4;
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
 }
-const { title, message, icon, level = 2 } = Astro.props;
+const { title, message, icon, level = 2, look = "card" } = Astro.props;
 const Heading = `h${level}` as "h2" | "h3" | "h4";
 ---
 
-<div class="flex flex-col items-center gap-2 rounded-md border border-border bg-card px-6 py-12 text-center" data-slot="empty-state">
+<div class:list={["flex flex-col items-center gap-2 text-center", look === "plain" ? "px-4 py-7" : "rounded-md border border-border bg-card px-6 py-12"]} data-look={look === "plain" ? "plain" : undefined} data-slot="empty-state">
   {
     icon && (
       <span class="mb-1 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border text-muted-foreground" data-slot="empty-state-icon">

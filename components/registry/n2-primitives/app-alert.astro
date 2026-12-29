@@ -14,12 +14,14 @@ interface Props {
   class?: string;
   /** Extra data attribute, e.g. which state a StateMessage shows. */
   state?: string;
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
 }
-const { variant, title, class: extra, state } = Astro.props;
+const { variant, title, class: extra, state, look } = Astro.props;
 const hasBody = Astro.slots.has("default");
 ---
 
-<div role="alert" data-slot="alert" data-state={state} class={cn(alertVariants({ variant }), extra)}>
+<div role="alert" data-slot="alert" data-state={state} data-look={look === "plain" ? "plain" : undefined} class={cn(alertVariants({ variant }), look === "plain" && "border-0 bg-transparent px-1 py-1", extra)}>
   {title && <p data-slot="alert-title" class={alertTitleClasses}>{title}</p>}
   {
     hasBody && (

@@ -14,6 +14,8 @@ interface PageHeaderCrumb {
 
 interface PageHeaderProps {
   title: string;
+  /** Put on the <h1>, so a section or a dialog can be named by it (`aria-labelledby`). */
+  titleId?: string;
   description?: string;
   crumbs?: PageHeaderCrumb[];
   /** Link to the page's documentation, shown as a small pill. */
@@ -25,6 +27,7 @@ interface PageHeaderProps {
 
 function PageHeader({
   title,
+  titleId,
   description,
   crumbs = [],
   docsHref,
@@ -69,6 +72,7 @@ function PageHeader({
         )}
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-control-between">
           <h1
+            id={titleId}
             className="text-h5 font-semibold tracking-tight"
             data-slot="page-header-title"
           >

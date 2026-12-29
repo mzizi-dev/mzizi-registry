@@ -68,6 +68,9 @@ function ActionMenu({
         aria-label={label}
         data-slot="action-menu-list"
       >
+        <span aria-hidden="true" data-slot="action-menu-title">
+          {label}
+        </span>
         {items.map((item) => {
           const tone = item.tone ?? "default";
           // An address that runs a script is never drawn as a link.

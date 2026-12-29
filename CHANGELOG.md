@@ -10,6 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — what the first app to use the working parts had to work around (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-side-panel`: as a sheet on a phone it takes the page under it out of reach of keys and screen readers until it closes. `wideLabel` draws a button that makes the panel wider on a desktop.
+- `mzizi-action-menu`: as a sheet it shows its `label` over the items, so a person sees which card or row it is for.
+- `app-page-header`: `titleId` puts an id on the title, so a section can be named by it.
+- `app-empty-state`, `app-state-message` and `app-alert`: `look="plain"` draws no edge or fill, for standing inside a card.
+
+### Changed — the page behind a sheet is dimmed, in dark too (2026-12-29, [#910](https://github.com/mzizi-dev/mzizi-registry/issues/910))
+
+- `mzizi-workspace.css` and `mzizi-chat.css` read `--scrim`, which is black in both themes. They mixed the text colour, so in dark the page turned grey and lighter. An app with its own token file adds `--scrim`.
+- The buttons at the top of a side panel stand 14px in from the edge.
+
 ## [4.78.0] - 2026-12-29
 
 Releases the changes merged since 4.77.0 as the next minor (nyuchi/.github#80). Words and small icons in a colour are readable in light and dark everywhere. The Mzizi Roots crates move to 0.25.0.
