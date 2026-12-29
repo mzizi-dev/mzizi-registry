@@ -21,6 +21,12 @@ Refs #471.
 - **Changed:** the five other places that write HTML directly carry a note saying why each is safe, so a scan stops at new ones only.
 - **Added:** a pull request can no longer add a package with a known high or critical flaw, and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. The Husky hook runs them when `pre-commit` is on the machine. They stop a secret or a new Semgrep finding before it is committed.
 
+### Changed — the `.mz` files are checked with the released `mz` (2026-12-29, #952)
+
+Refs mzizi-dev/mzizi-cli#3.
+
+The **Mzizi components** CI job installs `@nyuchi/mzizi-cli` at the version in `scripts/mz-pin` (0.18.0) and runs its `mz check` and `mz contract`. It built an older copy of the command from the language repository, which no longer has one. All 12 files check clean and their 37 contract clauses hold, as before. `pnpm mz:check` reads the same command: `scripts/check-mz.mjs` says how to install it.
+
 ### Changed — quieter text holds 7:1 on a tinted band in light (2026-12-29, #949)
 
 Refs mzizi-dev/mzizi-site#109.
