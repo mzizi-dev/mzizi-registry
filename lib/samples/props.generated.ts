@@ -12079,6 +12079,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "description",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "attention",
+      "type": "TaskAttention | null",
+      "required": false
+    },
+    {
       "name": "state",
       "type": "TaskState",
       "required": true

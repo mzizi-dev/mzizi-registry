@@ -33,3 +33,10 @@ export interface TaskProgress {
   /** Said and drawn, such as "2 of 5". */
   label?: string;
 }
+
+/** An app-owned attention signal, independent of lifecycle state. */
+export interface TaskAttention {
+  kind: "unread" | "needs-attention";
+  /** Localized reason, not inferred from the lifecycle state. */
+  label: string;
+}

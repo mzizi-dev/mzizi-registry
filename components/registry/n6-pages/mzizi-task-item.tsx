@@ -21,12 +21,17 @@ import { Icon } from "@/components/ui/site-icon";
 import { safeHref } from "@/lib/markdown-parse";
 import {
   TASK_STATES,
+  type TaskAttention,
   type TaskProgress,
   type TaskState,
 } from "@/lib/mzizi-task-state";
 
 interface TaskItemProps {
   title: string;
+  /** A short, app-provided description of the task. */
+  description?: string | null;
+  /** A named attention marker; the app supplies the reason, not inferred from state. */
+  attention?: TaskAttention | null;
   state: TaskState;
   /** The state in words, in the reader's language. Null when the list it stands in already says it. */
   stateLabel?: string | null;
@@ -54,6 +59,8 @@ const has = (node: ReactNode) =>
 
 function TaskItem({
   title,
+  description,
+  attention,
   state,
   stateLabel = TASK_STATES[state].label,
   look = "row",
@@ -81,7 +88,20 @@ function TaskItem({
   ].filter((part) => part.text);
   const text = (
     <>
-      <span data-slot="task-title">{title}</span>
+      <span data-slot="task-title">
+        {title}
+        {attention?.label.trim() && (
+          <span
+            data-slot="task-attention"
+            data-attention={attention.kind}
+            role="img"
+            aria-label={attention.label.trim()}
+          />
+        )}
+      </span>
+      {description?.trim() && (
+        <span data-slot="task-description">{description}</span>
+      )}
       {about.length > 0 && (
         <span data-slot="task-about">
           {about.map(({ slot, text }) => (

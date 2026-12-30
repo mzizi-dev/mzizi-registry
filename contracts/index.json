@@ -419,7 +419,7 @@
     {
       "name": "app/task-item",
       "title": "TaskItem",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/task-item.contract.json",
       "astro": "mzizi-task-item",
       "tsx": "mzizi-task-item",
