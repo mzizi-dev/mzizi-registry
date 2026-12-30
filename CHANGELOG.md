@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Security — update the ESLint minimatch dependency (2026-12-30, #962)
+
+Raise the existing minimatch override to 11.0.31 to resolve [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). No audit exceptions or component changes.
+
 ### Added — framework-free Rust chat messages (2026-12-30, #958)
 
 Refs #959. `mzizi-roots::components::chat_message` renders the existing chat message contract without Dioxus, with explicit receipts, escaped text, and host-provided attachments and actions. The same Mzizi styling hooks serve human and AI conversations. Unknown receipts stay absent, and the app owns permissions and delivery state.
