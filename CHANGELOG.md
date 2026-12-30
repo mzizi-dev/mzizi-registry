@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — check registry Mzizi components with released CLI 0.19.0 (2026-12-30)
+
+Refs mzizi-dev/mzizi-cli#41. Use the current signed, published CLI for the registry language and contract checks instead of 0.18.0. The component files and contracts are unchanged.
+
 ### Security — update the ESLint minimatch dependency (2026-12-30, #962)
 
 Raise the existing minimatch override to 11.0.31 to resolve [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). No audit exceptions or component changes.
