@@ -153,8 +153,24 @@ a[data-slot="task-text"] {
   }
 }
 [data-slot="task-title"] {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
   font-weight: 500;
   [data-state="done"] > [data-slot="task-text"] > & { color: var(--muted-foreground); text-decoration-line: line-through; }
+}
+/* Presence of the dot means attention; its colour follows the enclosing project theme.
+ * The label belongs to the marker, not an invented task state. */
+[data-slot="task-attention"] {
+  flex: none;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+[data-slot="task-description"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
 }
 [data-slot="task-about"] {
   color: var(--muted-foreground);

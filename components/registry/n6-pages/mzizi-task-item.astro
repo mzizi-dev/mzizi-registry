@@ -16,10 +16,14 @@
  */
 import { safeHref } from "./markdown-parse";
 import Icon from "./site-icon.astro";
-import { TASK_STATES, type TaskProgress, type TaskState } from "./mzizi-task-state";
+import { TASK_STATES, type TaskAttention, type TaskProgress, type TaskState } from "./mzizi-task-state";
 
 interface Props {
   title: string;
+  /** A short, app-provided description of the task. */
+  description?: string | null;
+  /** A named attention marker; the app supplies the reason, not inferred from state. */
+  attention?: TaskAttention | null;
   state: TaskState;
   /** The state in words, in the reader's language. Null when the list it stands in already says it. */
   stateLabel?: string | null;
@@ -37,7 +41,7 @@ interface Props {
   /** The app's own id for it, on `data-task`. */
   task?: string;
 }
-const { title, state, look = "row", project = null, when = null, assignee = null, progress = null, tick, task } = Astro.props;
+const { title, description, attention, state, look = "row", project = null, when = null, assignee = null, progress = null, tick, task } = Astro.props;
 // An address that runs a script is never drawn as a link.
 const href = Astro.props.href === undefined ? undefined : (safeHref(Astro.props.href) ?? undefined);
 const { icon, label } = TASK_STATES[state];
@@ -60,7 +64,8 @@ const about = [
     )
   }
   <Text href={href} data-slot="task-text">
-    <span data-slot="task-title">{title}</span>
+    <span data-slot="task-title">{title}{attention?.label.trim() && <span data-slot="task-attention" data-attention={attention.kind} role="img" aria-label={attention.label.trim()} />}</span>
+    {description?.trim() && <span data-slot="task-description">{description}</span>}
     {about.length > 0 && <span data-slot="task-about">{about.map(({ slot, text }) => <span data-slot={slot}>{text} </span>)}</span>}
   </Text>
   {Astro.slots.has("control") && <div data-slot="task-control"><slot name="control" /></div>}

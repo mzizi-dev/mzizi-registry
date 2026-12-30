@@ -102,7 +102,7 @@ Every format that exists is tested against the contract, here:
 | `app/chat-message`       | ChatMessage       | N6   | 1.0.0   | `mzizi-chat-message`        | `mzizi-chat-message` (contract)      | `mzizi-chat-message` (contract) |
 | `app/message-box`        | MessageBox        | N6   | 1.0.0   | `mzizi-message-box`         | `mzizi-message-box` (contract)       | —                               |
 | `app/search-field`       | SearchField       | N6   | 1.1.0   | `mzizi-search-field`        | `mzizi-search-field` (contract)      | —                               |
-| `app/task-item`          | TaskItem          | N6   | 1.0.0   | `mzizi-task-item`           | `mzizi-task-item` (contract)         | —                               |
+| `app/task-item`          | TaskItem          | N6   | 1.1.0   | `mzizi-task-item`           | `mzizi-task-item` (contract)         | —                               |
 | `app/task-column`        | TaskColumn        | N6   | 1.0.0   | `mzizi-task-column`         | `mzizi-task-column` (contract)       | —                               |
 | `app/side-panel`         | SidePanel         | N6   | 1.1.0   | `mzizi-side-panel`          | `mzizi-side-panel` (contract)        | —                               |
 | `app/action-menu`        | ActionMenu        | N6   | 1.1.0   | `mzizi-action-menu`         | `mzizi-action-menu` (contract)       | —                               |

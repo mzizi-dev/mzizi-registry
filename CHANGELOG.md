@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.86.0] - 2026-12-30
+
+Releases the changes merged since 4.85.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.29.0, the shared task row description and attention markers, and the accumulated resilience, navigation, map and security improvements below.
+
+### Added — reusable task row descriptions and attention markers (2026-12-30)
+
+Refs #959. The shared Astro and React task item contract accepts an optional task description and an app-owned attention signal (unread or needs attention) with a localized reason. A project-scoped Mzizi primary token colours the marker. Task state and progress remain app-owned; no executor, persistence or permission behaviour is introduced.
+
 ### Changed — check registry Mzizi components with released CLI 0.19.0 (2026-12-30)
 
 Refs mzizi-dev/mzizi-cli#41. Use the current signed, published CLI for the registry language and contract checks instead of 0.18.0. The component files and contracts are unchanged.
