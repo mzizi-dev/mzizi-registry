@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — Mzizi Roots crates 0.29.0
+
+Release the framework-free Rust ChatMessage implementation from #958 through crates.io, including its contract and escaping tests. The registry remains the canonical source; consumers can adopt the published crate instead of copying it. Refs #959.
+
 ### Added — framework-free Rust chat messages (2026-12-30, #958)
 
 Refs #959. `mzizi-roots::components::chat_message` renders the existing chat message contract without Dioxus, with explicit receipts, escaped text, and host-provided attachments and actions. The same Mzizi styling hooks serve human and AI conversations. Unknown receipts stay absent, and the app owns permissions and delivery state.
