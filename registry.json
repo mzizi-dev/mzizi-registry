@@ -1795,7 +1795,8 @@
       "name": "app-shell",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-nav",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "App Shell",
       "type": "registry:ui"
@@ -8373,7 +8374,8 @@
       "name": "discover-shell",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/site-mineral-strip",
-        "https://api.mzizi.dev/v1/ui/ui-variants"
+        "https://api.mzizi.dev/v1/ui/ui-variants",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Discover Shell",
       "type": "registry:ui"
@@ -12036,7 +12038,10 @@
         "variants": ["default", "loading"]
       },
       "name": "mzizi-auth-layout",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Auth Layout",
       "type": "registry:ui"
     },
@@ -13032,7 +13037,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-create-listing",
-        "https://api.mzizi.dev/v1/ui/stepper"
+        "https://api.mzizi.dev/v1/ui/stepper",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Create Page",
       "type": "registry:ui"
@@ -13204,7 +13210,8 @@
         "https://api.mzizi.dev/v1/ui/sidebar",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/tooltip",
-        "https://api.mzizi.dev/v1/ui/app-brand-mark"
+        "https://api.mzizi.dev/v1/ui/app-brand-mark",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Dashboard Layout",
       "type": "registry:ui"
@@ -13359,7 +13366,8 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Detail Layout",
       "type": "registry:ui"
@@ -13402,7 +13410,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-detail-layout",
         "https://api.mzizi.dev/v1/ui/mzizi-share-card",
         "https://api.mzizi.dev/v1/ui/mzizi-action-sheet",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Detail Page",
       "type": "registry:ui"
@@ -14042,7 +14051,8 @@
         "https://api.mzizi.dev/v1/ui/infinite-scroll",
         "https://api.mzizi.dev/v1/ui/pull-to-refresh",
         "https://api.mzizi.dev/v1/ui/mzizi-skeleton-set",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Feed Page",
       "type": "registry:ui"
@@ -14525,7 +14535,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/site-mineral-strip",
         "https://api.mzizi.dev/v1/ui/app-brand-mark",
-        "https://api.mzizi.dev/v1/ui/theme-toggle"
+        "https://api.mzizi.dev/v1/ui/theme-toggle",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Header",
       "type": "registry:ui"
@@ -15387,7 +15398,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-mini-app-runtime",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Mini App Runtime",
       "type": "registry:ui"
     },
@@ -15792,7 +15806,8 @@
       "name": "mzizi-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Page",
       "type": "registry:ui"
@@ -16667,7 +16682,8 @@
       "name": "mzizi-profile-page-layout",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-profile-tabs",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Profile Page Layout",
       "type": "registry:ui"
@@ -17009,7 +17025,10 @@
         ]
       },
       "name": "mzizi-reading-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Reading Page",
       "type": "registry:ui"
     },
@@ -17192,7 +17211,9 @@
         ]
       },
       "name": "mzizi-root-layout",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Root Layout",
       "type": "registry:ui"
     },
@@ -17578,7 +17599,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-profile-settings",
         "https://api.mzizi.dev/v1/ui/switch",
-        "https://api.mzizi.dev/v1/ui/select"
+        "https://api.mzizi.dev/v1/ui/select",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Settings Page",
       "type": "registry:ui"
@@ -17756,7 +17778,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/app-brand-mark",
         "https://api.mzizi.dev/v1/ui/site-mineral-strip",
-        "https://api.mzizi.dev/v1/ui/theme-toggle"
+        "https://api.mzizi.dev/v1/ui/theme-toggle",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Sidebar",
       "type": "registry:ui"
@@ -19261,7 +19284,8 @@
       "name": "mzizi-tv-nav",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/use-remote-navigation"
+        "https://api.mzizi.dev/v1/ui/use-remote-navigation",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Tv Nav",
       "type": "registry:ui"
@@ -19305,7 +19329,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/use-remote-navigation"
+        "https://api.mzizi.dev/v1/ui/use-remote-navigation",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Tv Settings",
       "type": "registry:ui"
@@ -22652,38 +22677,85 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "resilience"],
+      "dependencies": [],
+      "description": "What a failed part of a page says and who hears about it, in one place for the Astro and React builds: onSectionError hands every failure to the app's monitoring.",
+      "docs": "Use it for: Sending every failed part to the app's monitoring, A boundary of the app's own in the same words.\nIncludes: One listener for every boundary, the ones inside the shells included, Words for a failed part and for one that isn't there.\nAccessibility: Plain words that say what still works.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/section-error",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/section-error.ts",
+          "target": "lib/section-error.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Plain words that say what still works"],
+        "collection": "lib",
+        "features": [
+          "One listener for every boundary, the ones inside the shells included",
+          "Words for a failed part and for one that isn't there"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Sending every failed part to the app's monitoring",
+          "A boundary of the app's own in the same words"
+        ]
+      },
+      "name": "section-error",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/observability",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
+      "title": "Section Error",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["resilience"],
       "dependencies": [],
-      "description": "Section-level error boundary for the 5-layer architecture with retry, named sections, and observability logging.",
-      "docs": "Use it for: Error handling, Graceful degradation, Offline support.\nVariants: default, degraded, error.\nIncludes: Y-axis resilience spine, Netflix resilience patterns.\nAccessibility: Error states announced to screen readers, Retry actions keyboard accessible.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/section-error-boundary",
+      "description": "Holds one part of a page, so that the page stays up when the part fails. The failed part draws its own calm version in the room it had, with a way to try again, and the failure is reported to whoever runs the app.",
+      "docs": "Use it for: A part that reads data, A part the app doesn't control, A list whose rows come from a function, A request that the page knows went wrong.\nVariants: section, inline.\nIncludes: A failed and a not found version, A small version for a bar, onSectionError hands every failure to the app's monitoring, Clears itself when the reader goes to another page, Lets Next.js's redirect and notFound through.\nAccessibility: The failure is announced and its title is a heading, The button's name says which part failed, Focus stays in place after trying again.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/section-error-boundary",
       "files": [
         {
           "path": "components/registry/n5-resilience/section-error-boundary.tsx",
-          "target": "components/section-error-boundary.tsx",
+          "target": "components/ui/section-error-boundary.tsx",
           "type": "registry:ui"
         }
       ],
       "meta": {
         "a11y": [
-          "Error states announced to screen readers",
-          "Retry actions keyboard accessible"
+          "The failure is announced and its title is a heading",
+          "The button's name says which part failed",
+          "Focus stays in place after trying again"
         ],
         "collection": "resilience",
-        "features": ["Y-axis resilience spine", "Netflix resilience patterns"],
+        "contract": "app/section-error-boundary",
+        "features": [
+          "A failed and a not found version",
+          "A small version for a bar",
+          "onSectionError hands every failure to the app's monitoring",
+          "Clears itself when the reader goes to another page",
+          "Lets Next.js's redirect and notFound through"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "tsx"],
         "useCases": [
-          "Error handling",
-          "Graceful degradation",
-          "Offline support"
+          "A part that reads data",
+          "A part the app doesn't control",
+          "A list whose rows come from a function",
+          "A request that the page knows went wrong"
         ],
-        "variants": ["default", "degraded", "error"]
+        "variants": ["section", "inline"]
       },
       "name": "section-error-boundary",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/observability",
-        "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/section-error",
+        "https://api.mzizi.dev/v1/ui/app-button",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/site-icon"
       ],
       "title": "Section Error Boundary",
       "type": "registry:ui"

@@ -1,80 +1,279 @@
 "use client"
 
-import { Component, type ReactNode } from "react"
-import { log } from "@/lib/observability"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import * as React from "react"
+import { Button } from "@/components/ui/app-button"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { Icon } from "@/components/ui/site-icon"
+import {
+  PAGE_ERROR,
+  isControlFlow,
+  reportSectionError,
+  sectionErrorState,
+  sectionErrorWords,
+  toError,
+  type SectionErrorState,
+} from "@/lib/section-error"
 
-interface SectionErrorBoundaryProps {
-  children: ReactNode
+/* ═══════════════════════════════════════════════════════════════
+   SECTION ERROR BOUNDARY — N5 resilience
+
+   One part of a page can fail, and the page around it stays up. The
+   failed part draws its own calm version in the room it had, with a
+   way to try again, and whoever runs the app hears about it: every
+   failure is logged, and `onSectionError` (`@/lib/section-error`)
+   hands it to the app's monitoring.
+
+   Mzizi's shells, layouts and pages wrap each of their parts in one
+   already. Add your own around anything that reads data.
+
+   - Give it a function when the part is worked out in place, such as
+     `{() => renderItem(item)}`. A plain call runs in the page, where
+     nothing can catch it.
+   - React tells a boundary about drawing, not about a press or a
+     request: show those with the part's own error version.
+   - On the server React has no boundaries. Pass `pending` and a
+     failure there leaves `pending` in its place, and the browser
+     tries the part again.
+   - Going to another page clears a failure by itself, and so does a
+     new `resetKey`.
+
+   `PageErrorBoundary` is the one for a shell or a layout: it holds each
+   thing on the page by itself.
+
+   The Astro build is `section-error-boundary.astro`.
+   ═══════════════════════════════════════════════════════════════ */
+
+export interface SectionErrorFallbackProps {
+  error: unknown
+  retry: () => void
+}
+
+export interface SectionErrorBoundaryProps {
+  /** The part's name as a reader knows it, such as "Search" or "Latest events". */
   section: string
-  fallback?: ReactNode
-  className?: string
+  /** The part, or a function that draws it. */
+  children?: React.ReactNode | (() => React.ReactNode)
+  /** "inline" is one small button, for a part that stands in a bar. */
+  size?: "section" | "inline"
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain"
+  /** Heading level of the title (default 2). */
+  level?: 2 | 3 | 4
+  /** Draws the failed or the not found version at once, for a request that the page knows went wrong. */
+  state?: SectionErrorState
+  /** The title, in place of "<section> couldn't load". */
+  title?: string
+  /** What to do next, in place of the usual words. */
+  message?: string
+  retryLabel?: string
+  /** The part's own error version. `null` draws nothing: the failure is still reported. */
+  fallback?: React.ReactNode | ((failure: SectionErrorFallbackProps) => React.ReactNode)
+  /** Drawn while the part waits for its data, and where it failed on the server. */
+  pending?: React.ReactNode
+  /** A failure is cleared when this changes: the id of what the part shows. */
+  resetKey?: unknown
+  /** Runs before the part is drawn again. Ask for its data again here. */
+  onRetry?: () => void
   onError?: (error: Error, section: string) => void
 }
 
 interface State {
-  hasError: boolean
-  error: Error | null
+  failed: boolean
+  error: unknown
+  tries: number
 }
 
-export class SectionErrorBoundary extends Component<SectionErrorBoundaryProps, State> {
-  constructor(props: SectionErrorBoundaryProps) {
-    super(props)
-    this.state = { hasError: false, error: null }
+const CLEAR = { failed: false, error: undefined }
+
+/** Runs a part that was given as a function, inside the boundary. */
+function Drawn({ draw }: { draw: () => React.ReactNode }) {
+  return <>{draw()}</>
+}
+
+/** The browser's own record of page changes. Not in every TypeScript `lib` yet. */
+const pageChanges = (): EventTarget | undefined =>
+  (window as unknown as { navigation?: EventTarget }).navigation
+
+const address = () => window.location.pathname + window.location.search
+
+export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryProps, State> {
+  state: State = { ...CLEAR, tries: 0 }
+
+  private root = React.createRef<HTMLDivElement>()
+  private stopWatching?: () => void
+
+  static getDerivedStateFromError(error: unknown): Partial<State> {
+    // Thrown for the framework to act on: let it through.
+    if (isControlFlow(error)) throw error
+    return { failed: true, error }
   }
 
-  static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error }
-  }
-
-  componentDidCatch(error: Error) {
+  componentDidCatch(error: unknown, info: React.ErrorInfo) {
     const { section, onError } = this.props
-    log.error(`Section "${section}" crashed`, {
-      module: "error-boundary",
-      data: { section, componentStack: error.stack?.split("\n").slice(0, 5) },
+    reportSectionError({
+      section,
       error,
+      where: "browser",
+      componentStack: info.componentStack ?? undefined,
     })
-    onError?.(error, section)
+    onError?.(toError(error), section)
+    this.watchAddress()
   }
 
-  private handleRetry = () => {
-    this.setState({ hasError: false, error: null })
+  componentDidUpdate(before: SectionErrorBoundaryProps) {
+    if (this.state.failed && before.resetKey !== this.props.resetKey) this.clear()
+    if (!this.state.failed) this.stopWatching?.()
+  }
+
+  componentWillUnmount() {
+    this.stopWatching?.()
+  }
+
+  private clear = () => this.setState({ ...CLEAR, tries: 0 })
+
+  /** A shell outlives its pages, so a page that failed must not stay failed on the next one. */
+  private watchAddress() {
+    this.stopWatching?.()
+    const failedAt = address()
+    const check = () => {
+      if (address() === failedAt) return
+      // After the router has asked for the new page, and in the same pass as it.
+      setTimeout(() => {
+        if (this.stopWatching) React.startTransition(this.clear)
+      })
+    }
+    const pages = pageChanges()
+    pages?.addEventListener("currententrychange", check)
+    window.addEventListener("popstate", check)
+    this.stopWatching = () => {
+      pages?.removeEventListener("currententrychange", check)
+      window.removeEventListener("popstate", check)
+      this.stopWatching = undefined
+    }
+  }
+
+  private retry = () => {
+    // The button that was pressed goes away. Remember its place, so that the keyboard stays there.
+    const box = this.root.current
+    const held = !!box?.contains(document.activeElement)
+    const parent = box?.parentNode
+    const before = box?.previousSibling
+    this.props.onRetry?.()
+    this.setState(
+      ({ tries }) => ({ ...CLEAR, tries: tries + 1 }),
+      () => {
+        if (!held) return
+        const next = this.state.failed
+          ? this.root.current?.querySelector("button")
+          : before
+            ? before.nextSibling
+            : parent?.firstChild
+        if (!(next instanceof HTMLElement)) return
+        if (next.tabIndex < 0 && !next.hasAttribute("tabindex")) next.tabIndex = -1
+        next.focus({ preventScroll: true })
+      }
+    )
   }
 
   render() {
-    if (this.state.hasError) {
-      if (this.props.fallback) return this.props.fallback
-      return (
-        <div
-          data-slot="section-error-boundary"
-          data-portal="https://mzizi.dev/components/section-error-boundary"
-          className={cn(
-            "flex flex-col items-center justify-center gap-4 rounded-[var(--radius-lg,14px)] border border-border bg-secondary/30 px-6 py-12",
-            this.props.className
-          )}
-          role="alert"
-          aria-label={`Error in ${this.props.section}`}
-        >
-          <div className="flex size-10 items-center justify-center rounded-[var(--radius-xl,17px)] bg-destructive/10">
-            <span className="text-sm text-destructive" aria-hidden="true">
-              !
-            </span>
-          </div>
-          <div className="flex flex-col items-center gap-2 text-center">
-            <p className="text-sm font-medium text-foreground">
-              {this.props.section} failed to load
-            </p>
-            <p className="max-w-xs text-xs text-muted-foreground">
-              This section encountered an error. The rest of the page is unaffected.
-            </p>
-          </div>
-          <Button variant="outline" size="sm" onClick={this.handleRetry}>
-            Try again
-          </Button>
-        </div>
+    const { children, pending, fallback, state } = this.props
+    const { failed, error } = this.state
+
+    if (!failed && !state) {
+      const part = typeof children === "function" ? <Drawn draw={children} /> : children
+      return pending === undefined ? (
+        part
+      ) : (
+        <React.Suspense fallback={pending}>{part}</React.Suspense>
       )
     }
-    return this.props.children
+    if (fallback !== undefined)
+      return typeof fallback === "function" ? fallback({ error, retry: this.retry }) : fallback
+
+    const { section, size = "section", look, level, title, message, onRetry } = this.props
+    const kind = state ?? sectionErrorState(error)
+    const words = sectionErrorWords(section, kind, this.state.tries)
+    const heading = title ?? words.title
+    const retryLabel = this.props.retryLabel ?? "Try again"
+    // A state that the page set is the page's to clear: with no `onRetry` there is nothing to try.
+    const canRetry = kind === "failed" && (failed || !!onRetry)
+
+    return (
+      <div
+        ref={this.root}
+        data-slot="section-error-boundary"
+        data-portal="https://mzizi.dev/components/section-error-boundary"
+        data-state={kind}
+        data-size={size}
+        role={size === "inline" ? "status" : "alert"}
+      >
+        {size === "inline" ? (
+          canRetry ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              label={`${heading}. ${retryLabel}`}
+              onClick={this.retry}
+            >
+              <Icon name="refresh" />
+              {retryLabel}
+            </Button>
+          ) : (
+            heading
+          )
+        ) : (
+          <EmptyState
+            title={heading}
+            message={message ?? words.message}
+            icon={words.icon}
+            level={level}
+            look={look}
+          >
+            {canRetry && (
+              <Button variant="outline" size="sm" onClick={this.retry}>
+                {retryLabel}
+              </Button>
+            )}
+          </EmptyState>
+        )}
+      </div>
+    )
   }
+}
+
+/** Holds each thing by itself. A server component can arrive here unread, so nothing looks inside one. */
+function holdEach(parts: readonly React.ReactNode[], resetKey: unknown): React.ReactNode[] {
+  return parts.map((part, i) => {
+    if (Array.isArray(part)) return holdEach(part, resetKey)
+    // Words and gaps can't fail.
+    if (typeof part !== "object" || part === null) return part
+    const key = (part as { key?: React.Key | null }).key
+    return (
+      <SectionErrorBoundary key={key == null ? i : `.${String(key)}`} section="This part" resetKey={resetKey}>
+        {part}
+      </SectionErrorBoundary>
+    )
+  })
+}
+
+/**
+ * The page inside a shell. Each thing that the page puts side by side is held by
+ * itself, so one that fails leaves the others. A page that is one thing is held
+ * whole, and says that the menu still works. Where the page changes and its
+ * address doesn't, as with tabs, pass what it shows as `resetKey`.
+ */
+export function PageErrorBoundary({
+  children,
+  resetKey,
+}: {
+  children?: React.ReactNode
+  resetKey?: unknown
+}) {
+  // By the shape and not the count: a part that comes and goes must not draw the others again.
+  if (Array.isArray(children)) return holdEach(children, resetKey)
+  return (
+    <SectionErrorBoundary {...PAGE_ERROR} resetKey={resetKey}>
+      {children}
+    </SectionErrorBoundary>
+  )
 }

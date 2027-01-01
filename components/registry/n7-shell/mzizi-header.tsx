@@ -9,6 +9,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ChevronLeft, ExternalLink, Search, User } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    MZIZI HEADER — N7 shell: the Bundu header
@@ -349,7 +350,7 @@ export function MziziHeader({
           )}
 
           <div className="flex shrink-0 items-center justify-end gap-2 md:flex-1">
-            {actions}
+            <SectionErrorBoundary section="Actions" size="inline">{actions}</SectionErrorBoundary>
             {(themeToggle ?? group.length === 0) && <ThemeToggle />}
             {group.length > 0 && <IconGroup actions={group} linkAs={AppLink} />}
           </div>

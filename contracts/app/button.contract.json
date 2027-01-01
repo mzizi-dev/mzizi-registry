@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/button",
   "title": "Button",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "primitive",
   "summary": "The app-density button: a link with `href`, a <button> otherwise. 36px with a fine pointer (33 sm, 41 lg), 48–49px on touch, small corners.",
@@ -81,6 +81,12 @@
       "type": "string",
       "required": false,
       "description": "Form field value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "The accessible name, where the words on the button don't say enough (\"Search couldn't load. Try again\"). It holds those words."
     },
     {
       "name": "class",

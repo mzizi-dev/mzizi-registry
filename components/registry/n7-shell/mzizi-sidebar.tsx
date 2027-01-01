@@ -9,6 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ChevronRight, Lock, X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
@@ -442,7 +443,11 @@ export function MziziSidebar({
       </SidebarContent>
 
       <SidebarFooter>
-        {footer ?? (
+        {footer != null ? (
+          <SectionErrorBoundary section="Sidebar footer" size="inline">
+            {footer}
+          </SectionErrorBoundary>
+        ) : (
           <div className="flex items-center justify-between px-2 py-1">
             <ThemeToggle />
             {version && (
