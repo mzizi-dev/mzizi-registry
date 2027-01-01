@@ -88,7 +88,7 @@ div[data-slot="select"] {
 
 /* The two lines under a control. */
 [data-slot="field-hint"],
-[data-slot="field-error"]:not([class]) { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+[data-slot="field-error"]:not([class]) { max-width: 42rem; margin: 0; font-size: var(--fs-small); line-height: 1.5; }
 [data-slot="field-hint"] { color: var(--muted-foreground); }
 [data-slot="field-error"]:not([class]) { color: var(--destructive-text); font-weight: 500; }
 
@@ -272,7 +272,7 @@ div[data-slot="rating"]:not([class]) {
   [dir="rtl"] & { transform: scaleX(-1); }
 }
 [data-slot="rating-value"] { font-weight: 500; font-variant-numeric: tabular-nums; }
-[data-slot="rating-choices"] { display: flex; width: fit-content; }
+[data-slot="rating-choices"] { display: flex; flex-wrap: wrap; width: fit-content; }
 [data-slot="rating-choice"] {
   place-items: center;
   min-width: var(--target-floor);
@@ -290,7 +290,8 @@ div[data-slot="rating"]:not([class]) {
 /* ── A month of days ──────────────────────────────────────────────────────── */
 
 fieldset[data-slot="calendar"],
-[data-slot="calendar-month"] { position: relative; box-sizing: border-box; max-width: 24.0625rem; }
+[data-slot="calendar-month"] { position: relative; box-sizing: border-box; min-width: 0; max-width: 24.0625rem; }
+fieldset[data-slot="calendar"] { container-type: inline-size; width: 100%; }
 section[data-slot="mzizi-calendar"] {
   container-type: inline-size;
   display: grid;
@@ -312,7 +313,14 @@ section[data-slot="mzizi-calendar"] {
   @container (max-width: 22rem) { margin-inline: -0.875rem; } /* mzizi-spacing-exempt: each number is in the middle of its own day, which keeps it from the card's edge */
 }
 [data-slot="calendar-name"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
-[data-slot="calendar-head"] { display: flex; align-items: center; justify-content: space-between; gap: 0.4375rem; }
+[data-slot="calendar-head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4375rem;
+  /* With large text on a phone the month stands over its two buttons. */
+  @container (max-width: 13rem) { flex-wrap: wrap; & > [data-slot="calendar-title"] { order: -1; flex-basis: 100%; } }
+}
 [data-slot="calendar-title"] { min-width: 0; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
 [data-slot="calendar-caption"],
 [data-slot="calendar-said"],
@@ -335,7 +343,7 @@ section[data-slot="mzizi-calendar"] {
   border-collapse: collapse;
   table-layout: fixed;
   text-align: center;
-  & th { padding: 0.1875rem 0; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 500; } /* mzizi-spacing-exempt: a name over a column with no edge */
+  & th { padding: 0.1875rem 0; color: var(--muted-foreground); font-size: min(var(--fs-small), 7cqi); font-weight: 500; } /* mzizi-spacing-exempt: a name over a column with no edge */
 }
 [data-slot="calendar-cell"] { padding: 0; } /* mzizi-spacing-exempt: each day carries its own room */
 [data-slot="calendar-day"] {
@@ -364,13 +372,15 @@ section[data-slot="mzizi-calendar"] {
   width: min(100%, 2.4375rem);
   aspect-ratio: 1;
   border-radius: var(--r-full);
+  /* Large text grows as far as seven columns have room for two figures. */
+  font-size: min(1em, 11cqi);
   @media (hover: hover) {
     [data-slot="calendar-day"]:hover:not(:disabled):not(:has(:disabled)) > & { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   }
   /* A day that cannot be had is struck through, so it is not told by its colour alone. */
   [data-inside="true"] :disabled + &, [data-inside="true"] :disabled > & { text-decoration: line-through; }
   /* A day of the month before or after is smaller as well as quieter. */
-  [data-inside="false"] & { font-size: var(--fs-small); }
+  [data-inside="false"] & { font-size: min(var(--fs-small), 9cqi); }
   [data-today="true"] & { box-shadow: inset 0 0 0 2px var(--primary); font-weight: 600; }
   :checked + &, [aria-pressed="true"] > & { background-color: var(--primary); color: var(--primary-foreground); font-weight: 600; }
   :focus-visible + &, :focus-visible > & { outline: 2px solid var(--ring); outline-offset: 2px; }

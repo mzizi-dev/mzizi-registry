@@ -507,8 +507,9 @@
   background-color: color-mix(in oklab, var(--primary) 12%, transparent);
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
-/* The button goes under the words only when they have less than 10rem beside it. */
-[data-slot="notice-text"] { flex: 1 1 min(10rem, 100% - 3.5rem); min-width: 0; overflow-wrap: anywhere; }
+/* The button goes under the words, as wide as the notice, when it leaves them less than 12.5rem, and they go under the
+   picture when that leaves them less than 9.5rem. */
+[data-slot="notice-text"] { flex: 999 1 min(12.5rem, max(100% - 3.5rem, 9.5rem)); max-width: 42rem; min-width: 0; overflow-wrap: anywhere; }
 [data-slot="notice-title"],
 [data-slot="notice-summary"] { margin: 0; }
 [data-slot="notice-title"] { font-weight: 600; }
@@ -518,8 +519,9 @@
   box-sizing: border-box;
   align-items: center;
   min-height: 2.8125rem;
+  flex: 1 0 auto;
+  justify-content: center;
   margin: 0;
-  margin-inline-start: auto;
   padding: 0.4375rem 1.0625rem;
   border: 0;
   border-radius: 9999px;
@@ -600,6 +602,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 
 [data-slot="update-prompt-actions"] {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5625rem;
   margin-top: 0.75rem;
   &[hidden] { display: none; }

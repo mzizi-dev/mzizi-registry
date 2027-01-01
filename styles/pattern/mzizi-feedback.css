@@ -188,6 +188,7 @@
 [data-slot="alert-banner-headline"] { font-weight: 600; }
 [data-slot="alert-banner-areas"],
 [data-slot="alert-banner-valid"] { font-size: var(--fs-small); }
+[data-slot="alert-banner-headline"], [data-slot="alert-banner-description"], [data-slot="alert-banner-instructions"] { max-width: 42rem; }
 [data-slot="alert-banner-instructions"] { padding-block-start: 0.4375rem; font-weight: 500; }
 [data-slot="alert-banner-details"] {
   display: inline-flex;
@@ -228,6 +229,7 @@
 [data-slot="mzizi-notification-item"]:not([class]) {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.75rem;
   box-sizing: border-box;
@@ -242,12 +244,14 @@
   @media (hover: hover) { &:has([data-slot="notification-link"]):hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
   &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
   /* Not read yet: a dot at the end of its row, and the word before its title. */
+  &[data-read="false"] { padding-inline-end: 2.1875rem; }
   &[data-read="false"]::after {
     content: "";
-    flex-shrink: 0;
+    position: absolute;
+    inset-block-start: 1.25rem;
+    inset-inline-end: 0.875rem;
     width: 0.5625rem;
     height: 0.5625rem;
-    margin-block-start: 0.5rem;
     border-radius: var(--r-full);
     background-color: var(--primary);
     @media (forced-colors: active) { background-color: Highlight; forced-color-adjust: none; }
@@ -289,7 +293,8 @@
   box-shadow: 0 0 0 1px var(--border);
   & > svg { width: 0.75rem; height: 0.75rem; }
 }
-[data-slot="notification-words"] { flex: 1; min-width: 0; & > p { margin: 0; } }
+/* The words stand beside the picture, or under it where large text would leave them less than 9.5rem. */
+[data-slot="notification-words"] { flex: 1 1 max(100% - 3.375rem, 9.5rem); min-width: 0; & > p { margin: 0; } }
 [data-slot="notification-title"] { [data-read="false"] & { font-weight: 600; } }
 [data-slot="notification-link"] {
   color: inherit;
@@ -375,7 +380,9 @@ section[data-slot="sonner"] {
   [data-kind="warning"] > &[data-for="warning"] { display: grid; background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
   [data-kind="error"] > &[data-for="error"] { display: grid; background-color: var(--destructive-container); color: var(--destructive-text); }
 }
-/* The button goes under the words when they have less than 10rem beside it. */
-[data-slot="sonner-text"] { flex: 1 1 min(10rem, 100% - 2.625rem); min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* The button goes under the words, as wide as the message, when it leaves them less than 12.5rem, and they go under the
+   picture when that leaves them less than 9.5rem. */
+[data-slot="sonner-toast"] > [data-slot="button"][data-size="sm"] { flex: 1 0 auto; }
+[data-slot="sonner-text"] { flex: 999 1 min(12.5rem, max(100% - 2.625rem, 9.5rem)); min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
 [data-slot="sonner-said"],
 [data-slot="sonner-urgent"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
