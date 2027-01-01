@@ -151,6 +151,25 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 - **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
 - **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
 
+### Changed — no black holes in dark, and the lists in a profile read as one card (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "the calm in light and dark").
+
+- **`--muted` steps up in dark.** It was near black (`#050504`), darker than the page, so initials, a photo still loading, a skill chip and a progress track looked like holes cut in a card. It is a quiet fill now: `#2D2B27`, and 9% of the text colour over the card, menu or dialog it lies on, in both themes. Light looks as it did, and a tile in a card in a card can be seen there too.
+- **A row of choices in one box** (tabs, the segmented control) keeps its trough in dark: `--input`, with the chosen one on `--card` in light and `--secondary` in dark.
+- **Profile and settings:** the lists of devices, organizations and apps draw the line between rows as a settings group does, a chip that isn't chosen has no fill of its own, and the theme choice no longer has a second margin in a group, and on a small phone a name keeps its line beside the pencil.
+- **The number beside a place in the side menu** is in the middle of its row.
+
+### Changed — app families share one colour, and shared parts wear one everywhere (2027-01-01, [#973](https://github.com/mzizi-dev/mzizi-registry/issues/973))
+
+Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the brand above them, and Mukoko's own apps come in five app families that each share one colour, a close shade per app.
+
+- **`ecosystem` rows** gain `parent`, `colourFrom` (`own` or `parent`), `appFamily` and `shade`, and `appFamilies` names each family's colour and its one job. Jobs, Calendar and Artifacts join the list.
+- **Changed colours:** Circles `terracotta` (was tanzanite with a terracotta accent), Campfire `ember`, Wallet `savanna`, Transport `gold` towards `savanna`, Planner `protea`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`, Weather `river`, Health `fern`. Kweli, Places and Pulse wear Mukoko's tanzanite, and Kweli's mark and icons follow. Mukoko Events, News, Bushtrade and every Nyuchi and Bundu brand stay as they were.
+- **Every row has a `data-brand` block.** Four apps wear a mix of two families, served as `--shade-transport`, `--shade-bytes`, `--shade-calendar` and `--shade-artifacts` and held to the same contrast bars as the palette.
+- **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
+- **The experimental seven are in full use**, not only for newsroom work.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

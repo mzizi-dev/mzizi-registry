@@ -75,6 +75,10 @@ function normalize(value: string): string {
 }
 
 /** Role notes for the semantic tokens. Their values come from globals.css. */
+const SHARED_PART: [string, string][] = [
+  ["shared", "The one colour of shared parts (tasks, projects, chat) in every app: a readable hematite. Put data-shared-part on the part and --primary follows it."],
+  ["shared-foreground", "Text and icons on shared."],
+]
 const SEMANTIC: [string, string][] = [
   ["background", "Ambient page base — the warm-grey paper everything sits on. Carries the dot grid."],
   ["foreground", "Default text and icons on background, card, popover, muted and every surface rung."],
@@ -86,7 +90,7 @@ const SEMANTIC: [string, string][] = [
   ["primary-foreground", "Text and icons on primary."],
   ["secondary", "Secondary button fill."],
   ["secondary-foreground", "Text on secondary."],
-  ["muted", "Inset fills — tab lists, metadata rows, skeletons. Deepest fill in dark for maximum text contrast."],
+  ["muted", "Quiet fills: initials, a loading photo, chips, progress tracks. A step above its layer in dark, never a hole."],
   ["muted-foreground", "Secondary text, descriptions, placeholders, captions on background, card and muted."],
   ["accent", "Hover fills and selected rows."],
   ["accent-foreground", "Text on accent."],
@@ -237,6 +241,16 @@ export function buildTokens(css: string, shippedCss: string) {
   }
 
   for (const [name, usage] of SEMANTIC) add(name, usage)
+  // The site's own pack has no app inside it, so the shared pair is read from the stylesheet apps install.
+  const installed = { light: declarations(block(shippedCss, ":root")), dark: declarations(block(shippedCss, '.dark,\n[data-theme="dark"]')) }
+  const painted = (mode: "light" | "dark", key: string): string => {
+    const value = installed[mode].get(key) ?? installed.light.get(key)
+    if (value === undefined) throw new Error(`mzizi-tokens-globals.css does not declare --${key}`)
+    const ref = /^var\(--([\w-]+)\)$/.exec(value)
+    return ref ? painted(mode, ref[1]!) : normalize(value)
+  }
+  for (const [name, usage] of SHARED_PART)
+    colors.push({ name, value: { light: painted("light", name), dark: painted("dark", name) }, usage })
   CHART_MINERALS.forEach((m, i) => add(`chart-${i + 1}`, `Chart series ${i + 1} — ${m} mineral.`))
   for (const m of minerals) {
     add(m.name, `Mineral · ${m.role} — ${m.usage}. ${m.symbolism}.`, `mineral-${m.name}`)
@@ -247,7 +261,7 @@ export function buildTokens(css: string, shippedCss: string) {
     add(h.name, `Heritage tone — ${h.usage}. ${h.symbolism}. Atmospheric, not a UI state colour.`, `heritage-${h.name}`)
   }
   for (const e of experimentalColors) {
-    add(e.name, "Experimental Seven — computed heptagon hue; text-safe (≥7:1) on the base. Newsroom and exploratory surfaces only.", `exp-${e.name}`)
+    add(e.name, "Experimental Seven — computed heptagon hue; text-safe (≥7:1) on the base. App shades, charts and newsroom pieces.", `exp-${e.name}`)
     add(`${e.name}-container`, `Soft ${e.name} fill.`, `exp-${e.name}-container`)
     add(`${e.name}-on`, `Text on ${e.name}-container.`, `exp-${e.name}-on`)
     add(`${e.name}-ui`, `Non-text ${e.name} marks: icons, bars, chart fills (3:1 tier, not for body text).`, `exp-${e.name}-ui`)

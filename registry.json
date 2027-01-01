@@ -10012,7 +10012,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli app icon, 180px Apple touch PNG: the Apple touch icon (iOS home screen); link it with <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">. The kweli mark (a shield with a tick, malachite #004d40) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/apple-touch-icon.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
+      "description": "The kweli app icon, 180px Apple touch PNG: the Apple touch icon (iOS home screen); link it with <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">. The kweli mark (a shield with a tick, tanzanite #4b0082) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/apple-touch-icon.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
       "docs": "Use it for: The Apple touch icon (iOS home screen); link it with <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">.\nIncludes: 180px Apple touch PNG, Opaque white plate, The kweli mark, unchanged.\nAccessibility: Decorative: the app's name labels it on the home screen.\nInstall: npx @nyuchi/mzizi-cli add kweli-apple-touch-icon",
       "files": [
         {
@@ -10043,8 +10043,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli favicon: the kweli mark (a shield with a tick) at 32px, mono in malachite, switching between the light-surface and dark-surface malachite with prefers-color-scheme. Kweli's own shipped favicon (mukoko-dev/kweli). Installs into public/favicon.svg; link it with <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">.",
-      "docs": "Use it for: The kweli.mukoko.com browser tab icon, Bookmarks and pinned tabs.\nIncludes: 32px vector favicon, Follows prefers-color-scheme: malachite #004d40 on light, #64ffda on dark, The kweli mark, unchanged.\nAccessibility: Decorative: the page <title> names the site.\nInstall: npx @nyuchi/mzizi-cli add kweli-favicon",
+      "description": "The kweli favicon: the kweli mark (a shield with a tick) at 32px, mono in tanzanite, switching between the light-surface and dark-surface tanzanite with prefers-color-scheme. Kweli's own shipped favicon (mukoko-dev/kweli). Installs into public/favicon.svg; link it with <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">.",
+      "docs": "Use it for: The kweli.mukoko.com browser tab icon, Bookmarks and pinned tabs.\nIncludes: 32px vector favicon, Follows prefers-color-scheme: tanzanite #4b0082 on light, #b388ff on dark, The kweli mark, unchanged.\nAccessibility: Decorative: the page <title> names the site.\nInstall: npx @nyuchi/mzizi-cli add kweli-favicon",
       "files": [
         {
           "path": "components/registry/assets/kweli-favicon.svg",
@@ -10057,7 +10057,7 @@
         "collection": "assets",
         "features": [
           "32px vector favicon",
-          "Follows prefers-color-scheme: malachite #004d40 on light, #64ffda on dark",
+          "Follows prefers-color-scheme: tanzanite #4b0082 on light, #b388ff on dark",
           "The kweli mark, unchanged"
         ],
         "owner": "mzizi",
@@ -10075,7 +10075,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli app icon, 192px PNG: the PWA manifest's 192x192 icon (purpose any). The kweli mark (a shield with a tick, malachite #004d40) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-192.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
+      "description": "The kweli app icon, 192px PNG: the PWA manifest's 192x192 icon (purpose any). The kweli mark (a shield with a tick, tanzanite #4b0082) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-192.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
       "docs": "Use it for: The PWA manifest's 192x192 icon (purpose any).\nIncludes: 192px PNG, Opaque white plate, The kweli mark, unchanged.\nAccessibility: Decorative: the app's name labels it on the home screen.\nInstall: npx @nyuchi/mzizi-cli add kweli-icon-192",
       "files": [
         {
@@ -10104,7 +10104,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli app icon, 512px PNG: the PWA manifest's 512x512 icon (purpose any), also the install splash. The kweli mark (a shield with a tick, malachite #004d40) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-512.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
+      "description": "The kweli app icon, 512px PNG: the PWA manifest's 512x512 icon (purpose any), also the install splash. The kweli mark (a shield with a tick, tanzanite #4b0082) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-512.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
       "docs": "Use it for: The PWA manifest's 512x512 icon (purpose any), also the install splash.\nIncludes: 512px PNG, Opaque white plate, The kweli mark, unchanged.\nAccessibility: Decorative: the app's name labels it on the home screen.\nInstall: npx @nyuchi/mzizi-cli add kweli-icon-512",
       "files": [
         {
@@ -10135,7 +10135,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli app icon, 512px maskable PNG: the PWA manifest's maskable icon (purpose maskable): the mark spans 66% so the whole shield stays inside the launcher's 80% safe-zone circle. The kweli mark (a shield with a tick, malachite #004d40) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-maskable-512.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
+      "description": "The kweli app icon, 512px maskable PNG: the PWA manifest's maskable icon (purpose maskable): the mark spans 66% so the whole shield stays inside the launcher's 80% safe-zone circle. The kweli mark (a shield with a tick, tanzanite #4b0082) from kweli-mark-light.svg, unchanged, centred on an opaque white plate, rendered by scripts/render-kweli-icons.mjs. Installs into public/icons/kweli-icon-maskable-512.png. Manifest: \"icons\": [{ \"src\": \"/icons/kweli-icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }, { \"src\": \"/icons/kweli-icon-maskable-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\" }].",
       "docs": "Use it for: The PWA manifest's maskable icon (purpose maskable): the mark spans 66% so the whole shield stays inside the launcher's 80% safe-zone circle.\nIncludes: 512px maskable PNG, Opaque white plate, The kweli mark, unchanged.\nAccessibility: Decorative: the app's name labels it on the home screen.\nInstall: npx @nyuchi/mzizi-cli add kweli-icon-maskable-512",
       "files": [
         {
@@ -10166,8 +10166,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli mark for dark grounds: a shield with a tick, for verified presence, drawn mono in malachite (kweli's mineral, #64ffda). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The kweli mark on dark grounds, App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Malachite, kweli's mineral (mukoko mini-app variant), role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its dark ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-dark",
+      "description": "The kweli mark for dark grounds: a shield with a tick, for verified presence, drawn mono in tanzanite (Mukoko's colour, #b388ff). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
+      "docs": "Use it for: The kweli mark on dark grounds, App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Tanzanite, Mukoko's colour, which kweli wears as a supportive app, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its dark ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-dark",
       "files": [
         {
           "path": "components/registry/assets/kweli-mark-dark.svg",
@@ -10183,7 +10183,7 @@
         "collection": "assets",
         "features": [
           "Vector SVG master",
-          "Malachite, kweli's mineral (mukoko mini-app variant)",
+          "Tanzanite, Mukoko's colour, which kweli wears as a supportive app",
           "role=\"img\" with a <title>"
         ],
         "owner": "mzizi",
@@ -10202,8 +10202,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["assets"],
       "dependencies": [],
-      "description": "The kweli mark for light grounds (background, card): a shield with a tick, for verified presence, drawn mono in malachite (kweli's mineral, #004d40). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The kweli mark on light grounds (background, card), App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Malachite, kweli's mineral (mukoko mini-app variant), role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its light ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-light",
+      "description": "The kweli mark for light grounds (background, card): a shield with a tick, for verified presence, drawn mono in tanzanite (Mukoko's colour, #4b0082). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
+      "docs": "Use it for: The kweli mark on light grounds (background, card), App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Tanzanite, Mukoko's colour, which kweli wears as a supportive app, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its light ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-light",
       "files": [
         {
           "path": "components/registry/assets/kweli-mark-light.svg",
@@ -10219,7 +10219,7 @@
         "collection": "assets",
         "features": [
           "Vector SVG master",
-          "Malachite, kweli's mineral (mukoko mini-app variant)",
+          "Tanzanite, Mukoko's colour, which kweli wears as a supportive app",
           "role=\"img\" with a <title>"
         ],
         "owner": "mzizi",
@@ -18770,7 +18770,7 @@
       "categories": ["styling-libs"],
       "cssVars": {
         "dark": {
-          "accent": "#050504",
+          "accent": "#2d2b27",
           "accent-foreground": "#f5f5f4",
           "background": "#1b1a17",
           "border": "rgba(255, 255, 255, 0.06)",
@@ -18845,7 +18845,7 @@
           "mineral-terracotta": "#e1b07e",
           "mineral-terracotta-container": "#3e2817",
           "mineral-terracotta-on-container": "#f5e6d3",
-          "muted": "#050504",
+          "muted": "#2d2b27",
           "muted-foreground": "#b2afa8",
           "neutral": "#a09c93",
           "offline": "#ba9570",
@@ -18862,7 +18862,7 @@
           "secondary": "var(--raised)",
           "secondary-foreground": "#f5f5f4",
           "sidebar": "#100f0e",
-          "sidebar-accent": "#050504",
+          "sidebar-accent": "#2d2b27",
           "sidebar-accent-foreground": "#f5f5f4",
           "sidebar-border": "rgba(255, 255, 255, 0.06)",
           "sidebar-foreground": "#f5f5f4",
