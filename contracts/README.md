@@ -170,7 +170,7 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/safe-area-frame`       | SafeAreaFrame         | N3   | 1.0.1   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
 | `ui/segmented-control`     | SegmentedControl      | N2   | 1.1.0   | `segmented-control`       | `segmented-control` (contract)       | —                                    |
 | `ui/skeleton`              | Skeleton              | N2   | 1.0.0   | `skeleton`                | `skeleton` (contract)                | `skeleton` (contract)                |
-| `ui/status-badge`          | StatusBadge           | N2   | 1.1.1   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
+| `ui/status-badge`          | StatusBadge           | N2   | 2.0.0   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
 | `ui/toaster`               | Toaster               | N2   | 1.1.0   | `toaster`                 | `toaster` (contract)                 | —                                    |
 | `ui/address-code`          | AddressCode           | N3   | 1.0.0   | `address-code`            | `address-code` (contract)            | —                                    |
 | `ui/address-private-row`   | AddressPrivateRow     | N3   | 1.0.0   | `address-private-row`     | `address-private-row` (contract)     | —                                    |

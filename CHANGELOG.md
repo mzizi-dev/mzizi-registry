@@ -263,6 +263,7 @@ Refs #978, #973. Astro and React server pages draw these with the same Rust a Ru
 - **Three stylesheets** in `styles/pattern/`: `mzizi-parts.css` (what the others share), `mzizi-cards.css` and `mzizi-data.css`. `mzizi-events.css` has the event parts.
 - **`mzizi-core`** has `number` (a decimal held exactly, so 20.1 is 20.1), `price`, `events::rsvp`, and a `data` feature with the rules of a bar chart and of the days of a timeline.
 - **`mzizi_roots::kit`** is what these parts share: a picture, a face, an icon with a fact, a name that is the card's one link. `qr-code` draws the same squares as `qr-code.ts`.
+- **The number of people is written once.** `mzizi-avatar-stack` and `mzizi-group-card` draw no `99+` beside a total that is written out.
 - **A picture that does not load leaves the letters of the name.** They lie under it in `avatar`, with no script, and the dot on an avatar always has words.
 - **Breaking, in Rust:** `avatar`, `mzizi-avatar-stack` and `mzizi-meta-tile` write no class and no inline style now, and take the props their contracts name. `avatar_variants` and the avatar's `image`, `fallback`, `badge` and `group_count` are gone: `avatar::node` draws the first three from `name`, `src` and `status`, and `avatar::group` the last. The stack and the tile moved from `mzizi_roots::brand::mzizi_avatar_stack` and `mzizi_meta_tile` to `mzizi_roots::components::avatar_stack` and `meta_tile`, which `brand` still re-exports, and the tile has no `tint`.
 - `mzizi-roots` always brings the `qrcode` encoder now, which has no dependency of its own.
@@ -273,6 +274,7 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part. No app in the organ
 
 - **Load their stylesheets once** in the app's global stylesheet: `mzizi-device-code.css`, `mzizi-markdown.css`, `mzizi-parts.css` (`status-badge` and `safe-area-frame`), `mzizi-payment.css` and `mzizi-map.css`. These eleven carry no class any more.
 - **A button that is off can be read.** "No places left" was the whole button at half strength. It is now ordinary words on a quiet grey, in light and dark.
+- **`status-badge` reads as a word** (contract 2.0.0, in React too): "Stable" and "Deprecated" in ordinary letters, not in capitals, and with no line through the last.
 - **A picture that does not load leaves an icon**, on the cards for a place, something for sale, a circle and a day. A small face shows one letter, so it is not cut.
 - **On a 320px phone** the map's time slider gives the time a row of its own, and a table in somebody's writing wraps its words.
 - **`markdown-renderer`:** a code block and a wide table can be reached and scrolled from the keyboard, in React too.

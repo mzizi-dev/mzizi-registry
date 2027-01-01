@@ -69,7 +69,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "It shows up to `max` faces, then how many more there are. Past 99 it says 99+, because the words beside it have the whole number.",
+    "It shows up to `max` faces. The words beside them have the whole number, so how many more there are is drawn only where the words are not: `+2`, and `99+` past 99.",
     "Initials are never covered by the next face.",
     "A total that is smaller than the faces that are shown is not believed.",
     "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
@@ -131,6 +131,21 @@
         "label": ""
       }
     },
+    "many": {
+      "description": "More than are drawn, and the words are only said.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube"
+          }
+        ],
+        "total": 4,
+        "label": ""
+      }
+    },
     "localised": {
       "description": "In Shona.",
       "props": {
@@ -177,8 +192,14 @@
   "responsive": [
     "The words go under the faces where there is no room beside them."
   ],
-  "contract": "contract\n  slot is \"mzizi-avatar-stack\"\n  when default shows span \"6 going\"\n  when default shows span \"+2\"\n  when total shows span \"12,040 going\"\n  when total shows span \"99+\"\n  when unlabelled shows span \"2 people\"\n  when localised shows span \"Vachauya 30\"\nend",
+  "contract": "contract\n  slot is \"mzizi-avatar-stack\"\n  when default shows span \"6 going\"\n  when total shows span \"12,040 going\"\n  when many shows span \"+2\"\n  when unlabelled shows span \"2 people\"\n  when localised shows span \"Vachauya 30\"\nend",
   "checks": [
+    {
+      "say": "The number is written once.",
+      "state": "total",
+      "select": "[data-slot=\"avatar-group-count\"]",
+      "count": 0
+    },
     {
       "say": "Four faces at most, unless it is told otherwise.",
       "state": "default",

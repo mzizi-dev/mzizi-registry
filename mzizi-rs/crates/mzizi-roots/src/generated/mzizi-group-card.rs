@@ -225,7 +225,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     })
 }
 
-/// A few faces, and how many more there are. The number of people is said above them.
+/// A few faces. The number of people is written above them, so nothing says how many more there are.
 fn people(props: &RenderProps) -> Node {
     let faces: Vec<Node> = props
         .members
@@ -233,8 +233,7 @@ fn people(props: &RenderProps) -> Node {
         .take(FACES)
         .map(|m| face(&m.name, m.avatar_url.as_deref(), AvatarSize::Sm))
         .collect();
-    let more = (props.member_count as usize).saturating_sub(faces.len());
-    group(faces, more)
+    group(faces, 0)
 }
 
 /// The card as a node tree.

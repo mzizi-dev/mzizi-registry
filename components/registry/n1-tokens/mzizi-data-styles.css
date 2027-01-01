@@ -334,9 +334,9 @@
 [data-slot="meta-month"] { font-size: var(--fs-small); font-weight: 500; line-height: 1.2; }
 /* mzizi-spacing-exempt: as above */
 [data-slot="meta-day"] { font-size: var(--fs-h4); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-/* The words keep a line's width, and what is at the end goes under them before they give any up. */
+/* The words keep 200px, and what is at the end goes under them before they give any up. */
 [data-slot="meta-words"] {
-  flex: 1 1 min(10.5rem, 100% - 3.9375rem);
+  flex: 1 1 min(12.5rem, 100% - 3.9375rem);
   min-width: 0;
   overflow-wrap: anywhere;
   & > p { margin: 0; line-height: 1.5; }

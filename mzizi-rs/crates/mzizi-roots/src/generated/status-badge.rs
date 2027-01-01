@@ -39,7 +39,18 @@ impl StatusBadgeStatus {
     /// Every status, in order.
     pub const ALL: &[Self] = &[Self::Stable, Self::Beta, Self::Alpha, Self::Deprecated];
 
-    /// Its name, which is also the label where no other is given.
+    /// The word that is shown, where no other is given.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Stable => "Stable",
+            Self::Beta => "Beta",
+            Self::Alpha => "Alpha",
+            Self::Deprecated => "Deprecated",
+        }
+    }
+
+    /// Its name.
     #[must_use]
     pub const fn slug(self) -> &'static str {
         match self {
@@ -58,7 +69,7 @@ pub struct RenderProps {
     pub status: StatusBadgeStatus,
     /// Extra classes, passed through as the `class` attribute when not empty.
     pub class: String,
-    /// The label, in the reader's language. The status itself, unless there is one.
+    /// The label, in the reader's language. The name of the status, unless there is one.
     pub children: Vec<Node>,
 }
 
@@ -88,7 +99,7 @@ pub fn node(props: &RenderProps) -> Node {
         attrs.push(("class", props.class.as_str()));
     }
     let label = if props.children.is_empty() {
-        vec![Node::text(status)]
+        vec![Node::text(props.status.label())]
     } else {
         props.children.clone()
     };
@@ -109,19 +120,11 @@ pub const CONTRACT: &str = r#"contract
   slot is "status-badge"
   portal is "https://mzizi.dev/components/status-badge"
   when default class has "rounded-full"
-  when default class has "uppercase"
   when beta class has "rounded-full"
-  when beta class has "uppercase"
   when alpha class has "rounded-full"
-  when alpha class has "uppercase"
   when deprecated class has "rounded-full"
-  when deprecated class has "uppercase"
-  when default shows span "stable"
-  when default class not contains "line-through"
-  when beta shows span "beta"
-  when beta class not contains "line-through"
-  when alpha shows span "alpha"
-  when alpha class not contains "line-through"
-  when deprecated shows span "deprecated"
-  when deprecated class has "line-through"
+  when default shows span "Stable"
+  when beta shows span "Beta"
+  when alpha shows span "Alpha"
+  when deprecated shows span "Deprecated"
 end"#;

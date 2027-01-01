@@ -127,7 +127,7 @@
 }
 :is([data-slot="place-body"], [data-slot="listing-body"]) { display: flex; flex-direction: column; gap: var(--space-card-stack); min-width: 0; }
 [data-slot="place-named"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.4375rem; }
-[data-slot="place-aside"] { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.875rem; font-size: var(--fs-small); font-weight: 500; }
+[data-slot="place-aside"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.875rem; font-size: var(--fs-small); font-weight: 500; }
 [data-slot="place-open"] {
   color: var(--destructive-text);
   &[data-open="true"] { color: var(--status-success-text); }

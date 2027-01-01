@@ -12,7 +12,7 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --card --destructive-text --font-family-mono --foreground --fs-h4 --fs-small
+ *   --card --destructive-text --foreground --fs-h4 --fs-small
  *   --mineral-gold-text --muted-foreground --on-surface-qr --primary --r-full
  *   --radius-unit --ring --space-control-between --space-pill-gap --space-pill-x
  *   --status-alpha-container --status-alpha-on-container --status-beta-container
@@ -103,9 +103,6 @@
 }
 /* Where a piece of work stands. Its word is always there, so the colour only repeats it. */
 [data-slot="status-badge"] {
-  font-family: var(--font-family-mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   white-space: nowrap;
   &[data-status="stable"] { background-color: var(--status-stable-container); color: var(--status-stable-on-container); }
   &[data-status="beta"] { background-color: var(--status-beta-container); color: var(--status-beta-on-container); }
@@ -113,7 +110,6 @@
   &[data-status="deprecated"] {
     background-color: var(--status-deprecated-container);
     color: var(--status-deprecated-on-container);
-    text-decoration: line-through;
   }
 }
 [data-slot="part-error"] { margin: 0; color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }

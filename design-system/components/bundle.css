@@ -457,7 +457,7 @@ body {
   background: var(--foreground);
 }
 
-/* StatusBadge: a Badge as a pill, 14px mono uppercase, its mineral at 10% */
+/* StatusBadge: a Badge as a pill, 14px ordinary letters, its mineral at 10% */
 .mz-status {
   display: inline-flex;
   align-items: center;
@@ -467,12 +467,9 @@ body {
   padding: 2px 14px;
   border-radius: 9999px;
   border: 1px solid transparent;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .mz-status.stable {
@@ -490,5 +487,4 @@ body {
 .mz-status.deprecated {
   background: color-mix(in oklab, var(--terracotta) 10%, transparent);
   color: var(--terracotta);
-  text-decoration: line-through;
 }

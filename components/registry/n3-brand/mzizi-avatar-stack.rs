@@ -61,7 +61,7 @@ impl StackSize {
 pub struct RenderProps {
     /// The people who are shown.
     pub people: Vec<Person>,
-    /// How many more there are.
+    /// How many more there are. Drawn only where the words are not, because the words have the whole number.
     pub more: usize,
     /// How many there are, in words: "128 going".
     pub summary: String,
@@ -127,7 +127,7 @@ pub fn node(props: &RenderProps) -> Node {
         "div",
         "mzizi-avatar-stack",
         vec![
-            group(faces, props.more),
+            group(faces, if props.labelled { 0 } else { props.more }),
             if props.labelled {
                 words("span", "avatar-stack-label", &props.summary)
             } else {
@@ -149,9 +149,8 @@ pub fn render(props: &RenderProps) -> String {
 pub const CONTRACT: &str = r#"contract
   slot is "mzizi-avatar-stack"
   when default shows span "6 going"
-  when default shows span "+2"
   when total shows span "12,040 going"
-  when total shows span "99+"
+  when many shows span "+2"
   when unlabelled shows span "2 people"
   when localised shows span "Vachauya 30"
 end"#;
