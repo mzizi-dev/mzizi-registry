@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { useMziziHarness } from "@/lib/harness"
 
 type MiniAppState = "loading" | "mounted" | "suspended" | "error" | "destroyed"
@@ -99,7 +100,14 @@ export function MziziMiniAppRuntime({
       style={animStyle}
       className={cn("flex min-h-screen flex-col", className)}
     >
-      {children}
+      {/* L5: RESILIENCE — A mini app that fails leaves the app it runs in */}
+      <SectionErrorBoundary
+        section={config.name}
+        message="You can try again, or go back. The rest of the app still works."
+        resetKey={config.id}
+      >
+        {children}
+      </SectionErrorBoundary>
     </div>
   )
 }

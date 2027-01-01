@@ -5,7 +5,7 @@
     {
       "name": "app/app-shell",
       "title": "AppShell",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "file": "app/app-shell.contract.json",
       "astro": "app-shell",
       "tsx": "app-shell",
@@ -293,7 +293,7 @@
     {
       "name": "app/button",
       "title": "Button",
-      "version": "1.0.1",
+      "version": "1.1.1",
       "file": "app/button.contract.json",
       "astro": "app-button",
       "tsx": "app-button",
@@ -383,7 +383,7 @@
     {
       "name": "app/profile-page",
       "title": "ProfilePage",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/profile-page.contract.json",
       "astro": "mzizi-profile-page-layout",
       "tsx": null,
@@ -482,7 +482,7 @@
     {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/discover-shell.contract.json",
       "astro": "discover-shell",
       "tsx": "discover-shell",
@@ -963,6 +963,15 @@
       "file": "app/connection-notice.contract.json",
       "astro": "mzizi-connection-notice",
       "tsx": "mzizi-connection-notice",
+      "rs": null
+    },
+    {
+      "name": "app/section-error-boundary",
+      "title": "SectionErrorBoundary",
+      "version": "1.0.0",
+      "file": "app/section-error-boundary.contract.json",
+      "astro": "section-error-boundary",
+      "tsx": "section-error-boundary",
       "rs": null
     },
     {

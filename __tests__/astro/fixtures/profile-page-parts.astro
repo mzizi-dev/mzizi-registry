@@ -1,0 +1,15 @@
+---
+/** Fixture: a person's own page filled, with one part that `fails`. */
+import ProfilePage from "../../../components/registry/n13-identity/mzizi-profile-page-layout.astro";
+import Part from "./part.astro";
+
+interface Props {
+  fails?: string;
+}
+const { fails } = Astro.props;
+---
+
+<ProfilePage tabs={[{ label: "You", href: "/me" }]} current="/me">
+  <Part slot="card" name="card" {fails} />
+  <Part name="page" {fails} />
+</ProfilePage>
