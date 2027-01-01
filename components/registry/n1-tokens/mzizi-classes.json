@@ -241,6 +241,10 @@
    ".sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}"
   ],
   [
+   "!fixed",
+   ".\\!fixed{position:fixed!important}"
+  ],
+  [
    "absolute",
    ".absolute{position:absolute}"
   ],
@@ -4891,26 +4895,6 @@
   [
    "whitespace-pre-wrap",
    ".whitespace-pre-wrap{white-space:pre-wrap}"
-  ],
-  [
-   "text-(--color-baobab)",
-   ".text-\\(--color-baobab\\){color:var(--color-baobab)}"
-  ],
-  [
-   "text-(--color-cobalt)",
-   ".text-\\(--color-cobalt\\){color:var(--color-cobalt)}"
-  ],
-  [
-   "text-(--color-malachite)",
-   ".text-\\(--color-malachite\\){color:var(--color-malachite)}"
-  ],
-  [
-   "text-(--color-tanzanite)",
-   ".text-\\(--color-tanzanite\\){color:var(--color-tanzanite)}"
-  ],
-  [
-   "text-(--color-terracotta)",
-   ".text-\\(--color-terracotta\\){color:var(--color-terracotta)}"
   ],
   [
    "text-[#5B4636]",

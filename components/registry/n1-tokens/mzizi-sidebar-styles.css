@@ -57,6 +57,34 @@
   &:focus { outline: none; }
 }
 [data-slot="app-page-body"] { display: grid; gap: 1.25rem; min-width: 0; }
+[data-slot="app-footer"] {
+  padding: 0.75rem min(var(--space-page-x), 21px);
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  & > div,
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5625rem 1.0625rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: the foot carries the inset */
+    list-style: none;
+  }
+  & ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.8125rem;
+    color: inherit;
+    text-decoration: none;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (hover: hover) { &:hover { color: var(--foreground); text-decoration: underline; } }
+    @media (pointer: fine) { min-height: 2.0625rem; }
+  }
+}
 
 /* The frame's own buttons: open, close, collapse. */
 [data-slot="sidebar-mobile-foot"] > button,
@@ -137,11 +165,11 @@
   & ul { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: rows of a list, each with its own height */
   & ul[data-slot="nav-children"] {
     margin-inline-start: 1.3125rem;
-    padding-inline-start: 0.5625rem; /* mzizi-spacing-exempt: the line that ties them to their parent */
-    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 0.5625rem; /* mzizi-spacing-exempt: rows further in than their parent */
   }
 }
 [data-slot="nav-item"] { position: relative; min-width: 0; }
+[data-slot="nav-empty"] { margin: 0; padding: 0.4375rem 0.875rem; color: var(--muted-foreground); font-size: var(--fs-small); line-height: 1.5; }
 [data-slot="nav-group-label"] {
   margin: 0;
   padding: 0.4375rem 0.875rem;
@@ -176,12 +204,16 @@
     font-weight: 600;
   }
 }
+/* Two lines of a name, and the place it leads to has the rest. */
 [data-slot="nav-label"] {
   flex: 1;
-  min-width: 0;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 [data-slot="nav-badge"] {
   flex-shrink: 0;
@@ -233,14 +265,13 @@
   [data-slot="sidebar-foot"][data-wide],
   [data-slot="sidebar-foot"] > :is([data-shell-collapse], [data-slot="sidebar-collapse"]) { display: none; }
 }
-/* Large text on a small phone: names take a second line, not three letters. */
+/* Large text on a small phone: the picture goes, so the name has the room. */
 @media (max-width: 19.99rem) {
   [data-nav-row] { gap: 0.4375rem; padding-inline: 0.4375rem; } /* mzizi-spacing-exempt: the sidebar keeps its own inset */
-  [data-slot="nav-label"] { white-space: normal; overflow-wrap: anywhere; }
   [data-nav-row] > svg:first-child:not(:last-child) { display: none; }
 }
 @media (min-width: 48rem) {
-  [data-slot="app-page"] { padding-inline: var(--space-page-x-wide); }
+  :is([data-slot="app-page"], [data-slot="app-footer"]) { padding-inline: var(--space-page-x-wide); }
 }
 @media (min-width: 64rem) {
   /* The rail holds pictures alone. */
@@ -249,6 +280,8 @@
   }
   [data-slot="topbar-menu"],
   [data-slot="topbar-brand"] { display: none; }
+  /* A menu left open while a tablet turns lies over the page, so the page is told its own column. */
+  [data-slot="app-sidebar"] ~ [data-slot="app-main"] { grid-column: 2; }
   [data-slot="app-page"] { padding: 1.75rem 2rem; }
 }
 /* A desktop with a mouse: denser rows. */

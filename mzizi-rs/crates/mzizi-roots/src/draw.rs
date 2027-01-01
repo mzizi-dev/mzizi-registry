@@ -12,14 +12,18 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{
-    action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header, app_quick_search,
-    badge, button, calendar, card, card_deck, checkbox, cover_wash_header, create_listing, dialog,
+    account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
+    app_quick_search, app_shell, app_switcher, badge, badge_display, button, calendar, card,
+    card_deck, checkbox, connection_notice, cover_wash_header, create_listing, dialog,
     discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
     discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
-    discover_section, drawer, dropdown_menu, empty, empty_state, filter_bar, input, label,
-    lazy_section, mzizi_calendar, notification_item, popover, progress, radio_group, rating,
-    registration_card, select, separator, sheet, site_mineral_strip, skeleton, sonner, spinner,
-    state_message, switch, textarea, theme_toggle, toggle, toggle_group, tooltip, update_prompt,
+    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, header,
+    input, label, lazy_section, mzizi_calendar, notification_item, pagination, popover,
+    profile_card, profile_page_layout, profile_parts, profile_tabs, progress, radio_group, rating,
+    registration_card, search_view, select, separator, settings_group, settings_layout,
+    settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message,
+    switch, tab_nav, tabs, textarea, theme_toggle, toggle, toggle_group, tooltip, update_prompt,
+    verified_badge,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -34,9 +38,9 @@ pub struct Given<'a> {
 impl Given<'_> {
     /// The place for this slot, where the host has content for it.
     #[must_use]
-    pub fn slot(&self, name: &'static str) -> Option<Node> {
+    pub fn slot(&self, name: &str) -> Option<Node> {
         let has = self.slots.list().iter().any(|s| s.text() == Some(name));
-        has.then_some(Node::Slot(name))
+        has.then_some(Node::Slot(name.to_owned()))
     }
 
     /// A text prop, or nothing where it is not given.
@@ -318,6 +322,56 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-update-prompt", |g| {
         Ok(update_prompt::node(&update_prompt::read(g)?))
     }),
+    ("app-account-panel", |g| {
+        Ok(account_panel::node(&account_panel::read(g)?))
+    }),
+    ("app-pagination", |g| {
+        Ok(pagination::node(&pagination::read(g)?))
+    }),
+    ("app-shell", |g| Ok(app_shell::node(&app_shell::read(g)?))),
+    ("app-side-nav", |g| Ok(side_nav::node(&side_nav::read(g)?))),
+    ("app-switcher", |g| {
+        Ok(app_switcher::node(&app_switcher::read(g)?))
+    }),
+    ("app-tab-nav", |g| Ok(tab_nav::node(&tab_nav::read(g)?))),
+    ("mzizi-badge-display", |g| {
+        Ok(badge_display::node(&badge_display::read(g)?))
+    }),
+    ("mzizi-connection-notice", |g| {
+        Ok(connection_notice::node(&connection_notice::read(g)?))
+    }),
+    ("mzizi-error-page", |g| {
+        Ok(error_page::node(&error_page::read(g)?))
+    }),
+    ("mzizi-header", |g| Ok(header::node(&header::read(g)?))),
+    ("mzizi-profile-card", |g| {
+        Ok(profile_card::node(&profile_card::read(g)?))
+    }),
+    ("mzizi-profile-page-layout", |g| {
+        Ok(profile_page_layout::node(&profile_page_layout::read(g)?))
+    }),
+    ("mzizi-profile-parts", |g| {
+        Ok(profile_parts::node(&profile_parts::read(g)?))
+    }),
+    ("mzizi-profile-tabs", |g| {
+        Ok(profile_tabs::node(&profile_tabs::read(g)?))
+    }),
+    ("mzizi-search-view", |g| {
+        Ok(search_view::node(&search_view::read(g)?))
+    }),
+    ("mzizi-settings-group", |g| {
+        Ok(settings_group::node(&settings_group::read(g)?))
+    }),
+    ("mzizi-settings-row", |g| {
+        Ok(settings_row::node(&settings_row::read(g)?))
+    }),
+    ("mzizi-verified-badge", |g| {
+        Ok(verified_badge::node(&verified_badge::read(g)?))
+    }),
+    ("settings-layout", |g| {
+        Ok(settings_layout::node(&settings_layout::read(g)?))
+    }),
+    ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
     ("popover", |g| Ok(popover::node(&popover::read(g)?))),
     ("progress", |g| Ok(progress::node(&progress::read(g)?))),
     ("radio-group", |g| {
@@ -377,7 +431,7 @@ fn tree(node: &Node, depth: usize) -> Json {
     let list = |nodes: &[Node]| Json::List(nodes.iter().map(|n| tree(n, depth + 1)).collect());
     match node {
         Node::Text(text) => text.as_str().into(),
-        Node::Slot(name) => Json::object(vec![("slot", (*name).into())]),
+        Node::Slot(name) => Json::object(vec![("slot", name.as_str().into())]),
         Node::Fragment(nodes) => Json::object(vec![("all", list(nodes))]),
         Node::Style(css) => Json::List(vec![
             "style".into(),
@@ -405,6 +459,58 @@ fn tree(node: &Node, depth: usize) -> Json {
 #[cfg(test)]
 mod tests {
     use super::draw;
+
+    #[test]
+    fn a_tab_s_content_is_never_lost_to_its_name() {
+        let tabs = |id: &str| {
+            draw(
+                "tabs",
+                &format!(
+                    r#"{{"props":{{"label":"Years","tabs":[{{"id":"{id}","label":"One"}}]}},"slots":["{id}"]}}"#
+                ),
+            )
+        };
+        for id in ["2026", "past_events", "ok"] {
+            assert!(tabs(id).contains(&format!("mzizi-slot:{id}--")), "{id}");
+        }
+        assert!(tabs("past events").contains("error"));
+    }
+
+    #[test]
+    fn a_search_keeps_what_its_address_says() {
+        let html = draw(
+            "mzizi-search-view",
+            r#"{"props":{"query":"jazz","action":"/search?lang=sn&q=old"}}"#,
+        );
+        assert!(html.contains(r#"name=\"lang\" value=\"sn\""#), "{html}");
+        assert!(!html.contains(r#"value=\"old\""#), "{html}");
+    }
+
+    #[test]
+    fn a_wide_action_of_the_header_is_marked() {
+        let header = |wide: &str| {
+            draw(
+                "mzizi-header",
+                &format!(
+                    r#"{{"props":{{"icons":{{"search":{{"href":"/search"}},"action":{{"icon":"plus","label":"New event","href":"/new"{wide}}}}}}}}}"#
+                ),
+            )
+        };
+        assert_eq!(header(r#","wide":true"#).matches("data-wide").count(), 1);
+        assert!(!header("").contains("data-wide"));
+    }
+
+    #[test]
+    fn a_locked_section_gives_no_address() {
+        let html = draw(
+            "settings-layout",
+            r#"{"props":{"groups":[{"items":[{"href":"/settings/team","label":"Team","locked":"For owners"}]}]}}"#,
+        );
+        assert!(
+            html.contains("For owners") && !html.contains("/settings/team"),
+            "{html}"
+        );
+    }
 
     #[test]
     fn leaves_a_place_for_each_slot_the_host_has() {

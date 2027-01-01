@@ -63,7 +63,13 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`update_prompt`), order-summary, payment-method-picker, payment-receipt, payment-status,
   progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
   set), skeleton, sonner, spinner, status-badge, switch, textarea, theme-toggle, toggle and
-  toggle-group.
+  toggle-group. Navigation: app-shell, app-side-nav (`side_nav`), app-switcher,
+  app-tab-nav (`tab_nav`), app-pagination (`pagination`), mzizi-header (`header`), mzizi-search-view
+  (`search_view`) and tabs. Account: app-account-panel (`account_panel`), mzizi-profile-card,
+  mzizi-profile-tabs, mzizi-profile-page-layout, mzizi-profile-parts, mzizi-badge-display,
+  mzizi-verified-badge, mzizi-settings-group, mzizi-settings-row and settings-layout, each under its
+  name without `mzizi-`. What can go wrong: mzizi-connection-notice (`connection_notice`) and
+  mzizi-error-page (`error_page`).
 - **`styles`**: the stylesheets that draw the components, the same files a React or Astro app gets, built
   with Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, and
   `styles::for_parts(&["map-zoom"])` for what you use. Serve it as `text/css`, or leave it out and bring
@@ -72,7 +78,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
   runtime, notification centre, persistent player, route guard, theme provider, toast provider and
-  update prompt. The header, the sidebar and the app switcher have no Rust build yet.
+  update prompt. The header, the side
+  menu and the app switcher are in `components`.
 
 ## With or without Tailwind
 

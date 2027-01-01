@@ -1,0 +1,202 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/app-switcher",
+  "title": "AppSwitcher",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "One button that opens the Bundu apps a person can move to, with the app they are in marked.",
+  "implementations": {
+    "astro": {
+      "registry": "app-switcher",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/AppSwitcher.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "app-switcher",
+      "identity": "contract"
+    },
+    "related": ["mzizi-footer", "mzizi-header"]
+  },
+  "props": [
+    {
+      "name": "apps",
+      "type": "{ id: string; name: string; href: string; icon: string; tone?: string }[]",
+      "required": false,
+      "description": "The apps, in order. Everyone's Bundu apps unless given; `memberOf` adds the invited ones."
+    },
+    {
+      "name": "memberOf",
+      "type": "string[]",
+      "required": false,
+      "description": "The ids of the invited apps this person belongs to."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The id or the name of the app this is."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Bundu apps",
+      "description": "What the button and the panel are called."
+    },
+    {
+      "name": "hereLabel",
+      "type": "string",
+      "required": false,
+      "default": "You are here",
+      "description": "Said under the app this is."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "What is said in the panel when there are no apps. Without it, nothing is drawn."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "app-switcher",
+      "description": "The panel's id, one of its own on the page."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The panel is a popover that the button names, so a press beside it and Escape close it, and it needs no script.",
+    "Each app is a link in the same tab.",
+    "The list is `mzizi_core::navigation::apps`, held by `__tests__/fixtures/core/apps.cases.json`.",
+    "It carries no class: `styles/pattern/mzizi-navigation.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "current": "events"
+      }
+    },
+    "invited": {
+      "description": "Someone who belongs to an invited app.",
+      "props": {
+        "memberOf": ["bundu-family"]
+      }
+    },
+    "localised": {
+      "props": {
+        "label": "Mamwe maapp",
+        "hereLabel": "Uri pano",
+        "current": "Mukoko News"
+      }
+    },
+    "empty": {
+      "props": {
+        "apps": [],
+        "emptyMessage": "There are no other apps yet."
+      }
+    },
+    "nothing": {
+      "description": "No apps and nothing to say: nothing is drawn.",
+      "props": {
+        "apps": []
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["button", "navigation"],
+    "keyboard": [
+      "Enter and Space open and close it.",
+      "Tab goes into it, app by app.",
+      "Escape closes it and gives the focus back to the button."
+    ],
+    "focus": ["`--ring` focus ring on the button and each app."],
+    "aria": [
+      "The button and the panel carry the same name.",
+      "aria-current=\"true\" on the app this is, which also says so in words.",
+      "The pictures are hidden."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--elevation-lg",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "None: each app keeps its own tone in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "The panel is never wider than the screen, and scrolls by itself when it is taller."
+  ],
+  "contract": "contract\n  slot is \"app-switcher\"\n  uses app-switcher-panel\n  button \"Bundu apps\" min_height 45\n  when default shows a \"Mukoko Weather\"\n  when localised shows nav \"Uri pano\"\nend",
+  "checks": [
+    {
+      "say": "The button opens the panel.",
+      "select": "button[popovertarget=\"app-switcher\"][aria-label=\"Bundu apps\"]",
+      "count": 1
+    },
+    {
+      "say": "The panel has the same name.",
+      "select": "nav[popover][aria-label=\"Bundu apps\"]",
+      "count": 1
+    },
+    {
+      "say": "The app a person is in is marked once, and is still a link.",
+      "select": "a[href][aria-current=\"true\"]",
+      "count": 1,
+      "attr": {
+        "href": "https://events.mukoko.com"
+      }
+    },
+    {
+      "say": "It says so in words.",
+      "select": "[data-slot=\"app-switcher-here\"]",
+      "count": 1,
+      "text": "You are here"
+    },
+    {
+      "say": "An invited app is not in everyone's list.",
+      "select": "a[href=\"https://home.bundu.family\"]",
+      "absent": true
+    },
+    {
+      "say": "It is in the list of someone who belongs to it.",
+      "state": "invited",
+      "select": "a[href=\"https://home.bundu.family\"]",
+      "count": 1
+    },
+    {
+      "say": "With no apps it says so.",
+      "state": "empty",
+      "select": "[data-slot=\"app-switcher-empty\"]",
+      "count": 1,
+      "text": "There are no other apps yet."
+    },
+    {
+      "say": "With nothing to say there is no button either.",
+      "state": "nothing",
+      "select": "button",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup."
+  ]
+}

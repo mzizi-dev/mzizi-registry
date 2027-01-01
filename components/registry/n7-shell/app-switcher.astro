@@ -1,0 +1,30 @@
+---
+/**
+ * AppSwitcher — one button that opens the Bundu apps a person can move to, in the browser's
+ * own popover. The app they are in is marked, in words too. It needs no script.
+ *
+ * The markup is the Rust build's own (`app-switcher.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-navigation.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The apps, in order. The ones of the shared list, unless they are given. */
+  apps?: { id: string; name: string; href: string; icon: string; tone?: string }[];
+  /** The ids of the invited apps this person belongs to. */
+  memberOf?: string[];
+  /** The id or the name of the app this is. */
+  current?: string;
+  /** What the button and the panel are called. */
+  label?: string;
+  /** Said under the app this is. */
+  hereLabel?: string;
+  /** What is said when there are no apps. With nothing to say, nothing is drawn. */
+  emptyMessage?: string;
+  /** The panel's id, one of its own on the page. */
+  id?: string;
+}
+const html = draw("app-switcher", Astro.props);
+---
+
+<Fragment set:html={html} />

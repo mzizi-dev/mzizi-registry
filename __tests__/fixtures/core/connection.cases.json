@@ -1,0 +1,305 @@
+{
+  "$comment": "Questions and answers for the rules under the notice of a lost connection. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "quiet to start with",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "state": "watching",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the connection drops",
+      "input": { "props": {}, "action": { "do": "drop" } },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": true,
+          "icon": "wifi-off",
+          "text": "You're offline. What you see may be out of date.",
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "it comes back, and that is said for five seconds",
+      "input": {
+        "props": {},
+        "state": { "seen": "offline", "closed": false },
+        "action": { "do": "back" }
+      },
+      "output": {
+        "view": {
+          "state": "online",
+          "shown": true,
+          "icon": "wifi",
+          "text": "You're back online.",
+          "doneAfter": 5000
+        },
+        "state": { "seen": "online", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "then it is quiet",
+      "input": {
+        "props": {},
+        "state": { "seen": "online", "closed": false },
+        "action": { "do": "done" }
+      },
+      "output": {
+        "view": {
+          "state": "online",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "online", "closed": true },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "back online is not news to someone who was never told it had gone",
+      "input": {
+        "props": {},
+        "state": { "seen": "watching", "closed": false },
+        "action": { "do": "back" }
+      },
+      "output": {
+        "view": {
+          "state": "watching",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "five seconds that end after the next drop change nothing",
+      "input": {
+        "props": {},
+        "state": { "seen": "offline", "closed": false },
+        "action": { "do": "done" }
+      },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": true,
+          "icon": "wifi-off",
+          "text": "You're offline. What you see may be out of date.",
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a person closes it",
+      "input": {
+        "props": {},
+        "state": { "seen": "offline", "closed": false },
+        "action": { "do": "close" }
+      },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": true },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the next drop opens it again",
+      "input": {
+        "props": {},
+        "state": { "seen": "offline", "closed": true },
+        "action": { "do": "drop" }
+      },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": true,
+          "icon": "wifi-off",
+          "text": "You're offline. What you see may be out of date.",
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "coming back is said to someone who closed it",
+      "input": {
+        "props": {},
+        "state": { "seen": "offline", "closed": true },
+        "action": { "do": "back" }
+      },
+      "output": {
+        "view": {
+          "state": "online",
+          "shown": true,
+          "icon": "wifi",
+          "text": "You're back online.",
+          "doneAfter": 5000
+        },
+        "state": { "seen": "online", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the app's own words",
+      "input": {
+        "props": { "message": "Hauna internet.", "onlineMessage": "Wadzoka." },
+        "state": { "seen": "offline", "closed": false }
+      },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": true,
+          "icon": "wifi-off",
+          "text": "Hauna internet.",
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "and for coming back",
+      "input": {
+        "props": { "message": "Hauna internet.", "onlineMessage": "Wadzoka." },
+        "state": { "seen": "online", "closed": false }
+      },
+      "output": {
+        "view": {
+          "state": "online",
+          "shown": true,
+          "icon": "wifi",
+          "text": "Wadzoka.",
+          "doneAfter": 5000
+        },
+        "state": { "seen": "online", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the app knows that the page is a saved copy",
+      "input": { "props": { "state": "saved" } },
+      "output": {
+        "view": {
+          "state": "saved",
+          "shown": true,
+          "icon": "cloud-off",
+          "text": "You're seeing a saved copy. It may be out of date.",
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the app knows that changes wait",
+      "input": {
+        "props": {
+          "state": "waiting",
+          "message": "3 changes will be sent when you're online."
+        }
+      },
+      "output": {
+        "view": {
+          "state": "waiting",
+          "shown": true,
+          "icon": "cloud-upload",
+          "text": "3 changes will be sent when you're online.",
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "what the app knows comes before the device's connection",
+      "input": { "props": { "state": "saved" }, "action": { "do": "drop" } },
+      "output": {
+        "view": {
+          "state": "saved",
+          "shown": true,
+          "icon": "cloud-off",
+          "text": "You're seeing a saved copy. It may be out of date.",
+          "doneAfter": null
+        },
+        "state": { "seen": "offline", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "what the app knows can be closed",
+      "input": { "props": { "state": "offline" }, "action": { "do": "close" } },
+      "output": {
+        "view": {
+          "state": "offline",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": true },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a state this does not know watches the connection",
+      "input": { "props": { "state": "lost" } },
+      "output": {
+        "view": {
+          "state": "watching",
+          "shown": false,
+          "icon": null,
+          "text": null,
+          "doneAfter": null
+        },
+        "state": { "seen": "watching", "closed": false },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "nothing here does that",
+      "input": { "props": {}, "action": { "do": "retry" } },
+      "output": { "error": "nothing here does \"retry\"" }
+    }
+  ]
+}

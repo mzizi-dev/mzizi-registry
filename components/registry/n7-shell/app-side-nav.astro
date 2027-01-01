@@ -170,7 +170,7 @@ const tip =
                       )}
                       <Icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     </summary>
-                    <ul role="list" class="mt-0.5 ml-[1.0625rem] grid gap-2 border-l border-border pl-2" data-slot="nav-children">
+                    <ul role="list" class="mt-0.5 ml-[1.0625rem] grid gap-2 pl-2" data-slot="nav-children">
                       {branch.map((child) => {
                         const childDesc = describe(child);
                         const childTip = nextId();
@@ -242,6 +242,10 @@ const tip =
 </nav>
 
 <style is:global>
+  /* A long name is cut short. A row in a grid is as wide as its longest name unless it is told. */
+  [data-slot="side-nav"] :is([data-slot="nav-group"], [data-slot="nav-group"] > ul, [data-slot="nav-item"]) {
+    min-width: 0;
+  }
   /* Tooltips: fixed, so the sidebar's scroll box cannot clip them. The
      tooltip comes first in its item, so with top: auto it sits at its
      static position, the row's top edge, and is lifted onto the row's

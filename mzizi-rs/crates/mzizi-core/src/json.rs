@@ -67,6 +67,21 @@ pub fn count(value: &Json, name: &str) -> Result<Option<u32>, Error> {
     }
 }
 
+/// A text of `value`, or nothing where it is not given.
+#[must_use]
+pub fn said(value: &Json, name: &str) -> Option<String> {
+    value.get(name).text().map(str::to_owned)
+}
+
+/// A text of `value` that it can't do without.
+///
+/// # Errors
+///
+/// It is not given, or is not text.
+pub fn need(value: &Json, name: &str) -> Result<String, Error> {
+    said(value, name).ok_or_else(|| Error::new([name, " is missing"].concat()))
+}
+
 /// What `of[name]` gives where there is no such thing, so a path reads through.
 const NOTHING: &Json = &Json::Null;
 

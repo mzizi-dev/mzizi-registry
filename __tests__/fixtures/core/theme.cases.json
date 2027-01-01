@@ -1,0 +1,183 @@
+{
+  "$comment": "Questions and answers for the rules under the theme button. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "the device's, until a person chooses",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "theme": "system",
+          "dark": null,
+          "icon": "monitor",
+          "label": "Theme: automatic. Press for light.",
+          "next": "light"
+        },
+        "state": { "theme": "system" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "drawn as the device is",
+      "input": { "props": { "device": "dark" } },
+      "output": {
+        "view": {
+          "theme": "system",
+          "dark": true,
+          "icon": "monitor",
+          "label": "Theme: automatic. Press for light.",
+          "next": "light"
+        },
+        "state": { "theme": "system" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a choice wins over the device",
+      "input": { "props": { "theme": "light", "device": "dark" } },
+      "output": {
+        "view": {
+          "theme": "light",
+          "dark": false,
+          "icon": "sun",
+          "label": "Theme: light. Press for dark.",
+          "next": "dark"
+        },
+        "state": { "theme": "light" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one press goes from the device's to light",
+      "input": { "props": {}, "action": { "do": "next" } },
+      "output": {
+        "view": {
+          "theme": "light",
+          "dark": false,
+          "icon": "sun",
+          "label": "Theme: light. Press for dark.",
+          "next": "dark"
+        },
+        "state": { "theme": "light" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "then to dark",
+      "input": {
+        "props": {},
+        "state": { "theme": "light" },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "theme": "dark",
+          "dark": true,
+          "icon": "moon",
+          "label": "Theme: dark. Press for automatic.",
+          "next": "system"
+        },
+        "state": { "theme": "dark" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "then back to the device's",
+      "input": {
+        "props": {},
+        "state": { "theme": "dark" },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "theme": "system",
+          "dark": null,
+          "icon": "monitor",
+          "label": "Theme: automatic. Press for light.",
+          "next": "light"
+        },
+        "state": { "theme": "system" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "a row of three chooses one",
+      "input": {
+        "props": {},
+        "state": { "theme": "light" },
+        "action": { "do": "choose", "value": "dark" }
+      },
+      "output": {
+        "view": {
+          "theme": "dark",
+          "dark": true,
+          "icon": "moon",
+          "label": "Theme: dark. Press for automatic.",
+          "next": "system"
+        },
+        "state": { "theme": "dark" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "the same one is no change",
+      "input": {
+        "props": {},
+        "state": { "theme": "dark" },
+        "action": { "do": "choose", "value": "dark" }
+      },
+      "output": {
+        "view": {
+          "theme": "dark",
+          "dark": true,
+          "icon": "moon",
+          "label": "Theme: dark. Press for automatic.",
+          "next": "system"
+        },
+        "state": { "theme": "dark" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a saved theme that is not known is the device's",
+      "input": { "props": { "theme": "sepia" } },
+      "output": {
+        "view": {
+          "theme": "system",
+          "dark": null,
+          "icon": "monitor",
+          "label": "Theme: automatic. Press for light.",
+          "next": "light"
+        },
+        "state": { "theme": "system" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "in another language",
+      "input": {
+        "props": { "theme": "dark", "labels": { "dark": "Ruvara: rima" } }
+      },
+      "output": {
+        "view": {
+          "theme": "dark",
+          "dark": true,
+          "icon": "moon",
+          "label": "Ruvara: rima",
+          "next": "system"
+        },
+        "state": { "theme": "dark" },
+        "event": null,
+        "say": null
+      }
+    }
+  ]
+}

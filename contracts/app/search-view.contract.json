@@ -1,0 +1,385 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/search-view",
+  "title": "SearchView",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "One box that looks everywhere, the kinds of thing that can be found, and what was found.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-search-view",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/SearchView.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-search-view",
+      "identity": "contract"
+    },
+    "related": ["app-command-palette", "mzizi-search-field"]
+  },
+  "props": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "default": "/search",
+      "description": "The address of the search page. What is asked goes in its query."
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "required": false,
+      "description": "What was asked."
+    },
+    {
+      "name": "kinds",
+      "type": "{ id: string; label: string; count?: number }[]",
+      "required": false,
+      "description": "The kinds to choose from. An empty id is every kind."
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "required": false,
+      "description": "The id of the kind chosen."
+    },
+    {
+      "name": "recent",
+      "type": "string[]",
+      "required": false,
+      "description": "What this person looked for lately, offered before a search."
+    },
+    {
+      "name": "popular",
+      "type": "string[]",
+      "required": false,
+      "description": "What many people look for, offered before a search."
+    },
+    {
+      "name": "items",
+      "type": "{ title: string; href: string; subtitle?: string; image?: string; icon?: string; kind?: string; tone?: string; trust?: object }[]",
+      "required": false,
+      "description": "What was found. An empty list is an answer too. `trust` takes the props of `mzizi-verified-badge` and draws it beside the title."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "The answer is not here yet."
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "required": false,
+      "description": "It could not be looked for."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where \"Try again\" goes: this page's own address."
+    },
+    {
+      "name": "words",
+      "type": "object",
+      "required": false,
+      "description": "The view's own words, for another language. `{n}` and `{query}` are filled in."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "search",
+      "description": "What the ids start with, one of its own on the page."
+    },
+    {
+      "name": "queryParam",
+      "type": "string",
+      "required": false,
+      "description": "What the words are called in the address. Default `q`."
+    },
+    {
+      "name": "kindParam",
+      "type": "string",
+      "required": false,
+      "description": "What the kind is called in the address. Default `type`."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A form that asks for the same page with `q` and `type` in its address, so a search can be shared and the Back button works.",
+    "A kind is a link that keeps the question. The links are `mzizi_core::navigation::address`.",
+    "How many were found is a status, so it is read out when the page is drawn in place.",
+    "A search that failed says so, and never that nothing was found.",
+    "It carries no class: `styles/pattern/mzizi-navigation.css` draws it, and `mzizi-theme.css` the buttons."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "query": "jazz",
+        "kinds": [
+          {
+            "id": "",
+            "label": "All"
+          },
+          {
+            "id": "people",
+            "label": "People"
+          },
+          {
+            "id": "events",
+            "label": "Events",
+            "count": 2
+          }
+        ],
+        "items": [
+          {
+            "title": "Harare jazz night",
+            "href": "https://events.mukoko.com/e/1",
+            "subtitle": "Saturday 7 PM, Reps Theatre",
+            "icon": "calendar",
+            "kind": "Event",
+            "tone": "malachite",
+            "trust": {
+              "attestations": ["community"],
+              "assurance": "none"
+            }
+          },
+          {
+            "title": "Jazz for beginners",
+            "href": "/learn/jazz",
+            "image": "/jazz.jpg",
+            "kind": "Course",
+            "tone": "cobalt"
+          }
+        ]
+      }
+    },
+    "kind": {
+      "props": {
+        "query": "jazz & blues",
+        "kinds": [
+          {
+            "id": "",
+            "label": "All"
+          },
+          {
+            "id": "people",
+            "label": "People"
+          },
+          {
+            "id": "events",
+            "label": "Events",
+            "count": 2
+          }
+        ],
+        "kind": "events",
+        "items": [
+          {
+            "title": "Harare jazz night",
+            "href": "https://events.mukoko.com/e/1",
+            "subtitle": "Saturday 7 PM, Reps Theatre",
+            "icon": "calendar",
+            "kind": "Event",
+            "tone": "malachite",
+            "trust": {
+              "attestations": ["community"],
+              "assurance": "none"
+            }
+          }
+        ]
+      }
+    },
+    "start": {
+      "description": "Nothing was asked yet.",
+      "props": {
+        "kinds": [
+          {
+            "id": "",
+            "label": "All"
+          },
+          {
+            "id": "people",
+            "label": "People"
+          },
+          {
+            "id": "events",
+            "label": "Events",
+            "count": 2
+          }
+        ],
+        "recent": ["Nyanga cottages"],
+        "popular": ["Farmers' markets", "Jazz"]
+      }
+    },
+    "loading": {
+      "props": {
+        "query": "jazz",
+        "loading": true
+      }
+    },
+    "empty": {
+      "props": {
+        "query": "jzz",
+        "items": []
+      }
+    },
+    "failed": {
+      "props": {
+        "query": "jazz",
+        "failed": true,
+        "retryHref": "/search?q=jazz"
+      }
+    },
+    "localised": {
+      "props": {
+        "query": "mbira",
+        "items": [],
+        "words": {
+          "search": "Tsvaga",
+          "none": "Hapana chawanikwa pa “{query}”"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "search",
+      "navigation",
+      "status (how many)",
+      "alert (it failed)",
+      "list"
+    ],
+    "keyboard": [
+      "Enter in the box looks.",
+      "Tab reaches the box, the button, each kind and each result, in order."
+    ],
+    "focus": ["`--ring` focus ring on each of them."],
+    "aria": [
+      "The box is named by its label.",
+      "aria-current=\"true\" on the kind chosen.",
+      "A kind with a count is named with it: \"Events, 2\".",
+      "Pictures have empty alt text: the title says what it is."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.10",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.3.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--input",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "The kind chosen takes the product's `--primary`. The tag of a result keeps its own tone.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "One result to a row at every width.",
+    "The kinds wrap, so none is hidden off the side."
+  ],
+  "contract": "contract\n  slot is \"mzizi-search-view\"\n  uses search-view-form\n  uses button\n  a \"Harare jazz night\" min_height 45\n  when default shows button \"Search\"\n  when localised shows button \"Tsvaga\"\nend",
+  "checks": [
+    {
+      "say": "A search form with the question in it.",
+      "select": "form[role=\"search\"][method=\"get\"] input[type=\"search\"][name=\"q\"][value=\"jazz\"]",
+      "count": 1
+    },
+    {
+      "say": "Each kind keeps the question.",
+      "state": "kind",
+      "select": "[data-slot=\"search-view-kind\"][href=\"/search?q=jazz+%26+blues&type=people\"]",
+      "count": 1
+    },
+    {
+      "say": "The kind chosen is marked once.",
+      "state": "kind",
+      "select": "[data-slot=\"search-view-kind\"][aria-current=\"true\"]",
+      "count": 1,
+      "attr": {
+        "aria-label": "Events, 2"
+      }
+    },
+    {
+      "say": "The next search stays in that kind.",
+      "state": "kind",
+      "select": "input[type=\"hidden\"][name=\"type\"][value=\"events\"]",
+      "count": 1
+    },
+    {
+      "say": "How many is said.",
+      "select": "[role=\"status\"] [data-slot=\"search-view-count\"]",
+      "count": 1,
+      "text": "2 results for “jazz”"
+    },
+    {
+      "say": "One is one.",
+      "state": "kind",
+      "select": "[role=\"status\"] [data-slot=\"search-view-count\"]",
+      "count": 1,
+      "text": "1 result for “jazz & blues”"
+    },
+    {
+      "say": "Nothing found is said in words, with what to do.",
+      "state": "empty",
+      "select": "[role=\"status\"] [data-slot=\"search-view-none\"] + [data-slot=\"search-view-hint\"]",
+      "count": 1
+    },
+    {
+      "say": "A failure is an alert with a way to try again.",
+      "state": "failed",
+      "select": "[role=\"alert\"] a[href=\"/search?q=jazz\"]",
+      "count": 1
+    },
+    {
+      "say": "A failure never says that nothing was found.",
+      "state": "failed",
+      "select": "[data-slot=\"search-view-none\"]",
+      "absent": true
+    },
+    {
+      "say": "Before a search there is something to press.",
+      "state": "start",
+      "select": "a[data-slot=\"search-view-offer\"]",
+      "count": 3
+    },
+    {
+      "say": "A search that is under way says so.",
+      "state": "loading",
+      "select": "[role=\"status\"] [data-slot=\"search-view-count\"]",
+      "count": 1,
+      "text": "Searching"
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup."
+  ]
+}

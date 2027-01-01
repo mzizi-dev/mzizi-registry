@@ -14,7 +14,10 @@
       "since": "1.2.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-profile-page-layout",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-page-layout", "mzizi-settings-page"]
   },
   "props": [

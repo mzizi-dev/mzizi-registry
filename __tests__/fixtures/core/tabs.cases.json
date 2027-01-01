@@ -1,0 +1,495 @@
+{
+  "$comment": "Questions and answers for the rules under tabs. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "the first is chosen",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "or the one the app says",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "chosen": "c"
+        }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": true, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "c", "focus": "c" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "never one that is off",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "chosen": "b"
+        }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "an arrow passes over one that is off, and chooses",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowRight" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": true, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "c", "focus": "c" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "it goes round at the end",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "d", "focus": "d" },
+        "action": { "do": "key", "value": "ArrowRight" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "and at the start",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowLeft" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": true, "focus": true, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "d", "focus": "d" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "Home goes to the first",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "d", "focus": "d" },
+        "action": { "do": "key", "value": "Home" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "End goes to the last",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "End" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": true, "focus": true, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "d", "focus": "d" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "right to left, left goes on",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "rtl": true
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowLeft" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": true, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "c", "focus": "c" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "in a column, down goes on",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "vertical": true
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowDown" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": true, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "c", "focus": "c" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "and across does nothing",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "vertical": true
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowRight" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "where the app says manual, moving does not choose",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "manual": true
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "key", "value": "ArrowRight" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "c" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "Enter does",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "manual": true
+        },
+        "state": { "chosen": "a", "focus": "c" },
+        "action": { "do": "key", "value": "Enter" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": true, "focus": true, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "c", "focus": "c" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "leaving goes back to the chosen one",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ],
+          "manual": true
+        },
+        "state": { "chosen": "a", "focus": "c" },
+        "action": { "do": "leave" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a press chooses",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "choose", "value": "d" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": false, "focus": false, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": true, "focus": true, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "d", "focus": "d" },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "but not one that is off",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "action": { "do": "choose", "value": "b" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a chosen tab that went leaves the first",
+      "input": {
+        "props": {
+          "tabs": [
+            { "id": "a" },
+            { "id": "b", "disabled": true },
+            { "id": "c" },
+            { "id": "d" }
+          ]
+        },
+        "state": { "chosen": "gone", "focus": "gone" }
+      },
+      "output": {
+        "view": {
+          "tabs": [
+            { "id": "a", "chosen": true, "focus": true, "disabled": false },
+            { "id": "b", "chosen": false, "focus": false, "disabled": true },
+            { "id": "c", "chosen": false, "focus": false, "disabled": false },
+            { "id": "d", "chosen": false, "focus": false, "disabled": false }
+          ]
+        },
+        "state": { "chosen": "a", "focus": "a" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "with none there is none",
+      "input": {
+        "props": { "tabs": [] },
+        "action": { "do": "key", "value": "End" }
+      },
+      "output": {
+        "view": { "tabs": [] },
+        "state": { "chosen": null, "focus": null },
+        "event": null,
+        "say": null
+      }
+    }
+  ]
+}

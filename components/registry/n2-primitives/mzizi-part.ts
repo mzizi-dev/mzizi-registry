@@ -34,7 +34,7 @@ export function draw(
     slots: Object.keys(slots),
   });
   return html.replace(
-    /<!--mzizi-slot:([a-zA-Z0-9-]+)-->/g,
+    /<!--mzizi-slot:([a-zA-Z0-9_-]+)-->/g,
     (_, name: string) => slots[name] ?? "",
   );
 }
