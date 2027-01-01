@@ -656,6 +656,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "value",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLElement>",
+      "required": false
     }
   ],
   "app-card": [
@@ -14547,19 +14557,14 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "section-error-boundary": [
     {
-      "name": "section",
-      "type": "string",
+      "name": "error",
+      "type": "unknown",
       "required": true
     },
     {
-      "name": "fallback",
-      "type": "ReactNode",
-      "required": false
-    },
-    {
-      "name": "onError",
-      "type": "(error: Error, section: string) => void",
-      "required": false
+      "name": "retry",
+      "type": "() => void",
+      "required": true
     }
   ],
   "section-header": [

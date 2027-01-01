@@ -20,19 +20,21 @@ interface Props {
   disabled?: boolean;
   name?: string;
   value?: string;
+  /** The name a screen reader says, where the words on the button don't say enough. It holds those words. */
+  label?: string;
   class?: string;
 }
-const { href, type = "button", variant, size, fullWidth, disabled, name, value, class: extra } = Astro.props;
+const { href, type = "button", variant, size, fullWidth, disabled, name, value, label, class: extra } = Astro.props;
 const classes = cn(appButtonVariants({ variant, size, fullWidth }), extra);
 ---
 
 {
   href ? (
-    <a href={href} class={classes} data-slot="button">
+    <a href={href} aria-label={label} class={classes} data-slot="button">
       <slot />
     </a>
   ) : (
-    <button type={type} class={classes} disabled={disabled} name={name} value={value} data-slot="button">
+    <button type={type} class={classes} disabled={disabled} name={name} value={value} aria-label={label} data-slot="button">
       <slot />
     </button>
   )

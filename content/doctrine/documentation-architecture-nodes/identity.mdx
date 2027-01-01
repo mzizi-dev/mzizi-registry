@@ -1,18 +1,18 @@
 ---
 _schemaVersion: "v1"
 covenant: "A person is the same person in every app, and what others see is theirs to choose."
-currentVersion: 1
+currentVersion: 2
 description: "The identity rung. The pages where a person sees and changes what an app knows about them: Profile, with its Interests and Activities tabs, and Settings, together with the rules behind them: which name every app shows, who can see a profile, that a child's profile is never public, and how a choice is saved. Every app takes the same module, so a person learns it once. A rung rather than a node: it bridges both backbones, composing primitives, brand and pages into one module while holding a promise to the person, and no node imports it."
 dnaRole: "identity"
 doctrineVersion: "4.2.0"
 helix_model: "double-helix"
 implementation_rules:
-- "Components and rules live in components/registry/n13-identity/. On screen people read Profile and Settings; the word identity is for builders."
+- "A rung holds no components: the parts and the rules live in components/registry/n3-brand/ and the whole pages in n6-pages/, in the account family. On screen people read Profile and Settings; the word identity is for builders."
 - "No sign-in secret, token or person's data is ever stored here. The app passes values in and gets a callback back; sign-in stays with the app."
 - "Interests and Activities are tabs on the profile page, never a pop-up, and look and behave the same in every app. An app changes only its colour, its mark and its own tab."
 - "A child's profile is never public, whatever was chosen, and a visibility a version does not know counts as private."
 - "A change saves by itself, says when it is saving, saved or not saved, and never replaces choices it was not asked to change."
-- "The mark, the brand colours and the header stay in N3, and the generic settings rows (settings-layout) in N2: identity composes them."
+- "The mark, the brand colours and the header are in N3 as well, and the generic settings rows (settings-layout) in N2: identity composes them."
 kind: "architecture"
 model: "mzizi-dna-helix"
 node: 13

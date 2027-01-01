@@ -196,6 +196,8 @@ try {
       module: true,
       // Folding statements into one expression nests them deeper than ESLint can read.
       compress: false,
+    // A short name can be one the style checks look for, such as `cn`.
+    mangle: false,
     },
   );
   if (errors.length) throw new Error(errors[0].message);

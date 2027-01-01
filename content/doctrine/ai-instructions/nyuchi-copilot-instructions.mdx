@@ -11,7 +11,7 @@ applies_to_nodes:
 - 5
 - 6
 - 7
-currentVersion: 3
+currentVersion: 4
 description: "Instructions for GitHub Copilot when working in the mzizi repository."
 dnaRole: "machinery"
 doctrineVersion: "4.1.7"
@@ -34,7 +34,7 @@ When generating code in this repository:
 2. Use cn() from "@/lib/utils" for className composition
 3. Use CSS vars from N1 tokens: var(--color-cobalt), var(--radius-lg), etc.
 4. Never use raw Tailwind colors (bg-red-500). Use semantic tokens.
-5. Brand components (N3) must use useMziziHarness hook
+5. Components that carry the brand (mzizi- prefix, N3) must use useMziziHarness hook
 6. All interactive elements need focus-visible:outline-2 and min-h-touch-min (the Bundu hit region: 45px on touch, 24px on a desktop with a fine pointer)
 7. Add data-slot="component-name" to the root element
 8. Add data-portal="https://mzizi.dev/components/{name}" next to data-slot

@@ -19,6 +19,8 @@ export function Button({
   disabled,
   name,
   value,
+  label,
+  onClick,
   className,
   children,
 }: {
@@ -30,13 +32,17 @@ export function Button({
   disabled?: boolean
   name?: string
   value?: string
+  /** The name a screen reader says, where the words on the button don't say enough. It holds those words. */
+  label?: string
+  /** For a client component. */
+  onClick?: React.MouseEventHandler<HTMLElement>
   className?: string
   children?: React.ReactNode
 }) {
   const classes = cn(appButtonVariants({ variant, size, fullWidth }), className)
   if (href) {
     return (
-      <a href={href} className={classes} data-slot="button">
+      <a href={href} aria-label={label} onClick={onClick} className={classes} data-slot="button">
         {children}
       </a>
     )
@@ -48,6 +54,8 @@ export function Button({
       disabled={disabled}
       name={name}
       value={value}
+      aria-label={label}
+      onClick={onClick}
       data-slot="button"
     >
       {children}

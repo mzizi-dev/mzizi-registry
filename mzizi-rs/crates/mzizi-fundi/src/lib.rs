@@ -4,7 +4,7 @@
 //! # Where the components are
 //!
 //! Not authored in this crate. Each is a file under
-//! `components/registry/n9-fundi/<name>.rs`, beside the `.ts` implementing the
+//! `components/registry/n8-assurance/<name>.rs`, beside the `.ts` implementing the
 //! same contract for a JavaScript host.
 //!
 //! `src/generated/` holds a COMMITTED copy of each, written by `pnpm rust:generate`
