@@ -16,9 +16,9 @@ interface UserManagementRowProps extends React.ComponentProps<"div"> {
 }
 
 const statusDots = {
-  active: "bg-[var(--color-malachite,#64FFDA)]",
+  active: "bg-status-success",
   suspended: "bg-destructive",
-  pending: "bg-[var(--color-gold,#FFD740)]",
+  pending: "bg-status-warning",
 }
 
 function UserManagementRow({
@@ -65,7 +65,7 @@ function UserManagementRow({
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium">{name}</span>
           {verificationTier !== undefined && verificationTier > 0 && (
-            <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+            <span className="shrink-0 text-status-warning-text">
               <BadgeCheck className="size-4" aria-hidden="true" />
               <span className="sr-only">Verified</span>
             </span>
@@ -91,7 +91,7 @@ function UserManagementRow({
         {onSuspend && (
           <button
             onClick={onSuspend}
-            className="h-7 rounded-full px-2 text-sm font-medium text-[var(--color-gold-text,#FFD740)] transition-colors hover:bg-[var(--color-gold,#FFD740)]/10"
+            className="h-7 rounded-full px-2 text-sm font-medium text-status-warning-text transition-colors hover:bg-status-warning/10"
           >
             {status === "suspended" ? "Unsuspend" : "Suspend"}
           </button>
@@ -101,7 +101,7 @@ function UserManagementRow({
         {onDelete && (
           <button
             onClick={onDelete}
-            className="h-7 rounded-full px-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+            className="h-7 rounded-full px-2 text-sm font-medium text-destructive-text transition-colors hover:bg-destructive/10"
           >
             Delete
           </button>

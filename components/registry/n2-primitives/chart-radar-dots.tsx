@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  value: { label: "Score", color: "var(--color-cobalt, #00B0FF)" },
+  value: { label: "Score", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartRadarDots({ loading = false }: { loading?: boolean } = {}) {

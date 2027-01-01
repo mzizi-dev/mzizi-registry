@@ -186,11 +186,11 @@ pub fn category_label(category: &str) -> String {
 
 const ROOT: &str = "flex h-screen overflow-hidden bg-background";
 const ASIDE: &str = "w-64 shrink-0 overflow-y-auto border-r border-border p-4";
-const SEARCH_INPUT: &str = "min-h-[48px] w-full rounded-[var(--radius-md,12px)] border border-border bg-input px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-[var(--ring)]";
+const SEARCH_INPUT: &str = "min-h-[48px] w-full rounded-[var(--radius-md,12px)] border border-border bg-input px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
 const CATEGORY_HEADING: &str =
     "mb-1 px-2 text-xs font-medium tracking-wider text-muted-foreground uppercase";
 /// The `.tsx` says `pointer-coarse:min-h-touch-min`. See the module docs.
-const NAV_ITEM: &str = "block min-h-[48px] w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ring)]";
+const NAV_ITEM: &str = "block min-h-[48px] w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring";
 const NAV_ITEM_CURRENT: &str = "bg-muted font-medium text-foreground";
 const NAV_ITEM_IDLE: &str = "text-muted-foreground hover:bg-foreground/6 hover:text-foreground";
 const MAIN: &str = "flex-1 overflow-y-auto p-8";

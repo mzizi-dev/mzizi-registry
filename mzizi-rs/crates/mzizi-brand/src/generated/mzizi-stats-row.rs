@@ -49,7 +49,7 @@ pub const CONTRACT: &str = r#"contract
   label is "Statistics"
   layout is "inline"
   stats_layout.inline class uses "--radius-card"
-  every trend_direction class in "text-emerald-400" "text-red-400" "text-muted-foreground"
+  every trend_direction class in "text-status-success-text" "text-destructive-text" "text-muted-foreground"
 end"#;
 
 /// Layout. Matches `layoutVariants` in the `.tsx`.
@@ -142,8 +142,8 @@ impl TrendDirection {
     #[must_use]
     pub const fn class(self) -> &'static str {
         match self {
-            Self::Up => "text-emerald-400",
-            Self::Down => "text-red-400",
+            Self::Up => "text-status-success-text",
+            Self::Down => "text-destructive-text",
             Self::Flat => "text-muted-foreground",
         }
     }
@@ -152,15 +152,15 @@ impl TrendDirection {
     #[must_use]
     pub const fn inline_class(self) -> &'static str {
         match self {
-            Self::Up => "text-emerald-400",
-            Self::Down => "text-red-400",
+            Self::Up => "text-status-success-text",
+            Self::Down => "text-destructive-text",
             Self::Flat => "",
         }
     }
 }
 
 /// The default icon square colour.
-pub const DEFAULT_COLOR: &str = "var(--color-malachite)";
+pub const DEFAULT_COLOR: &str = "var(--primary)";
 
 /// One stat.
 #[derive(Clone, PartialEq)]
@@ -266,7 +266,7 @@ pub fn MziziStatsRow(props: MziziStatsRowProps) -> Element {
                         rsx! {
                             div { key: "{i}", class: "flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
                                 div { class: "flex items-start justify-between",
-                                    div { class: "flex size-8 items-center justify-center rounded-[var(--radius-inner,7px)]", style: "{square}",
+                                    div { class: "flex size-8 items-center justify-center rounded-sm", style: "{square}",
                                         span { class: "size-4", style: "{tint}", {stat.icon.clone()} }
                                     }
                                     if let (Some(trend), Some(d)) = (&stat.trend, direction) {
@@ -280,7 +280,7 @@ pub fn MziziStatsRow(props: MziziStatsRowProps) -> Element {
                     } else {
                         rsx! {
                             div { key: "{i}", class: "flex min-w-[120px] items-center gap-2",
-                                div { class: "flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]", style: "{square}",
+                                div { class: "flex size-8 shrink-0 items-center justify-center rounded-sm", style: "{square}",
                                     span { class: "size-4", style: "{tint}", {stat.icon.clone()} }
                                 }
                                 div { class: "min-w-0",

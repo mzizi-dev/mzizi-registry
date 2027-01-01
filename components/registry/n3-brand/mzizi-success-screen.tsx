@@ -43,8 +43,8 @@ export function MziziSuccessScreen({
       style={animStyle}
       className={cn("flex flex-col items-center gap-4 px-6 py-12 text-center", className)}
     >
-      <div className="flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15">
-        {icon || <Check size={32} color="var(--status-success, var(--color-malachite, #64FFDA))" />}
+      <div className="flex size-16 items-center justify-center rounded-full bg-status-success/15">
+        {icon || <Check size={32} color="var(--status-success)" />}
       </div>
       <h2 className="text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-serif)" }}>
         {title}
@@ -56,7 +56,7 @@ export function MziziSuccessScreen({
           {primaryAction && (
             <button
               onClick={primaryAction.onClick}
-              className="min-h-[48px] rounded-full bg-[var(--color-cobalt,#00B0FF)] px-6 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="min-h-[48px] rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {primaryAction.label}
             </button>
@@ -64,7 +64,7 @@ export function MziziSuccessScreen({
           {secondaryAction && (
             <button
               onClick={secondaryAction.onClick}
-              className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {secondaryAction.label}
             </button>

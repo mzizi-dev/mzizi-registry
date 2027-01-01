@@ -18,10 +18,10 @@ const DEFAULT_DATA = [
 
 const config = {
   visitors: { label: "Visitors" },
-  harare: { label: "Harare", color: "var(--color-cobalt, #00B0FF)" },
-  nairobi: { label: "Nairobi", color: "var(--color-tanzanite, #B388FF)" },
-  lagos: { label: "Lagos", color: "var(--color-malachite, #64FFDA)" },
-  accra: { label: "Accra", color: "var(--color-gold, #FFD740)" },
+  harare: { label: "Harare", color: "var(--chart-1)" },
+  nairobi: { label: "Nairobi", color: "var(--chart-2)" },
+  lagos: { label: "Lagos", color: "var(--chart-3)" },
+  accra: { label: "Accra", color: "var(--chart-4)" },
 } satisfies ChartConfig
 
 export function ChartRadialGrid({ loading = false }: { loading?: boolean } = {}) {

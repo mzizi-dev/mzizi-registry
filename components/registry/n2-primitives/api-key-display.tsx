@@ -52,7 +52,7 @@ function ApiKeyDisplay({
           aria-label="Copy API key"
         >
           {copied ? (
-            <Check className="size-4 text-[var(--status-success,var(--color-malachite,#64FFDA))]" />
+            <Check className="size-4 text-status-success-text" />
           ) : (
             <Copy className="size-4" />
           )}

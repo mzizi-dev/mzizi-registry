@@ -85,7 +85,7 @@ function PaymentPinPad({
       </div>
 
       {/* Error */}
-      {error && <div className="mt-2 text-xs text-destructive">{error}</div>}
+      {error && <div className="mt-2 text-xs text-destructive-text">{error}</div>}
 
       {/* Number pad */}
       <div className="mt-6 grid grid-cols-3 gap-3">

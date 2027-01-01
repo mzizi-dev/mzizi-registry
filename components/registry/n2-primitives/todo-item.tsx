@@ -13,8 +13,8 @@ const priorityVariants = cva(
       priority: {
         low: "bg-muted text-muted-foreground",
         medium:
-          "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]",
-        high: "bg-destructive/10 text-destructive",
+          "bg-status-warning-container text-status-warning-on-container",
+        high: "bg-destructive-container text-destructive-text",
       },
     },
     defaultVariants: { priority: "low" },

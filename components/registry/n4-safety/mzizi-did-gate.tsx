@@ -34,32 +34,32 @@ interface MziziDIDGateProps {
 
 const STATUS_CONFIG: Record<DIDStatus, { color: string; label: string; icon: LucideIcon }> = {
   verified: {
-    color: "var(--status-success, #22C55E)",
+    color: "var(--status-success)",
     label: "Verified",
     icon: CircleCheck,
   },
   "locally-verified": {
-    color: "var(--status-warning, #F59E0B)",
+    color: "var(--status-warning)",
     label: "Locally Verified — awaiting server confirmation",
     icon: Clock,
   },
   expired: {
-    color: "var(--status-warning, #F59E0B)",
+    color: "var(--status-warning)",
     label: "Credential Expired",
     icon: CircleAlert,
   },
   revoked: {
-    color: "var(--status-error, #EF4444)",
+    color: "var(--destructive)",
     label: "Credential Revoked",
     icon: Ban,
   },
   missing: {
-    color: "var(--color-muted-foreground, #6B6B66)",
+    color: "var(--muted-foreground)",
     label: "No Credential Found",
     icon: FileText,
   },
   checking: {
-    color: "var(--status-info, #3B82F6)",
+    color: "var(--status-info)",
     label: "Checking credential...",
     icon: RefreshCw,
   },
@@ -145,7 +145,7 @@ export function MziziDIDGate({
       {onVerify && status !== "checking" && (
         <button
           onClick={onVerify}
-          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {status === "missing"
             ? "Get Credential"

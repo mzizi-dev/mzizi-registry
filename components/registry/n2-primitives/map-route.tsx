@@ -29,7 +29,7 @@ function MapRoute({
       className={cn(
         "flex items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2 text-xs",
         active
-          ? "bg-[var(--color-malachite,#64FFDA)]/10 text-foreground"
+          ? "bg-status-success/10 text-foreground"
           : "bg-muted text-muted-foreground",
         className
       )}

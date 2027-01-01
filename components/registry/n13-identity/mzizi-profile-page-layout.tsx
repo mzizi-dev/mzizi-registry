@@ -126,7 +126,7 @@ function PublicProfile({
     >
       {/* Cover */}
       <div
-        className="relative h-40 bg-gradient-to-br from-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]/20 to-muted sm:h-52"
+        className="relative h-40 bg-gradient-to-br from-primary/20 to-muted sm:h-52"
         style={
           coverUrl
             ? {
@@ -192,7 +192,7 @@ function PublicProfile({
                 <button
                   type="button"
                   onClick={primaryAction.onClick}
-                  className="h-12 flex-1 rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+                  className="h-12 flex-1 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
                 >
                   {primaryAction.label}
                 </button>

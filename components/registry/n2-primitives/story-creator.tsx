@@ -96,7 +96,7 @@ function StoryCreator({
         {onPost && (
           <button
             onClick={onPost}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)] px-6 text-sm font-bold text-[var(--primary-foreground,#0A0A0A)] shadow-lg"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg"
           >
             Post Story
             <ArrowRight className="size-4" aria-hidden="true" />

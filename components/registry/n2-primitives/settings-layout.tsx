@@ -346,7 +346,7 @@ function SettingsLinkRow({
     className: cn(
       "flex min-h-[63px] w-full items-center gap-3 px-3.5 py-2 text-left transition-colors hover:bg-foreground/6 disabled:opacity-50",
       "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-      tone === "danger" ? "text-destructive" : "text-foreground",
+      tone === "danger" ? "text-destructive-text" : "text-foreground",
       className
     ),
   }

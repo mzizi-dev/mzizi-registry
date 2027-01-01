@@ -86,7 +86,7 @@ function CalendarMonthView({
               className={cn(
                 "flex flex-col items-center gap-2 rounded-[var(--radius-sm,7px)] py-1.5 text-sm transition-colors",
                 isSelected && "bg-primary text-primary-foreground",
-                isToday && !isSelected && "font-bold text-[var(--color-malachite-text,#64FFDA)]",
+                isToday && !isSelected && "font-bold text-primary",
                 !isSelected && !isToday && "hover:bg-foreground/6"
               )}
             >
@@ -97,7 +97,7 @@ function CalendarMonthView({
                     <div
                       key={i}
                       className="size-1 rounded-full"
-                      style={{ backgroundColor: e.color || "var(--color-malachite,#64FFDA)" }}
+                      style={{ backgroundColor: e.color || "var(--primary)" }}
                     />
                   ))}
                 </div>

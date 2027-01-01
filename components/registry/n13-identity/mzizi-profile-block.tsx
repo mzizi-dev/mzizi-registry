@@ -50,36 +50,36 @@ const TIER_DISPLAY: Record<
   unverified: {
     label: "Unverified",
     mineral: null,
-    fg: "var(--tier-unverified,var(--status-neutral))",
-    bg: "color-mix(in oklab,var(--tier-unverified,var(--status-neutral)) 15%,transparent)",
+    fg: "var(--assurance-none)",
+    bg: "color-mix(in oklab,var(--assurance-none) 15%,transparent)",
     icon: "circle",
   },
   community: {
     label: "Community Verified",
     mineral: "Terracotta",
-    fg: "var(--tier-community,var(--color-terracotta))",
-    bg: "color-mix(in oklab,var(--tier-community,var(--color-terracotta)) 15%,transparent)",
+    fg: "var(--attestation-community)",
+    bg: "color-mix(in oklab,var(--attestation-community) 15%,transparent)",
     icon: "users",
   },
   otp: {
     label: "Contact Verified",
     mineral: "Cobalt",
-    fg: "var(--tier-otp,var(--color-cobalt))",
-    bg: "color-mix(in oklab,var(--tier-otp,var(--color-cobalt)) 15%,transparent)",
+    fg: "var(--assurance-otp)",
+    bg: "color-mix(in oklab,var(--assurance-otp) 15%,transparent)",
     icon: "phone",
   },
   government: {
     label: "Government Verified",
     mineral: "Gold",
-    fg: "var(--tier-government,var(--color-gold))",
-    bg: "color-mix(in oklab,var(--tier-government,var(--color-gold)) 15%,transparent)",
+    fg: "var(--assurance-government)",
+    bg: "color-mix(in oklab,var(--assurance-government) 15%,transparent)",
     icon: "shield-check",
   },
   licensed: {
     label: "Licensed Professional",
     mineral: "Tanzanite",
-    fg: "var(--tier-licensed,var(--color-tanzanite))",
-    bg: "color-mix(in oklab,var(--tier-licensed,var(--color-tanzanite)) 15%,transparent)",
+    fg: "var(--assurance-licensed)",
+    bg: "color-mix(in oklab,var(--assurance-licensed) 15%,transparent)",
     icon: "award",
   },
 }
@@ -88,29 +88,29 @@ const TIER_DISPLAY: Record<
 const STATUS_DISPLAY: Record<PlatformStatus, { label: string; color: string; bg: string }> = {
   pre_verification: {
     label: "New",
-    color: "var(--status-neutral, #6B6B66)",
-    bg: "rgba(107,107,102,0.12)",
+    color: "var(--status-neutral)",
+    bg: "color-mix(in oklab, var(--status-neutral) 12%, transparent)",
   },
-  living: { label: "Active", color: "var(--status-success, #64FFDA)", bg: "rgba(74,222,128,0.12)" },
+  living: { label: "Active", color: "var(--status-success)", bg: "color-mix(in oklab, var(--status-success) 12%, transparent)" },
   liveness_pending: {
     label: "Pending",
-    color: "var(--status-warning, #FFD740)",
-    bg: "rgba(251,191,36,0.12)",
+    color: "var(--status-warning)",
+    bg: "color-mix(in oklab, var(--status-warning) 12%, transparent)",
   },
   suspended: {
     label: "Suspended",
-    color: "var(--status-error, #FF5252)",
-    bg: "rgba(248,113,113,0.12)",
+    color: "var(--destructive)",
+    bg: "color-mix(in oklab, var(--destructive) 12%, transparent)",
   },
   presumed_ancestral: {
     label: "Memorial",
-    color: "var(--color-tanzanite, #B388FF)",
-    bg: "rgba(167,139,250,0.12)",
+    color: "var(--color-tanzanite)",
+    bg: "color-mix(in oklab, var(--color-tanzanite) 12%, transparent)",
   },
   verified_ancestral: {
     label: "Ancestral",
-    color: "var(--color-tanzanite, #B388FF)",
-    bg: "rgba(167,139,250,0.12)",
+    color: "var(--color-tanzanite)",
+    bg: "color-mix(in oklab, var(--color-tanzanite) 12%, transparent)",
   },
 }
 
@@ -147,7 +147,7 @@ export function MziziProfileBlock({
   subtitle,
   avatar,
   avatarSize = 80,
-  accentColor = "var(--color-malachite)",
+  accentColor = "var(--primary)",
   verificationTier = "unverified",
   platformStatus = "pre_verification",
   trustScore,
@@ -208,11 +208,11 @@ export function MziziProfileBlock({
   const trustColor =
     trustScore != null
       ? trustScore >= 0.4
-        ? "var(--status-success, #4ADE80)" /* Green — strong trust */
+        ? "var(--status-success)" /* Green — strong trust */
         : trustScore >= 0.2
-          ? "var(--status-warning, #FBBF24)" /* Amber — growing trust */
-          : "var(--status-error, #F87171)" /* Red — low trust */
-      : "var(--status-neutral, #6B6B66)"
+          ? "var(--status-warning)" /* Amber — growing trust */
+          : "var(--destructive)" /* Red — low trust */
+      : "var(--status-neutral)"
 
   return (
     <div
@@ -310,7 +310,7 @@ export function MziziProfileBlock({
                 <span className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Star
                     className="size-2.5"
-                    style={{ color: "var(--color-gold, var(--color-gold,#FFD740))" }}
+                    style={{ color: "var(--color-gold)" }}
                   />
                   {ubuntuPoints.toLocaleString()} Ubuntu Points
                 </span>

@@ -57,7 +57,7 @@ function VehicleCard({
             </div>
           </div>
           {rating !== undefined && (
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-gold-text,#FFD740)]">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-gold-text">
               <Star className="size-4 fill-current" aria-hidden="true" />
               <span className="sr-only">Rating</span>
               {rating.toFixed(1)}
@@ -68,7 +68,7 @@ function VehicleCard({
           <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
             <span>{driverName}</span>
             {verified && (
-              <span className="text-[var(--color-gold-text,#FFD740)]">
+              <span className="text-gold-text">
                 <BadgeCheck className="size-4" aria-hidden="true" />
                 <span className="sr-only">Verified</span>
               </span>

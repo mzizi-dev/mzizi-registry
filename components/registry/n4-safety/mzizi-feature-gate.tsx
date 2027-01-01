@@ -73,8 +73,8 @@ export function MziziFeatureGate({
         className
       )}
     >
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--status-info,#3B82F6)]/15">
-        <Zap size={20} color="var(--status-info, #3B82F6)" />
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-status-info/15">
+        <Zap size={20} color="var(--status-info)" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">Coming Soon</p>

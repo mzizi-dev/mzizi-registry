@@ -46,7 +46,7 @@ function BottomSheet({ open, onClose, title, children, className }: BottomSheetP
       className="fixed inset-0 z-50"
     >
       <div
-        className="absolute inset-0 animate-in bg-black/50 duration-200 fade-in-0"
+        className="absolute inset-0 animate-in bg-scrim duration-200 fade-in-0"
         onClick={onClose}
         aria-hidden
       />

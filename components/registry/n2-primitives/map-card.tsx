@@ -48,7 +48,7 @@ function MapCard({
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium">{title}</span>
           {verified && (
-            <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+            <span className="shrink-0 text-gold-text">
               <BadgeCheck className="size-4" aria-hidden="true" />
               <span className="sr-only">Verified</span>
             </span>
@@ -61,7 +61,7 @@ function MapCard({
           )}
           {distance && <span>{distance}</span>}
           {rating !== undefined && (
-            <span className="inline-flex items-center gap-2 text-[var(--color-gold-text,#FFD740)]">
+            <span className="inline-flex items-center gap-2 text-gold-text">
               <Star className="size-4 fill-current" aria-hidden="true" />
               <span className="sr-only">Rating</span>
               {rating.toFixed(1)}

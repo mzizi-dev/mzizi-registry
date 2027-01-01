@@ -9,12 +9,12 @@ interface ChangeGroup {
 
 const typeStyles = {
   added:
-    "bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 text-[var(--status-success,var(--color-malachite,#64FFDA))]",
+    "bg-status-success-container text-status-success-on-container",
   changed:
-    "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/15 text-[var(--color-primary,var(--color-cobalt,#00B0FF))]",
+    "bg-primary/15 text-foreground",
   fixed:
-    "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]",
-  removed: "bg-destructive/10 text-destructive",
+    "bg-status-warning-container text-status-warning-on-container",
+  removed: "bg-destructive-container text-destructive-text",
 } as const
 
 function ChangelogEntry({

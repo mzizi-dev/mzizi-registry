@@ -19,13 +19,13 @@ interface VitalsDisplayProps extends React.ComponentProps<"div"> {
 }
 
 const statusColors: Record<VitalStatus, string> = {
-  normal: "text-[var(--color-malachite-text,#64FFDA)]",
-  warning: "text-[var(--color-gold-text,#FFD740)]",
-  critical: "text-destructive",
+  normal: "text-status-success-text",
+  warning: "text-status-warning-text",
+  critical: "text-destructive-text",
 }
 const statusBg: Record<VitalStatus, string> = {
-  normal: "bg-[var(--color-malachite,#64FFDA)]/10",
-  warning: "bg-[var(--color-gold,#FFD740)]/10",
+  normal: "bg-status-success/10",
+  warning: "bg-status-warning/10",
   critical: "bg-destructive/10",
 }
 

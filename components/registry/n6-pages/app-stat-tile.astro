@@ -50,7 +50,7 @@ const shortTrend = !hasTrend
     ? "No change"
     : `${trend > 0 ? "+" : "−"}${Math.abs(trend).toLocaleString(locale, { maximumFractionDigits: 1 })}${points ? " pts" : "%"}`;
 const good = hasTrend && trend !== 0 ? (trend > 0) === upIsGood : null;
-const tone = good === null ? "text-muted-foreground" : good ? "text-malachite-on-container bg-malachite-container" : "text-terracotta-on-container bg-terracotta-container";
+const tone = good === null ? "text-muted-foreground" : good ? "text-status-success-on-container bg-status-success-container" : "text-status-danger-on-container bg-status-danger-container";
 ---
 
 <div class="flex min-w-0 flex-col gap-2 rounded-md shadow-soft bg-card px-4 py-3.5" data-slot="stat-tile">

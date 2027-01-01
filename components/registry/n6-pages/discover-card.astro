@@ -109,7 +109,7 @@ const hasActions = appHref !== undefined || Astro.slots.has("actions");
 const facts =
   "grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-start *:gap-2 [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:size-4 [&_svg]:shrink-0";
 const tones =
-  "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-cobalt-container data-[tone=info]:text-cobalt-on-container data-[tone=success]:bg-malachite-container data-[tone=success]:text-malachite-on-container data-[tone=warning]:bg-gold-container data-[tone=warning]:text-gold-on-container data-[tone=danger]:bg-terracotta-container data-[tone=danger]:text-terracotta-on-container";
+  "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-status-info-container data-[tone=info]:text-status-info-on-container data-[tone=success]:bg-status-success-container data-[tone=success]:text-status-success-on-container data-[tone=warning]:bg-status-warning-container data-[tone=warning]:text-status-warning-on-container data-[tone=danger]:bg-status-danger-container data-[tone=danger]:text-status-danger-on-container";
 ---
 
 <Card class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg bg-card shadow-soft text-card-foreground transition-colors duration-200 hover:ring-1 hover:ring-border has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant} data-media={onTop ? "top" : undefined}>

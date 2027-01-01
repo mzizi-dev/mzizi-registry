@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/data-table",
   "title": "DataTable",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "node": 6,
   "kind": "pattern",
   "summary": "A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways. Cells are data, never markup; a cell can be a person (avatar, name, secondary line), and each row can carry its own actions (links or small forms) that work without script.",
@@ -477,7 +477,7 @@
     {
       "say": "The destructive action is listed last, in the destructive colour.",
       "state": "team",
-      "select": "details li:last-child button.text-destructive",
+      "select": "details li:last-child button.text-destructive-text",
       "count": 1,
       "text": "Remove member"
     },

@@ -36,7 +36,7 @@ export function ArcGauge({
   percent,
   value,
   strokeColor,
-  strokeClass = "stroke-[var(--color-cobalt,#00B0FF)]",
+  strokeClass = "stroke-primary",
   size = 72,
   loading = false,
   ariaLabel,

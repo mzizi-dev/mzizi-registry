@@ -10,11 +10,11 @@ const methodBadgeVariants = cva(
   {
     variants: {
       method: {
-        GET: "bg-mineral-malachite/10 text-mineral-malachite",
-        POST: "bg-mineral-cobalt/10 text-mineral-cobalt",
-        PUT: "bg-mineral-gold/10 text-mineral-gold",
-        DELETE: "bg-destructive/10 text-destructive",
-        PATCH: "bg-mineral-tanzanite/10 text-mineral-tanzanite",
+        GET: "bg-status-success/10 text-status-success-text",
+        POST: "bg-status-info/10 text-status-info-text",
+        PUT: "bg-status-warning/10 text-status-warning-text",
+        DELETE: "bg-destructive-container text-destructive-text",
+        PATCH: "bg-status-premium/10 text-status-premium-text",
       },
     },
     defaultVariants: {
@@ -72,7 +72,7 @@ function EndpointCard({
         <div className="flex items-center gap-2">
           <code className="truncate font-mono text-sm font-medium text-foreground">{path}</code>
           {deprecated && (
-            <span className="shrink-0 rounded-[var(--radius-md,12px)] bg-destructive/10 px-1.5 py-0.5 text-sm font-medium text-destructive uppercase">
+            <span className="shrink-0 rounded-[var(--radius-md,12px)] bg-destructive-container px-1.5 py-0.5 text-sm font-medium text-destructive-text uppercase">
               Deprecated
             </span>
           )}

@@ -51,9 +51,9 @@ export function KPICard({
           className={cn(
             "mt-0.5 text-xs font-medium",
             derivedTrend === "up"
-              ? "text-[var(--status-success,#64FFDA)]"
+              ? "text-status-success-text"
               : derivedTrend === "down"
-                ? "text-[var(--status-error,#FF5252)]"
+                ? "text-destructive-text"
                 : "text-muted-foreground"
           )}
         >

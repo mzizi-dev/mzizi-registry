@@ -47,7 +47,7 @@ function MediaFilterStrip({
             className={cn(
               "size-16 overflow-hidden rounded-full border-2 transition-colors",
               selectedId === filter.id
-                ? "border-[var(--color-malachite,#64FFDA)]"
+                ? "border-primary"
                 : "border-transparent"
             )}
           >
@@ -63,7 +63,7 @@ function MediaFilterStrip({
           <span
             className={cn(
               "text-sm font-medium",
-              selectedId === filter.id ? "text-[var(--color-malachite-text,#64FFDA)]" : "text-white/60"
+              selectedId === filter.id ? "text-white" : "text-white/60"
             )}
           >
             {filter.name}

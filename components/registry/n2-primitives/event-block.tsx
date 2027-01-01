@@ -15,7 +15,7 @@ function EventBlock({
   title,
   startTime,
   endTime,
-  color = "var(--color-malachite,#64FFDA)",
+  color = "var(--primary)",
   category,
   onClick,
   compact = false,

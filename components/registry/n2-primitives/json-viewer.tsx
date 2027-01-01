@@ -54,7 +54,7 @@ function JsonNode({
     return (
       <span>
         {keyName !== undefined && <JsonKey name={keyName} />}
-        <span className="text-mineral-gold">{String(value)}</span>
+        <span className="text-gold-text">{String(value)}</span>
       </span>
     )
   }
@@ -63,7 +63,7 @@ function JsonNode({
     return (
       <span>
         {keyName !== undefined && <JsonKey name={keyName} />}
-        <span className="text-mineral-cobalt">{String(value)}</span>
+        <span className="text-cobalt-text">{String(value)}</span>
       </span>
     )
   }
@@ -72,7 +72,7 @@ function JsonNode({
     return (
       <span>
         {keyName !== undefined && <JsonKey name={keyName} />}
-        <span className="text-mineral-malachite">&quot;{value}&quot;</span>
+        <span className="text-malachite-text">&quot;{value}&quot;</span>
       </span>
     )
   }

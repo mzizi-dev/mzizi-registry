@@ -59,7 +59,7 @@ function LocationPicker({
         <div className="absolute inset-0 flex items-center justify-center">
           {value ? (
             <div className="flex flex-col items-center gap-2">
-              <div className="size-4 rounded-full border-3 border-white bg-[var(--color-malachite,#64FFDA)] shadow-md" />
+              <div className="size-4 rounded-full border-3 border-background bg-primary shadow-md" />
               <span className="rounded-full bg-background/80 px-2 py-0.5 font-mono text-sm text-muted-foreground backdrop-blur-sm">
                 {value.lat.toFixed(4)}, {value.lng.toFixed(4)}
               </span>
@@ -82,7 +82,7 @@ function LocationPicker({
       {/* Selected value */}
       {value?.address && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-[var(--color-malachite,#64FFDA)]" />
+          <span className="size-1.5 rounded-full bg-primary" />
           <span className="truncate">{value.address}</span>
         </div>
       )}

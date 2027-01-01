@@ -17,9 +17,9 @@ const tierLabels = ["Unverified", "Community", "OTP", "Government", "Licensed"]
 const tierColors = [
   "text-muted-foreground",
   "text-terracotta-text",
-  "text-[var(--color-cobalt-text,#00B0FF)]",
-  "text-[var(--color-gold-text,#FFD740)]",
-  "text-[var(--color-tanzanite-text,#B388FF)]",
+  "text-cobalt-text",
+  "text-gold-text",
+  "text-tanzanite-text",
 ]
 
 function DriverProfileCard({
@@ -63,7 +63,7 @@ function DriverProfileCard({
           )}
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-2 font-medium text-[var(--color-gold-text,#FFD740)]">
+          <span className="inline-flex items-center gap-2 font-medium text-status-warning-text">
             <Star className="size-4 fill-current" aria-hidden="true" />
             <span className="sr-only">Rating</span>
             {rating.toFixed(1)}

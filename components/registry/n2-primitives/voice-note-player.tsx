@@ -73,7 +73,7 @@ function VoiceNotePlayer({
       data-portal="https://mzizi.dev/components/voice-note-player"
       className={cn(
         "flex items-center gap-2 rounded-full px-3 py-2",
-        listened ? "bg-muted/30" : "bg-[var(--color-malachite,#64FFDA)]/10",
+        listened ? "bg-muted/30" : "bg-primary/10",
         className
       )}
       role="region"
@@ -84,7 +84,7 @@ function VoiceNotePlayer({
       <button
         onClick={togglePlay}
         aria-label={playing ? "Pause" : "Play"}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-malachite,#64FFDA)] text-sm font-bold text-[var(--primary-foreground,#0A0A0A)]"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
       >
         {playing ? (
           <Pause className="size-4 fill-current" aria-hidden="true" />
@@ -105,8 +105,8 @@ function VoiceNotePlayer({
                 style={{
                   height: `${height}%`,
                   backgroundColor: filled
-                    ? "var(--color-malachite,#64FFDA)"
-                    : "var(--color-malachite,#64FFDA)33",
+                    ? "var(--primary)"
+                    : "color-mix(in oklab, var(--primary) 20%, transparent)",
                 }}
               />
             )

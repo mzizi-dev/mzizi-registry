@@ -70,7 +70,7 @@ class SectionBoundary extends React.Component<
           className="rounded-[var(--radius-lg,14px)] border border-destructive/20 bg-destructive/5 p-4"
         >
           <p
-            className="text-sm font-medium text-destructive"
+            className="text-sm font-medium text-destructive-text"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             Something went wrong
@@ -80,7 +80,7 @@ class SectionBoundary extends React.Component<
           </p>
           <button
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="mt-3 min-h-[48px] rounded-full bg-destructive/10 px-4 text-xs font-medium text-destructive transition-colors hover:bg-destructive/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="mt-3 min-h-[48px] rounded-full bg-destructive-container px-4 text-xs font-medium text-destructive-text transition-colors hover:bg-destructive/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Retry ({this.state.errorCount})
           </button>

@@ -47,7 +47,7 @@ function SubscriptionCard({
       data-highlighted={highlighted || undefined}
       className={cn(
         "flex flex-col gap-6 rounded-[var(--radius-lg,14px)] bg-card p-6 text-card-foreground shadow-soft transition-shadow",
-        highlighted && "shadow-lg ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]",
+        highlighted && "shadow-lg ring-2 ring-primary",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function SubscriptionCard({
       <ul className="flex flex-1 flex-col gap-2.5">
         {features.map((feature) => (
           <li key={feature} className="flex items-start gap-2 text-sm text-foreground">
-            <Check className="mt-0.5 size-4 shrink-0 text-[var(--status-success,var(--color-malachite,#64FFDA))]" />
+            <Check className="mt-0.5 size-4 shrink-0 text-status-success-text" />
             <span>{feature}</span>
           </li>
         ))}
@@ -74,7 +74,7 @@ function SubscriptionCard({
           className={cn(
             "inline-flex h-control-lg pointer-coarse:h-touch-min items-center justify-center rounded-full px-6 text-sm font-medium transition-colors",
             highlighted
-              ? "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))] text-white hover:bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/90"
+              ? "bg-primary text-primary-foreground hover:bg-primary/90"
               : "border border-border bg-input/30 text-foreground hover:bg-input/50"
           )}
         >

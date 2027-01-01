@@ -19,15 +19,15 @@ interface LogViewerProps extends React.ComponentProps<"div"> {
 
 const LEVEL_STYLES: Record<LogLevel, string> = {
   info: "text-foreground",
-  warn: "text-mineral-gold",
-  error: "text-destructive",
+  warn: "text-status-warning-text",
+  error: "text-destructive-text",
   debug: "text-muted-foreground",
 }
 
 const LEVEL_BADGE_STYLES: Record<LogLevel, string> = {
   info: "bg-foreground/10 text-foreground",
-  warn: "bg-mineral-gold/10 text-mineral-gold",
-  error: "bg-destructive/10 text-destructive",
+  warn: "bg-status-warning-container text-status-warning-on-container",
+  error: "bg-destructive-container text-destructive-text",
   debug: "bg-muted text-muted-foreground",
 }
 

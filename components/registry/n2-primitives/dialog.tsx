@@ -15,7 +15,7 @@ import { XIcon } from "@/lib/icons"
    Token compliance:
    ✅ Radius: rounded-[var(--radius-xl,17px)] — large surfaces use xl
    ✅ Colors: uses semantic tokens (background, foreground)
-   ✅ Overlay: consistent bg-black/80 with backdrop blur
+   ✅ Overlay: the shared scrim with backdrop blur
    ✅ Close button: uses Button primitive (45px min touch target)
    ✅ data-slot: present on all sub-components
    ═══════════════════════════════════════════════════════════════ */
@@ -50,7 +50,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/80 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-50 bg-scrim duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}

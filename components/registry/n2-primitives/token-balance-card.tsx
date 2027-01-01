@@ -19,10 +19,10 @@ interface TokenBalanceCardProps extends React.ComponentProps<"div"> {
 }
 
 const tokenColors: Record<string, string> = {
-  MIT: "var(--color-tanzanite, #B388FF)",
-  MXT: "var(--color-malachite, #64FFDA)",
-  NST: "var(--color-cobalt, #00B0FF)",
-  NHC: "var(--color-gold, #FFD740)",
+  MIT: "var(--color-tanzanite)",
+  MXT: "var(--color-malachite)",
+  NST: "var(--color-cobalt)",
+  NHC: "var(--color-gold)",
 }
 
 function TokenBalanceCard({
@@ -85,8 +85,8 @@ function TokenBalanceCard({
                     <span
                       className={
                         token.change24h >= 0
-                          ? "text-[var(--color-malachite-text,#64FFDA)]"
-                          : "text-destructive"
+                          ? "text-status-success-text"
+                          : "text-destructive-text"
                       }
                     >
                       {token.change24h >= 0 ? "+" : ""}

@@ -21,8 +21,8 @@ interface ContentCalendarProps extends React.ComponentProps<"div"> {
 
 const statusStyles = {
   draft: "border-muted-foreground/30 bg-muted/30",
-  scheduled: "border-[var(--color-cobalt,#00B0FF)]/30 bg-[var(--color-cobalt,#00B0FF)]/5",
-  published: "border-[var(--color-malachite,#64FFDA)]/30 bg-[var(--color-malachite,#64FFDA)]/5",
+  scheduled: "border-status-info/30 bg-status-info/5",
+  published: "border-status-success/30 bg-status-success/5",
 }
 
 function ContentCalendar({
@@ -89,7 +89,7 @@ function ContentCalendar({
               <div
                 className={cn(
                   "mb-1 text-center text-sm font-medium",
-                  isToday ? "text-[var(--color-malachite-text,#64FFDA)]" : "text-muted-foreground"
+                  isToday ? "text-primary" : "text-muted-foreground"
                 )}
               >
                 {showWeekday && day.toLocaleDateString(undefined, { weekday: "short" })}

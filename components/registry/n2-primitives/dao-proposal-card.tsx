@@ -22,10 +22,10 @@ interface DaoProposalCardProps extends React.ComponentProps<"div"> {
 }
 
 const statusStyles: Record<ProposalStatus, string> = {
-  active: "bg-[var(--color-malachite,#64FFDA)]/10 text-[var(--color-malachite-text,#64FFDA)]",
-  passed: "bg-[var(--color-cobalt,#00B0FF)]/10 text-[var(--color-cobalt-text,#00B0FF)]",
-  rejected: "bg-destructive/10 text-destructive",
-  pending: "bg-[var(--color-gold,#FFD740)]/10 text-[var(--color-gold-text,#FFD740)]",
+  active: "bg-status-success-container text-status-success-on-container",
+  passed: "bg-status-info-container text-status-info-on-container",
+  rejected: "bg-destructive-container text-destructive-text",
+  pending: "bg-status-warning-container text-status-warning-on-container",
   executed: "bg-muted text-muted-foreground",
 }
 
@@ -91,16 +91,16 @@ function DaoProposalCard({
       <div className="mt-4">
         <div className="flex h-2 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full bg-[var(--color-malachite,#64FFDA)]"
+            className="h-full bg-status-success"
             style={{ width: `${forPct}%` }}
           />
           <div className="h-full bg-destructive" style={{ width: `${againstPct}%` }} />
         </div>
         <div className="mt-1.5 flex justify-between text-sm">
-          <span className="text-[var(--color-malachite-text,#64FFDA)]">
+          <span className="text-status-success-text">
             For {votesFor.toLocaleString()} ({forPct.toFixed(0)}%)
           </span>
-          <span className="text-destructive">
+          <span className="text-destructive-text">
             Against {votesAgainst.toLocaleString()} ({againstPct.toFixed(0)}%)
           </span>
         </div>
@@ -116,13 +116,13 @@ function DaoProposalCard({
         <div className="mt-3 flex gap-2">
           <button
             onClick={() => onVote("for")}
-            className="h-9 flex-1 rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xs font-medium text-[var(--color-malachite-text,#64FFDA)]"
+            className="h-9 flex-1 rounded-full bg-status-success-container text-xs font-medium text-status-success-on-container"
           >
             For
           </button>
           <button
             onClick={() => onVote("against")}
-            className="h-9 flex-1 rounded-full bg-destructive/10 text-xs font-medium text-destructive"
+            className="h-9 flex-1 rounded-full bg-destructive-container text-xs font-medium text-destructive-text"
           >
             Against
           </button>

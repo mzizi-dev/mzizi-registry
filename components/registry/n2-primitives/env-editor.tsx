@@ -97,7 +97,7 @@ function EnvEditor({
           <button
             type="button"
             onClick={() => removeVariable(index)}
-            className="shrink-0 rounded-[var(--radius-md,12px)] p-1.5 text-muted-foreground transition-colors hover:text-destructive"
+            className="shrink-0 rounded-[var(--radius-md,12px)] p-1.5 text-muted-foreground transition-colors hover:text-destructive-text"
             aria-label={`Remove ${variable.key || "variable"}`}
           >
             <Trash2 className="size-4" />

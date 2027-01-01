@@ -19,13 +19,13 @@ interface ItineraryTimelineProps extends React.ComponentProps<"div"> {
 }
 
 const modeColors: Record<LegMode, string> = {
-  bus: "var(--color-cobalt,#00B0FF)",
-  kombi: "var(--color-gold,#FFD740)",
-  train: "var(--color-malachite,#64FFDA)",
+  bus: "var(--color-cobalt)",
+  kombi: "var(--color-gold)",
+  train: "var(--color-malachite)",
   taxi: "var(--color-terracotta)",
-  walk: "var(--muted-foreground,#B2AFA8)",
-  drive: "var(--muted-foreground,#B2AFA8)",
-  flight: "var(--color-tanzanite,#B388FF)",
+  walk: "var(--muted-foreground)",
+  drive: "var(--muted-foreground)",
+  flight: "var(--color-tanzanite)",
 }
 
 function ItineraryTimeline({ legs, totalDuration, className, ...props }: ItineraryTimelineProps) {
