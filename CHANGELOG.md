@@ -10,6 +10,20 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.87.0] - 2027-01-01
+
+Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
+
+### Security — `ws` and `js-yaml` move past five known flaws (2027-01-01, #966)
+
+Refs #967. The overrides hold `ws` at 8.23.4 or later and `js-yaml` at 4.3.3 or later. Both come in through development tools (`wrangler` and `markdownlint-cli2`), so nothing that is deployed changes.
+
+### Fixed — an amount can be typed with cents (2027-01-01, #966)
+
+Closes #956. `currency-input`, `send-money-flow` and `split-bill` dropped the decimal point as it was typed, so 12.50 became 1250. The field now keeps what was typed while it still stands for the amount, through `readAmount` and `amountText`, new in `money`. In `send-money-flow` an amount can also be cleared.
+
+These parts are copied into an app when it installs them, so an app that has one should install it again. Each of them now installs `lib/money.ts` too. A comma as the decimal sign (`12,50`) is still dropped, as before.
+
 ## [4.86.0] - 2026-12-30
 
 Releases the changes merged since 4.85.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.29.0, the shared task row description and attention markers, and the accumulated resilience, navigation, map and security improvements below.

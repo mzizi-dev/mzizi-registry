@@ -16,6 +16,37 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
+    version: "4.87.0",
+    title: "v4.87.0 — An amount can be typed with cents",
+    description:
+      "Releases changes merged since v4.86.0 as the next minor (nyuchi/.github#80). In currency-input, send-money-flow and split-bill, the field dropped the decimal point as it was typed, so 12.50 became 1250. It now keeps what was typed while it still stands for the amount, and the amount in send-money-flow can be cleared. The three now install lib/money too. Apps that copied one of them should install it again. See CHANGELOG.md for the full list.",
+    line: "public",
+    line_rank: 1,
+    major: 4,
+    minor: 87,
+    patch: 0,
+    release_kind: "minor",
+    breaking: false,
+    released_at: "2027-01-01T00:00:00.000+00:00",
+    created_at: "2027-01-01T00:00:00.000+00:00",
+    nodes_affected: null,
+    components_added: null,
+    components_modified: null,
+    components_deprecated: null,
+    components_removed: null,
+    components_touched: null,
+    tools_added: null,
+    tools_modified: null,
+    tools_deprecated: null,
+    tools_removed: null,
+    linked_issues: null,
+    total_stable: null,
+    total_deprecated: null,
+    total_alpha: null,
+    changed_by: "claude",
+    entry_order: 0,
+  },
+  {
     version: "4.86.0",
     title:
       "v4.86.0 — Task descriptions, attention markers and shared Rust chat messages",
