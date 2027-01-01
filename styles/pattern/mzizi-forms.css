@@ -14,14 +14,13 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --border --border-control --card --destructive
- *   --destructive-text --elevation-soft --foreground --fs-body --fs-body-lg
- *   --fs-h5 --fs-small --input --mineral-cobalt --mineral-copper --mineral-gold
- *   --mineral-malachite --mineral-sodalite --mineral-tanzanite
- *   --mineral-terracotta --muted-foreground --primary --primary-foreground
- *   --r-full --r-lg --r-sm --r-xs --ring --secondary --size-field --size-field-sm
- *   --space-card --space-control-gap --space-field-x --space-label-gap
- *   --status-warning --target-floor
+ *   --background --border --border-control --card --destructive --destructive-text
+ *   --elevation-soft --foreground --fs-body --fs-body-lg --fs-h5 --fs-small --input
+ *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
+ *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta --muted-foreground
+ *   --primary --primary-foreground --r-full --r-lg --r-sm --r-xs --ring --secondary
+ *   --size-field --size-field-sm --space-card --space-control-gap --space-field-x
+ *   --space-label-gap --status-warning --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── A field ──────────────────────────────────────────────────────────────── */

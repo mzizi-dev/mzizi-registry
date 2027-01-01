@@ -302,6 +302,22 @@ describe.each([
     "n3-brand/mzizi-registration-card.astro",
     ["registration-tier"],
   ],
+  [
+    "mzizi-actions.css",
+    "n2-primitives/toggle.rs n2-primitives/toggle-group.rs n2-primitives/filter-bar.rs",
+    // A toggle's height is a token, and the tokens are held to the floor below.
+    [],
+  ],
+  [
+    "mzizi-forms.css",
+    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    ["calendar-day"],
+  ],
+  [
+    "mzizi-feedback.css",
+    "n2-primitives/badge.rs n2-primitives/progress.rs n2-primitives/spinner.rs n2-primitives/empty.rs n3-brand/mzizi-empty-state.rs n3-brand/mzizi-alert-banner.rs n3-brand/mzizi-notification-item.rs n2-primitives/sonner.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    [],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -326,8 +342,8 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
+        // Set by the mineral strip where a page has one, and by a cover's own tone, not by the app.
+        .filter((v) => !TOKENS.has(v) && !["--strip-room", "--cover"].includes(v)),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -610,6 +626,9 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-map",
     "mzizi-events",
     "mzizi-status",
+    "mzizi-actions",
+    "mzizi-forms",
+    "mzizi-feedback",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
@@ -617,8 +636,8 @@ describe("the tokens a page's stylesheet needs", () => {
       const used = [
         ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1])),
       ]
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => v !== "--strip-room")
+        // Set by the mineral strip where a page has one, and by a cover's own tone, not by the app.
+        .filter((v) => !["--strip-room", "--cover"].includes(v))
         .sort();
       const list = css.slice(
         css.indexOf("Tokens an app must define"),

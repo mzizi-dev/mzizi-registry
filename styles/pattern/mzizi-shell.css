@@ -12,7 +12,8 @@
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
- *   --background --border --card --elevation-2xl --elevation-lg --foreground
+ *   --background --border --card --elevation-2xl --elevation-lg --elevation-soft
+ *   --foreground
  *   --muted --muted-foreground --popover --popover-foreground --primary
  *   --primary-foreground --ring --secondary --space-page-x
  *   --space-pill-x-dense
@@ -493,9 +494,10 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid var(--muted-foreground);
   border-radius: 17px;
   background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   color: var(--foreground);
   line-height: 1.5;
 }
@@ -521,8 +523,8 @@
   padding: 0.4375rem 1.0625rem;
   border: 0;
   border-radius: 9999px;
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
   font: inherit;
   font-weight: 500;
   text-decoration-line: none;

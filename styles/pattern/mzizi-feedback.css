@@ -15,11 +15,12 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --border --border-control --card --destructive-container --destructive-text
- *   --elevation-soft --foreground --fs-body --fs-body-lg --fs-small --muted
- *   --muted-foreground --primary --primary-foreground --r-full --r-lg --r-sm
- *   --ring --secondary --secondary-foreground --space-card --space-label-gap
- *   --status-danger-container --status-danger-on-container
- *   --status-info-container --status-info-on-container --status-neutral-container
+ *   --elevation-lg --elevation-soft --foreground --fs-body --fs-body-lg --fs-small
+ *   --muted --muted-foreground --popover --popover-foreground --primary
+ *   --primary-foreground --r-full --r-lg --r-sm --ring --secondary
+ *   --secondary-foreground --space-card --space-label-gap --space-page-x
+ *   --status-danger-container --status-danger-on-container --status-info-container
+ *   --status-info-on-container --status-neutral-container
  *   --status-neutral-on-container --status-premium-container
  *   --status-premium-on-container --status-success-container
  *   --status-success-on-container --status-warning-container
@@ -142,7 +143,7 @@
   height: 3.5rem;
   margin-block-end: 0.4375rem;
   border-radius: var(--r-full);
-  background-color: var(--muted);
+  background-color: var(--secondary);
   color: var(--muted-foreground);
   & > svg { width: 1.5rem; height: 1.5rem; }
   [data-look="card"] > &, [data-size="compact"] > & { width: 2.8125rem; height: 2.8125rem; }
@@ -290,7 +291,7 @@
   height: 0.875rem;
   margin-block: 0.3125rem;
   border-radius: var(--r-sm);
-  background-color: var(--muted);
+  background-color: var(--secondary);
   & + & { width: 40%; }
 }
 
