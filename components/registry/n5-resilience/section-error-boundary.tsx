@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/app-empty-state"
 import { Icon } from "@/components/ui/site-icon"
 import {
   PAGE_ERROR,
+  SectionGuard,
   isControlFlow,
   reportSectionError,
   retrySection,
@@ -107,19 +108,14 @@ const address = () => {
 /** How often the address is read where the browser doesn't say that it changed. */
 const LOOK_EVERY = 250
 
-/** More than this many failures cleared in a row, each within a second, is a page drawing in circles. */
-const MOST_CLEARS = 5
-
 export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryProps, State> {
   state: State = { ...CLEAR, tries: 0 }
 
   private root = React.createRef<HTMLDivElement>()
   private stopWatching?: () => void
   private failedAt?: string
-  /** What the part shows is on its way: the page changed, or the reader asked for it again. */
-  private expecting = false
-  private clears = 0
-  private clearedAt = 0
+  /** The shared rules for when the part may be drawn again. */
+  private guard = new SectionGuard()
 
   static getDerivedStateFromError(error: unknown): Partial<State> {
     // Thrown for the framework to act on: let it through.
@@ -148,25 +144,25 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
   componentDidUpdate(before: SectionErrorBoundaryProps) {
     if (!this.state.failed) {
       this.stopWatching?.()
-      this.expecting = false
+      this.guard.worked()
       return
     }
     const { resetKey, children } = this.props
     // A router can change the address first and the page after it.
-    const arrived = this.expecting && before.children !== children
-    if (!Object.is(before.resetKey, resetKey) || arrived) this.clear()
+    const now = Date.now()
+    if (
+      Object.is(before.resetKey, resetKey)
+        ? before.children !== children && this.guard.arrived(now)
+        : this.guard.changed(now)
+    )
+      this.clear()
   }
 
   componentWillUnmount() {
     this.stopWatching?.()
   }
 
-  private clear = () => {
-    const now = Date.now()
-    this.clears = now - this.clearedAt < 1000 ? this.clears + 1 : 1
-    this.clearedAt = now
-    if (this.clears <= MOST_CLEARS) this.setState({ ...CLEAR, tries: 0 })
-  }
+  private clear = () => this.setState({ ...CLEAR, tries: this.guard.tries })
 
   /** A shell outlives its pages, so a page that failed must not stay failed on the next one. */
   private watchAddress() {
@@ -174,7 +170,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     const check = () => {
       if (address() === this.failedAt) return
       this.failedAt = address()
-      this.expecting = true
+      if (!this.guard.moved(Date.now())) return
       // After the router has asked for the new page, and in the same pass as it.
       setTimeout(() => {
         if (this.stopWatching) React.startTransition(this.clear)
@@ -200,9 +196,9 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     const parent = box?.parentNode
     const before = box?.previousSibling
     this.props.onRetry?.()
-    if (retrySection(this.props.section) || this.props.onRetry) this.expecting = true
+    this.guard.retry(retrySection(this.props.section) || !!this.props.onRetry)
     this.setState(
-      ({ tries }) => ({ ...CLEAR, tries: tries + 1 }),
+      { ...CLEAR, tries: this.guard.tries },
       () => {
         if (!held) return
         const next = this.state.failed

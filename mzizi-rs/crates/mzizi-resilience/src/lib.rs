@@ -20,6 +20,7 @@
 //! | [`chain`] | The first fallback stage that works, and whether the answer is degraded. |
 //! | [`last_good`] | Whether an earlier good answer may still be served, and for how long. |
 //! | [`deadline`] | How much time is left of a budget, and what part one call may use. |
+//! | [`section_error`] | What a failed part of a page says, and when it may be drawn again. |
 //!
 //! The behaviour is held by the shared vectors in `__tests__/fixtures/resilience/`,
 //! which the TypeScript and Python builds run too (mzizi-registry#472).
@@ -30,13 +31,18 @@
 //! only how many it holds.
 
 pub mod breaker;
+#[path = "generated/breaker-set.rs"]
 pub mod breaker_set;
 pub mod bulkhead;
 pub mod chain;
+#[path = "generated/deadline.rs"]
 pub mod deadline;
 mod error;
+#[path = "generated/last-good.rs"]
 pub mod last_good;
 pub mod rate_limit;
 pub mod retry;
+#[path = "generated/section-error.rs"]
+pub mod section_error;
 
 pub use error::ConfigError;

@@ -94,7 +94,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Chronological action list with timeline pattern for dashboards and profiles.",
-      "docs": "Use it for: User profile activity timeline, Project activity feed in dashboards, Admin audit timeline, Version history and changelog display, Team collaboration activity in workspace apps.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add activity-feed",
+      "docs": "Use it for: User profile activity timeline, Project activity feed in dashboards, Admin audit timeline, Version history and changelog display, Team collaboration activity in workspace apps.\nVariants: default, sm, lg.\nIncludes: Loading, empty, failed and not found versions, A record with something missing leaves the page around it.\nAccessibility: The failure is announced and its title is a heading, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add activity-feed",
       "files": [
         {
           "path": "components/registry/n2-primitives/activity-feed.tsx",
@@ -103,9 +103,15 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": [
+          "The failure is announced and its title is a heading",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "Loading, empty, failed and not found versions",
+          "A record with something missing leaves the page around it"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -118,7 +124,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "activity-feed",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Activity Feed",
       "type": "registry:ui"
     },
@@ -3051,6 +3060,38 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "resilience"],
+      "dependencies": [],
+      "description": "One circuit breaker per dependency, in one bounded place that outlives a request. Rust: the module breaker_set of the crate mzizi-resilience, held to contracts/lib/breaker-set.contract.json.",
+      "docs": "Use it for: Calling several services that can each fail, Keeping a breaker's state between requests on a server.\nIncludes: A limit on how many breakers are kept, No clock and no timer: the host passes the time in.\nInstall: npx @nyuchi/mzizi-cli add breaker-set",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/breaker-set.rs",
+          "target": "src/resilience/breaker_set.rs",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "collection": "lib",
+        "features": [
+          "A limit on how many breakers are kept",
+          "No clock and no timer: the host passes the time in"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["rs"],
+        "useCases": [
+          "Calling several services that can each fail",
+          "Keeping a breaker's state between requests on a server"
+        ]
+      },
+      "name": "breaker-set",
+      "registryDependencies": [],
+      "title": "Breaker Set",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "resilience"],
       "dependencies": [],
       "description": "Concurrency isolation pattern inspired by Resilience4j Bulkhead. Limits how many concurrent calls can hit a single dependency so one slow service cannot consume all available connections and starve other operations. Named after ship bulkheads that prevent a single hull breach from sinking the whole vessel. Supports both semaphore-style (max concurrent) and queue-style (max waiting) isolation. Integrates with observability for tracking concurrent call counts and rejection rates. This item is TypeScript; the Rust build is the module bulkhead of the mzizi-resilience crate on crates.io, held to contracts/lib/bulkhead.contract.json, and the two do not behave the same in every case yet.",
@@ -3747,7 +3788,9 @@
         "variants": ["default"]
       },
       "name": "chart",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Chart",
       "type": "registry:ui"
     },
@@ -7505,6 +7548,38 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "resilience"],
+      "dependencies": [],
+      "description": "How much of a time budget is left, so that the rest is passed on and each layer doesn't start a timeout of its own. Rust: the module deadline of the crate mzizi-resilience, held to contracts/lib/deadline.contract.json.",
+      "docs": "Use it for: One time limit for a request that calls several services, Giving one call a part of the time that is left.\nIncludes: A child never outlives its parent, A clock that steps back keeps the full budget.\nInstall: npx @nyuchi/mzizi-cli add deadline",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/deadline.rs",
+          "target": "src/resilience/deadline.rs",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "collection": "lib",
+        "features": [
+          "A child never outlives its parent",
+          "A clock that steps back keeps the full budget"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["rs"],
+        "useCases": [
+          "One time limit for a request that calls several services",
+          "Giving one call a part of the time that is left"
+        ]
+      },
+      "name": "deadline",
+      "registryDependencies": [],
+      "title": "Deadline",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Visual dependency/relationship display between items — task depends on task, event requires event, etc. Shows directed edges between nodes. Used in project planning (Planner), workflow visualization (Console), and content relationship mapping.",
@@ -10268,6 +10343,39 @@
       ],
       "title": "Language Switcher",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "resilience"],
+      "dependencies": [],
+      "description": "A bounded store of good answers to serve while a service is failing. What isn't there is never stored, so made-up requests can't push a real answer out. Rust: the module last_good of the crate mzizi-resilience, held to contracts/lib/last-good.contract.json.",
+      "docs": "Use it for: Showing the last page that worked while a service is down, Keeping answers fresh for a while and usable for longer.\nIncludes: A fresh time and a keep time, A limit on how many answers are kept, Its debug output never shows an answer.\nInstall: npx @nyuchi/mzizi-cli add last-good",
+      "files": [
+        {
+          "path": "components/registry/n5-resilience/last-good.rs",
+          "target": "src/resilience/last_good.rs",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "collection": "lib",
+        "features": [
+          "A fresh time and a keep time",
+          "A limit on how many answers are kept",
+          "Its debug output never shows an answer"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["rs"],
+        "useCases": [
+          "Showing the last page that worked while a service is down",
+          "Keeping answers fresh for a while and usable for longer"
+        ]
+      },
+      "name": "last-good",
+      "registryDependencies": [],
+      "title": "Last Good",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

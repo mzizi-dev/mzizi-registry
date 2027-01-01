@@ -23,7 +23,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, site_icon,
+    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, section_error_boundary,
+    site_icon,
 };
 use mzizi_roots::node::Node;
 use serde_json::Value;
@@ -86,6 +87,7 @@ const RENDERED: &[&str] = &[
     "mzizi-chat-message",
     "markdown-renderer",
     "safe-area-frame",
+    "section-error-boundary",
     "site-icon",
 ];
 
@@ -199,6 +201,36 @@ fn render_state(registry: &str) -> String {
                 box_px: num("box").unwrap_or(56),
                 class: class(),
             })
+        }
+        "section-error-boundary" => {
+            use section_error_boundary::{RenderProps, Size, State, hold};
+            let mut props = RenderProps::new(prop("section").unwrap());
+            if prop("size").as_deref() == Some("inline") {
+                props.size = Size::Inline;
+            }
+            props.plain = prop("look").as_deref() == Some("plain");
+            if let Some(level) = STATE.with(|s| s.borrow()["props"]["level"].as_u64()) {
+                props.level = u8::try_from(level).unwrap();
+            }
+            props.title = prop("title");
+            props.message = prop("message");
+            if let Some(label) = prop("retryLabel") {
+                props.retry_label = label;
+            }
+            if let Some(href) = prop("retryHref") {
+                props.retry_href = href;
+            }
+            let part = match prop("state").as_deref() {
+                Some("failed") => Err(State::Failed),
+                Some("missing") => Err(State::Missing),
+                None => Ok(Node::element(
+                    "p",
+                    &[("id", "part")],
+                    vec![Node::text("Three events this week")],
+                )),
+                Some(other) => panic!("unknown state `{other}`"),
+            };
+            mzizi_roots::node::render_to_string(&[hold(&props, part, |state| *state)])
         }
         "site-icon" => site_icon::render(&site_icon::RenderProps {
             name: prop("name").expect("site-icon: name"),
@@ -373,6 +405,16 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
     }
 }
 
+/// Whether the contract itself says that the component draws nothing of its own in a state: a check
+/// that its own `data-slot` is absent there. Every other state has to carry that slot.
+fn draws_nothing_of_its_own(contract: &Value, state: &str) -> bool {
+    let name = contract["name"].as_str().unwrap();
+    let slot = format!("[data-slot=\"{}\"]", name.rsplit('/').next().unwrap());
+    contract["checks"].as_array().unwrap().iter().any(|check| {
+        check["state"] == state && check["absent"] == true && check["select"] == slot.as_str()
+    })
+}
+
 #[test]
 fn every_roots_build_keeps_its_contract_in_every_state() {
     for (name, c) in roots_contracts() {
@@ -381,6 +423,8 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             .unwrap()
             .to_owned();
         let mut states = Vec::new();
+        // The part draws something, such as the page's own words, but not itself.
+        let mut bare = Vec::new();
         // A state that draws nothing has no root to hold a clause to. It is held to its own
         // checks, which must all say that something is absent.
         let mut nothing = Vec::new();
@@ -389,11 +433,13 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             let html = render_state(&registry);
             if html.is_empty() {
                 nothing.push(state.clone());
+            } else if draws_nothing_of_its_own(&c, state) {
+                bare.push((leak(state), Rendered::from_html(&html)));
             } else {
                 states.push((leak(state), Rendered::from_html(&html)));
             }
         }
-        let case = Case {
+        let mut case = Case {
             name: leak(&name),
             contract: leak(&unstyled(c["contract"].as_str().unwrap())),
             states,
@@ -402,6 +448,7 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             allowed_styles: &[],
         };
         case.check();
+        case.states.extend(bare);
         let checks = c["checks"].as_array().unwrap();
         for state in &nothing {
             let own: Vec<_> = checks.iter().filter(|k| k["state"] == **state).collect();

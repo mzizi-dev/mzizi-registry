@@ -78,7 +78,6 @@
   ],
   "fixtures": [],
   "gaps": [
-    "No TypeScript or Python build yet (mzizi-registry#472, phases 1 and 2): until they exist this contract is held by the Rust crate only.",
-    "No registry entry yet: the TypeScript original of the same name is not held to this contract."
+    "No TypeScript or Python build yet (mzizi-registry#472, phases 1 and 2): until they exist this contract is held by the Rust crate only."
   ]
 }

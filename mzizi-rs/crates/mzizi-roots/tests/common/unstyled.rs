@@ -39,6 +39,7 @@ pub const UNSTYLED: &[&str] = &[
     "payment-status",
     "popover",
     "safe-area-frame",
+    "section-error-boundary",
     "separator",
     "sheet",
     "site-icon",
