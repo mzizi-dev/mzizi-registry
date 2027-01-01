@@ -25,7 +25,7 @@ import {
   issuesApiUrl,
   resetFundiReporter,
   type FundiReport,
-} from "@/components/registry/n9-fundi/mzizi-fundi-reporter"
+} from "@/components/registry/n8-assurance/mzizi-fundi-reporter"
 
 const report: FundiReport = {
   component: "button",
@@ -178,7 +178,7 @@ describe("mzizi-fundi-reporter failures and cooldown", () => {
 /** The source with comments removed (string-aware: `//` in a URL stays). */
 function code(): string {
   const src = readFileSync(
-    path.resolve(__dirname, "../../components/registry/n9-fundi/mzizi-fundi-reporter.ts"),
+    path.resolve(__dirname, "../../components/registry/n8-assurance/mzizi-fundi-reporter.ts"),
     "utf8",
   )
   let out = ""

@@ -49,18 +49,24 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 - Status: `success` (malachite), `warning` (amber), `destructive` (error), `info` (cobalt), `neutral`, `offline`, `syncing`. Destructive actions use a 10% `destructive` tint with `destructive` text, never a solid red block. Always pair a status colour with a word or icon.
 - **Every part takes its colours from these roles, so one setting recolours an app.** The main action, the chosen item and the unread mark use `primary`. Something that means a state uses its status: a pill is `status-success-container` with `status-success-on-container`, a word alone is `status-success-text`, a dot is `status-success`. A chart uses `chart-1` to `chart-7`. Name a palette colour only when the colour itself is the message, such as a transport line or a card's `tone`. Text on a tint of `primary` is `foreground`. Example: an approve button is `bg-primary text-primary-foreground` in every app, and Mukoko Events makes it malachite by setting `primary` once.
 
-### Ecosystem minerals
+### Ecosystem colours
 
-Every product in the ecosystem owns one mineral, which becomes its `primary`. The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`. As of this writing:
+The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`, with `appFamilies` beside it (owner decisions, 2027-01-01).
 
-- `copper`: Bundu.
-- `gold`: Nyuchi and every Nyuchi brand (Nyuchi Learning, Bushtrade, places, transport, wallet).
-- `tanzanite`: Mukoko, bytes, pulse.
-- `sodalite`: Shamwari.
-- `malachite`: Mukoko Events, Kweli, campfire, novels, health.
-- `cobalt`: lingo, planner, news, weather.
-- `terracotta`: circles.
-- `hematite`: Mzizi.
+- **Brands** wear one colour: Bundu `copper`, Nyuchi `gold`, Mukoko `tanzanite`, Shamwari `sodalite`, Mzizi `hematite`, Bundu Family `baobab`.
+- **Most apps wear the brand above them.** Every Nyuchi app is gold and most Bundu apps are copper. A supportive Mukoko app (Kweli, and Pulse and Places until the owner says otherwise) is tanzanite. A new app needs no colour: set `data-brand` to the brand above it.
+- **Mukoko's own apps come in app families.** Apps that do related work share one colour, and each wears a close shade of it:
+
+| App family               | Colour and its job      | Apps                                                                                    |
+| ------------------------ | ----------------------- | --------------------------------------------------------------------------------------- |
+| Communications           | `terracotta`, community | Circles `terracotta`, Campfire `ember`                                                  |
+| Business and places      | `gold`, value           | Bushtrade `gold`, Wallet `savanna`, Transport `gold` towards `savanna`, Jobs `kalahari` |
+| Productivity             | `protea`, time          | Planner `protea`, Calendar `protea` towards `ember`, Artifacts `protea` towards `dusk`  |
+| Media and learning       | `cobalt`, knowledge     | News `cobalt`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`            |
+| Gatherings and wellbeing | `malachite`, growth     | Mukoko Events `malachite`, Weather `river`, Health `fern`                               |
+
+- **Tell two apps apart by name and icon**, never by shade alone.
+- **Shared parts** (tasks, projects, chat) wear `shared`, a readable hematite, in every app and brand. Put `data-shared-part` on the part; its icons, counts and actions follow.
 
 `nhimbe` survives only as a deprecated alias of Mukoko Events. Never use it in new work.
 
@@ -71,8 +77,8 @@ There are three groups of seven, and each colour works in both themes.
 - **Seven Minerals** are functional roles. Each comes with `-container` and `-on-container` tokens for chips and callouts:
   `cobalt` (Knowledge — links, CTAs), `tanzanite` (Identity — brand, social), `malachite` (Growth — success), `gold` (Value — rewards), `terracotta` (Community), `sodalite` (Intelligence — AI and Shamwari surfaces), `copper` (Stewardship — the Bundu commons).
   The minerals fall into two families: **deep-earth** (cobalt, tanzanite, malachite, sodalite) and **hand** (gold, terracotta, copper).
-- **Seven Heritage** tones set the atmosphere, not UI state: `indigo`, `savanna`, `baobab`, `sunset`, `river`, `hematite`, `kalahari`. Use them for mini-app moods and cover washes.
-- **Experimental Seven** is a computed heptagon of hues offset by 17°: `ember`, `acacia`, `fern`, `lagoon`, `storm`, `dusk`, `protea`. Each has `-container`, `-on` and `-ui` tiers. Use `-ui` only for non-text marks. These colours are for newsroom and exploratory surfaces only.
+- **Seven Heritage** tones set the atmosphere, not UI state: `indigo`, `savanna`, `baobab`, `sunset`, `river`, `hematite`, `kalahari`. Use them for app shades, mini-app moods and cover washes.
+- **Experimental Seven** is a computed heptagon of hues offset by 17°: `ember`, `acacia`, `fern`, `lagoon`, `storm`, `dusk`, `protea`. Each has `-container`, `-on` and `-ui` tiers. Use `-ui` only for non-text marks. They are in full use (owner decision, 2027-01-01): as app shades, and in charts and newsroom pieces.
 - To set text in a mineral, put `<m>-on-container` on `<m>-container`. Every one of those pairs clears 9:1. Four raw pairs miss 4.5:1 on `card`: `copper` and `sunset` in light (4.44:1), `kalahari` in light (2.0:1) and `sodalite` in dark (3.7:1). Their token notes spell out the limits.
 - Charts use `chart-1`…`chart-5`: tanzanite, cobalt, malachite, gold, terracotta.
 

@@ -3,7 +3,7 @@
   "name": "ui/address-private-row",
   "title": "AddressPrivateRow",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "One of the owner's private addresses in a list: a lock, the name, the Kweli code in the mono face, who can open it (\"Private\" or \"Link only\") in words, and a manage link.",
   "implementations": {

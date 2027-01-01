@@ -3,7 +3,7 @@
   "name": "site/icon",
   "title": "Icon",
   "version": "1.1.0",
-  "node": 2,
+  "node": 1,
   "kind": "primitive",
   "summary": "One glyph from the design system's curated inline-SVG set: stroke-drawn at 1.75 weight on a 24px grid, in currentColor, sized to 1em. Decorative unless it has a title.",
   "implementations": {

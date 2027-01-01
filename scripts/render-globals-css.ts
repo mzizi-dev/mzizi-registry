@@ -1475,86 +1475,70 @@ function ecosystemMineral(brand: string): string {
 /**
  * Brand → palette family. Every row is sourced, none is guessed.
  *
- * Every row reads its mineral from its `ecosystem` record. `news` used to have
- * no record and named `lib/tokens/index.ts` instead; canon gained `news`,
- * `weather`, `kweli` and `learning` rows on 2026-10-04 (owner decisions:
- * kweli malachite, learning gold, news and weather cobalt). `shamwari` was
- * the one row where two on-disk sources disagreed: `/v1/brand` says
- * sodalite, `lib/tokens/index.ts` had it under a tanzanite category.
- * `/v1/brand` wins — it is the brand record, the category map is a product
- * taxonomy — and `shamwari-ai/docs` ships sodalite.
+ * Every `ecosystem` record gets a block, and reads its colour from that record
+ * (owner decision, 2027-01-01: an app family shares one colour, each app a close shade
+ * of it, and a supportive app wears the brand above it). `shamwari` is sodalite: the
+ * brand record wins over the product taxonomy in `lib/tokens/index.ts`.
  *
  * `mzizi` is hematite, a heritage tone, by owner decision (2026-09-30). Until
  * then this row said gold, borrowed from nyuchi because the table had no mzizi
  * record. `mzizi` is also this stylesheet's default brand (see `disputed()`).
  */
 export const BRANDS: ReadonlyArray<readonly [string, string, string]> = [
-  [
-    "mzizi",
-    ecosystemMineral("mzizi"),
-    "/v1/brand ecosystem[name=mzizi].mineral (owner decision, 2026-09-30)",
-  ],
-  [
-    "mukoko",
-    ecosystemMineral("mukoko"),
-    "/v1/brand ecosystem[name=mukoko].mineral",
-  ],
-  [
-    "nyuchi",
-    ecosystemMineral("nyuchi"),
-    "/v1/brand ecosystem[name=nyuchi].mineral",
-  ],
-  [
-    "bundu",
-    ecosystemMineral("bundu"),
-    "/v1/brand ecosystem[name=bundu].mineral",
-  ],
-  [
-    "shamwari",
-    ecosystemMineral("shamwari"),
-    "/v1/brand ecosystem[name=shamwari].mineral",
-  ],
-  [
-    "news",
-    ecosystemMineral("news"),
-    "/v1/brand ecosystem[name=news].mineral (owner decision, 2026-10-04)",
-  ],
-  [
-    "events",
-    ecosystemMineral("events"),
-    "/v1/brand ecosystem[name=events].mineral, Mukoko Events (owner decision, 2026-10-04; agrees with lib/tokens/index.ts mukoko.events)",
-  ],
-  [
-    "bushtrade",
-    ecosystemMineral("bushtrade"),
-    "/v1/brand ecosystem[name=bushtrade].mineral (agrees with lib/tokens/index.ts mukoko.commerce)",
-  ],
-  [
-    "weather",
-    ecosystemMineral("weather"),
-    "/v1/brand ecosystem[name=weather].mineral (owner decision, 2026-10-04)",
-  ],
-  [
-    "kweli",
-    ecosystemMineral("kweli"),
-    "/v1/brand ecosystem[name=kweli].mineral (owner decision, 2026-10-04)",
-  ],
-  [
-    "learning",
-    ecosystemMineral("learning"),
-    "/v1/brand ecosystem[name=learning].mineral (owner decision, 2026-10-04: every Nyuchi brand is gold)",
-  ],
-  [
-    "circles",
-    ecosystemMineral("circles"),
-    "/v1/brand ecosystem[name=circles].mineral, Mukoko Circles; accent from ecosystem[name=circles].accent (owner decision, 2026-10-06)",
-  ],
-  [
-    "bundu-family",
-    ecosystemMineral("bundu-family"),
-    "/v1/brand ecosystem[name=bundu-family].mineral, a heritage tone (owner decision, 2026-12-24)",
-  ],
-];
+  ...["mzizi", "mukoko", "nyuchi", "bundu", "shamwari"],
+  ...ecosystem
+    .map((row) => row.name)
+    .filter((name) => !["mzizi", "mukoko", "nyuchi", "bundu", "shamwari"].includes(name)),
+].map((name) => {
+  const row = ecosystem.find((b) => b.name === name);
+  const why =
+    row?.colourFrom === "parent"
+      ? `, the brand above it (${row.parent})`
+      : row?.appFamily
+        ? `, app family ${row.appFamily}`
+        : "";
+  return [name, ecosystemMineral(name), `/v1/brand ecosystem[name=${name}].mineral${why}`] as const;
+});
+
+/** An app shade, mixed from two families' readable values and held to the `-aa` bars. */
+export interface AppShade {
+  name: string;
+  from: string;
+  towards: string;
+  share: number;
+  light: string;
+  dark: string;
+}
+
+/**
+ * The shades `ecosystem` rows name with `shade`. Each is mixed in OKLab from the two
+ * families' `-aa` values, then walked, where the mix misses, to the bars that tier holds:
+ * 4.5:1 under white in light, APCA Silver on the dark page.
+ */
+export function appShades(
+  families: { name: string; lightHex: string; darkHex: string }[],
+  tier = a11yTier(families),
+): AppShade[] {
+  const aa = (name: string, mode: "light" | "dark") => {
+    const f = families.find((x) => x.name === name);
+    if (!f) throw new Error(`No palette family "${name}" for an app shade`);
+    return tier.get(name)?.[mode]?.hex ?? (mode === "light" ? f.lightHex : f.darkHex);
+  };
+  return ecosystem.flatMap((row) => {
+    if (!row.shade) return [];
+    const { towards, share } = row.shade;
+    return [
+      {
+        name: row.name,
+        from: row.mineral,
+        towards,
+        share,
+        light: walk(mixOklab(aa(row.mineral, "light"), aa(towards, "light"), share), "#000000", (c) => wcag(c, WHITE) >= AA),
+        dark: walk(mixOklab(aa(row.mineral, "dark"), aa(towards, "dark"), share), WHITE, (c) => Math.abs(apca(c, BASE_DARK)) >= SILVER),
+      },
+    ];
+  });
+}
 
 /** A brand's accent family (`--brand-accent`), when its canon row names one. */
 export function ecosystemAccent(brand: string): string | undefined {
@@ -1625,10 +1609,12 @@ function brandBlocks(
     const accentLine = accent
       ? `\n  --brand-accent: var(${aaVar(accent, heritage, experimental)});`
       : "";
-    return `/* ${brand} — ${mineral}${accent ? `, ${accent} accent` : ""}.
+    const shade = ecosystem.find((b) => b.name === brand)?.shade;
+    const primary = shade ? `--shade-${brand}` : aaVar(mineral, heritage, experimental);
+    return `/* ${brand} — ${mineral}${shade ? ` towards ${shade.towards}` : ""}${accent ? `, ${accent} accent` : ""}.
  * ${source}${aliasNote} */
 ${brandSelectors(brand)} {
-  --primary: var(${aaVar(mineral, heritage, experimental)});
+  --primary: var(${primary});
   --ring: var(--mineral-cobalt-aa);${accentLine}
 }`;
   }).join("\n\n");
@@ -1666,6 +1652,7 @@ export function renderGlobalsCss(
     })),
   ];
   const tier = a11yTier(families);
+  const shades = appShades(families, tier);
   const textTier = textOnBaseTier(families, tier);
   const text = textRamp();
 
@@ -1752,6 +1739,13 @@ export function renderGlobalsCss(
         `  --exp-${e.name}-text: ${lo(tx(e.name, mode).hex)}; /* ${tx(e.name, mode).note} */`,
       );
     }
+
+    out.push("");
+    out.push(box("APP SHADES — between two families, held to the same bars"));
+    for (const sh of shades)
+      out.push(
+        `  --shade-${sh.name}: ${lo(mode === "light" ? sh.light : sh.dark)}; /* ${sh.from} ${sh.share}% towards ${sh.towards} */`,
+      );
 
     out.push("");
     out.push(box("SURFACE LADDER — nine steps, deepest to highest"));
@@ -2689,6 +2683,13 @@ function brandSection(
  * ════════════════════════════════════════════════════════════════════════════ */
 
 ${brandBlocks(heritage, experimental)}
+
+/* Shared parts (owner decision, 2027-01-01): tasks, projects and chat wear one colour inside
+ * every app and brand. The app around them keeps its own. */
+[data-shared-part] {
+  --primary: var(--shared);
+  --primary-foreground: var(--shared-foreground);
+}
 
 /* ════════════════════════════════════════════════════════════════════════════
  * LOCAL OVERRIDES — the only block a consuming repo edits.

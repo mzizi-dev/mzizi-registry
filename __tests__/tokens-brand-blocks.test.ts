@@ -47,7 +47,8 @@ describe("mzizi-tokens-globals.css brand blocks", () => {
     for (const [brand] of BRANDS) {
       const row = ecosystem.find((b) => b.name === brand)
       if (!row) continue
-      expect(blockPrimary(brand), brand).toBe(aaVar(row.mineral))
+      // A row with a `shade` wears its own mix (tokens-app-families.test.ts holds the values).
+      expect(blockPrimary(brand), brand).toBe(row.shade ? `--shade-${brand}` : aaVar(row.mineral))
     }
   })
 
@@ -89,16 +90,16 @@ describe("mzizi-tokens-globals.css brand blocks", () => {
     expect(blockPrimary("bundu-family")).toBe("--heritage-baobab-aa")
   })
 
-  // Owner decisions, 2026-10-04 (mzizi-registry#404).
-  it("records the 2026-10-04 brand mineral decisions in canon", () => {
+  it("records the brand colour decisions in canon", () => {
     const mineralOf = (brand: string) => ecosystem.find((b) => b.name === brand)?.mineral
-    expect(mineralOf("kweli")).toBe("malachite")
+    // 2026-10-04 (mzizi-registry#404): every Nyuchi brand is gold, and news is cobalt.
     expect(mineralOf("learning")).toBe("gold")
     expect(mineralOf("news")).toBe("cobalt")
-    expect(mineralOf("weather")).toBe("cobalt")
-    expect(blockPrimary("kweli")).toBe("--mineral-malachite-aa")
     expect(blockPrimary("learning")).toBe("--mineral-gold-aa")
-    expect(blockPrimary("weather")).toBe("--mineral-cobalt-aa")
+    // 2027-01-01: kweli is a supportive app in Mukoko's tanzanite, and weather is river.
+    expect(mineralOf("kweli")).toBe("tanzanite")
+    expect(blockPrimary("kweli")).toBe("--mineral-tanzanite-aa")
+    expect(blockPrimary("weather")).toBe("--heritage-river-aa")
   })
 
   it("keeps every Nyuchi category gold, education included", () => {
@@ -112,15 +113,12 @@ describe("mzizi-tokens-globals.css brand blocks", () => {
       expect(accent.mineral, brand).toBe(row.mineral)
     }
   })
-  // Owner decision, 2026-10-06: Mukoko Circles is tanzanite (Mukoko's
-  // mineral) with a terracotta accent, which its block sets as --brand-accent.
-  it("gives Mukoko Circles tanzanite with a terracotta --brand-accent", () => {
+  // Owner decision, 2027-01-01: Mukoko Circles is terracotta, the colour communications shares.
+  it("gives Mukoko Circles terracotta and no second accent", () => {
     const row = ecosystem.find((b) => b.name === "circles")
-    expect(row?.mineral).toBe("tanzanite")
-    expect(row?.accent).toBe("terracotta")
-    expect(blockPrimary("circles")).toBe("--mineral-tanzanite-aa")
-    const block = CSS.match(/\[data-brand="circles"\][^{}]*\{([^}]*)\}/)?.[1] ?? ""
-    expect(block).toMatch(/--brand-accent:\s*var\(--mineral-terracotta-aa\)/)
+    expect(row?.mineral).toBe("terracotta")
+    expect(row?.accent).toBeUndefined()
+    expect(blockPrimary("circles")).toBe("--mineral-terracotta-aa")
   })
 
   it("sets --brand-accent only in the blocks of brands whose canon row names an accent", () => {

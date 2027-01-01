@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { MziziVerifiedBadge } from "@/components/registry/n3-brand/mzizi-verified-badge"
-import { TierStatus } from "@/components/registry/n6-pages/app-tier-status"
+import { TierStatus } from "@/components/registry/n3-brand/app-tier-status"
 import {
   ATTESTATION_SOURCES,
   attestationProvenance,

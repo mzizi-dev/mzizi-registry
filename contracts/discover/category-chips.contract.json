@@ -3,7 +3,7 @@
   "name": "discover/category-chips",
   "title": "CategoryChips",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The row of category links on a Discover page, as a named navigation landmark. Chips wrap; the page never scrolls sideways.",
   "implementations": {

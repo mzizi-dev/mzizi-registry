@@ -838,7 +838,9 @@ export type BrandId =
   | "jobs"
   | "wallet"
   | "kweli"
-  | "learning";
+  | "learning"
+  | "calendar"
+  | "artifacts";
 
 /**
  * One mini-app accent, resolved from the mineral it is assigned.
@@ -873,6 +875,44 @@ function brandAccent(mineral: string, primaryHover: string) {
   };
 }
 
+/** A heritage or experimental family as an app accent: `primitives.color` carries no container pair for one, so those two are passed in. */
+function paletteAccent(
+  family: string,
+  primaryHover: string,
+  container: string,
+  onContainer: string,
+) {
+  const primary = (primitives.color as Record<string, { value: string }>)[
+    family
+  ].value;
+  return {
+    primary,
+    mineral: family,
+    primaryHover,
+    primaryMuted: mutedFrom(primary),
+    container,
+    onContainer,
+  };
+}
+
+/** A shade between two families (`ecosystem[].shade`): `primary` is the mix, so it is written out. */
+function shadeAccent(
+  mineral: string,
+  primary: string,
+  primaryHover: string,
+  container: string,
+  onContainer: string,
+) {
+  return {
+    primary,
+    mineral,
+    primaryHover,
+    primaryMuted: mutedFrom(primary),
+    container,
+    onContainer,
+  };
+}
+
 export const brandOverrides: Record<
   BrandId,
   {
@@ -885,9 +925,9 @@ export const brandOverrides: Record<
   }
 > = {
   // ─── Mini-App accents (canonical from brand_ecosystem table) ──
-  // Mineral assignments: tanzanite=identity/social/premium, cobalt=info/news/productivity,
-  // malachite=events/health/nature/trust (kweli), gold=commerce/places/wallet and every
-  // Nyuchi brand (education included), terracotta=community, sodalite=AI (shamwari)
+  // App families share one colour and each app wears a close shade of it (owner decision,
+  // 2027-01-01). Supportive apps (kweli, places) wear Mukoko's tanzanite; every Nyuchi
+  // brand is gold.
   mukoko: brandAccent("tanzanite", "#CE9FFF"),
   // Mukoko Events (events.mukoko.com). Owner decision, 2026-10-04: the "nhimbe"
   // brand is retired; the mineral stays malachite. `nhimbe` is a deprecated
@@ -896,28 +936,28 @@ export const brandOverrides: Record<
   /** @deprecated Alias of `events` (Mukoko Events). */
   nhimbe: brandAccent("malachite", "#80FFE4"),
   bushtrade: brandAccent("gold", "#FFDF6B"),
-  lingo: brandAccent("cobalt", "#40C4FF"),
+  lingo: paletteAccent("storm", "#9EB4E8", "#DBE0EB", "#1A409B"),
   // Sodalite, canon's mineral for shamwari (`/v1/brand` ecosystem). Canon
   // authors no sodalite hover tint, so this one is cobalt's rule (25% toward
   // white: #00B0FF -> #40C4FF) applied to #3D5AFE, until canon authors one.
   shamwari: brandAccent("sodalite", "#6E83FE"),
-  campfire: brandAccent("malachite", "#80FFE4"),
-  bytes: brandAccent("tanzanite", "#CE9FFF"),
-  novels: brandAccent("malachite", "#80FFE4"),
+  campfire: paletteAccent("ember", "#E3A58C", "#EBDFDB", "#7A3115"),
+  bytes: shadeAccent("cobalt", "#ADD5FA", "#C2E0FB", "#E7EAF7", "#2F2D7F"),
+  novels: paletteAccent("indigo", "#9BA4D8", "#E7E7F6", "#311A76"),
   news: brandAccent("cobalt", "#40C4FF"),
-  places: brandAccent("gold", "#FFDF6B"),
-  circles: brandAccent("terracotta", "#E0B88A"),
-  planner: brandAccent("cobalt", "#40C4FF"),
-  transport: brandAccent("gold", "#FFDF6B"),
-  weather: brandAccent("cobalt", "#40C4FF"),
-  health: brandAccent("malachite", "#80FFE4"),
-  jobs: brandAccent("gold", "#FFDF6B"),
-  wallet: brandAccent("gold", "#FFDF6B"),
-  // Owner decisions, 2026-10-04 (mzizi-registry#404), from canon's ecosystem
-  // rows: kweli is malachite (it used to borrow Mukoko's tanzanite), and
-  // learning, a Nyuchi brand, is gold.
-  kweli: brandAccent("malachite", "#80FFE4"),
+  places: brandAccent("tanzanite", "#CE9FFF"),
+  circles: brandAccent("terracotta", "#E9C49E"),
+  planner: paletteAccent("protea", "#E79CC7", "#EBDBE4", "#841656"),
+  transport: shadeAccent("gold", "#F5D364", "#F8DE8B", "#EFEBE7", "#543E20"),
+  weather: paletteAccent("river", "#7ADCE9", "#E5EDED", "#003F42"),
+  health: paletteAccent("fern", "#61C760", "#DBEBDB", "#0F570F"),
+  jobs: paletteAccent("kalahari", "#EEE3C8", "#F9F7F2", "#3E3829"),
+  wallet: paletteAccent("savanna", "#ECD182", "#F2EEE6", "#46360A"),
+  // Kweli is a supportive app (owner decision, 2027-01-01); learning is a Nyuchi brand.
+  kweli: brandAccent("tanzanite", "#CE9FFF"),
   learning: brandAccent("gold", "#FFDF6B"),
+  calendar: shadeAccent("protea", "#F0C6D0", "#F4D4DC", "#F4E7EA", "#672238"),
+  artifacts: shadeAccent("protea", "#EAC6E5", "#EFD4EC", "#F3E7F1", "#631D5D"),
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -967,11 +1007,15 @@ export const brandIndustryCategories: Record<
       label: "Identity",
       products: ["Mukoko ID", "Digital Twin"],
     },
-    news: { mineral: "cobalt", label: "News", products: ["Mukoko News"] },
+    news: {
+      mineral: "cobalt",
+      label: "News",
+      products: ["Mukoko News", "Bytes", "Novels"],
+    },
     social: {
-      mineral: "tanzanite",
+      mineral: "terracotta",
       label: "Social",
-      products: ["Campfire", "Bytes", "Novels", "Circles"],
+      products: ["Campfire", "Circles"],
     },
     events: {
       mineral: "malachite",
@@ -981,20 +1025,20 @@ export const brandIndustryCategories: Record<
     commerce: {
       mineral: "gold",
       label: "Commerce",
-      products: ["BushTrade", "Wallet"],
+      products: ["BushTrade", "Wallet", "Transport", "Jobs"],
     },
-    places: {
-      mineral: "gold",
-      label: "Places",
-      products: ["Places", "Transport"],
-    },
+    places: { mineral: "tanzanite", label: "Places", products: ["Places"] },
     productivity: {
-      mineral: "cobalt",
+      mineral: "protea",
       label: "Productivity",
-      products: ["Planner", "Weather", "Jobs"],
+      products: ["Planner", "Calendar", "Artifacts"],
     },
-    wellness: { mineral: "malachite", label: "Wellness", products: ["Health"] },
-    trust: { mineral: "malachite", label: "Trust", products: ["Kweli"] },
+    wellness: {
+      mineral: "malachite",
+      label: "Wellness",
+      products: ["Health", "Weather"],
+    },
+    trust: { mineral: "tanzanite", label: "Trust", products: ["Kweli"] },
     language: { mineral: "cobalt", label: "Language", products: ["Lingo"] },
   },
   shamwari: {
@@ -1854,6 +1898,18 @@ export const roles = {
   "app-accent-foreground": {
     kind: "text",
     cssVar: "--app-accent-foreground",
+    light: "#FFFFFF",
+    dark: "#0E0D0C",
+  },
+  shared: {
+    kind: "fill",
+    cssVar: "--shared",
+    light: "#3E515A",
+    dark: "#C9D2D7",
+  },
+  "shared-foreground": {
+    kind: "text",
+    cssVar: "--shared-foreground",
     light: "#FFFFFF",
     dark: "#0E0D0C",
   },

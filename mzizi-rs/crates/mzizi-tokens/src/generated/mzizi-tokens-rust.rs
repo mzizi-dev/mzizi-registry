@@ -732,6 +732,10 @@ pub struct RoleColors {
     pub app_accent: &'static str,
     /// Text and icons on `app-accent`.
     pub app_accent_foreground: &'static str,
+    /// The parts every app shares (tasks, projects, chat): one colour in every app and brand. Put `data-shared-part` on the part and its actions, icons and counts take it. Hematite, the substrate, in the tier whose label clears 7:1, so it needs no exception.
+    pub shared: &'static str,
+    /// Text and icons on `shared`.
+    pub shared_foreground: &'static str,
     /// Deepest surface — media wells, splash (prime step P2)
     pub pitch: &'static str,
     /// App shell behind base (prime step P3)
@@ -1075,6 +1079,8 @@ impl Roles {
                 brand_accent_foreground: "#FFFFFF",
                 app_accent: "#546E7A",
                 app_accent_foreground: "#FFFFFF",
+                shared: "#3E515A",
+                shared_foreground: "#FFFFFF",
                 pitch: "#FAFAFA",
                 void: "#F8F8F7",
                 base: "#F3F3F1",
@@ -1244,6 +1250,8 @@ impl Roles {
                 brand_accent_foreground: "#0E0D0C",
                 app_accent: "#C9D2D7",
                 app_accent_foreground: "#0E0D0C",
+                shared: "#C9D2D7",
+                shared_foreground: "#0E0D0C",
                 pitch: "#050505",
                 void: "#080807",
                 base: "#0E0D0C",

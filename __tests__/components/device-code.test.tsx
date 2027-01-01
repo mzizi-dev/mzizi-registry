@@ -14,7 +14,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { DeviceCode, type DeviceCodeProps } from "@/components/registry/n2-primitives/device-code"
+import { DeviceCode, type DeviceCodeProps } from "@/components/registry/n3-brand/device-code"
 import {
   displayUri,
   effectiveStatus,
@@ -24,8 +24,8 @@ import {
   statusMessage,
   timeMs,
   type DeviceCodeStatus,
-} from "@/components/registry/n2-primitives/device-code-format"
-import { qrMatrix, qrPath, qrViewBox, type QrEcc } from "@/components/registry/n2-primitives/qr-code"
+} from "@/components/registry/n3-brand/device-code-format"
+import { qrMatrix, qrPath, qrViewBox, type QrEcc } from "@/components/registry/n1-tokens/qr-code"
 import { registryFile } from "../helpers/registry-file"
 
 const fixture = JSON.parse(readFileSync(path.resolve(__dirname, "../fixtures/device-code.cases.json"), "utf8")) as {

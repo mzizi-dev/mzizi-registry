@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n7-shell/mzizi-connectivity-bar.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n5-resilience/mzizi-connectivity-bar.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //

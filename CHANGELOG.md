@@ -10,6 +10,24 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a Rust part with no look, and a stylesheet under the spacing floor, are found before a release (2027-01-01)
+
+Refs #985. Two checks that ran only on beta.mzizi.dev, against a released registry, run here.
+
+- **A look for every class-free Rust part.** `__tests__/pattern/rust-look.test.ts` fails when a Mzizi Roots component writes no class and no sheet in `styles/pattern/` names it. Seven have none yet, listed there by name: `badge`, `card`, `chart`, `markdown-renderer`, `progress`, `safe-area-frame` and `separator`. The list may only shrink.
+- **`mz floor` over `styles/pattern/`**, in CI. Four lines of `mzizi-map.css` say why they need a negative margin. Nothing is drawn differently.
+
+### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
+
+Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.
+
+- **N2 holds general parts only.** A part made for one job or one brand, such as `order-summary` or `cart-item`, is in N3.
+- **N6 holds whole pages only.** Parts that were kept there, such as `app-data-table` and `mzizi-search-field`, are in N2 or N3.
+- **Resilience and assurance parts are in N5 and N8**, icons and shared helpers in N1, and the shell's own parts in N7.
+- **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
+- `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
+- Tests in Rust and TypeScript find a part's file by its name.
+
 ### Added — one part can fail and the page stays up (2027-01-01, #980)
 
 Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
@@ -69,6 +87,16 @@ Refs #973 (owner, 2027-01-01: "the calm in light and dark").
 - **A row of choices in one box** (tabs, the segmented control) keeps its trough in dark: `--input`, with the chosen one on `--card` in light and `--secondary` in dark.
 - **Profile and settings:** the lists of devices, organizations and apps draw the line between rows as a settings group does, a chip that isn't chosen has no fill of its own, and the theme choice no longer has a second margin in a group.
 - **The number beside a place in the side menu** is in the middle of its row.
+
+### Changed — app families share one colour, and shared parts wear one everywhere (2027-01-01, [#973](https://github.com/mzizi-dev/mzizi-registry/issues/973))
+
+Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the brand above them, and Mukoko's own apps come in five app families that each share one colour, a close shade per app.
+
+- **`ecosystem` rows** gain `parent`, `colourFrom` (`own` or `parent`), `appFamily` and `shade`, and `appFamilies` names each family's colour and its one job. Jobs, Calendar and Artifacts join the list.
+- **Changed colours:** Circles `terracotta` (was tanzanite with a terracotta accent), Campfire `ember`, Wallet `savanna`, Transport `gold` towards `savanna`, Planner `protea`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`, Weather `river`, Health `fern`. Kweli, Places and Pulse wear Mukoko's tanzanite, and Kweli's mark and icons follow. Mukoko Events, News, Bushtrade and every Nyuchi and Bundu brand stay as they were.
+- **Every row has a `data-brand` block.** Four apps wear a mix of two families, served as `--shade-transport`, `--shade-bytes`, `--shade-calendar` and `--shade-artifacts` and held to the same contrast bars as the palette.
+- **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
+- **The experimental seven are in full use**, not only for newsroom work.
 
 ## [4.87.0] - 2027-01-01
 

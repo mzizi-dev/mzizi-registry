@@ -3,7 +3,7 @@
   "name": "app/stat-tile",
   "title": "StatTile",
   "version": "1.0.1",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "One headline figure: a label, the value, an optional trend in words and a note. A missing value reads \"Not available\", never 0.",
   "implementations": {

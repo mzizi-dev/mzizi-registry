@@ -1,4 +1,4 @@
-//! The site icon glyphs, read from `components/registry/n2-primitives/site-icons.ts`.
+//! The site icon glyphs, read from `components/registry/n1-tokens/site-icons.ts`.
 //!
 //! The registry file is the one source of the set (the Astro and React `Icon` read it); the beta
 //! site reads the same object so a branch that changes a glyph shows the change. It reads the

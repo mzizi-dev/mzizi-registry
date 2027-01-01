@@ -169,7 +169,7 @@
   box-sizing: border-box;
   width: 24px;
   height: 24px;
-  margin-top: -9.5px;
+  margin-top: -9.5px; /* mzizi-spacing-exempt: half the line less half the thumb, which centres the thumb on the line */
   appearance: none;
   border: 3px solid var(--card);
   border-radius: 9999px;
@@ -213,13 +213,13 @@
 }
 [data-slot="timeline-step"]:first-child {
   justify-content: flex-start;
-  margin-inline-start: -12px;
+  margin-inline-start: -12px; /* mzizi-spacing-exempt: the first mark starts at the line's end, half a thumb out */
   margin-inline-end: 12px;
 }
 [data-slot="timeline-step"]:last-child {
   justify-content: flex-end;
   margin-inline-start: 12px;
-  margin-inline-end: -12px;
+  margin-inline-end: -12px; /* mzizi-spacing-exempt: the last mark stops at the line's end, half a thumb out */
 }
 [data-slot="timeline-step"][data-current] {
   color: var(--primary);
@@ -309,7 +309,7 @@
   flex-direction: column;
   gap: 0.875rem;
   min-height: 0;
-  margin: -5px;
+  margin: -5px; /* mzizi-spacing-exempt: undoes the 5px below, so the sheet's own inset holds */
   padding: 5px; /* mzizi-spacing-exempt: room for a focus ring, which the scrolling box would cut */
   overflow-y: auto;
   overscroll-behavior: contain;

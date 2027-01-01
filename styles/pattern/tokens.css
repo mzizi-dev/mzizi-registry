@@ -107,6 +107,10 @@
   --exp-protea-ui: #d34998;
   --exp-protea-aa: #932464;
   --exp-protea-text: #8f2361;
+  --shade-bytes: #4340ac;
+  --shade-transport: #74572f;
+  --shade-calendar: #8d314e;
+  --shade-artifacts: #872b80;
   --pitch: #fafafa;
   --void: #f8f8f7;
   --base: #f3f3f1;
@@ -172,6 +176,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #ffffff;
   --surface-qr: #ffffff;
   --on-surface-qr: #0e0d0c;
   --status-success: var(--mineral-malachite);
@@ -566,6 +572,10 @@
   --exp-protea-ui: #ca3188;
   --exp-protea-aa: #f1c4dd;
   --exp-protea-text: #f1c4dd;
+  --shade-bytes: #add5fa;
+  --shade-transport: #f5d364;
+  --shade-calendar: #f0c6d0;
+  --shade-artifacts: #eac6e5;
   --pitch: #050505;
   --void: #080807;
   --base: #0e0d0c;
@@ -631,6 +641,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #0e0d0c;
   --status-success: var(--mineral-malachite);
   --status-success-container: var(--mineral-malachite-container);
   --status-success-on-container: var(--mineral-malachite-on-container);
@@ -851,6 +863,10 @@
     --exp-protea-ui: #ca3188;
     --exp-protea-aa: #f1c4dd;
     --exp-protea-text: #f1c4dd;
+    --shade-bytes: #add5fa;
+    --shade-transport: #f5d364;
+    --shade-calendar: #f0c6d0;
+    --shade-artifacts: #eac6e5;
     --pitch: #050505;
     --void: #080807;
     --base: #0e0d0c;
@@ -916,6 +932,8 @@
     --sidebar-ring: var(--ring);
     --app-accent: var(--brand-accent);
     --app-accent-foreground: var(--brand-accent-foreground);
+    --shared: var(--heritage-hematite-text);
+    --shared-foreground: #0e0d0c;
     --status-success: var(--mineral-malachite);
     --status-success-container: var(--mineral-malachite-container);
     --status-success-on-container: var(--mineral-malachite-on-container);

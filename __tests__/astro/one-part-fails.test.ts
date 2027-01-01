@@ -7,7 +7,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { log } from "../../components/registry/n2-primitives/observability"
+import { log } from "../../components/registry/n8-assurance/observability"
 import { onSectionError, type SectionErrorReport } from "../../components/registry/n5-resilience/section-error"
 
 type Component = Parameters<AstroContainer["renderToString"]>[0]

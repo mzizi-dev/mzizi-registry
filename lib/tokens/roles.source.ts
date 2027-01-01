@@ -1101,6 +1101,27 @@ export const ROLES: readonly Role[] = [
     block: "roles",
   },
 
+  {
+    name: "shared",
+    group: "identity",
+    kind: "fill",
+    required: true,
+    description:
+      "The parts every app shares (tasks, projects, chat): one colour in every app and brand. Put `data-shared-part` on the part and its actions, icons and counts take it. Hematite, the substrate, in the tier whose label clears 7:1, so it needs no exception.",
+    default: { family: "hematite", tier: "text" },
+    block: "roles",
+  },
+  {
+    name: "shared-foreground",
+    group: "identity",
+    kind: "text",
+    required: true,
+    description: "Text and icons on `shared`.",
+    contrast: { against: ["shared"], min: BODY },
+    default: onWhiteOrInk,
+    block: "roles",
+  },
+
   // ── Surfaces: the ladder, as today ──
   ...LADDER_NAMES.map((name): Role => ({
     name,

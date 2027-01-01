@@ -521,6 +521,8 @@ export type BrandId =
   | "wallet"
   | "kweli"
   | "learning"
+  | "calendar"
+  | "artifacts"
 
 export const brandOverrides: Record<
   BrandId,
@@ -534,9 +536,10 @@ export const brandOverrides: Record<
   }
 > = {
   // ─── Mini-App accents (canonical from brand_ecosystem table) ──
-  // Mineral assignments: tanzanite=identity/social/premium, cobalt=info/news/productivity,
-  // malachite=events/health/nature/trust (kweli), gold=commerce/places/wallet and every
-  // Nyuchi brand (education included), terracotta=community, sodalite=AI (shamwari)
+  // App families share one colour and each app wears a close shade of it (owner decision,
+  // 2027-01-01): communications terracotta, business and places gold, productivity protea,
+  // media and learning cobalt, gatherings and wellbeing malachite. Supportive apps (kweli,
+  // places, pulse) wear Mukoko's tanzanite, and every Nyuchi brand is gold.
   mukoko: {
     primary: "#B388FF",
     mineral: "tanzanite",
@@ -575,12 +578,12 @@ export const brandOverrides: Record<
     onContainer: "#3E2723",
   },
   lingo: {
-    primary: "#00B0FF",
-    mineral: "cobalt",
-    primaryHover: "#40C4FF",
-    primaryMuted: "rgba(0,176,255,0.12)",
-    container: "#E3F2FD",
-    onContainer: "#002966",
+    primary: "#7E9BE0",
+    mineral: "storm",
+    primaryHover: "#9EB4E8",
+    primaryMuted: "rgba(126,155,224,0.12)",
+    container: "#DBE0EB",
+    onContainer: "#1A409B",
   },
   // Sodalite, canon's mineral for shamwari (brand.source.ts ecosystem). The
   // hover tint is cobalt's rule (25% toward white) applied to #3D5AFE, until
@@ -594,28 +597,28 @@ export const brandOverrides: Record<
     onContainer: "#141A5C",
   },
   campfire: {
-    primary: "#64FFDA",
-    mineral: "malachite",
-    primaryHover: "#80FFE4",
-    primaryMuted: "rgba(100,255,218,0.12)",
-    container: "#E0F2F1",
-    onContainer: "#00332B",
+    primary: "#DA8766",
+    mineral: "ember",
+    primaryHover: "#E3A58C",
+    primaryMuted: "rgba(218,135,102,0.12)",
+    container: "#EBDFDB",
+    onContainer: "#7A3115",
   },
   bytes: {
-    primary: "#B388FF",
-    mineral: "tanzanite",
-    primaryHover: "#CE9FFF",
-    primaryMuted: "rgba(179,136,255,0.12)",
-    container: "#F3E5F5",
-    onContainer: "#2E004D",
+    primary: "#ADD5FA",
+    mineral: "cobalt",
+    primaryHover: "#C2E0FB",
+    primaryMuted: "rgba(173,213,250,0.12)",
+    container: "#E7EAF7",
+    onContainer: "#2F2D7F",
   },
   novels: {
-    primary: "#64FFDA",
-    mineral: "malachite",
-    primaryHover: "#80FFE4",
-    primaryMuted: "rgba(100,255,218,0.12)",
-    container: "#E0F2F1",
-    onContainer: "#00332B",
+    primary: "#7986CB",
+    mineral: "indigo",
+    primaryHover: "#9BA4D8",
+    primaryMuted: "rgba(121,134,203,0.12)",
+    container: "#E7E7F6",
+    onContainer: "#311A76",
   },
   news: {
     primary: "#00B0FF",
@@ -626,16 +629,6 @@ export const brandOverrides: Record<
     onContainer: "#002966",
   },
   places: {
-    primary: "#FFD740",
-    mineral: "gold",
-    primaryHover: "#FFDF6B",
-    primaryMuted: "rgba(255,215,64,0.12)",
-    container: "#FFF8E1",
-    onContainer: "#3E2723",
-  },
-  // Mukoko Circles (owner decision, 2026-10-06): tanzanite, as Mukoko;
-  // terracotta is its accent (canon `ecosystem[name=circles].accent`).
-  circles: {
     primary: "#B388FF",
     mineral: "tanzanite",
     primaryHover: "#CE9FFF",
@@ -643,64 +636,72 @@ export const brandOverrides: Record<
     container: "#F3E5F5",
     onContainer: "#2E004D",
   },
+  // Mukoko Circles (owner decision, 2027-01-01): terracotta, the communications colour.
+  circles: {
+    primary: "#E1B07E",
+    mineral: "terracotta",
+    primaryHover: "#E9C49E",
+    primaryMuted: "rgba(225,176,126,0.12)",
+    container: "#F5E6D3",
+    onContainer: "#5D2906",
+  },
   planner: {
-    primary: "#00B0FF",
-    mineral: "cobalt",
-    primaryHover: "#40C4FF",
-    primaryMuted: "rgba(0,176,255,0.12)",
-    container: "#E3F2FD",
-    onContainer: "#002966",
+    primary: "#DF7BB4",
+    mineral: "protea",
+    primaryHover: "#E79CC7",
+    primaryMuted: "rgba(223,123,180,0.12)",
+    container: "#EBDBE4",
+    onContainer: "#841656",
   },
   transport: {
-    primary: "#FFD740",
+    primary: "#F5D364",
     mineral: "gold",
-    primaryHover: "#FFDF6B",
-    primaryMuted: "rgba(255,215,64,0.12)",
-    container: "#FFF8E1",
-    onContainer: "#3E2723",
+    primaryHover: "#F8DE8B",
+    primaryMuted: "rgba(245,211,100,0.12)",
+    container: "#EFEBE7",
+    onContainer: "#543E20",
   },
   weather: {
-    primary: "#00B0FF",
-    mineral: "cobalt",
-    primaryHover: "#40C4FF",
-    primaryMuted: "rgba(0,176,255,0.12)",
-    container: "#E3F2FD",
-    onContainer: "#002966",
+    primary: "#4DD0E1",
+    mineral: "river",
+    primaryHover: "#7ADCE9",
+    primaryMuted: "rgba(77,208,225,0.12)",
+    container: "#E5EDED",
+    onContainer: "#003F42",
   },
   health: {
-    primary: "#64FFDA",
-    mineral: "malachite",
-    primaryHover: "#80FFE4",
-    primaryMuted: "rgba(100,255,218,0.12)",
-    container: "#E0F2F1",
-    onContainer: "#00332B",
+    primary: "#2CB42B",
+    mineral: "fern",
+    primaryHover: "#61C760",
+    primaryMuted: "rgba(44,180,43,0.12)",
+    container: "#DBEBDB",
+    onContainer: "#0F570F",
   },
   jobs: {
-    primary: "#FFD740",
-    mineral: "gold",
-    primaryHover: "#FFDF6B",
-    primaryMuted: "rgba(255,215,64,0.12)",
-    container: "#FFF8E1",
-    onContainer: "#3E2723",
+    primary: "#E8D9B5",
+    mineral: "kalahari",
+    primaryHover: "#EEE3C8",
+    primaryMuted: "rgba(232,217,181,0.12)",
+    container: "#F9F7F2",
+    onContainer: "#3E3829",
   },
   wallet: {
-    primary: "#FFD740",
-    mineral: "gold",
-    primaryHover: "#FFDF6B",
-    primaryMuted: "rgba(255,215,64,0.12)",
-    container: "#FFF8E1",
-    onContainer: "#3E2723",
+    primary: "#E5C158",
+    mineral: "savanna",
+    primaryHover: "#ECD182",
+    primaryMuted: "rgba(229,193,88,0.12)",
+    container: "#F2EEE6",
+    onContainer: "#46360A",
   },
-  // Owner decisions, 2026-10-04 (mzizi-registry#404), from canon's ecosystem
-  // rows: kweli is malachite (it used to borrow Mukoko's tanzanite), and
-  // learning, a Nyuchi brand, is gold.
+  // Kweli is a supportive app, so it wears Mukoko's tanzanite (owner decision,
+  // 2027-01-01). Learning, a Nyuchi brand, is gold (owner decision, 2026-10-04).
   kweli: {
-    primary: "#64FFDA",
-    mineral: "malachite",
-    primaryHover: "#80FFE4",
-    primaryMuted: "rgba(100,255,218,0.12)",
-    container: "#E0F2F1",
-    onContainer: "#00332B",
+    primary: "#B388FF",
+    mineral: "tanzanite",
+    primaryHover: "#CE9FFF",
+    primaryMuted: "rgba(179,136,255,0.12)",
+    container: "#F3E5F5",
+    onContainer: "#2E004D",
   },
   learning: {
     primary: "#FFD740",
@@ -709,6 +710,22 @@ export const brandOverrides: Record<
     primaryMuted: "rgba(255,215,64,0.12)",
     container: "#FFF8E1",
     onContainer: "#3E2723",
+  },
+  calendar: {
+    primary: "#F0C6D0",
+    mineral: "protea",
+    primaryHover: "#F4D4DC",
+    primaryMuted: "rgba(240,198,208,0.12)",
+    container: "#F4E7EA",
+    onContainer: "#672238",
+  },
+  artifacts: {
+    primary: "#EAC6E5",
+    mineral: "protea",
+    primaryHover: "#EFD4EC",
+    primaryMuted: "rgba(234,198,229,0.12)",
+    container: "#F3E7F1",
+    onContainer: "#631D5D",
   },
 }
 
@@ -752,22 +769,22 @@ export const brandIndustryCategories: Record<string, Record<string, IndustryCate
   },
   mukoko: {
     id: { mineral: "tanzanite", label: "Identity", products: ["Mukoko ID", "Digital Twin"] },
-    news: { mineral: "cobalt", label: "News", products: ["Mukoko News"] },
-    social: {
-      mineral: "tanzanite",
-      label: "Social",
-      products: ["Campfire", "Bytes", "Novels", "Circles"],
-    },
+    news: { mineral: "cobalt", label: "News", products: ["Mukoko News", "Bytes", "Novels"] },
+    social: { mineral: "terracotta", label: "Social", products: ["Campfire", "Circles"] },
     events: { mineral: "malachite", label: "Events", products: ["Mukoko Events"] },
-    commerce: { mineral: "gold", label: "Commerce", products: ["BushTrade", "Wallet"] },
-    places: { mineral: "gold", label: "Places", products: ["Places", "Transport"] },
-    productivity: {
-      mineral: "cobalt",
-      label: "Productivity",
-      products: ["Planner", "Weather", "Jobs"],
+    commerce: {
+      mineral: "gold",
+      label: "Commerce",
+      products: ["BushTrade", "Wallet", "Transport", "Jobs"],
     },
-    wellness: { mineral: "malachite", label: "Wellness", products: ["Health"] },
-    trust: { mineral: "malachite", label: "Trust", products: ["Kweli"] },
+    places: { mineral: "tanzanite", label: "Places", products: ["Places"] },
+    productivity: {
+      mineral: "protea",
+      label: "Productivity",
+      products: ["Planner", "Calendar", "Artifacts"],
+    },
+    wellness: { mineral: "malachite", label: "Wellness", products: ["Health", "Weather"] },
+    trust: { mineral: "tanzanite", label: "Trust", products: ["Kweli"] },
     language: { mineral: "cobalt", label: "Language", products: ["Lingo"] },
   },
   shamwari: {

@@ -74,6 +74,36 @@ export interface BrandSpacingToken {
   sortOrder: number
 }
 
+export type AppFamilyName =
+  | "communications"
+  | "business-and-places"
+  | "productivity"
+  | "media-and-learning"
+  | "gatherings-and-wellbeing"
+
+export interface AppFamily {
+  name: AppFamilyName
+  label: string
+  /** The palette family the whole app family shares. Its lead app wears it as it is. */
+  mineral: string
+  /** The one job the colour stands for. */
+  role: string
+}
+
+/**
+ * App families (owner decision, 2027-01-01): apps that do related work share one colour,
+ * and each wears a close shade of it. Two apps of a family are always told apart by name
+ * and icon, never by shade alone. Shared parts (tasks, projects, chat) wear `--shared`
+ * in every app.
+ */
+export const appFamilies: AppFamily[] = [
+  { name: "communications", label: "Communications", mineral: "terracotta", role: "Community" },
+  { name: "business-and-places", label: "Business and places", mineral: "gold", role: "Value" },
+  { name: "productivity", label: "Productivity", mineral: "protea", role: "Time" },
+  { name: "media-and-learning", label: "Media and learning", mineral: "cobalt", role: "Knowledge" },
+  { name: "gatherings-and-wellbeing", label: "Gatherings and wellbeing", mineral: "malachite", role: "Growth" },
+]
+
 export interface BrandEcosystemEntry {
   name: string
   meaning: string
@@ -100,10 +130,27 @@ export interface BrandEcosystemEntry {
   /**
    * A second palette family for `--brand-accent` (accent fills, the page
    * wash), where the brand pairs one with its primary `mineral`. Optional:
-   * without it `--brand-accent` follows `--primary`. Mukoko Circles is
-   * tanzanite with a terracotta accent (owner decision, 2026-10-06).
+   * without it `--brand-accent` follows `--primary`. No row names one today
+   * (Mukoko Circles did until it took terracotta itself, 2027-01-01).
    */
   accent?: string
+  /** The brand this app sits under. A supportive app takes its colour from it. */
+  parent?: string
+  /**
+   * Where the colour comes from (owner decision, 2027-01-01): `own`, a colour of its
+   * own from its app family, or `parent`, the brand above it, which is how a supportive
+   * app works. A row without it is a brand, and an app with no row at all sets
+   * `data-brand` to the brand above it, so a new app needs no colour of its own.
+   */
+  colourFrom?: "own" | "parent"
+  /** The app family (`appFamilies`), e.g. `communications`. Not the component families of `lib/component-families.json`. */
+  appFamily?: AppFamilyName
+  /**
+   * A shade between two palette families, where no family is close enough to the app
+   * family's colour: `share` percent of `mineral`, the rest `towards`. It is mixed from
+   * the readable (`-aa`) values and held to the same bars as they are (`appShades`).
+   */
+  shade?: { towards: string; share: number }
 }
 
 export interface BrandMeta {
@@ -859,6 +906,9 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Celebratory, communal, vibrant",
     meaning: "Gathering",
     mineral: "malachite",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "gatherings-and-wellbeing",
     language: "English",
     sortOrder: 4,
     description:
@@ -873,6 +923,9 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Practical, trustworthy, local",
     meaning: "Bush trade",
     mineral: "gold",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "business-and-places",
     language: "English/Shona",
     sortOrder: 5,
     description:
@@ -885,7 +938,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Language learning",
     voice: "Encouraging, cultural, playful",
     meaning: "Language",
-    mineral: "cobalt",
+    mineral: "storm",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "media-and-learning",
     language: "English",
     sortOrder: 6,
     description:
@@ -898,7 +954,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Platform messaging anchor",
     voice: "Direct, warm, always present",
     meaning: "Campfire",
-    mineral: "malachite",
+    mineral: "ember",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "communications",
     language: "English",
     sortOrder: 7,
     description:
@@ -911,7 +970,11 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Short-form creator video",
     voice: "Energetic, creative, youthful",
     meaning: "Bytes",
-    mineral: "tanzanite",
+    mineral: "cobalt",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "media-and-learning",
+    shade: { towards: "dusk", share: 62 },
     language: "English",
     sortOrder: 8,
     description: "African creator video platform competing with TikTok.",
@@ -923,7 +986,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Publishing platform",
     voice: "Literary, thoughtful, immersive",
     meaning: "Novels",
-    mineral: "malachite",
+    mineral: "indigo",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "media-and-learning",
     language: "English",
     sortOrder: 9,
     description: "Long-form publishing with 10 work types, co-authorship, and revenue splitting.",
@@ -935,7 +1001,9 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Geographic knowledge graph",
     voice: "Authoritative, helpful, discoverable",
     meaning: "Places",
-    mineral: "gold",
+    mineral: "tanzanite",
+    parent: "mukoko",
+    colourFrom: "parent",
     language: "English",
     sortOrder: 10,
     description:
@@ -949,6 +1017,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Efficient, reliable, practical",
     meaning: "Transport",
     mineral: "gold",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "business-and-places",
+    shade: { towards: "savanna", share: 50 },
     language: "English",
     sortOrder: 11,
     description: "Public transit routing, vehicle booking, commute planning for African cities.",
@@ -960,7 +1032,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Productivity hub",
     voice: "Organised, clear, supportive",
     meaning: "Planner",
-    mineral: "cobalt",
+    mineral: "protea",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "productivity",
     language: "English",
     sortOrder: 12,
     description: "Calendar, tasks, notes, bookings — single source of truth for scheduling.",
@@ -972,7 +1047,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Payments and tokens",
     voice: "Trustworthy, precise, secure",
     meaning: "Wallet",
-    mineral: "gold",
+    mineral: "savanna",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "business-and-places",
     language: "English",
     sortOrder: 13,
     description: "MUKOKO tokens, mobile money, bank transfers. No bank account required.",
@@ -985,6 +1063,8 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Personal, adaptive, ambient",
     meaning: "Pulse",
     mineral: "tanzanite",
+    parent: "mukoko",
+    colourFrom: "parent",
     language: "English",
     sortOrder: 14,
     description: "Personalised content feed and agentic dashboard.",
@@ -996,17 +1076,20 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Wellness and telemedicine",
     voice: "Caring, accurate, private",
     meaning: "Health",
-    mineral: "malachite",
+    mineral: "fern",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "gatherings-and-wellbeing",
     language: "English",
     sortOrder: 15,
     description:
       "Health info, telemedicine booking, medication reminders. Connected to Nyuchi Medical.",
     adopterType: "ecosystem_brand",
   },
-  // Mukoko Circles (owner decision, 2026-10-06): a Mukoko surface, so the
-  // primary is Mukoko's tanzanite, and terracotta (community, warmth) moves to
-  // the accent. Before this the row was terracotta primary. @bundu/ui's
-  // brand-circles.css overlay is generated from this row.
+  // Mukoko Circles: terracotta (owner decision, 2027-01-01), the colour its
+  // family, communications, shares with Campfire. From 2026-10-06 until then it was
+  // Mukoko's tanzanite with a terracotta accent. @bundu/ui's brand-circles.css
+  // overlay is generated from this row.
   {
     url: "https://circles.mukoko.com",
     name: "circles",
@@ -1014,8 +1097,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Community messaging",
     voice: "Inclusive, moderated, community-driven",
     meaning: "Circles",
-    mineral: "tanzanite",
-    accent: "terracotta",
+    mineral: "terracotta",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "communications",
     language: "English",
     sortOrder: 16,
     description: "Community channels — WhatsApp groups, Discord servers for Africa.",
@@ -1038,16 +1123,18 @@ export const ecosystem: BrandEcosystemEntry[] = [
       "The Mzizi language, component registry and design system — owned and governed by Mzizi, operated by Nyuchi. The language is a research-stage prototype designed for machine authorship, where everything built carries a contract.",
     adopterType: "ecosystem_brand",
   },
-  // Owner decision, 2026-10-04 (mzizi-registry#404): Kweli's mineral is
-  // malachite. Before this row Kweli had no canon entry and borrowed Mukoko's
-  // tanzanite. @bundu/ui's brand-kweli.css overlay is generated from this row.
+  // Kweli is a supportive core app, so it wears the brand above it: Mukoko's
+  // tanzanite (owner decision, 2027-01-01). From 2026-10-04 until then it was
+  // malachite. @bundu/ui's brand-kweli.css overlay is generated from this row.
   {
     url: "https://kweli.mukoko.com",
     name: "kweli",
     role: "Trust and verification",
     voice: "Honest, rigorous, reassuring",
     meaning: "Truth",
-    mineral: "malachite",
+    mineral: "tanzanite",
+    parent: "mukoko",
+    colourFrom: "parent",
     language: "Swahili",
     sortOrder: 18,
     description:
@@ -1065,6 +1152,8 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Patient, practical, encouraging",
     meaning: "Learning",
     mineral: "gold",
+    parent: "nyuchi",
+    colourFrom: "parent",
     language: "English",
     sortOrder: 19,
     description:
@@ -1073,8 +1162,8 @@ export const ecosystem: BrandEcosystemEntry[] = [
   },
   // news and weather (owner decision, 2026-10-04, mzizi-registry#404): canon
   // rows so the @bundu/ui overlays come from here, not from the mini-app
-  // accent table. Cobalt, as `brandOverrides` in lib/tokens/index.ts has
-  // always said.
+  // accent table. News is cobalt, its family's lead; weather is river, a blue-green
+  // beside Mukoko Events (owner decision, 2027-01-01; it was cobalt).
   {
     url: "https://news.mukoko.com",
     name: "news",
@@ -1082,6 +1171,9 @@ export const ecosystem: BrandEcosystemEntry[] = [
     voice: "Clear, credible, balanced",
     meaning: "News",
     mineral: "cobalt",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "media-and-learning",
     language: "English",
     sortOrder: 20,
     description:
@@ -1094,7 +1186,10 @@ export const ecosystem: BrandEcosystemEntry[] = [
     role: "Weather and alerts",
     voice: "Calm, precise, timely",
     meaning: "Weather",
-    mineral: "cobalt",
+    mineral: "river",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "gatherings-and-wellbeing",
     language: "English",
     sortOrder: 21,
     description:
@@ -1114,6 +1209,55 @@ export const ecosystem: BrandEcosystemEntry[] = [
     language: "English",
     sortOrder: 22,
     description: "Bundu Family: a home screen, messages and calls for a family, on its TVs, tablets and phones.",
+    adopterType: "ecosystem_brand",
+  },
+  // jobs, calendar and artifacts (owner decision, 2027-01-01): apps that had no canon row.
+  // None has an address of its own yet, so `url` is Mukoko's.
+  {
+    url: "https://mukoko.com",
+    name: "jobs",
+    role: "Employment discovery",
+    voice: "Direct, fair, encouraging",
+    meaning: "Jobs",
+    mineral: "kalahari",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "business-and-places",
+    language: "English",
+    sortOrder: 23,
+    description: "Formal, informal and gig work, with credentials checked through Mukoko ID.",
+    adopterType: "ecosystem_brand",
+  },
+  {
+    url: "https://mukoko.com",
+    name: "calendar",
+    role: "Time and bookings",
+    voice: "Organised, clear, supportive",
+    meaning: "Calendar",
+    mineral: "protea",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "productivity",
+    shade: { towards: "ember", share: 62 },
+    language: "English",
+    sortOrder: 24,
+    description: "A person's days in one place: events, bookings and reminders from every Mukoko app. Part of Planner today.",
+    adopterType: "ecosystem_brand",
+  },
+  {
+    url: "https://mukoko.com",
+    name: "artifacts",
+    role: "Things people make and keep",
+    voice: "Organised, clear, supportive",
+    meaning: "Artifacts",
+    mineral: "protea",
+    parent: "mukoko",
+    colourFrom: "own",
+    appFamily: "productivity",
+    shade: { towards: "dusk", share: 62 },
+    language: "English",
+    sortOrder: 25,
+    description: "Pages, documents and dashboards that people make and keep.",
     adopterType: "ecosystem_brand",
   },
 ]
