@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "textarea",
+      "identity": "contract"
+    },
     "related": ["input", "rich-text-editor", "mention-input"]
   },
   "props": [

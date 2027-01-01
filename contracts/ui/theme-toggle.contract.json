@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "theme-toggle",
+      "identity": "contract"
+    },
     "related": ["mzizi-theme-provider", "server-theme"]
   },
   "props": [

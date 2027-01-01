@@ -154,7 +154,7 @@ fn a_person_has_two_letters_at_most() {
 #[test]
 fn every_kind_has_a_name_a_picture_and_a_role() {
     // The icon set is a generated file both hosts draw from.
-    let icons = include_str!("../../../../components/registry/n2-primitives/site-icons.ts");
+    let icons = include_str!("../../../../components/registry/n1-tokens/site-icons.ts");
     for kind in About::ALL {
         assert_eq!(About::parse(kind.name()), kind);
         assert!(

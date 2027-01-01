@@ -292,6 +292,8 @@ pub struct View {
     pub previous: Option<Month>,
     /// The month after, where it can be reached.
     pub next: Option<Month>,
+    /// The day chosen, while another month is shown. The form still sends it.
+    pub kept: Option<Date>,
 }
 
 /// How many days are shown: six weeks.
@@ -350,6 +352,7 @@ pub fn view(props: &Props, state: &State) -> View {
         days: days.collect(),
         previous: reached(before),
         next: reached(after),
+        kept: state.chosen.filter(|day| day.month != state.month),
     }
 }
 
@@ -564,6 +567,7 @@ fn show(view: View) -> Json {
         ("days", Json::List(days.collect())),
         ("previous", view.previous.map(Month::iso).into()),
         ("next", view.next.map(Month::iso).into()),
+        ("kept", view.kept.map(Date::iso).into()),
     ])
 }
 

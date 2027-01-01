@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "progress",
+      "identity": "contract"
+    },
     "related": ["spinner", "step-progress", "arc-gauge"]
   },
   "props": [
@@ -134,10 +137,16 @@
   "contract": "contract\n  slot is \"progress\"\n  when default shows label \"Places taken\"\n  when default shows span \"12 of 30\"\nend",
   "checks": [
     {
-      "say": "It is the browser's own, named by its label.",
+      "say": "It is the browser's own.",
       "state": "*",
-      "select": "label[for=\"progress\"] ~ progress#progress, label[for=\"progress\"], progress#progress",
-      "count": 2
+      "select": "progress[id=\"progress\"]",
+      "count": 1
+    },
+    {
+      "say": "Its label names it.",
+      "state": "*",
+      "select": "label[for=\"progress\"]",
+      "count": 1
     },
     {
       "say": "It says how far.",
@@ -147,8 +156,8 @@
     {
       "say": "Where nobody knows, it has no number.",
       "state": "unknown",
-      "select": "progress:not([value])",
-      "count": 1
+      "select": "progress[value]",
+      "absent": true
     },
     {
       "say": "Nothing left to do is done.",

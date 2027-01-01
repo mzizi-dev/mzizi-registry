@@ -116,9 +116,12 @@ pub fn view(props: &Props) -> View {
     }
 }
 
-/// The part behind [`crate::step`]. Nothing happens to it: a person's own rating is the browser's.
-pub(crate) fn step(input: &Json) -> Result<Json, Error> {
-    let given = input.get("props");
+/// Props from JSON.
+///
+/// # Errors
+///
+/// What is wrong, for a developer.
+pub fn props(given: &Json) -> Result<Props, Error> {
     let count = |name: &str| match given.get(name) {
         Json::Null => Ok(None),
         Json::Int(n) => u32::try_from(*n)
@@ -129,7 +132,7 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
     let own = Words::default();
     let words = given.get("words");
     let word = |name: &str, own: String| words.get(name).text().map_or(own, str::to_owned);
-    let props = Props {
+    Ok(Props {
         tenths: count("tenths")?,
         max: count("max")?.unwrap_or(5),
         words: Words {
@@ -138,7 +141,12 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
             stars: word("stars", own.stars),
             none: word("none", own.none),
         },
-    };
+    })
+}
+
+/// The part behind [`crate::step`]. Nothing happens to it: a person's own rating is the browser's.
+pub(crate) fn step(input: &Json) -> Result<Json, Error> {
+    let props = props(input.get("props"))?;
     let view = view(&props);
     let stars = view
         .stars

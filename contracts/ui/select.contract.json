@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "select",
+      "identity": "contract"
+    },
     "related": ["native-select", "combobox", "radio-group"]
   },
   "props": [

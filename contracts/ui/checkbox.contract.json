@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "checkbox",
+      "identity": "contract"
+    },
     "related": ["switch", "toggle", "checklist", "radio-group"]
   },
   "props": [
@@ -41,10 +44,9 @@
     },
     {
       "name": "mixed",
-      "type": "boolean",
+      "type": "string",
       "required": false,
-      "default": false,
-      "description": "Some of what it stands for is ticked. A screen reader hears that; the first press ticks it."
+      "description": "Some of what it stands for is ticked, in words: \"Some guests\". It is drawn with a dash and said after its name; the first press ticks it."
     },
     {
       "name": "hideLabel",
@@ -130,7 +132,7 @@
       "props": {
         "label": "All guests",
         "name": "all",
-        "mixed": true
+        "mixed": "12 of 30 ticked"
       }
     },
     "disabled": {
@@ -214,8 +216,15 @@
     {
       "say": "Some of them is said.",
       "state": "mixed",
-      "select": "input[aria-checked=\"mixed\"]",
+      "select": "input[data-mixed]",
       "count": 1
+    },
+    {
+      "say": "In words.",
+      "state": "mixed",
+      "select": "[data-slot=\"checkbox-mixed\"]",
+      "count": 1,
+      "text": "12 of 30 ticked"
     }
   ]
 }

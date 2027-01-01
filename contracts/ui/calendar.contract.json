@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "calendar",
+      "identity": "contract"
+    },
     "related": ["mzizi-calendar", "date-picker", "date-range-picker"]
   },
   "props": [
@@ -122,7 +125,8 @@
     "It is always six weeks, so a month never moves what is under it.",
     "With no script, the buttons that turn the month send the form with `month`, without checking it, and the app gives the page back on that month. With the script the month turns in place, and is said.",
     "A day outside the month is shown, and cannot be chosen there.",
-    "The day chosen is kept when the month turns.",
+    "The day chosen is kept when the month turns, and the form still sends it.",
+    "Enter in a field of the form sends the form. It never turns the month.",
     "The app hears `mzizi:changed` and `mzizi:month` from it, each with { month, chosen }.",
     "The hint and what is wrong are tied to the group.",
     "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
@@ -188,6 +192,14 @@
         },
         "legend": "Zuva",
         "weekStart": 1
+      }
+    },
+    "turned": {
+      "props": {
+        "today": "2027-01-01",
+        "chosen": "2027-01-15",
+        "month": "2027-02",
+        "required": true
       }
     },
     "disabled": {
@@ -274,8 +286,14 @@
     {
       "say": "A day outside the limits cannot be chosen.",
       "state": "limits",
-      "select": "input[value=\"2027-01-09\"][disabled], input[value=\"2027-01-15\"][disabled]",
-      "count": 2
+      "select": "input[value=\"2027-01-09\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "Nor a day that is closed.",
+      "state": "limits",
+      "select": "input[value=\"2027-01-15\"][disabled]",
+      "count": 1
     },
     {
       "say": "A month that cannot be reached is not offered.",
@@ -299,6 +317,18 @@
       "state": "localised",
       "select": "th[scope=\"col\"][abbr=\"Muvhuro\"]",
       "count": 1
+    },
+    {
+      "say": "A day in another month than the one shown is still sent.",
+      "state": "turned",
+      "select": "input[type=\"hidden\"][name=\"date\"][value=\"2027-01-15\"]",
+      "count": 1
+    },
+    {
+      "say": "And then no other is asked for.",
+      "state": "turned",
+      "select": "input[required]",
+      "absent": true
     }
   ]
 }

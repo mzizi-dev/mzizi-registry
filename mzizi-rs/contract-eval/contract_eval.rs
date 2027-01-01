@@ -1244,7 +1244,7 @@ pub fn rows<T: Copy>(
 
 // ─── A CSS selector subset, for a contract's `checks` and `density` ────────────────────────
 
-/// One compound selector: an optional tag, `.class`es and `[attr]` / `[attr="value"]`s,
+/// One compound selector: an optional tag, `#id`, `.class`es and `[attr]` / `[attr="value"]`s,
 /// joined by `>` or a space. A selector outside this subset is an `Err`, which the caller
 /// turns into a failure (FM-12).
 #[derive(Debug, Default)]
@@ -1274,6 +1274,10 @@ fn compound(selector: &str) -> Result<Compound, String> {
             b'.' => {
                 i += 1;
                 out.classes.push(ident(&mut i));
+            }
+            b'#' => {
+                i += 1;
+                out.attrs.push(("id".to_owned(), Some(ident(&mut i))));
             }
             b'[' => {
                 let end = s[i..]

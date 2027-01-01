@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "radio-group",
+      "identity": "contract"
+    },
     "related": ["toggle-group", "segmented-control", "select", "checkbox"]
   },
   "props": [

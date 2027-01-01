@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "spinner",
+      "identity": "contract"
+    },
     "related": ["progress", "skeleton"]
   },
   "props": [
@@ -107,8 +110,14 @@
     {
       "say": "Beside words that say so already, nothing is said.",
       "state": "decorative",
-      "select": "[data-slot=\"spinner\"][aria-hidden=\"true\"]:not([role])",
+      "select": "[data-slot=\"spinner\"][aria-hidden=\"true\"]",
       "count": 1
+    },
+    {
+      "say": "And it is no status.",
+      "state": "decorative",
+      "select": "[role=\"status\"]",
+      "absent": true
     }
   ]
 }

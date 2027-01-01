@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "toggle",
+      "identity": "contract"
+    },
     "related": ["toggle-group", "switch", "button"]
   },
   "props": [
@@ -58,7 +61,7 @@
       "required": false,
       "default": "default",
       "values": ["default", "outline"],
-      "description": "`outline` has an edge before it is pressed, for a toggle that stands alone."
+      "description": "`outline` has no fill before it is pressed. Both have an edge of 3:1 or more."
     },
     {
       "name": "size",

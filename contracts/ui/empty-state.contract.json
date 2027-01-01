@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-empty-state",
+      "identity": "contract"
+    },
     "related": ["empty", "app-empty-state"]
   },
   "props": [
@@ -166,7 +169,13 @@
     {
       "say": "With nothing to do nothing is drawn.",
       "state": "words",
-      "select": "a, button",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "With nothing to do nothing is drawn.",
+      "state": "words",
+      "select": "button",
       "absent": true
     },
     {

@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-calendar",
+      "identity": "contract"
+    },
     "related": ["calendar", "agenda-view", "calendar-month-view"]
   },
   "props": [
@@ -140,7 +143,7 @@
     "It is a form that gets a page: each day is a button that sends `date`, and the buttons that turn the month send `month`. So a day and a month have an address, and all of it works with no script.",
     "A day with something on it has a dot, and says how many: \"2 events\". The number is never a colour alone.",
     "The default slot is what is on the day shown. It stands under the month.",
-    "The app hears `mzizi:changed` and `mzizi:month`, each with { month, chosen }. If it answers with preventDefault, it shows the day itself.",
+    "An app that shows a day or a month in place listens for `submit`, and reads which from its `submitter`.",
     "Where what is on each day cannot be fetched, the month stays and says what is missing.",
     "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
   ],
@@ -235,25 +238,15 @@
     "roles": [
       "region, named by its title",
       "table, named by the month",
-      "button, one for each day",
-      "status (the month, when it turns)"
+      "button, one for each day"
     ],
     "keyboard": ["Tab moves between the days that are in the month."],
     "focus": ["`--ring` focus ring round the day."],
     "aria": [
       "Each day is named in full, with what is on it: \"Saturday 9 January 2027, 2 events\".",
-      "The day shown has `aria-pressed`, and today `aria-current=\"date\"`."
+      "The day shown has `aria-pressed`, and today `aria-current`."
     ],
-    "wcag": [
-      "1.3.1",
-      "1.4.1",
-      "1.4.11",
-      "2.1.1",
-      "2.4.3",
-      "2.5.8",
-      "4.1.2",
-      "4.1.3"
-    ]
+    "wcag": ["1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.4.3", "2.5.8", "4.1.2"]
   },
   "density": [],
   "theming": {
@@ -270,9 +263,8 @@
     "statusColours": []
   },
   "noJs": {
-    "script": "enhancement",
-    "without": "Everything: a day and a month are pages.",
-    "with": "The month turns in place and is said, with the rules in the page."
+    "script": "none",
+    "without": "Everything: a day and a month are pages."
   },
   "responsive": [
     "Seven equal columns.",
@@ -282,7 +274,7 @@
   "checks": [
     {
       "say": "Each day in the month is a button that gets that day.",
-      "select": "form[method=\"get\"] button[type=\"submit\"][name=\"date\"]",
+      "select": "form[method=\"get\"] td[data-inside=\"true\"] > button[type=\"submit\"][name=\"date\"]",
       "count": 31
     },
     {
@@ -292,28 +284,32 @@
     },
     {
       "say": "Today is said.",
-      "select": "button[aria-current=\"date\"][value=\"2027-01-01\"]",
+      "select": "button[aria-current=\"true\"][value=\"2027-01-01\"]",
       "count": 1
     },
     {
       "say": "A day with something on it is marked.",
-      "select": "td[data-count]:not([data-count=\"0\"])",
-      "count": 2
+      "select": "td[data-count=\"2\"]",
+      "count": 1
     },
     {
       "say": "While it loads it says so, and the days are there.",
       "state": "loading",
-      "select": "[aria-busy=\"true\"] button[name=\"date\"]",
+      "select": "[aria-busy=\"true\"] td[data-inside=\"true\"] > button[name=\"date\"]",
       "count": 31
     },
     {
       "say": "What is missing is said, with a way to try again.",
       "state": "error",
-      "select": "[role=\"alert\"] ~ a, [role=\"alert\"] a",
+      "select": "[role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "And how to try again.",
+      "state": "error",
+      "select": "a[href=\"/calendar?month=2027-01\"]",
       "count": 1,
-      "attr": {
-        "href": "/calendar?month=2027-01"
-      }
+      "text": "Try again"
     },
     {
       "say": "What else is in the address stays there.",

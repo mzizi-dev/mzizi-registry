@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "filter-bar",
+      "identity": "contract"
+    },
     "related": ["app-filter-bar", "discover-category-chips", "toggle-group"]
   },
   "props": [
@@ -278,7 +281,13 @@
     {
       "say": "An address that runs a script is left out.",
       "state": "unsafe",
-      "select": "[href^=\"javascript\"], [action]",
+      "select": "a[href]",
+      "absent": true
+    },
+    {
+      "say": "The form stays on its own page.",
+      "state": "unsafe",
+      "select": "form[action]",
       "absent": true
     },
     {

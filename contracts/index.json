@@ -936,7 +936,7 @@
       "file": "app/notice.contract.json",
       "astro": "app-notice",
       "tsx": "app-notice",
-      "rs": null
+      "rs": "app-notice"
     },
     {
       "name": "app/icon-picker",
@@ -1008,7 +1008,7 @@
       "file": "ui/toggle.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "toggle"
     },
     {
       "name": "ui/toggle-group",
@@ -1017,7 +1017,7 @@
       "file": "ui/toggle-group.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "toggle-group"
     },
     {
       "name": "ui/theme-toggle",
@@ -1026,7 +1026,7 @@
       "file": "ui/theme-toggle.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "theme-toggle"
     },
     {
       "name": "ui/checkbox",
@@ -1035,7 +1035,7 @@
       "file": "ui/checkbox.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "checkbox"
     },
     {
       "name": "ui/switch",
@@ -1044,7 +1044,7 @@
       "file": "ui/switch.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "switch"
     },
     {
       "name": "ui/radio-group",
@@ -1053,7 +1053,7 @@
       "file": "ui/radio-group.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "radio-group"
     },
     {
       "name": "ui/select",
@@ -1062,7 +1062,7 @@
       "file": "ui/select.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "select"
     },
     {
       "name": "ui/textarea",
@@ -1071,7 +1071,7 @@
       "file": "ui/textarea.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "textarea"
     },
     {
       "name": "ui/rating",
@@ -1080,7 +1080,7 @@
       "file": "ui/rating.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "rating"
     },
     {
       "name": "ui/filter-bar",
@@ -1089,7 +1089,7 @@
       "file": "ui/filter-bar.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "filter-bar"
     },
     {
       "name": "ui/calendar",
@@ -1098,7 +1098,7 @@
       "file": "ui/calendar.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "calendar"
     },
     {
       "name": "ui/mzizi-calendar",
@@ -1107,7 +1107,7 @@
       "file": "ui/mzizi-calendar.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-calendar"
     },
     {
       "name": "ui/create-listing",
@@ -1116,7 +1116,7 @@
       "file": "ui/create-listing.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-create-listing"
     },
     {
       "name": "ui/spinner",
@@ -1125,7 +1125,7 @@
       "file": "ui/spinner.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "spinner"
     },
     {
       "name": "ui/progress",
@@ -1134,7 +1134,7 @@
       "file": "ui/progress.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "progress"
     },
     {
       "name": "ui/empty",
@@ -1143,7 +1143,7 @@
       "file": "ui/empty.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "empty"
     },
     {
       "name": "ui/empty-state",
@@ -1152,7 +1152,7 @@
       "file": "ui/empty-state.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-empty-state"
     },
     {
       "name": "ui/alert-banner",
@@ -1161,7 +1161,7 @@
       "file": "ui/alert-banner.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-alert-banner"
     },
     {
       "name": "ui/notification-item",
@@ -1170,7 +1170,7 @@
       "file": "ui/notification-item.contract.json",
       "astro": null,
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-notification-item"
     }
   ]
 }

@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-alert-banner",
+      "identity": "contract"
+    },
     "related": ["alert", "app-alert", "app-notice"]
   },
   "props": [
@@ -193,13 +196,25 @@
     {
       "say": "What is not given is not drawn.",
       "state": "watch",
-      "select": "a, form, button",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "Nor is a way to close it.",
+      "state": "watch",
+      "select": "form",
       "absent": true
     },
     {
       "say": "An address that runs a script is left out.",
       "state": "unsafe",
-      "select": "a, form",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "unsafe",
+      "select": "form",
       "absent": true
     }
   ]

@@ -30,6 +30,7 @@
 
 pub mod components;
 pub mod node;
+mod parts;
 
 pub use node::{Node, escape, render_to_string};
 

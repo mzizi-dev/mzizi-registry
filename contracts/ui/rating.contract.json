@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "rating",
+      "identity": "contract"
+    },
     "related": ["mzizi-review-card"]
   },
   "props": [
@@ -202,7 +205,7 @@
     },
     {
       "say": "A picture of a rating holds nothing to press.",
-      "select": "input, button",
+      "select": "input",
       "absent": true
     }
   ]

@@ -34,17 +34,11 @@
 //! - **Each other.** Every file is self-contained, as in `mzizi-ui`, so each stays readable and
 //!   portable on its own.
 
-#[path = "generated/mzizi-alert-banner.rs"]
-pub mod mzizi_alert_banner;
-
 #[path = "generated/mzizi-avatar-stack.rs"]
 pub mod mzizi_avatar_stack;
 
 #[path = "generated/mzizi-cover-header.rs"]
 pub mod mzizi_cover_header;
-
-#[path = "generated/mzizi-empty-state.rs"]
-pub mod mzizi_empty_state;
 
 #[path = "generated/mzizi-escalation-card.rs"]
 pub mod mzizi_escalation_card;
@@ -70,14 +64,10 @@ pub mod mzizi_suitability_card;
 #[path = "generated/mzizi-user-card.rs"]
 pub mod mzizi_user_card;
 
-pub use mzizi_alert_banner::{AlertSeverity, MziziAlertBanner, MziziAlertBannerProps};
 pub use mzizi_avatar_stack::{
     AvatarPerson, AvatarStackSize, MziziAvatarStack, MziziAvatarStackProps,
 };
 pub use mzizi_cover_header::{AvatarShape, CoverHeight, MziziCoverHeader, MziziCoverHeaderProps};
-pub use mzizi_empty_state::{
-    EmptyStateAction, EmptyStateDensity, MziziEmptyState, MziziEmptyStateProps,
-};
 pub use mzizi_escalation_card::{EscalationOption, MziziEscalationCard, MziziEscalationCardProps};
 pub use mzizi_gauge_card::{GaugeMineral, MziziGaugeCard, MziziGaugeCardProps};
 pub use mzizi_hero_stat::{MziziHeroStat, MziziHeroStatProps, SecondaryStat};
@@ -95,10 +85,8 @@ pub use mzizi_user_card::{MziziUserCard, MziziUserCardProps};
 ///
 /// The registry name is the one `/v1/rs/{name}` and `/v1/ui/{name}` answer to.
 pub const CONTRACTS: &[(&str, &str)] = &[
-    ("mzizi-alert-banner", mzizi_alert_banner::CONTRACT),
     ("mzizi-avatar-stack", mzizi_avatar_stack::CONTRACT),
     ("mzizi-cover-header", mzizi_cover_header::CONTRACT),
-    ("mzizi-empty-state", mzizi_empty_state::CONTRACT),
     ("mzizi-escalation-card", mzizi_escalation_card::CONTRACT),
     ("mzizi-gauge-card", mzizi_gauge_card::CONTRACT),
     ("mzizi-hero-stat", mzizi_hero_stat::CONTRACT),

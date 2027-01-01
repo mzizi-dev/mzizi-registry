@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "toggle-group",
+      "identity": "contract"
+    },
     "related": ["toggle", "segmented-control", "button-group"]
   },
   "props": [
@@ -78,7 +81,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "A <fieldset> with a <legend>. Each toggle is drawn as `toggle` draws it, with an edge.",
+    "A <fieldset> with a <legend>. Each toggle is drawn as `toggle` draws it.",
     "`single`: radio buttons, so the arrow keys move between them and one is always the answer once one is chosen. `multiple`: checkboxes.",
     "They wrap onto another line before they get narrower than their words.",
     "It carries no class of its own: `styles/pattern/mzizi-actions.css` draws both builds."

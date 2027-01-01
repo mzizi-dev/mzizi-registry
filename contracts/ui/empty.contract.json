@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "empty",
+      "identity": "contract"
+    },
     "related": ["mzizi-empty-state", "app-empty-state"]
   },
   "props": [

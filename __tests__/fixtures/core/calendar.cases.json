@@ -439,7 +439,8 @@
             }
           ],
           "previous": "2026-12",
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -884,7 +885,8 @@
             }
           ],
           "previous": "2027-02",
-          "next": "2027-04"
+          "next": "2027-04",
+          "kept": null
         },
         "state": { "month": "2027-03", "chosen": "2027-03-14" },
         "event": null,
@@ -1329,7 +1331,8 @@
             }
           ],
           "previous": "2026-12",
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -1783,7 +1786,8 @@
             }
           ],
           "previous": null,
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": "2027-01-12" },
         "event": "changed",
@@ -2237,7 +2241,8 @@
             }
           ],
           "previous": null,
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -2691,7 +2696,8 @@
             }
           ],
           "previous": null,
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": "2027-01-12" },
         "event": null,
@@ -3145,7 +3151,8 @@
             }
           ],
           "previous": "2027-01",
-          "next": null
+          "next": null,
+          "kept": "2027-01-12"
         },
         "state": { "month": "2027-02", "chosen": "2027-01-12" },
         "event": "month",
@@ -3599,7 +3606,8 @@
             }
           ],
           "previous": "2027-01",
-          "next": null
+          "next": null,
+          "kept": null
         },
         "state": { "month": "2027-02", "chosen": null },
         "event": null,
@@ -4053,7 +4061,8 @@
             }
           ],
           "previous": null,
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -4502,7 +4511,8 @@
             }
           ],
           "previous": "2026-11",
-          "next": "2027-01"
+          "next": "2027-01",
+          "kept": null
         },
         "state": { "month": "2026-12", "chosen": null },
         "event": "month",
@@ -4951,7 +4961,8 @@
             }
           ],
           "previous": "2028-01",
-          "next": "2028-03"
+          "next": "2028-03",
+          "kept": null
         },
         "state": { "month": "2028-02", "chosen": null },
         "event": "month",
@@ -5404,7 +5415,8 @@
             }
           ],
           "previous": "2026-12",
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -5852,7 +5864,8 @@
             }
           ],
           "previous": null,
-          "next": null
+          "next": null,
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": null },
         "event": null,
@@ -6333,7 +6346,8 @@
             }
           ],
           "previous": "2027-01",
-          "next": "2027-03"
+          "next": "2027-03",
+          "kept": null
         },
         "state": { "month": "2027-02", "chosen": null },
         "event": "month",
@@ -6786,7 +6800,8 @@
             }
           ],
           "previous": null,
-          "next": "2027-02"
+          "next": "2027-02",
+          "kept": null
         },
         "state": { "month": "2027-01", "chosen": "2027-01-15" },
         "event": null,

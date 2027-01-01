@@ -9,7 +9,10 @@
   "implementations": {
     "astro": null,
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-notification-item",
+      "identity": "contract"
+    },
     "related": ["mzizi-notification-center", "notification-list"]
   },
   "props": [
@@ -242,7 +245,13 @@
     {
       "say": "An address that runs a script is left out.",
       "state": "unsafe",
-      "select": "a, img",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "A picture that runs one too.",
+      "state": "unsafe",
+      "select": "img",
       "absent": true
     }
   ]

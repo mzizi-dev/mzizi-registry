@@ -158,6 +158,8 @@ function run(root: HTMLElement, core: Core): void {
           }),
         );
       if (type === "submit" && !(answer.event && go)) event.preventDefault();
+      // A button that the rules answered does not send the form as well, as it does with no script.
+      if (type === "click" && from.type === "submit") event.preventDefault();
     });
 }
 

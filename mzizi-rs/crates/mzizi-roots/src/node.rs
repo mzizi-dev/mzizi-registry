@@ -32,6 +32,28 @@
 //!
 //! Nothing here depends on Dioxus or on any renderer. Components produce a [`Node`] and call
 //! [`render_to_string`]; a browser or a server does the rest.
+//!
+//! # Writing a tree
+//!
+//! [`el`] starts an element and its methods add to it, in the order they are called:
+//!
+//! ```
+//! use mzizi_roots::node::{Node, el, render_to_string};
+//!
+//! let count: Option<u32> = None;
+//! let bell = el("button")
+//!     .attr("type", "button")
+//!     .flag("disabled", true)
+//!     .on("click", "open")
+//!     .text("Notifications")
+//!     .child(count.map(|n| el("span").text(n)));
+//! assert_eq!(
+//!     render_to_string(&[Node::from(bell)]),
+//!     r#"<button type="button" disabled="" data-on-click="open">Notifications</button>"#
+//! );
+//! ```
+
+use std::fmt::Display;
 
 /// One node of an element tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -96,6 +118,167 @@ impl Node {
     #[must_use]
     pub fn fragment(nodes: Vec<Node>) -> Self {
         Self::Fragment(nodes)
+    }
+}
+
+impl Node {
+    /// Nothing at all.
+    #[must_use]
+    pub const fn empty() -> Self {
+        Self::Fragment(Vec::new())
+    }
+
+    /// One node for each item, side by side.
+    pub fn each<I, N>(items: I, mut one: impl FnMut(I::Item) -> N) -> Self
+    where
+        I: IntoIterator,
+        N: Into<Self>,
+    {
+        Self::Fragment(items.into_iter().map(|item| one(item).into()).collect())
+    }
+}
+
+impl From<El> for Node {
+    fn from(el: El) -> Self {
+        Self::Element {
+            tag: el.tag,
+            attrs: el.attrs,
+            children: el.children,
+        }
+    }
+}
+
+impl From<&Node> for Node {
+    fn from(node: &Node) -> Self {
+        node.clone()
+    }
+}
+
+impl From<&str> for Node {
+    fn from(text: &str) -> Self {
+        Self::text(text)
+    }
+}
+
+impl From<String> for Node {
+    fn from(text: String) -> Self {
+        Self::Text(text)
+    }
+}
+
+impl From<Vec<Node>> for Node {
+    fn from(nodes: Vec<Node>) -> Self {
+        Self::Fragment(nodes)
+    }
+}
+
+impl From<&Vec<Node>> for Node {
+    fn from(nodes: &Vec<Node>) -> Self {
+        Self::Fragment(nodes.clone())
+    }
+}
+
+/// `None` is nothing at all.
+impl From<&Option<Node>> for Node {
+    fn from(node: &Option<Node>) -> Self {
+        node.clone().unwrap_or_else(Self::empty)
+    }
+}
+
+/// `None` is nothing at all.
+impl<N: Into<Node>> From<Option<N>> for Node {
+    fn from(node: Option<N>) -> Self {
+        node.map_or_else(Self::empty, Into::into)
+    }
+}
+
+/// An element being written. Start one with [`el`]; it turns into a [`Node`] where one is taken.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[must_use]
+pub struct El {
+    tag: &'static str,
+    attrs: Vec<(String, String)>,
+    children: Vec<Node>,
+}
+
+/// Start an element.
+pub const fn el(tag: &'static str) -> El {
+    El {
+        tag,
+        attrs: Vec::new(),
+        children: Vec::new(),
+    }
+}
+
+impl El {
+    /// Add an attribute.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `name` is not a plain HTML name, as [`Node::element`] does.
+    pub fn attr(mut self, name: &str, value: impl Display) -> Self {
+        assert!(is_plain_name(name), "invalid attribute name `{name}`");
+        self.attrs.push((name.to_owned(), value.to_string()));
+        self
+    }
+
+    /// Add an attribute when there is a value for it.
+    pub fn attr_opt(self, name: &str, value: Option<impl Display>) -> Self {
+        match value {
+            Some(value) => self.attr(name, value),
+            None => self,
+        }
+    }
+
+    /// Add an attribute that is there or not, such as `disabled`.
+    pub fn flag(self, name: &str, on: bool) -> Self {
+        if on { self.attr(name, "") } else { self }
+    }
+
+    /// Add the attributes a caller passed. A name that is not a plain HTML name is left out when the
+    /// tree is written.
+    pub fn attrs(mut self, attributes: &[(String, String)]) -> Self {
+        self.attrs.extend_from_slice(attributes);
+        self
+    }
+
+    /// The classes a caller passed, after the component's own.
+    pub fn extra_class(mut self, extra: &str) -> Self {
+        if extra.is_empty() {
+            return self;
+        }
+        match self.attrs.iter_mut().find(|(name, _)| name == "class") {
+            Some((_, class)) if !class.is_empty() => {
+                class.push(' ');
+                class.push_str(extra);
+                self
+            }
+            Some((_, class)) => {
+                extra.clone_into(class);
+                self
+            }
+            None => self.attr("class", extra),
+        }
+    }
+
+    /// Name what an event on this element means, for the script that answers it: `on("click", "dismiss")`.
+    pub fn on(self, event: &str, action: &str) -> Self {
+        self.attr(&format!("data-on-{event}"), action)
+    }
+
+    /// Add a child. `None` adds nothing.
+    pub fn child(mut self, child: impl Into<Node>) -> Self {
+        match child.into() {
+            Node::Fragment(nodes) => self.children.extend(nodes),
+            node => self.children.push(node),
+        }
+        self
+    }
+
+    /// Add text.
+    pub fn text(mut self, text: impl Display) -> Self {
+        self.children.push(Node::Text(text.to_string()));
+        self
     }
 }
 
