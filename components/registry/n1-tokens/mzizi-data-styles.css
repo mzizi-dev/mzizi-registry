@@ -1,0 +1,343 @@
+/* GENERATED from styles/pattern/mzizi-data.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-data.css: the Mzizi look of what is counted and what is in order: a table,
+ * a bar chart, one figure, a place on a leaderboard, the days of a timeline, and when
+ * or where something is.
+ *
+ * It targets the attributes that table, app-bar-chart, stats-card,
+ * mzizi-leaderboard-row, mzizi-timeline and mzizi-meta-tile emit, and reads values only from
+ * tokens.css. Load it once, after mzizi-parts.css.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --card --elevation-soft --foreground --fs-body --fs-body-lg
+ *   --fs-h2 --fs-h3 --fs-h4 --fs-small --muted --muted-foreground --primary --r-full
+ *   --radius-unit --ring --space-card --space-card-stack --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A table ──────────────────────────────────────────────────────────────── */
+
+[data-slot="table-container"] {
+  container: mzizi-table / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: calc(var(--radius-unit) * 2);
+  color: var(--foreground);
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="table"] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  /* A column never gets so narrow that words break into letters: the frame scrolls. */
+  & :is(th, td) {
+    min-width: 4.375rem;
+    padding: 0.875rem;
+    border-block-end: 1px solid var(--border);
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+    &:first-child { min-width: 7rem; }
+    &[data-align="end"] { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  }
+  & thead :is(th, td) { color: var(--muted-foreground); font-weight: 500; vertical-align: bottom; }
+  & tbody th { font-weight: 500; }
+  & tfoot :is(th, td) { font-weight: 600; }
+  & > :last-child > tr:last-child > :is(th, td) { border-block-end: 0; }
+  @media (hover: hover) { & tbody tr:hover { background-color: color-mix(in oklab, var(--foreground) 5%, transparent); } }
+}
+[data-slot="table-caption"] { padding-block-end: 0.5625rem; font-size: var(--fs-body); font-weight: 600; text-align: start; }
+[data-slot="table"] [data-slot="table-empty"] { padding-block: 1.75rem; color: var(--muted-foreground); text-align: center; }
+
+/* More than three columns: each row is a card of its own where they have no room beside each other. */
+@container mzizi-table (max-width: 35rem) {
+  [data-slot="table"][data-folds="true"] {
+    &, & > :is(caption, tbody, tfoot), & tr { display: block; }
+    & > thead { position: absolute; width: 1px; height: 1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */ overflow: hidden; clip-path: inset(50%); }
+    & tr { padding-block: 0.875rem; border-block-end: 1px solid var(--border); }
+    & > :last-child > tr:last-child { border-block-end: 0; }
+    & :is(th, td) {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 0.875rem; /* mzizi-spacing-exempt: a name and its figure, which are one line until they have to be two */
+      min-width: 0;
+      padding: 0.1875rem 0; /* mzizi-spacing-exempt: the lines of one row, and the frame round the table carries the inset */
+      border-block-end: 0;
+      text-align: start;
+    }
+    & td[data-label]::before {
+      content: attr(data-label);
+      content: attr(data-label) / "";
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+    & :is(tbody, tfoot) th { font-size: var(--fs-body); font-weight: 600; }
+    & [data-slot="table-empty"] { display: block; text-align: center; }
+  }
+}
+
+/* ── The cards ────────────────────────────────────────────────────────────── */
+
+:is([data-slot="stats-card"], [data-slot="bar-chart"]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-card);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & p { margin: 0; }
+}
+
+/* ── One figure ───────────────────────────────────────────────────────────── */
+
+[data-slot="stats-card"] { gap: 0.4375rem; }
+[data-slot="stats-head"] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.875rem;
+  color: var(--muted-foreground);
+  & > svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="stats-title"] { margin: 0; font-family: inherit; font-size: var(--fs-small); font-weight: 500; line-height: 1.5; }
+[data-slot="stats-value"] { font-size: var(--fs-h2); font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+[data-slot="stats-note"] { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.5625rem; font-size: var(--fs-small); }
+[data-slot="stats-about"] { color: var(--muted-foreground); }
+
+/* ── Bars ─────────────────────────────────────────────────────────────────── */
+
+[data-slot="bar-chart"] { container: mzizi-chart / inline-size; gap: 1.3125rem; width: 100%; }
+[data-slot="chart-head"] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-card-stack) 0.875rem; }
+[data-slot="chart-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+[data-slot="chart-caption"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="chart-none"] { padding-block: 1.75rem; color: var(--muted-foreground); text-align: center; }
+[data-slot="bar-chart"] [data-bar] { display: block; width: 100%; fill: var(--primary); forced-color-adjust: auto; }
+[data-slot="chart-plot"] { display: flex; align-items: flex-end; height: 12.25rem; border-block-end: 1px solid var(--border); }
+[data-slot="chart-column"] {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding-inline: 0.5px; /* mzizi-spacing-exempt: a hairline between one bar and the next */
+  & > [data-bar] { height: 100%; }
+  &[data-missing] > [data-bar] { fill: var(--muted-foreground); }
+}
+[data-slot="chart-axis"] { display: flex; height: 1.75rem; padding-block-start: 0.4375rem; color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="chart-tick"] {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  & > span { position: absolute; inset-inline-start: 50%; translate: -50% 0; white-space: nowrap; }
+  &:dir(rtl) > span { translate: 50% 0; }
+  &:first-child > span { inset-inline-start: 0; translate: none; }
+  &:last-child:not(:first-child) > span { inset-inline: auto 0; translate: none; }
+  & > [data-room="wide"] { display: none; }
+}
+@container mzizi-chart (min-width: 28rem) {
+  [data-slot="chart-tick"] {
+    & > [data-room="wide"] { display: inline; }
+    & > [data-room="narrow"] { display: none; }
+  }
+}
+/* The name of a bar has the whole width of a narrow chart, and stands beside it in a wide one. */
+[data-slot="chart-rows"] { display: flex; flex-direction: column; gap: 0.875rem; margin: 0; padding: 0; /* mzizi-spacing-exempt: the native list's reset */ list-style: none; font-size: var(--fs-small); }
+[data-slot="chart-row"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-card-stack) 0.875rem;
+  & > [data-slot="chart-label"] { grid-column: 1 / -1; }
+  & > [data-bar] { height: 0.75rem; border-radius: var(--r-full); background-color: color-mix(in oklab, var(--foreground) 7%, transparent); }
+}
+[data-slot="chart-value"] {
+  min-width: 2.625rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  &[data-unknown] { color: var(--muted-foreground); font-weight: 400; }
+}
+@container mzizi-chart (min-width: 35rem) {
+  [data-slot="chart-row"] {
+    grid-template-columns: minmax(0, 12.25rem) minmax(0, 1fr) auto;
+    & > [data-slot="chart-label"] { grid-column: 1; }
+  }
+}
+[data-slot="chart-figures"] {
+  & > summary {
+    display: flow-root list-item;
+    min-height: var(--target-floor);
+    box-sizing: border-box;
+    padding-block: 0.5625rem;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  & [data-unknown] { color: var(--muted-foreground); }
+  /* The card carries the inset, so the table adds none of its own at its two edges, and the names take what the figures leave. */
+  & [data-slot="table"] :is(th, td) {
+    &:first-child { width: 100%; padding-inline-start: 0; } /* mzizi-spacing-exempt: the card's own inset is beside it */
+    &:last-child { padding-inline-end: 0; } /* mzizi-spacing-exempt: the card's own inset is beside it */
+  }
+}
+
+/* ── A place on a leaderboard ─────────────────────────────────────────────── */
+
+[data-slot="mzizi-leaderboard-row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-card-stack) 0.75rem;
+  box-sizing: border-box;
+  padding: 0.5625rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  list-style: none;
+  overflow-wrap: anywhere;
+  &[aria-current] { background-color: color-mix(in oklab, var(--foreground) 5%, transparent); }
+  @media (forced-colors: active) { &[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } }
+  & [data-slot="trend"] { font-size: var(--fs-small); }
+}
+[data-slot="leaderboard-place"] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.75rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  [data-position="1"] &, [data-position="2"] &, [data-position="3"] & {
+    height: 1.75rem;
+    border-radius: var(--r-full);
+    background-color: var(--foreground);
+    color: var(--background);
+    font-weight: 600;
+  }
+}
+/* The place, the face and the name stay together. The score is beside them where the whole name fits, and under them where it does not. */
+[data-slot="leaderboard-who"] { display: flex; flex: 1 1 auto; align-items: center; gap: 0.5625rem; min-width: 0; }
+[data-slot="leaderboard-named"] { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.4375rem; min-width: 0; }
+[data-slot="leaderboard-name"] { font-weight: 500; }
+[data-slot="leaderboard-end"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-card-stack) 0.75rem; }
+[data-slot="leaderboard-score"] { font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
+
+/* ── The days of a timeline ───────────────────────────────────────────────── */
+
+[data-slot="mzizi-timeline"] {
+  container: mzizi-timeline / inline-size;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the native list's reset */
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+[data-slot="timeline-empty"] { margin: 0; color: var(--muted-foreground); }
+[data-slot="timeline-day"] { display: flex; flex-direction: column; gap: 0.5625rem; }
+[data-slot="timeline-date"] {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+}
+:is([data-slot="timeline-weekday"], [data-slot="timeline-month"], [data-slot="timeline-facts"]) { color: var(--muted-foreground); }
+[data-slot="timeline-rows"] { display: flex; flex-direction: column; gap: 0.5625rem; min-width: 0; margin: 0; padding: 0; /* mzizi-spacing-exempt: the native list's reset */ list-style: none; }
+[data-slot="timeline-row"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+}
+/* The words have a line of their own, and what goes with them stands beside them where there is room. */
+[data-slot="timeline-words"] { display: flex; flex: 1 1 100%; flex-direction: column; gap: var(--space-card-stack); min-width: 0; }
+[data-slot="timeline-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+[data-slot="timeline-facts"] { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.875rem; font-size: var(--fs-small); }
+[data-slot="timeline-picture"] {
+  display: block;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-unit);
+  background-color: var(--muted);
+  & > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+/* The day stands beside what is on it once the words beside it keep a full phone's width. */
+@container mzizi-timeline (min-width: 28rem) {
+  [data-slot="timeline-day"] { display: grid; grid-template-columns: 2.625rem minmax(0, 1fr); gap: 0.75rem; }
+  [data-slot="timeline-date"] {
+    padding-block-start: 0.5625rem;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    text-align: center;
+    & > time { display: flex; flex-direction: column; align-items: center; }
+  }
+  [data-slot="timeline-number"] { font-size: var(--fs-h3); font-weight: 600; }
+  [data-slot="timeline-words"] { flex-basis: 12.5rem; }
+}
+
+/* ── When or where ────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-meta-tile"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--foreground);
+}
+[data-slot="meta-chip"] {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.0625rem;
+  height: 3.0625rem;
+  border-radius: var(--radius-unit);
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary);
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+/* mzizi-spacing-exempt: one word and one number, each on a line of its own that never wraps */
+[data-slot="meta-month"] { font-size: var(--fs-small); font-weight: 500; line-height: 1.2; }
+/* mzizi-spacing-exempt: as above */
+[data-slot="meta-day"] { font-size: var(--fs-h4); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* The words keep a line's width, and what is at the end goes under them before they give any up. */
+[data-slot="meta-words"] {
+  flex: 1 1 min(10.5rem, 100% - 3.9375rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  & > p { margin: 0; line-height: 1.5; }
+}
+[data-slot="meta-caption"],
+[data-slot="meta-secondary"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="meta-primary"] { font-size: var(--fs-body); font-weight: 600; }

@@ -63,6 +63,10 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   rsvp-button, ticket-card and timeline.
 - **`kit`**: what a part is put together from: a picture, a face, an icon with a fact, a button that sends a form, and
   a name that is the one link of a whole card. Use it before you write one.
+- **`styles`**: the stylesheets that draw the components, the same files a React or Astro app gets, built
+  with Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, and
+  `styles::for_parts(&["map-zoom"])` for what you use. Serve it as `text/css`, or leave it out and bring
+  your own look.
 - **`brand`**: alert banner, cover header, empty state, escalation card, gauge card,
   hero stat, stats row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
@@ -77,8 +81,9 @@ it**.
 
 These also write Tailwind classes over Mzizi's CSS custom properties, the same classes as their React
 builds, while the `tailwind` feature is on: device-code, input, label, skeleton, status-badge,
-every brand component and every shell component. Turn the feature off and they write no class at all,
-so you can style them from `tokens.css` with your own rules.
+every brand component and every shell component. An app with no Tailwind gets a plain rule for each of
+those classes from `styles`. Turn the feature off and they write no class at all, so you can style them
+from `tokens.css` with your own rules.
 
 The other primitives never write a class. Their look is a plain stylesheet built on the tokens: `button`
 in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map

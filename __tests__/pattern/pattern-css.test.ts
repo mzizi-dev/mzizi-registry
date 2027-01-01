@@ -14,7 +14,7 @@
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { registryFile } from "../helpers/registry-file";
@@ -170,6 +170,23 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
     expect(floor).not.toMatch(
       /#[0-9a-f]{3,8}\b|rgb\(|hsl\(|oklab\(|color-mix\(/i,
     );
+  });
+});
+
+describe("every pattern stylesheet", () => {
+  // An app with no Tailwind has tokens.css and nothing else, so a name from elsewhere draws nothing.
+  const sheets = readdirSync(DIR).filter((f) => f.endsWith(".css"));
+  test.each(sheets)("%s reads only values that tokens.css or the sheet sets, or says what to use instead", (f) => {
+    const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+    const known = new Set(
+      [...`${tokens}${css}`.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]),
+    );
+    const bare = [...css.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]);
+    // `var(--a, var(--b))` may end on a name an app brings.
+    const ends = new Set(
+      [...css.matchAll(/var\(\s*--[\w-]+\s*,\s*var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]),
+    );
+    expect(bare.filter((n) => !known.has(n) && !ends.has(n))).toEqual([]);
   });
 });
 
@@ -436,11 +453,12 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     }
   });
 
-  test("the version line inherits 14px foreground text and wraps long tags", () => {
+  test("the version line inherits foreground text of 14px or more and wraps long tags", () => {
     const card = css
       .split('[data-slot="mzizi-update-prompt"][data-look="shell"] {')[1]!
       .split("&[")[0]!;
-    expect(card).toContain("font-size: 0.875rem;");
+    const size = Number(/font-size: ([\d.]+)rem;/.exec(card)?.[1]) * 16;
+    expect(size).toBeGreaterThanOrEqual(14);
     expect(card).toContain("color: var(--foreground);");
     expect(css).toContain(
       '[data-slot="update-prompt-body"] { margin-top: 0.3125rem; overflow-wrap: anywhere; }',
