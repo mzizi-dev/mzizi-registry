@@ -7,10 +7,10 @@
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! NYUCHI DOCS ENGINE — N10 documentation, Dioxus.
+//! NYUCHI DOCS ENGINE — N10 documentation, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-docs-engine.tsx`, sharing its contract: the same `data-slot`,
-//! the same sidebar/main split, and the same class strings, so a Dioxus app renders markup a
+//! the same sidebar/main split, and the same class strings, so a Rust host renders markup a
 //! React-authored stylesheet already styles.
 //!
 //! # Two accessibility defects in the TypeScript, fixed here
@@ -48,7 +48,8 @@
 //! node renders `N{n}` — so the visible damage is smaller than in the changelog renderer, but
 //! it is the same literal going stale. [`node_label`] takes the table as data.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// One documentation page.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -62,7 +63,7 @@ pub struct DocPage {
     /// Optional finer grouping. Carried for parity with the `.tsx` and the
     /// `documentation_pages` column; the sidebar groups by `category` alone.
     pub subcategory: Option<String>,
-    /// Markdown/MDX body. Rendered by the host — see [`DocsEngineProps::render_content`].
+    /// Markdown/MDX body. Rendered by the host — see [`DocsEngineProps::content`].
     pub content: String,
     /// Short summary.
     pub description: Option<String>,
@@ -210,57 +211,73 @@ const RELATED_NODE: &str =
 const PROSE: &str = "prose prose-sm max-w-none text-foreground";
 const FALLBACK_CONTENT: &str = "font-sans text-sm leading-relaxed whitespace-pre-wrap";
 
-/// Join a base class string with a consumer's extra classes.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
+/// What a person can do on the portal. The markup names each one: see [`crate::event`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The search text changed: what the field holds now.
+    Search(String),
+    /// A page was chosen: its slug.
+    Navigate(String),
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "search" => Self::Search(event.value.to_owned()),
+            "navigate" => Self::Navigate(event.arg.to_owned()),
+            _ => return None,
+        })
     }
 }
 
-/// Props for [`DocsEngine`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct DocsEngineProps {
     /// Every page the portal knows about.
     pub pages: Vec<DocPage>,
     /// Slug of the page on screen.
-    #[props(default)]
     pub current_slug: Option<String>,
-    /// Called when a sidebar entry is chosen.
-    #[props(default)]
-    pub on_navigate: Option<EventHandler<String>>,
     /// Current search text.
-    #[props(default)]
     pub search: String,
-    /// Called as the search box changes. Absent hides the search box, as in the `.tsx`.
-    #[props(default)]
-    pub on_search: Option<EventHandler<String>>,
-    /// Render the page body. Absent falls back to preformatted text.
-    ///
-    /// The host owns markdown/MDX, exactly as in the `.tsx` — this component does layout and
-    /// navigation and deliberately ships no renderer.
-    #[props(default)]
-    pub render_content: Option<Callback<DocPage, Element>>,
+    /// Shows the search box, which sends [`Action::Search`].
+    pub searchable: bool,
+    /// The current page's body, rendered by the host, for example with
+    /// `mzizi_roots::components::markdown_renderer`. Without it the source shows as plain text.
+    pub content: Option<Node>,
     /// Node labels. Empty means [`default_node_labels`].
-    #[props(default)]
     pub node_labels: Vec<NodeLabel>,
     /// Extra classes, merged onto the root.
-    #[props(default)]
     pub class: String,
     /// Any other root attributes.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
+    pub attributes: Vec<(String, String)>,
+}
+
+impl DocsEngineProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(pages: Vec<DocPage>) -> Self {
+        Self {
+            pages,
+            current_slug: None,
+            search: String::new(),
+            searchable: false,
+            content: None,
+            node_labels: Vec::new(),
+            class: String::new(),
+            attributes: Vec::new(),
+        }
+    }
 }
 
 /// The documentation portal: sidebar navigation plus a rendered page.
-#[component]
-pub fn DocsEngine(props: DocsEngineProps) -> Element {
+#[must_use]
+pub fn node(props: &DocsEngineProps) -> Node {
     let current_page = props
         .current_slug
         .as_ref()
-        .and_then(|slug| props.pages.iter().find(|p| &p.slug == slug))
-        .cloned();
+        .and_then(|slug| props.pages.iter().find(|p| &p.slug == slug));
 
     let filtered = filter_pages(&props.pages, &props.search);
     let cats = categories(&filtered);
@@ -274,138 +291,153 @@ pub fn DocsEngine(props: DocsEngineProps) -> Element {
 
     let searching = !props.search.trim().is_empty();
 
-    // Read before the `if let` below consumes `current_page`.
-    let main_label = current_page
-        .as_ref()
-        .map_or_else(|| "Documentation".to_owned(), |p| p.title.clone());
+    let main_label = current_page.map_or("Documentation", |p| p.title.as_str());
 
-    rsx! {
-        div {
-            "data-slot": "mzizi-docs-engine",
-            "data-portal": "https://mzizi.dev/components/mzizi-docs-engine",
-            class: join(ROOT, &props.class),
-            ..props.attributes,
-
-            aside { class: ASIDE, "aria-label": "Documentation navigation",
-
-                if let Some(on_search) = props.on_search {
-                    div { class: "mb-4",
-                        label { r#for: "docs-search", class: "sr-only", "Search documentation" }
-                        input {
-                            id: "docs-search",
-                            value: "{props.search}",
-                            placeholder: "Search docs...",
-                            class: SEARCH_INPUT,
-                            oninput: move |e| on_search.call(e.value()),
-                        }
-                    }
-                }
-
-                if cats.is_empty() && searching {
-                    p { class: "px-2 text-sm text-muted-foreground", "No results for \"{props.search}\"" }
-                }
-
-                for cat in cats.iter() {
-                    div { key: "{cat}", class: "mb-4",
-                        p { class: CATEGORY_HEADING, "{category_label(cat)}" }
-                        // A real list of real buttons. The `.tsx` puts role="list" on the
-                        // nav and role="listitem" on each button, which takes the button
-                        // role away from every control here.
-                        nav {
-                            ul { class: "contents",
-                                for p in filtered.iter().filter(|p| &p.category == cat) {
-                                    li { key: "{p.slug}",
-                                        {
-                                            let is_current = props.current_slug.as_deref() == Some(p.slug.as_str());
-                                            let slug = p.slug.clone();
-                                            // Hoisted: an rsx format string takes an ident or a
-                                            // simple expression, not an `if` block.
-                                            let item_class = format!(
-                                                "{NAV_ITEM} {}",
-                                                if is_current { NAV_ITEM_CURRENT } else { NAV_ITEM_IDLE }
-                                            );
-                                            let current = if is_current { "page" } else { "false" };
-                                            rsx! {
-                                                button {
-                                                    class: "{item_class}",
-                                                    "aria-current": "{current}",
-                                                    onclick: move |_| {
-                                                        if let Some(nav) = props.on_navigate {
-                                                            nav.call(slug.clone());
-                                                        }
-                                                    },
-                                                    "{p.title}"
-                                                }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-docs-engine")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-docs-engine",
+            )
+            .class(ROOT)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(
+                el("aside")
+                    .class(ASIDE)
+                    .attr("aria-label", "Documentation navigation")
+                    .child(props.searchable.then(|| {
+                        el("div")
+                            .class("mb-4")
+                            .child(
+                                el("label")
+                                    .attr("for", "docs-search")
+                                    .class("sr-only")
+                                    .text("Search documentation"),
+                            )
+                            .child(
+                                el("input")
+                                    .attr("id", "docs-search")
+                                    .attr("value", &props.search)
+                                    .attr("placeholder", "Search docs...")
+                                    .class(SEARCH_INPUT)
+                                    .on("input", "search"),
+                            )
+                    }))
+                    .child((cats.is_empty() && searching).then(|| {
+                        el("p")
+                            .class("px-2 text-sm text-muted-foreground")
+                            .text(format_args!("No results for \"{}\"", props.search))
+                    }))
+                    .child(Node::each(cats.iter(), |cat| {
+                        el("div")
+                            .class("mb-4")
+                            .child(el("p").class(CATEGORY_HEADING).text(category_label(cat)))
+                            .child(el("nav").child(el("ul").class("contents").child(Node::each(
+                                filtered.iter().filter(|p| &p.category == cat),
+                                |p| {
+                                    el("li").child({
+                                        let is_current =
+                                            props.current_slug.as_deref() == Some(p.slug.as_str());
+                                        let item_class = format!(
+                                            "{NAV_ITEM} {}",
+                                            if is_current {
+                                                NAV_ITEM_CURRENT
+                                            } else {
+                                                NAV_ITEM_IDLE
                                             }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            main {
-                class: MAIN,
-                "aria-label": "{main_label}",
-
+                                        );
+                                        let current = if is_current { "page" } else { "false" };
+                                        Node::from(
+                                            el("button")
+                                                .class(item_class)
+                                                .attr("aria-current", current)
+                                                .on("click", "navigate")
+                                                .arg(&p.slug)
+                                                .text(&p.title),
+                                        )
+                                    })
+                                },
+                            ))))
+                    })),
+            )
+            .child(el("main").class(MAIN).attr("aria-label", main_label).child(
                 if let Some(page) = current_page {
-                    article { class: "max-w-3xl",
-                        header { class: "mb-8 border-b border-border pb-6",
-                            h1 { class: PAGE_TITLE, "{page.title}" }
-
-                            if let Some(description) = page.description.as_ref() {
-                                p { class: PAGE_DESCRIPTION, "{description}" }
-                            }
-
-                            div { class: "mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground",
-                                if let Some(version) = page.version.as_ref() {
-                                    span { class: "font-mono", "v{version}" }
-                                }
-                                if let Some(updated) = page.updated_at.as_ref() {
-                                    time { "Updated {updated}" }
-                                }
-                            }
-
-                            if !page.related_nodes.is_empty() {
-                                div {
-                                    class: "mt-3 flex flex-wrap gap-2",
-                                    "aria-label": "Related ecosystem nodes",
-                                    for n in page.related_nodes.iter().copied() {
-                                        {
-                                            let label = node_label(labels, n);
-                                            rsx! {
-                                                span { key: "{n}", class: RELATED_NODE, title: "{label}", "{label}" }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        div { class: PROSE,
-                            if let Some(render) = props.render_content {
-                                {render.call(page.clone())}
-                            } else {
-                                pre { class: FALLBACK_CONTENT, "{page.content}" }
-                            }
-                        }
-                    }
+                    Node::from(
+                        el("article")
+                            .class("max-w-3xl")
+                            .child(
+                                el("header")
+                                    .class("mb-8 border-b border-border pb-6")
+                                    .child(el("h1").class(PAGE_TITLE).text(&page.title))
+                                    .child(page.description.as_ref().map(|description| {
+                                        el("p").class(PAGE_DESCRIPTION).text(description)
+                                    }))
+                                    .child(
+                                        el("div")
+                                            .class(
+                                                "mt-4 flex flex-wrap items-center gap-3 text-xs \
+                                                text-muted-foreground",
+                                            )
+                                            .child(page.version.as_ref().map(|version| {
+                                                el("span")
+                                                    .class("font-mono")
+                                                    .text(format_args!("v{version}"))
+                                            }))
+                                            .child(page.updated_at.as_ref().map(|updated| {
+                                                el("time").text(format_args!("Updated {updated}"))
+                                            })),
+                                    )
+                                    .child((!page.related_nodes.is_empty()).then(|| {
+                                        el("div")
+                                            .class("mt-3 flex flex-wrap gap-2")
+                                            .attr("aria-label", "Related ecosystem nodes")
+                                            .child(Node::each(
+                                                page.related_nodes.iter().copied(),
+                                                |n| {
+                                                    let label = node_label(labels, n);
+                                                    Node::from(
+                                                        el("span")
+                                                            .class(RELATED_NODE)
+                                                            .attr("title", &label)
+                                                            .text(label),
+                                                    )
+                                                },
+                                            ))
+                                    })),
+                            )
+                            .child(el("div").class(PROSE).child(
+                                if let Some(content) = &props.content {
+                                    Node::from(content)
+                                } else {
+                                    Node::from(
+                                        el("pre").class(FALLBACK_CONTENT).text(&page.content),
+                                    )
+                                },
+                            )),
+                    )
                 } else {
-                    div { class: "flex h-full items-center justify-center",
-                        p { class: "text-muted-foreground",
-                            if props.pages.is_empty() {
-                                "No documentation pages found."
-                            } else {
-                                "Select a page from the sidebar."
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+                    Node::from(
+                        el("div")
+                            .class("flex h-full items-center justify-center")
+                            .child(el("p").class("text-muted-foreground").child(
+                                if props.pages.is_empty() {
+                                    Node::text("No documentation pages found.")
+                                } else {
+                                    Node::text("Select a page from the sidebar.")
+                                },
+                            )),
+                    )
+                },
+            )),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &DocsEngineProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

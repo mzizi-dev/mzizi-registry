@@ -1,9 +1,9 @@
 //! Contract tests — N10's Rust renderers against their TypeScript siblings.
 //!
-//! Same purpose and same method as `mzizi-ui`'s suite: `cargo check` proves the `.rs`
+//! Same purpose and same method as `mzizi-roots`' suites: `cargo check` proves the `.rs`
 //! compiles, and cannot prove `mzizi-docs-engine.rs` and `mzizi-docs-engine.tsx` are the
 //! SAME component. Two files can each be valid and still disagree about a `data-slot`, a
-//! class or an `aria-label`, and the symptom is a Dioxus portal rendering markup the shared
+//! class or an `aria-label`, and the symptom is a Rust portal rendering markup the shared
 //! stylesheet does not style — which looks like a CSS bug in a repo where nothing is wrong.
 //!
 //! The TypeScript is the reference because it is the incumbent: it is what every consumer

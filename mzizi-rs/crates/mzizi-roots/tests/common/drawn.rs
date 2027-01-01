@@ -1,113 +1,117 @@
-//! The parts of the Layout, Overlays and Site families, drawn from the states their contracts declare.
-//!
-//! They are asked for as an Astro or a React app asks for them: by name, with the contract's own props
-//! as JSON, through `mzizi_roots::draw`. So what holds here holds there. `contracts.rs` holds the
-//! markup to the contracts and `components.rs` to its goldens.
+//! Holds a component's markup to `tests/drawn/<component>/<state>.html` in the crate under test.
 
-use mzizi_roots::draw::draw;
-use serde_json::{Value, json};
+use std::collections::BTreeSet;
+use std::fs;
+use std::path::PathBuf;
 
-/// The registry builds [`render`] draws.
-pub const RENDERED: &[&str] = &[
-    "app-brand-mark",
-    "app-page-header",
-    "app-quick-search",
-    "card-deck",
-    "dialog",
-    "discover-card",
-    "discover-category-chip",
-    "discover-category-chips",
-    "discover-detail-actions",
-    "discover-detail-hero",
-    "discover-hero",
-    "discover-meta-list",
-    "discover-result-grid",
-    "discover-search",
-    "discover-section",
-    "drawer",
-    "dropdown-menu",
-    "lazy-section",
-    "mzizi-action-sheet",
-    "mzizi-cover-wash-header",
-    "popover",
-    "separator",
-    "sheet",
-    "site-mineral-strip",
-    "tooltip",
+/// The classes the cases pass in, as they are written.
+const PASSED: &[&str] = &[
+    "mt-2",
+    "w-full",
+    "h-10 w-full",
+    "x",
+    "y",
+    "text-gold-text",
+    "a&#38;b&#60;c&#62;d&#34;e&#39;f ünï",
 ];
 
-/// The markup a contract writes in a slot, with its attributes in double quotes, as every build writes
-/// them.
-fn quoted(html: &str) -> String {
-    let mut in_tag = false;
-    html.chars()
-        .map(|c| {
-            in_tag = (in_tag || c == '<') && c != '>';
-            if in_tag && c == '\'' { '"' } else { c }
-        })
-        .collect()
+/// The states a test has drawn, and the ones that came out different.
+pub struct Drawn {
+    root: PathBuf,
+    seen: BTreeSet<String>,
+    wrong: Vec<String>,
 }
 
-/// What an app gives a brand mark, where the other builds look a brand up in a list: its name and its
-/// two marks.
-fn brand(props: &mut Value) {
-    let slug = props["brand"].as_str().unwrap_or("nyuchi").to_owned();
-    let (name, mark) = match slug.as_str() {
-        "mukoko" => ("Mukoko", "mukoko-icon"),
-        "kweli" => ("Kweli", "kweli-mark"),
-        _ => ("Nyuchi", "nyuchi-mark"),
-    };
-    props["brand"] = json!(slug);
-    props["name"] = json!(name);
-    props["light"] = json!(format!("/{mark}-light.png"));
-    props["dark"] = json!(format!("/{mark}-dark.png"));
-}
-
-/// Render one state (`{ props, slots }`), or `None` when the registry name is not one of these parts.
-pub fn render(registry: &str, state: &Value) -> Option<String> {
-    if !RENDERED.contains(&registry) {
-        return None;
-    }
-    let mut props = state["props"].clone();
-    // A Rust build names no app, so the app says what its own links say and where they start. These
-    // are what the other builds say where nothing is given.
-    let says: &[(&str, &str)] = match registry {
-        "discover-card" => &[("appLabel", "Open in Mukoko")],
-        "discover-detail-actions" => &[
-            ("label", "Open in Mukoko"),
-            (
-                "hint",
-                "Opens in the Mukoko app, or on the web if you don't have it.",
-            ),
-            ("openAt", "https://mukoko.com/open"),
-        ],
-        _ => &[],
-    };
-    for (name, text) in says {
-        if props.get(*name).is_none() {
-            props[*name] = json!(text);
+impl Drawn {
+    pub fn new() -> Self {
+        Self {
+            root: PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/drawn"),
+            seen: BTreeSet::new(),
+            wrong: Vec::new(),
         }
     }
-    if registry == "app-brand-mark" {
-        brand(&mut props);
+
+    /// `html` is what `tests/drawn/<state>.html` holds, apart from the actions it names.
+    pub fn is(&mut self, state: &str, html: &str) {
+        assert!(self.seen.insert(state.to_owned()), "{state} is drawn twice");
+        let path = self.root.join(format!("{state}.html"));
+        let html = without_actions(html);
+        if cfg!(not(feature = "tailwind")) {
+            let drawn = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+            let (html, classes) = without_classes(&html);
+            assert_eq!(html, without_classes(&drawn).0, "{state}");
+            for class in classes {
+                assert!(
+                    PASSED.contains(&class.as_str()),
+                    "{state} writes a class of its own: {class}"
+                );
+            }
+            return;
+        }
+        if std::env::var_os("UPDATE_GOLDENS").is_some() {
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, html).unwrap();
+            return;
+        }
+        let drawn = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+        if html != drawn {
+            let at = html
+                .bytes()
+                .zip(drawn.bytes())
+                .take_while(|(a, b)| a == b)
+                .count();
+            let near = |s: &str| {
+                let from = (0..=at.saturating_sub(60))
+                    .rev()
+                    .find(|&i| s.is_char_boundary(i))
+                    .unwrap_or(0);
+                s[from..].chars().take(160).collect::<String>()
+            };
+            self.wrong.push(format!(
+                "{state}\n  was {}\n  now {}",
+                near(&drawn),
+                near(&html)
+            ));
+        }
     }
-    let empty = serde_json::Map::new();
-    let slots: Vec<(&String, &str)> = state["slots"]
-        .as_object()
-        .unwrap_or(&empty)
+
+    /// Every state of these components was right, and every file under them was drawn.
+    pub fn finish(self, components: &[&str]) {
+        assert!(self.wrong.is_empty(), "\n{}", self.wrong.join("\n"));
+        for component in components {
+            for file in fs::read_dir(self.root.join(component)).unwrap() {
+                let state = file.unwrap().path().file_stem().unwrap().to_owned();
+                let name = format!("{component}/{}", state.to_string_lossy());
+                assert!(self.seen.contains(&name), "nothing draws {name}");
+            }
+        }
+    }
+}
+
+/// The markup without `data-on-<event>` and `data-arg`.
+fn without_actions(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(at) = [" data-on-", " data-arg=\""]
         .iter()
-        .filter_map(|(name, html)| Some((name, html.as_str().filter(|h| !h.is_empty())?)))
-        .collect();
-    let names: Vec<&String> = slots.iter().map(|(name, _)| *name).collect();
-    let answer = draw(
-        registry,
-        &json!({ "props": props, "slots": names }).to_string(),
-    );
-    let answer: Value = serde_json::from_str(&answer).expect("an answer in JSON");
-    let html = answer["html"]
-        .as_str()
-        .unwrap_or_else(|| panic!("{registry}: {answer}"));
-    Some(slots.iter().fold(html.to_owned(), |html, (name, content)| {
-        html.replace(&format!("<!--mzizi-slot:{name}-->"), &quoted(content))
-    }))
+        .filter_map(|name| rest.find(name))
+        .min()
+    {
+        out.push_str(&rest[..at]);
+        let value = at + rest[at..].find("=\"").unwrap() + 2;
+        rest = &rest[value + rest[value..].find('"').unwrap() + 1..];
+    }
+    out + rest
+}
+
+/// The markup without its `class` attributes, and what they held.
+fn without_classes(html: &str) -> (String, Vec<String>) {
+    let (mut out, mut classes, mut rest) = (String::with_capacity(html.len()), Vec::new(), html);
+    while let Some((before, after)) = rest.split_once(" class=\"") {
+        let (class, after) = after.split_once('"').unwrap();
+        out.push_str(before);
+        classes.push(class.to_owned());
+        rest = after;
+    }
+    (out + rest, classes)
 }

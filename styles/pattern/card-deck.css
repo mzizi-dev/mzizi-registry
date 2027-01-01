@@ -29,7 +29,7 @@
   &[data-many]:not(:has(> [data-place])) {
     display: flex;
     gap: 0.875rem;
-    margin-block: -1.3125rem;
+    margin-block: -1.3125rem; /* mzizi-spacing-exempt: takes back the room that the shadow is given inside */
     padding: 1.3125rem 0; /* mzizi-spacing-exempt: room for the cards' shadow in a box that scrolls */
     overflow-x: auto;
     overscroll-behavior-x: contain;

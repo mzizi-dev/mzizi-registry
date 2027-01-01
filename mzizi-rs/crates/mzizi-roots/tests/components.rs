@@ -19,8 +19,8 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
-#[path = "common/drawn.rs"]
-mod drawn;
+#[path = "common/asked.rs"]
+mod asked;
 #[path = "common/events.rs"]
 mod events;
 #[path = "common/map.rs"]
@@ -680,7 +680,7 @@ fn probed(v: &Value) -> Value {
 
 /// Every state the contracts of these parts declare, and one more with the probe in every text. A part
 /// with no text of its own has no such state.
-fn drawn_cases() -> Vec<Case> {
+fn asked_cases() -> Vec<Case> {
     let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
     let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
         .iter()
@@ -691,7 +691,7 @@ fn drawn_cases() -> Vec<Case> {
         .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
         .collect();
     let mut out = Vec::new();
-    for registry in drawn::RENDERED {
+    for registry in asked::RENDERED {
         let contract = contracts
             .iter()
             .find(|c| c["implementations"]["rs"]["registry"] == *registry)
@@ -709,7 +709,7 @@ fn drawn_cases() -> Vec<Case> {
             out.push(case(
                 registry,
                 leak(state),
-                drawn::render(registry, body).unwrap(),
+                asked::render(registry, body).unwrap(),
             ));
         }
     }
@@ -721,7 +721,7 @@ fn drawn_cases() -> Vec<Case> {
 fn a_row_of_no_chips_renders_nothing() {
     let body = json!({ "props": { "label": "Categories", "items": [] } });
     assert_eq!(
-        drawn::render("discover-category-chips", &body).as_deref(),
+        asked::render("discover-category-chips", &body).as_deref(),
         Some("")
     );
 }
@@ -736,7 +736,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
-    all.extend(drawn_cases());
+    all.extend(asked_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());

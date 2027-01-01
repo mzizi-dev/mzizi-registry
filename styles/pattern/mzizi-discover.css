@@ -69,7 +69,7 @@
   & > ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.5625rem;
+    gap: 0 0.5625rem; /* mzizi-spacing-exempt: each link is 45px high, so a second row needs no gap */
     margin: 0;
     padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
     list-style: none;
@@ -358,7 +358,7 @@
     font-family: var(--font-family-serif);
     font-size: var(--fs-h2);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: var(--lh-h2);
     text-align: end;
   }
   [data-slot="discover-card-figure-label"] {
@@ -399,7 +399,7 @@
   [data-slot="discover-card-meta"] {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3125rem 0.875rem;
+    gap: 0.4375rem 0.875rem;
     margin: 0;
     margin-block-start: auto;
     padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
@@ -705,7 +705,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 0.875rem;
+    gap: 0 0.875rem; /* mzizi-spacing-exempt: each link is 45px high, so a second row needs no gap */
     & > p { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
     & > ul {
       display: flex;

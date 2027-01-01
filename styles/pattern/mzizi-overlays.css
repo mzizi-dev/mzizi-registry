@@ -53,10 +53,10 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
     display: grid;
     flex: none;
     gap: 0.4375rem;
-    padding: 1.3125rem 1.0625rem 0;
+    padding: 1.3125rem 1.0625rem 0; /* mzizi-spacing-exempt: what is under it brings its own inset */
     /* The name is clear of the close button, and what is under it has the whole width. */
     &:not(:last-child):has(~ button:last-child) > :first-child { padding-inline-end: 2.8125rem; }
-    &:has(> [data-hidden]:only-child) { padding-block-start: 0; }
+    &:has(> [data-hidden]:only-child) { padding-block-start: 0; } /* mzizi-spacing-exempt: nothing in it is shown */
   }
   & :is([data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="drawer-title"]) {
     margin: 0;
@@ -91,7 +91,7 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
     padding: 1.0625rem;
     @media (min-width: 40rem) { flex-flow: row wrap; justify-content: flex-end; }
   }
-  & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) + :is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) { padding-block-start: 0; }
+  & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) + :is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) { padding-block-start: 0; } /* mzizi-spacing-exempt: the body above it brings its own inset */
   [data-slot="dialog-close"],
   [data-slot="sheet-close"],
   [data-slot="drawer-close"] {
@@ -115,7 +115,7 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
   }
   & [data-hidden] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (min-width: 40rem) {
-    & :is([data-slot="dialog-header"], [data-slot="sheet-header"]) { padding: 1.75rem 1.75rem 0; }
+    & :is([data-slot="dialog-header"], [data-slot="sheet-header"]) { padding: 1.75rem 1.75rem 0; } /* mzizi-spacing-exempt: what is under it brings its own inset */
     & :is([data-slot="dialog-body"], [data-slot="sheet-body"]) { padding: 1.3125rem 1.75rem 1.75rem; }
     & :is([data-slot="dialog-footer"], [data-slot="sheet-footer"]) { padding: 1.3125rem 1.75rem 1.75rem; }
   }

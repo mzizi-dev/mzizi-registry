@@ -5,8 +5,8 @@
  * `not <predicate>`, the negation of any one of them.
  *
  * Every row of `fixtures/predicates.json`, malformed operands included, gets
- * the same verdict here as `holds` in mzizi-rs/contract-eval/contract_eval.rs
- * gives it in mzizi-ui's `tests/contracts_json.rs`. "Unevaluable" is a verdict
+ * the same verdict here as `holds` in mzizi-rs/crates/mzizi-roots/src/contract.rs
+ * gives it in mzizi-roots' `tests/contracts_styled.rs`. "Unevaluable" is a verdict
  * of its own, and `not` never turns it into a pass.
  */
 import { readFileSync } from "node:fs"

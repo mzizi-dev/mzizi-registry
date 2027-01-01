@@ -63,16 +63,14 @@ Two things that will bite you if the manifest is wrong, both now gate-checked by
 
 ### Rust (Mzizi Roots)
 
-The Rust build is Mzizi Roots. Its UI crates still depend on a third-party Rust UI framework until Mzizi's own render path
-replaces it (#635) (`docs/roots/RFC-roots-renderer.md`). The crate names stay; the component API changes in the
-breaking release that RFC proposes, after the published 0.4.0 (not yet published).
+The Rust build is Mzizi Roots, on Mzizi's own runtime with no UI framework underneath. A component is a function from
+its props to HTML, and its [README](../mzizi-rs/crates/mzizi-roots/README.md) shows how to draw one, read a press and
+run it in the browser.
 
 Consumed as a **crate**, not via a CLI:
 
-```toml
-[dependencies]
-mzizi-ui     = { git = "https://github.com/mzizi-dev/mzizi-registry", package = "mzizi-ui" }
-mzizi-tokens = { git = "https://github.com/mzizi-dev/mzizi-registry", package = "mzizi-tokens" }
+```sh
+cargo add mzizi-roots
 ```
 
 Check what actually exists before you plan around it:
@@ -82,8 +80,8 @@ curl https://api.mzizi.dev/v1/rs/button      # 200 — has a Rust implementation
 curl https://api.mzizi.dev/v1/rs/select      # 404 — TypeScript only, for now
 ```
 
-A 404 there is a true answer, not an outage. Three primitives have Rust today
-(`button`, `badge`, `card`); the rest are issue #222.
+A 404 there is a true answer, not an outage. The README lists the components that have a Rust
+build today; the rest are issue #222.
 
 ### Swift, Kotlin, ArkTS, React Native
 

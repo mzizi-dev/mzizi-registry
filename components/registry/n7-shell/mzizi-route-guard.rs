@@ -16,7 +16,7 @@
 //! **The `.tsx` sibling still has this.**
 //!
 //! This file models only the gate itself — the pure decision behind the `.tsx`'s `check()`
-//! effect. The Dioxus rendering shell around it (loading spinner / unauthorized fallback /
+//! effect. The rendering shell around it (loading spinner / unauthorized fallback /
 //! children) is a thin wrapper with nothing else worth testing.
 
 /// What level of authentication a route requires.
