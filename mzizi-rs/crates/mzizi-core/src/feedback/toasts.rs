@@ -132,6 +132,10 @@ pub struct Outcome {
     pub state: State,
     /// The toast whose button was pressed, for the app.
     pub pressed: Option<u32>,
+    /// What came onto the screen, for a screen reader to say when its reader has finished.
+    pub say: Option<String>,
+    /// What went wrong and came onto the screen, for a screen reader to say at once.
+    pub urgent: Option<String>,
 }
 
 /// What an action does.
@@ -183,9 +187,22 @@ pub fn update(props: &Props, state: &State, action: Action) -> Outcome {
         }
         Action::Clear => now.toasts.clear(),
     }
+    let on = |state: &State, id| state.toasts.iter().take(shown(props)).any(|t| t.id == id);
+    let came = |urgent: bool| {
+        let texts: Vec<&str> = now
+            .toasts
+            .iter()
+            .take(shown(props))
+            .filter(|t| (t.kind == Kind::Error) == urgent && !on(state, t.id))
+            .map(|t| t.text.as_str())
+            .collect();
+        (!texts.is_empty()).then(|| texts.join(". "))
+    };
     Outcome {
-        state: now,
+        say: came(false),
+        urgent: came(true),
         pressed,
+        state: now,
     }
 }
 
@@ -307,6 +324,8 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
         None => Outcome {
             state: old,
             pressed: None,
+            say: None,
+            urgent: None,
         },
     };
     let view = view(&props, &out.state);
@@ -321,6 +340,7 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
                 ("waiting", view.waiting.into()),
                 ("next", view.next.into()),
                 ("pressed", out.pressed.into()),
+                ("urgent", out.urgent.into()),
             ]),
         ),
         (
@@ -334,6 +354,6 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
             ]),
         ),
         ("event", out.pressed.map(|_| "press").into()),
-        ("say", Json::Null),
+        ("say", out.say.into()),
     ]))
 }

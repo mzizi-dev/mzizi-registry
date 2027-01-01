@@ -5,7 +5,13 @@
       "say": "nothing to say",
       "input": { "props": {} },
       "output": {
-        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "view": {
+          "toasts": [],
+          "waiting": 0,
+          "next": null,
+          "pressed": null,
+          "urgent": null
+        },
         "state": { "toasts": [], "last": 0 },
         "event": null,
         "say": null
@@ -31,7 +37,8 @@
           ],
           "waiting": 0,
           "next": 5000,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -46,7 +53,7 @@
           "last": 1
         },
         "event": null,
-        "say": null
+        "say": "Saved"
       }
     },
     {
@@ -87,7 +94,8 @@
           ],
           "waiting": 0,
           "next": 3000,
-          "pressed": null
+          "pressed": null,
+          "urgent": "Not sent"
         },
         "state": {
           "toasts": [
@@ -131,7 +139,8 @@
           ],
           "waiting": 0,
           "next": null,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -146,7 +155,7 @@
           "last": 1
         },
         "event": null,
-        "say": null
+        "say": "Removed"
       }
     },
     {
@@ -208,7 +217,8 @@
           ],
           "waiting": 1,
           "next": 1000,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -313,7 +323,8 @@
           ],
           "waiting": 0,
           "next": 1000,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -342,7 +353,7 @@
           "last": 4
         },
         "event": null,
-        "say": null
+        "say": "4"
       }
     },
     {
@@ -364,7 +375,13 @@
         "action": { "do": "close", "value": "1" }
       },
       "output": {
-        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "view": {
+          "toasts": [],
+          "waiting": 0,
+          "next": null,
+          "pressed": null,
+          "urgent": null
+        },
         "state": { "toasts": [], "last": 1 },
         "event": null,
         "say": null
@@ -389,7 +406,13 @@
         "action": { "do": "press", "value": "1" }
       },
       "output": {
-        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": 1 },
+        "view": {
+          "toasts": [],
+          "waiting": 0,
+          "next": null,
+          "pressed": 1,
+          "urgent": null
+        },
         "state": { "toasts": [], "last": 1 },
         "event": "press",
         "say": null
@@ -426,7 +449,8 @@
           ],
           "waiting": 0,
           "next": 900,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -475,7 +499,8 @@
           ],
           "waiting": 0,
           "next": 5000,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -512,7 +537,13 @@
         "action": { "do": "clear" }
       },
       "output": {
-        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "view": {
+          "toasts": [],
+          "waiting": 0,
+          "next": null,
+          "pressed": null,
+          "urgent": null
+        },
         "state": { "toasts": [], "last": 1 },
         "event": null,
         "say": null
@@ -537,7 +568,8 @@
           ],
           "waiting": 0,
           "next": 4000,
-          "pressed": null
+          "pressed": null,
+          "urgent": null
         },
         "state": {
           "toasts": [
@@ -552,13 +584,70 @@
           "last": 1
         },
         "event": null,
-        "say": null
+        "say": "Hello"
       }
     },
     {
       "say": "which one is missing",
       "input": { "props": {}, "action": { "do": "close" } },
       "output": { "error": "which toast is missing" }
+    },
+    {
+      "say": "one that waited is said when it is shown",
+      "input": {
+        "props": { "limit": 1 },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 100
+            },
+            {
+              "id": 2,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "last": 2
+        },
+        "action": { "do": "pass", "value": 100 }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 2,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "waiting": 0,
+          "next": null,
+          "pressed": null,
+          "urgent": "Not sent"
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 2,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "last": 2
+        },
+        "event": null,
+        "say": null
+      }
     }
   ]
 }

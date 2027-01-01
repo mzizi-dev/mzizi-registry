@@ -102,7 +102,7 @@ fn a_button_is_pressed_once_and_waits_for_as_long_as_it_takes() {
     };
     let state = after(&props, vec![undo, Action::Pass(u32::MAX)]);
     assert_eq!(state.toasts.len(), 1);
-    let Outcome { state, pressed } = update(&props, &state, Action::Press(1));
+    let Outcome { state, pressed, .. } = update(&props, &state, Action::Press(1));
     assert_eq!((state.toasts.len(), pressed), (0, Some(1)));
     assert_eq!(update(&props, &state, Action::Press(1)).pressed, None);
     // One with no button cannot be pressed.
@@ -111,8 +111,28 @@ fn a_button_is_pressed_once_and_waits_for_as_long_as_it_takes() {
         update(&props, &state, Action::Press(1)),
         Outcome {
             state,
-            pressed: None
+            pressed: None,
+            say: None,
+            urgent: None
         }
+    );
+}
+
+#[test]
+fn a_toast_is_said_when_it_is_shown_and_an_error_at_once() {
+    let props = Props {
+        limit: 1,
+        ..Props::default()
+    };
+    let first = update(&props, &State::default(), say(Kind::Info, "Saved"));
+    assert_eq!((first.say.as_deref(), first.urgent), (Some("Saved"), None));
+    // One that waits is not said before anybody can see it.
+    let second = update(&props, &first.state, say(Kind::Error, "Not sent"));
+    assert_eq!((second.say, second.urgent), (None, None));
+    let third = update(&props, &second.state, Action::Pass(5_000));
+    assert_eq!(
+        (third.say, third.urgent.as_deref()),
+        (None, Some("Not sent"))
     );
 }
 
