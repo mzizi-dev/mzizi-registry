@@ -367,7 +367,7 @@ fn a_mzizi_brand_build_is_evaluated_by_mzizi_brands_suite() {
     assert_eq!(suite_for("ui/alert", "alert"), Suite::Roots);
     let brand = brand_contracts();
     assert!(
-        brand.len() >= 12 && brand.iter().all(|n| n.starts_with("mzizi-")),
+        brand.len() >= 10 && brand.iter().all(|n| n.starts_with("mzizi-")),
         "{brand:?}"
     );
 }

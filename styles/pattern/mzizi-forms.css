@@ -97,7 +97,7 @@ div[data-slot="select"] {
 div[data-slot="checkbox"],
 div[data-slot="switch"] {
   display: grid;
-  gap: 0 0.5625rem;
+  gap: 0 0.5625rem; /* mzizi-spacing-exempt: the lines of one control, each with a height of its own */
   min-width: 0;
   color: var(--foreground);
   font-size: var(--fs-body);
@@ -193,8 +193,8 @@ fieldset[data-slot="calendar"],
 }
 [data-slot="radio-items"] {
   display: grid;
-  gap: 0.1875rem;
-  [data-orientation="horizontal"] > & { display: flex; flex-wrap: wrap; gap: 0.1875rem 1.3125rem; }
+  gap: 0.4375rem;
+  [data-orientation="horizontal"] > & { display: flex; flex-wrap: wrap; gap: 0.4375rem 1.3125rem; }
 }
 [data-slot="radio-item"] {
   display: flex;
@@ -242,7 +242,7 @@ div[data-slot="rating"]:not([class]) {
   font-size: var(--fs-small);
   line-height: 1.5;
 }
-[data-slot="rating-stars"] { display: inline-flex; gap: 0.1875rem; }
+[data-slot="rating-stars"] { display: inline-flex; gap: 0.1875rem; } /* mzizi-spacing-exempt: five stars are one picture */
 [data-slot="rating-star"],
 [data-slot="rating-choice"] {
   position: relative;
@@ -330,7 +330,7 @@ section[data-slot="mzizi-calendar"] {
   border-collapse: collapse;
   table-layout: fixed;
   text-align: center;
-  & th { padding: 0.1875rem 0; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 500; }
+  & th { padding: 0.1875rem 0; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 500; } /* mzizi-spacing-exempt: a name over a column with no edge */
 }
 [data-slot="calendar-cell"] { padding: 0; } /* mzizi-spacing-exempt: each day carries its own room */
 [data-slot="calendar-day"] {
@@ -418,7 +418,7 @@ form[data-slot="mzizi-create-listing"] {
 [data-slot="create-cover"] {
   position: relative;
   display: grid;
-  gap: 0.3125rem;
+  gap: 0.4375rem;
   justify-items: center;
   width: 5.25rem;
   color: var(--foreground);

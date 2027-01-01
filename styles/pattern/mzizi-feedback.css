@@ -36,7 +36,7 @@
   box-sizing: border-box;
   max-width: 100%;
   min-height: 1.5rem;
-  padding: 0.0625rem 0.5625rem;
+  padding: 0.0625rem 0.5625rem; /* mzizi-spacing-exempt: a word or two in a pill that sits in a line of text */
   border: 1px solid transparent;
   border-radius: var(--r-full);
   font-size: var(--fs-small);
@@ -55,7 +55,7 @@
 /* ── How far something is ─────────────────────────────────────────────────── */
 
 [data-slot="progress"]:not([class]) { display: grid; gap: var(--space-label-gap); min-width: 0; color: var(--foreground); font-size: var(--fs-small); line-height: 1.5; }
-[data-slot="progress-head"] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.875rem; }
+[data-slot="progress-head"] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.875rem; } /* mzizi-spacing-exempt: a reading that wraps under its name is still one line of it */
 [data-slot="progress-label"] { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
 [data-slot="progress-text"] { margin-inline-start: auto; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 [data-slot="progress-bar"] {
@@ -321,10 +321,11 @@ section[data-slot="sonner"] {
   box-sizing: border-box;
   min-height: 3.5rem;
   padding: 0.4375rem 0.875rem;
-  border: 1px solid var(--border-control);
   border-radius: var(--r-lg);
   background-color: var(--popover);
-  box-shadow: var(--elevation-lg);
+  /* A lift, and an edge where a device asks for more contrast: the soft elevation brings it. */
+  box-shadow: var(--elevation-soft), var(--elevation-lg);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   color: var(--popover-foreground);
   font-size: var(--fs-small);
   line-height: 1.5;

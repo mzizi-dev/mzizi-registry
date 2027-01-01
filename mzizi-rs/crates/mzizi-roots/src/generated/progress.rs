@@ -147,6 +147,20 @@ pub fn node(props: &RenderProps) -> Node {
         .into()
 }
 
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &RenderProps) -> String {
+    render_to_string(&[node(props)])
+}
+
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/progress.contract.json`: edit the contract file, never this copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "progress"
+  when default shows label "Places taken"
+  when default shows span "12 of 30"
+end"#;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -165,17 +179,3 @@ mod tests {
         assert_eq!(reading(None, 0), (None, 1));
     }
 }
-
-/// Render it to an HTML string.
-#[must_use]
-pub fn render(props: &RenderProps) -> String {
-    render_to_string(&[node(props)])
-}
-
-/// The contract this build implements, copied by `pnpm contracts:sync` from
-/// `contracts/ui/progress.contract.json`: edit the contract file, never this copy.
-pub const CONTRACT: &str = r#"contract
-  slot is "progress"
-  when default shows label "Places taken"
-  when default shows span "12 of 30"
-end"#;
