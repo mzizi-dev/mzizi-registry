@@ -21,9 +21,9 @@ let html = render(&UpdatePromptProps {
 });
 ```
 
-## Moving from 0.28
+## Moving from 0.29
 
-Up to 0.28 these were Dioxus components. From 0.29 each module has the same props and draws the same
+Up to 0.29 these were Dioxus components. In the release after it each module has the same props and draws the same
 markup, and is called as a function: `render(&props)` gives the HTML, `node(&props)` the element
 tree. There is no `rsx!` and no event handler prop. A control names its action in the markup and the
 module's `Action::read` says what was meant. See "What a press means" in the `mzizi-roots` README.

@@ -38,6 +38,8 @@
 resolver = "3"
 members = [
   "crates/mzizi-tokens",
+  "crates/mzizi-core",
+  "crates/mzizi-core-host",
   "crates/mzizi-ui",
   "crates/mzizi-brand",
   "crates/mzizi-assurance",
@@ -71,3 +73,12 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+
+# What a page downloads: as small as it goes.
+[profile.page]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

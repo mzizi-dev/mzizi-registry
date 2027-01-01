@@ -14,6 +14,8 @@
 //! that does not break, groups of three with a thin space, and a point: `EUR 1 234.50`. That form
 //! reads the same everywhere, where a comma or a point between groups does not.
 
+use alloc::string::String;
+
 /// An ISO 4217 currency code: three capital letters.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Currency([u8; 3]);
@@ -63,7 +65,7 @@ impl Currency {
     #[must_use]
     pub fn code(&self) -> &str {
         // Three ASCII capitals by construction.
-        std::str::from_utf8(&self.0).unwrap_or_default()
+        core::str::from_utf8(&self.0).unwrap_or_default()
     }
 
     /// How many digits its minor unit has: 2 for USD, 0 for JPY, 3 for KWD.
@@ -135,6 +137,18 @@ fn symbol(locale: &str, code: &str) -> Option<&'static str> {
     Some(own)
 }
 
+/// A number's figures. `to_string` does the same and brings all of `core::fmt` with it, which is more
+/// than the rest of this file in what a page downloads.
+fn figures(n: u64) -> String {
+    let mut out = if n < 10 {
+        String::new()
+    } else {
+        figures(n / 10)
+    };
+    out.push((b'0' + (n % 10) as u8) as char);
+    out
+}
+
 /// The figures in groups of three.
 fn grouped(major: &str, separator: &str) -> String {
     let mut out = String::with_capacity(major.len() * 2);
@@ -159,14 +173,16 @@ impl Money {
 
     /// The figures before and after the point, without a sign.
     fn parts(&self) -> (String, String) {
-        let digits = self.currency.digits() as usize;
-        let all = format!(
-            "{:0>width$}",
-            self.amount_minor.unsigned_abs(),
-            width = digits + 1
-        );
-        let (major, minor) = all.split_at(all.len() - digits);
-        (major.to_owned(), minor.to_owned())
+        let digits = self.currency.digits();
+        let ten = 10_u64.pow(digits);
+        let all = self.amount_minor.unsigned_abs();
+        let mut minor = String::new();
+        if digits > 0 {
+            // A 1 in front keeps the zeros: 5 of 100 is 105.
+            minor = figures(ten + all % ten);
+            minor.remove(0);
+        }
+        (figures(all / ten), minor)
     }
 
     /// The exact decimal, for a machine to read: `12.50`, `-0.05`, `1235`.
@@ -174,11 +190,8 @@ impl Money {
     pub fn value(&self) -> String {
         let (major, minor) = self.parts();
         let sign = if self.amount_minor < 0 { "-" } else { "" };
-        if minor.is_empty() {
-            format!("{sign}{major}")
-        } else {
-            format!("{sign}{major}.{minor}")
-        }
+        let point = if minor.is_empty() { "" } else { "." };
+        [sign, &major, point, &minor].concat()
     }
 
     /// The amount in words a reader of `locale` knows: `US$12.50` for `en-ZW`.
@@ -194,8 +207,9 @@ impl Money {
             .filter(|_| display == CurrencyDisplay::Symbol)
             .and_then(|l| symbol(l, self.currency.code()))
             .unwrap_or(self.currency.code());
-        // Letters stand off the figures; a sign such as `$` does not.
-        let gap = if mark.ends_with(char::is_alphabetic) {
+        // Letters stand off the figures; a sign such as `$` does not. Every mark above ends in a sign or
+        // a plain letter, so this needs no table of the world's letters.
+        let gap = if mark.ends_with(|c: char| c.is_ascii_alphabetic()) {
             NBSP
         } else {
             ""
@@ -203,10 +217,7 @@ impl Money {
         let sign = if self.amount_minor < 0 { "-" } else { "" };
         let (major, minor) = self.parts();
         let major = grouped(&major, group);
-        if minor.is_empty() {
-            format!("{sign}{mark}{gap}{major}")
-        } else {
-            format!("{sign}{mark}{gap}{major}{point}{minor}")
-        }
+        let point = if minor.is_empty() { "" } else { point };
+        [sign, mark, gap, &major, point, &minor].concat()
     }
 }

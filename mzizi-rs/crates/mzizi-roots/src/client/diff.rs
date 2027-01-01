@@ -52,6 +52,8 @@ fn push(out: &mut Vec<Tree>, node: &Node, depth: usize) {
             }
         }
         Node::Style(css) => out.push(Tree::Style(node::safe_css(css))),
+        // A place for the content of a host that is not Rust. An app that runs here has none.
+        Node::Slot(_) => {}
         Node::Element {
             tag,
             attrs,

@@ -601,8 +601,8 @@ function main() {
     for (const spec of specifiersOf(text)) {
       if (FRAMEWORK.test(spec)) {
         err(name, `${astro} imports ${spec}: no framework under Astro — the Astro target is pure Astro`)
-      } else if (/^\.\/assets\/[A-Za-z0-9._-]+$/.test(spec)) {
-        if (!existsSync(join(REGISTRY_DIR, spec))) err(name, `${astro} imports ${spec}, which is not in components/registry/assets/`)
+      } else if (/^\.\/assets\/[A-Za-z0-9._-]+(?:\?url)?$/.test(spec)) {
+        if (!existsSync(join(REGISTRY_DIR, spec.replace(/\?url$/, "")))) err(name, `${astro} imports ${spec}, which is not in components/registry/assets/`)
       } else if (spec.startsWith(".")) {
         const m = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/.exec(spec)
         if (!m) err(name, `${astro} imports ${spec}: not a flat registry import (./<name>, ./<name>.astro, ./assets/<file>)`)

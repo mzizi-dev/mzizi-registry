@@ -11,6 +11,7 @@ pub const UNSTYLED: &[&str] = &[
     "markdown-renderer",
     "mzizi-chat-message",
     "mzizi-map-sheet",
+    "mzizi-registration-card",
     "mzizi-timeline-scrubber",
     "order-summary",
     "payment-method-picker",

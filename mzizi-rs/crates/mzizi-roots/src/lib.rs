@@ -13,6 +13,7 @@
 //! - `shell`: the N7 app shell (feature `shell`).
 //! - `client`: a page that answers to its events, in the browser (feature `client`).
 //! - `contract`: holds any renderer's HTML to a component's contract (feature `contract`).
+//! - [`draw`]: a part by name, with its props as JSON, for a host that is not Rust.
 //!
 //! ```
 //! use mzizi_roots::components::button::{ButtonVariant, RenderProps, render};
@@ -50,6 +51,7 @@ pub mod client;
 pub mod components;
 #[cfg(feature = "contract")]
 pub mod contract;
+pub mod draw;
 pub mod event;
 pub mod node;
 

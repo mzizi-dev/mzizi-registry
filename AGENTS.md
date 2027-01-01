@@ -72,6 +72,25 @@ and must be the same component, not a fallback or a different design:
 - Never leave a non-Astro build as a different component under the same name. Bring it to the
   contract, or say in the contract's `gaps` why it can't be brought there yet.
 
+**One Mzizi component for each part, and no copy of it** (owner, 2027-01-01: "if the Rust option works fully by itself, I
+would drop the Astro version"; "if we can't build it in our own, we build it in Rust with a note to say once the language has
+caught up to switch it"). A new part is built once, in Rust, and every other host asks for it:
+
+- **Its rules**, where it has any (a limit, a total, a choice that changes what else can be done), go in
+  `mzizi-rs/crates/mzizi-core`, in its family: plain data in, what to show and what the app should hear out, with no browser
+  and no HTML in them, so Swift and Kotlin use the same ones. Its README says how to add one.
+- **Its markup** is the `.rs` beside it, in `mzizi-roots`. `read` takes the props by the names the contract gives them, and
+  the part has a line in `PARTS` (`mzizi-rs/crates/mzizi-roots/src/draw.rs`), which is how another host finds it.
+- **In Astro** it is an `.astro` of a few lines with no markup in it: the types of its props, and `draw(...)` from
+  `mzizi-part.ts`. Copy `mzizi-registration-card.astro`.
+- **In React** it is `<MziziPart name="…" props={…}>` from `mzizi-part-react.tsx`, in a server component. A component marked
+  "use client" can't draw one yet, so a React build that such components use stays.
+- **The note to switch it** is the last line of the file's opening comment: `//! Mzizi next, once the language has: …`, with
+  what the language still lacks for this part (mzizi-dev/mzizi#153).
+- `pnpm core:build` builds what a server draws with and what a page loads. It fails where a family is heavier than
+  `scripts/build-core.mjs` allows.
+- The Astro builds that are here already stay until the owner says which go.
+
 - **Astro (#397).** A `.astro` is pure Astro: no React or any framework under it, no client
   JavaScript unless its contract allows one enhancement script. Registry `.astro` files and
   the framework-free `.ts` modules they use (`ui-utils`, `ui-variants`, `app-nav`,

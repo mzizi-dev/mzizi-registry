@@ -921,6 +921,15 @@
       "rs": "payment-receipt"
     },
     {
+      "name": "ui/registration-card",
+      "title": "RegistrationCard",
+      "version": "1.0.0",
+      "file": "ui/registration-card.contract.json",
+      "astro": "mzizi-registration-card",
+      "tsx": null,
+      "rs": "mzizi-registration-card"
+    },
+    {
       "name": "app/notice",
       "title": "Notice",
       "version": "1.0.0",

@@ -33,7 +33,7 @@ fn actions<A>(nodes: &[Node], read: impl Fn(&Event<'_>) -> Option<A> + Copy) -> 
                 }
                 out.extend(actions(children, read));
             }
-            Node::Text(_) | Node::Style(_) => {}
+            Node::Text(_) | Node::Style(_) | Node::Slot(_) => {}
         }
     }
     out

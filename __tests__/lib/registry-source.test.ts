@@ -103,6 +103,8 @@ describe("multi-language components", () => {
         // A raster brand asset is listed, not served: it waits on a vector master
         // (validate-registry warns that it is not installable). Asserted below.
         if (dir.name === "assets" && /\.(png|jpe?g|gif|webp|avif)$/i.test(entry)) continue
+        // Built from Rust, and installed beside the part that imports it (lib/astro.ts).
+        if (dir.name === "assets" && entry.endsWith(".wasm")) continue
         const name = entry.replace(/\.[^.]+$/, "")
         if (!indexed.has(name)) missing.push(`${dir.name}/${entry}`)
       }

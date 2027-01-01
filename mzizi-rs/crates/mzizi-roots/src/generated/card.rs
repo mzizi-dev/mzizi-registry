@@ -17,6 +17,9 @@
 //! The card is the most composed primitive in the system. A consumer composes `header`, `title`,
 //! `content` and the other slots, and every slot is a `data-slot` element a stylesheet can target.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// Card density, written as `data-size`.
@@ -30,6 +33,9 @@ pub enum CardSize {
 }
 
 impl CardSize {
+    /// Both sizes.
+    pub const ALL: &[Self] = &[Self::Default, Self::Sm];
+
     /// The `data-size` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -53,6 +59,9 @@ pub enum CardEdge {
 }
 
 impl CardEdge {
+    /// Every edge.
+    pub const ALL: &[Self] = &[Self::Lift, Self::Line, Self::LineLift];
+
     /// The `data-edge` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -98,6 +107,22 @@ fn slot(name: &'static str, class: &str, children: Vec<Node>) -> Node {
         attrs.push(("class", class));
     }
     Node::element("div", &attrs, children)
+}
+
+/// The props, as a host that is not Rust gives them. Its `default` slot is the card's content.
+///
+/// # Errors
+///
+/// `size` or `edge` is not one a card has.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        size: given.one_of("size", CardSize::ALL, CardSize::slug)?,
+        edge: given.one_of("edge", CardEdge::ALL, CardEdge::slug)?,
+        tone: given.text("tone").unwrap_or_default(),
+        loading: given.props.get("loading").is_true(),
+        class: given.text("class").unwrap_or_default(),
+        children: given.slot("default").into_iter().collect(),
+    })
 }
 
 /// The card as a node tree.

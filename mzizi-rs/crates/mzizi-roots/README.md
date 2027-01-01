@@ -55,7 +55,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   from `.mz` produce the same tree.
 - **`components`**: the primitives. alert, app-money, avatar, badge, button, card, chart, device-code,
   docs-shell, input, label, map-zoom, markdown-renderer, mzizi-map-sheet (`map_sheet`),
-  mzizi-timeline-scrubber (`timeline_scrubber`), order-summary, payment-method-picker,
+  mzizi-registration-card (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`),
+  order-summary, payment-method-picker,
   payment-receipt, payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon
   set), skeleton and status-badge.
 - **`brand`**: alert banner, avatar stack, cover header, empty state, escalation card, gauge card,
@@ -176,9 +177,21 @@ let html = order_summary::render(&RenderProps {
 assert!(html.contains(r#"<data data-slot="money" data-currency="USD" value="20.50">US$20.50</data>"#));
 ```
 
-## Moving from 0.28
+## The ticket card
 
-`mzizi-ui`, `mzizi-brand`, `mzizi-shell` and `mzizi-docs` were Dioxus components up to 0.28. Their
+The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mzizi-events.css`. Its rules (what can be
+chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too. Pass `core_src`, the
+address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
+going back to the server.
+
+## For a host that is not Rust
+
+A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The
+registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
+
+## Moving from 0.29
+
+`mzizi-ui`, `mzizi-brand`, `mzizi-shell` and `mzizi-docs` were Dioxus components up to 0.29. Their
 markup is the same, state for state. What a caller changes:
 
 | Before                                             | Now                                                                           |

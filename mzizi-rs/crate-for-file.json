@@ -2,6 +2,7 @@
   "n1-tokens/mzizi-theme-provider.rs": "mzizi-roots",
   "n1-tokens/site-icon.rs": "mzizi-roots",
   "n1-tokens/site-icons.rs": "mzizi-roots",
+  "n3-brand/money.rs": "mzizi-core",
   "n3-brand/mzizi-ai-context.rs": "mzizi-docs",
   "n3-brand/mzizi-changelog-renderer.rs": "mzizi-docs",
   "n3-brand/mzizi-docs-api.rs": "mzizi-docs",
