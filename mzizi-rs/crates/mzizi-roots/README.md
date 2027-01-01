@@ -15,7 +15,7 @@ The core has no dependency and no renderer. It has two parts:
   a stylesheet keys off (`data-slot`, `data-variant`, `data-size`, `data-state`, `data-loading`, ARIA)
   and no class names. A `class` passed in is a pass-through for the adopter's own styling, written
   last, as given. They are alert, app-money, badge, card, chart, docs-shell, map-zoom,
-  mzizi-map-sheet, mzizi-timeline-scrubber, order-summary, payment-method-picker, payment-receipt, payment-status, progress, separator, safe-area-frame,
+  mzizi-map-sheet, mzizi-registration-card, mzizi-timeline-scrubber, order-summary, payment-method-picker, payment-receipt, payment-status, progress, separator, safe-area-frame,
   markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
@@ -37,6 +37,11 @@ assert_eq!(
 The three parts that lie on a map (`map-zoom`, `mzizi-timeline-scrubber`, `mzizi-map-sheet`) are
 drawn by `styles/pattern/mzizi-map.css`. A page runs `setupTimelines` and `setupMapSheets` from the
 registry's `map-parts` once, and the app moves its own map on the events they send.
+
+The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mzizi-events.css`. Its rules (what can be
+chosen, how many, what it comes to) are in `mzizi-core`, which the Astro build and the page use too. Pass `core_src`, the
+address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
+going back to the server.
 
 The four parts of a pay page are the same components as the Astro and React builds, and
 `styles/pattern/mzizi-payment.css` draws them all. Money is integer minor units and an ISO 4217 code
@@ -91,7 +96,7 @@ writes no class of its own. `tests/contracts.rs` evaluates the registry contract
 with the shared evaluator in `mzizi-rs/contract-eval/`; the class clauses of a contract cannot hold
 for an unstyled build, so they are dropped there and the no-class rule covers them.
 `tests/money.rs` holds the money module to the case list the TypeScript suite runs, and the Astro
-suite compares its payment parts with the goldens here.
+suite compares its payment, map and event parts with the goldens here.
 `tests/markdown_parity.rs` holds the Markdown parser to the shared fixture the TypeScript suite runs.
 
 ## Links

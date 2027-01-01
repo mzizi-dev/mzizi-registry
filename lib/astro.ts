@@ -49,7 +49,8 @@ export interface AstroDocument {
 }
 
 const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
-const ASSET = /^\.\/assets\/([A-Za-z0-9._-]+)$/
+// `?url` asks the build for the file's address in place of its contents.
+const ASSET = /^\.\/assets\/([A-Za-z0-9._-]+)(?:\?url)?$/
 const SPECIFIERS = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g
 
 /** Every import specifier in a source file, in order, once each. */
