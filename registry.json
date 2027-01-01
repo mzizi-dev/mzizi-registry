@@ -18474,7 +18474,7 @@
       "categories": ["styling-libs"],
       "cssVars": {
         "dark": {
-          "accent": "#050504",
+          "accent": "#2d2b27",
           "accent-foreground": "#f5f5f4",
           "background": "#1b1a17",
           "border": "rgba(255, 255, 255, 0.06)",
@@ -18549,7 +18549,7 @@
           "mineral-terracotta": "#e1b07e",
           "mineral-terracotta-container": "#3e2817",
           "mineral-terracotta-on-container": "#f5e6d3",
-          "muted": "#050504",
+          "muted": "#2d2b27",
           "muted-foreground": "#b2afa8",
           "neutral": "#a09c93",
           "offline": "#ba9570",
@@ -18566,7 +18566,7 @@
           "secondary": "var(--raised)",
           "secondary-foreground": "#f5f5f4",
           "sidebar": "#100f0e",
-          "sidebar-accent": "#050504",
+          "sidebar-accent": "#2d2b27",
           "sidebar-accent-foreground": "#f5f5f4",
           "sidebar-border": "rgba(255, 255, 255, 0.06)",
           "sidebar-foreground": "#f5f5f4",

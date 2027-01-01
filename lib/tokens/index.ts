@@ -247,21 +247,21 @@ export const semanticTokens: Record<ThemeMode, Record<string, { value: string }>
     // Surfaces — SWAPPED arrangement, AAA-optimised (April 2026)
     // background is the AMBIENT page base (lighter, L10%)
     // card is the CONTENT surface (darker, L6%)
-    // muted is the DEEPEST fill (L2%, maximum text contrast)
+    // muted is the quiet fill: a step above the page and the card (#973)
     // overlay is the MODAL/SHEET surface (L14%, scrim creates pop)
     background: { value: "#1B1A17" },
     foreground: { value: "#F5F5F4" },
     card: { value: "#100F0E" },
     "card-foreground": { value: "#F5F5F4" },
-    muted: { value: "#050504" },
+    muted: { value: "#2D2B27" },
     "muted-foreground": { value: "#B2AFA8" },
     overlay: { value: "#252421" },
     scrim: { value: "rgba(0,0,0,0.60)" },
     primary: { value: "#F5F5F4" },
     "primary-foreground": { value: "#1B1A17" },
-    secondary: { value: "#050504" },
+    secondary: { value: "#373532" },
     "secondary-foreground": { value: "#F5F5F4" },
-    accent: { value: "#050504" },
+    accent: { value: "#2D2B27" },
     "accent-foreground": { value: "#F5F5F4" },
     destructive: { value: "#F2B8B5" },
     border: { value: "rgba(255,255,255,0.06)" },
