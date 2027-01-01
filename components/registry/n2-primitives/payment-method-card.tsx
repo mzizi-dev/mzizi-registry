@@ -30,7 +30,7 @@ function PaymentMethodCard({
         data-portal="https://mzizi.dev/components/payment-method-card"
         role="article"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -44,7 +44,7 @@ function PaymentMethodCard({
       role="article"
       data-default={isDefault || undefined}
       className={cn(
-        "flex items-center gap-4 rounded-[var(--radius-xl,17px)] bg-card p-4 ring-1 ring-foreground/10 transition-shadow",
+        "flex items-center gap-4 rounded-[var(--radius-xl,17px)] bg-card p-4 shadow-soft transition-shadow",
         isDefault && "ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]/40",
         className
       )}
@@ -70,7 +70,7 @@ function PaymentMethodCard({
           <button
             type="button"
             onClick={onSetDefault}
-            className="rounded-[var(--radius-lg,14px)] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="rounded-[var(--radius-lg,14px)] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
           >
             Set default
           </button>

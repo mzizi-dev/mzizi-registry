@@ -47,7 +47,7 @@ function UserCard({
         data-portal="https://mzizi.dev/components/user-card"
         data-loading
         role="article"
-        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3 ring-1 ring-foreground/10"
+        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3.5 shadow-soft"
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
@@ -62,7 +62,7 @@ function UserCard({
         data-slot="user-card"
         data-loading
         role="article"
-        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] p-3"
+        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5"
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
@@ -78,7 +78,7 @@ function UserCard({
       style={animStyle}
       role="article"
       className={cn(
-        "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-foreground/10",
+        "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm shadow-soft",
         className
       )}
       {...props}

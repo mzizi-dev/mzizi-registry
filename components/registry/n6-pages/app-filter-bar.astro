@@ -36,7 +36,7 @@ const { searchLabel = "Search", q = "", search = true, selects = [], values = {}
 const active = (search && q !== "") || Object.values(values).some((v) => v !== "");
 ---
 
-<form method="get" role="search" class="flex flex-wrap items-end gap-3 rounded-md border border-border bg-card p-3" data-slot="filter-bar">
+<form method="get" role="search" class="flex flex-wrap items-end gap-3 rounded-md shadow-soft bg-card p-3.5" data-slot="filter-bar">
   {Object.entries(keep).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
   {
     search && (

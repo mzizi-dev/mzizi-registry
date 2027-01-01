@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowLeft, Fingerprint } from "@/lib/icons"
 
 interface PaymentPinPadProps extends React.ComponentProps<"div"> {
   /** PIN length */
@@ -92,7 +93,7 @@ function PaymentPinPad({
           <button
             key={d}
             onClick={() => handleDigit(d)}
-            className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium transition-colors hover:bg-border active:bg-primary active:text-primary-foreground"
+            className="flex size-16 items-center justify-center rounded-full bg-secondary text-xl font-medium transition-colors hover:bg-border active:bg-primary active:text-primary-foreground"
           >
             {d}
           </button>
@@ -103,26 +104,26 @@ function PaymentPinPad({
           {showBiometric && onBiometric ? (
             <button
               onClick={onBiometric}
-              className="flex size-16 items-center justify-center rounded-full bg-muted text-lg hover:bg-border"
+              className="flex size-16 items-center justify-center rounded-full bg-secondary text-lg hover:bg-border"
               aria-label="Use biometric"
             >
-              👆
+              <Fingerprint className="size-5" aria-hidden="true" />
             </button>
           ) : null}
         </div>
         <button
           onClick={() => handleDigit("0")}
-          className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium hover:bg-border active:bg-primary active:text-primary-foreground"
+          className="flex size-16 items-center justify-center rounded-full bg-secondary text-xl font-medium hover:bg-border active:bg-primary active:text-primary-foreground"
         >
           0
         </button>
         <button
           onClick={handleBackspace}
           disabled={pin.length === 0}
-          className="flex size-16 items-center justify-center rounded-full text-lg text-muted-foreground hover:bg-muted disabled:opacity-30"
+          className="flex size-16 items-center justify-center rounded-full text-lg text-muted-foreground hover:bg-foreground/6 disabled:opacity-30"
           aria-label="Backspace"
         >
-          ⌫
+          <ArrowLeft className="size-5" aria-hidden="true" />
         </button>
       </div>
 

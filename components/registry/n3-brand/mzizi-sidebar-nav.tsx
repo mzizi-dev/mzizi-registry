@@ -60,7 +60,6 @@ export function MziziSidebarNav({
       {title && (
         <p
           className="mb-3 px-2 text-xs font-medium tracking-wider text-muted-foreground uppercase"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           {title}
         </p>
@@ -79,8 +78,8 @@ export function MziziSidebarNav({
               className={cn(
                 "flex min-h-[48px] w-full items-center justify-between rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 activeKey === item.key
-                  ? "bg-muted font-medium text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-secondary font-medium text-foreground"
+                  : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
               )}
             >
               <div className="flex items-center gap-2">

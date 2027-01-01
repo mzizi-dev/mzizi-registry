@@ -112,7 +112,7 @@ function ConfirmAction({
         aria-labelledby={`${id}-title`}
         aria-describedby={describedBy}
         data-slot="confirm-panel"
-        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-card-foreground shadow-lg backdrop:bg-scrim"
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-background dark:bg-overlay p-5 text-foreground shadow-lg backdrop:bg-scrim"
       >
         <Heading
           id={`${id}-title`}

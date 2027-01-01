@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Pause, Square } from "@/lib/icons"
 
 type RecordingState = "idle" | "recording" | "paused"
 
@@ -75,9 +76,9 @@ function RecordingControls({
             <button
               onClick={onPause}
               aria-label="Pause"
-              className="flex size-12 items-center justify-center rounded-full bg-muted text-foreground"
+              className="flex size-12 items-center justify-center rounded-full bg-secondary text-foreground"
             >
-              ⏸
+              <Pause className="size-5 fill-current" aria-hidden="true" />
             </button>
             <button
               onClick={onStop}
@@ -100,9 +101,9 @@ function RecordingControls({
             <button
               onClick={onStop}
               aria-label="Stop"
-              className="flex size-12 items-center justify-center rounded-full bg-muted text-foreground"
+              className="flex size-12 items-center justify-center rounded-full bg-secondary text-foreground"
             >
-              ■
+              <Square className="size-5 fill-current" aria-hidden="true" />
             </button>
           </>
         )}

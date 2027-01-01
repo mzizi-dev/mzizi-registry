@@ -36,7 +36,7 @@ function TransferPanel({
   const filtered = items.filter((item) => item.label.toLowerCase().includes(search.toLowerCase()))
 
   return (
-    <div className="flex flex-1 flex-col rounded-[var(--radius-xl,17px)] border border-border bg-card">
+    <div className="flex flex-1 flex-col rounded-[var(--radius-xl,17px)] shadow-soft bg-card">
       <div className="border-b border-border px-3 py-2">
         <span className="text-xs font-medium text-muted-foreground">
           {title} ({items.length})
@@ -60,7 +60,7 @@ function TransferPanel({
         {filtered.map((item) => (
           <label
             key={item.id}
-            className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-sm transition-colors hover:bg-muted"
+            className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-sm transition-colors hover:bg-foreground/6"
           >
             <input
               type="checkbox"

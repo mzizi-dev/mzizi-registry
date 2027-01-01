@@ -67,7 +67,7 @@ export function InfrastructurePage({
           {services.map((s) => (
             <div
               key={s.name}
-              className="rounded-[var(--radius-lg,14px)] border border-border bg-card p-3"
+              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-3.5"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">{s.name}</span>

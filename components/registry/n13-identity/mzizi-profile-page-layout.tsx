@@ -201,7 +201,7 @@ function PublicProfile({
                 <button
                   type="button"
                   onClick={secondaryAction.onClick}
-                  className="h-12 flex-1 rounded-full border border-border bg-muted text-sm font-medium text-foreground transition-opacity hover:opacity-80"
+                  className="h-12 flex-1 rounded-full border border-border bg-secondary text-sm font-medium text-foreground transition-opacity hover:opacity-80"
                 >
                   {secondaryAction.label}
                 </button>

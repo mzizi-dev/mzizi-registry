@@ -67,7 +67,7 @@ function CategoryBrowser({ className, categories, onSelect, ...props }: Category
             key={category.name}
             data-slot="category-card"
             className={cn(
-              "flex flex-col items-center gap-2 rounded-[var(--radius-xl,17px)] border p-4 text-center transition-all hover:shadow-sm",
+              "flex flex-col items-center gap-2 rounded-[var(--radius-xl,17px)] border p-4 text-center transition-all hover:border-border-control",
               styles.bg,
               styles.border
             )}

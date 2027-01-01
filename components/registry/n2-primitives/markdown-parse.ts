@@ -125,7 +125,7 @@ export const MARKDOWN_CLASSES = {
   ul: "my-4 list-disc space-y-2 pl-6",
   ol: "my-4 list-decimal space-y-2 pl-6",
   nested: "mt-1 mb-0",
-  quote: "my-4 border-l-4 border-border pl-4 italic text-muted-foreground",
+  quote: "my-4 rounded-lg bg-muted p-3.5 text-muted-foreground",
   pre: "my-4 overflow-x-auto rounded-[var(--radius-xl,17px)] bg-muted/50 p-4 font-mono text-sm",
   code: "rounded-[var(--radius-md,12px)] bg-muted px-1.5 py-0.5 font-mono text-sm",
   a: "text-primary underline underline-offset-4 transition-colors hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",

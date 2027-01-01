@@ -53,7 +53,7 @@ const good = hasTrend && trend !== 0 ? (trend > 0) === upIsGood : null;
 const tone = good === null ? "text-muted-foreground" : good ? "text-malachite-on-container bg-malachite-container" : "text-terracotta-on-container bg-terracotta-container";
 ---
 
-<div class="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card px-4 py-3.5" data-slot="stat-tile">
+<div class="flex min-w-0 flex-col gap-2 rounded-md shadow-soft bg-card px-4 py-3.5" data-slot="stat-tile">
   <dt class="flex items-center gap-2 text-body-sm text-muted-foreground">
     {href ? <a href={href} class="underline-offset-4 hover:text-foreground hover:underline">{label}</a> : label}
     {info && <InfoTip text={info} about={label} id={infoId} />}

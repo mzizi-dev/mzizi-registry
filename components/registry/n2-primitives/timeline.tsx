@@ -101,7 +101,7 @@ function TimelineHeading({ className, children, ...props }: TimelineHeadingProps
   return (
     <h4
       data-slot="timeline-heading"
-      className={cn("text-sm leading-tight font-medium", className)}
+      className={cn("text-sm leading-normal font-medium", className)}
       {...props}
     >
       {children}

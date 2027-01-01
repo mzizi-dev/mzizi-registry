@@ -85,7 +85,7 @@ export function ConsoleDashboardPage({
           {projects.map((p) => (
             <div
               key={p.name}
-              className="rounded-[var(--radius-lg,14px)] border border-border bg-card p-4"
+              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">{p.name}</span>

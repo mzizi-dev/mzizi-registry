@@ -33,7 +33,7 @@ function VideoPlayer({
       data-slot="video-player"
       data-portal="https://mzizi.dev/components/video-player"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function VideoPlayer({
             aria-label="Play video"
             className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/40"
           >
-            <div className="flex size-14 items-center justify-center rounded-full bg-white/90 text-black shadow-lg transition-transform hover:scale-105">
+            <div className="flex size-14 items-center justify-center rounded-full bg-white/90 text-black shadow-lg">
               <Play className="ml-0.5 size-6" />
             </div>
           </button>

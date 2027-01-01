@@ -367,7 +367,7 @@ function AppShell({
                   data-slot="sidebar-collapse"
                   htmlFor={collapseId}
                   title={`Collapse ${noun}`}
-                  className="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+                  className="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
                 >
                   <Icon name="panel-left" className="h-4 w-4" />
                   <span className="sr-only">{`Collapse ${noun}`}</span>
@@ -385,7 +385,7 @@ function AppShell({
               type="button"
               popoverTarget={drawerId}
               popoverTargetAction="hide"
-              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Close ${noun}`}
             >
               <Icon name="close" className="h-5 w-5" />
@@ -405,7 +405,7 @@ function AppShell({
             <button
               type="button"
               popoverTarget={drawerId}
-              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
+              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-foreground/6 lg:hidden"
               data-slot="topbar-menu"
               aria-label={slide ? navLabel : `Open ${noun}`}
             >

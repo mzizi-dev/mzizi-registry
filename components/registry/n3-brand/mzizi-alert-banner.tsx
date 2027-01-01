@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { AlertCircle, AlertTriangle, Eye, X, Zap } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI ALERT BANNER — Brand Component (Pre-Wired)
@@ -28,19 +29,19 @@ const severityConfig = {
   watch: {
     mineral: "var(--severity-cold, #3B82F6)",
     bg: "var(--color-cobalt,#00B0FF)",
-    icon: "👁",
+    icon: Eye,
     label: "Watch",
   },
   moderate: {
     mineral: "var(--severity-high,var(--color-terracotta))",
     bg: "var(--color-terracotta)",
-    icon: "⚠️",
+    icon: AlertTriangle,
     label: "Moderate",
   },
   severe: {
     mineral: "var(--severity-severe, #EF4444)",
     bg: "var(--color-gold,#FFD740)",
-    icon: "🚨",
+    icon: AlertCircle,
     label: "Severe",
   },
 } as const
@@ -59,6 +60,7 @@ export function MziziWeatherAlert({
   className,
 }: MziziWeatherAlertProps) {
   const config = severityConfig[severity]
+  const SeverityIcon = config.icon
   return (
     <div
       data-slot="mzizi-alert-banner"
@@ -71,7 +73,11 @@ export function MziziWeatherAlert({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span>{config.icon}</span>
+          <SeverityIcon
+            className="size-4 shrink-0"
+            style={{ color: config.mineral }}
+            aria-hidden="true"
+          />
           <span
             className="text-xs font-bold tracking-wider uppercase"
             style={{ color: config.mineral }}
@@ -85,13 +91,12 @@ export function MziziWeatherAlert({
             className="min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             aria-label="Dismiss"
           >
-            ✕
+            <X className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>
       <p
         className="text-sm font-semibold text-foreground"
-        style={{ fontFamily: "var(--font-serif)" }}
       >
         {headline}
       </p>
@@ -109,7 +114,10 @@ export function MziziWeatherAlert({
       )}
       {instructions && (
         <div className="rounded-[var(--radius-sm,7px)] bg-muted p-2.5">
-          <p className="text-xs leading-relaxed text-foreground">⚡ {instructions}</p>
+          <p className="flex items-start gap-2 text-xs leading-relaxed text-foreground">
+            <Zap className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{instructions}</span>
+          </p>
         </div>
       )}
       {onDetails && (

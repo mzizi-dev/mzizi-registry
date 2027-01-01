@@ -45,7 +45,7 @@ function RoleSelector({
               "flex items-start gap-3 rounded-[var(--radius-xl,17px)] p-4 text-left ring-1 transition-all",
               isSelected
                 ? "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/5 ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]"
-                : "bg-card ring-foreground/10 hover:bg-muted/50"
+                : "bg-card ring-border hover:bg-secondary"
             )}
           >
             <div

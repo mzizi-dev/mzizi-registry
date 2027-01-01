@@ -18,7 +18,7 @@ function ChatLayout({
       data-slot="chat-layout"
       data-portal="https://mzizi.dev/components/chat-layout"
       className={cn(
-        "flex h-full w-full overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "flex h-full w-full overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
       {...props}

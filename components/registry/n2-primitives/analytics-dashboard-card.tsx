@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight, ArrowUp } from "@/lib/icons"
 
 interface AnalyticsDashboardCardProps extends React.ComponentProps<"div"> {
   title: string
@@ -36,7 +37,7 @@ function AnalyticsDashboardCard({
       data-slot="analytics-dashboard-card"
       data-portal="https://mzizi.dev/components/analytics-dashboard-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-center justify-between">
@@ -64,7 +65,13 @@ function AnalyticsDashboardCard({
                     : "text-muted-foreground"
               )}
             >
-              {trend === "up" ? "↑" : trend === "down" ? "↓" : "→"}
+              {trend === "up" ? (
+                <ArrowUp className="size-4" />
+              ) : trend === "down" ? (
+                <ArrowDown className="size-4" />
+              ) : (
+                <ArrowRight className="size-4" />
+              )}
             </span>
           )}
           {changePct !== undefined && (

@@ -68,7 +68,7 @@
         "sodalite",
         "copper"
       ],
-      "description": "The brand's mineral. Its brand fill (`--color-<mineral>-brand`, text `-on-brand`) colours primary actions and the current nav indicator inside the shell, through `--app-accent` / `--app-accent-foreground`. Text links and the focus ring keep the contrast-safe `--primary` / `--ring`."
+      "description": "The brand's mineral. Its brand fill (`--color-<mineral>-brand`, text `-on-brand`) colours primary actions and the current nav item's icon inside the shell, through `--app-accent` / `--app-accent-foreground`. Text links and the focus ring keep the contrast-safe `--primary` / `--ring`."
     },
     {
       "name": "drawer",

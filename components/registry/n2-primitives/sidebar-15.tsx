@@ -34,7 +34,7 @@ function Sidebar15() {
       <div className="relative p-3">
         <button
           onClick={() => setWsOpen(!wsOpen)}
-          className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] border border-border px-3 py-2 text-left transition-colors hover:bg-muted"
+          className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] border border-border px-3 py-2 text-left transition-colors hover:bg-foreground/6"
         >
           <span
             className={`size-5 shrink-0 rounded ${workspaces.find((w) => w.id === activeWs)?.color}`}
@@ -53,7 +53,7 @@ function Sidebar15() {
                   setActiveWs(ws.id)
                   setWsOpen(false)
                 }}
-                className="flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2 text-sm transition-colors hover:bg-muted"
+                className="flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2 text-sm transition-colors hover:bg-foreground/6"
               >
                 <span className={`size-4 shrink-0 rounded ${ws.color}`} />
                 <span className="flex-1 text-foreground">{ws.label}</span>

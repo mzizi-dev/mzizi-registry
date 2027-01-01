@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck } from "@/lib/icons"
 
 interface AuthorBioCardProps extends React.ComponentProps<"div"> {
   name: string
@@ -33,7 +34,7 @@ function AuthorBioCard({
       data-slot="author-bio-card"
       data-portal="https://mzizi.dev/components/author-bio-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-start gap-3">
@@ -57,10 +58,11 @@ function AuthorBioCard({
                 Tier > 0 means verified, matching `user-management-row`. */}
             {(verified || (verificationTier !== undefined && verificationTier > 0)) && (
               <span
-                className="text-xs text-[var(--color-gold-text,#FFD740)]"
+                className="text-[var(--color-gold-text,#FFD740)]"
                 title={verificationTier ? `Verification tier ${verificationTier}` : "Verified"}
               >
-                ✓
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
               </span>
             )}
           </div>
@@ -83,7 +85,7 @@ function AuthorBioCard({
             className={cn(
               "h-8 shrink-0 rounded-full px-4 text-xs font-medium",
               isFollowing
-                ? "border border-border text-muted-foreground transition-colors hover:bg-muted"
+                ? "border border-border text-muted-foreground transition-colors hover:bg-foreground/6"
                 : "bg-primary text-primary-foreground"
             )}
           >

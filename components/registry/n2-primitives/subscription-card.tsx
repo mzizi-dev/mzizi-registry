@@ -32,7 +32,7 @@ function SubscriptionCard({
         data-portal="https://mzizi.dev/components/subscription-card"
         role="article"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -46,7 +46,7 @@ function SubscriptionCard({
       role="article"
       data-highlighted={highlighted || undefined}
       className={cn(
-        "flex flex-col gap-6 rounded-[var(--radius-lg,14px)] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 transition-shadow",
+        "flex flex-col gap-6 rounded-[var(--radius-lg,14px)] bg-card p-6 text-card-foreground shadow-soft transition-shadow",
         highlighted && "shadow-lg ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]",
         className
       )}

@@ -192,7 +192,7 @@ const CATEGORY_HEADING: &str =
 /// The `.tsx` says `pointer-coarse:min-h-touch-min`. See the module docs.
 const NAV_ITEM: &str = "block min-h-[48px] w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ring)]";
 const NAV_ITEM_CURRENT: &str = "bg-muted font-medium text-foreground";
-const NAV_ITEM_IDLE: &str = "text-muted-foreground hover:bg-muted hover:text-foreground";
+const NAV_ITEM_IDLE: &str = "text-muted-foreground hover:bg-foreground/6 hover:text-foreground";
 const MAIN: &str = "flex-1 overflow-y-auto p-8";
 const PAGE_TITLE: &str = "font-serif text-3xl font-bold";
 const PAGE_DESCRIPTION: &str = "mt-2 text-lg text-muted-foreground";

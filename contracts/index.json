@@ -41,7 +41,7 @@
     {
       "name": "app/side-nav",
       "title": "SideNav",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/side-nav.contract.json",
       "astro": "app-side-nav",
       "tsx": "app-side-nav",
@@ -779,7 +779,7 @@
     {
       "name": "ui/card",
       "title": "Card",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/card.contract.json",
       "astro": "card",
       "tsx": "card",

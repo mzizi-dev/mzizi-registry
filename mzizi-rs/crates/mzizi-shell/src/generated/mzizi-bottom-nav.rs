@@ -80,7 +80,7 @@ const STRIP: &str = "before:absolute before:-top-2 before:bottom-[calc(-1rem-env
 /// The pill: up to five places, a 5px inset round the current one; neither grows with text.
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border \
-     border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border-border bg-card p-[min(0.3125rem,5px)] shadow-[var(--elevation-lg)]";
 
 /// Each item's share of the pill: it starts as wide as one (the `::before`, from [`share`]) and all
 /// give way together when a long name needs a little more, so none runs past the pill.
@@ -118,11 +118,11 @@ const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 
 /// only; its name stays in the link for a screen reader.
 // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
 const ASIDE: &str = "flex-none !p-0 w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] \
-     border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border border-border bg-card shadow-[var(--elevation-lg)]";
 
 /// An item set apart, when it is the current page: a muted disc inside the same 5px inset as the pill's.
 const ASIDE_CURRENT: &str =
-    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),var(--elevation-lg)]";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).

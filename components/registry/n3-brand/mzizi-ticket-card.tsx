@@ -67,7 +67,7 @@ function MziziTicketCard({
         data-portal="https://mzizi.dev/components/mzizi-ticket-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-24 rounded-[var(--radius-md,12px)] bg-muted" />
         <div className="h-3.5 w-2/3 rounded bg-muted" />
@@ -94,9 +94,9 @@ function MziziTicketCard({
       data-status={status}
       onClick={onTap}
       className={cn(
-        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
         onTap &&
-          "cursor-pointer transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "cursor-pointer transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         className
       )}
     >

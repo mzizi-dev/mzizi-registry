@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Plus, Search } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI FEED PAGE — Layer 6 Page Orchestrator
@@ -103,7 +104,7 @@ export function MziziFeedPage<T>({
             {onSearch && (
               <div className="relative">
                 <span className="absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted-foreground">
-                  🔍
+                  <Search className="size-4" aria-hidden="true" />
                 </span>
                 <input
                   type="text"
@@ -154,7 +155,7 @@ export function MziziFeedPage<T>({
             {hasMore && onLoadMore && (
               <button
                 onClick={onLoadMore}
-                className="flex h-12 w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Load more
               </button>
@@ -190,7 +191,7 @@ export function MziziFeedPage<T>({
           aria-label={createLabel}
           className="fixed right-5 bottom-24 z-40 flex size-14 items-center justify-center rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)] shadow-lg transition-opacity hover:opacity-80 md:hidden"
         >
-          <span className="text-xl font-bold">+</span>
+          <Plus className="size-5" aria-hidden="true" />
         </button>
       )}
     </div>

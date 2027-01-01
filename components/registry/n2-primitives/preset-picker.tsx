@@ -77,14 +77,14 @@ function PresetPicker({
                     className="flex min-h-28 w-full flex-col items-center gap-2 rounded-[14px] p-3 pr-10 text-center focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <SafeAreaFrame width={p.width} height={p.height} safe={p.safe} box={48} />
-                    <span className="text-sm leading-tight font-medium text-foreground">
+                    <span className="text-sm leading-normal font-medium text-foreground">
                       {p.name}
                     </span>
                     <span className="font-mono text-xs text-foreground/80">
                       {p.width}×{p.height}
                     </span>
                   </button>
-                  <label className="absolute top-1 right-1 grid size-control-sm pointer-coarse:size-touch-min cursor-pointer place-items-center rounded-full hover:bg-muted">
+                  <label className="absolute top-1 right-1 grid size-control-sm pointer-coarse:size-touch-min cursor-pointer place-items-center rounded-full hover:bg-foreground/6">
                     <input
                       type="checkbox"
                       checked={included.includes(p.id)}

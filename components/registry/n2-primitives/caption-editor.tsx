@@ -63,7 +63,7 @@ function CaptionEditor({
         placeholder={placeholder}
         maxLength={maxLength}
         rows={2}
-        className="w-full resize-none rounded-[var(--radius-md,12px)] border border-border bg-transparent p-3 text-center outline-none placeholder:text-muted-foreground focus:border-ring"
+        className="w-full resize-none rounded-[var(--radius-md,12px)] border border-border bg-transparent p-3.5 text-center outline-none placeholder:text-muted-foreground focus:border-ring"
         style={{ fontFamily: selectedFont.family, fontSize, color: textColor }}
       />
       <div className="text-right text-sm text-muted-foreground">
@@ -84,7 +84,7 @@ function CaptionEditor({
                 "h-8 rounded-full px-2.5 text-xs font-medium transition-colors",
                 fontFamily === f.key
                   ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground"
+                  : "bg-secondary text-muted-foreground"
               )}
               style={{ fontFamily: f.family }}
             >

@@ -117,7 +117,7 @@ function MziziCalendar({
         aria-busy="true"
         role="application"
         aria-label="Calendar"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex justify-between">
           <div className="h-4 w-24 rounded bg-muted" />
@@ -210,7 +210,7 @@ function MziziCalendar({
       </div>
 
       {/* Calendar grid */}
-      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 ring-1 ring-foreground/10">
+      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 shadow-soft">
         <div className="grid grid-cols-7 gap-[2px]">
           {/* Empty cells for offset */}
           {Array.from({ length: firstDay }).map((_, i) => (

@@ -62,7 +62,7 @@ export function MziziLoadShedder({
       data-slot="mzizi-load-shedder"
       data-portal="https://mzizi.dev/components/mzizi-load-shedder"
       role="status"
-      className="rounded-[var(--radius-lg,14px)] bg-muted/50 p-3 text-center text-xs text-muted-foreground"
+      className="rounded-[var(--radius-lg,14px)] bg-muted/50 p-3.5 text-center text-xs text-muted-foreground"
     >
       Temporarily simplified — system load: {systemLoad}
     </div>

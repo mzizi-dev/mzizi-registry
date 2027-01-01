@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Volume2 } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -63,7 +64,7 @@ export function MziziPhraseCard({
         data-portal="https://mzizi.dev/components/mzizi-phrase-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-5 w-1/2 rounded bg-muted" />
         <div className="h-3 w-2/3 rounded bg-muted" />
@@ -80,8 +81,7 @@ export function MziziPhraseCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        mastered && "border-l-2 border-l-[var(--color-malachite,#64FFDA)]",
+        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}
@@ -108,7 +108,7 @@ export function MziziPhraseCard({
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 text-[var(--color-cobalt-text,#00B0FF)] transition-colors hover:bg-[var(--color-cobalt,#00B0FF)]/20"
               aria-label="Play audio"
             >
-              🔊
+              <Volume2 className="size-5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -132,7 +132,12 @@ export function MziziPhraseCard({
               {language}
               {targetLanguage ? ` → ${targetLanguage}` : ""}
             </span>
-            {mastered && <span className="text-[var(--color-malachite-text,#64FFDA)]">✓ Mastered</span>}
+            {mastered && (
+              <span className="inline-flex items-center gap-2 text-[var(--color-malachite-text,#64FFDA)]">
+                <Check className="size-4" aria-hidden="true" />
+                Mastered
+              </span>
+            )}
           </div>
           {onPractice && (
             <button
