@@ -10,6 +10,13 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a Rust part with no look, and a stylesheet under the spacing floor, are found before a release (2027-01-01)
+
+Refs #985. Two checks that ran only on beta.mzizi.dev, against a released registry, run here.
+
+- **A look for every class-free Rust part.** `__tests__/pattern/rust-look.test.ts` fails when a Mzizi Roots component writes no class and no sheet in `styles/pattern/` names it. Seven have none yet, listed there by name: `badge`, `card`, `chart`, `markdown-renderer`, `progress`, `safe-area-frame` and `separator`. The list may only shrink.
+- **`mz floor` over `styles/pattern/`**, in CI. Four lines of `mzizi-map.css` say why they need a negative margin. Nothing is drawn differently.
+
 ### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
 
 Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.

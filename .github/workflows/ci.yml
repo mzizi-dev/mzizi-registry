@@ -314,6 +314,10 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/mz" --ignore-scripts --no-audit --no-fund "@nyuchi/mzizi-cli@$(cat scripts/mz-pin)"
       - name: mz check and mz contract on every registry .mz
         run: MZ="$RUNNER_TEMP/mz/node_modules/.bin/mz" node scripts/check-mz.mjs
+      # The shared stylesheets held to the spacing floor. It ran only on beta.mzizi.dev, against a
+      # released registry, so a line under the floor was found after it shipped.
+      - name: mz floor on the pattern stylesheets
+        run: '"$RUNNER_TEMP/mz/node_modules/.bin/mz" floor styles/pattern'
 
   lint:
     name: Lint
