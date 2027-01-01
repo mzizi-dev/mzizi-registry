@@ -207,6 +207,7 @@
       "--elevation-soft",
       "--foreground",
       "--fs-body",
+      "--fs-h4",
       "--fs-small",
       "--lh-small",
       "--mineral-gold-text",

@@ -10,8 +10,8 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --card --destructive-text --foreground --fs-small --mineral-gold-text --muted
- *   --muted-foreground --on-surface-qr --r-full --radius-unit --ring
+ *   --card --destructive-text --foreground --fs-h4 --fs-small --mineral-gold-text
+ *   --muted-foreground --on-surface-qr --primary --r-full --radius-unit --ring
  *   --space-control-between --space-pill-gap --space-pill-x --status-danger-container
  *   --status-danger-on-container --status-success-container
  *   --status-success-on-container --status-success-text --surface-qr
@@ -97,26 +97,51 @@
 
 /* ── Faces ────────────────────────────────────────────────────────────────── */
 
+/* The letters lie under the picture, so a picture that does not load leaves them. */
 [data-slot="avatar"] {
+  position: relative;
   display: inline-grid;
+  box-sizing: border-box;
   flex-shrink: 0;
   place-items: center;
   width: 2.625rem;
   height: 2.625rem;
-  overflow: hidden;
   border-radius: var(--r-full);
-  background-color: var(--muted);
-  color: var(--muted-foreground);
+  background-color: color-mix(in oklab, var(--foreground) 10%, var(--card));
+  color: var(--foreground);
+  & > [data-slot] { grid-area: 1 / 1; }
+  &[data-size="sm"] { width: 1.75rem; height: 1.75rem; }
+  &[data-size="lg"] { width: 3.5rem; height: 3.5rem; & > [data-slot="avatar-fallback"] { font-size: var(--fs-h4); } }
+  @media (prefers-reduced-motion: no-preference) { &[data-loading] { animation: mzizi-part-wait 1.4s ease-in-out infinite alternate; } }
+  @media (forced-colors: active) { outline: 1px solid; }
 }
-[data-slot="avatar-image"] { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Its size is a least and a most, and not a width and a height: a browser draws its broken picture sign
+   over the letters in a picture that has those. */
+[data-slot="avatar-image"] {
+  display: block;
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
 [data-slot="avatar-fallback"],
 [data-slot="avatar-group-count"] { font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
+/* A dot, for somebody who is here now. What it means is in the name of the avatar. */
+[data-slot="avatar-badge"] {
+  place-self: end;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: var(--r-full);
+  background-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--card);
+  @media (forced-colors: active) { background-color: Highlight; forced-color-adjust: none; }
+}
 [data-slot="avatar-group"] {
   display: inline-flex;
   align-items: center;
   & > [data-slot="avatar"] {
-    width: 1.75rem;
-    height: 1.75rem;
     box-shadow: 0 0 0 2px var(--card);
     /* A picture may be covered a little. Initials are words, so the next face stands beside them. */
     &:not(:first-child) { margin-inline-start: 0.1875rem; } /* mzizi-spacing-exempt: the faces of a group are one thing */
@@ -124,6 +149,15 @@
   }
   & > [data-slot="avatar-group-count"] { margin-inline-start: 0.4375rem; color: var(--muted-foreground); }
 }
+/* A few people, and how many there are: under the faces where there is no room beside them. */
+[data-slot="mzizi-avatar-stack"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4375rem 0.875rem;
+  color: var(--foreground);
+}
+[data-slot="avatar-stack-label"] { font-size: var(--fs-small); line-height: 1.5; }
 
 /* ── On its way ───────────────────────────────────────────────────────────── */
 

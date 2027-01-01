@@ -9,10 +9,13 @@ use serde_json::{Value, json};
 /// The registry builds [`render`] draws, with their contracts.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("app-bar-chart", "app/bar-chart"),
+    ("avatar", "ui/avatar"),
+    ("mzizi-avatar-stack", "ui/avatar-stack"),
     ("mzizi-content-composer", "ui/content-composer"),
     ("mzizi-group-card", "ui/group-card"),
     ("mzizi-leaderboard-row", "ui/leaderboard-row"),
     ("mzizi-listing-card", "ui/listing-card"),
+    ("mzizi-meta-tile", "ui/meta-tile"),
     ("mzizi-place-card", "ui/place-card"),
     ("mzizi-programme-item", "ui/programme-item"),
     ("mzizi-registration-card", "ui/registration-card"),

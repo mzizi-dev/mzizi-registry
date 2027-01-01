@@ -59,12 +59,12 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   order-summary, payment-method-picker,
   payment-receipt, payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon
   set), skeleton and status-badge. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
-  `mzizi-`, content-composer, group-card, leaderboard-row, listing-card, place-card, programme-item, review-card,
+  `mzizi-`, avatar-stack, content-composer, group-card, leaderboard-row, listing-card, meta-tile, place-card, programme-item, review-card,
   rsvp-button, ticket-card and timeline.
 - **`kit`**: what a part is put together from: a picture, a face, an icon with a fact, a button that sends a form, and
   a name that is the one link of a whole card. Use it before you write one.
-- **`brand`**: alert banner, avatar stack, cover header, empty state, escalation card, gauge card,
-  hero stat, meta tile, stats row, success screen, suitability card and user card.
+- **`brand`**: alert banner, cover header, empty state, escalation card, gauge card,
+  hero stat, stats row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
   runtime, notification centre, persistent player, route guard, theme provider, toast provider and
   update prompt. The header, the sidebar and the app switcher have no Rust build yet.
@@ -76,7 +76,7 @@ Every component carries the hooks a stylesheet keys off: `data-slot`, `data-vari
 it**.
 
 These also write Tailwind classes over Mzizi's CSS custom properties, the same classes as their React
-builds, while the `tailwind` feature is on: avatar, device-code, input, label, skeleton, status-badge,
+builds, while the `tailwind` feature is on: device-code, input, label, skeleton, status-badge,
 every brand component and every shell component. Turn the feature off and they write no class at all,
 so you can style them from `tokens.css` with your own rules.
 

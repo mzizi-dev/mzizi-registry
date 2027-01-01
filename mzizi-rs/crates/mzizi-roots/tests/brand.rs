@@ -54,79 +54,6 @@ fn dot() -> mzizi_roots::Node {
     el("span").text("•").into()
 }
 
-fn meta_tile() -> Case<'static> {
-    Case {
-        name: "mzizi-meta-tile",
-        contract: mzizi_meta_tile::CONTRACT,
-        states: vec![
-            (
-                "default",
-                Rendered::from_html(&mzizi_meta_tile::render(&MziziMetaTileProps {
-                    secondary: Some("Open until 18:00".into()),
-                    icon: Some(dot()),
-                    ..MziziMetaTileProps::new("Harare Gardens")
-                })),
-            ),
-            (
-                "date",
-                Rendered::from_html(&mzizi_meta_tile::render(&MziziMetaTileProps {
-                    date: Some(MetaDate {
-                        month: "September".into(),
-                        day: "27".into(),
-                    }),
-                    ..MziziMetaTileProps::new("Saturday")
-                })),
-            ),
-        ],
-        defaults: vec![("tint", mzizi_meta_tile::DEFAULT_TINT.to_owned())],
-        columns: vec![],
-        // A recorded CSP gap (#481): only these inline style properties.
-        allowed_styles: &["border-color", "background-color", "color"],
-    }
-}
-
-fn people(n: usize) -> Vec<AvatarPerson> {
-    (0..n)
-        .map(|i| AvatarPerson {
-            name: format!("Person {i}"),
-            src: None,
-        })
-        .collect()
-}
-
-fn avatar_stack() -> Case<'static> {
-    Case {
-        name: "mzizi-avatar-stack",
-        contract: mzizi_avatar_stack::CONTRACT,
-        states: vec![
-            (
-                "default",
-                Rendered::from_html(&mzizi_avatar_stack::render(&MziziAvatarStackProps::new(
-                    people(6),
-                ))),
-            ),
-            (
-                "unlabelled",
-                Rendered::from_html(&mzizi_avatar_stack::render(&MziziAvatarStackProps {
-                    label: None,
-                    ..MziziAvatarStackProps::new(people(2))
-                })),
-            ),
-        ],
-        defaults: vec![("max", "4".to_owned())],
-        columns: vec![(
-            "avatar_stack_size",
-            "class",
-            rows(
-                &AvatarStackSize::ALL,
-                AvatarStackSize::slug,
-                AvatarStackSize::bubble_classes,
-            ),
-        )],
-        allowed_styles: &[],
-    }
-}
-
 fn alert_banner() -> Case<'static> {
     Case {
         name: "mzizi-alert-banner",
@@ -519,13 +446,11 @@ fn user_card() -> Case<'static> {
 fn cases() -> Vec<Case<'static>> {
     vec![
         alert_banner(),
-        avatar_stack(),
         cover_header(),
         empty_state(),
         escalation_card(),
         gauge_card(),
         hero_stat(),
-        meta_tile(),
         stats_row(),
         success_screen(),
         suitability_card(),

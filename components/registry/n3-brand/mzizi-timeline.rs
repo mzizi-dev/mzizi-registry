@@ -12,6 +12,7 @@ use mzizi_core::data::days::{Day, group};
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
+use crate::components::avatar::{self, AvatarSize};
 use crate::draw::Given;
 use crate::kit::{face, fact, heading, loading, name, part, picture, words};
 use crate::node::{Node, render_to_string};
@@ -154,14 +155,13 @@ fn row(item: &Item, level: u8) -> Node {
     }
     let mut children = vec![part("div", "timeline-words", words_)];
     if !item.avatars.is_empty() {
-        children.push(Node::element(
-            "span",
-            &[("data-slot", "avatar-group"), ("aria-hidden", "true")],
+        children.push(avatar::group(
             item.avatars
                 .iter()
                 .take(3)
-                .map(|src| face("", Some(src)))
+                .map(|src| face("", Some(src), AvatarSize::Sm))
                 .collect(),
+            0,
         ));
     }
     if let Some(src) = &item.thumbnail {

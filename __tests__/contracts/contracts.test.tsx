@@ -77,7 +77,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 60, discover: 16, site: 9, ui: 40 } as const
+const FAMILIES = { app: 60, discover: 16, site: 9, ui: 43 } as const
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -303,7 +303,7 @@ describe("Rust (.rs) siblings carry the contract's identity", () => {
     // `part("article", "<slot>", …)` of its `kit` writes the same pair.
     const attr = (name: string, value: string) => new RegExp(`"${name}", ?"${value}"`)
     const slot = slotOf(c) ?? ""
-    expect(rs).toMatch(new RegExp(`${attr("data-slot", slot).source}|\\bpart\\("[a-z]+", "${slot}",`))
+    expect(rs).toMatch(new RegExp(`${attr("data-slot", slot).source}|\\bpart\\(\\s*"[a-z]+",\\s*"${slot}",`))
     if (sib.identity === "slot+variants") {
       expect(rs).toContain(`"data-variant"`)
       for (const v of variantsOf(c)) expect(rs, v).toContain(`"${v}"`)

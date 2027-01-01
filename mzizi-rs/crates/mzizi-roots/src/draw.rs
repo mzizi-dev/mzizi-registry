@@ -13,9 +13,9 @@ use mzizi_core::json::{self, Json};
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    bar_chart, card, content_composer, group_card, leaderboard_row, listing_card, place_card,
-    programme_item, qr_code, registration_card, review_card, rsvp_button, stats_card, table,
-    ticket_card, timeline,
+    avatar, avatar_stack, bar_chart, card, content_composer, group_card, leaderboard_row,
+    listing_card, meta_tile, place_card, programme_item, qr_code, registration_card, review_card,
+    rsvp_button, stats_card, table, ticket_card, timeline,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -180,7 +180,11 @@ pub const PARTS: &[(&str, Part)] = &[
     ("app-bar-chart", |g| {
         Ok(bar_chart::node(&bar_chart::read(g)?))
     }),
+    ("avatar", |g| Ok(avatar::node(&avatar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("mzizi-avatar-stack", |g| {
+        Ok(avatar_stack::node(&avatar_stack::read(g)?))
+    }),
     ("mzizi-content-composer", |g| {
         Ok(content_composer::node(&content_composer::read(g)?))
     }),
@@ -192,6 +196,9 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("mzizi-listing-card", |g| {
         Ok(listing_card::node(&listing_card::read(g)?))
+    }),
+    ("mzizi-meta-tile", |g| {
+        Ok(meta_tile::node(&meta_tile::read(g)?))
     }),
     ("mzizi-place-card", |g| {
         Ok(place_card::node(&place_card::read(g)?))

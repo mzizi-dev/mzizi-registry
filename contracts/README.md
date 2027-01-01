@@ -199,6 +199,9 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/table`                 | Table               | N2   | 1.0.0   | `table`                   | —                                    | `table` (contract)                   |
 | `ui/timeline`              | Timeline            | N3   | 1.0.0   | `mzizi-timeline`          | —                                    | `mzizi-timeline` (contract)          |
 | `ui/qr-code`               | QrCode              | N1   | 1.0.0   | `qr-code`                 | —                                    | `qr-code` (contract)                 |
+| `ui/avatar`                | Avatar              | N2   | 1.0.0   | `avatar`                  | —                                    | `avatar` (contract)                  |
+| `ui/avatar-stack`          | AvatarStack         | N3   | 1.0.0   | `mzizi-avatar-stack`      | —                                    | `mzizi-avatar-stack` (contract)      |
+| `ui/meta-tile`             | MetaTile            | N3   | 1.0.0   | `mzizi-meta-tile`         | —                                    | `mzizi-meta-tile` (contract)         |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

@@ -13,6 +13,7 @@ use mzizi_core::Error;
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
+use crate::components::avatar::{AvatarSize, group};
 use crate::draw::Given;
 use crate::kit::{address, face, fact, loading, name, part, picture, said, submit, words};
 use crate::node::{Node, render_to_string};
@@ -217,29 +218,14 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
 
 /// A few faces, and how many more there are. The number of people is said above them.
 fn people(props: &RenderProps) -> Node {
-    let mut faces: Vec<Node> = props
+    let faces: Vec<Node> = props
         .members
         .iter()
         .take(FACES)
-        .map(|m| face(&m.name, m.avatar_url.as_deref()))
+        .map(|m| face(&m.name, m.avatar_url.as_deref(), AvatarSize::Sm))
         .collect();
     let more = (props.member_count as usize).saturating_sub(faces.len());
-    if more > 0 {
-        faces.push(words(
-            "span",
-            "avatar-group-count",
-            &if more > 99 {
-                "99+".to_owned()
-            } else {
-                format!("+{more}")
-            },
-        ));
-    }
-    Node::element(
-        "div",
-        &[("data-slot", "avatar-group"), ("aria-hidden", "true")],
-        faces,
-    )
+    group(faces, more)
 }
 
 /// The card as a node tree.

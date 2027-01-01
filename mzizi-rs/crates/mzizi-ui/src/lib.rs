@@ -13,7 +13,7 @@ pub use mzizi_roots::components::*;
 pub use mzizi_roots::{Node, event, node, render_to_string, tokens};
 
 pub use mzizi_roots::components::{
-    avatar::{AvatarSize, avatar_variants},
+    avatar::AvatarSize,
     button::{ButtonSize, ButtonVariant},
     device_code::{
         DeviceCodeSize, DeviceCodeStatus, QrEcc, QrMatrix,

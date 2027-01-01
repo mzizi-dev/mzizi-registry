@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a list of the Rust parts still to write in Mzizi (2027-01-01)
+
+Refs #973. `pnpm mzizi:next` lists every Rust part that ends its opening comment with `//! Mzizi next, once the language has: …`, and what each waits for. `lib/mzizi-next.json` has the names a note may use, the row of the language's tracker for each, and the release of the language that brought it. A test holds every note to the one form. Nothing an app installs changes but that comment.
+
 ### Removed — the older copy of the beta site (2027-01-01)
 
 Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
@@ -170,16 +174,18 @@ Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the br
 - **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
 - **The experimental seven are in full use**, not only for newsroom work.
 
-### Added — fourteen parts for events, places, selling, data and posts are built once, in Rust (2027-01-01, #978)
+### Added — seventeen parts for events, places, selling, data, posts and people are built once, in Rust (2027-01-01, #978)
 
-Refs #978, #973. Astro and React server pages draw these with the same Rust a Rust app uses, and none of them needs a script: `mzizi-rsvp-button`, `mzizi-ticket-card`, `mzizi-programme-item`, `mzizi-place-card`, `mzizi-listing-card`, `mzizi-group-card`, `mzizi-review-card`, `mzizi-content-composer`, `mzizi-leaderboard-row`, `mzizi-timeline`, `stats-card`, `table`, `qr-code` and `app-bar-chart`.
+Refs #978, #973. Astro and React server pages draw these with the same Rust a Rust app uses, and none of them needs a script: `mzizi-rsvp-button`, `mzizi-ticket-card`, `mzizi-programme-item`, `mzizi-place-card`, `mzizi-listing-card`, `mzizi-group-card`, `mzizi-review-card`, `mzizi-content-composer`, `mzizi-leaderboard-row`, `mzizi-timeline`, `stats-card`, `table`, `qr-code`, `app-bar-chart`, `avatar`, `mzizi-avatar-stack` and `mzizi-meta-tile`.
 
-- **Thirteen contracts** in `contracts/ui/`, and `app/bar-chart` 1.3.0 names its Rust build. Each of the thirteen has an `.astro` file that only asks the Rust for its markup. The React builds, and the Astro build of the bar chart, are as they were.
+- **Sixteen contracts** in `contracts/ui/`, and `app/bar-chart` 1.3.0 names its Rust build. Each of the sixteen has an `.astro` file that only asks the Rust for its markup. The React builds, and the Astro build of the bar chart, are as they were.
 - **Words keep their width.** What stands at the end of a row goes under the words before it would squeeze them, a card answers to its own width and not the window's, and on a small phone a picture stands beside the first two lines only. A name wraps, and is cut after two lines only where the card links to its page. A table of more than three columns becomes one card for each row where the columns have no room.
 - **A price is always an amount in minor units and a currency**, written for the reader's language. There is no default currency.
 - **Three stylesheets** in `styles/pattern/`: `mzizi-parts.css` (what the others share), `mzizi-cards.css` and `mzizi-data.css`. `mzizi-events.css` has the event parts.
 - **`mzizi-core`** has `number` (a decimal held exactly, so 20.1 is 20.1), `price`, `events::rsvp`, and a `data` feature with the rules of a bar chart and of the days of a timeline.
 - **`mzizi_roots::kit`** is what these parts share: a picture, a face, an icon with a fact, a name that is the card's one link. `qr-code` draws the same squares as `qr-code.ts`.
+- **A picture that does not load leaves the letters of the name.** They lie under it in `avatar`, with no script, and the dot on an avatar always has words.
+- **Breaking, in Rust:** `avatar`, `mzizi-avatar-stack` and `mzizi-meta-tile` write no class and no inline style now, and take the props their contracts name. `avatar_variants` and the avatar's `image`, `fallback`, `badge` and `group_count` are gone: `avatar::node` draws the first three from `name`, `src` and `status`, and `avatar::group` the last. The stack and the tile moved from `mzizi_roots::brand::mzizi_avatar_stack` and `mzizi_meta_tile` to `mzizi_roots::components::avatar_stack` and `meta_tile`, which `brand` still re-exports, and the tile has no `tint`.
 - `mzizi-roots` always brings the `qrcode` encoder now, which has no dependency of its own. The `ui` feature still adds `device_code`.
 
 ## [4.87.0] - 2027-01-01

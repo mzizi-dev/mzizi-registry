@@ -5,8 +5,8 @@
 //!
 //! A module has the props its render takes, `node` for the element tree and `render` for the HTML.
 //! Most are unstyled: they carry `data-slot`, `data-variant`, `data-size`, `data-state` and ARIA, and
-//! no `class` attribute unless the caller passes one. `avatar`, `device_code`, `input`, `label`,
-//! `skeleton` and `status_badge` write their own Tailwind classes with the `tailwind` feature, which is
+//! no `class` attribute unless the caller passes one. `device_code`, `input`, `label`, `skeleton`
+//! and `status_badge` write their own Tailwind classes with the `tailwind` feature, which is
 //! on by default; without it they are unstyled too.
 
 #[path = "generated/alert.rs"]
@@ -17,6 +17,9 @@ pub mod app_money;
 
 #[path = "generated/avatar.rs"]
 pub mod avatar;
+
+#[path = "generated/mzizi-avatar-stack.rs"]
+pub mod avatar_stack;
 
 #[path = "generated/badge.rs"]
 pub mod badge;
@@ -72,6 +75,9 @@ pub mod markdown_renderer;
 
 /// Money, from the core the parts share with every other host (`mzizi-core`).
 pub use mzizi_core::money;
+
+#[path = "generated/mzizi-meta-tile.rs"]
+pub mod meta_tile;
 
 #[path = "generated/order-summary.rs"]
 pub mod order_summary;
@@ -147,6 +153,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-bar-chart", bar_chart::CONTRACT),
     ("app-money", app_money::CONTRACT),
+    ("avatar", avatar::CONTRACT),
     ("button", button::CONTRACT),
     ("card", card::CONTRACT),
     #[cfg(feature = "ui")]
@@ -155,12 +162,14 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("label", label::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
+    ("mzizi-avatar-stack", avatar_stack::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
     ("mzizi-content-composer", content_composer::CONTRACT),
     ("mzizi-group-card", group_card::CONTRACT),
     ("mzizi-leaderboard-row", leaderboard_row::CONTRACT),
     ("mzizi-listing-card", listing_card::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
+    ("mzizi-meta-tile", meta_tile::CONTRACT),
     ("mzizi-place-card", place_card::CONTRACT),
     ("mzizi-programme-item", programme_item::CONTRACT),
     ("mzizi-registration-card", registration_card::CONTRACT),

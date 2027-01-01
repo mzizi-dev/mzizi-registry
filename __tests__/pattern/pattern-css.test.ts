@@ -304,17 +304,17 @@ describe.each([
   ],
   [
     "mzizi-parts.css",
-    "n1-tokens/qr-code.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n1-tokens/qr-code.rs n2-primitives/avatar.rs n3-brand/mzizi-avatar-stack.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     [],
   ],
   [
     "mzizi-cards.css",
-    "n3-brand/mzizi-place-card.rs n3-brand/mzizi-listing-card.rs n3-brand/mzizi-group-card.rs n3-brand/mzizi-review-card.rs n3-brand/mzizi-content-composer.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n3-brand/mzizi-place-card.rs n3-brand/mzizi-listing-card.rs n3-brand/mzizi-group-card.rs n3-brand/mzizi-review-card.rs n3-brand/mzizi-content-composer.rs n2-primitives/avatar.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["composer-text"],
   ],
   [
     "mzizi-data.css",
-    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["chart-figures"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {

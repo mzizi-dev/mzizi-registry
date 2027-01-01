@@ -8,7 +8,7 @@
 //!   would be too large to hold, none is shown and nothing can be sent.
 //! - A price that is words ("Tickets separate") has no total.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; json.
 
 use alloc::borrow::ToOwned;
 use alloc::string::String;

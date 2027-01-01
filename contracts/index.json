@@ -1126,6 +1126,33 @@
       "astro": "qr-code",
       "tsx": null,
       "rs": "qr-code"
+    },
+    {
+      "name": "ui/avatar",
+      "title": "Avatar",
+      "version": "1.0.0",
+      "file": "ui/avatar.contract.json",
+      "astro": "avatar",
+      "tsx": null,
+      "rs": "avatar"
+    },
+    {
+      "name": "ui/avatar-stack",
+      "title": "AvatarStack",
+      "version": "1.0.0",
+      "file": "ui/avatar-stack.contract.json",
+      "astro": "mzizi-avatar-stack",
+      "tsx": null,
+      "rs": "mzizi-avatar-stack"
+    },
+    {
+      "name": "ui/meta-tile",
+      "title": "MetaTile",
+      "version": "1.0.0",
+      "file": "ui/meta-tile.contract.json",
+      "astro": "mzizi-meta-tile",
+      "tsx": null,
+      "rs": "mzizi-meta-tile"
     }
   ]
 }

@@ -224,6 +224,7 @@
       "--elevation-soft",
       "--foreground",
       "--fs-body",
+      "--fs-h4",
       "--fs-small",
       "--lh-small",
       "--muted",

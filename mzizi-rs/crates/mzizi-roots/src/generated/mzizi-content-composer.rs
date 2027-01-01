@@ -20,6 +20,7 @@
 
 use mzizi_core::Error;
 
+use crate::components::avatar::AvatarSize;
 use crate::draw::Given;
 use crate::kit::{address, face, part, submit, with, words};
 use crate::node::{Node, render_to_string};
@@ -140,7 +141,7 @@ pub fn node(props: &RenderProps) -> Node {
 
     let mut children = Vec::new();
     if let Some(who) = props.user_name.as_deref().filter(|_| !props.compact) {
-        children.push(face(who, props.avatar_url.as_deref()));
+        children.push(face(who, props.avatar_url.as_deref(), AvatarSize::Default));
     }
     children.push(part("div", "composer-write", write));
     let action = props.action.as_deref().and_then(address);

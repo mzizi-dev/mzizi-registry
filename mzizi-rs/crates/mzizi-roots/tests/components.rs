@@ -721,8 +721,8 @@ fn map_cases() -> Vec<Case> {
 /// The same props with the probe in every text. What picks a value, a picture or a day stays.
 fn probed(name: &str, value: &Value) -> Value {
     const KEPT: &[&str] = &[
-        "activity", "align", "currency", "ecc", "icon", "layout", "locale", "privacy", "status",
-        "trend", "variant",
+        "activity", "align", "currency", "ecc", "icon", "layout", "locale", "privacy", "size",
+        "status", "trend", "variant",
     ];
     match value {
         Value::String(text) if KEPT.contains(&name) || text.starts_with("2027-") => value.clone(),

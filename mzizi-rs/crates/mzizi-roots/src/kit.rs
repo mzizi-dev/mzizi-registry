@@ -4,6 +4,7 @@
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
+use crate::components::avatar::{self, AvatarSize};
 use crate::components::markdown_renderer::{MarkdownLinks, safe_link};
 use crate::components::site_icon;
 use crate::node::Node;
@@ -56,29 +57,16 @@ pub fn picture(slot: &str, src: &str, first: bool) -> Option<Node> {
     ))
 }
 
-/// A person: their picture, or the first letters of their name. The name is always beside it, so it is
-/// hidden from a screen reader.
+/// A person, where their name stands beside them, so a screen reader is not told it twice.
 #[must_use]
-pub fn face(name: &str, src: Option<&str>) -> Node {
-    let inside = match src.and_then(address) {
-        Some(src) => Node::element(
-            "img",
-            &[
-                ("data-slot", "avatar-image"),
-                ("src", src.as_str()),
-                ("alt", ""),
-                ("loading", "lazy"),
-                ("decoding", "async"),
-            ],
-            vec![],
-        ),
-        None => words("span", "avatar-fallback", &initials(name)),
-    };
-    Node::element(
-        "span",
-        &[("data-slot", "avatar"), ("aria-hidden", "true")],
-        vec![inside],
-    )
+pub fn face(name: &str, src: Option<&str>, size: AvatarSize) -> Node {
+    avatar::node(&avatar::RenderProps {
+        name: name.to_owned(),
+        src: src.map(str::to_owned),
+        size,
+        decorative: true,
+        ..avatar::RenderProps::default()
+    })
 }
 
 /// The first letters of the first and the last word of a name.

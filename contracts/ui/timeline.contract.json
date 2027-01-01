@@ -161,6 +161,7 @@
       "--foreground",
       "--fs-body",
       "--fs-h3",
+      "--fs-h4",
       "--fs-small",
       "--muted",
       "--muted-foreground",

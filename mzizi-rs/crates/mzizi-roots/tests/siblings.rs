@@ -18,7 +18,7 @@
 use std::fs;
 use std::path::PathBuf;
 
-use mzizi_roots::components::avatar::{AvatarSize, avatar_variants};
+use mzizi_roots::components::avatar::AvatarSize;
 use mzizi_roots::components::button::{ButtonSize, ButtonVariant};
 use mzizi_roots::components::input::input_variants;
 use mzizi_roots::components::label::label_variants;
@@ -216,46 +216,13 @@ fn input_classes_match_the_typescript() {
 #[test]
 fn avatar_sizes_match_the_typescript() {
     let ts = tsx("avatar");
-    // `data-[size=lg]:size-10 data-[size=sm]:size-6` in the TypeScript — Default has no
-    // dedicated class (size-8 lives in the always-on base), so only Sm/Lg have something
-    // to assert against a `data-[size=…]` selector here.
-    for (size, needle) in [(AvatarSize::Sm, "size-6"), (AvatarSize::Lg, "size-10")] {
-        let classes = avatar_variants(size, "");
+    for size in AvatarSize::ALL {
+        let slug = size.slug();
         assert!(
-            classes.split_whitespace().any(|c| c == needle),
-            "avatar/{needle} missing from composed classes: {classes}"
-        );
-        assert!(
-            ts.contains(needle),
-            "avatar: Rust emits `{needle}`, which does not appear in the TypeScript"
+            ts.contains(&format!("\"{slug}\"")),
+            "avatar: size `{slug}` is not in the TypeScript union"
         );
     }
-    assert!(
-        avatar_variants(AvatarSize::Default, "")
-            .split_whitespace()
-            .any(|c| c == "size-8"),
-        "avatar default size missing"
-    );
-}
-
-#[test]
-fn avatar_fallback_and_badge_classes_match_the_typescript() {
-    let ts = tsx("avatar");
-    for class in [
-        "flex",
-        "size-full",
-        "items-center",
-        "justify-center",
-        "rounded-full",
-        "bg-muted",
-    ] {
-        assert!(
-            ts.contains(class),
-            "avatar-fallback: `{class}` missing from the TypeScript sibling"
-        );
-    }
-    assert!(ts.contains("group-data-[size=sm]/avatar:size-2"));
-    assert!(ts.contains("group-has-data-[size=lg]/avatar-group:size-10"));
 }
 
 #[test]

@@ -20,6 +20,7 @@ use mzizi_core::Error;
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
+use crate::components::avatar::AvatarSize;
 use crate::draw::Given;
 use crate::kit::{face, icon, loading, part, said, words};
 use crate::node::{Node, render_to_string};
@@ -160,7 +161,7 @@ pub fn node(props: &RenderProps) -> Node {
     }
     let who = vec![
         words("span", "leaderboard-place", &position),
-        face(&props.name, props.avatar.as_deref()),
+        face(&props.name, props.avatar.as_deref(), AvatarSize::Default),
         part("span", "leaderboard-named", named),
     ];
     let mut end = Vec::new();

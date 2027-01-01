@@ -22,6 +22,7 @@ use mzizi_core::Error;
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
+use crate::components::avatar::AvatarSize;
 use crate::draw::Given;
 use crate::kit::{address, face, heading, icon, loading, part, submit, with, words};
 use crate::node::{Node, render_to_string};
@@ -167,7 +168,11 @@ pub fn node(props: &RenderProps) -> Node {
         "div",
         "review-head",
         vec![
-            face(&props.reviewer, props.avatar_url.as_deref()),
+            face(
+                &props.reviewer,
+                props.avatar_url.as_deref(),
+                AvatarSize::Default,
+            ),
             part("div", "review-who", who),
             stars(props),
         ],

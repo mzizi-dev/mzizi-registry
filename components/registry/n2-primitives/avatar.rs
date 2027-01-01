@@ -1,169 +1,130 @@
 //! AVATAR — N2 primitive, Mzizi Roots.
 //!
-//! The Rust sibling of `avatar.tsx`, which wraps Radix's `Avatar.Root`/`Image`/`Fallback`.
-//! Six pieces: the avatar itself ([`node`]), and [`image`], [`fallback`], [`badge`], [`group`] and
-//! [`group_count`].
+//! The one build of `contracts/ui/avatar.contract.json`: a person, as their picture or as the first
+//! letters of their name. The letters lie under the picture, so a picture that does not load, or has not
+//! yet, still says who it is, with no script to swap them.
 //!
-//! **`size` is a three-way enum — `"default" | "sm" | "lg"` — not a pixel count.**
-//! Registry issue #223 calls this out directly: a `size` of `12` handed to a component
-//! whose variants are `"sm" | "lg"` produced one real bug already (in the sample
-//! resolver, before this port existed). `AvatarSize` is therefore a closed enum with no
-//! numeric variant and no `From<u32>` — a pixel value has no way in.
+//! `size` is one of three names and never a number of pixels: a `12` given to a size that is a name has
+//! been a real bug (registry #223).
 //!
-//! Written against the contract, NOT machine-translated from the `.tsx` (registry
-//! issue #222, rule 1).
+//! Unstyled: `styles/pattern/mzizi-parts.css` draws it.
 //!
-//! `registry #223`: 30 dependents.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
-use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
-/// Avatar size. See the module doc — this is closed on purpose.
+use crate::draw::Given;
+use crate::kit::{address, initials, words};
+use crate::node::{Node, render_to_string};
+
+/// How large it is, written as `data-size`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum AvatarSize {
-    /// 32px (`size-8`) — the standard avatar.
+    /// For a row of cards and rows: 42px.
     #[default]
     Default,
-    /// 24px (`size-6`) — for dense lists and inline mentions.
+    /// For a dense list and a stack of faces: 28px.
     Sm,
-    /// 40px (`size-10`) — for a profile header or a solo, prominent avatar.
+    /// For one person on their own: 56px.
     Lg,
 }
 
 impl AvatarSize {
-    /// The `data-size` value, matching the TypeScript's own strings exactly.
-    const fn slug(self) -> &'static str {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Default, Self::Sm, Self::Lg];
+
+    /// Its name.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
         match self {
             Self::Default => "default",
             Self::Sm => "sm",
             Self::Lg => "lg",
         }
     }
-
-    /// The square size class used by the LOADING placeholder. Deliberately different
-    /// numbers from the non-loading root below — that asymmetry is in the TypeScript
-    /// today and rule 1 says match the contract, not quietly reconcile something the
-    /// registry issue did not flag.
-    const fn loading_class(self) -> &'static str {
-        match self {
-            Self::Default => "size-9",
-            Self::Sm => "size-7",
-            Self::Lg => "size-12",
-        }
-    }
-}
-
-const ROOT_BASE: &str = "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten";
-
-/// `data-[size=lg]:size-10 data-[size=sm]:size-6` resolved for the given size — Rust
-/// emits the one that applies rather than the always-present Tailwind arbitrary-attribute
-/// selector, the same convention `button.rs`/`separator.rs` use.
-const fn root_size_class(size: AvatarSize) -> &'static str {
-    match size {
-        AvatarSize::Default => "",
-        AvatarSize::Sm => "size-6",
-        AvatarSize::Lg => "size-10",
-    }
-}
-
-/// Compose the full class string for the (non-loading) avatar root.
-pub fn avatar_variants(size: AvatarSize, extra: &str) -> String {
-    let mut out = String::with_capacity(ROOT_BASE.len() + 32);
-    out.push_str(ROOT_BASE);
-    let sized = root_size_class(size);
-    if !sized.is_empty() {
-        out.push(' ');
-        out.push_str(sized);
-    }
-    if !extra.is_empty() {
-        out.push(' ');
-        out.push_str(extra);
-    }
-    out
 }
 
 /// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RenderProps {
-    /// See [`AvatarSize`].
-    pub size: AvatarSize,
-    /// A skeleton placeholder instead of the real avatar — used while the identity
-    /// behind it is still loading.
+    /// They are not here yet.
     pub loading: bool,
-    /// Extra classes, appended last so a consumer can override.
-    pub class: String,
-    /// Any other HTML attribute.
-    pub attributes: Vec<(String, String)>,
-    /// The avatar's parts: the [`image`], the [`fallback`], an optional [`badge`].
-    pub children: Vec<Node>,
+    /// Who it is.
+    pub name: String,
+    /// Their picture.
+    pub src: Option<String>,
+    /// How large it is.
+    pub size: AvatarSize,
+    /// What the dot on it means, such as "Online". Without it there is no dot.
+    pub status: Option<String>,
+    /// The name stands beside it, so a screen reader is not told it twice.
+    pub decorative: bool,
 }
 
-/// The props for the avatar's image.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct ImageProps {
-    /// Where the photo is.
-    pub src: String,
-    /// Who it shows; empty when the name stands beside it.
-    pub alt: String,
-    /// Extra classes, appended last so a consumer can override.
-    pub class: String,
-    /// Any other HTML attribute.
-    pub attributes: Vec<(String, String)>,
-}
-
-/// The props for every other avatar part.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct PartProps {
-    /// Extra classes, appended last so a consumer can override.
-    pub class: String,
-    /// Any other HTML attribute.
-    pub attributes: Vec<(String, String)>,
-    /// The part's content.
-    pub children: Vec<Node>,
-}
-
-/// A circular identity marker: an image, a text/icon fallback, and an optional badge.
+/// The props, as a host that is not Rust gives them.
 ///
-/// ```
-/// use mzizi_roots::components::avatar::{ImageProps, RenderProps, image, render};
+/// # Errors
 ///
-/// let photo = image(&ImageProps {
-///     src: "/me.png".into(),
-///     alt: "Tendai".into(),
-///     ..ImageProps::default()
-/// });
-/// let html = render(&RenderProps {
-///     children: vec![photo],
-///     ..RenderProps::default()
-/// });
-/// assert!(html.contains(r#"src="/me.png" alt="Tendai""#));
-/// ```
+/// `name` is missing, or there is no such size.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let loading = given.flag("loading");
+    Ok(RenderProps {
+        loading,
+        name: if loading {
+            String::new()
+        } else {
+            given.need("name")?
+        },
+        src: given.some("src"),
+        size: given.one_of("size", AvatarSize::ALL, AvatarSize::slug)?,
+        status: given.some("status"),
+        decorative: given.flag("decorative"),
+    })
+}
+
+/// The avatar as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
+    let mut attrs = vec![("data-slot", "avatar"), ("data-size", props.size.slug())];
     if props.loading {
-        return Node::from(
-            el("div")
-                .attr("data-slot", "avatar")
-                .attr("data-portal", "https://mzizi.dev/components/avatar")
-                .attr("data-loading", true)
-                .class(format_args!(
-                    "animate-pulse rounded-full bg-muted {}",
-                    props.size.loading_class()
-                ))
-                .extra_class(&props.class)
-                .attrs(&props.attributes),
-        );
+        attrs.extend([("data-loading", "true"), ("aria-hidden", "true")]);
+        return Node::element("span", &attrs, vec![]);
     }
-
-    Node::from(
-        el("div")
-            .attr("data-slot", "avatar")
-            .attr("data-portal", "https://mzizi.dev/components/avatar")
-            .attr("data-size", props.size.slug())
-            .class(avatar_variants(props.size, ""))
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
+    let said = match &props.status {
+        Some(status) => format!("{}, {status}", props.name),
+        None => props.name.clone(),
+    };
+    if props.decorative || said.is_empty() {
+        attrs.push(("aria-hidden", "true"));
+    } else {
+        attrs.extend([("role", "img"), ("aria-label", said.as_str())]);
+    }
+    let mut inside = Vec::new();
+    let letters = initials(&props.name);
+    if !letters.is_empty() {
+        inside.push(words("span", "avatar-fallback", &letters));
+    }
+    if let Some(src) = props.src.as_deref().and_then(address) {
+        inside.push(Node::element(
+            "img",
+            &[
+                ("data-slot", "avatar-image"),
+                ("src", src.as_str()),
+                ("alt", ""),
+                ("loading", "lazy"),
+                ("decoding", "async"),
+            ],
+            vec![],
+        ));
+    }
+    if props.status.is_some() {
+        inside.push(Node::element(
+            "span",
+            &[("data-slot", "avatar-badge")],
+            vec![],
+        ));
+    }
+    Node::element("span", &attrs, inside)
 }
 
 /// Render it to an HTML string.
@@ -172,79 +133,39 @@ pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
 }
 
-/// The photo. In the TypeScript, Radix's `Image` load-state machine swaps in the fallback when
-/// `src` does not load. A tree has no load state, so here the host chooses the part to render:
-/// this one, or [`fallback`] when it knows there is no photo.
+/// The most a stack says it leaves out. Past it, the number is beside the stack or nowhere.
+const MOST: usize = 99;
+
+/// Faces that lie together, and how many more there are. It is for the eye: whoever draws it says the
+/// number in words beside it.
 #[must_use]
-pub fn image(props: &ImageProps) -> Node {
-    const BASE: &str = "aspect-square size-full rounded-full object-cover";
-    Node::from(
-        el("img")
-            .attr("data-slot", "avatar-image")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attr("src", &props.src)
-            .attr("alt", &props.alt)
-            .attrs(&props.attributes),
+pub fn group(mut faces: Vec<Node>, more: usize) -> Node {
+    if more > 0 {
+        faces.push(words(
+            "span",
+            "avatar-group-count",
+            &if more > MOST {
+                format!("{MOST}+")
+            } else {
+                format!("+{more}")
+            },
+        ));
+    }
+    Node::element(
+        "span",
+        &[("data-slot", "avatar-group"), ("aria-hidden", "true")],
+        faces,
     )
 }
 
-/// Initials or an icon, shown while the image is missing or still loading.
-#[must_use]
-pub fn fallback(props: &PartProps) -> Node {
-    const BASE: &str = "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs";
-    Node::from(
-        el("div")
-            .attr("data-slot", "avatar-fallback")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
-}
-
-/// A small status marker pinned to the avatar's bottom-right corner (e.g. an
-/// online/offline dot or a platform icon). Sized off the ANCESTOR avatar's `size` via
-/// the `group-data-[size=…]/avatar` selectors — it has no size prop of its own.
-#[must_use]
-pub fn badge(props: &PartProps) -> Node {
-    const BASE: &str = "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2";
-    Node::from(
-        el("span")
-            .attr("data-slot", "avatar-badge")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
-}
-
-/// Overlapping stack of avatars, each ringed to separate it from its neighbours.
-#[must_use]
-pub fn group(props: &PartProps) -> Node {
-    const BASE: &str = "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background";
-    Node::from(
-        el("div")
-            .attr("data-slot", "avatar-group")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
-}
-
-/// The trailing "+N" tile at the end of an [`group`], sized off the GROUP's own
-/// size via `group-has-data-[size=…]/avatar-group` — the group, not an individual
-/// avatar, since this element has no avatar of its own to key off.
-#[must_use]
-pub fn group_count(props: &PartProps) -> Node {
-    const BASE: &str = "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3";
-    Node::from(
-        el("div")
-            .attr("data-slot", "avatar-group-count")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
-}
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/avatar.contract.json`, the one contract its builds share: edit the contract file, never this
+/// copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "avatar"
+  role is "img"
+  label is "Tendai Moyo"
+  when default shows span "TM"
+  when picture shows span "RN"
+  when beside shows span "ÉZ"
+end"#;
