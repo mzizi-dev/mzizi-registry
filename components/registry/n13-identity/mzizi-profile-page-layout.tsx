@@ -7,6 +7,7 @@ import {
   type ProfileTab,
 } from "@/components/ui/mzizi-profile-tabs"
 import { MziziVerifiedBadge } from "@/components/ui/mzizi-verified-badge"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ArrowLeft } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 
@@ -84,6 +85,12 @@ export function MziziProfilePageLayout(props: MziziProfilePageLayoutProps) {
     section: props.section,
     columns: props.columns,
   }
+  // A tab can change without the address: what failed in the last one is not this one's.
+  const page = (
+    <PageErrorBoundary resetKey={`${tabs.activeTab}/${props.section?.id ?? ""}`}>
+      {props.children}
+    </PageErrorBoundary>
+  )
   if (props.card !== undefined)
     return (
       <div
@@ -94,11 +101,15 @@ export function MziziProfilePageLayout(props: MziziProfilePageLayoutProps) {
           props.className
         )}
       >
-        {props.card}
-        <MziziProfileTabs {...tabs}>{props.children}</MziziProfileTabs>
+        <SectionErrorBoundary section="Profile">{props.card}</SectionErrorBoundary>
+        <MziziProfileTabs {...tabs}>{page}</MziziProfileTabs>
       </div>
     )
-  return <PublicProfile {...props} tabBar={tabs} />
+  return (
+    <PublicProfile {...props} tabBar={tabs}>
+      {page}
+    </PublicProfile>
+  )
 }
 
 function PublicProfile({

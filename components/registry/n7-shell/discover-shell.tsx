@@ -8,11 +8,18 @@
  * `BUNDU_FLOOR.keyboardHelp`): the footer names Tab, Shift+Tab and Enter and links to the
  * accessibility statement. The shell defines no shortcut and no `accesskey`.
  *
+ * Each slot stands in a SectionErrorBoundary, so one that fails leaves the
+ * others, and what the page puts side by side is held one by one.
+ *
  * The React build of contract `discover/discover-shell`, beside
  * `discover-shell.astro`: the same markup and classes.
  */
 import type { ReactNode } from "react";
 
+import {
+  PageErrorBoundary,
+  SectionErrorBoundary,
+} from "@/components/ui/section-error-boundary";
 import { MineralStrip } from "@/components/ui/site-mineral-strip";
 import { buttonVariants } from "@/lib/ui-variants";
 
@@ -83,7 +90,9 @@ export function DiscoverShell({
             className="inline-flex min-h-control-sm pointer-coarse:min-h-touch-min items-center gap-2 text-foreground no-underline"
             data-slot="discover-home"
           >
-            {brand}
+            <SectionErrorBoundary section="Mark" fallback={homeLabel}>
+              {brand}
+            </SectionErrorBoundary>
           </a>
           {nav.length > 0 && (
             <nav
@@ -105,15 +114,23 @@ export function DiscoverShell({
               </ul>
             </nav>
           )}
-          {hasAction && <div className="flex items-center gap-2">{action}</div>}
+          {hasAction && (
+            <div className="flex items-center gap-2">
+              <SectionErrorBoundary section="Actions" size="inline">
+                {action}
+              </SectionErrorBoundary>
+            </div>
+          )}
         </div>
       </header>
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        {children}
+        <PageErrorBoundary>{children}</PageErrorBoundary>
       </main>
       <footer className="mt-auto border-t border-border bg-secondary">
         <div className="container-custom grid gap-8 py-12 md:grid-cols-3">
-          {footer}
+          <SectionErrorBoundary section="Footer" size="inline">
+            {footer}
+          </SectionErrorBoundary>
           {footerLinks.length > 0 && (
             <nav aria-label="Footer" className="text-body-sm">
               <ul className="space-y-2">

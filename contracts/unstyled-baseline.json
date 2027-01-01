@@ -567,7 +567,6 @@
     "components/registry/n5-resilience/mzizi-skeleton-set.tsx",
     "components/registry/n5-resilience/mzizi-sync-status.tsx",
     "components/registry/n5-resilience/offline-banner.tsx",
-    "components/registry/n5-resilience/section-error-boundary.tsx",
     "components/registry/n6-pages/admin-page.tsx",
     "components/registry/n6-pages/analytics-dashboard-page.tsx",
     "components/registry/n6-pages/api-explorer-page.tsx",
