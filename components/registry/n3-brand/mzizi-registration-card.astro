@@ -108,75 +108,81 @@ const still = disabled || sending;
     </div>
   </div>
   {error && <p data-slot="registration-error" id={`${id}-error`} role="alert">{error}</p>}
-  <fieldset data-slot="registration-tiers" disabled={still}>
-    <legend data-slot="registration-legend">{labels?.tickets ?? "Tickets"}</legend>
-    {
-      view.tiers.map((t, i) => (
-        <label data-slot="registration-tier">
+  {view.none ? (
+    <p data-slot="registration-none">{view.none}</p>
+  ) : (
+    <Fragment>
+      <fieldset data-slot="registration-tiers" disabled={still}>
+        <legend data-slot="registration-legend">{labels?.tickets ?? "Tickets"}</legend>
+        {
+          view.tiers.map((t, i) => (
+            <label data-slot="registration-tier">
+              <input
+                type="radio"
+                name="tier"
+                value={t.id}
+                required
+                checked={t.chosen}
+                disabled={t.closed}
+                data-on-change="choose"
+                data-bind={`checked:tiers.${i}.chosen`}
+              />
+              <span data-slot="registration-tier-text">
+                <span data-slot="registration-tier-name">{t.name}</span>
+                {t.note && <span data-slot="registration-tier-note">{t.note}</span>}
+              </span>
+              <span data-slot="registration-tier-price">{t.price}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <div data-slot="registration-number">
+        <label data-slot="registration-number-label" for={`${id}-quantity`}>{labels?.quantity ?? "Quantity"}</label>
+        <div data-slot="registration-stepper">
+          <button
+            type="button"
+            data-slot="button"
+            data-variant="secondary"
+            data-size="icon"
+            aria-label={labels?.fewer ?? "One fewer"}
+            data-on-click="take"
+            data-bind="disabled:!canTake"
+            data-live
+            hidden
+          ><Icon name="minus" /></button>
           <input
-            type="radio"
-            name="tier"
-            value={t.id}
+            data-slot="registration-quantity"
+            id={`${id}-quantity`}
+            type="number"
+            name="quantity"
+            inputmode="numeric"
+            min={String(view.min)}
+            max={String(view.max)}
+            value={String(view.quantity)}
             required
-            checked={t.chosen}
-            disabled={t.closed}
-            data-on-change="choose"
-            data-bind={`checked:tiers.${i}.chosen`}
+            disabled={still || none}
+            data-on-change="set"
+            data-bind="value:quantity max:max"
           />
-          <span data-slot="registration-tier-text">
-            <span data-slot="registration-tier-name">{t.name}</span>
-            {t.note && <span data-slot="registration-tier-note">{t.note}</span>}
-          </span>
-          <span data-slot="registration-tier-price">{t.price}</span>
-        </label>
-      ))
-    }
-  </fieldset>
-  <div data-slot="registration-number">
-    <label data-slot="registration-number-label" for={`${id}-quantity`}>{labels?.quantity ?? "Quantity"}</label>
-    <div data-slot="registration-stepper">
-      <button
-        type="button"
-        data-slot="button"
-        data-variant="secondary"
-        data-size="icon"
-        aria-label={labels?.fewer ?? "One fewer"}
-        data-on-click="take"
-        data-bind="disabled:!canTake"
-        data-live
-        hidden
-      ><Icon name="minus" /></button>
-      <input
-        data-slot="registration-quantity"
-        id={`${id}-quantity`}
-        type="number"
-        name="quantity"
-        inputmode="numeric"
-        min={String(view.min)}
-        max={String(view.max)}
-        value={String(view.quantity)}
-        required
-        disabled={still || none}
-        data-on-change="set"
-        data-bind="value:quantity max:max"
-      />
-      <button
-        type="button"
-        data-slot="button"
-        data-variant="secondary"
-        data-size="icon"
-        aria-label={labels?.more ?? "One more"}
-        data-on-click="add"
-        data-bind="disabled:!canAdd"
-        data-live
-        hidden
-      ><Icon name="plus" /></button>
-    </div>
-  </div>
-  <div data-slot="registration-total" data-live hidden>
-    <span data-slot="registration-total-label">{labels?.total ?? "Total"}</span>
-    <span data-slot="registration-total-amount" data-bind="text:total.text"></span>
-  </div>
+          <button
+            type="button"
+            data-slot="button"
+            data-variant="secondary"
+            data-size="icon"
+            aria-label={labels?.more ?? "One more"}
+            data-on-click="add"
+            data-bind="disabled:!canAdd"
+            data-live
+            hidden
+          ><Icon name="plus" /></button>
+        </div>
+      </div>
+      <div data-slot="registration-total" data-live hidden>
+        <span data-slot="registration-total-label">{labels?.total ?? "Total"}</span>
+        <span data-slot="registration-total-amount" data-bind="text:total.text"></span>
+      </div>
+    </Fragment>
+  )}
   <button type="submit" data-slot="button" data-variant="default" data-size="lg" aria-busy={sending ? "true" : undefined} disabled={!view.canSend}>{view.send}</button>
   <span data-slot="registration-said" role="status" data-bind="text:say"></span>
 </form>

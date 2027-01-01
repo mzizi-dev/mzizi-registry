@@ -52,6 +52,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 1,
           "min": 1,
           "max": 10,
@@ -120,6 +121,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -188,6 +190,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -256,6 +259,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 1,
           "min": 1,
           "max": 10,
@@ -324,6 +328,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 3,
           "min": 1,
           "max": 3,
@@ -392,6 +397,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -460,6 +466,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 3,
           "min": 1,
           "max": 3,
@@ -528,6 +535,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 1,
           "min": 1,
           "max": 10,
@@ -596,6 +604,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 3,
@@ -665,6 +674,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -703,6 +713,7 @@
               "closed": false
             }
           ],
+          "none": null,
           "quantity": 3,
           "min": 1,
           "max": 10,
@@ -741,6 +752,7 @@
               "closed": false
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -797,6 +809,7 @@
               "closed": false
             }
           ],
+          "none": null,
           "quantity": 4,
           "min": 1,
           "max": 10,
@@ -835,6 +848,7 @@
               "closed": false
             }
           ],
+          "none": null,
           "quantity": 2,
           "min": 1,
           "max": 10,
@@ -907,6 +921,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 1,
           "min": 1,
           "max": 10,
@@ -984,6 +999,7 @@
               "closed": true
             }
           ],
+          "none": null,
           "quantity": 1,
           "min": 1,
           "max": 3,

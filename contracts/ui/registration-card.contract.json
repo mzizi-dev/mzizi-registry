@@ -103,7 +103,7 @@
     },
     {
       "name": "words",
-      "type": "{ free?: string; soldOut?: string; left?: string; send?: string; sending?: string; chosen?: string; number?: string; numberAndTotal?: string }",
+      "type": "{ free?: string; soldOut?: string; left?: string; none?: string; send?: string; sending?: string; chosen?: string; number?: string; numberAndTotal?: string }",
       "required": false,
       "description": "The words that depend on what is chosen, for another language. {n}, {name} and {total} are filled in."
     },
@@ -267,7 +267,7 @@
       }
     },
     "empty": {
-      "description": "No tickets yet.",
+      "description": "No tickets yet: it says so, and shows nothing to fill in.",
       "props": {
         "tiers": []
       }
@@ -411,7 +411,7 @@
   "responsive": [
     "One ticket to a row at every width, 56px tall or more; a long price wraps inside its own side."
   ],
-  "contract": "contract\n  slot is \"mzizi-registration-card\"\n  uses registration-tier\n  uses button\n  when default shows h2 \"Registration\"\n  when default shows button \"Register\"\n  when chosen shows h3 \"Registration\"\n  when sending shows button \"Sending\"\n  when localised shows button \"Nyoresa\"\nend",
+  "contract": "contract\n  slot is \"mzizi-registration-card\"\n  uses registration-tier\n  uses button\n  when default shows h2 \"Registration\"\n  when default shows button \"Register\"\n  when chosen shows h3 \"Registration\"\n  when sending shows button \"Sending\"\n  when empty shows p \"No tickets yet\"\n  when localised shows button \"Nyoresa\"\nend",
   "checks": [
     {
       "say": "A radio button for each ticket, in one group of a form.",
@@ -457,13 +457,13 @@
     },
     {
       "say": "The steps are hidden until the script is there to answer them.",
-      "state": "*",
+      "state": "default",
       "select": "button[data-live][hidden]",
       "count": 2
     },
     {
       "say": "So is the total.",
-      "state": "*",
+      "state": "default",
       "select": "div[data-live][hidden]",
       "count": 1
     },
@@ -508,6 +508,12 @@
       "select": "[data-slot=\"registration-tier-price\"]",
       "count": 1,
       "text": "Pay on arrival"
+    },
+    {
+      "say": "With no tickets there is nothing to fill in.",
+      "state": "empty",
+      "select": "input",
+      "absent": true
     }
   ],
   "gaps": [
