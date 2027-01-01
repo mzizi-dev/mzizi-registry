@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/empty",
+  "title": "Empty",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Nothing here yet: what belongs here, and how to add it.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-empty-state", "app-empty-state"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What is not here yet."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "What belongs here, and how to add it."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "values": [2, 3, 4],
+      "description": "The level of the heading."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "plain",
+      "values": ["card", "plain"],
+      "description": "`plain` has no fill, for standing inside a card."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"compact\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "compact"],
+      "description": "`compact` is for a small place, such as a list in a card."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What a person can do about it: a button or a link."
+    }
+  ],
+  "behaviour": [
+    "The title is a real heading, so it is in the page's outline.",
+    "The default slot is what a person can do about it, a button or a link. Nothing is drawn where there is none.",
+    "It is not announced by itself: a list that a person emptied with a filter says what it found in its own status.",
+    "`mzizi-empty-state` draws the same, with its two actions as props.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "No tickets yet",
+        "message": "Tickets you buy show up here.",
+        "icon": "ticket"
+      },
+      "slots": {
+        "default": "<a href='/events'>Find an event</a>"
+      }
+    },
+    "plain": {
+      "props": {
+        "title": "Hapana zviitiko",
+        "level": 3,
+        "size": "compact"
+      }
+    },
+    "card": {
+      "props": {
+        "title": "No tickets yet",
+        "look": "card"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["heading"],
+    "keyboard": ["Tab reaches what the app puts in it."],
+    "focus": ["None of its own."],
+    "aria": ["The picture is decorative."],
+    "wcag": ["1.3.1", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--muted",
+      "--foreground",
+      "--muted-foreground",
+      "--elevation-soft"
+    ],
+    "brandOverlay": "Nothing.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "The words are in the middle, no wider than reading is comfortable."
+  ],
+  "contract": "contract\n  slot is \"empty\"\n  when default shows h2 \"No tickets yet\"\n  when default shows p \"Tickets you buy show up here.\"\n  when plain shows h3 \"Hapana zviitiko\"\nend",
+  "checks": [
+    {
+      "say": "What a person can do stands under the words.",
+      "select": "[data-slot=\"empty-actions\"] > a",
+      "count": 1
+    },
+    {
+      "say": "Nothing to do, nothing drawn.",
+      "state": "plain",
+      "select": "[data-slot=\"empty-actions\"]",
+      "absent": true
+    },
+    {
+      "say": "The picture is not read.",
+      "select": "[data-slot=\"empty-icon\"] svg[aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "It asks to stand in a card by name.",
+      "state": "card",
+      "select": "[data-look=\"card\"]",
+      "count": 1
+    }
+  ]
+}

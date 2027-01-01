@@ -1,0 +1,285 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/create-listing",
+  "title": "CreateListing",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The page a person makes something on: an event, a group, a listing. A bar to leave by, a cover, the fields the app puts in it, and one button at the bottom.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-create-page", "app-form-layout"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What is being made."
+    },
+    {
+      "name": "cancelHref",
+      "type": "string",
+      "required": true,
+      "description": "Where leaving goes."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": "Cancel",
+      "description": "The words on it."
+    },
+    {
+      "name": "covers",
+      "type": "{ value: string; label: string; tone: string }[]",
+      "required": false,
+      "description": "The covers to choose from. Each is a palette colour by name. None is offered unless it is given."
+    },
+    {
+      "name": "cover",
+      "type": "string",
+      "required": false,
+      "description": "The one chosen."
+    },
+    {
+      "name": "coverLegend",
+      "type": "string",
+      "required": false,
+      "default": "Cover",
+      "description": "The question above them."
+    },
+    {
+      "name": "photo",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "A photo can be added in place of a cover."
+    },
+    {
+      "name": "photoLabel",
+      "type": "string",
+      "required": false,
+      "default": "Add a photo",
+      "description": "The words on that."
+    },
+    {
+      "name": "submit",
+      "type": "string",
+      "required": false,
+      "default": "Publish",
+      "description": "The words on the button."
+    },
+    {
+      "name": "sending",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It was sent and the answer is not here yet."
+    },
+    {
+      "name": "sendingLabel",
+      "type": "string",
+      "required": false,
+      "default": "Publishing",
+      "description": "The words on the button while it is."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be sent."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What went wrong, in words. What was written stays."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form goes. An address that is not a web address is left out."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "create",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The app's own fields, in `form-section` cards."
+    }
+  ],
+  "behaviour": [
+    "A <form> that sends files too. The default slot is the app's own fields, in `form-section` cards of `form-row` rows, with a hairline between rows.",
+    "Leaving is a link, so it works before any script, and is never the only way back.",
+    "The button stays at the bottom of the screen, above the phone's own bar, and never over a field that has the focus.",
+    "What went wrong is said at the top of the fields, and what was written stays where it was.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "New event",
+        "cancelHref": "/events",
+        "covers": [
+          {
+            "value": "sunrise",
+            "label": "Sunrise",
+            "tone": "gold"
+          },
+          {
+            "value": "night",
+            "label": "Night",
+            "tone": "tanzanite"
+          }
+        ],
+        "cover": "night",
+        "photo": true,
+        "action": "/events"
+      },
+      "slots": {
+        "default": "<div data-slot='form-section'><label for='name'>Name</label><input id='name' name='name'></div>"
+      }
+    },
+    "plain": {
+      "props": {
+        "title": "New group",
+        "cancelHref": "/groups",
+        "submit": "Create group"
+      }
+    },
+    "sending": {
+      "props": {
+        "title": "New event",
+        "cancelHref": "/events",
+        "sending": true
+      }
+    },
+    "error": {
+      "props": {
+        "title": "Chiitiko chitsva",
+        "cancelHref": "/events",
+        "cancelLabel": "Kanzura",
+        "submit": "Tumira",
+        "error": "Hazvina kutumirwa. Edza zvakare."
+      }
+    },
+    "unsafe": {
+      "props": {
+        "title": "New event",
+        "cancelHref": "javascript:alert(1)",
+        "action": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "form, named by its title",
+      "group (fieldset) of radio, for the cover",
+      "alert (what went wrong)"
+    ],
+    "keyboard": ["Tab goes from leaving, through the fields, to the button."],
+    "focus": [
+      "`--ring` focus ring.",
+      "A field that has the focus is never under the bar: the page keeps its height clear."
+    ],
+    "aria": ["Each cover is named in words, not by its colour."],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "2.4.3",
+      "2.4.11",
+      "2.5.8",
+      "3.3.1",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--card",
+      "--foreground",
+      "--muted-foreground",
+      "--border",
+      "--border-control",
+      "--destructive-text",
+      "--ring"
+    ],
+    "brandOverlay": "The button is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["One column, as wide as reading is comfortable."],
+  "contract": "contract\n  slot is \"mzizi-create-listing\"\n  when default shows h1 \"New event\"\n  when default shows button \"Publish\"\n  when sending shows button \"Publishing\"\n  when error shows p \"Hazvina kutumirwa. Edza zvakare.\"\n  uses button\nend",
+  "checks": [
+    {
+      "say": "It sends files too.",
+      "state": "*",
+      "select": "form[method=\"post\"][enctype=\"multipart/form-data\"]",
+      "count": 1
+    },
+    {
+      "say": "Leaving is a link.",
+      "select": "a[href=\"/events\"]",
+      "count": 1,
+      "text": "Cancel"
+    },
+    {
+      "say": "Each cover is a radio button with its name.",
+      "select": "input[type=\"radio\"][name=\"cover\"]",
+      "count": 2
+    },
+    {
+      "say": "The one chosen is checked.",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "value": "night"
+      }
+    },
+    {
+      "say": "A photo is the browser's own file button.",
+      "select": "input[type=\"file\"][accept=\"image/*\"]",
+      "count": 1
+    },
+    {
+      "say": "With no covers the question is not asked.",
+      "state": "plain",
+      "select": "fieldset",
+      "absent": true
+    },
+    {
+      "say": "While it is sent it cannot be sent again.",
+      "state": "sending",
+      "select": "button[type=\"submit\"][disabled][aria-busy=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "What went wrong is said at once.",
+      "state": "error",
+      "select": "[role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "unsafe",
+      "select": "[href^=\"javascript\"], [action]",
+      "absent": true
+    }
+  ]
+}

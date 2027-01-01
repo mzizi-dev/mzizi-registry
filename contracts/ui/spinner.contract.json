@@ -1,0 +1,114 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/spinner",
+  "title": "Spinner",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Something is on its way, and nobody knows how long it takes.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["progress", "skeleton"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Loading",
+      "description": "What is on its way. It is said, and drawn only with `showLabel`."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Draw the words beside it."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\" | \"lg\"",
+      "required": false,
+      "default": "default",
+      "values": ["sm", "default", "lg"],
+      "description": "How large it is drawn."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The words beside it say so already, as in a button that is busy. Nothing is said."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Where how far it is is known, use `progress`. Where the shape of what comes is known, use `skeleton`.",
+    "For a person who asked for less motion it does not turn: it is a still ring that fades slowly in and out.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {}
+    },
+    "words": {
+      "props": {
+        "label": "Kutsvaga zviitiko",
+        "showLabel": true,
+        "size": "lg"
+      }
+    },
+    "decorative": {
+      "props": {
+        "decorative": true,
+        "size": "sm"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["status, named by its words"],
+    "keyboard": ["None."],
+    "focus": ["None: it cannot be pressed."],
+    "aria": ["The ring is decorative."],
+    "wcag": ["1.3.1", "2.2.2", "2.3.3", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": ["--foreground", "--muted-foreground"],
+    "brandOverlay": "Nothing: it has the colour of the words round it.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["As large as the words round it, unless `size` says."],
+  "contract": "contract\n  slot is \"spinner\"\n  when default shows span \"Loading\"\nend",
+  "checks": [
+    {
+      "say": "It is said.",
+      "select": "[role=\"status\"]",
+      "count": 1,
+      "text": "Loading"
+    },
+    {
+      "say": "Its words are hidden from view unless they are asked for.",
+      "select": "[data-hidden]",
+      "count": 1
+    },
+    {
+      "say": "Asked for, they are drawn.",
+      "state": "words",
+      "select": "[data-hidden]",
+      "absent": true
+    },
+    {
+      "say": "Beside words that say so already, nothing is said.",
+      "state": "decorative",
+      "select": "[data-slot=\"spinner\"][aria-hidden=\"true\"]:not([role])",
+      "count": 1
+    }
+  ]
+}

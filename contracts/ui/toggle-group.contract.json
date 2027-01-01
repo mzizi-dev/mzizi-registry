@@ -1,0 +1,250 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/toggle-group",
+  "title": "ToggleGroup",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A few toggles that belong together: one of them, or any of them. One of them is a set of radio buttons; any of them is a set of checkboxes.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["toggle", "segmented-control", "button-group"]
+  },
+  "props": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true,
+      "description": "What is chosen here."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The name they share in the form."
+    },
+    {
+      "name": "options",
+      "type": "{ value: string; label: string; note?: string; icon?: IconName; disabled?: boolean }[]",
+      "required": true,
+      "description": "The toggles, in order."
+    },
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "required": false,
+      "description": "What is on. One of them where `type` is `single`."
+    },
+    {
+      "name": "type",
+      "type": "\"single\" | \"multiple\"",
+      "required": false,
+      "default": "single",
+      "values": ["single", "multiple"],
+      "description": "One of them, or any of them."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Draw the legend above them. A screen reader always has it."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "default": "horizontal",
+      "values": ["horizontal", "vertical"],
+      "description": "Side by side, or one under another."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "sm"],
+      "description": "How tall it is drawn. What a finger can press is never under the Bundu floor."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "None can be pressed."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <fieldset> with a <legend>. Each toggle is drawn as `toggle` draws it, with an edge.",
+    "`single`: radio buttons, so the arrow keys move between them and one is always the answer once one is chosen. `multiple`: checkboxes.",
+    "They wrap onto another line before they get narrower than their words.",
+    "It carries no class of its own: `styles/pattern/mzizi-actions.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "legend": "Show as",
+        "name": "view",
+        "options": [
+          {
+            "value": "list",
+            "label": "List",
+            "icon": "list"
+          },
+          {
+            "value": "grid",
+            "label": "Grid",
+            "icon": "grid"
+          },
+          {
+            "value": "map",
+            "label": "Map",
+            "icon": "map"
+          }
+        ],
+        "value": "list"
+      }
+    },
+    "multiple": {
+      "props": {
+        "legend": "Style",
+        "name": "style",
+        "type": "multiple",
+        "options": [
+          {
+            "value": "bold",
+            "label": "Bold",
+            "icon": "bold"
+          },
+          {
+            "value": "italic",
+            "label": "Italic",
+            "icon": "italic"
+          }
+        ],
+        "value": ["bold"],
+        "showLegend": true
+      }
+    },
+    "none": {
+      "description": "Nothing chosen yet.",
+      "props": {
+        "legend": "Ratidza se",
+        "name": "view",
+        "options": [
+          {
+            "value": "list",
+            "label": "List",
+            "icon": "list"
+          },
+          {
+            "value": "grid",
+            "label": "Grid",
+            "icon": "grid"
+          },
+          {
+            "value": "map",
+            "label": "Map",
+            "icon": "map"
+          }
+        ]
+      }
+    },
+    "disabled": {
+      "props": {
+        "legend": "Show as",
+        "name": "view",
+        "options": [
+          {
+            "value": "list",
+            "label": "List",
+            "icon": "list"
+          },
+          {
+            "value": "grid",
+            "label": "Grid",
+            "icon": "grid"
+          },
+          {
+            "value": "map",
+            "label": "Map",
+            "icon": "map"
+          }
+        ],
+        "value": "grid",
+        "disabled": true,
+        "orientation": "vertical",
+        "size": "sm"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group (fieldset), named by its legend", "radio, or checkbox"],
+    "keyboard": [
+      "Tab reaches the group; the arrow keys move between radio buttons.",
+      "Space turns a checkbox on or off."
+    ],
+    "focus": ["`--ring` focus ring round the face."],
+    "aria": ["The pictures are decorative: each toggle has its words."],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10", "1.4.11", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--foreground",
+      "--border-control",
+      "--ring"
+    ],
+    "brandOverlay": "The one that is on is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["They wrap. Upright, each is as wide as the group."],
+  "contract": "contract\n  slot is \"toggle-group\"\n  when default shows legend \"Show as\"\n  when default shows span \"Grid\"\n  uses toggle\nend",
+  "checks": [
+    {
+      "say": "One of them is a set of radio buttons with one name.",
+      "select": "input[type=\"radio\"][name=\"view\"]",
+      "count": 3
+    },
+    {
+      "say": "The one that is on is checked.",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "value": "list"
+      }
+    },
+    {
+      "say": "Any of them is a set of checkboxes.",
+      "state": "multiple",
+      "select": "input[type=\"checkbox\"][name=\"style\"]",
+      "count": 2
+    },
+    {
+      "say": "With nothing chosen, nothing is checked.",
+      "state": "none",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "Disabled is the fieldset's.",
+      "state": "disabled",
+      "select": "fieldset[disabled]",
+      "count": 1
+    },
+    {
+      "say": "The legend is hidden from view unless it is asked for.",
+      "select": "legend[data-hidden]",
+      "count": 1
+    }
+  ]
+}

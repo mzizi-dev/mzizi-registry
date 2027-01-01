@@ -1,0 +1,185 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/empty-state",
+  "title": "MziziEmptyState",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "primitive",
+  "summary": "`empty` with its two actions as props: the one thing to do about it, and another way.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["empty", "app-empty-state"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What is not here yet."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "What belongs here, and how to add it."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "values": [2, 3, 4],
+      "description": "The level of the heading."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "plain",
+      "values": ["card", "plain"],
+      "description": "`plain` has no fill, for standing inside a card."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"compact\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "compact"],
+      "description": "`compact` is for a small place, such as a list in a card."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The words on the main button."
+    },
+    {
+      "name": "actionHref",
+      "type": "string",
+      "required": false,
+      "description": "Where it goes. Left out, it is a button the app listens for (`data-slot=\"empty-action\"`)."
+    },
+    {
+      "name": "secondary",
+      "type": "string",
+      "required": false,
+      "description": "The words on the other."
+    },
+    {
+      "name": "secondaryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where that goes."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The markup, the look and the words are `empty`'s.",
+    "One main button, and beside it at most one quiet one.",
+    "An address that runs a script leaves a button that cannot be pressed.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "No tickets yet",
+        "message": "Tickets you buy show up here.",
+        "icon": "ticket",
+        "action": "Find an event",
+        "actionHref": "/events",
+        "secondary": "Ask for help",
+        "secondaryHref": "/help"
+      }
+    },
+    "button": {
+      "props": {
+        "title": "Hapana hurukuro",
+        "action": "Tanga imwe",
+        "size": "compact",
+        "level": 3
+      }
+    },
+    "words": {
+      "props": {
+        "title": "Nothing here",
+        "look": "card"
+      }
+    },
+    "unsafe": {
+      "props": {
+        "title": "Nothing here",
+        "action": "Go",
+        "actionHref": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["heading", "link (with an address)", "button (without one)"],
+    "keyboard": ["Tab reaches the actions, the main one first."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The picture is decorative."],
+    "wcag": ["1.3.1", "2.4.4", "2.4.6", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--muted",
+      "--foreground",
+      "--muted-foreground",
+      "--elevation-soft"
+    ],
+    "brandOverlay": "The main button is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but a button without an address, which the app listens for."
+  },
+  "responsive": ["The actions wrap."],
+  "contract": "contract\n  slot is \"mzizi-empty-state\"\n  when default shows h2 \"No tickets yet\"\n  when button shows button \"Tanga imwe\"\nend",
+  "checks": [
+    {
+      "say": "The main one is a link with the main look.",
+      "select": "a[data-slot=\"button\"][data-variant=\"default\"][href=\"/events\"]",
+      "count": 1
+    },
+    {
+      "say": "The other is quiet.",
+      "select": "a[data-slot=\"button\"][data-variant=\"secondary\"][href=\"/help\"]",
+      "count": 1
+    },
+    {
+      "say": "Without an address it is a button.",
+      "state": "button",
+      "select": "button[type=\"button\"][data-variant=\"default\"]",
+      "count": 1
+    },
+    {
+      "say": "With nothing to do nothing is drawn.",
+      "state": "words",
+      "select": "a, button",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is not a link.",
+      "state": "unsafe",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "And cannot be pressed.",
+      "state": "unsafe",
+      "select": "button[disabled]",
+      "count": 1
+    }
+  ]
+}

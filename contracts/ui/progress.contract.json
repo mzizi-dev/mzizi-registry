@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/progress",
+  "title": "Progress",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "How far something is. It is the browser's own progress bar, with its name and its number in words.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["spinner", "step-progress", "arc-gauge"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is on its way."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "required": false,
+      "description": "How far it is, from 0 to `max`. Nothing where nobody knows."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": 100,
+      "description": "Where it is done."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "How far it is, in words: \"12 of 30 places taken\". It stands at the end of the line, and is what is said."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The name is for a screen reader only."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "sm"],
+      "description": "How thick the bar is."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "progress",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The browser's own <progress>, so no style is written into the page and a strict Content-Security-Policy has nothing to refuse.",
+    "A number under 0 is 0 and one over `max` is `max`. A `max` of 0 has nothing left to do, so it is done.",
+    "With no `value` it is under way and nobody knows how far.",
+    "The bar has an edge of 3:1 or more from what it lies on, so an empty one can be seen.",
+    "**Before version 5** the Rust build was a `div` with an inline `transform`, and had no name.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Places taken",
+        "value": 12,
+        "max": 30,
+        "text": "12 of 30"
+      }
+    },
+    "unknown": {
+      "props": {
+        "label": "Sending your photo"
+      }
+    },
+    "done": {
+      "props": {
+        "label": "Kutumira",
+        "value": 5,
+        "max": 0,
+        "hideLabel": true,
+        "size": "sm"
+      }
+    },
+    "over": {
+      "props": {
+        "label": "Places taken",
+        "value": 42,
+        "max": 30
+      }
+    },
+    "under": {
+      "props": {
+        "label": "Places taken",
+        "value": -4
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["progressbar, named by its label"],
+    "keyboard": ["None."],
+    "focus": ["None: it cannot be pressed."],
+    "aria": ["`aria-valuetext` is `text`, where it is given."],
+    "wcag": ["1.1.1", "1.3.1", "1.4.11", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--muted",
+      "--border-control",
+      "--foreground",
+      "--muted-foreground"
+    ],
+    "brandOverlay": "How far it is is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["Fills its container."],
+  "contract": "contract\n  slot is \"progress\"\n  when default shows label \"Places taken\"\n  when default shows span \"12 of 30\"\nend",
+  "checks": [
+    {
+      "say": "It is the browser's own, named by its label.",
+      "state": "*",
+      "select": "label[for=\"progress\"] ~ progress#progress, label[for=\"progress\"], progress#progress",
+      "count": 2
+    },
+    {
+      "say": "It says how far.",
+      "select": "progress[value=\"12\"][max=\"30\"][aria-valuetext=\"12 of 30\"]",
+      "count": 1
+    },
+    {
+      "say": "Where nobody knows, it has no number.",
+      "state": "unknown",
+      "select": "progress:not([value])",
+      "count": 1
+    },
+    {
+      "say": "Nothing left to do is done.",
+      "state": "done",
+      "select": "progress[value=\"1\"][max=\"1\"]",
+      "count": 1
+    },
+    {
+      "say": "Over is full.",
+      "state": "over",
+      "select": "progress[value=\"30\"][max=\"30\"]",
+      "count": 1
+    },
+    {
+      "say": "Under is empty.",
+      "state": "under",
+      "select": "progress[value=\"0\"]",
+      "count": 1
+    },
+    {
+      "say": "No style is written into the page.",
+      "state": "*",
+      "select": "[style]",
+      "absent": true
+    }
+  ]
+}

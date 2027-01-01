@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/rating",
+  "title": "Rating",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Stars: what people gave something, or what a person gives it.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-review-card"]
+  },
+  "props": [
+    {
+      "name": "tenths",
+      "type": "number",
+      "required": false,
+      "description": "The rating in tenths of a star: 45 is four and a half. Nothing where nobody has rated it."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": 5,
+      "description": "How many stars, 1 to 10."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Its name in a form. With it, a person gives a rating; without it, it is a picture of one."
+    },
+    {
+      "name": "legend",
+      "type": "string",
+      "required": false,
+      "default": "Rating",
+      "description": "The question, where a person gives one."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Write the number beside the stars."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\" | \"lg\"",
+      "required": false,
+      "default": "default",
+      "values": ["sm", "default", "lg"],
+      "description": "How large the stars are drawn."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The form is not sent without one."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be changed."
+    },
+    {
+      "name": "words",
+      "type": "{ rating?: string; star?: string; stars?: string; none?: string }",
+      "required": false,
+      "description": "What is said, for another language. {n} and {max} are filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A picture of a rating is one image with one name: \"4.5 out of 5 stars\". The stars are filled in tenths, so what is drawn is what is said.",
+    "To give one is to choose one of a few: a <fieldset> of radio buttons, one for each star. Every star up to the one chosen is filled.",
+    "Nobody has rated it is not the same as no stars, and says so.",
+    "An empty star has an edge of 3:1 or more, and each star a person presses holds the Bundu floor.",
+    "How full each star is and what is said are in `mzizi_core::forms::rating`. Nothing is downloaded for them.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "tenths": 45,
+        "showValue": true
+      }
+    },
+    "none": {
+      "props": {}
+    },
+    "small": {
+      "props": {
+        "tenths": 43,
+        "size": "sm"
+      }
+    },
+    "give": {
+      "props": {
+        "name": "stars",
+        "legend": "How was it?",
+        "required": true
+      }
+    },
+    "given": {
+      "props": {
+        "name": "stars",
+        "tenths": 40,
+        "words": {
+          "star": "Nyeredzi 1",
+          "stars": "Nyeredzi {n}"
+        },
+        "legend": "Zvanga zvakadini?"
+      }
+    },
+    "disabled": {
+      "props": {
+        "name": "stars",
+        "tenths": 30,
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "img, named with the rating",
+      "group (fieldset) of radio, where a person gives one"
+    ],
+    "keyboard": [
+      "Tab reaches the star chosen; the arrow keys move between stars."
+    ],
+    "focus": ["`--ring` focus ring round the star."],
+    "aria": ["Each star a person gives is named: \"3 stars\"."],
+    "wcag": ["1.1.1", "1.3.1", "1.4.11", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--status-warning",
+      "--foreground",
+      "--muted-foreground",
+      "--border-control",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing: a star is a star in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["The stars stay on one line."],
+  "contract": "contract\n  slot is \"rating\"\n  when give shows legend \"How was it?\"\nend",
+  "checks": [
+    {
+      "say": "It is one image with the whole rating as its name.",
+      "select": "[role=\"img\"][aria-label=\"4.5 out of 5 stars\"]",
+      "count": 1
+    },
+    {
+      "say": "The last star is half full.",
+      "select": "[data-slot=\"rating-star\"][data-tenths=\"5\"]",
+      "count": 1
+    },
+    {
+      "say": "Three tenths is drawn as three tenths.",
+      "state": "small",
+      "select": "[data-slot=\"rating-star\"][data-tenths=\"3\"]",
+      "count": 1
+    },
+    {
+      "say": "No rating says so.",
+      "state": "none",
+      "select": "[aria-label=\"No ratings yet\"]",
+      "count": 1
+    },
+    {
+      "say": "To give one is a radio button for each star.",
+      "state": "give",
+      "select": "input[type=\"radio\"][name=\"stars\"][required]",
+      "count": 5
+    },
+    {
+      "say": "Each is named.",
+      "state": "given",
+      "select": "input[aria-label=\"Nyeredzi 3\"]",
+      "count": 1
+    },
+    {
+      "say": "The one given is checked.",
+      "state": "given",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "value": "4"
+      }
+    },
+    {
+      "say": "A picture of a rating holds nothing to press.",
+      "select": "input, button",
+      "absent": true
+    }
+  ]
+}

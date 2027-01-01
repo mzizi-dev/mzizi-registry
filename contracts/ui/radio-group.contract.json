@@ -1,0 +1,275 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/radio-group",
+  "title": "RadioGroup",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "One answer from a few, all of them in view, each with room for a line of its own.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": null,
+    "related": ["toggle-group", "segmented-control", "select", "checkbox"]
+  },
+  "props": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true,
+      "description": "The question."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Its name in the form."
+    },
+    {
+      "name": "options",
+      "type": "{ value: string; label: string; note?: string; icon?: IconName; disabled?: boolean }[]",
+      "required": true,
+      "description": "The answers, in order."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "The answer already chosen. None is, unless it is given."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "default": "Nothing to choose from yet.",
+      "description": "Drawn in place of the answers where there are none."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "A line under it that says what it is for, or how to answer."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the answer, in words."
+    },
+    {
+      "name": "hideLegend",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The question is for a screen reader only."
+    },
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "required": false,
+      "default": "vertical",
+      "values": ["vertical", "horizontal"],
+      "description": "One under another, or side by side."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The form is not sent without an answer."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Nothing can be changed."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "The id the parts' are built from. The name, unless it is given."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <fieldset> with a <legend> and the browser's own radio buttons. Nothing is chosen for a person.",
+    "The hint and what is wrong are tied to the group.",
+    "With no answers to choose from it says so, with `empty`.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "legend": "Who can see this",
+        "name": "audience",
+        "options": [
+          {
+            "value": "all",
+            "label": "Everyone",
+            "note": "Anybody with the link"
+          },
+          {
+            "value": "friends",
+            "label": "People I follow"
+          },
+          {
+            "value": "none",
+            "label": "Nobody",
+            "disabled": true
+          }
+        ],
+        "value": "all"
+      }
+    },
+    "error": {
+      "props": {
+        "legend": "Who can see this",
+        "name": "audience",
+        "options": [
+          {
+            "value": "all",
+            "label": "Everyone",
+            "note": "Anybody with the link"
+          },
+          {
+            "value": "friends",
+            "label": "People I follow"
+          },
+          {
+            "value": "none",
+            "label": "Nobody",
+            "disabled": true
+          }
+        ],
+        "required": true,
+        "hint": "You can change it later.",
+        "error": "Choose who can see it."
+      }
+    },
+    "side-by-side": {
+      "props": {
+        "legend": "Ndiani anoona izvi",
+        "name": "audience",
+        "options": [
+          {
+            "value": "all",
+            "label": "Everyone",
+            "note": "Anybody with the link"
+          },
+          {
+            "value": "friends",
+            "label": "People I follow"
+          }
+        ],
+        "orientation": "horizontal",
+        "hideLegend": true
+      }
+    },
+    "disabled": {
+      "props": {
+        "legend": "Who can see this",
+        "name": "audience",
+        "options": [
+          {
+            "value": "all",
+            "label": "Everyone",
+            "note": "Anybody with the link"
+          },
+          {
+            "value": "friends",
+            "label": "People I follow"
+          },
+          {
+            "value": "none",
+            "label": "Nobody",
+            "disabled": true
+          }
+        ],
+        "value": "friends",
+        "disabled": true
+      }
+    },
+    "empty": {
+      "props": {
+        "legend": "Which calendar",
+        "name": "calendar",
+        "options": [],
+        "empty": "You have no calendars yet."
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group (fieldset), named by the question", "radio"],
+    "keyboard": [
+      "Tab reaches the answer chosen; the arrow keys move between answers."
+    ],
+    "focus": ["`--ring` focus ring round the button."],
+    "aria": [
+      "`aria-describedby` on the group names the hint and what is wrong."
+    ],
+    "wcag": ["1.3.1", "1.4.11", "2.1.1", "2.5.8", "3.3.1", "3.3.2", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--border-control",
+      "--card",
+      "--destructive",
+      "--destructive-text",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "The answer chosen is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["Side by side, they wrap."],
+  "contract": "contract\n  slot is \"radio-group\"\n  when default shows legend \"Who can see this\"\n  when default shows span \"Anybody with the link\"\n  when error shows p \"Choose who can see it.\"\n  when empty shows p \"You have no calendars yet.\"\nend",
+  "checks": [
+    {
+      "say": "Each answer is the browser's own radio button, in its own label.",
+      "select": "label > input[type=\"radio\"][name=\"audience\"]",
+      "count": 3
+    },
+    {
+      "say": "The one chosen is checked.",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "value": "all"
+      }
+    },
+    {
+      "say": "Nothing is chosen for a person.",
+      "state": "error",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "One that cannot be had is the browser's own disabled.",
+      "select": "input[disabled]",
+      "count": 1,
+      "attr": {
+        "value": "none"
+      }
+    },
+    {
+      "say": "The hint and what is wrong are tied to the group.",
+      "state": "error",
+      "select": "fieldset[aria-describedby=\"audience-hint audience-error\"]",
+      "count": 1
+    },
+    {
+      "say": "With no answers there is nothing to press.",
+      "state": "empty",
+      "select": "input",
+      "absent": true
+    }
+  ]
+}

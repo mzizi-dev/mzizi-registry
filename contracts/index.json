@@ -1000,6 +1000,177 @@
       "astro": "mzizi-map-sheet",
       "tsx": "mzizi-map-sheet",
       "rs": "mzizi-map-sheet"
+    },
+    {
+      "name": "ui/toggle",
+      "title": "Toggle",
+      "version": "1.0.0",
+      "file": "ui/toggle.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/toggle-group",
+      "title": "ToggleGroup",
+      "version": "1.0.0",
+      "file": "ui/toggle-group.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/theme-toggle",
+      "title": "ThemeToggle",
+      "version": "1.0.0",
+      "file": "ui/theme-toggle.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/checkbox",
+      "title": "Checkbox",
+      "version": "1.0.0",
+      "file": "ui/checkbox.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/switch",
+      "title": "Switch",
+      "version": "1.0.0",
+      "file": "ui/switch.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/radio-group",
+      "title": "RadioGroup",
+      "version": "1.0.0",
+      "file": "ui/radio-group.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/select",
+      "title": "Select",
+      "version": "1.0.0",
+      "file": "ui/select.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/textarea",
+      "title": "Textarea",
+      "version": "1.0.0",
+      "file": "ui/textarea.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/rating",
+      "title": "Rating",
+      "version": "1.0.0",
+      "file": "ui/rating.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/filter-bar",
+      "title": "FilterBar",
+      "version": "1.0.0",
+      "file": "ui/filter-bar.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/calendar",
+      "title": "Calendar",
+      "version": "1.0.0",
+      "file": "ui/calendar.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/mzizi-calendar",
+      "title": "MziziCalendar",
+      "version": "1.0.0",
+      "file": "ui/mzizi-calendar.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/create-listing",
+      "title": "CreateListing",
+      "version": "1.0.0",
+      "file": "ui/create-listing.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/spinner",
+      "title": "Spinner",
+      "version": "1.0.0",
+      "file": "ui/spinner.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/progress",
+      "title": "Progress",
+      "version": "1.0.0",
+      "file": "ui/progress.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/empty",
+      "title": "Empty",
+      "version": "1.0.0",
+      "file": "ui/empty.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/empty-state",
+      "title": "MziziEmptyState",
+      "version": "1.0.0",
+      "file": "ui/empty-state.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/alert-banner",
+      "title": "MziziAlertBanner",
+      "version": "1.0.0",
+      "file": "ui/alert-banner.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "ui/notification-item",
+      "title": "MziziNotificationItem",
+      "version": "1.0.0",
+      "file": "ui/notification-item.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": null
     }
   ]
 }
