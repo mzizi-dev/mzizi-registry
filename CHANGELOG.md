@@ -25,6 +25,10 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 - **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
 - **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
 
+### Added — every item has a family, which says what it is for (2027-01-01, #975)
+
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Names that open pull requests are about to add, such as `invoice`, `docs-shell` and `deadline`, have their family already, under `upcoming`. Nodes, install names, install paths and the API are unchanged.
+
 ### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
 
 Closes #970. Refs mzizi-dev/agent-tools#523.
