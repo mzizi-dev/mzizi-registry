@@ -26,8 +26,8 @@ import {
   type DeviceCodeStatus,
 } from "@/components/registry/n2-primitives/device-code-format"
 import { qrMatrix, qrPath, qrViewBox, type QrEcc } from "@/components/registry/n2-primitives/qr-code"
+import { registryFile } from "../helpers/registry-file"
 
-const REGISTRY = path.resolve(__dirname, "../../components/registry/n2-primitives")
 const fixture = JSON.parse(readFileSync(path.resolve(__dirname, "../fixtures/device-code.cases.json"), "utf8")) as {
   seed: string
   qr: { ecc: QrEcc; length: number; version: number | null; fnv1a64?: string }[]
@@ -194,7 +194,7 @@ describe("accessibility", () => {
 })
 
 describe("the three builds", () => {
-  const read = (f: string) => readFileSync(path.join(REGISTRY, f), "utf8")
+  const read = (f: string) => readFileSync(registryFile(f), "utf8")
 
   it("draw the QR code on the device, with no network request and no image", () => {
     for (const f of ["device-code.astro", "device-code.tsx", "device-code.rs", "qr-code.ts", "device-code-format.ts"]) {
