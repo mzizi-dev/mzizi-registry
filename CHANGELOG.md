@@ -10,10 +10,6 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-## [4.88.0] - 2027-01-01
-
-Releases the changes merged since 4.87.0 as the next minor (nyuchi/.github#80).
-
 ### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
 
 Closes #970. Refs mzizi-dev/agent-tools#523.
