@@ -165,7 +165,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "Grid: one column on phones, two from 40rem, then `columns` from 64rem.",
+    "Grid: up to `columns` columns, as many as its own room holds at 300px or more each, and one on a phone.",
     "Rail: 18rem cards in one row that scrolls inside itself with snap points."
   ],
   "contract": "contract\n  slot is \"result-grid\"\n  uses discover-card\n  when default shows a \"More circles\"\n  when empty shows h2 \"No circles here yet.\"\n  when error shows p \"We couldn't load circles just now.\"\n  when template slot is \"result-grid\"\nend",

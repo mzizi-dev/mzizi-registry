@@ -6,7 +6,8 @@
  * It targets the attributes that their Rust builds emit, and reads values only from
  * tokens.css. Load it once in the app's global stylesheet. The Astro and React builds
  * share some of these names and bring their own look, so every rule is in the
- * `components` layer, where a class wins over it. Nothing is loaded.
+ * `components` layer, where a class wins over it, but for the one that lets a
+ * button's label wrap. Nothing is loaded.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
@@ -21,7 +22,7 @@
  *   --mineral-malachite --mineral-malachite-aa --mineral-sodalite
  *   --mineral-sodalite-aa --mineral-tanzanite --mineral-tanzanite-aa
  *   --mineral-terracotta --mineral-terracotta-aa --muted --muted-foreground
- *   --primary --r-card --r-xs
+ *   --primary --r-card --r-xs --size-control
  * ════════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
@@ -88,6 +89,18 @@
     @media (min-width: 40rem) { padding-inline: 1.3125rem; }
   }
   [data-slot="card"][data-size="sm"] > :is([data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"]) { padding-inline: 0.875rem; }
+  /* A card in a card has no sides of its own on a phone: a line parts it from the rest. */
+  @media (width < 40rem) {
+    [data-slot="card"] [data-slot="card"]:not(dialog *, [popover] *) {
+      padding-block-end: 0; /* mzizi-spacing-exempt: the card it is in brings the inset */
+      border-radius: 0;
+      border-block-start: 1px solid var(--border);
+      outline: 0;
+      background: none;
+      box-shadow: none;
+      & > :is([data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"]) { padding-inline: 0; } /* mzizi-spacing-exempt: the card it is in brings the inset */
+    }
+  }
   [data-slot="card-header"] {
     display: grid;
     align-items: start;
@@ -285,6 +298,16 @@
   [data-slot="brand-wordmark"] { min-width: 0; font-family: var(--font-family-serif); font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
   [data-slot="brand-suffix"] { color: var(--muted-foreground); font-weight: 400; }
   [data-slot="brand-tagline"] { color: var(--muted-foreground); font-size: var(--fs-small); line-height: 1.5; }
+}
+
+/* A label is never cut. A button wider than its place goes on to a second line, as when a person sets
+   large text. Outside the layer, because the button's own look is; not for a build that brings classes. */
+:is([data-slot="card-footer"], [data-slot="card-action"], [data-slot="cover-wash-actions"]) > [data-slot="button"]:not([class], [data-size^="icon"]) {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--size-control);
+  padding-block: 0.4375rem; /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+  white-space: normal;
 }
 
 @keyframes layout-wait {

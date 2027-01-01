@@ -27,7 +27,7 @@ use crate::node::{Node, render_to_string};
 /// How the results lie.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Layout {
-    /// One column on a phone, two from 40rem, then `columns`.
+    /// Up to `columns` columns, as many as its own room holds, and one on a phone.
     #[default]
     Grid,
     /// One column.

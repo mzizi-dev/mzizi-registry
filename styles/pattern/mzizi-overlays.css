@@ -14,7 +14,7 @@
  *   --elevation-soft --font-family-sans --font-family-serif --foreground
  *   --fs-body --fs-h3 --fs-h5 --fs-small --lh-h3 --lh-h5 --muted-foreground
  *   --popover --popover-foreground --r-base --r-dialog --r-full --r-md --ring
- *   --scrim
+ *   --scrim --size-control
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="dialog"],
@@ -179,6 +179,16 @@ dialog[data-slot="action-sheet-content"] {
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
+}
+
+/* A label is never cut. A button wider than its place goes on to a second line, as when a person sets
+   large text. Outside the layer, because the button's own look is; not for a build that brings classes. */
+:is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) > [data-slot="button"]:not([class], [data-size^="icon"]) {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--size-control);
+  padding-block: 0.4375rem; /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+  white-space: normal;
 }
 
 /* ── A box beside its button ──────────────────────────────────────────────── */

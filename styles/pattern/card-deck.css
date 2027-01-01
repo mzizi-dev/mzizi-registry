@@ -21,7 +21,12 @@
   display: grid;
   /* A finger that goes up or down still scrolls the page. */
   &[data-many] {
-    padding-right: 9%; /* mzizi-spacing-exempt: room for the cards behind, not an inset of text */
+    /* How much of the cards behind is in view. A phone gives the room to the front card's words. */
+    --deck-edge: 0.4375rem;
+    @media (min-width: 40rem) { --deck-edge: 9%; }
+    /* There they stand in the page's own edge, so the front card is as wide as what is around it. */
+    @media (width < 40rem) { margin-right: calc(-1 * var(--deck-edge)); } /* mzizi-spacing-exempt: takes back the room for the cards behind */
+    padding-right: var(--deck-edge); /* mzizi-spacing-exempt: room for the cards behind, not an inset of text */
     touch-action: pan-y;
     user-select: none;
   }
@@ -37,7 +42,7 @@
     scrollbar-width: thin;
     touch-action: auto;
     user-select: auto;
-    & > [data-slot="card-deck-card"] { flex: none; width: 91%; scroll-snap-align: start; }
+    & > [data-slot="card-deck-card"] { flex: none; width: calc(100% - var(--deck-edge)); scroll-snap-align: start; }
   }
 }
 
@@ -60,9 +65,14 @@
   transition: transform var(--motion-standard) var(--easing-standard), opacity var(--motion-standard) var(--easing-standard);
   & > * { flex: 1; }
   &[data-place="front"] { z-index: 3; }
-  &[data-place="next"] { z-index: 2; transform: translateX(7%) scale(0.95); }
-  &[data-place="after"] { z-index: 1; transform: translateX(14%) scale(0.9); }
-  &[data-place="waiting"] { transform: translateX(14%) scale(0.9); opacity: 0; }
+  /* On a phone 3px and 7px of them stand out at the side. */
+  &[data-place="next"] { z-index: 2; transform: translateX(calc(2.5% + 0.1875rem)) scale(0.95); }
+  &[data-place="after"] { z-index: 1; transform: translateX(calc(5% + 0.4375rem)) scale(0.9); }
+  &[data-place="waiting"] { transform: translateX(calc(5% + 0.4375rem)) scale(0.9); opacity: 0; }
+  @media (min-width: 40rem) {
+    &[data-place="next"] { transform: translateX(7%) scale(0.95); }
+    &:is([data-place="after"], [data-place="waiting"]) { transform: translateX(14%) scale(0.9); }
+  }
   &[data-place="turned"] { z-index: 4; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
 }
 
@@ -114,11 +124,11 @@
     & [data-slot="card-deck-turn"] {
       position: absolute;
       z-index: 5;
-      /* Halfway down a 16:9 picture as wide as the front card, 91% of the deck. */
-      top: calc(25.6cqi - 1.5rem);
+      /* Halfway down a 16:9 picture as wide as the front card. */
+      top: calc(100cqi * 9 / 32 - 1.5rem);
       left: 0.5625rem;
     }
-    & [data-slot="card-deck-turn"]:last-of-type { right: calc(9% + 0.5625rem); left: auto; }
+    & [data-slot="card-deck-turn"]:last-of-type { right: 0.5625rem; left: auto; }
   }
 }
 

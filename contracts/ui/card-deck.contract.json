@@ -173,7 +173,7 @@
   },
   "responsive": [
     "On a phone the two buttons stand on the picture, where the cards have one on top.",
-    "The front card is 91% of the width, so the next ones show."
+    "From 40rem the front card is 91% of the width, so the next ones show. On a phone it has all of it, for its words, and the next ones stand 7px out in the page's edge."
   ],
   "contract": "contract\n  slot is \"card-deck\"\n  role is \"group\"\n  uses card-deck-stack\n  when default shows a \"Harare\"\n  when default shows p \"1 of 3\"\n  when empty shows p \"Nothing near you yet\"\n  when language shows p \"1 pa 2\"\nend",
   "checks": [
