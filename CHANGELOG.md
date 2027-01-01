@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — every item has a family, which says what it is for (2027-01-01, #PRNUM)
+
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Nodes, install names, install paths and the API are unchanged.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
