@@ -235,6 +235,24 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the 
 - **For a console:** `app-page-header` and `app-quick-search` have a Rust build too.
 - **The width goes to the content, on every screen:** at 320px the words in a card have 244px or more, and at 390px 314px or more. A card's words start 14px in, a dialog and a sheet reach nearer to the edge, the cards behind a deck stand in the page's own edge, and a picture beside words is smaller. They take more room from 640px. A long button label wraps, so nothing scrolls sideways at 390px with text at 200%.
 
+### Added — the buttons, fields and messages of version 5, each built once in Rust (2027-01-01, #983)
+
+Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 27 parts have one Rust build that a Rust, an Astro and a React app draw with the same code, and `badge` can now be asked for the same way. Each has a contract, a light and a dark look, and a loading, an empty or a failed version where it can need one. The React builds are as they were, but for the words and the colour of `app-state-message`.
+
+- **Actions:** `button`, `toggle`, `toggle-group` and `theme-toggle`.
+- **Forms:** `input`, `label`, `checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, `filter-bar`, `calendar`, `mzizi-calendar` and `mzizi-create-listing`. Each is the browser's own control in a form, so it works with no script. An error is in words, tied to its control, and never in colour alone.
+- **Feedback:** `skeleton`, `spinner`, `progress`, `empty`, `mzizi-empty-state`, `mzizi-alert-banner`, `mzizi-notification-item`, `sonner`, `app-notice`, `app-state-message` and `mzizi-update-prompt`.
+- **The words get the width, on every screen.** At 320 pixels a banner's words have 258 and a notification's 183; a button goes under the words, at full width, when it leaves them less than 200. A month uses the card's edges. With text at twice its size nothing scrolls sideways at 390: pictures go over the words, and the days grow as far as seven columns have room. Running text stops at 42rem.
+- **When something didn't load:** `app-state-message` has a Rust build and a new `missing` state, for a thing that isn't there. Its first words are "This couldn't load" and "This isn't here", and it is a calm card, no longer red.
+- **Two parts do more with a script.** `calendar` turns its month in place and keeps the day that was chosen; without the script the server turns it. `sonner` shows a message when the app says `tell("toasts", { do: "show", kind: "success", value: "Saved" })`. One goes by itself, waits while a person is on it, and stays where something went wrong or it holds a button.
+- **Their rules are in `mzizi-core`:** `forms` (one set of date rules for both calendars, and how full each star is, in tenths) and `feedback` (which messages are shown and when each goes, and the picture, tone and initials of a notification). `mzizi_core::date` is a day and a month with no clock and no time zone: the app says what today is. Every word is passed in, so each part reads in any language.
+- **Three stylesheets** in `styles/pattern/`: `mzizi-actions.css`, `mzizi-forms.css` and `mzizi-feedback.css`. They read the shared roles only, no part has a line on one side, and a part that brings classes of its own, as the React ones do, is left alone. `badge` and `progress` have a look now and leave the list of parts without one.
+- **Changed:** `app-notice` is a soft card with no line round it, and its button is the app's main colour.
+- `mzizi-core.ts` can be told things by the app (`tell`), and runs a clock for a part that asks for one. A button that the rules answered no longer sends the form as well.
+- `mzizi_roots::node` has `el`, which writes an element as it reads, and `draw::Given` reads lists, counts and groups of words.
+- `pnpm core:build` marks each family with the digest of its own source, so a change to one family no longer makes the others out of date.
+- **Breaking, Rust:** `progress` takes a reading and a name (`value`, `max`, `label`, `text`) in place of a percentage, and is the browser's own progress bar. `mzizi-alert-banner` and `mzizi-empty-state` moved from `brand` to `components`, and `mzizi-update-prompt` from `shell` (which still has its name); each is unstyled and takes the props in its contract, every word among them, so the props it had are gone.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

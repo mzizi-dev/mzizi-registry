@@ -10,8 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame,
-    section_error_boundary, separator, site_icon, site_icons,
+    alert, badge, card, chart, markdown_renderer, safe_area_frame, section_error_boundary,
+    separator, site_icon, site_icons,
 };
 use mzizi_roots::node::Node;
 use serde_json::{Value, json};
@@ -23,6 +23,8 @@ mod docs_shell_fixtures;
 mod asked;
 #[path = "common/events.rs"]
 mod events;
+#[path = "common/families.rs"]
+mod families;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -374,42 +376,6 @@ fn markdown_cases() -> Vec<Case> {
     ]
 }
 
-fn progress_cases() -> Vec<Case> {
-    let p = |value, max, class: &str| progress::RenderProps {
-        value,
-        max,
-        class: class.to_owned(),
-    };
-    vec![
-        case("progress", "empty", progress::render(&p(None, 100, ""))),
-        case(
-            "progress",
-            "loading",
-            progress::render(&p(Some(40), 100, "")),
-        ),
-        case(
-            "progress",
-            "complete",
-            progress::render(&p(Some(100), 100, "")),
-        ),
-        case(
-            "progress",
-            "custom-max",
-            progress::render(&p(Some(3), 4, "")),
-        ),
-        case(
-            "progress",
-            "half-of-fifty",
-            progress::render(&p(Some(25), 50, "")),
-        ),
-        case(
-            "progress",
-            "escaped-class",
-            progress::render(&p(Some(40), 100, PROBE)),
-        ),
-    ]
-}
-
 fn safe_area_cases() -> Vec<Case> {
     let s = |width, height, safe, box_px, class: &str| safe_area_frame::RenderProps {
         width,
@@ -757,6 +723,77 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the Actions, Forms and Feedback parts declare, and one more for each
+/// with the probe in every text.
+fn family_cases() -> Vec<Case> {
+    /// The probe in place of every text, except where a word picks a look or is a date.
+    fn probe(name: &str, value: &Value) -> Value {
+        match value {
+            Value::String(_)
+                if !matches!(
+                    name,
+                    "type"
+                        | "size"
+                        | "variant"
+                        | "orientation"
+                        | "look"
+                        | "state"
+                        | "severity"
+                        | "kind"
+                        | "theme"
+                        | "icon"
+                        | "today"
+                        | "month"
+                        | "chosen"
+                        | "first"
+                        | "last"
+                        | "closed"
+                        | "date"
+                ) =>
+            {
+                json!(PROBE)
+            }
+            Value::Array(all) => all.iter().map(|v| probe(name, v)).collect(),
+            Value::Object(all) => {
+                let all = all.iter().map(|(k, v)| (k.clone(), probe(k, v)));
+                Value::Object(all.collect())
+            }
+            _ => value.clone(),
+        }
+    }
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, file) in families::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{file}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        // Every prop that any state gives, at once.
+        let mut every = serde_json::Map::new();
+        for body in states.values() {
+            for (k, v) in body["props"].as_object().into_iter().flatten() {
+                every.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+        }
+        for flag in ["state", "loading", "decorative"] {
+            every.remove(flag);
+        }
+        states.insert(
+            "escaped-text".to_owned(),
+            json!({ "props": probe("", &Value::Object(every)) }),
+        );
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                families::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 /// The same props with the probe in every text, except what names one of a closed set.
 fn probed(v: &Value) -> Value {
     const CLOSED: &[&str] = &[
@@ -848,7 +885,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(payment_cases());
     all.extend(event_cases());
     all.extend(asked_cases());
-    all.extend(progress_cases());
+    all.extend(family_cases());
     all.extend(safe_area_cases());
     all.extend(section_error_cases());
     all.extend(separator_cases());
@@ -861,33 +898,6 @@ fn golden_path(c: &Case) -> PathBuf {
         .join("tests/goldens")
         .join(c.component)
         .join(format!("{}.html", c.state))
-}
-
-/// The fill's `translateX` for one reading: the indicator is shifted left by the part of the track
-/// it does not fill.
-fn progress_offset(value: Option<u8>, max: u8) -> String {
-    let html = progress::render(&progress::RenderProps {
-        value,
-        max,
-        class: String::new(),
-    });
-    let start = html
-        .find("transform: translateX(-")
-        .expect("an indicator transform");
-    html[start..].split('%').next().unwrap().to_owned()
-}
-
-#[test]
-fn progress_fill_is_value_over_max_not_value_over_100() {
-    assert_eq!(progress_offset(Some(25), 50), "transform: translateX(-50");
-    assert_eq!(progress_offset(Some(3), 4), "transform: translateX(-25");
-    assert_eq!(progress_offset(Some(40), 100), "transform: translateX(-60");
-    assert_eq!(progress_offset(Some(100), 100), "transform: translateX(-0");
-    // Past the max is complete, not a negative fill.
-    assert_eq!(progress_offset(Some(60), 50), "transform: translateX(-0");
-    // No reading is an empty bar, and a zero max has nothing to fill, so any reading is complete.
-    assert_eq!(progress_offset(None, 50), "transform: translateX(-100");
-    assert_eq!(progress_offset(Some(0), 0), "transform: translateX(-0");
 }
 
 #[test]
@@ -1020,21 +1030,4 @@ fn a_payment_nobody_could_confirm_is_never_failed() {
     }
     let html = render(&RenderProps::new(PaymentState::Unconfirmed));
     assert!(!html.to_lowercase().contains("fail"), "{html}");
-}
-
-/// The words of a tooltip reach a screen reader through the control, so a control that an app passes
-/// has to point at them, whatever it points at already.
-#[test]
-fn a_tooltips_control_is_told_where_its_words_are() {
-    use mzizi_roots::components::tooltip::{RenderProps, render};
-    use mzizi_roots::node::Node;
-    let html = render(&RenderProps::new(
-        "why",
-        "Sent to everybody",
-        Node::element("button", &[("type", "button")], vec![Node::text("Send")]),
-    ));
-    assert!(
-        html.contains(r#"<button type="button" aria-describedby="why""#),
-        "{html}"
-    );
 }

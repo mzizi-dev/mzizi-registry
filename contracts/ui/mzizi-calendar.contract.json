@@ -1,0 +1,326 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/mzizi-calendar",
+  "title": "MziziCalendar",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A month with what is on each day. A press on a day shows that day.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-calendar",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziCalendar.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-calendar",
+      "identity": "contract"
+    },
+    "related": ["calendar", "agenda-view", "calendar-month-view"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Calendar",
+      "description": "What the calendar is of."
+    },
+    {
+      "name": "chosen",
+      "type": "string",
+      "required": false,
+      "description": "The day shown."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "required": false,
+      "description": "Today where the person is: \"2027-01-31\". The calendar has no clock."
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "required": false,
+      "description": "The month shown: \"2027-01\". The chosen day's, or today's, unless it is given."
+    },
+    {
+      "name": "first",
+      "type": "string",
+      "required": false,
+      "description": "The first day that can be chosen."
+    },
+    {
+      "name": "last",
+      "type": "string",
+      "required": false,
+      "description": "The last day that can be chosen."
+    },
+    {
+      "name": "closed",
+      "type": "string[]",
+      "required": false,
+      "description": "Days that cannot be chosen."
+    },
+    {
+      "name": "weekStart",
+      "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 0,
+      "values": [0, 1, 2, 3, 4, 5, 6],
+      "description": "The day a week starts on. Sunday is 0."
+    },
+    {
+      "name": "marks",
+      "type": "{ date: string; count?: number }[]",
+      "required": false,
+      "description": "What is on which day."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The page that shows a day. This one, unless it is given."
+    },
+    {
+      "name": "keep",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What else is in the address and stays there."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "What is on each day is not here yet. The days are, and can be pressed."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What could not be fetched, in words. The days are still there."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where to try again, with `error`."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "required": false,
+      "default": "Try again",
+      "description": "The words on it."
+    },
+    {
+      "name": "words",
+      "type": "{ months?: string[]; weekdays?: string[]; weekdaysShort?: string[]; title?: string; day?: string; today?: string; mark?: string; marks?: string }",
+      "required": false,
+      "description": "The names of the months and days and what is said of a day, for another language. `calendarWords(locale)` makes them on a server."
+    },
+    {
+      "name": "labels",
+      "type": "{ previous?: string; next?: string }",
+      "required": false,
+      "description": "The names of the buttons that turn the month, for another language."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "calendar",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What is on the day shown."
+    }
+  ],
+  "behaviour": [
+    "Which days can be chosen, what each is called and which months can be reached are in `mzizi_core::forms::calendar`, in Rust, for both calendars. The cases it is held to are in `__tests__/fixtures/core/calendar.cases.json`.",
+    "It is always six weeks, so a month never moves what is under it.",
+    "It is a form that gets a page: each day is a button that sends `date`, and the buttons that turn the month send `month`. So a day and a month have an address, and all of it works with no script.",
+    "A day with something on it has a dot, and says how many: \"2 events\". The number is never a colour alone.",
+    "The default slot is what is on the day shown. It stands under the month.",
+    "An app that shows a day or a month in place listens for `submit`, and reads which from its `submitter`.",
+    "Where what is on each day cannot be fetched, the month stays and says what is missing.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "today": "2027-01-01",
+        "chosen": "2027-01-09",
+        "marks": [
+          {
+            "date": "2027-01-09",
+            "count": 2
+          },
+          {
+            "date": "2027-01-15"
+          }
+        ]
+      },
+      "slots": {
+        "default": "<p>Two events on Saturday</p>"
+      }
+    },
+    "empty": {
+      "description": "Nothing on any day, and nothing chosen.",
+      "props": {
+        "today": "2027-01-01"
+      }
+    },
+    "loading": {
+      "props": {
+        "today": "2027-01-01",
+        "loading": true
+      }
+    },
+    "error": {
+      "props": {
+        "today": "2027-01-01",
+        "error": "We could not get the events.",
+        "retryHref": "/calendar?month=2027-01",
+        "keep": {
+          "city": "harare"
+        }
+      }
+    },
+    "localised": {
+      "props": {
+        "today": "2027-01-01",
+        "marks": [
+          {
+            "date": "2027-01-09",
+            "count": 2
+          },
+          {
+            "date": "2027-01-15"
+          }
+        ],
+        "title": "Karenda",
+        "words": {
+          "months": [
+            "Ndira",
+            "Kukadzi",
+            "Kurume",
+            "Kubvumbi",
+            "Chivabvu",
+            "Chikumi",
+            "Chikunguru",
+            "Nyamavhuvhu",
+            "Gunyana",
+            "Gumiguru",
+            "Mbudzi",
+            "Zvita"
+          ],
+          "weekdays": [
+            "Svondo",
+            "Muvhuro",
+            "Chipiri",
+            "Chitatu",
+            "China",
+            "Chishanu",
+            "Mugovera"
+          ],
+          "weekdaysShort": ["Svo", "Muv", "Chp", "Cht", "Chn", "Chs", "Mug"],
+          "today": "nhasi",
+          "mark": "chiitiko 1",
+          "marks": "zviitiko {n}"
+        },
+        "weekStart": 1
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "region, named by its title",
+      "table, named by the month",
+      "button, one for each day"
+    ],
+    "keyboard": ["Tab moves between the days that are in the month."],
+    "focus": ["`--ring` focus ring round the day."],
+    "aria": [
+      "Each day is named in full, with what is on it: \"Saturday 9 January 2027, 2 events\".",
+      "The day shown has `aria-pressed`, and today `aria-current`."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.4.3", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--foreground",
+      "--muted-foreground",
+      "--card",
+      "--ring",
+      "--destructive-text"
+    ],
+    "brandOverlay": "The day shown, today and the dots are `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: a day and a month are pages."
+  },
+  "responsive": [
+    "Seven equal columns.",
+    "What is on the day goes under the month."
+  ],
+  "contract": "contract\n  slot is \"mzizi-calendar\"\n  when default shows caption \"January 2027\"\n  when default shows p \"Two events on Saturday\"\n  when error shows p \"We could not get the events.\"\nend",
+  "checks": [
+    {
+      "say": "Each day in the month is a button that gets that day.",
+      "select": "form[method=\"get\"] td[data-inside=\"true\"] > button[type=\"submit\"][name=\"date\"]",
+      "count": 31
+    },
+    {
+      "say": "The day shown is said.",
+      "select": "button[aria-pressed=\"true\"][value=\"2027-01-09\"][aria-label=\"Saturday 9 January 2027, 2 events\"]",
+      "count": 1
+    },
+    {
+      "say": "Today is said.",
+      "select": "button[aria-current=\"true\"][value=\"2027-01-01\"]",
+      "count": 1
+    },
+    {
+      "say": "A day with something on it is marked.",
+      "select": "td[data-count=\"2\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads it says so, and the days are there.",
+      "state": "loading",
+      "select": "[aria-busy=\"true\"] td[data-inside=\"true\"] > button[name=\"date\"]",
+      "count": 31
+    },
+    {
+      "say": "What is missing is said, with a way to try again.",
+      "state": "error",
+      "select": "[role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "And how to try again.",
+      "state": "error",
+      "select": "a[href=\"/calendar?month=2027-01\"]",
+      "count": 1,
+      "text": "Try again"
+    },
+    {
+      "say": "What else is in the address stays there.",
+      "state": "error",
+      "select": "input[type=\"hidden\"][name=\"city\"][value=\"harare\"]",
+      "count": 1
+    }
+  ]
+}

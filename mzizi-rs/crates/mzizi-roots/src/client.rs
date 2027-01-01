@@ -44,7 +44,7 @@
 //! - A field that names an action for `input` or `change` holds what the app draws: if the app did not
 //!   take what was typed, the field goes back to the `value` (or `checked`) it was drawn with. A field
 //!   with neither an action nor a `value` keeps what was typed.
-//! - An element drawn with `autofocus` takes the focus when it appears.
+//! - An element drawn with `autofocus` takes the focus when it appears, and one that is given it takes it then.
 
 use crate::event::Event;
 use crate::node::Node;

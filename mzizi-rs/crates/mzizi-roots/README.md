@@ -53,18 +53,23 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`&#38;` `&#60;` `&#62;` `&#34;` `&#39;`). It is the node shape of the Mzizi language's renderer
   (`compiler/src/render.rs` in `mzizi-dev/mzizi`), so a component written in Rust and one compiled
   from `.mz` produce the same tree.
-- **`components`**: the primitives. alert, app-money, avatar, badge, button, card, chart, device-code,
-  docs-shell, input, label, map-zoom, markdown-renderer, mzizi-map-sheet (`map_sheet`),
-  mzizi-registration-card (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`),
-  order-summary, payment-method-picker,
-  payment-receipt, payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon
-  set), skeleton and status-badge.
+- **`components`**: the primitives, and the parts that stand alone. alert, app-money, app-notice,
+  app-state-message (`state_message`), avatar, badge, button, calendar, card, chart, checkbox,
+  device-code, docs-shell, empty, filter-bar, input, label, map-zoom, markdown-renderer,
+  mzizi-alert-banner (`alert_banner`), mzizi-calendar, mzizi-chat-message (`chat_message`),
+  mzizi-create-listing (`create_listing`), mzizi-empty-state (`empty_state`), mzizi-map-sheet
+  (`map_sheet`), mzizi-notification-item (`notification_item`), mzizi-registration-card
+  (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`), mzizi-update-prompt
+  (`update_prompt`), order-summary, payment-method-picker, payment-receipt, payment-status,
+  progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
+  set), skeleton, sonner, spinner, status-badge, switch, textarea, theme-toggle, toggle and
+  toggle-group.
 - **`styles`**: the stylesheets that draw the components, the same files a React or Astro app gets, built
   with Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, and
   `styles::for_parts(&["map-zoom"])` for what you use. Serve it as `text/css`, or leave it out and bring
   your own look.
-- **`brand`**: alert banner, avatar stack, cover header, empty state, escalation card, gauge card,
-  hero stat, meta tile, stats row, success screen, suitability card and user card.
+- **`brand`**: avatar stack, cover header, escalation card, gauge card, hero stat, meta tile, stats
+  row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
   runtime, notification centre, persistent player, route guard, theme provider, toast provider and
   update prompt. The header, the sidebar and the app switcher have no Rust build yet.
@@ -81,7 +86,7 @@ every brand component and every shell component. An app with no Tailwind gets a 
 those classes from `styles`. Turn the feature off and they write no class at all, so you can style them
 from `tokens.css` with your own rules.
 
-The other primitives never write a class. Their look is a plain stylesheet built on the tokens: `button`
+The others in `components` never write a class. Their look is a plain stylesheet built on the tokens: `button`
 in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map
 in `mzizi-map.css` and `docs-shell` in `docs-shell.css`.
 
@@ -148,7 +153,7 @@ Each component's `CONTRACT` says what its markup must carry, whatever language d
 `contract` feature, give the checker the HTML your own templates write:
 
 ```rust
-use mzizi_roots::brand::mzizi_empty_state::CONTRACT;
+use mzizi_roots::components::empty_state::CONTRACT;
 use mzizi_roots::contract::{Case, Rendered};
 
 let html = r#"<div data-slot="mzizi-empty-state">Nothing here</div>"#;
@@ -160,6 +165,19 @@ for failure in case.failures() {
     println!("{failure}"); // what this markup still lacks
 }
 ```
+
+## Buttons, fields and messages
+
+The buttons, fields and messages are drawn by three sheets: `mzizi-actions.css` (`toggle`, `toggle-group`, the chips of
+`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars and
+`mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
+`mzizi-notification-item` and `sonner`). With `tailwind` off, `mzizi-forms.css` draws `input` and `label` too, and
+`mzizi-feedback.css` draws `skeleton`. `mzizi-shell.css` draws `app-notice` and `mzizi-update-prompt`. Load them beside
+`mzizi-theme.css`, which draws the buttons in them. Only `calendar`
+and `sonner` have a script, and the calendar works without it.
+
+A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The
+registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
 
 ## The pay page
 

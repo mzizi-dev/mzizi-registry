@@ -16,10 +16,8 @@ const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
 
 /** No sheet names these yet. Give one its rules in its family's sheet, then take it off. Never add one. */
 const WAITING = [
-  "badge",
   "chart",
   "markdown-renderer",
-  "progress",
   "safe-area-frame",
 ];
 

@@ -10,11 +10,12 @@ import {
 } from "@/lib/ui-variants";
 
 /**
- * StateMessage — the empty, error, "not configured" and loading states every
+ * StateMessage — the empty, error, not found, "not configured" and loading states every
  * section needs, so no page invents its own wording or colours.
  *
  * - empty:        nothing to show yet (not a fault)
  * - error:        the request failed; says what to do next
+ * - missing:      the request worked, and there is no such thing
  * - unconfigured: the API answered 503 (a product database is not set up)
  * - unavailable:  the backend or WorkOS is briefly unreachable; retry
  * - loading:      skeleton rows (for streamed or slow sections)
@@ -24,7 +25,8 @@ import {
  * are rendered with the shared `@/lib/ui-variants` recipes). A server component.
  */
 interface StateMessageProps {
-  kind: "empty" | "error" | "unconfigured" | "unavailable" | "loading";
+  kind:
+    "empty" | "error" | "missing" | "unconfigured" | "unavailable" | "loading";
   title?: string;
   message?: string;
   rows?: number;
@@ -37,7 +39,8 @@ interface StateMessageProps {
 
 const defaults = {
   empty: { title: "Nothing here yet", variant: "default" },
-  error: { title: "Something went wrong", variant: "destructive" },
+  error: { title: "This couldn't load", variant: "default" },
+  missing: { title: "This isn't here", variant: "default" },
   unconfigured: { title: "Not configured", variant: "warning" },
   unavailable: { title: "Temporarily unavailable", variant: "warning" },
   loading: { title: "Loading", variant: "default" },

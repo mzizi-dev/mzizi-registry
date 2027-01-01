@@ -19,8 +19,12 @@
 //! issue #222, rule 1).
 //!
 //! `registry #223`: 43 dependents — the second-heaviest primitive in wave 1.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
 /// The classes every input carries.
 const BASE: &str = "h-field w-full min-w-0 rounded-full border border-border-control bg-input/30 px-4 py-1 text-base transition-colors outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40";
@@ -45,6 +49,18 @@ pub struct RenderProps {
     /// the rest. `type` is deliberately not a prop of its own: the TypeScript passes it straight
     /// through too, and a second place would need teaching every new input type.
     pub attributes: Vec<(String, String)>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        class: given.text_or("class", String::new()),
+        attributes: given.attributes(&["class"]),
+    })
 }
 
 /// A single-line text input.

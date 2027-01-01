@@ -6,8 +6,12 @@
 //!
 //! Written against the contract, NOT machine-translated from the `.tsx` (registry issue #222,
 //! rule 1).
+//!
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
 /// The classes every skeleton carries.
 const BASE: &str = "animate-pulse rounded-[var(--radius-xl,17px)] bg-muted";
@@ -29,6 +33,18 @@ pub struct RenderProps {
     pub class: String,
     /// Any other HTML attribute, such as `id` or `aria-label`.
     pub attributes: Vec<(String, String)>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        class: given.text_or("class", String::new()),
+        attributes: given.attributes(&["class"]),
+    })
 }
 
 /// A pulsing placeholder for content that is loading.

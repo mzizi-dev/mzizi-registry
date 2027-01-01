@@ -62,7 +62,6 @@
   "--default-transition-timing-function": "cubic-bezier(0.4, 0, 0.2, 1)",
   "--drop-shadow-sm": "0 1px 2px rgb(0 0 0 / 0.15)",
   "--ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
-  "--ease-out": "cubic-bezier(0, 0, 0.2, 1)",
   "--font-body": "\"Noto Sans\", ui-sans-serif, system-ui, sans-serif",
   "--font-code": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
   "--font-display": "\"Noto Serif\", ui-serif, Georgia, serif",
@@ -5720,10 +5719,6 @@
   [
    "ease-linear",
    ".ease-linear{--tw-ease:linear;transition-timing-function:linear}"
-  ],
-  [
-   "ease-out",
-   ".ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}"
   ],
   [
    "fade-in-0",

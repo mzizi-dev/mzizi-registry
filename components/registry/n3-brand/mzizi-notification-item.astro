@@ -1,0 +1,43 @@
+---
+/**
+ * MziziNotificationItem. One thing that happened, in a list of them: who, what, when, and whether
+ * it was read.
+ *
+ * The markup is the Rust build's own (`mzizi-notification-item.rs`): this file only puts it in the
+ * page. It carries no class: the look is in `styles/pattern/mzizi-feedback.css`, which an app loads
+ * once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it is about. It picks the picture and the tone. */
+  kind?: "like" | "comment" | "follow" | "event" | "verification" | "trust" | "achievement" | "alert" | "commerce" | "news" | "place" | "system";
+  /** What happened. */
+  title?: string;
+  /** More about it, two lines at most. */
+  message?: string;
+  /** When, in words: "2 hours ago". */
+  time?: string;
+  /** The same for a machine. */
+  datetime?: string;
+  /** It was read. */
+  read?: boolean;
+  /** Said before one that was not. */
+  unreadLabel?: string;
+  /** Who did it. Two letters stand for a person with no picture. */
+  actor?: string;
+  /** Their picture. */
+  image?: string;
+  /** Where it goes. */
+  href?: string;
+  /** It is not here yet. */
+  loading?: boolean;
+  /** It could not be fetched, or it is gone. */
+  state?: "failed" | "missing";
+  /** What is said then. */
+  stateText?: string;
+}
+const html = draw("mzizi-notification-item", Astro.props);
+---
+
+<Fragment set:html={html} />

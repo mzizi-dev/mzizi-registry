@@ -34,6 +34,8 @@
   "n5-resilience/mzizi-connectivity-bar.rs": "mzizi-roots",
   "n5-resilience/section-error-boundary.rs": "mzizi-roots",
   "n6-pages/mzizi-success-screen.rs": "mzizi-roots",
+  "n7-shell/app-notice.rs": "mzizi-roots",
+  "n7-shell/theme-toggle.rs": "mzizi-roots",
   "n7-shell/app-quick-search.rs": "mzizi-roots",
   "n8-assurance/mzizi-fundi-learning.rs": "mzizi-fundi",
   "n8-assurance/mzizi-fundi-reporter.rs": "mzizi-fundi",

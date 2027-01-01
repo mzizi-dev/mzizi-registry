@@ -50,8 +50,15 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+#[cfg(feature = "forms")]
+pub mod date;
+
 #[cfg(feature = "events")]
 pub mod events;
+#[cfg(feature = "feedback")]
+pub mod feedback;
+#[cfg(feature = "forms")]
+pub mod forms;
 
 #[cfg(feature = "layout")]
 pub mod layout;
@@ -86,6 +93,14 @@ pub const PARTS: &[&str] = &[
     "deck",
     #[cfg(feature = "events")]
     "registration",
+    #[cfg(feature = "forms")]
+    "calendar",
+    #[cfg(feature = "forms")]
+    "rating",
+    #[cfg(feature = "feedback")]
+    "notification",
+    #[cfg(feature = "feedback")]
+    "toasts",
 ];
 
 /// One step of a part, as JSON.
@@ -102,6 +117,14 @@ pub fn step(part: &str, input: &str) -> String {
             "deck" => layout::deck::step(&input),
             #[cfg(feature = "events")]
             "registration" => events::registration::step(&input),
+            #[cfg(feature = "forms")]
+            "calendar" => forms::calendar::step(&input),
+            #[cfg(feature = "forms")]
+            "rating" => forms::rating::step(&input),
+            #[cfg(feature = "feedback")]
+            "notification" => feedback::notification::step(&input),
+            #[cfg(feature = "feedback")]
+            "toasts" => feedback::toasts::step(&input),
             _ => Err(Error::new(["no part is called \"", part, "\""].concat())),
         });
     let mut out = String::new();
