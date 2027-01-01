@@ -18,17 +18,17 @@ interface JsonSchema {
 function TypeBadge({ type }: { type: string }) {
   const colorMap: Record<string, string> = {
     string:
-      "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/15 text-[var(--color-primary,var(--color-cobalt,#00B0FF))]",
+      "bg-cobalt-container text-cobalt-on-container",
     number:
-      "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]",
+      "bg-status-warning-container text-status-warning-on-container",
     integer:
-      "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]",
+      "bg-status-warning-container text-status-warning-on-container",
     boolean:
-      "bg-[var(--color-accent,var(--color-tanzanite,#B388FF))]/15 text-[var(--color-accent,var(--color-tanzanite,#B388FF))]",
+      "bg-tanzanite-container text-tanzanite-on-container",
     object:
-      "bg-[var(--status-error,var(--color-terracotta))]/15 text-[var(--status-error,var(--color-terracotta))]",
+      "bg-destructive-container text-destructive-text",
     array:
-      "bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 text-[var(--status-success,var(--color-malachite,#64FFDA))]",
+      "bg-status-success-container text-status-success-on-container",
   }
   return (
     <span
@@ -87,7 +87,7 @@ function SchemaNode({
           <span className="size-3.5 shrink-0" />
         )}
         {name && <span className="font-mono text-sm font-medium text-foreground">{name}</span>}
-        {required && <span className="text-sm text-destructive">*</span>}
+        {required && <span className="text-sm text-destructive-text">*</span>}
         {schema.type && (
           <TypeBadge
             type={schema.type === "array" ? `${schema.items?.type ?? "any"}[]` : schema.type}

@@ -20,9 +20,9 @@ interface TaskBoardProps extends React.ComponentProps<"div"> {
 
 const priorityDots: Record<TaskPriority, string> = {
   none: "bg-transparent",
-  low: "bg-[var(--color-cobalt,#00B0FF)]",
-  medium: "bg-[var(--color-gold,#FFD740)]",
-  high: "bg-[var(--color-terracotta)]",
+  low: "bg-status-info",
+  medium: "bg-status-warning",
+  high: "bg-status-danger",
   urgent: "bg-destructive",
 }
 
@@ -66,8 +66,8 @@ function TaskBoard({
               key={i}
               className="rounded-full px-1.5 py-0.5 text-sm font-medium"
               style={{
-                backgroundColor: `${l.color || "var(--status-success, var(--color-malachite, #64FFDA))"}20`,
-                color: l.color || "var(--status-success, var(--color-malachite, #64FFDA))",
+                backgroundColor: `color-mix(in oklab, ${l.color || "var(--status-success)"} 15%, transparent)`,
+                color: l.color || "var(--status-success)",
               }}
             >
               {l.text}
@@ -89,7 +89,7 @@ function TaskBoard({
       <div className="mt-2 flex items-center justify-between">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           {dueDate && (
-            <span className={isOverdue ? "font-medium text-destructive" : ""}>
+            <span className={isOverdue ? "font-medium text-destructive-text" : ""}>
               {new Date(dueDate).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
             </span>
           )}

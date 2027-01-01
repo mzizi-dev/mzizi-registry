@@ -9,8 +9,8 @@ const relevanceVariants = cva(
   {
     variants: {
       level: {
-        high: "bg-mineral-malachite/15 text-mineral-malachite",
-        medium: "bg-mineral-gold/15 text-mineral-gold",
+        high: "bg-status-success/15 text-status-success-text",
+        medium: "bg-status-warning/15 text-status-warning-text",
         low: "bg-muted text-muted-foreground",
       },
     },

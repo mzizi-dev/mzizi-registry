@@ -7,7 +7,7 @@ import { ChartConfig, ChartContainer } from "@/components/ui/chart"
 const DEFAULT_DATA = [{ value: 68, fill: "var(--color-progress)" }]
 
 const config = {
-  progress: { label: "Progress", color: "var(--color-cobalt, #00B0FF)" },
+  progress: { label: "Progress", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartRadialLabel({ loading = false }: { loading?: boolean } = {}) {

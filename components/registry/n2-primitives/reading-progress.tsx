@@ -47,7 +47,7 @@ function ReadingProgress({
         )}
       >
         <div
-          className="h-full rounded-full bg-[var(--color-malachite,#64FFDA)] transition-all duration-300"
+          className="h-full rounded-full bg-primary transition-all duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>

@@ -117,8 +117,8 @@ function MapView({
       {showUserLocation && loaded && (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <div className="relative flex items-center justify-center">
-            <div className="absolute size-6 animate-ping rounded-full bg-[var(--color-cobalt,#00B0FF)]/30" />
-            <div className="size-3 rounded-full border-2 border-white bg-[var(--color-cobalt,#00B0FF)] shadow-md" />
+            <div className="absolute size-6 animate-ping rounded-full bg-primary/30" />
+            <div className="size-3 rounded-full border-2 border-background bg-primary shadow-md" />
           </div>
         </div>
       )}

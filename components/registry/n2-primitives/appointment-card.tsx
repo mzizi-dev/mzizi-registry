@@ -18,11 +18,11 @@ interface AppointmentCardProps extends React.ComponentProps<"div"> {
 }
 
 const statusStyles: Record<string, string> = {
-  scheduled: "bg-[var(--color-cobalt,#00B0FF)]/10 text-[var(--color-cobalt-text,#00B0FF)]",
-  confirmed: "bg-[var(--color-malachite,#64FFDA)]/10 text-[var(--color-malachite-text,#64FFDA)]",
-  "in-progress": "bg-[var(--color-gold,#FFD740)]/10 text-[var(--color-gold-text,#FFD740)]",
+  scheduled: "bg-status-info-container text-status-info-on-container",
+  confirmed: "bg-status-success-container text-status-success-on-container",
+  "in-progress": "bg-status-warning-container text-status-warning-on-container",
   completed: "bg-muted text-muted-foreground",
-  cancelled: "bg-destructive/10 text-destructive",
+  cancelled: "bg-destructive-container text-destructive-text",
 }
 
 function AppointmentCard({
@@ -86,7 +86,7 @@ function AppointmentCard({
           {time && <span>{time}</span>}
           {location && <span>{location}</span>}
           {type === "telemedicine" && (
-            <span className="text-[var(--color-cobalt-text,#00B0FF)]">Video call</span>
+            <span className="text-status-info-text">Video call</span>
           )}
         </div>
         {(onJoin || onCancel || onReschedule) && (
@@ -110,7 +110,7 @@ function AppointmentCard({
             {onCancel && status === "scheduled" && (
               <button
                 onClick={onCancel}
-                className="h-8 rounded-full px-3 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10"
+                className="h-8 rounded-full px-3 text-xs font-medium text-destructive-text transition-colors hover:bg-destructive/10"
               >
                 Cancel
               </button>

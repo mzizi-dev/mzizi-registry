@@ -65,7 +65,7 @@ function SendMoneyFlow({
                 step === s
                   ? "bg-primary text-primary-foreground"
                   : ["recipient", "amount", "confirm", "receipt"].indexOf(step) > i
-                    ? "bg-[var(--color-malachite,#64FFDA)]/20 text-[var(--color-malachite-text,#64FFDA)]"
+                    ? "bg-status-success-container text-status-success-on-container"
                     : "bg-muted text-muted-foreground"
               )}
             >
@@ -196,7 +196,7 @@ function SendMoneyFlow({
         {/* Step 4: Receipt */}
         {step === "receipt" && (
           <div className="flex flex-col items-center gap-3 py-4">
-            <div className="flex size-14 items-center justify-center rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xl">
+            <div className="flex size-14 items-center justify-center rounded-full bg-status-success/15 text-xl">
               <Check className="size-5" aria-hidden="true" />
             </div>
             <div

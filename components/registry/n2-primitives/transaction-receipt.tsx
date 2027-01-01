@@ -53,10 +53,10 @@ function TransactionReceipt({
           className={cn(
             "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
             status === "confirmed"
-              ? "bg-[var(--color-malachite,#64FFDA)]/10 text-[var(--color-malachite-text,#64FFDA)]"
+              ? "bg-status-success-container text-status-success-on-container"
               : status === "pending"
-                ? "bg-[var(--color-gold,#FFD740)]/10 text-[var(--color-gold-text,#FFD740)]"
-                : "bg-destructive/10 text-destructive"
+                ? "bg-status-warning-container text-status-warning-on-container"
+                : "bg-destructive-container text-destructive-text"
           )}
         >
           {status === "confirmed" ? (

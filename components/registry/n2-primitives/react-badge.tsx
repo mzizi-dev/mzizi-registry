@@ -14,12 +14,12 @@ export const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-muted text-muted-foreground",
-        primary: "bg-cobalt-container text-cobalt-on-container",
-        success: "bg-malachite-container text-malachite-on-container",
-        warning: "bg-gold-container text-gold-on-container",
-        info: "bg-cobalt-container text-cobalt-on-container",
-        accent: "bg-terracotta-container text-terracotta-on-container",
-        premium: "bg-tanzanite-container text-tanzanite-on-container",
+        primary: "bg-status-info-container text-status-info-on-container",
+        success: "bg-status-success-container text-status-success-on-container",
+        warning: "bg-status-warning-container text-status-warning-on-container",
+        info: "bg-status-info-container text-status-info-on-container",
+        accent: "bg-status-danger-container text-status-danger-on-container",
+        premium: "bg-status-premium-container text-status-premium-on-container",
         outline: "border border-border text-foreground",
       },
       size: {

@@ -104,8 +104,8 @@ export function MziziContentGate({
         className
       )}
     >
-      <div className="flex size-14 items-center justify-center rounded-full bg-[var(--status-warning,#F59E0B)]/15">
-        <GateIcon size={28} color="var(--status-warning, #F59E0B)" />
+      <div className="flex size-14 items-center justify-center rounded-full bg-status-warning/15">
+        <GateIcon size={28} color="var(--status-warning)" />
       </div>
       <div>
         <p
@@ -126,7 +126,7 @@ export function MziziContentGate({
       {onAction && (
         <button
           onClick={() => onAction(failedCheck)}
-          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {failedCheck.type === "age"
             ? "Verify Age"

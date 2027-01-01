@@ -24,10 +24,10 @@ function ApiUsageMeter({
   const barColor = throttled
     ? "bg-destructive"
     : pct > 90
-      ? "bg-[var(--color-terracotta)]"
+      ? "bg-status-danger"
       : pct > 75
-        ? "bg-[var(--color-gold,#FFD740)]"
-        : "bg-[var(--color-malachite,#64FFDA)]"
+        ? "bg-status-warning"
+        : "bg-status-success"
 
   return (
     <div
@@ -44,7 +44,7 @@ function ApiUsageMeter({
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">{label}</span>
         {throttled && (
-          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-sm font-medium text-destructive">
+          <span className="rounded-full bg-destructive-container px-2 py-0.5 text-sm font-medium text-destructive-text">
             Throttled
           </span>
         )}

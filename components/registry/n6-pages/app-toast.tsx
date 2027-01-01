@@ -19,9 +19,9 @@ interface ToastProps {
 }
 
 const TONE = {
-  success: "bg-malachite-container text-malachite-on-container",
-  info: "bg-cobalt-container text-cobalt-on-container",
-  error: "bg-card text-destructive border border-destructive",
+  success: "bg-status-success-container text-status-success-on-container",
+  info: "bg-status-info-container text-status-info-on-container",
+  error: "bg-card text-destructive-text border border-destructive",
 } as const;
 
 function Toast({ flash, dismissLabel = "Dismiss" }: ToastProps) {

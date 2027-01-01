@@ -38,10 +38,10 @@ const modeLabels: Record<TransportMode, string> = {
 }
 
 const modeColors: Record<TransportMode, string> = {
-  bus: "bg-[var(--color-cobalt,#00B0FF)]/15 text-[var(--color-cobalt-text,#00B0FF)]",
-  kombi: "bg-[var(--color-gold,#FFD740)]/15 text-[var(--color-gold-text,#FFD740)]",
-  train: "bg-[var(--color-malachite,#64FFDA)]/15 text-[var(--color-malachite-text,#64FFDA)]",
-  taxi: "bg-[var(--color-terracotta)]/15 text-terracotta-text",
+  bus: "bg-cobalt-container text-cobalt-on-container",
+  kombi: "bg-gold-container text-gold-on-container",
+  train: "bg-malachite-container text-malachite-on-container",
+  taxi: "bg-terracotta-container text-terracotta-on-container",
   walk: "bg-muted text-muted-foreground",
 }
 

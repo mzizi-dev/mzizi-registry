@@ -156,7 +156,7 @@ function IconGroup({
   return (
     <div
       data-slot="mzizi-header-icons"
-      className="flex shrink-0 items-center gap-[3px] rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))] p-[3px]"
+      className="flex shrink-0 items-center gap-[3px] rounded-full bg-primary p-[3px]"
     >
       {actions.map((action) => {
         const Icon = action.icon
@@ -186,7 +186,7 @@ function IconGroup({
               <span
                 aria-hidden="true"
                 data-slot="mzizi-header-unread"
-                className="absolute top-[7px] right-[7px] size-[11px] rounded-full border-2 border-[var(--brand-accent,var(--color-primary,#00B0FF))] bg-background"
+                className="absolute top-[7px] right-[7px] size-[11px] rounded-full border-2 border-primary bg-background"
               />
             )}
           </>

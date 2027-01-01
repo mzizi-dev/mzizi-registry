@@ -32,7 +32,7 @@ function AiResponseCard({
       {...props}
     >
       <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        <Sparkles className="text-mineral-tanzanite size-3.5" />
+        <Sparkles className="text-status-premium-text size-3.5" />
         <span>AI Response</span>
       </div>
       <div
@@ -53,7 +53,7 @@ function AiResponseCard({
                 rel="noopener noreferrer"
                 className="flex items-baseline gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-xs transition-colors hover:bg-foreground/6"
               >
-                <span className="text-mineral-cobalt shrink-0 font-medium">[{i + 1}]</span>
+                <span className="text-status-info-text shrink-0 font-medium">[{i + 1}]</span>
                 <span className="text-foreground">{source.title}</span>
               </a>
             ))}

@@ -11,12 +11,12 @@ interface SectionHeaderProps extends React.ComponentProps<"div"> {
   mineral?: MineralAccent
 }
 
-const MINERAL_LINE_COLORS: Record<MineralAccent, string> = {
-  cobalt: "bg-mineral-cobalt",
-  tanzanite: "bg-mineral-tanzanite",
-  malachite: "bg-mineral-malachite",
-  gold: "bg-mineral-gold",
-  terracotta: "bg-mineral-terracotta",
+const MINERAL_DOT: Record<MineralAccent, string> = {
+  cobalt: "bg-cobalt",
+  tanzanite: "bg-tanzanite",
+  malachite: "bg-malachite",
+  gold: "bg-gold",
+  terracotta: "bg-terracotta",
 }
 
 function SectionHeader({
@@ -36,7 +36,7 @@ function SectionHeader({
     >
       <div className="flex items-start gap-3">
         {mineral && (
-          <div className={cn("mt-1 h-6 w-1 shrink-0 rounded-full", MINERAL_LINE_COLORS[mineral])} />
+          <div className={cn("mt-2.5 size-2 shrink-0 rounded-full", MINERAL_DOT[mineral])} />
         )}
         <div>
           <h2 className="text-lg font-semibold">{title}</h2>

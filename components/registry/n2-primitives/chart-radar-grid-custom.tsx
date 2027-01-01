@@ -18,7 +18,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  value: { label: "Score", color: "var(--color-terracotta)" },
+  value: { label: "Score", color: "var(--chart-5)" },
 } satisfies ChartConfig
 
 export function ChartRadarGridCustom({ loading = false }: { loading?: boolean } = {}) {

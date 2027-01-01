@@ -38,12 +38,12 @@ export function MziziProductResults({
       data-slot="mzizi-product-results"
       data-portal="https://mzizi.dev/components/mzizi-product-results"
       className={cn(
-        "w-full max-w-md rounded-[var(--radius-xl,17px)] border border-border",
-        "bg-[var(--card)] p-3 text-[var(--card-foreground)] shadow-[var(--shadow-lg)]",
+        "w-full max-w-md rounded-[var(--radius-xl,17px)]",
+        "bg-card p-3 text-card-foreground shadow-soft",
         className
       )}
     >
-      <h3 className="px-2 py-1 text-xs font-medium tracking-wide text-[var(--muted-foreground)] uppercase">
+      <h3 className="px-2 py-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {heading}
       </h3>
       <ul className="grid gap-2">
@@ -57,20 +57,20 @@ export function MziziProductResults({
               }}
               className={cn(
                 "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[var(--radius,10px)] px-3 text-left text-sm",
-                "transition-colors hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:outline-none",
-                "focus-visible:ring-[var(--brand-accent,var(--ring))]"
+                "transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:outline-none",
+                "focus-visible:ring-ring"
               )}
             >
               <span className="min-w-0">
                 <span className="block truncate font-medium">{r.name}</span>
                 {r.description && (
-                  <span className="block truncate text-xs text-[var(--muted-foreground)]">
+                  <span className="block truncate text-xs text-muted-foreground">
                     {r.description}
                   </span>
                 )}
               </span>
               {r.priceLabel && (
-                <span className="shrink-0 text-sm font-semibold text-[var(--brand-accent,var(--primary))]">
+                <span className="shrink-0 text-sm font-semibold text-primary">
                   {r.priceLabel}
                 </span>
               )}
@@ -78,7 +78,7 @@ export function MziziProductResults({
           </li>
         ))}
         {top.length === 0 && (
-          <li className="px-3 py-6 text-center text-sm text-[var(--muted-foreground)]">
+          <li className="px-3 py-6 text-center text-sm text-muted-foreground">
             No matches.
           </li>
         )}

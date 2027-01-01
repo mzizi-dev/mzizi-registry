@@ -42,23 +42,23 @@ function TelemedicineWidget({
       data-slot="telemedicine-widget"
       data-portal="https://mzizi.dev/components/telemedicine-widget"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-[var(--muted,#050504)]",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-muted",
         className
       )}
       {...props}
     >
       {/* Video area */}
-      <div className="relative flex aspect-video items-center justify-center bg-[var(--card,#100F0E)]">
+      <div className="relative flex aspect-video items-center justify-center bg-card">
         <div className="flex flex-col items-center gap-2">
-          <div className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium text-white/70">
+          <div className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium text-foreground">
             {providerAvatar ? (
               <img src={providerAvatar} alt="" className="size-full rounded-full object-cover" />
             ) : (
               providerName.charAt(0)
             )}
           </div>
-          <span className="text-sm font-medium text-white/80">{providerName}</span>
-          <span className="text-xs text-white/40">
+          <span className="text-sm font-medium text-foreground">{providerName}</span>
+          <span className="text-xs text-muted-foreground">
             {status === "connecting"
               ? "Connecting…"
               : status === "active"
@@ -72,7 +72,7 @@ function TelemedicineWidget({
         {/* Connection pulse */}
         {status === "connecting" && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="absolute size-24 animate-ping rounded-full bg-[var(--color-malachite,#64FFDA)]/10" />
+            <div className="absolute size-24 animate-ping rounded-full bg-status-success/10" />
           </div>
         )}
 
@@ -88,8 +88,8 @@ function TelemedicineWidget({
           onClick={onToggleMic}
           aria-label={micOn ? "Mute" : "Unmute"}
           className={cn(
-            "flex size-12 items-center justify-center rounded-full text-white transition-colors",
-            micOn ? "bg-white/10 hover:bg-white/20" : "bg-destructive/80 hover:bg-destructive"
+            "flex size-12 items-center justify-center rounded-full transition-colors",
+            micOn ? "bg-secondary text-foreground ring-1 ring-border-control ring-inset hover:bg-secondary/80" : "bg-destructive text-destructive-foreground"
           )}
         >
           {micOn ? (
@@ -102,8 +102,8 @@ function TelemedicineWidget({
           onClick={onToggleCamera}
           aria-label={cameraOn ? "Camera off" : "Camera on"}
           className={cn(
-            "flex size-12 items-center justify-center rounded-full text-white transition-colors",
-            cameraOn ? "bg-white/10 hover:bg-white/20" : "bg-white/20"
+            "flex size-12 items-center justify-center rounded-full transition-colors",
+            cameraOn ? "bg-secondary text-foreground ring-1 ring-border-control ring-inset hover:bg-secondary/80" : "bg-foreground text-background"
           )}
         >
           {cameraOn ? (
@@ -115,7 +115,7 @@ function TelemedicineWidget({
         <button
           onClick={onEndCall}
           aria-label="End call"
-          className="flex size-14 items-center justify-center rounded-full bg-destructive text-lg text-white shadow-lg hover:bg-destructive/80"
+          className="flex size-14 items-center justify-center rounded-full bg-destructive text-lg text-destructive-foreground shadow-lg hover:bg-destructive/80"
         >
           <PhoneOff className="size-5" aria-hidden="true" />
         </button>

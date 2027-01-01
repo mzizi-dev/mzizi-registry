@@ -42,14 +42,10 @@
 //! different claims, and a status page that cannot tell them apart cannot be used
 //! to decide anything. [`Overall::Unknown`] carries it separately.
 //!
-//! # Colours are not here, deliberately
+//! # Colours are roles, not values
 //!
-//! `STATUS_CONFIG` in the `.tsx` pairs each status with `var(--health-operational,
-//! #22C55E)` and friends. The variable reference is right and the hex fallback is
-//! a design value defined outside N1, which §7.4 forbids — but the fix is a token,
-//! not a Rust constant. Duplicating the hex here would put the same wrong value in
-//! a second place. Each target reads `--health-<status>`; this core answers which
-//! status applies.
+//! Each status names one of the shared status roles ([`ServiceStatus::color_var`]), the same role the `.tsx` reads.
+//! The value belongs to N1, so a theme, a brand or a device setting reaches this panel too.
 
 /// How one service is doing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -97,10 +93,10 @@ impl ServiceStatus {
     #[must_use]
     pub const fn color_var(self) -> &'static str {
         match self {
-            Self::Operational => "--health-operational",
-            Self::Degraded => "--health-degraded",
-            Self::Outage => "--health-outage",
-            Self::Maintenance => "--health-maintenance",
+            Self::Operational => "--status-success",
+            Self::Degraded => "--status-warning",
+            Self::Outage => "--destructive",
+            Self::Maintenance => "--status-info",
             Self::Unknown => "--color-muted-foreground",
         }
     }

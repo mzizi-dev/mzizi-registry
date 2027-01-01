@@ -31,7 +31,7 @@ function Bone({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-[var(--radius-inner,7px)] bg-foreground/[0.06]",
+        "animate-pulse rounded-sm bg-foreground/[0.06]",
         className
       )}
       {...props}
@@ -150,7 +150,7 @@ function StatsSkeleton({
             key={i}
             className="flex animate-pulse flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft"
           >
-            <Bone className="size-8 rounded-[var(--radius-inner,7px)]" />
+            <Bone className="size-8 rounded-sm" />
             <Bone className="h-7 w-16" />
             <Bone className="h-3 w-20" />
           </div>
@@ -167,7 +167,7 @@ function StatsSkeleton({
     >
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="flex min-w-[120px] items-center gap-2">
-          <Bone className="size-8 shrink-0 rounded-[var(--radius-inner,7px)]" />
+          <Bone className="size-8 shrink-0 rounded-sm" />
           <div className="flex flex-col gap-2">
             <Bone className="h-2.5 w-16" />
             <Bone className="h-3.5 w-10" />
@@ -218,7 +218,7 @@ function DetailSkeleton({ className }: { className?: string }) {
         <div className="flex flex-col gap-3 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft">
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex items-center gap-3">
-              <Bone className="size-9 rounded-[var(--radius-inner,7px)]" />
+              <Bone className="size-9 rounded-sm" />
               <div className="flex flex-1 flex-col gap-2">
                 <Bone className="h-4 w-1/2" />
                 <Bone className="h-3 w-1/3" />
@@ -257,7 +257,7 @@ function CalendarSkeleton({ className }: { className?: string }) {
       <div className="rounded-[var(--radius-card,14px)] bg-card p-2 shadow-soft">
         <div className="grid grid-cols-7 gap-[2px]">
           {Array.from({ length: 35 }).map((_, i) => (
-            <Bone key={i} className="h-control-sm rounded-[var(--radius-inner,7px)]" />
+            <Bone key={i} className="h-control-sm rounded-sm" />
           ))}
         </div>
       </div>

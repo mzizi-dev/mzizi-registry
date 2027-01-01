@@ -22,7 +22,7 @@ function Sidebar04() {
       className="flex h-screen w-60 flex-col border-r border-border bg-card"
     >
       <div className="flex h-14 items-center gap-2 px-4">
-        <Zap className="size-5 text-cobalt-text" />
+        <Zap className="size-5 text-primary" />
         <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
       </div>
       <Separator />

@@ -25,11 +25,11 @@ function MaintenancePage({
     >
       {/* Mineral accent bar */}
       <div className="flex gap-2">
-        <div className="h-1 w-8 rounded-full bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]" />
-        <div className="h-1 w-8 rounded-full bg-[var(--color-accent,var(--color-tanzanite,#B388FF))]" />
-        <div className="h-1 w-8 rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]" />
-        <div className="h-1 w-8 rounded-full bg-[var(--status-warning,var(--color-gold,#FFD740))]" />
-        <div className="h-1 w-8 rounded-full bg-[var(--status-error,var(--color-terracotta))]" />
+        <div className="h-1 w-8 rounded-full bg-cobalt" />
+        <div className="h-1 w-8 rounded-full bg-tanzanite" />
+        <div className="h-1 w-8 rounded-full bg-status-success" />
+        <div className="h-1 w-8 rounded-full bg-status-warning" />
+        <div className="h-1 w-8 rounded-full bg-destructive" />
       </div>
 
       {/* Nyuchi mark */}

@@ -44,7 +44,7 @@ function ChapterList({
           className={cn(
             "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-left text-sm transition-colors",
             ch.id === currentChapterId
-              ? "bg-primary/10 font-medium text-primary"
+              ? "bg-primary/10 font-medium text-foreground"
               : "hover:bg-foreground/6",
             ch.locked && "cursor-not-allowed opacity-50",
             ch.read && ch.id !== currentChapterId && "text-muted-foreground"
@@ -57,13 +57,13 @@ function ChapterList({
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {ch.wordCount && <span>{(ch.wordCount / 1000).toFixed(1)}k</span>}
             {ch.locked && (
-              <span className="text-[var(--color-gold-text,#FFD740)]">
+              <span className="text-status-warning-text">
                 <Lock className="size-4" aria-hidden="true" />
                 <span className="sr-only">Locked</span>
               </span>
             )}
             {ch.read && !ch.locked && (
-              <span className="text-[var(--color-malachite-text,#64FFDA)]">
+              <span className="text-status-success-text">
                 <Check className="size-4" aria-hidden="true" />
                 <span className="sr-only">Read</span>
               </span>

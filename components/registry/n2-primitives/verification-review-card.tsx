@@ -18,9 +18,9 @@ const tierNames = ["Unverified", "Community", "OTP", "Government", "Licensed"]
 const tierColors = [
   "",
   "var(--color-terracotta)",
-  "var(--color-cobalt,#00B0FF)",
-  "var(--color-gold,#FFD740)",
-  "var(--color-tanzanite,#B388FF)",
+  "var(--color-cobalt)",
+  "var(--color-gold)",
+  "var(--color-tanzanite)",
 ]
 
 function VerificationReviewCard({
@@ -81,7 +81,7 @@ function VerificationReviewCard({
         {onApprove && (
           <button
             onClick={onApprove}
-            className="h-9 flex-1 rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xs font-medium text-[var(--color-malachite-text,#64FFDA)]"
+            className="h-9 flex-1 rounded-full bg-primary text-xs font-medium text-primary-foreground"
           >
             Approve
           </button>
@@ -89,7 +89,7 @@ function VerificationReviewCard({
         {onReject && (
           <button
             onClick={onReject}
-            className="h-9 flex-1 rounded-full bg-destructive/10 text-xs font-medium text-destructive"
+            className="h-9 flex-1 rounded-full bg-destructive-container text-xs font-medium text-destructive-text"
           >
             Reject
           </button>
@@ -97,7 +97,7 @@ function VerificationReviewCard({
         {onRequestMore && (
           <button
             onClick={onRequestMore}
-            className="h-9 rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-3 text-xs font-medium text-[var(--color-cobalt-text,#00B0FF)]"
+            className="h-9 rounded-full bg-secondary px-3 text-xs font-medium text-foreground ring-1 ring-border-control ring-inset"
           >
             More Info
           </button>

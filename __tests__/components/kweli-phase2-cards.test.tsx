@@ -33,7 +33,7 @@ describe("EventCard", () => {
     for (const m of ["cobalt", "tanzanite", "malachite", "gold", "terracotta", "sodalite", "copper"] as const) {
       const card = html(<EventCard title="T" time="18:00" mineral={m} />).querySelector('[data-slot="event-card"]')
       expect(card?.getAttribute("data-mineral")).toBe(m)
-      expect(card?.querySelector('[data-slot="event-card-mineral"]')?.className).toContain(`bg-[var(--color-${m})]`)
+      expect(card?.querySelector('[data-slot="event-card-mineral"]')?.className).toContain(`bg-${m}`)
       expect(card?.className, "no coloured edge").not.toContain("border-l")
     }
   })

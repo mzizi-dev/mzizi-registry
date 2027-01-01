@@ -67,7 +67,7 @@ function Dashboard01() {
       {/* Sidebar */}
       <aside className="hidden w-60 flex-col border-r border-border bg-card p-4 md:flex">
         <div className="mb-6 flex items-center gap-2 px-2">
-          <Zap className="size-5 text-cobalt-text" />
+          <Zap className="size-5 text-primary" />
           <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
         </div>
         <nav data-slot="dashboard-01" role="main" className="flex flex-1 flex-col gap-2">
@@ -146,7 +146,7 @@ function Dashboard01() {
                       key={i}
                       data-slot="dashboard-01"
                       role="main"
-                      className="flex-1 rounded-t-[var(--radius-sm,7px)] bg-cobalt/20 transition-all hover:bg-cobalt/40"
+                      className="flex-1 rounded-t-[var(--radius-sm,7px)] bg-primary/20 transition-all hover:bg-primary/40"
                       style={{ height: `${h}%` }}
                     />
                   ))}

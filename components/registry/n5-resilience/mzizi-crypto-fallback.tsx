@@ -19,22 +19,22 @@ const STATE_CONFIG: Record<
   { color: string; label: string; icon: LucideIcon }
 > = {
   "pqc-active": {
-    color: "var(--crypto-quantum-safe, #22C55E)",
+    color: "var(--status-success)",
     label: "Quantum-Safe",
     icon: Shield,
   },
   "pqc-loading": {
-    color: "var(--status-info, #3B82F6)",
+    color: "var(--status-info)",
     label: "Loading PQC...",
     icon: Loader2,
   },
   "classical-fallback": {
-    color: "var(--crypto-classical, var(--crypto-classical, #3B82F6))",
+    color: "var(--status-info)",
     label: "Standard Security",
     icon: Shield,
   },
   "no-crypto": {
-    color: "var(--crypto-none, #EF4444)",
+    color: "var(--destructive)",
     label: "Unverified",
     icon: TriangleAlert,
   },

@@ -17,9 +17,9 @@ interface ReminderCardProps extends React.ComponentProps<"div"> {
 }
 
 const priorityColors = {
-  low: "bg-[var(--color-cobalt,#00B0FF)]",
-  medium: "bg-[var(--color-gold,#FFD740)]",
-  high: "bg-[var(--color-terracotta)]",
+  low: "bg-status-info",
+  medium: "bg-status-warning",
+  high: "bg-status-danger",
 }
 
 const priorityLabels = { low: "Low priority", medium: "Medium priority", high: "High priority" }
@@ -67,7 +67,7 @@ function ReminderCard({
           <div
             className={cn(
               "text-xs",
-              isOverdue ? "font-medium text-destructive" : "text-muted-foreground"
+              isOverdue ? "font-medium text-destructive-text" : "text-muted-foreground"
             )}
           >
             {isOverdue ? "Overdue · " : ""}
@@ -76,7 +76,7 @@ function ReminderCard({
           </div>
           {description && <div className="mt-1 text-xs text-muted-foreground">{description}</div>}
           {recurring && (
-            <div className="mt-1 flex items-center gap-2 text-sm text-[var(--color-cobalt-text,#00B0FF)]">
+            <div className="mt-1 flex items-center gap-2 text-sm text-status-info-text">
               <Repeat className="size-4 shrink-0" aria-hidden="true" />
               {recurrenceLabel || "Recurring"}
             </div>
@@ -97,7 +97,7 @@ function ReminderCard({
           {onComplete && (
             <button
               onClick={onComplete}
-              className="h-8 flex-1 rounded-full bg-primary/10 text-xs font-medium text-primary"
+              className="h-8 flex-1 rounded-full bg-primary text-xs font-medium text-primary-foreground"
             >
               Done
             </button>
@@ -105,7 +105,7 @@ function ReminderCard({
           {onSnooze && (
             <button
               onClick={onSnooze}
-              className="h-8 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
+              className="h-8 flex-1 rounded-full bg-secondary text-xs font-medium text-foreground ring-1 ring-border-control ring-inset"
             >
               Snooze
             </button>

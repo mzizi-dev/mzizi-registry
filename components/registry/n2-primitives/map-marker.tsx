@@ -24,10 +24,10 @@ interface MapMarkerProps extends React.ComponentProps<"div"> {
 }
 
 const mineralValues: Record<MineralColor, string> = {
-  cobalt: "var(--color-cobalt, #00B0FF)",
-  tanzanite: "var(--color-tanzanite, #B388FF)",
-  malachite: "var(--color-malachite, #64FFDA)",
-  gold: "var(--color-gold, #FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -69,7 +69,7 @@ function MapMarker({
           "flex items-center justify-center rounded-full font-bold shadow-md",
           sizes[size]
         )}
-        style={{ backgroundColor: bg, color: "var(--foreground, #0A0A0A)" }}
+        style={{ backgroundColor: bg, color: "var(--foreground)" }}
       >
         {cluster ? (
           cluster > 99 ? (

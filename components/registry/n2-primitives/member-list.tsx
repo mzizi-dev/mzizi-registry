@@ -21,8 +21,8 @@ interface MemberListProps extends React.ComponentProps<"div"> {
 }
 
 const roleStyles: Record<MemberRole, string> = {
-  admin: "bg-[var(--color-tanzanite,#B388FF)]/15 text-[var(--color-tanzanite-text,#B388FF)]",
-  moderator: "bg-[var(--color-cobalt,#00B0FF)]/15 text-[var(--color-cobalt-text,#00B0FF)]",
+  admin: "bg-tanzanite-container text-tanzanite-on-container",
+  moderator: "bg-cobalt-container text-cobalt-on-container",
   member: "bg-transparent text-transparent",
 }
 
@@ -89,7 +89,7 @@ function MemberList({
                         )}
                       </div>
                       {member.online && (
-                        <div className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-background bg-[var(--color-malachite,#64FFDA)]" />
+                        <div className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-background bg-status-success" />
                       )}
                     </div>
                     <span className="flex-1 truncate text-sm">{member.name}</span>

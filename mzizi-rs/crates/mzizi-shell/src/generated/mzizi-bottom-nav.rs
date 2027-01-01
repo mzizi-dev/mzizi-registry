@@ -53,8 +53,8 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
 
 const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center \
      self-center rounded-full \
-     bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
-     shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
+     bg-primary \
+     shadow-lg \
      transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -138,7 +138,7 @@ const NAME: &str = "mt-[3px] w-max max-w-full truncate";
 /// The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in
 /// every brand.
 const CURRENT_NAME: &str = "mt-[3px] w-max max-w-full truncate \
-     text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]";
+     text-[color-mix(in_oklab,var(--primary)_70%,var(--foreground))]";
 
 /// Where the menu sits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -168,7 +168,7 @@ pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
         ""
     };
     let colour = if active {
-        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+        "text-primary"
     } else {
         "text-muted-foreground"
     };
@@ -266,7 +266,7 @@ fn place(item: &BottomNavItem, active: bool, props: &MziziBottomNavProps, aside:
             if active && !floating {
                 span {
                     "aria-hidden": "true",
-                    class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+                    class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-primary"
                 }
             }
             if let Some(path) = icon_for(item, active) {

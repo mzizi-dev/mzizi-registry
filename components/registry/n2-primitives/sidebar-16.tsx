@@ -94,7 +94,7 @@ function Sidebar16() {
               >
                 <span className={`size-4 shrink-0 rounded ${ws.color}`} />
                 <span className="flex-1 text-foreground">{ws.label}</span>
-                {activeWs === ws.id && <Check className="size-4 text-malachite-text" />}
+                {activeWs === ws.id && <Check className="size-4 text-primary" />}
               </button>
             ))}
           </div>

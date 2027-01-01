@@ -84,8 +84,8 @@ function ProfilePage({ loading = false }: { loading?: boolean } = {}) {
       <div className="mx-auto max-w-3xl">
         {/* Cover image area */}
         <div className="relative h-48 rounded-b-2xl bg-muted sm:h-56">
-          {/* Mineral accent stripe on left edge */}
-          <div className="absolute top-0 left-0 flex h-full w-1 flex-col overflow-hidden rounded-bl-2xl">
+          {/* The mineral strip runs along the top, never down a side. */}
+          <div className="absolute inset-x-0 top-0 flex h-1">
             <div className="flex-1 bg-cobalt" />
             <div className="flex-1 bg-tanzanite" />
             <div className="flex-1 bg-malachite" />

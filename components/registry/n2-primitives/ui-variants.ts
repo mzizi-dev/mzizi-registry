@@ -30,7 +30,7 @@ export const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:opacity-90",
         "destructive-outline":
-          "border border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground",
+          "border border-destructive text-destructive-text hover:bg-destructive hover:text-destructive-foreground",
       },
       size: {
         sm: "h-control-sm px-4 text-body-sm",
@@ -71,11 +71,11 @@ export const alertVariants = cva(
     variants: {
       variant: {
         default: "bg-card text-card-foreground border-border",
-        info: "bg-cobalt-container text-cobalt-on-container border-transparent",
+        info: "bg-status-info-container text-status-info-on-container border-transparent",
         success:
-          "bg-malachite-container text-malachite-on-container border-transparent",
-        warning: "bg-gold-container text-gold-on-container border-transparent",
-        destructive: "bg-card text-destructive border-destructive/40",
+          "bg-status-success-container text-status-success-on-container border-transparent",
+        warning: "bg-status-warning-container text-status-warning-on-container border-transparent",
+        destructive: "bg-card text-destructive-text border-destructive/40",
       },
     },
     defaultVariants: {
@@ -105,7 +105,7 @@ export const appButtonVariants = cva(
         // The shell's accent (AppShell `accent`, a mineral's brand fill)
         // when set, else the theme's primary.
         primary:
-          "bg-[var(--app-accent,var(--primary))] text-[var(--app-accent-foreground,var(--primary-foreground))] hover:opacity-90",
+          "bg-app-accent text-app-accent-foreground hover:opacity-90",
         secondary: "bg-foreground text-background hover:opacity-90",
         /* Its own fill and a 3:1 edge, so it reads as a button on a card and on the page (#943). */
         outline:
@@ -116,7 +116,7 @@ export const appButtonVariants = cva(
           "bg-destructive text-destructive-foreground hover:opacity-90",
         /** A secondary destructive action in a list or panel (revoke, remove). */
         "destructive-outline":
-          "border-destructive bg-secondary text-destructive hover:bg-destructive hover:text-destructive-foreground",
+          "border-destructive bg-secondary text-destructive-text hover:bg-destructive hover:text-destructive-foreground",
       },
       size: {
         sm: "h-control-sm px-4 text-body-sm",
@@ -162,7 +162,7 @@ const badgeVariantClasses: Record<BadgeVariant, string> = {
   default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
   secondary: "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
   destructive:
-    "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
+    "bg-destructive-container [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive-text",
   outline:
     "border-border text-foreground [a]:hover:bg-foreground/6 [a]:hover:text-muted-foreground bg-input/30",
   ghost: "hover:bg-foreground/6 hover:text-muted-foreground ",
@@ -216,11 +216,11 @@ const statusToneBase =
 
 const statusToneVariantClasses: Record<StatusTone, string> = {
   neutral: "bg-muted text-muted-foreground",
-  success: "bg-malachite-container text-malachite-on-container",
-  warning: "bg-gold-container text-gold-on-container",
-  info: "bg-cobalt-container text-cobalt-on-container",
-  accent: "bg-terracotta-container text-terracotta-on-container",
-  premium: "bg-tanzanite-container text-tanzanite-on-container",
+  success: "bg-status-success-container text-status-success-on-container",
+  warning: "bg-status-warning-container text-status-warning-on-container",
+  info: "bg-status-info-container text-status-info-on-container",
+  accent: "bg-status-danger-container text-status-danger-on-container",
+  premium: "bg-status-premium-container text-status-premium-on-container",
 };
 
 /** The full class string for a status pill of one tone. */
@@ -243,7 +243,7 @@ export const appChoiceRowClasses =
 
 /** A native checkbox or radio: 16px (20px on touch), the shell's accent when checked, the `--ring` focus ring. */
 export const appCheckClasses =
-  "size-4 shrink-0 cursor-pointer accent-[var(--app-accent,var(--primary))] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed pointer-coarse:size-5";
+  "size-4 shrink-0 cursor-pointer accent-app-accent outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed pointer-coarse:size-5";
 
 /**
  * A switch: a native checkbox with role="switch", drawn as a pill track with a
@@ -251,7 +251,7 @@ export const appCheckClasses =
  * state, so colour is never the only cue.
  */
 export const appSwitchClasses =
-  "relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full border border-border bg-muted transition-colors outline-none before:absolute before:top-0.5 before:start-0.5 before:size-4 before:rounded-full before:bg-muted-foreground before:transition-transform checked:border-transparent checked:bg-[var(--app-accent,var(--primary))] checked:before:translate-x-4 checked:before:bg-[var(--app-accent-foreground,var(--primary-foreground))] rtl:checked:before:-translate-x-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed";
+  "relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full border border-border bg-muted transition-colors outline-none before:absolute before:top-0.5 before:start-0.5 before:size-4 before:rounded-full before:bg-muted-foreground before:transition-transform checked:border-transparent checked:bg-app-accent checked:before:translate-x-4 checked:before:bg-app-accent-foreground rtl:checked:before:-translate-x-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed";
 
 /* The button's Tailwind recipe as it stood before #708. The button itself now sets no class
    (styles/pattern/mzizi-theme.css carries the look); this recipe is kept for the components that
@@ -271,7 +271,7 @@ export const buttonRecipe = cva(
         ghost:
           "hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground",
         destructive:
-          "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
+          "bg-destructive-container hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive-text focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

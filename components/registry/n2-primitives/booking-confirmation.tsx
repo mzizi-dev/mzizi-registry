@@ -43,8 +43,8 @@ function BookingConfirmation({
         className={cn(
           "mx-auto flex size-12 items-center justify-center rounded-full text-xl",
           status === "confirmed"
-            ? "bg-[var(--color-malachite,#64FFDA)]/15"
-            : "bg-[var(--color-gold,#FFD740)]/15"
+            ? "bg-status-success/15"
+            : "bg-status-warning/15"
         )}
       >
         {status === "confirmed" ? (

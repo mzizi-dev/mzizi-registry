@@ -30,7 +30,7 @@ function HealthRecordSummary({
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Health Summary</span>
         {podEncrypted && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 text-sm font-medium text-[var(--color-malachite-text,#64FFDA)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-status-success-container px-2 py-0.5 text-sm font-medium text-status-success-on-container">
             <Lock className="size-4" aria-hidden="true" />
             Pod Encrypted
           </span>
@@ -52,7 +52,7 @@ function HealthRecordSummary({
         {allergies && allergies.length > 0 && (
           <div>
             <span className="text-muted-foreground">Allergies: </span>
-            <span className="text-destructive">{allergies.join(", ")}</span>
+            <span className="text-destructive-text">{allergies.join(", ")}</span>
           </div>
         )}
         {conditions && conditions.length > 0 && (

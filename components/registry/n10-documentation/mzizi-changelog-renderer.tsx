@@ -54,10 +54,10 @@ const NODE_AXIS: Record<number, "vertical" | "horizontal" | "depth" | "outlier">
 }
 
 const AXIS_COLOURS: Record<string, string> = {
-  horizontal: "bg-[var(--color-cobalt)]/10 text-cobalt-text",
-  vertical: "bg-[var(--color-tanzanite)]/10 text-tanzanite-text",
-  depth: "bg-[var(--color-malachite)]/10 text-malachite-text",
-  outlier: "bg-[var(--color-gold)]/10 text-gold-text",
+  horizontal: "bg-cobalt-container text-cobalt-on-container",
+  vertical: "bg-tanzanite-container text-tanzanite-on-container",
+  depth: "bg-malachite-container text-malachite-on-container",
+  outlier: "bg-gold-container text-gold-on-container",
 }
 
 export function ChangelogRenderer({ entries, className }: ChangelogRendererProps) {
@@ -107,7 +107,7 @@ export function ChangelogRenderer({ entries, className }: ChangelogRendererProps
               {entry.componentsAdded.map((c) => (
                 <span
                   key={c}
-                  className="rounded bg-[var(--status-success,#64FFDA)]/10 px-1.5 py-0.5 text-xs text-[var(--status-success,#22C55E)]"
+                  className="rounded bg-status-success-container px-1.5 py-0.5 text-xs text-status-success-on-container"
                 >
                   +{c}
                 </span>
@@ -120,7 +120,7 @@ export function ChangelogRenderer({ entries, className }: ChangelogRendererProps
               {entry.componentsModified.map((c) => (
                 <span
                   key={c}
-                  className="rounded bg-[var(--color-cobalt)]/10 px-1.5 py-0.5 text-xs text-cobalt-text"
+                  className="rounded bg-cobalt-container px-1.5 py-0.5 text-xs text-cobalt-on-container"
                 >
                   ~{c}
                 </span>
@@ -133,7 +133,7 @@ export function ChangelogRenderer({ entries, className }: ChangelogRendererProps
               {entry.componentsDeprecated.map((c) => (
                 <span
                   key={c}
-                  className="rounded bg-[var(--status-warning,#F59E0B)]/10 px-1.5 py-0.5 text-xs text-[var(--status-warning,#F59E0B)] line-through"
+                  className="rounded bg-status-warning-container px-1.5 py-0.5 text-xs text-status-warning-on-container line-through"
                 >
                   {c}
                 </span>

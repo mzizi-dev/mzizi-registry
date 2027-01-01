@@ -21,8 +21,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  farming: { label: "Farming", color: "var(--color-malachite, #64FFDA)" },
-  mining: { label: "Mining", color: "var(--color-terracotta)" },
+  farming: { label: "Farming", color: "var(--chart-3)" },
+  mining: { label: "Mining", color: "var(--chart-5)" },
 } satisfies ChartConfig
 
 export function ChartAreaLegend({ loading = false }: { loading?: boolean } = {}) {

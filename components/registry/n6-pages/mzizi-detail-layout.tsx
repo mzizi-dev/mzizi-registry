@@ -167,8 +167,8 @@ export function DetailLayout({
                   <HeroButton onClick={onLike} label={liked ? "Unlike" : "Like"}>
                     <Heart
                       className="size-5"
-                      color={liked ? "var(--status-error, #FF5252)" : "#fff"}
-                      fill={liked ? "var(--status-error, #FF5252)" : "none"}
+                      color={liked ? "var(--destructive)" : "#fff"}
+                      fill={liked ? "var(--destructive)" : "none"}
                     />
                   </HeroButton>
                 )}

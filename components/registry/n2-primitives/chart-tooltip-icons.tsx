@@ -20,8 +20,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  farming: { label: "Farming", color: "var(--color-malachite, #64FFDA)", icon: Sprout },
-  mining: { label: "Mining", color: "var(--color-terracotta)", icon: Pickaxe },
+  farming: { label: "Farming", color: "var(--chart-3)", icon: Sprout },
+  mining: { label: "Mining", color: "var(--chart-5)", icon: Pickaxe },
 } satisfies ChartConfig
 
 export function ChartTooltipIcons({ loading = false }: { loading?: boolean } = {}) {
