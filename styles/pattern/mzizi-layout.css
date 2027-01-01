@@ -15,14 +15,14 @@
  *   --exp-acacia-ui --exp-dusk-ui --exp-ember-ui --exp-fern-ui --exp-lagoon-ui
  *   --exp-protea-ui --exp-storm-ui --font-family-sans --font-family-serif
  *   --foreground --fs-body --fs-body-lg --fs-h1 --fs-h5 --fs-small --fw-h1
- *   --heritage-baobab --heritage-hematite --heritage-indigo
- *   --heritage-kalahari --heritage-river --heritage-savanna --heritage-sunset
- *   --hero-text --lh-h1 --lh-h5 --mineral-cobalt --mineral-cobalt-aa
- *   --mineral-copper --mineral-copper-aa --mineral-gold --mineral-gold-aa
- *   --mineral-malachite --mineral-malachite-aa --mineral-sodalite
- *   --mineral-sodalite-aa --mineral-tanzanite --mineral-tanzanite-aa
- *   --mineral-terracotta --mineral-terracotta-aa --muted --muted-foreground
- *   --primary --r-card --r-xs --size-control
+ *   --heritage-baobab --heritage-hematite --heritage-indigo --heritage-kalahari
+ *   --heritage-river --heritage-savanna --heritage-sunset --hero-text --lh-h1
+ *   --lh-h5 --mineral-cobalt --mineral-cobalt-aa --mineral-copper
+ *   --mineral-copper-aa --mineral-gold --mineral-gold-aa --mineral-malachite
+ *   --mineral-malachite-aa --mineral-sodalite --mineral-sodalite-aa
+ *   --mineral-tanzanite --mineral-tanzanite-aa --mineral-terracotta
+ *   --mineral-terracotta-aa --muted --muted-foreground --popover --primary
+ *   --r-card --r-xs --size-control
  * ════════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
@@ -50,6 +50,13 @@
     @media (forced-colors: active) { outline: 1px solid; }
     @media (min-width: 40rem) { gap: 1.3125rem; padding-block: 1.3125rem; }
     &[data-size="sm"] { gap: 0.875rem; padding-block: 0.875rem; }
+    /* In a dialog, a sheet or a menu a card steps up from the box, and what is in it steps up from the card. */
+    :where(dialog, [popover]) & {
+      --card: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+      --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+      --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    }
     /* A line goes all the way round, and only where it is asked for by name. */
     &[data-edge="line"] { box-shadow: 0 0 0 1px var(--border); }
     &[data-edge="line-lift"] { box-shadow: 0 0 0 1px var(--border), var(--elevation-soft); }

@@ -11,10 +11,10 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --border-control --destructive-text --elevation-lg
- *   --elevation-soft --font-family-sans --font-family-serif --foreground
- *   --fs-body --fs-h3 --fs-h5 --fs-small --lh-h3 --lh-h5 --muted-foreground
- *   --popover --popover-foreground --r-base --r-dialog --r-full --r-md --ring
- *   --scrim --size-control
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground --fs-body
+ *   --fs-h3 --fs-h5 --fs-small --lh-h3 --lh-h5 --muted-foreground --popover
+ *   --popover-foreground --r-base --r-dialog --r-full --r-md --ring --scrim
+ *   --size-control
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="dialog"],
@@ -212,6 +212,14 @@ dialog[data-slot="action-sheet-content"] {
   box-shadow: var(--elevation-soft), var(--elevation-lg);
   @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   &:popover-open { display: flex; }
+}
+/* A quiet fill and a button step up from the box they lie in, so neither is lost in dark. A card does so in its own sheet. */
+@layer components {
+  :where(dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="drawer-content"], [data-slot="action-sheet-content"]), [popover]:is([data-slot="popover-content"], [data-slot="dropdown-menu-content"])) {
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--popover));
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--popover));
+  }
 }
 /* In the middle of the screen, until the browser can tie it to its button. */
 [data-slot="popover-content"][popover] {

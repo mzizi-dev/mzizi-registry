@@ -10,19 +10,18 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --border-control --card --card-foreground
- *   --elevation-soft --font-family-sans --font-family-serif --foreground
- *   --fs-body --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-h2
- *   --fs-h3 --fs-h4 --fs-h5 --fs-small --fw-h1 --fw-h2 --hero-text --input
- *   --lh-h1 --lh-h2 --lh-h3 --lh-h5 --muted --muted-foreground --primary
- *   --primary-foreground --r-card --r-full --r-md --ring --secondary
- *   --space-card --space-card-dense --space-card-gap --space-chip-x
- *   --space-control-between --space-control-gap --space-control-x
- *   --space-control-x-dense --space-field-x --space-page-x --space-page-x-lg
- *   --space-page-x-wide --space-page-x-xl --space-section
- *   --status-danger-container --status-danger-on-container
- *   --status-info-container --status-info-on-container
- *   --status-success-container --status-success-on-container
- *   --status-warning-container --status-warning-on-container --target-floor
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground --fs-body
+ *   --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-h2 --fs-h3 --fs-h4
+ *   --fs-h5 --fs-small --fw-h1 --fw-h2 --hero-text --input --lh-h1 --lh-h2 --lh-h3
+ *   --lh-h5 --muted --muted-foreground --popover --primary --primary-foreground
+ *   --r-card --r-full --r-md --ring --secondary --space-card --space-card-dense
+ *   --space-card-gap --space-chip-x --space-control-between --space-control-gap
+ *   --space-control-x --space-control-x-dense --space-field-x --space-page-x
+ *   --space-page-x-lg --space-page-x-wide --space-page-x-xl --space-section
+ *   --status-danger-container --status-danger-on-container --status-info-container
+ *   --status-info-on-container --status-success-container
+ *   --status-success-on-container --status-warning-container
+ *   --status-warning-on-container --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The top of the page ──────────────────────────────────────────────────── */
@@ -271,6 +270,13 @@
     /* Its link covers it, so the ring goes round the card. */
     &:has([data-card-link]:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
     & > article { display: flex; flex: 1; flex-direction: column; }
+    /* In a dialog, a sheet or a menu a card steps up from the box, and what is in it steps up from the card. */
+    :where(dialog, [popover]) & {
+      --card: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+      --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+      --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    }
   }
   [data-slot="discover-card"] [data-place="top"] {
     position: relative;
