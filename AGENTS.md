@@ -86,7 +86,10 @@ caught up to switch it"). A new part is built once, in Rust, and every other hos
 - **In React** it is `<MziziPart name="…" props={…}>` from `mzizi-part-react.tsx`, in a server component. A component marked
   "use client" can't draw one yet, so a React build that such components use stays.
 - **The note to switch it** is the last line of the file's opening comment: `//! Mzizi next, once the language has: …`, with
-  what the language still lacks for this part (mzizi-dev/mzizi#153).
+  what the language still lacks for this part (mzizi-dev/mzizi#153). It takes the names
+  that `lib/mzizi-next.json` has, with a semicolon
+  between them, and a test reads every one. `pnpm mzizi:next` lists the parts still to
+  switch and what each waits for; when the language gains something, its release goes in that file and no note changes.
 - `pnpm core:build` builds what a server draws with and what a page loads. It fails where a family is heavier than
   `scripts/build-core.mjs` allows.
 - The Astro builds that are here already stay until the owner says which go.
