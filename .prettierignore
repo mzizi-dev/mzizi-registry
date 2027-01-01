@@ -23,8 +23,8 @@ CODEOWNERS.example
 # these files.
 profile/governance/
 
-# Data written by scripts/generate-classes.mjs and generate-updates.mjs, one entry to a line, and gated
-# by their --check. Prettier would make each of them thousands of lines longer.
+# Data written by scripts/generate-classes.mjs and generate-updates.mjs and gated
+# byte for byte by their --check. Formatting them here would make them differ from what it writes.
 components/registry/n1-tokens/mzizi-classes.json
 components/registry/n1-tokens/mzizi-updates.json
 
