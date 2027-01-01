@@ -507,8 +507,8 @@
   background-color: color-mix(in oklab, var(--primary) 12%, transparent);
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
-/* The button goes under the words only when they have less than 7rem beside it. */
-[data-slot="notice-text"] { flex: 1 1 7rem; min-width: 0; overflow-wrap: anywhere; }
+/* The button goes under the words only when they have less than 10rem beside it. */
+[data-slot="notice-text"] { flex: 1 1 min(10rem, 100% - 3.5rem); min-width: 0; overflow-wrap: anywhere; }
 [data-slot="notice-title"],
 [data-slot="notice-summary"] { margin: 0; }
 [data-slot="notice-title"] { font-weight: 600; }

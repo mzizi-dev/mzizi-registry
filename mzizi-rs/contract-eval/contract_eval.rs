@@ -1164,6 +1164,11 @@ impl Case {
             .attr("data-slot")
             .map(str::to_owned);
         for (state, root) in &self.states {
+            // A contract that gives a state a slot of its own says which, and that clause is held below.
+            let own = format!("when {state} slot is ");
+            if self.contract.lines().any(|l| l.trim().starts_with(&own)) {
+                continue;
+            }
             assert_eq!(
                 root.attr("data-slot").map(str::to_owned),
                 slot,

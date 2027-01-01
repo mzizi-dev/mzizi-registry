@@ -125,6 +125,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n2-primitives/app-stat-tiles.astro",
   "n2-primitives/app-stat-tiles.tsx",
   "n2-primitives/app-state-message.astro",
+  "n2-primitives/app-state-message.rs",
   "n2-primitives/app-state-message.tsx",
   "n2-primitives/app-toast.astro",
   "n2-primitives/app-toast.tsx",

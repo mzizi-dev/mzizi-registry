@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 /// The registry builds [`render`] draws, each with its contract.
 pub const RENDERED: &[(&str, &str)] = &[
     ("app-notice", "app/notice"),
+    ("app-state-message", "app/state-message"),
     ("calendar", "ui/calendar"),
     ("checkbox", "ui/checkbox"),
     ("empty", "ui/empty"),

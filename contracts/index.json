@@ -239,11 +239,11 @@
     {
       "name": "app/state-message",
       "title": "StateMessage",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/state-message.contract.json",
       "astro": "app-state-message",
       "tsx": "app-state-message",
-      "rs": null
+      "rs": "app-state-message"
     },
     {
       "name": "app/toast",

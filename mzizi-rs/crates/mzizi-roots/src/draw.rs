@@ -14,8 +14,8 @@ use mzizi_core::json::{self, Json};
 use crate::components::{
     alert_banner, app_notice, badge, calendar, card, checkbox, create_listing, empty, empty_state,
     filter_bar, mzizi_calendar, notification_item, progress, radio_group, rating,
-    registration_card, select, sonner, spinner, switch, textarea, theme_toggle, toggle,
-    toggle_group,
+    registration_card, select, sonner, spinner, state_message, switch, textarea, theme_toggle,
+    toggle, toggle_group,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string};
 
@@ -150,6 +150,9 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 pub const PARTS: &[(&str, Part)] = &[
     ("app-notice", |g| {
         Ok(app_notice::node(&app_notice::read(g)?))
+    }),
+    ("app-state-message", |g| {
+        Ok(state_message::node(&state_message::read(g)?))
     }),
     ("badge", |g| Ok(badge::node(&badge::read(g)?))),
     ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),

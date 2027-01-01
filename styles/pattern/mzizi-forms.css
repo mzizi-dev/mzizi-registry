@@ -292,6 +292,7 @@ div[data-slot="rating"]:not([class]) {
 fieldset[data-slot="calendar"],
 [data-slot="calendar-month"] { position: relative; box-sizing: border-box; max-width: 24.0625rem; }
 section[data-slot="mzizi-calendar"] {
+  container-type: inline-size;
   display: grid;
   gap: 0.875rem;
   box-sizing: border-box;
@@ -305,7 +306,11 @@ section[data-slot="mzizi-calendar"] {
   font-size: var(--fs-body);
   line-height: 1.5;
 }
-[data-slot="calendar-month"] { margin: 0; }
+[data-slot="calendar-month"] {
+  margin: 0;
+  /* Seven days need the room on a phone, so the month goes past the card's inset. */
+  @container (max-width: 22rem) { margin-inline: -0.875rem; } /* mzizi-spacing-exempt: each number is in the middle of its own day, which keeps it from the card's edge */
+}
 [data-slot="calendar-name"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
 [data-slot="calendar-head"] { display: flex; align-items: center; justify-content: space-between; gap: 0.4375rem; }
 [data-slot="calendar-title"] { min-width: 0; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
@@ -457,14 +462,15 @@ form[data-slot="mzizi-create-listing"] {
   gap: var(--space-control-gap);
   box-sizing: border-box;
   min-height: 3.5rem;
+  flex-wrap: wrap;
   padding: 0.5625rem 0.875rem;
   border: 1px dashed var(--border-control);
   border-radius: var(--r-lg);
   font-weight: 500;
   cursor: pointer;
   & > svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; color: var(--muted-foreground); }
-  /* The name of the file that was chosen stays in sight. */
-  & > input { flex: 1; min-width: 0; color: var(--muted-foreground); font: inherit; font-size: var(--fs-small); font-weight: 400; &::file-selector-button { display: none; } }
+  /* The name of the file that was chosen stays in sight, under the words where there is no room beside them. */
+  & > input { flex: 1 1 8rem; min-width: 0; color: var(--muted-foreground); font: inherit; font-size: var(--fs-small); font-weight: 400; &::file-selector-button { display: none; } }
   &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; & > input { outline: none; } }
 }
 [data-slot="create-photo-label"] { flex-shrink: 0; max-width: 100%; }

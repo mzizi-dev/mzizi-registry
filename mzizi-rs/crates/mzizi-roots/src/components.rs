@@ -110,6 +110,9 @@ pub mod sonner;
 #[path = "generated/spinner.rs"]
 pub mod spinner;
 
+#[path = "generated/app-state-message.rs"]
+pub mod state_message;
+
 #[path = "generated/switch.rs"]
 pub mod switch;
 

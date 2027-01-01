@@ -1515,11 +1515,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "app-state-message": [
     {
-      "name": "kind",
-      "type": "\"empty\" | \"error\" | \"unconfigured\" | \"unavailable\" | \"loading\"",
-      "required": true
-    },
-    {
       "name": "title",
       "type": "string",
       "required": false
