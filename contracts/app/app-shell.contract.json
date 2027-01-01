@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -165,7 +165,10 @@
     "With `drawer=\"slide\"` the page moves aside in 200ms, and at once for someone who asked for less motion.",
     "With `drawer=\"slide\"` the drawer takes 85% of the screen and leaves at least 3.5rem of the page, which holds the menu button: it is named by `navLabel`, the browser says whether it is expanded, and there is no second close button.",
     "With the script, a swipe to the left closes a `slide` drawer, which follows the finger. A short, slow swipe springs back.",
-    "A SearchField with `reveal` in `sidebar-actions` takes the workspace's room while it is open."
+    "A SearchField with `reveal` in `sidebar-actions` takes the workspace's room while it is open.",
+    "Each slot is held by a SectionErrorBoundary: one that fails draws its own error version in its place, the failure is reported, and the other slots, the menu and the page stay.",
+    "Where the `header` slot fails, the shell draws its own top bar, so the menu can still be opened. A failed `brand` or `overlay` draws nothing.",
+    "React holds what the page puts side by side one by one. Astro holds the page's slot whole, so wrap the page's own parts there."
   ],
   "states": {
     "default": {

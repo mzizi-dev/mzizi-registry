@@ -622,6 +622,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "scroll-area": "n2",
   "search-bar": "n2",
   "search-results": "n2",
+  "section-error": "n5",
   "section-error-boundary": "n5",
   "section-header": "n2",
   "segmented-control": "n2",

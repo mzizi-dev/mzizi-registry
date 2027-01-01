@@ -32,7 +32,7 @@ turns those literals into parameters.
 
 ## The source lives in the registry, not in this crate
 
-Each module is authored as `components/registry/n10-documentation/<name>.rs`, beside the
+Each module is authored as `components/registry/n3-brand/<name>.rs`, beside the
 `.ts`/`.tsx` that implements the same contract for a JavaScript host. `src/generated/`
 holds a committed copy, written by `pnpm rust:generate` and gated in CI by
 `pnpm rust:generate:check`; editing it directly is overwritten on the next run. The copy

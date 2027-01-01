@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CREATE PAGE — Layer 6 Page Orchestrator
@@ -94,10 +95,12 @@ export function MziziCreatePage({
       )}
 
       {/* Cover/theme picker slot */}
-      {coverSlot}
+      <SectionErrorBoundary section="Cover" size="inline">{coverSlot}</SectionErrorBoundary>
 
       {/* Form sections */}
-      <div className="mx-auto max-w-2xl space-y-4 px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">{children}</div>
+      <div className="mx-auto max-w-2xl space-y-4 px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">
+        <PageErrorBoundary resetKey={currentStep}>{children}</PageErrorBoundary>
+      </div>
 
       {/* Sticky bottom submit (mobile) */}
       {onSubmit && (

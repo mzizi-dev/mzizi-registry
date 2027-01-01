@@ -903,6 +903,7 @@
         "offline-banner",
         "rate-limiter",
         "retry",
+        "section-error",
         "section-error-boundary",
         "timeout",
         "use-memory-pressure"
@@ -966,7 +967,6 @@
     "payments": "commerce",
     "plan-picker": "commerce",
     "profile": "account",
-    "section-error": "resilience",
     "shell": "navigation",
     "subscription-status": "commerce",
     "tasks": "work",

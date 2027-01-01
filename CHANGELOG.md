@@ -40,20 +40,20 @@ Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families:
 - `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
 - Tests in Rust and TypeScript find a part's file by its name.
 
-### Changed — every part takes its colours from the shared roles (2027-01-01, #973)
+### Added — one part can fail and the page stays up (2027-01-01, #980)
 
-Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every component", "Accessibility wins everytime"). A part that kept a colour of its own did not change with the app's colour, the theme or the device's contrast setting. About 400 React, Astro and Rust files move; no part is added or removed.
+Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
 
-- **One setting recolours an app.** The main action, the chosen item, the unread mark and today's date are `--primary`. 50 parts filled them with a mineral or a colour spelled out by hand, so Approve, Take, Send and Start stayed green or blue in every product.
-- **A state has one pill:** `status-success-container` with its own text, and so on for warning, information, danger and premium. The pairs are measured at Lc 73 or more. `StatusBadge` reads `status-stable`, `-beta`, `-alpha` and `-deprecated`.
-- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike. The reader's toolbar and a detail page without a cover had colours a browser can't read, and have them now.
-- **Text that could not be read.** White text on mint in the connection bar, dark text on dark blue in the alert banner's button, black text on dark red in the offline banner, and the brand's colour on its own tint (3.7:1 in light for some brands). Each now reads 4.5:1 or more.
-- **Charts** read `--chart-1` to `--chart-5`.
-- **One backdrop.** Dialogs, sheets, drawers, alerts and the command palette sit over `--scrim`, softer than the 80% black four of them used.
-- **Three more side edges removed:** the pinned message, the section header (a dot now) and the sample profile's cover. A note card's colour is its whole edge, not a stripe on top.
-- **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
-- **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
-- **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+- **The failed part says so in its own place**, on the soft card, in plain words: "Latest events couldn't load. The rest of the page still works." It has a button to try again. A thing that isn't there (an error with `status: 404`) has a not found version, and a part in a bar a small one. The error's own words are never shown.
+- **Whoever runs the app hears about it.** Every failure is logged, and `onSectionError`, new in the `section-error` module, hands each one to the app's monitoring, the ones inside the shells included. `onSectionRetry` asks for the page's data again when a reader tries a part again: Next.js's `router.refresh()` goes there.
+- **Astro has the boundary too** (`section-error-boundary.astro`, contract `app/section-error-boundary` 1.0.0, in Astro and React). On a page built ahead of time a failure stops the build, so the last good page stays up.
+- **Held in 18 places:** `app-shell`, `discover-shell`, `mzizi-root-layout`, `mzizi-dashboard-layout`, `mzizi-header`, `mzizi-sidebar`, `mzizi-auth-layout`, `mzizi-detail-layout`, `mzizi-detail-page`, `mzizi-feed-page` (row by row), `mzizi-page`, `mzizi-create-page`, `mzizi-reading-page`, `mzizi-settings-page`, `mzizi-profile-page-layout`, `mzizi-tv-nav`, `mzizi-tv-settings` and `mzizi-mini-app-runtime`. Where a header or a menu fails there is still a way on: the top bar takes the place of the app's header, and the dashboard lists its places as plain links.
+- **Trying again** keeps the keyboard where it was and says so when it fails again. Going to another page or another tab clears the failure. Next.js's `redirect()` and `notFound()` pass through.
+- `Button` (`app/button` contract 1.1.0) takes `label`, its name for a screen reader where the words on it don't say enough.
+
+`__tests__/components/one-part-fails.test.tsx` and `__tests__/astro/one-part-fails.test.ts` make one part fail in each place of each of them, and check that the rest is still there.
+
+**Breaking:** `section-error-boundary` installs to `components/ui/`, like every other part (it was `components/`), and takes `EmptyState`'s look with no `className` of its own. An app that has it should install it again and delete the old file.
 
 ### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
 
@@ -102,6 +102,21 @@ Refs #968. Two screens built from the registry did not feel like one: a card had
 - **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
 
 `__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
+### Changed — every part takes its colours from the shared roles (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every component", "Accessibility wins everytime"). A part that kept a colour of its own did not change with the app's colour, the theme or the device's contrast setting. About 400 React, Astro and Rust files move; no part is added or removed.
+
+- **One setting recolours an app.** The main action, the chosen item, the unread mark and today's date are `--primary`. 50 parts filled them with a mineral or a colour spelled out by hand, so Approve, Take, Send and Start stayed green or blue in every product.
+- **A state has one pill:** `status-success-container` with its own text, and so on for warning, information, danger and premium. The pairs are measured at Lc 73 or more. `StatusBadge` reads `status-stable`, `-beta`, `-alpha` and `-deprecated`.
+- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike. The reader's toolbar and a detail page without a cover had colours a browser can't read, and have them now.
+- **Text that could not be read.** White text on mint in the connection bar, dark text on dark blue in the alert banner's button, black text on dark red in the offline banner, and the brand's colour on its own tint (3.7:1 in light for some brands). Each now reads 4.5:1 or more.
+- **Charts** read `--chart-1` to `--chart-5`.
+- **One backdrop.** Dialogs, sheets, drawers, alerts and the command palette sit over `--scrim`, softer than the 80% black four of them used.
+- **Three more side edges removed:** the pinned message, the section header (a dot now) and the sample profile's cover. A note card's colour is its whole edge, not a stripe on top.
+- **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
+- **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
+- **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
 
 ## [4.87.0] - 2027-01-01
 

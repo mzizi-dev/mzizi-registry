@@ -1,11 +1,11 @@
 ---
 _bodyField: "content"
 _schemaVersion: "v1"
-currentVersion: 1
+currentVersion: 2
 dnaRole: "documentation"
 doctrineVersion: "4.2.0"
 kind: "overview"
-lastDoctrineChangeAt: "2026-06-29T20:00:25.534193+00:00"
+lastDoctrineChangeAt: "2027-01-01T00:00:00.000+00:00"
 model: "mzizi-dna-helix"
 owner: "mzizi"
 slug: "dna-helix-overview"
@@ -25,7 +25,7 @@ Mzizi is one **double helix** — two complementary backbones, an **engineering*
 
 ## The nodes
 
-Eleven ecosystem nodes carry **non-sequential identifiers N1–N11** — labels, not a dependency order (N11 is simply the next id; it does not sit "on top of" N10). N1–N8 are nodes on strands; N9–N11 are rungs. Per-node doctrine is in `documentation-architecture-nodes/*`; the decision tree is `/documentation/node-decision-guide`. Never hardcode counts — use `get_node_counts()`.
+Eight nodes, N1 to N8, hold every component; N9 to N13 are rungs. The numbers are labels, not a dependency order (N8 does not sit "on top of" N7). Per-node doctrine is in `documentation-architecture-nodes/*`; the decision tree is `/documentation/node-decision-guide`. Never hardcode counts — use `get_node_counts()`.
 
 ## The strands
 
@@ -42,11 +42,17 @@ Six functional strands, grouped onto the two backbones (`documentation-architect
 
 ## The rungs
 
-Rungs are cross-cutting base pairs — bound to no single strand because they bridge both backbones and run the length of the helix:
+Rungs are cross-cutting base pairs — bound to no single strand because they bridge both backbones and run the length of the helix. A rung is a concern, not a place: since version 5 it holds no components, and the parts that serve it are in the node that fits what they do:
 
 - **N9 fundi** — self-healing; reads observability and repairs.
 - **N10 documentation** — the written, transcribed record.
 - **N11 discovery** — SEO/AIO: preview images, structured data, llms.txt, agent-readiness ("if the machine can't see it, it doesn't exist").
+- **N12 skills** — what the system knows how to do, taught to agents.
+- **N13 identity** — a person's own pages, Profile and Settings, and the rules behind them.
+
+## The families
+
+A node says what a component may do and depend on. A **family** says what it is for. Every component has one of each, and a family runs across nodes: commerce has parts in N3 and whole pages in N6. The families are in `lib/component-families.json`; `/documentation/node-decision-guide` says how to choose one.
 
 ## Why a helix, not a stack or a cube
 

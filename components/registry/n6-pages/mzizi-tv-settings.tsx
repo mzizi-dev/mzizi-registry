@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { PageErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Button } from "@/components/ui/button"
 import { landingIn, moveFocus } from "@/hooks/use-remote-navigation"
 import { X } from "@/lib/icons"
@@ -154,7 +155,7 @@ export function MziziTvSettings({
               <div data-slot="tv-settings-description">{active.description}</div>
             )}
           </header>
-          {children}
+          <PageErrorBoundary resetKey={active?.id}>{children}</PageErrorBoundary>
         </section>
       </div>
     </div>
