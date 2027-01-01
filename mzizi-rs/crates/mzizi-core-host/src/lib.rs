@@ -4,7 +4,7 @@
 //! as JSON ([`mzizi_core::step`]). Nothing is kept between two calls.
 //!
 //! - Swift, Kotlin and anything else that can call C: `include/mzizi_core.h`.
-//! - A browser: the WebAssembly module, which `mzizi-core.js` in the registry loads.
+//! - A browser: the WebAssembly module, which `mzizi-core.ts` in the registry loads.
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 

@@ -224,6 +224,50 @@ jobs:
       - name: Package every crate
         run: cargo package --manifest-path mzizi-rs/Cargo.toml --workspace
 
+  # The rules of a part are written once, in mzizi-core (issue #978). Rust and the browser are held
+  # to the recorded answers in __tests__/fixtures/core by the `rust` and `test` jobs; these two hold
+  # Kotlin and Swift to the same file, through the C interface an app would load. They also compile
+  # the core for a phone. Nothing here runs on one.
+  kotlin:
+    name: Kotlin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target aarch64-linux-android
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mzizi-rs
+      - name: The core compiles for Android
+        run: cargo check --manifest-path mzizi-rs/Cargo.toml -p mzizi-core-host --target aarch64-linux-android
+      - name: Build the library
+        run: cargo build --manifest-path mzizi-rs/Cargo.toml -p mzizi-core-host
+      - name: The recorded answers, from Kotlin
+        run: gradle test --no-daemon --console=plain
+        working-directory: native/kotlin
+
+  swift:
+    name: Swift
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target aarch64-apple-ios
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mzizi-rs
+      - name: The core compiles for iPhone
+        run: cargo check --manifest-path mzizi-rs/Cargo.toml -p mzizi-core-host --target aarch64-apple-ios
+      - name: Build the library
+        run: cargo build --manifest-path mzizi-rs/Cargo.toml -p mzizi-core-host
+      - name: The recorded answers, from Swift
+        run: swift test -Xlinker -L../../mzizi-rs/target/debug
+        working-directory: native/swift
+
   python:
     name: Python (${{ matrix.python }})
     runs-on: ubuntu-latest
@@ -348,9 +392,9 @@ jobs:
     # and the job fails if that changes a single committed file.
     #
     # Order in `needs:` is: structural (lint, typecheck) → behavioural
-    # (test) → integrity (audit, registry, rust, python, mzizi). Adding a job above? Add it
+    # (test) → integrity (audit, registry, rust, kotlin, swift, python, mzizi). Adding a job above? Add it
     # here too so build still gates everything.
-    needs: [audit, lint, typecheck, test, registry, rust, python, mzizi]
+    needs: [audit, lint, typecheck, test, registry, rust, kotlin, swift, python, mzizi]
     permissions:
       contents: read
     steps:

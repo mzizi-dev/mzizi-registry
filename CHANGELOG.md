@@ -10,6 +10,11 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the ticket card's rules, called from Kotlin and Swift (2027-01-01, #978)
+
+- `native/`: one call each for Kotlin and Swift into `mzizi-core`, through its C interface. CI holds both to the recorded answers that Rust and the browser already give, and compiles the core for an Android phone and an iPhone.
+- Nothing has run on a phone yet, and there is no Compose or SwiftUI drawing. Those come with the native set, after version 5.
+
 ### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
 
 Refs #978, #973. The rules under a component are now written once, in Rust, and every build draws from them. `mzizi-registration-card` is the first.
