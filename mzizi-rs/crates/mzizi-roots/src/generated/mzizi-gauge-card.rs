@@ -82,10 +82,10 @@ impl GaugeMineral {
     #[must_use]
     pub const fn stroke(self) -> &'static str {
         match self {
-            Self::Cobalt => "var(--color-cobalt, #00B0FF)",
-            Self::Tanzanite => "var(--color-tanzanite, #B388FF)",
-            Self::Malachite => "var(--color-malachite, #64FFDA)",
-            Self::Gold => "var(--color-gold, #FFD740)",
+            Self::Cobalt => "var(--color-cobalt)",
+            Self::Tanzanite => "var(--color-tanzanite)",
+            Self::Malachite => "var(--color-malachite)",
+            Self::Gold => "var(--color-gold)",
             Self::Terracotta => "var(--color-terracotta)",
         }
     }
@@ -131,7 +131,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const ROOT: &str = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
@@ -195,8 +195,7 @@ pub fn node(props: &MziziGaugeCardProps) -> Node {
                 .attr("role", "article")
                 .class(
                     "flex animate-pulse flex-col items-center gap-3 \
-                    rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 \
-                    ring-foreground/10",
+                    rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
                 )
                 .child(el("div").class("size-16 rounded-full bg-muted"))
                 .child(el("div").class("h-3 w-16 rounded bg-muted"))

@@ -24,12 +24,13 @@ use mzizi_roots::components::input::input_variants;
 use mzizi_roots::components::label::label_variants;
 use mzizi_roots::components::status_badge::{STATUS_BADGE_STATUSES, status_badge_variants};
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 /// Read a registry component's TypeScript source.
-fn tsx(node_dir: &str, name: &str) -> String {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry")
-        .join(node_dir)
-        .join(format!("{name}.tsx"));
+fn tsx(name: &str) -> String {
+    let path = registry_file(&format!("{name}.tsx"));
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }
@@ -51,7 +52,7 @@ fn assert_classes_present(rust_classes: &str, ts_source: &str, what: &str) {
 fn button_attributes_match_the_typescript() {
     // The Rust button emits the same data-* values as the TypeScript one, so one stylesheet
     // (styles/pattern/mzizi-theme.css) and one selector serve both targets.
-    let ts = tsx("n2-primitives", "button");
+    let ts = tsx("button");
     for variant in [
         ButtonVariant::Default,
         ButtonVariant::Outline,
@@ -84,12 +85,8 @@ fn button_attributes_match_the_typescript() {
 #[test]
 fn button_sets_no_styling_class_in_either_target() {
     // The source of each button carries structure and state only. No class string, no cva.
-    let ts = tsx("n2-primitives", "button");
-    let rs = fs::read_to_string(
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../components/registry/n2-primitives/button.rs"),
-    )
-    .expect("button.rs");
+    let ts = tsx("button");
+    let rs = fs::read_to_string(registry_file("button.rs")).expect("button.rs");
     for (name, src) in [("button.tsx", ts.as_str()), ("button.rs", rs.as_str())] {
         assert!(!src.contains("cva("), "{name} builds a class recipe");
         assert!(!src.contains("classes()"), "{name} still has a class table");
@@ -105,11 +102,10 @@ fn every_data_slot_the_rust_emits_exists_in_the_typescript() {
     // The `data-slot` names ARE the contract between a component and the stylesheet — more so
     // than the class list, because brand components and consumer CSS select on them. A card
     // composed in Rust must produce markup a React-authored stylesheet already styles.
-    for (node_dir, name, slots) in [
-        ("n2-primitives", "button", &["button"][..]),
-        ("n2-primitives", "badge", &["badge"][..]),
+    for (name, slots) in [
+        ("button", &["button"][..]),
+        ("badge", &["badge"][..]),
         (
-            "n2-primitives",
             "card",
             &[
                 "card",
@@ -121,16 +117,11 @@ fn every_data_slot_the_rust_emits_exists_in_the_typescript() {
                 "card-footer",
             ][..],
         ),
-        ("n2-primitives", "separator", &["separator"][..]),
-        ("n2-primitives", "label", &["label"][..]),
-        ("n2-primitives", "input", &["input"][..]),
+        ("separator", &["separator"][..]),
+        ("label", &["label"][..]),
+        ("input", &["input"][..]),
+        ("progress", &["progress", "progress-indicator"][..]),
         (
-            "n2-primitives",
-            "progress",
-            &["progress", "progress-indicator"][..],
-        ),
-        (
-            "n2-primitives",
             "avatar",
             &[
                 "avatar",
@@ -141,14 +132,13 @@ fn every_data_slot_the_rust_emits_exists_in_the_typescript() {
                 "avatar-group-count",
             ][..],
         ),
-        ("n2-primitives", "chart", &["chart"][..]),
+        ("chart", &["chart"][..]),
         (
-            "n2-primitives",
             "safe-area-frame",
             &["safe-area-frame", "safe-area-frame-canvas"][..],
         ),
     ] {
-        let ts = tsx(node_dir, name);
+        let ts = tsx(name);
         for slot in slots {
             assert!(
                 ts.contains(&format!("data-slot=\"{slot}\"")),
@@ -196,7 +186,7 @@ fn tokens_are_the_generated_ones() {
 
 #[test]
 fn label_classes_match_the_typescript() {
-    let ts = tsx("n2-primitives", "label");
+    let ts = tsx("label");
     assert_classes_present(&label_variants(""), &ts, "label");
     // The two external-state selectors are the actual contract here — nothing else in
     // this component varies.
@@ -206,7 +196,7 @@ fn label_classes_match_the_typescript() {
 
 #[test]
 fn input_classes_match_the_typescript() {
-    let ts = tsx("n2-primitives", "input");
+    let ts = tsx("input");
     assert_classes_present(&input_variants(""), &ts, "input");
     // The two token-compliance facts the module doc calls out.
     assert!(
@@ -225,7 +215,7 @@ fn input_classes_match_the_typescript() {
 
 #[test]
 fn avatar_sizes_match_the_typescript() {
-    let ts = tsx("n2-primitives", "avatar");
+    let ts = tsx("avatar");
     // `data-[size=lg]:size-10 data-[size=sm]:size-6` in the TypeScript — Default has no
     // dedicated class (size-8 lives in the always-on base), so only Sm/Lg have something
     // to assert against a `data-[size=…]` selector here.
@@ -250,7 +240,7 @@ fn avatar_sizes_match_the_typescript() {
 
 #[test]
 fn avatar_fallback_and_badge_classes_match_the_typescript() {
-    let ts = tsx("n2-primitives", "avatar");
+    let ts = tsx("avatar");
     for class in [
         "flex",
         "size-full",
@@ -272,7 +262,7 @@ fn avatar_fallback_and_badge_classes_match_the_typescript() {
 fn status_badge_matches_the_typescript() {
     // The React build composes `Badge` (outline) with its own classes, so the Rust's classes
     // are checked against the two files together.
-    let ts = tsx("n2-primitives", "status-badge") + &tsx("n2-primitives", "badge");
+    let ts = tsx("status-badge") + &tsx("badge");
     for status in STATUS_BADGE_STATUSES {
         assert_classes_present(
             &status_badge_variants(status, ""),
@@ -285,7 +275,7 @@ fn status_badge_matches_the_typescript() {
             status.slug()
         );
     }
-    let own = tsx("n2-primitives", "status-badge");
+    let own = tsx("status-badge");
     for attr in [
         "data-slot=\"status-badge\"",
         "data-portal=\"https://mzizi.dev/components/status-badge\"",
@@ -322,9 +312,7 @@ mod device_code {
     use serde_json::Value;
 
     fn source(file: &str) -> String {
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../components/registry/n2-primitives")
-            .join(file);
+        let path = super::registry_file(file);
         fs::read_to_string(&path).unwrap_or_else(|e| panic!("cannot read {path:?}: {e}"))
     }
 

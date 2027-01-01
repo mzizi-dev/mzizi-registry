@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight } from "@/lib/icons"
 
 interface GraphNode {
   id: string
@@ -22,8 +23,8 @@ interface DependencyGraphProps extends React.ComponentProps<"div"> {
 }
 
 const statusColors: Record<string, string> = {
-  done: "border-[var(--color-malachite,#64FFDA)] bg-[var(--color-malachite,#64FFDA)]/10",
-  active: "border-[var(--color-cobalt,#00B0FF)] bg-[var(--color-cobalt,#00B0FF)]/10",
+  done: "border-status-success bg-status-success/10",
+  active: "border-status-info bg-status-info/10",
   pending: "border-border bg-muted/30",
   blocked: "border-destructive bg-destructive/5",
 }
@@ -83,7 +84,11 @@ function DependencyGraph({
                 direction === "horizontal" ? "px-2 text-lg" : "py-1"
               )}
             >
-              {direction === "horizontal" ? "→" : "↓"}
+              {direction === "horizontal" ? (
+                <ArrowRight className="size-4" aria-hidden="true" />
+              ) : (
+                <ArrowDown className="size-4" aria-hidden="true" />
+              )}
             </div>
           )}
           <div

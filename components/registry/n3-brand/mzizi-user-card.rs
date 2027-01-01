@@ -52,8 +52,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str =
-    "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-foreground/10";
+const ROOT: &str = "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm shadow-soft";
 
 /// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
@@ -105,8 +104,7 @@ pub fn node(props: &MziziUserCardProps) -> Node {
                 .attr("role", "article")
                 .class(
                     "flex animate-pulse items-center gap-3 \
-                    rounded-[var(--radius-lg,14px)] bg-card p-3 ring-1 \
-                    ring-foreground/10",
+                    rounded-[var(--radius-lg,14px)] bg-card p-3 shadow-soft",
                 )
                 .child(el("div").class("size-10 shrink-0 rounded-full bg-muted"))
                 .child(
@@ -156,7 +154,7 @@ pub fn node(props: &MziziUserCardProps) -> Node {
                                 el("span")
                                     .class(
                                         "shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs \
-                                        font-medium text-primary",
+                                        font-medium text-foreground",
                                     )
                                     .text(role)
                             })),

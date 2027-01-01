@@ -87,8 +87,9 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str = "w-full max-w-sm rounded-[var(--radius-xl,17px)] border border-border bg-[var(--card)] p-6 text-[var(--card-foreground)] shadow-[var(--shadow-lg)]";
-const OPTION: &str = "flex min-h-[48px] flex-col items-start justify-center rounded-[var(--radius,10px)] border border-border bg-[var(--background)] px-4 py-2 text-left text-sm transition-colors hover:bg-[var(--muted)] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none";
+const ROOT: &str =
+    "w-full max-w-sm rounded-[var(--radius-xl,17px)] bg-card p-6 text-card-foreground shadow-soft";
+const OPTION: &str = "flex min-h-[48px] flex-col items-start justify-center rounded-[var(--radius,10px)] border border-border bg-background px-4 py-2 text-left text-sm transition-colors hover:bg-foreground/6 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
 /// What a person can do on the card. The markup names each one: see [`crate::event`].
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -166,11 +167,11 @@ pub fn node(props: &MziziEscalationCardProps) -> Node {
                             .class("text-base font-semibold tracking-tight")
                             .text(&props.title),
                     )
-                    .child(props.prompt.as_ref().map(|prompt| {
-                        el("p")
-                            .class("text-sm text-[var(--muted-foreground)]")
-                            .text(prompt)
-                    })),
+                    .child(
+                        props.prompt.as_ref().map(|prompt| {
+                            el("p").class("text-sm text-muted-foreground").text(prompt)
+                        }),
+                    ),
             )
             .child(el("div").class("grid gap-2").child(Node::each(
                 props.options.iter(),
@@ -188,7 +189,7 @@ pub fn node(props: &MziziEscalationCardProps) -> Node {
                         )
                         .child(option.description.as_ref().map(|description| {
                             el("span")
-                                .class("text-xs text-[var(--muted-foreground)]")
+                                .class("text-xs text-muted-foreground")
                                 .text(description)
                         }))
                 },

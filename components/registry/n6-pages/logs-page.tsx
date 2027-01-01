@@ -18,10 +18,10 @@ interface LogsPageProps {
 }
 const LEVEL_COLORS: Record<LogLevel, string> = {
   debug: "var(--color-muted-foreground)",
-  info: "var(--status-info, var(--color-cobalt, #00B0FF))",
-  warn: "var(--status-warning, var(--color-gold, #FFD740))",
-  error: "var(--status-error, var(--destructive, #FF5252))",
-  fatal: "var(--severity-extreme, var(--destructive, #FF5252))",
+  info: "var(--status-info)",
+  warn: "var(--status-warning)",
+  error: "var(--destructive)",
+  fatal: "var(--destructive)",
 }
 export function LogsPage({
   title = "Logs",
@@ -82,15 +82,15 @@ export function LogsPage({
               className={cn(
                 "flex min-h-control-sm pointer-coarse:min-h-touch-min items-center gap-2 rounded-full px-2 py-0.5 text-xs font-medium",
                 isStreaming
-                  ? "bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 text-[var(--status-success,var(--color-malachite,#64FFDA))]"
-                  : "bg-muted text-muted-foreground"
+                  ? "bg-status-success-container text-status-success-on-container"
+                  : "bg-secondary text-muted-foreground"
               )}
             >
               <div
                 className={cn(
                   "size-1.5 rounded-full",
                   isStreaming
-                    ? "animate-pulse bg-[var(--status-success,var(--color-malachite,#64FFDA))]"
+                    ? "animate-pulse bg-status-success"
                     : "bg-muted-foreground"
                 )}
               />
@@ -109,8 +109,8 @@ export function LogsPage({
           className={cn(
             "min-h-control-sm pointer-coarse:min-h-touch-min rounded px-2 py-1 text-xs font-medium transition-colors",
             activeLevel === "all"
-              ? "bg-muted text-foreground"
-              : "text-muted-foreground hover:bg-muted"
+              ? "bg-secondary text-foreground"
+              : "text-muted-foreground hover:bg-foreground/6"
           )}
         >
           All
@@ -121,7 +121,7 @@ export function LogsPage({
             onClick={() => onLevelChange?.(l)}
             className={cn(
               "min-h-control-sm pointer-coarse:min-h-touch-min rounded px-2 py-1 font-mono text-xs font-medium transition-colors",
-              activeLevel === l ? "bg-muted" : "hover:bg-muted"
+              activeLevel === l ? "bg-secondary" : "hover:bg-foreground/6"
             )}
             style={{ color: LEVEL_COLORS[l] }}
           >

@@ -194,7 +194,7 @@ fn app_tile(app: FooterApp, current: bool) -> El {
             .attr("href", app.href)
             .attr("data-app", app.id)
             .class(format_args!(
-                "{TILE} border-border transition-colors hover:bg-muted {FOCUS}"
+                "{TILE} border-border transition-colors hover:bg-foreground/6 {FOCUS}"
             ))
             .text(name)
     })

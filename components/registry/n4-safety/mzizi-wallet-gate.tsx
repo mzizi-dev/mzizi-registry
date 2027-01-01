@@ -26,22 +26,22 @@ const TOKEN_INFO: Record<
 > = {
   MIT: {
     label: "MIT (Identity)",
-    color: "var(--color-tanzanite, #B388FF)",
+    color: "var(--primary)",
     desc: "Soulbound identity token — non-transferable",
   },
   MXT: {
     label: "MXT (Exchange)",
-    color: "var(--status-warning, #F59E0B)",
+    color: "var(--status-warning)",
     desc: "Transferable token for transactions",
   },
   NST: {
     label: "NST (Storage)",
-    color: "var(--color-malachite, #64FFDA)",
+    color: "var(--primary)",
     desc: "Storage allocation token",
   },
   NHC: {
     label: "NHC (Utility)",
-    color: "var(--color-cobalt, #00B0FF)",
+    color: "var(--primary)",
     desc: "Network utility token",
   },
 };
@@ -103,12 +103,12 @@ export function MziziWalletGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-center ring-1 ring-foreground/10",
+        "flex flex-col items-center gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-center shadow-soft",
         className,
       )}
     >
-      <div className="flex size-14 items-center justify-center rounded-full bg-[var(--color-tanzanite,#B388FF)]/15">
-        <Wallet size={28} color="var(--color-tanzanite, #B388FF)" />
+      <div className="flex size-14 items-center justify-center rounded-full bg-primary/15">
+        <Wallet size={28} color="var(--primary)" />
       </div>
       <div>
         <p
@@ -141,7 +141,7 @@ export function MziziWalletGate({
       {onConnect && walletStatus !== "connecting" && (
         <button
           onClick={onConnect}
-          className="min-h-[48px] rounded-full bg-[var(--color-tanzanite,#B388FF)] px-6 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {walletStatus === "wrong-network"
             ? "Switch Network"

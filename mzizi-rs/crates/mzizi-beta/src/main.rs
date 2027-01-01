@@ -1133,7 +1133,7 @@ fn run() -> Result<bool, String> {
     let icons = icons::parse(&read(
         &args
             .repo
-            .join("components/registry/n2-primitives/site-icons.ts"),
+            .join("components/registry/n1-tokens/site-icons.ts"),
     )?);
     let suites = match &args.results {
         Some(path) => checks::suite_results(&read(path)?),

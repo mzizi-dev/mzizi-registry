@@ -79,11 +79,11 @@ pub fn should_close_on_escape(key: &str, open: bool) -> bool {
     open && key == "Escape"
 }
 
-const DIALOG: &str = "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl";
+const DIALOG: &str = "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-popover shadow-2xl";
 const INPUT: &str =
     "flex-1 bg-transparent px-3 py-4 text-sm outline-none placeholder:text-muted-foreground";
-const RECENT: &str = "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none";
-const OPTION: &str = "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none";
+const RECENT: &str = "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none";
+const OPTION: &str = "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none";
 
 /// What a person can do on the palette. The markup names each one: see [`crate::event`].
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -167,7 +167,7 @@ pub fn node(props: &MziziCommandPaletteProps) -> Node {
     let nothing = !props.query.is_empty() && props.items.is_empty() && !props.loading;
 
     let scrim = el("div")
-        .class("fixed inset-0 z-50 bg-black/50")
+        .class("fixed inset-0 z-50 bg-scrim")
         .attr("aria-hidden", "true")
         .on("click", "close");
     let search = el("input")

@@ -68,7 +68,7 @@ export function MziziOnboardingStep({
       className={cn("flex flex-col items-center justify-center px-6 py-12 text-center", className)}
     >
       {illustration && (
-        <div className="mb-8 flex size-24 items-center justify-center rounded-full bg-[var(--brand-accent,var(--color-malachite,#64FFDA))]/10 text-4xl">
+        <div className="mb-8 flex size-24 items-center justify-center rounded-full bg-primary/10 text-4xl">
           {illustration}
         </div>
       )}
@@ -89,7 +89,7 @@ export function MziziOnboardingStep({
               className={cn(
                 "rounded-full transition-all",
                 i === currentStep
-                  ? "h-2 w-6 bg-[var(--brand-accent,var(--color-malachite,#64FFDA))]"
+                  ? "h-2 w-6 bg-primary"
                   : "size-2 bg-muted-foreground/20"
               )}
             />
@@ -102,7 +102,7 @@ export function MziziOnboardingStep({
         {onNext && (
           <button
             onClick={onNext}
-            className="flex h-14 w-full items-center justify-center rounded-full bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] text-[15px] font-semibold text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+            className="flex h-14 w-full items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-80"
           >
             {isLast ? "Get Started" : nextLabel}
           </button>
@@ -110,7 +110,7 @@ export function MziziOnboardingStep({
         {onSkip && !isLast && (
           <button
             onClick={onSkip}
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {skipLabel}
           </button>

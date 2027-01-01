@@ -3,7 +3,7 @@
 //! # Where the components are
 //!
 //! Not authored in this crate. Each is a file under
-//! `components/registry/n10-documentation/<name>.rs`, beside the `.ts`/`.tsx`
+//! `components/registry/n3-brand/<name>.rs`, beside the `.ts`/`.tsx`
 //! implementing the same contract for a JavaScript host.
 //!
 //! `src/generated/` holds a COMMITTED copy of each, written by `pnpm rust:generate`

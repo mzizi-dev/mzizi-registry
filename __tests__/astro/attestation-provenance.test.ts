@@ -14,7 +14,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import { doc, text } from "../../contracts/runner"
 
 const mods = import.meta.glob<{ default: unknown }>(
-  ["../../components/registry/n3-brand/mzizi-verified-badge.astro", "../../components/registry/n6-pages/app-tier-status.astro"],
+  ["../../components/registry/n3-brand/mzizi-verified-badge.astro", "../../components/registry/n3-brand/app-tier-status.astro"],
   { eager: true }
 )
 type Component = Parameters<AstroContainer["renderToString"]>[0]

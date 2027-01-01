@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  users: { label: "Users", color: "var(--color-tanzanite, #B388FF)" },
+  users: { label: "Users", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 function CustomDot(props: Record<string, unknown>) {

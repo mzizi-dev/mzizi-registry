@@ -17,6 +17,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { registryFile } from "../helpers/registry-file";
 
 const DIR = path.resolve(__dirname, "../../styles/pattern");
 const read = (f: string) => readFileSync(path.join(DIR, f), "utf8");
@@ -84,6 +85,11 @@ describe("tokens.css is values only", () => {
       }
       expect(sel, `unexpected rule ${sel}`).toMatch(/^@media \(/);
       const inner = rules(r.body);
+      // what a device asks for holds in both themes, so it is set on each theme's own rule
+      if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
+        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        continue;
+      }
       expect(
         inner.map((x) => x.prelude),
         `inside ${sel}`,
@@ -177,10 +183,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     "mzizi-settings-row.tsx",
   ]
     .map((file) =>
-      readFileSync(
-        path.join(DIR, "../../components/registry/n13-identity", file),
-        "utf8",
-      ),
+      readFileSync(registryFile(file), "utf8"),
     )
     .join("\n");
 
@@ -228,7 +231,7 @@ describe.each([
   ["mzizi-tv-nav.css", "n7-shell/mzizi-tv-nav.tsx", ["tv-nav-item"]],
   [
     "mzizi-tv-settings.css",
-    "n13-identity/mzizi-tv-settings.tsx",
+    "n6-pages/mzizi-tv-settings.tsx",
     ["tv-settings-section"],
   ],
   [
@@ -239,7 +242,7 @@ describe.each([
   ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
   [
     "mzizi-workspace.css",
-    "n6-pages/mzizi-search-field.tsx n6-pages/mzizi-task-item.tsx n6-pages/mzizi-task-column.tsx n6-pages/mzizi-plugin-item.tsx n6-pages/mzizi-side-panel.tsx n6-pages/mzizi-action-menu.tsx n6-pages/mzizi-icon-picker.tsx n6-pages/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
+    "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
     [
       "search-field",
       "search-field-input",
@@ -254,8 +257,13 @@ describe.each([
     ],
   ],
   [
+    "mzizi-status.css",
+    "n6-pages/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx",
+    ["error-page-action", "connection-notice-close"],
+  ],
+  [
     "mzizi-page.css",
-    "n6-pages/app-page-header.tsx n6-pages/app-empty-state.tsx n6-pages/app-state-message.tsx",
+    "n2-primitives/app-page-header.tsx n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
     ["docs-pill"],
   ],
   [
@@ -265,17 +273,17 @@ describe.each([
   ],
   [
     "mzizi-chat.css",
-    "n6-pages/mzizi-chat-message.tsx n6-pages/mzizi-message-box.tsx n6-pages/mzizi-pick-list.tsx n6-pages/mzizi-pick-list-control.ts",
+    "n3-brand/mzizi-chat-message.tsx n3-brand/mzizi-message-box.tsx n2-primitives/mzizi-pick-list.tsx n2-primitives/mzizi-pick-list-control.ts",
     ["message-box-text", "message-box-send", "pick-item"],
   ],
   [
     "mzizi-payment.css",
-    "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx",
+    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx",
     ["payment-method", "payment-phone-input"],
   ],
   [
     "mzizi-map.css",
-    "n2-primitives/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
+    "n3-brand/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
     ["timeline-range", "map-layer"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
@@ -302,7 +310,8 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        .filter((v) => !TOKENS.has(v)),
+        // Set by the mineral strip where a page has one, not by the app.
+        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -462,10 +471,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
 
   test("a collapsed AppShell keeps every row's name for a screen reader", () => {
     for (const f of ["app-shell.astro", "app-shell.tsx"]) {
-      const shell = readFileSync(
-        path.join(DIR, "../../components/registry/n7-shell", f),
-        "utf8",
-      );
+      const shell = readFileSync(registryFile(f), "utf8");
       const hidden = /:is\(([^{]*)\)\s*\{\s*display: none !important/.exec(
         shell,
       )![1]!;
@@ -481,10 +487,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       "mzizi-update-prompt.tsx",
     ])
       expect(
-        readFileSync(
-          path.join(DIR, "../../components/registry/n7-shell", f),
-          "utf8",
-        ),
+        readFileSync(registryFile(f), "utf8"),
       ).not.toContain("data-look");
   });
 });
@@ -589,13 +592,17 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
       const css = read(`${name}.css`);
       const used = [
         ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1])),
-      ].sort();
+      ]
+        // Set by the mineral strip where a page has one, not by the app.
+        .filter((v) => v !== "--strip-room")
+        .sort();
       const list = css.slice(
         css.indexOf("Tokens an app must define"),
         css.indexOf("*/"),

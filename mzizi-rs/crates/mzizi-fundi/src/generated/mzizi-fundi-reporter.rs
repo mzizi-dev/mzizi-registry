@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n9-fundi/mzizi-fundi-reporter.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n8-assurance/mzizi-fundi-reporter.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //

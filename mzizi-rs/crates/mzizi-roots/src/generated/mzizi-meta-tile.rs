@@ -31,17 +31,15 @@ use crate::node::{Node, el, render_to_string};
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
   slot is "mzizi-meta-tile"
-  tint uses "--brand-accent"
+  tint uses "--primary"
   when date shows span "Sep"
 end"#;
 
 /// The default chip tint: the app's brand accent, falling back to the primary token.
-pub const DEFAULT_TINT: &str = "var(--brand-accent, var(--color-primary))";
+pub const DEFAULT_TINT: &str = "var(--primary)";
 
-const CHIP_SURFACE: &str =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 12%, transparent)";
-const CHIP_BORDER: &str =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 18%, transparent)";
+const CHIP_SURFACE: &str = "color-mix(in srgb, var(--primary) 12%, transparent)";
+const CHIP_BORDER: &str = "color-mix(in srgb, var(--primary) 18%, transparent)";
 
 /// A month-over-day date chip.
 #[derive(Clone, Debug, PartialEq)]
@@ -108,10 +106,10 @@ pub fn node(props: &MziziMetaTileProps) -> Node {
         CHIP_SURFACE
     };
     let primary_class = if props.caption.is_some() {
-        "truncate text-[17px] leading-[1.25] font-semibold \
+        "truncate text-[17px] leading-normal font-semibold \
         text-foreground mt-1"
     } else {
-        "truncate text-[17px] leading-[1.25] font-semibold \
+        "truncate text-[17px] leading-normal font-semibold \
         text-foreground"
     };
     Node::from(
@@ -138,7 +136,7 @@ pub fn node(props: &MziziMetaTileProps) -> Node {
                             Node::from(
                                 el("span")
                                     .class(
-                                        "text-sm leading-none font-semibold tracking-wide \
+                                        "text-sm leading-normal font-semibold tracking-wide \
                                         text-muted-foreground uppercase",
                                     )
                                     .child(month_abbrev(&date.month)),
@@ -165,7 +163,7 @@ pub fn node(props: &MziziMetaTileProps) -> Node {
                     .class("min-w-0 flex-1")
                     .child(props.caption.as_ref().map(|caption| {
                         el("div")
-                            .class("text-sm leading-none font-medium text-muted-foreground")
+                            .class("text-sm leading-normal font-medium text-muted-foreground")
                             .text(caption)
                     }))
                     .child(el("div").class(primary_class).text(&props.primary))
@@ -207,7 +205,7 @@ mod tests {
     }
 
     #[test]
-    fn default_tint_is_the_brand_accent() {
-        assert!(DEFAULT_TINT.starts_with("var(--brand-accent"));
+    fn default_tint_is_the_main_colour() {
+        assert_eq!(DEFAULT_TINT, "var(--primary)");
     }
 }

@@ -70,15 +70,21 @@ pub fn position_class(position: ToastPosition) -> &'static str {
     }
 }
 
-/// Tailwind accent classes for a [`ToastKind`].
-pub fn type_style_class(kind: ToastKind) -> &'static str {
+/// The colour of the dot before the title, for a [`ToastKind`]. A plain toast has none.
+pub fn type_dot_class(kind: ToastKind) -> Option<&'static str> {
     match kind {
-        ToastKind::Default => "border-border",
-        ToastKind::Success => "border-l-4 border-l-[var(--status-success,#64FFDA)]",
-        ToastKind::Error => "border-l-4 border-l-[var(--status-error,#FF5252)]",
-        ToastKind::Warning => "border-l-4 border-l-[var(--status-warning,#FFD740)]",
-        ToastKind::Info => "border-l-4 border-l-[var(--status-info,#00B0FF)]",
+        ToastKind::Default => None,
+        ToastKind::Success => Some("bg-status-success"),
+        ToastKind::Error => Some("bg-destructive"),
+        ToastKind::Warning => Some("bg-status-warning"),
+        ToastKind::Info => Some("bg-status-info"),
     }
+}
+
+/// The edge of a toast. Every kind has the same one now: the kind shows in [`type_dot_class`].
+#[deprecated(note = "every toast has the same edge; the kind shows as a dot, see type_dot_class")]
+pub fn type_style_class(_kind: ToastKind) -> &'static str {
+    "border-border"
 }
 
 /// A single toast in the queue.
@@ -177,11 +183,10 @@ pub fn node(props: &MziziToastProviderProps) -> Node {
                 .child(Node::each(props.toasts.iter(), |toast| {
                     el("div")
                         .attr("role", "alert")
-                        .class(format_args!(
+                        .class(
                             "pointer-events-auto rounded-[var(--radius-lg,14px)] \
-                            border bg-popover p-4 shadow-lg {}",
-                            type_style_class(toast.kind)
-                        ))
+                            border border-border bg-popover p-4 shadow-lg",
+                        )
                         .child(
                             el("div")
                                 .class("flex items-start justify-between gap-2")
@@ -189,7 +194,18 @@ pub fn node(props: &MziziToastProviderProps) -> Node {
                                     el("div")
                                         .class("min-w-0")
                                         .child(
-                                            el("p").class("text-sm font-medium").text(&toast.title),
+                                            el("p")
+                                                .class(
+                                                    "flex items-center gap-2 text-sm font-medium",
+                                                )
+                                                .child(type_dot_class(toast.kind).map(|dot| {
+                                                    el("span").attr("aria-hidden", "true").class(
+                                                        format_args!(
+                                                            "size-2 shrink-0 rounded-full {dot}"
+                                                        ),
+                                                    )
+                                                }))
+                                                .text(&toast.title),
                                         )
                                         .child(toast.message.as_ref().map(|message| {
                                             el("p")

@@ -46,7 +46,7 @@ function BottomSheet({ open, onClose, title, children, className }: BottomSheetP
       className="fixed inset-0 z-50"
     >
       <div
-        className="absolute inset-0 animate-in bg-black/50 duration-200 fade-in-0"
+        className="absolute inset-0 animate-in bg-scrim duration-200 fade-in-0"
         onClick={onClose}
         aria-hidden
       />
@@ -58,7 +58,7 @@ function BottomSheet({ open, onClose, title, children, className }: BottomSheetP
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className={cn(
-          "absolute inset-x-0 bottom-0 flex max-h-[85vh] animate-in flex-col rounded-t-[var(--radius-lg,14px)] bg-card shadow-2xl ring-1 ring-foreground/5 duration-300 slide-in-from-bottom",
+          "absolute inset-x-0 bottom-0 flex max-h-[85vh] animate-in flex-col rounded-t-[var(--radius-lg,14px)] bg-background dark:bg-overlay shadow-2xl ring-1 ring-foreground/5 duration-300 slide-in-from-bottom",
           className
         )}
       >

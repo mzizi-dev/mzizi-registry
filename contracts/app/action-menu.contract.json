@@ -3,7 +3,7 @@
   "name": "app/action-menu",
   "title": "ActionMenu",
   "version": "1.1.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "A button that opens a short list of things to do: under the button on a desktop, a sheet at the bottom of the screen on a phone.",
   "implementations": {

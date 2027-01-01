@@ -24,10 +24,10 @@ import { cn } from "@/lib/utils"
 type Mineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 const mineralDot: Record<Mineral, string> = {
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
-  malachite: "var(--color-malachite,#64FFDA)",
-  gold: "var(--color-gold,#FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -111,7 +111,7 @@ function TimelineRow({ item, index }: { item: TimelineItem; index: number }) {
           )}
           {item.category && <span className="truncate">{item.category}</span>}
         </div>
-        <h3 className="mt-1 truncate text-[17px] leading-[1.25] font-semibold text-foreground">
+        <h3 className="mt-1 truncate text-[17px] leading-normal font-semibold text-foreground">
           {item.title}
         </h3>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
@@ -143,7 +143,7 @@ function TimelineRow({ item, index }: { item: TimelineItem; index: number }) {
   )
 
   const classes =
-    "group/timeline flex items-center gap-3 rounded-[var(--radius-card,14px)] border bg-card px-3.5 py-3 text-card-foreground transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+    "group/timeline flex items-center gap-3 rounded-[var(--radius-card,14px)] border bg-card px-3.5 py-3 text-card-foreground transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
   return item.href ? (
     <a data-slot="mzizi-timeline-row" href={item.href} className={classes} style={style}>
@@ -210,7 +210,7 @@ function MziziTimeline({ items, loading = false, emptyState, className }: MziziT
           <div key={dayKey(group.date)} className="flex gap-4">
             {/* Date rail */}
             <div className="w-12 shrink-0 pt-2 text-center">
-              <div className="text-sm leading-none font-medium tracking-wide text-muted-foreground uppercase">
+              <div className="text-sm leading-normal font-medium tracking-wide text-muted-foreground uppercase">
                 {weekday}
               </div>
               <div
@@ -219,7 +219,7 @@ function MziziTimeline({ items, loading = false, emptyState, className }: MziziT
               >
                 {group.date.getDate()}
               </div>
-              <div className="mt-0.5 text-sm leading-none tracking-wide text-muted-foreground uppercase">
+              <div className="mt-0.5 text-sm leading-normal tracking-wide text-muted-foreground uppercase">
                 {month}
               </div>
             </div>

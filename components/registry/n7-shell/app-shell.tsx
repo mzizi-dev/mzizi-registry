@@ -25,9 +25,15 @@
  * tooltip (WCAG 1.4.13), as the Astro build's script does; the
  * server-rendered markup already works without it.
  *
+ * Each slot stands in a SectionErrorBoundary, so one that fails leaves the
+ * others. What the page puts side by side is held one by one. A header that
+ * fails is replaced by the top bar, so the menu can still be opened.
+ *
  * Implements contract `app/app-shell` beside `app-shell.astro`.
  */
 import { useEffect, useRef, type ReactNode } from "react"
+
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 import { Icon } from "@/components/ui/site-icon"
 import { closeOnSwipe } from "@/lib/app-nav"
@@ -220,6 +226,7 @@ ${ACCENTS.map(
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
       [data-slot="sidebar-foot"] [data-nav-text],
+      [data-slot="app-sidebar"] [data-slot="section-error-boundary"],
       [data-slot="nav-group-label"],
       [data-slot="sidebar-actions"],
       [data-slot="nav-branch"],
@@ -336,6 +343,30 @@ function AppShell({
     }
   }, [persist, slide])
 
+  const topBar = (
+    <header
+      className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6"
+      data-slot="app-topbar"
+    >
+      <button
+        type="button"
+        popoverTarget={drawerId}
+        className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-foreground/6 lg:hidden"
+        data-slot="topbar-menu"
+        aria-label={slide ? navLabel : `Open ${noun}`}
+      >
+        <Icon name="menu" className="h-5 w-5" />
+      </button>
+      <div className="min-w-0 lg:hidden" data-slot="topbar-brand">
+        <SectionErrorBoundary section="Mark" fallback={null}>{brand}</SectionErrorBoundary>
+      </div>
+      <div className="ml-auto flex min-w-0 items-center gap-control-between" data-slot="topbar-end">
+        <SectionErrorBoundary section="Actions" size="inline">{actions}</SectionErrorBoundary>
+        <SectionErrorBoundary section="Account" size="inline">{account}</SectionErrorBoundary>
+      </div>
+    </header>
+  )
+
   return (
     <div ref={ref} data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={slide ? "slide" : undefined} data-sidebar-width={sidebarWidth === "quarter" ? "quarter" : undefined} data-look={hasHeader ? "shell" : undefined}>
       <style href="mzizi-app-shell" precedence="default">
@@ -343,20 +374,22 @@ function AppShell({
       </style>
       <aside id={drawerId} popover="" aria-label={sidebarLabel} data-slot="app-sidebar">
         <div className="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
-          <div className="min-w-0 flex-1">{workspace}</div>
+          <div className="min-w-0 flex-1">
+            <SectionErrorBoundary section="Workspace" size="inline">{workspace}</SectionErrorBoundary>
+          </div>
           {has(sidebarActions) && (
             <div className="flex shrink-0 items-center gap-control-between" data-slot="sidebar-actions">
-              {sidebarActions}
+              <SectionErrorBoundary section="Sidebar actions" size="inline">{sidebarActions}</SectionErrorBoundary>
             </div>
           )}
         </div>
         {has(search) && (
           <div className="px-2 pt-1 pb-2" data-slot="sidebar-search">
-            {search}
+            <SectionErrorBoundary section="Search" size="inline">{search}</SectionErrorBoundary>
           </div>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
-          {nav}
+          <SectionErrorBoundary section={navLabel} look="plain">{nav}</SectionErrorBoundary>
         </div>
         {(!hasHeader || hasSidebarFooter) && (
           <div className={`${hasSidebarFooter ? "flex" : "hidden lg:flex"} shrink-0 items-center gap-control-between border-t border-border px-2 py-1.5`} data-slot="sidebar-foot" data-wide={hasSidebarFooter ? undefined : ""}>
@@ -367,7 +400,7 @@ function AppShell({
                   data-slot="sidebar-collapse"
                   htmlFor={collapseId}
                   title={`Collapse ${noun}`}
-                  className="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+                  className="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
                 >
                   <Icon name="panel-left" className="h-4 w-4" />
                   <span className="sr-only">{`Collapse ${noun}`}</span>
@@ -375,7 +408,7 @@ function AppShell({
               </>
             )}
             <div className="min-w-0 flex-1" data-nav-text>
-              {sidebarFooter}
+              <SectionErrorBoundary section="Sidebar footer" size="inline">{sidebarFooter}</SectionErrorBoundary>
             </div>
           </div>
         )}
@@ -385,7 +418,7 @@ function AppShell({
               type="button"
               popoverTarget={drawerId}
               popoverTargetAction="hide"
-              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Close ${noun}`}
             >
               <Icon name="close" className="h-5 w-5" />
@@ -396,31 +429,16 @@ function AppShell({
 
       <div className="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
         {hasHeader ? (
-          header
+          // A header that fails leaves the top bar, so there is still a way to open the menu.
+          <SectionErrorBoundary section="Header" fallback={topBar}>{header}</SectionErrorBoundary>
         ) : (
-          <header
-            className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6"
-            data-slot="app-topbar"
-          >
-            <button
-              type="button"
-              popoverTarget={drawerId}
-              className="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
-              data-slot="topbar-menu"
-              aria-label={slide ? navLabel : `Open ${noun}`}
-            >
-              <Icon name="menu" className="h-5 w-5" />
-            </button>
-            <div className="min-w-0 lg:hidden" data-slot="topbar-brand">{brand}</div>
-            <div className="ml-auto flex min-w-0 items-center gap-control-between" data-slot="topbar-end">
-              {actions}
-              {account}
-            </div>
-          </header>
+          topBar
         )}
 
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-[min(var(--space-page-x,1.3125rem),21px)] py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
-          <div className="grid min-w-0 gap-5" data-slot="app-page-body">{children}</div>
+          <div className="grid min-w-0 gap-5" data-slot="app-page-body">
+            <PageErrorBoundary>{children}</PageErrorBoundary>
+          </div>
         </main>
 
         {hasFooter && (
@@ -440,12 +458,12 @@ function AppShell({
                   ))}
                 </ul>
               )}
-              {footer}
+              <SectionErrorBoundary section="Footer" size="inline">{footer}</SectionErrorBoundary>
             </div>
           </footer>
         )}
       </div>
-      {overlay}
+      <SectionErrorBoundary section="Overlay" fallback={null}>{overlay}</SectionErrorBoundary>
     </div>
   )
 }

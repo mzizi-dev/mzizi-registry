@@ -5,7 +5,7 @@
     {
       "name": "app/app-shell",
       "title": "AppShell",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "file": "app/app-shell.contract.json",
       "astro": "app-shell",
       "tsx": "app-shell",
@@ -41,7 +41,7 @@
     {
       "name": "app/side-nav",
       "title": "SideNav",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/side-nav.contract.json",
       "astro": "app-side-nav",
       "tsx": "app-side-nav",
@@ -122,7 +122,7 @@
     {
       "name": "app/stat-tile",
       "title": "StatTile",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "app/stat-tile.contract.json",
       "astro": "app-stat-tile",
       "tsx": "app-stat-tile",
@@ -158,7 +158,7 @@
     {
       "name": "app/data-table",
       "title": "DataTable",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "file": "app/data-table.contract.json",
       "astro": "app-data-table",
       "tsx": "app-data-table",
@@ -293,7 +293,7 @@
     {
       "name": "app/button",
       "title": "Button",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "file": "app/button.contract.json",
       "astro": "app-button",
       "tsx": "app-button",
@@ -320,7 +320,7 @@
     {
       "name": "app/alert",
       "title": "Alert",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "file": "app/alert.contract.json",
       "astro": "app-alert",
       "tsx": "app-alert",
@@ -383,7 +383,7 @@
     {
       "name": "app/profile-page",
       "title": "ProfilePage",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/profile-page.contract.json",
       "astro": "mzizi-profile-page-layout",
       "tsx": null,
@@ -419,7 +419,7 @@
     {
       "name": "app/task-item",
       "title": "TaskItem",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/task-item.contract.json",
       "astro": "mzizi-task-item",
       "tsx": "mzizi-task-item",
@@ -482,7 +482,7 @@
     {
       "name": "discover/discover-shell",
       "title": "DiscoverShell",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/discover-shell.contract.json",
       "astro": "discover-shell",
       "tsx": "discover-shell",
@@ -779,7 +779,7 @@
     {
       "name": "ui/card",
       "title": "Card",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/card.contract.json",
       "astro": "card",
       "tsx": "card",
@@ -945,6 +945,33 @@
       "file": "app/copy-button.contract.json",
       "astro": "mzizi-copy-button",
       "tsx": "mzizi-copy-button",
+      "rs": null
+    },
+    {
+      "name": "app/error-page",
+      "title": "ErrorPage",
+      "version": "1.0.0",
+      "file": "app/error-page.contract.json",
+      "astro": "mzizi-error-page",
+      "tsx": "mzizi-error-page",
+      "rs": null
+    },
+    {
+      "name": "app/connection-notice",
+      "title": "ConnectionNotice",
+      "version": "1.0.0",
+      "file": "app/connection-notice.contract.json",
+      "astro": "mzizi-connection-notice",
+      "tsx": "mzizi-connection-notice",
+      "rs": null
+    },
+    {
+      "name": "app/section-error-boundary",
+      "title": "SectionErrorBoundary",
+      "version": "1.0.0",
+      "file": "app/section-error-boundary.contract.json",
+      "astro": "section-error-boundary",
+      "tsx": "section-error-boundary",
       "rs": null
     },
     {

@@ -15,11 +15,11 @@ const factCheckConfig: Record<
   FactCheckStatus,
   { label: string; color: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
 > = {
-  verified: { label: "Verified", color: "var(--status-success, #64FFDA)", icon: CheckCircle },
-  disputed: { label: "Disputed", color: "var(--status-warning, #FFD740)", icon: AlertTriangle },
-  unverified: { label: "Unverified", color: "var(--status-neutral, #6B6B66)", icon: HelpCircle },
-  false: { label: "False", color: "var(--status-error, #FF5252)", icon: AlertTriangle },
-  pending: { label: "Checking", color: "var(--color-cobalt,#00B0FF)", icon: Clock },
+  verified: { label: "Verified", color: "var(--status-success)", icon: CheckCircle },
+  disputed: { label: "Disputed", color: "var(--status-warning)", icon: AlertTriangle },
+  unverified: { label: "Unverified", color: "var(--status-neutral)", icon: HelpCircle },
+  false: { label: "False", color: "var(--destructive)", icon: AlertTriangle },
+  pending: { label: "Checking", color: "var(--status-info)", icon: Clock },
 }
 
 interface MziziArticleCardProps {
@@ -73,7 +73,7 @@ function MziziArticleCard({
         data-portal="https://mzizi.dev/components/mzizi-article-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -97,7 +97,7 @@ function MziziArticleCard({
         tabIndex={0}
         onClick={onClick}
         className={cn(
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "relative flex min-h-[201px] flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] p-5",
           onClick && "cursor-pointer",
           className
@@ -134,8 +134,8 @@ function MziziArticleCard({
         role="article"
         onClick={onClick}
         className={cn(
-          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
-          onClick && "cursor-pointer transition-shadow hover:shadow-md",
+          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
+          onClick && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border",
           className
         )}
       >
@@ -173,8 +173,8 @@ function MziziArticleCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card px-4 py-3 ring-1 ring-foreground/10",
-        onClick && "cursor-pointer transition-shadow hover:shadow-md",
+        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card px-4 py-3 shadow-soft",
+        onClick && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border",
         className
       )}
     >
@@ -189,7 +189,7 @@ function MziziArticleCard({
           {sourceName && (
             <span className="flex items-center gap-2">
               {sourceName}
-              {sourceVerified && <CheckCircle className="size-2.5 text-malachite-text" />}
+              {sourceVerified && <CheckCircle className="size-2.5 text-status-success-text" />}
             </span>
           )}
           {publishedAt && <span>· {publishedAt}</span>}
@@ -211,7 +211,7 @@ function MziziArticleCard({
         )}
       </div>
       {image && (
-        <div className="size-16 shrink-0 overflow-hidden rounded-[var(--radius-inner,7px)] bg-muted">
+        <div className="size-16 shrink-0 overflow-hidden rounded-sm bg-muted">
           <img src={image} alt="" className="size-full object-cover" />
         </div>
       )}

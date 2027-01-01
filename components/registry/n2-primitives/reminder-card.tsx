@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Repeat, X } from "@/lib/icons"
 
 interface ReminderCardProps extends React.ComponentProps<"div"> {
   title: string
@@ -16,10 +17,12 @@ interface ReminderCardProps extends React.ComponentProps<"div"> {
 }
 
 const priorityColors = {
-  low: "border-l-[var(--color-cobalt,#00B0FF)]",
-  medium: "border-l-[var(--color-gold,#FFD740)]",
-  high: "border-l-[var(--color-terracotta)]",
+  low: "bg-status-info",
+  medium: "bg-status-warning",
+  high: "bg-status-danger",
 }
+
+const priorityLabels = { low: "Low priority", medium: "Medium priority", high: "High priority" }
 
 function ReminderCard({
   title,
@@ -43,19 +46,28 @@ function ReminderCard({
       data-portal="https://mzizi.dev/components/reminder-card"
       role="alert"
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border bg-card p-4",
-        priority ? `border-l-[3px] ${priorityColors[priority]}` : "border-border",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         className
       )}
       {...props}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-sm font-medium">{title}</div>
+          <div className="flex items-center gap-2 text-sm font-medium">
+            {priority && (
+              <span
+                data-slot="reminder-card-priority"
+                role="img"
+                aria-label={priorityLabels[priority]}
+                className={cn("size-2 shrink-0 rounded-full", priorityColors[priority])}
+              />
+            )}
+            {title}
+          </div>
           <div
             className={cn(
               "text-xs",
-              isOverdue ? "font-medium text-destructive" : "text-muted-foreground"
+              isOverdue ? "font-medium text-destructive-text" : "text-muted-foreground"
             )}
           >
             {isOverdue ? "Overdue · " : ""}
@@ -64,8 +76,9 @@ function ReminderCard({
           </div>
           {description && <div className="mt-1 text-xs text-muted-foreground">{description}</div>}
           {recurring && (
-            <div className="mt-1 text-sm text-[var(--color-cobalt-text,#00B0FF)]">
-              🔁 {recurrenceLabel || "Recurring"}
+            <div className="mt-1 flex items-center gap-2 text-sm text-status-info-text">
+              <Repeat className="size-4 shrink-0" aria-hidden="true" />
+              {recurrenceLabel || "Recurring"}
             </div>
           )}
         </div>
@@ -75,7 +88,7 @@ function ReminderCard({
             className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
             aria-label="Dismiss"
           >
-            ×
+            <X className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -84,7 +97,7 @@ function ReminderCard({
           {onComplete && (
             <button
               onClick={onComplete}
-              className="h-8 flex-1 rounded-full bg-primary/10 text-xs font-medium text-primary"
+              className="h-8 flex-1 rounded-full bg-primary text-xs font-medium text-primary-foreground"
             >
               Done
             </button>
@@ -92,7 +105,7 @@ function ReminderCard({
           {onSnooze && (
             <button
               onClick={onSnooze}
-              className="h-8 flex-1 rounded-full bg-muted text-xs font-medium text-muted-foreground"
+              className="h-8 flex-1 rounded-full bg-secondary text-xs font-medium text-foreground ring-1 ring-border-control ring-inset"
             >
               Snooze
             </button>

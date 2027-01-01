@@ -54,8 +54,8 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
 
 const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center \
      self-center rounded-full \
-     bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
-     shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
+     bg-primary \
+     shadow-lg \
      transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -81,7 +81,7 @@ const STRIP: &str = "before:absolute before:-top-2 before:bottom-[calc(-1rem-env
 /// The pill: up to five places, a 5px inset round the current one; neither grows with text.
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border \
-     border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border-border bg-card p-[min(0.3125rem,5px)] shadow-[var(--elevation-lg)]";
 
 /// Each item's share of the pill: it starts as wide as one (the `::before`, from [`share`]) and all
 /// give way together when a long name needs a little more, so none runs past the pill.
@@ -119,11 +119,11 @@ const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 
 /// only; its name stays in the link for a screen reader.
 // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
 const ASIDE: &str = "flex-none !p-0 w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] \
-     border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border border-border bg-card shadow-[var(--elevation-lg)]";
 
 /// An item set apart, when it is the current page: a muted disc inside the same 5px inset as the pill's.
 const ASIDE_CURRENT: &str =
-    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),var(--elevation-lg)]";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
@@ -139,10 +139,10 @@ const NAME: &str = "mt-[3px] w-max max-w-full truncate";
 /// The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in
 /// every brand.
 const CURRENT_NAME: &str = "mt-[3px] w-max max-w-full truncate \
-     text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]";
+     text-[color-mix(in_oklab,var(--primary)_70%,var(--foreground))]";
 
 /// The short bar over the current place, on the docked menu only.
-const CURRENT_BAR: &str = "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]";
+const CURRENT_BAR: &str = "absolute -top-[9px] h-[3px] w-7 rounded-full bg-primary";
 
 /// Where the menu sits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -172,7 +172,7 @@ pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
         ""
     };
     let colour = if active {
-        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+        "text-primary"
     } else {
         "text-muted-foreground"
     };

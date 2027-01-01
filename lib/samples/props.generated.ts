@@ -656,6 +656,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "value",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLElement>",
+      "required": false
     }
   ],
   "app-card": [
@@ -2468,6 +2478,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "size",
       "type": "\"default\" | \"sm\"",
+      "required": false
+    },
+    {
+      "name": "edge",
+      "type": "CardEdge",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "CardTone",
       "required": false
     },
     {
@@ -7467,6 +7487,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-connection-notice": [
+    {
+      "name": "state",
+      "type": "ConnectionState",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onlineMessage",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    }
+  ],
   "mzizi-connectivity-bar": [
     {
       "name": "state",
@@ -8316,6 +8358,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "compact",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-error-page": [
+    {
+      "name": "code",
+      "type": "ErrorPageCode",
+      "required": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
       "required": false
     }
   ],
@@ -12020,6 +12099,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "description",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "attention",
+      "type": "TaskAttention | null",
+      "required": false
+    },
+    {
       "name": "state",
       "type": "TaskState",
       "required": true
@@ -14451,19 +14540,14 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "section-error-boundary": [
     {
-      "name": "section",
-      "type": "string",
+      "name": "error",
+      "type": "unknown",
       "required": true
     },
     {
-      "name": "fallback",
-      "type": "ReactNode",
-      "required": false
-    },
-    {
-      "name": "onError",
-      "type": "(error: Error, section: string) => void",
-      "required": false
+      "name": "retry",
+      "type": "() => void",
+      "required": true
     }
   ],
   "section-header": [

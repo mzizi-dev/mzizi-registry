@@ -49,7 +49,7 @@ function MziziBalanceDisplay({
         data-loading
         role="status"
         aria-label="Balance"
-        className="animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-2.5 w-16 rounded bg-muted" />
         <div className="h-7 w-1/3 rounded bg-muted" />
@@ -83,7 +83,7 @@ function MziziBalanceDisplay({
       role="status"
       aria-label="Balance"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-5 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-5 shadow-soft",
         className
       )}
     >
@@ -109,22 +109,22 @@ function MziziBalanceDisplay({
             label: "Send",
             icon: ArrowUpRight,
             action: onSend,
-            color: "var(--color-malachite,#64FFDA)",
+            color: "var(--primary)",
           },
           {
             label: "Receive",
             icon: ArrowDownLeft,
             action: onReceive,
-            color: "var(--color-cobalt,#00B0FF)",
+            color: "var(--primary)",
           },
-          { label: "Swap", icon: Repeat, action: onSwap, color: "var(--color-tanzanite,#B388FF)" },
+          { label: "Swap", icon: Repeat, action: onSwap, color: "var(--primary)" },
         ].map(
           (a) =>
             a.action && (
               <button
                 key={a.label}
                 onClick={a.action}
-                className="flex min-h-[48px] flex-1 flex-col items-center gap-2 rounded-[var(--radius-inner,7px)] py-3 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="flex min-h-[48px] flex-1 flex-col items-center gap-2 rounded-sm py-3 transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <div
                   className="flex size-10 items-center justify-center rounded-full"

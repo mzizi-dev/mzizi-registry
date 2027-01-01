@@ -1,3 +1,15 @@
 {
-  "n6-pages/mzizi-chat-message.rs": "mzizi-roots"
+  "n1-tokens/mzizi-theme-provider.rs": "mzizi-roots",
+  "n1-tokens/site-icon.rs": "mzizi-roots",
+  "n1-tokens/site-icons.rs": "mzizi-roots",
+  "n3-brand/mzizi-ai-context.rs": "mzizi-docs",
+  "n3-brand/mzizi-changelog-renderer.rs": "mzizi-docs",
+  "n3-brand/mzizi-docs-api.rs": "mzizi-docs",
+  "n3-brand/mzizi-docs-engine.rs": "mzizi-docs",
+  "n3-brand/mzizi-seo.rs": "mzizi-discovery",
+  "n5-resilience/mzizi-connectivity-bar.rs": "mzizi-roots",
+  "n6-pages/mzizi-success-screen.rs": "mzizi-roots",
+  "n8-assurance/mzizi-fundi-learning.rs": "mzizi-fundi",
+  "n8-assurance/mzizi-fundi-reporter.rs": "mzizi-fundi",
+  "n8-assurance/mzizi-fundi.rs": "mzizi-fundi"
 }

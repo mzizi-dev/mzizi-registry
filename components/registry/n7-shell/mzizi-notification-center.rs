@@ -59,12 +59,12 @@ pub fn unread_count(notifications: &[Notification]) -> usize {
     notifications.iter().filter(|n| !n.read).count()
 }
 
-const PANEL: &str = "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border";
+const PANEL: &str = "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border";
 const COUNT: &str =
     "rounded-full bg-primary px-1.5 py-0.5 text-sm font-bold text-primary-foreground";
 const MARK_ALL: &str =
     "min-h-[48px] px-2 text-xs text-muted-foreground transition-colors hover:text-foreground";
-const CLOSE: &str = "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const CLOSE: &str = "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const EMPTY: &str = "flex flex-col items-center justify-center py-16 text-sm text-muted-foreground";
 const DISMISS: &str = "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center self-start text-muted-foreground/40 hover:text-muted-foreground";
 

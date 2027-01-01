@@ -40,11 +40,11 @@ interface TimelineDotProps extends React.ComponentProps<"div"> {
 }
 
 const DOT_COLORS: Record<string, string> = {
-  cobalt: "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]",
-  tanzanite: "bg-[var(--color-accent,var(--color-tanzanite,#B388FF))]",
-  malachite: "bg-[var(--status-success,var(--color-malachite,#64FFDA))]",
-  gold: "bg-[var(--status-warning,var(--color-gold,#FFD740))]",
-  terracotta: "bg-[var(--status-error,var(--color-terracotta))]",
+  cobalt: "bg-cobalt",
+  tanzanite: "bg-tanzanite",
+  malachite: "bg-malachite",
+  gold: "bg-gold",
+  terracotta: "bg-terracotta",
   default: "bg-primary",
 }
 
@@ -101,7 +101,7 @@ function TimelineHeading({ className, children, ...props }: TimelineHeadingProps
   return (
     <h4
       data-slot="timeline-heading"
-      className={cn("text-sm leading-tight font-medium", className)}
+      className={cn("text-sm leading-normal font-medium", className)}
       {...props}
     >
       {children}

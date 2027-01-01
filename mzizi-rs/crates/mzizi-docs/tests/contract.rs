@@ -24,11 +24,13 @@ use mzizi_docs::mzizi_ai_context::{
 use mzizi_docs::mzizi_changelog_renderer::{NodeAccent, default_node_styles};
 use mzizi_docs::mzizi_docs_engine::{category_label, default_node_labels, node_label};
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 /// Read a registry component's TypeScript source.
 fn tsx(name: &str) -> String {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n10-documentation")
-        .join(format!("{name}.tsx"));
+    let path = registry_file(&format!("{name}.tsx"));
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }

@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n3-brand/mzizi-success-screen.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n6-pages/mzizi-success-screen.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -53,10 +53,10 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 }
 
 /// The success mineral, used for the default check mark.
-pub const SUCCESS_STROKE: &str = "var(--status-success, var(--color-malachite, #64FFDA))";
+pub const SUCCESS_STROKE: &str = "var(--status-success)";
 
-const PRIMARY: &str = "min-h-[48px] rounded-full bg-[var(--color-cobalt,#00B0FF)] px-6 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
-const SECONDARY: &str = "min-h-[48px] rounded-full bg-muted px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const PRIMARY: &str = "min-h-[48px] rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const SECONDARY: &str = "min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /// What a person can do on the screen. The markup names each one: see [`crate::event`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -135,7 +135,7 @@ pub fn node(props: &MziziSuccessScreenProps) -> Node {
                 el("div")
                     .class(
                         "flex size-16 items-center justify-center rounded-full \
-                        bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15",
+                        bg-status-success/15",
                     )
                     .child(if let Some(icon) = &props.icon {
                         Node::from(icon)

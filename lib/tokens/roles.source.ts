@@ -449,6 +449,16 @@ const ON_CARD_FILL: ThemedValue = {
   light: { background: "container" },
   dark: { background: "raised" },
 };
+/**
+ * A quiet button has to be told from whatever it lies on, the page as well as a card, so it is two steps
+ * from a card, not one (owner, 2027-01-01: "the card and button are the same color", and "Accessibility
+ * wins everytime"). No rung is that far up with its label at Lc 75, so both are values: 1.25:1 or more on
+ * the page and on a card, in both themes.
+ */
+const QUIET_BUTTON_FILL: ThemedValue = {
+  light: { literal: "#DBDAD7" },
+  dark: { literal: "#373532" },
+};
 /** Where the quieter text tiers stand as well: a menu. */
 const ON_PAGE_OR_MENU = [...ON_PAGE, "popover"] as const;
 const MENU_FILL: ThemedValue = {
@@ -1325,7 +1335,7 @@ export const ROLES: readonly Role[] = [
     kind: "fill",
     required: true,
     description: "A quiet button's fill, on the page or on a card.",
-    default: ON_CARD_FILL,
+    default: QUIET_BUTTON_FILL,
     block: "shadcn",
   },
   {

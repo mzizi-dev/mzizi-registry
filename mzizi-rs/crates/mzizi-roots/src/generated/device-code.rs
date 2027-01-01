@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/device-code.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/device-code.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -100,7 +100,7 @@ pub mod text {
 /// The class strings, identical to `DEVICE_CODE_CLASSES` in `device-code-format.ts`.
 pub mod classes {
     /// The root.
-    pub const ROOT: &str = "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] border border-border bg-card text-center text-card-foreground";
+    pub const ROOT: &str = "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-center text-card-foreground";
     /// The root, by size: phone, tv.
     pub const ROOT_SIZE: [&str; 2] = ["max-w-sm gap-6 p-6", "gap-10 p-10"];
     /// The pending panel, by size.
@@ -146,8 +146,8 @@ pub mod classes {
     ];
     /// The status line, by size.
     pub const STATUS: [&str; 2] = [
-        "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
-        "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
+        "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
+        "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
     ];
     /// The pending dot, by size (still under reduced motion).
     pub const DOT: [&str; 2] = [

@@ -24,8 +24,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  lagos: { label: "Lagos", color: "var(--color-cobalt, #00B0FF)" },
-  accra: { label: "Accra", color: "var(--color-tanzanite, #B388FF)" },
+  lagos: { label: "Lagos", color: "var(--chart-1)" },
+  accra: { label: "Accra", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartAreaInteractive({ loading = false }: { loading?: boolean } = {}) {
@@ -46,7 +46,7 @@ export function ChartAreaInteractive({ loading = false }: { loading?: boolean } 
               <button
                 key={city}
                 onClick={() => setActiveCity(city)}
-                className={`rounded-[var(--radius-md,12px)] px-2 py-1 text-xs ${activeCity === city ? "bg-muted font-medium" : ""}`}
+                className={`rounded-[var(--radius-md,12px)] px-2 py-1 text-xs ${activeCity === city ? "bg-secondary font-medium" : ""}`}
               >
                 {config[city].label}
               </button>

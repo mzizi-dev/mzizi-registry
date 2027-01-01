@@ -13,10 +13,10 @@ type MissionStatus = "available" | "in_progress" | "completed" | "locked"
 type MissionDifficulty = "easy" | "medium" | "hard" | "legendary"
 
 const difficultyConfig: Record<MissionDifficulty, { color: string; label: string }> = {
-  easy: { color: "var(--status-success, #64FFDA)", label: "Easy" },
-  medium: { color: "var(--status-warning, #FFD740)", label: "Medium" },
-  hard: { color: "var(--status-error, #FF5252)", label: "Hard" },
-  legendary: { color: "var(--color-tanzanite,#B388FF)", label: "Legendary" },
+  easy: { color: "var(--status-success)", label: "Easy" },
+  medium: { color: "var(--status-warning)", label: "Medium" },
+  hard: { color: "var(--destructive)", label: "Hard" },
+  legendary: { color: "var(--color-tanzanite)", label: "Legendary" },
 }
 
 interface MziziMissionCardProps {
@@ -65,7 +65,7 @@ function MziziMissionCard({
         data-portal="https://mzizi.dev/components/mzizi-mission-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex items-center gap-2">
           <div className="size-8 rounded bg-muted" />
@@ -91,11 +91,11 @@ function MziziMissionCard({
       data-status={status}
       onClick={onClick}
       className={cn(
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10 transition-shadow",
-        onClick && "cursor-pointer hover:shadow-md",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft transition-shadow",
+        onClick && "cursor-pointer hover:ring-1 hover:ring-border",
         isLocked && "opacity-40",
-        isCompleted && "ring-[var(--color-malachite)]/30",
+        isCompleted && "ring-1 ring-status-success/30",
         className
       )}
     >
@@ -103,12 +103,12 @@ function MziziMissionCard({
         {/* Mission icon */}
         <div
           className={cn(
-            "flex size-control-sm shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]",
-            isCompleted ? "bg-[var(--color-malachite)]/15" : "bg-foreground/[0.04]"
+            "flex size-control-sm shrink-0 items-center justify-center rounded-sm",
+            isCompleted ? "bg-status-success/15" : "bg-foreground/[0.04]"
           )}
         >
           {isCompleted ? (
-            <Check className="size-6 text-malachite-text" strokeWidth={2.5} />
+            <Check className="size-6 text-status-success-text" strokeWidth={2.5} />
           ) : isLocked ? (
             <Target className="size-6 text-muted-foreground" />
           ) : (
@@ -140,7 +140,7 @@ function MziziMissionCard({
           <div className="mt-2 flex items-center gap-3 text-xs">
             <span
               className="flex items-center gap-2 font-medium"
-              style={{ color: "var(--color-gold, var(--color-gold,#FFD740))" }}
+              style={{ color: "var(--color-gold)" }}
             >
               <Star className="size-3" />
               {pointsReward} pts

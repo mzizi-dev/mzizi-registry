@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/connection-notice",
+  "title": "ConnectionNotice",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "pattern",
+  "summary": "A line that says the device is offline, that the page is a saved copy, or that changes wait to be sent.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-connection-notice",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/ConnectionNotice.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "mzizi-connection-notice",
+      "identity": "contract"
+    },
+    "rs": null,
+    "related": ["offline-banner", "mzizi-sync-status", "mzizi-update-prompt"]
+  },
+  "props": [
+    {
+      "name": "state",
+      "type": "\"offline\" | \"saved\" | \"waiting\"",
+      "required": false,
+      "values": ["offline", "saved", "waiting"],
+      "description": "What the app knows. Without it, the notice watches the browser's connection."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "Its words, in place of the state's own."
+    },
+    {
+      "name": "onlineMessage",
+      "type": "string",
+      "required": false,
+      "default": "You're back online.",
+      "description": "Said for five seconds when the connection is back."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Close",
+      "description": "The close button's name."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Without `state` it is hidden until the connection drops. It then says so, and says when the connection is back.",
+    "With `state` the app says what it knows: `saved` for a copy kept on the device, `waiting` for changes that are not sent yet.",
+    "A person can close it. It shows again when the connection changes.",
+    "The browser's word is a hint: it says online on a network with no internet. An app that knows better sets `state`.",
+    "It stands at the foot of the screen, above the phone menu, and lets presses through beside it.",
+    "The script is a file of the app's own origin, so a CSP of script-src 'self' holds.",
+    "It carries no class: `styles/pattern/mzizi-status.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "description": "Watching: nothing to say yet.",
+      "props": {}
+    },
+    "offline": {
+      "props": {
+        "state": "offline"
+      }
+    },
+    "saved": {
+      "props": {
+        "state": "saved"
+      }
+    },
+    "waiting": {
+      "props": {
+        "state": "waiting",
+        "message": "3 changes will be sent when you're online."
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["status", "button"],
+    "keyboard": ["Tab reaches the close button. Enter and Space close it."],
+    "focus": ["`--ring` focus ring. The notice never takes the focus."],
+    "aria": [
+      "A polite live region (role=\"status\") that is there from the start, so what it says is read out.",
+      "The picture is hidden from screen readers."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "2.5.8", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--muted",
+      "--popover",
+      "--ring",
+      "--status-success-text",
+      "--status-warning-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--ring`.",
+    "statusColours": ["gold", "malachite"]
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "With `state` the line shows, with no close button. Without it, nothing shows.",
+    "with": "It watches the connection, and a person can close it."
+  },
+  "responsive": ["As wide as its words, up to 35rem, inside the page's edge."],
+  "contract": "contract\n  slot is \"connection-notice\"\n  role is \"status\"\n  uses connection-notice-line\nend",
+  "checks": [
+    {
+      "say": "The live region is there from the start.",
+      "state": "*",
+      "select": "[role=\"status\"][data-slot=\"connection-notice\"]",
+      "count": 1
+    },
+    {
+      "say": "While it watches, nothing shows.",
+      "select": "[data-slot=\"connection-notice-line\"][hidden]",
+      "count": 1
+    },
+    {
+      "say": "It carries the words it will say.",
+      "select": "[data-offline=\"You're offline. What you see may be out of date.\"][data-online=\"You're back online.\"]",
+      "count": 1
+    },
+    {
+      "say": "A state the app knows shows at once.",
+      "state": "offline",
+      "select": "[data-slot=\"connection-notice-line\"]:not([hidden]) [data-slot=\"connection-notice-text\"]",
+      "count": 1,
+      "text": "You're offline. What you see may be out of date."
+    },
+    {
+      "say": "The app's own words win.",
+      "state": "waiting",
+      "select": "[data-slot=\"connection-notice-text\"]",
+      "count": 1,
+      "text": "3 changes will be sent when you're online."
+    },
+    {
+      "say": "The close button has a name, and waits for the script.",
+      "state": "*",
+      "select": "button[aria-label=\"Close\"][hidden]",
+      "count": 1
+    }
+  ]
+}

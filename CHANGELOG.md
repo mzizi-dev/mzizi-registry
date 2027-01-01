@@ -10,6 +10,115 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
+
+Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.
+
+- **N2 holds general parts only.** A part made for one job or one brand, such as `order-summary` or `cart-item`, is in N3.
+- **N6 holds whole pages only.** Parts that were kept there, such as `app-data-table` and `mzizi-search-field`, are in N2 or N3.
+- **Resilience and assurance parts are in N5 and N8**, icons and shared helpers in N1, and the shell's own parts in N7.
+- **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
+- `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
+- Tests in Rust and TypeScript find a part's file by its name.
+
+### Added — one part can fail and the page stays up (2027-01-01, #980)
+
+Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
+
+- **The failed part says so in its own place**, on the soft card, in plain words: "Latest events couldn't load. The rest of the page still works." It has a button to try again. A thing that isn't there (an error with `status: 404`) has a not found version, and a part in a bar a small one. The error's own words are never shown.
+- **Whoever runs the app hears about it.** Every failure is logged, and `onSectionError`, new in the `section-error` module, hands each one to the app's monitoring, the ones inside the shells included. `onSectionRetry` asks for the page's data again when a reader tries a part again: Next.js's `router.refresh()` goes there.
+- **Astro has the boundary too** (`section-error-boundary.astro`, contract `app/section-error-boundary` 1.0.0, in Astro and React). On a page built ahead of time a failure stops the build, so the last good page stays up.
+- **Held in 18 places:** `app-shell`, `discover-shell`, `mzizi-root-layout`, `mzizi-dashboard-layout`, `mzizi-header`, `mzizi-sidebar`, `mzizi-auth-layout`, `mzizi-detail-layout`, `mzizi-detail-page`, `mzizi-feed-page` (row by row), `mzizi-page`, `mzizi-create-page`, `mzizi-reading-page`, `mzizi-settings-page`, `mzizi-profile-page-layout`, `mzizi-tv-nav`, `mzizi-tv-settings` and `mzizi-mini-app-runtime`. Where a header or a menu fails there is still a way on: the top bar takes the place of the app's header, and the dashboard lists its places as plain links.
+- **Trying again** keeps the keyboard where it was and says so when it fails again. Going to another page or another tab clears the failure. Next.js's `redirect()` and `notFound()` pass through.
+- `Button` (`app/button` contract 1.1.0) takes `label`, its name for a screen reader where the words on it don't say enough.
+
+`__tests__/components/one-part-fails.test.tsx` and `__tests__/astro/one-part-fails.test.ts` make one part fail in each place of each of them, and check that the rest is still there.
+
+**Breaking:** `section-error-boundary` installs to `components/ui/`, like every other part (it was `components/`), and takes `EmptyState`'s look with no `className` of its own. An app that has it should install it again and delete the old file.
+
+### Added — every item has a family, which says what it is for (2027-01-01, #975)
+
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Names that open pull requests are about to add, such as `invoice`, `docs-shell` and `deadline`, have their family already, under `upcoming`. Nodes, install names, install paths and the API are unchanged.
+
+### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
+
+Closes #970. Refs mzizi-dev/agent-tools#523.
+
+- **Each component's `docs` text** ends with `npx @nyuchi/mzizi-cli add <name>`, which writes the Astro or React build that fits the project, or names the crate in a Rust one. It was the shadcn line, which writes the React build only. The base layer and the theme keep the shadcn line, because `mz` has no installer for them.
+- **The bundled agent skills** are `@nyuchi/mzizi-skills` 0.40.0. They were 0.33.0, so `/v1/skills` was seven releases behind npm.
+- No component's code changes.
+
+### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
+
+Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
+
+- **One edge.** Where a line is drawn it is `ring-border`. 139 places drew `ring-foreground/10` or `/5`. A menu or panel that floats keeps the stronger one.
+- **One hover.** A row or a quiet button takes a 6% tint of the text colour, and a part with its own fill takes `--secondary`. It was `--muted`, which in dark is under the page: 1.05:1 on the page, and a dark hole in a card. The tint is 1.1:1 or more on every layer, in both themes, in the parts and in `styles/pattern/`.
+- **Buttons stand up in dark.** 64 quiet buttons and chosen tabs were filled with `--muted`, a black hole in a dark card. They take `--secondary`.
+- **Cards do not lift or zoom.** Under a pointer a card gets its hairline. 28 grew a shadow and 12 zoomed.
+- **Shadows.** `--elevation-sm` to `-2xl` are soft ink (6% to 18%, were 15% to 40% black), and dark has its own deeper set, so what floats still shows there. Seven recipes in `styles/pattern/` read the tokens now. Three were made from `--foreground`, which drew a pale glow in dark (the button on the profile cover was one).
+- **A card is soft by default** (owner, 2027-01-01: "the softer card is the default the usual card"). Every card, in React, Astro and Rust and in the shared stylesheets, drops its line for one slight lift, the new `--elevation-soft` (`shadow-soft`). `Card` names its edges: `edge="lift"` (the default), `"line"` (a hairline all the way round) or `"line-lift"` (both), and `tone="cobalt"`, or any of the 21 families, colours the whole hairline where a card has to be told apart (`ui/card` contract 1.1.0).
+- **Layers are automatic** (owner, 2027-01-01: "a lot of our build was struggling to identify and set the different layers in place when needed to and as a default"). The stylesheet paints the page, and each part knows its own layer. A card in a card, in a menu or in a dark dialog steps up by itself, at any depth, with a 7% tint of the text colour. 14 parts that float sat on the card's layer and moved to their own: menus, palettes, prompts and toasts to `popover`, dialogs and sheets to `background`, or `overlay` in dark. The rule and its table are in `design-system/README.md`.
+- **A quiet button is told from any card** (owner, 2027-01-01: "the card and button are the same color", "Accessibility wins everytime"). `Button` with `variant="secondary"` has a 3:1 edge, and its fill is 1.25:1 or more from the page, a card, a menu, a dialog and a card in any of them. `--secondary` is `#dbdad7` in light and `#373532` in dark (were `#e5e4e1` and `#2e2c29`). On a nested layer, a field's, a checkbox's and a button's edge are measured from that layer.
+- **Every part answers the device's own settings.** More contrast or less transparency turns the lift into a 3:1 hairline, more contrast also strengthens every line and sets quiet text in the body colour, forced colours draw an outline where a ring or a lift would vanish, and less motion stops everything but a spinner. They are media queries in the token layer, so an app gets them with the stylesheet. No browser reports bold text, and Safari does not report reduced transparency.
+- **No side edges** (owner, 2027-01-01: "a banned style in Mzizi"). 20 parts had one: event, featured, job, commute, phrase, reminder and error cards, two skeletons, toasts, the event block, the pick list, quotes in three parts, threaded replies, the changelog, the route planner and the current item in the side menu. The colour is a dot, an icon or a tint now, and a quote sits on `--muted`. The side menu's current item is filled, with its icon in the brand colour (`app/side-nav` contract 1.2.0). `EventBlock` mixed its tint with `${color}15`, which is no colour for a `var()`, so it had none.
+- **Mzizi's own icons** replace emoji and typed marks in 54 parts. A mark that carried meaning alone has words for a screen reader.
+- **The Bundu floor.** Body and caption text in 35 more places has a line height of 1.5, and 25 cards that were padded 12px have 14px.
+- **Settings rows.** The line between two rows starts where the words do, and a name sits close to the line under it.
+- **Breaking (Rust, `mzizi-roots`, below 1.0 so in a minor):** `card::RenderProps` gains `edge` and `tone`, so a literal that lists every field must end in `..RenderProps::default()`.
+- **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
+
+`__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
+### Changed — every part takes its colours from the shared roles (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every component", "Accessibility wins everytime"). A part that kept a colour of its own did not change with the app's colour, the theme or the device's contrast setting. About 400 React, Astro and Rust files move; no part is added or removed.
+
+- **One setting recolours an app.** The main action, the chosen item, the unread mark and today's date are `--primary`. 50 parts filled them with a mineral or a colour spelled out by hand, so Approve, Take, Send and Start stayed green or blue in every product.
+- **A state has one pill:** `status-success-container` with its own text, and so on for warning, information, danger and premium. The pairs are measured at Lc 73 or more. `StatusBadge` reads `status-stable`, `-beta`, `-alpha` and `-deprecated`.
+- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike. The reader's toolbar and a detail page without a cover had colours a browser can't read, and have them now.
+- **Text that could not be read.** White text on mint in the connection bar, dark text on dark blue in the alert banner's button, black text on dark red in the offline banner, and the brand's colour on its own tint (3.7:1 in light for some brands). Each now reads 4.5:1 or more.
+- **Charts** read `--chart-1` to `--chart-5`.
+- **One backdrop.** Dialogs, sheets, drawers, alerts and the command palette sit over `--scrim`, softer than the 80% black four of them used.
+- **Three more side edges removed:** the pinned message, the section header (a dot now) and the sample profile's cover. A note card's colour is its whole edge, not a stripe on top.
+- **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
+- **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
+- **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+
+## [4.87.0] - 2027-01-01
+
+Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
+
+### Security — `ws` and `js-yaml` move past five known flaws (2027-01-01, #966)
+
+Refs #967. The overrides hold `ws` at 8.23.4 or later and `js-yaml` at 4.3.3 or later. Both come in through development tools (`wrangler` and `markdownlint-cli2`), so nothing that is deployed changes.
+
+### Fixed — an amount can be typed with cents (2027-01-01, #966)
+
+Closes #956. `currency-input`, `send-money-flow` and `split-bill` dropped the decimal point as it was typed, so 12.50 became 1250. The field now keeps what was typed while it still stands for the amount, through `readAmount` and `amountText`, new in `money`. In `send-money-flow` an amount can also be cleared.
+
+These parts are copied into an app when it installs them, so an app that has one should install it again. Each of them now installs `lib/money.ts` too. A comma as the decimal sign (`12,50`) is still dropped, as before.
+
+## [4.86.0] - 2026-12-30
+
+Releases the changes merged since 4.85.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.29.0, the shared task row description and attention markers, and the accumulated resilience, navigation, map and security improvements below.
+
+### Added — reusable task row descriptions and attention markers (2026-12-30)
+
+Refs #959. The shared Astro and React task item contract accepts an optional task description and an app-owned attention signal (unread or needs attention) with a localized reason. A project-scoped Mzizi primary token colours the marker. Task state and progress remain app-owned; no executor, persistence or permission behaviour is introduced.
+
+### Changed — check registry Mzizi components with released CLI 0.19.0 (2026-12-30)
+
+Refs mzizi-dev/mzizi-cli#41. Use the current signed, published CLI for the registry language and contract checks instead of 0.18.0. The component files and contracts are unchanged.
+
+### Security — update the ESLint minimatch dependency (2026-12-30, #962)
+
+Raise the existing minimatch override to 11.0.31 to resolve [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). No audit exceptions or component changes.
+
+### Changed — Mzizi Roots crates 0.29.0
+
+Release the framework-free Rust ChatMessage implementation from #958 through crates.io, including its contract and escaping tests. The registry remains the canonical source; consumers can adopt the published crate instead of copying it. Refs #959.
+
 ### Added — framework-free Rust chat messages (2026-12-30, #958)
 
 Refs #959. `mzizi-roots::components::chat_message` renders the existing chat message contract without Dioxus, with explicit receipts, escaped text, and host-provided attachments and actions. The same Mzizi styling hooks serve human and AI conversations. Unknown receipts stay absent, and the app owns permissions and delivery state.
@@ -38,6 +147,16 @@ Refs #702.
 
 - **No classes:** without the new `tailwind` feature of `mzizi-roots` (on by default) a component writes its attributes and no class, for a project that styles it from `tokens.css`. The README says which components write classes.
 - **Contracts:** the checker the crates' own suites use is `mzizi_roots::contract`, behind the `contract` feature. Give it a component's `CONTRACT` and the HTML of any renderer, and `Case::failures` lists what that HTML breaks.
+
+### Added — `mzizi-error-page` and `mzizi-connection-notice`: what an app shows when something fails (2026-12-29, #953)
+
+Refs #472. No resilience component had an Astro build, so a site on Astro wrote its own. Both are in Astro and React with one contract each (`app/error-page` and `app/connection-notice` 1.0.0), carry no class, and are drawn by the new `styles/pattern/mzizi-status.css`.
+
+- **`mzizi-error-page`:** 403, 404, 500, 503 and offline, each in plain words that say what to do next, with a link to try again and one to the start page. It needs no script, so an app can save it on the device. It never claims that someone has been told of the fault.
+- **`mzizi-connection-notice`:** a line at the foot of the screen, above the phone menu. It says when the connection drops and when it is back, or what the app itself knows: this is a saved copy, or changes wait to be sent. It covers no control, and a person can close it.
+- **`mzizi-status-words`:** the words of both, in one place.
+
+The older `error-page` and `offline-banner` do not change.
 
 ### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 

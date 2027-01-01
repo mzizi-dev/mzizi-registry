@@ -62,7 +62,7 @@ export function MziziActionSheet({
   return (
     <>
       {/* Scrim */}
-      <div className="fixed inset-0 z-50 bg-[var(--scrim,rgba(0,0,0,0.6))]" onClick={onClose} />
+      <div className="fixed inset-0 z-50 bg-scrim" onClick={onClose} />
 
       {/* Sheet */}
       <div
@@ -73,7 +73,7 @@ export function MziziActionSheet({
         aria-label="Actions"
         aria-modal="true"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 rounded-t-[var(--radius-xl,17px)] border-t border-border bg-[var(--overlay,var(--card))]",
+          "fixed inset-x-0 bottom-0 z-50 rounded-t-[var(--radius-xl,17px)] border-t border-border bg-background dark:bg-overlay",
           "animate-in pb-[env(safe-area-inset-bottom)] slide-in-from-bottom",
           className
         )}
@@ -99,8 +99,8 @@ export function MziziActionSheet({
               }}
               className={cn(
                 "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium transition-colors",
-                "min-h-[48px] hover:bg-muted",
-                action.destructive ? "text-red-400" : "text-foreground"
+                "min-h-[48px] hover:bg-foreground/6",
+                action.destructive ? "text-destructive-text" : "text-foreground"
               )}
             >
               {action.icon && <span className="text-base">{action.icon}</span>}
@@ -113,7 +113,7 @@ export function MziziActionSheet({
         <div className="px-2 pb-3">
           <button
             onClick={onClose}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-muted text-sm font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Cancel
           </button>

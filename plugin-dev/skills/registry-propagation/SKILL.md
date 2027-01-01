@@ -19,7 +19,7 @@ mzizi-registry main (a release, e.g. v4.25.0)
    |
    +--> mzizi-api         scripts/registry-ref.json      -> api.mzizi.dev   (build:data, parity)
    +--> mzizi-mcp         mzizi-mcp/registry.pin.json    -> mcp.mzizi.dev   (agent-tools)
-   +--> @bundu/ui         scripts/registry-ref.json      -> npm @bundu/ui   (packages-npm; registry:sync)
+   +--> @bundu/ui         scripts/registry-ref.json      -> npm @bundu/ui   (bundu-sdk; registry:sync)
    |
    +--> mzizi-site        builds from api.mzizi.dev      -> mzizi.dev       (counts in verify-rendered.py)
    +--> mzizi-docs        facts checked against the API  -> docs.mzizi.dev  (check-freshness.mjs)
@@ -77,7 +77,7 @@ Each arrow is a PR on `staging` of the receiving repo, then a release of that re
    `pnpm --filter @nyuchi/mzizi-mcp generate` (or the package's `test`) so the bundled data
    rebuilds, and fix any test that counts registry data. A change to what the MCP serves is a
    package version bump (next minor above npm) and a CHANGELOG section.
-4. **`@bundu/ui`** (packages-npm, base `staging`). Move `ref` in `scripts/registry-ref.json`, then:
+4. **`@bundu/ui`** (bundu-sdk, base `main`). Move `ref` in `scripts/registry-ref.json`, then:
 
    ```bash
    pnpm install --frozen-lockfile
@@ -146,7 +146,7 @@ gh api repos/mzizi-dev/mzizi-registry/commits/main --jq '.sha[0:12]'
 | API pin      | `scripts/registry-ref.json` `ref` on `main` and on `staging`     | the released commit       | `gh api "repos/mzizi-dev/mzizi-api/contents/scripts/registry-ref.json?ref=main" --jq .content \| base64 -d`     |
 | MCP live     | `catalogue.json` `source.registry` and `version`                 | the released commit       | `bash "$V" mcp`                                                                                                 |
 | MCP pin      | `mzizi-mcp/registry.pin.json` `ref` on `main`                    | the released commit       | `gh api "repos/mzizi-dev/agent-tools/contents/mzizi-mcp/registry.pin.json?ref=main" --jq .content \| base64 -d` |
-| UI pin       | `scripts/registry-ref.json` `ref` in packages-npm                | the released commit       | `gh api "repos/mzizi-dev/packages-npm/contents/scripts/registry-ref.json?ref=main" --jq .content \| base64 -d`  |
+| UI pin       | `scripts/registry-ref.json` `ref` in bundu-sdk                   | the released commit       | `gh api "repos/mzizi-dev/bundu-sdk/contents/scripts/registry-ref.json?ref=main" --jq .content \| base64 -d`     |
 | UI on npm    | `@bundu/ui` `latest`                                             | the version that was cut  | `npm view @bundu/ui version`                                                                                    |
 | Skills (npm) | `@nyuchi/mzizi-skills` `latest`                                  | the version that was cut  | `npm view @nyuchi/mzizi-skills version`                                                                         |
 | Skills (MCP) | `catalogue.json` `skills.version`                                | the same version          | `curl -s https://mcp.mzizi.dev/catalogue.json \| grep -o '"skills":{"version":"[^"]*"'`                         |

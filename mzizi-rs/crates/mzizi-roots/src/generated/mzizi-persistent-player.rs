@@ -54,8 +54,8 @@ pub fn clamp_progress(progress: f64) -> f64 {
     progress.clamp(0.0, 100.0)
 }
 
-const CONTROL: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const CLOSE: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted";
+const CONTROL: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const CLOSE: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6";
 
 /// What a person can do on the player. The markup names each one: see [`crate::event`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

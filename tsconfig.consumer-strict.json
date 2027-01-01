@@ -6,7 +6,7 @@
     "noEmit": true
   },
   "include": [
-    "components/registry/n2-primitives/markdown-parse.ts",
-    "components/registry/n2-primitives/markdown-renderer.tsx"
+    "components/registry/n3-brand/markdown-parse.ts",
+    "components/registry/n3-brand/markdown-renderer.tsx"
   ]
 }

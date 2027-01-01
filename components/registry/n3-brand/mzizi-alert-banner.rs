@@ -28,8 +28,8 @@ pub const CONTRACT: &str = r#"contract
   portal is "https://mzizi.dev/components/mzizi-alert-banner"
   role is "alert"
   every alert_severity label not_empty
-  watch.mineral uses "--severity-cold"
-  severe.mineral uses "--severity-severe"
+  watch.mineral uses "--status-info"
+  severe.mineral uses "--destructive"
   button "Dismiss" min_height 48
   button "View Details" min_height 48
 end"#;
@@ -37,11 +37,11 @@ end"#;
 /// How serious the alert is. Matches `severityConfig` in the `.tsx`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AlertSeverity {
-    /// Heads-up; cobalt surface.
+    /// Heads-up; the information role.
     Watch,
-    /// Take care; terracotta.
+    /// Take care; the warning role.
     Moderate,
-    /// Act now; the severe mineral on a gold surface.
+    /// Act now; the destructive role.
     Severe,
 }
 
@@ -49,23 +49,23 @@ impl AlertSeverity {
     /// Every severity, for exhaustive checks.
     pub const ALL: [Self; 3] = [Self::Watch, Self::Moderate, Self::Severe];
 
-    /// The mineral: label colour and details-button fill.
+    /// The status role mixed at 8% into the card surface.
     #[must_use]
     pub const fn mineral(self) -> &'static str {
         match self {
-            Self::Watch => "var(--severity-cold, #3B82F6)",
-            Self::Moderate => "var(--severity-high,var(--color-terracotta))",
-            Self::Severe => "var(--severity-severe, #EF4444)",
+            Self::Watch => "var(--status-info)",
+            Self::Moderate => "var(--status-warning)",
+            Self::Severe => "var(--destructive)",
         }
     }
 
-    /// The colour mixed at 8% into the card surface.
+    /// The label's text tier: readable at caption size in both themes.
     #[must_use]
-    pub const fn surface(self) -> &'static str {
+    pub const fn text(self) -> &'static str {
         match self {
-            Self::Watch => "var(--color-cobalt,#00B0FF)",
-            Self::Moderate => "var(--color-terracotta)",
-            Self::Severe => "var(--color-gold,#FFD740)",
+            Self::Watch => "text-status-info-text",
+            Self::Moderate => "text-status-warning-text",
+            Self::Severe => "text-destructive-text",
         }
     }
 
@@ -111,9 +111,8 @@ pub fn validity_line(valid_from: Option<&str>, valid_until: Option<&str>) -> Opt
     }
 }
 
-const DISMISS: &str = "min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
-const DETAILS: &str =
-    "min-h-[48px] rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80";
+const DISMISS: &str = "min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const DETAILS: &str = "min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80";
 
 /// What a person can do on an alert. The markup names each one: see [`crate::event`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -192,7 +191,6 @@ impl MziziAlertBannerProps {
 pub fn node(props: &MziziAlertBannerProps) -> Node {
     let severity = props.severity;
     let mineral = severity.mineral();
-    let surface = severity.surface();
     let validity = validity_line(props.valid_from.as_deref(), props.valid_until.as_deref());
     let areas = props.areas.join(", ");
     Node::from(
@@ -212,7 +210,7 @@ pub fn node(props: &MziziAlertBannerProps) -> Node {
             .attr(
                 "style",
                 format_args!(
-                    "background-color: color-mix(in srgb, {surface} 8%, \
+                    "background-color: color-mix(in srgb, {mineral} 8%, \
                     var(--card));"
                 ),
             )
@@ -225,8 +223,10 @@ pub fn node(props: &MziziAlertBannerProps) -> Node {
                             .child(el("span").child(severity.icon()))
                             .child(
                                 el("span")
-                                    .class("text-xs font-bold tracking-wider uppercase")
-                                    .attr("style", format_args!("color: {mineral};"))
+                                    .class(format_args!(
+                                        "text-xs font-bold tracking-wider uppercase {}",
+                                        severity.text()
+                                    ))
                                     .text(format_args!("{} — {}", severity.label(), props.r#type)),
                             ),
                     )
@@ -273,13 +273,6 @@ pub fn node(props: &MziziAlertBannerProps) -> Node {
                 el("button")
                     .attr("type", "button")
                     .class(DETAILS)
-                    .attr(
-                        "style",
-                        format_args!(
-                            "background-color: {mineral}; color: var(--foreground, \
-                            #0A0A0A);"
-                        ),
-                    )
                     .on("click", "details")
                     .text("View Details")
             })),

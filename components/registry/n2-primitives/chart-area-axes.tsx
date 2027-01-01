@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  rainfall: { label: "Rainfall (mm)", color: "var(--color-tanzanite, #B388FF)" },
+  rainfall: { label: "Rainfall (mm)", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartAreaAxes({ loading = false }: { loading?: boolean } = {}) {

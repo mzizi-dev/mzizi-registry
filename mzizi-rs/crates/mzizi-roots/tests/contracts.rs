@@ -112,6 +112,12 @@ fn render_state(registry: &str) -> String {
                 Some("sm") => card::CardSize::Sm,
                 _ => card::CardSize::Default,
             },
+            edge: match prop("edge").as_deref() {
+                Some("line-lift") => card::CardEdge::LineLift,
+                Some("line") => card::CardEdge::Line,
+                _ => card::CardEdge::Lift,
+            },
+            tone: prop("tone").unwrap_or_default(),
             loading: flag("loading"),
             class: class(),
             children: slot_children(),

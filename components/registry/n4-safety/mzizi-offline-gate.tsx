@@ -21,10 +21,10 @@ const REQUIREMENT_ORDER: Record<ConnectivityRequirement, number> = {
 }
 
 const STATE_CONFIG: Record<ConnectivityState, { color: string; label: string }> = {
-  online: { color: "var(--connection-online, #22C55E)", label: "Connected" },
-  "edge-only": { color: "var(--connection-syncing, #3B82F6)", label: "Edge Connected" },
-  "cached-only": { color: "var(--connection-cached, #F59E0B)", label: "Using Saved Data" },
-  offline: { color: "var(--connection-offline, #EF4444)", label: "Offline" },
+  online: { color: "var(--status-success)", label: "Connected" },
+  "edge-only": { color: "var(--status-info)", label: "Edge Connected" },
+  "cached-only": { color: "var(--status-warning)", label: "Using Saved Data" },
+  offline: { color: "var(--destructive)", label: "Offline" },
 }
 
 interface MziziOfflineGateProps {
@@ -80,7 +80,7 @@ export function MziziOfflineGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >

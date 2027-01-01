@@ -20,8 +20,8 @@ pub const CONTRACT: &str = r#"contract
   portal is "https://mzizi.dev/components/mzizi-suitability-card"
   role is "article"
   every suitability_level label not_empty
-  excellent.color uses "--color-malachite"
-  unsuitable.color uses "--color-destructive"
+  excellent.color uses "--status-success"
+  unsuitable.color uses "--destructive"
 end"#;
 
 /// How suitable the thing is. Matches `levelConfig` in the `.tsx`.
@@ -53,11 +53,11 @@ impl SuitabilityLevel {
     #[must_use]
     pub const fn color(self) -> &'static str {
         match self {
-            Self::Excellent => "var(--color-malachite, #64FFDA)",
-            Self::Good => "var(--color-cobalt, #00B0FF)",
-            Self::Fair => "var(--color-gold, #FFD740)",
-            Self::Poor => "var(--color-terracotta)",
-            Self::Unsuitable => "var(--color-destructive, #FF5252)",
+            Self::Excellent => "var(--status-success)",
+            Self::Good => "var(--status-info)",
+            Self::Fair => "var(--status-warning)",
+            Self::Poor => "var(--status-danger)",
+            Self::Unsuitable => "var(--destructive)",
         }
     }
 
@@ -110,7 +110,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str = "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const ROOT: &str = "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /// Props of this component.
 #[derive(Debug, Clone, PartialEq)]
@@ -165,8 +165,7 @@ pub fn node(props: &MziziSuitabilityCardProps) -> Node {
                 .attr("role", "article")
                 .class(
                     "flex animate-pulse items-center gap-3 \
-                    rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 \
-                    ring-foreground/10",
+                    rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
                 )
                 .child(el("div").class("size-10 rounded-[var(--radius-sm,7px)] bg-muted"))
                 .child(
@@ -242,7 +241,7 @@ mod tests {
     #[test]
     fn the_tint_mixes_the_level_colour() {
         let s = tint_style(SuitabilityLevel::Fair);
-        assert!(s.contains("color-mix(in srgb, var(--color-gold, #FFD740) 15%, transparent)"));
-        assert!(s.contains("color: var(--color-gold, #FFD740);"));
+        assert!(s.contains("color-mix(in srgb, var(--status-warning) 15%, transparent)"));
+        assert!(s.contains("color: var(--status-warning);"));
     }
 }

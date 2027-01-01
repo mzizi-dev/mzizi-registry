@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n7-shell/mzizi-connectivity-bar.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n5-resilience/mzizi-connectivity-bar.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -69,14 +69,14 @@ impl ConnectionState {
         }
     }
 
-    /// CSS colour expression, byte-identical to the `.tsx`.
+    /// The status container and its text, byte-identical to the `.tsx`.
     #[must_use]
-    pub const fn colour(self) -> &'static str {
+    pub const fn tone(self) -> &'static str {
         match self {
-            Self::Online => "var(--connection-online, var(--status-success, #64FFDA))",
-            Self::Syncing => "var(--connection-syncing, var(--status-info, #00B0FF))",
-            Self::Cached => "var(--connection-cached, var(--status-warning, #FFD740))",
-            Self::Offline => "var(--connection-offline, var(--status-error, #FF5252))",
+            Self::Online => "bg-status-success-container text-status-success-on-container",
+            Self::Syncing => "bg-status-info-container text-status-info-on-container",
+            Self::Cached => "bg-status-warning-container text-status-warning-on-container",
+            Self::Offline => "bg-destructive-container text-destructive-text",
         }
     }
 
@@ -92,10 +92,12 @@ impl ConnectionState {
     }
 }
 
-const ROOT: &str = "flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-medium text-white transition-all";
-const SPINNER: &str = "size-3 animate-spin rounded-full border-2 border-white/30 border-t-white";
+const ROOT: &str =
+    "flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-medium transition-all";
+const SPINNER: &str =
+    "size-3 animate-spin rounded-full border-2 border-current/30 border-t-current";
 /// The `.tsx` says `pointer-coarse:min-h-touch-min`. See the module docs.
-const RETRY: &str = "ml-2 min-h-[48px] underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const RETRY: &str = "ml-2 min-h-[48px] underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
 /// What a person can do on the bar. The markup names each one: see [`crate::event`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -164,8 +166,6 @@ pub fn node(props: &ConnectivityBarProps) -> Node {
         .message
         .clone()
         .unwrap_or_else(|| state.default_label().to_owned());
-    let colour = state.colour();
-    let style = format!("background-color: {colour};");
 
     Node::from(
         el("div")
@@ -177,9 +177,8 @@ pub fn node(props: &ConnectivityBarProps) -> Node {
             .attr("data-state", state.as_str())
             .attr("role", "status")
             .attr("aria-live", "polite")
-            .class(ROOT)
+            .class(format_args!("{ROOT} {}", state.tone()))
             .extra_class(&props.class)
-            .attr("style", style)
             .attrs(&props.attributes)
             .child((state == ConnectionState::Syncing).then(|| el("div").class(SPINNER)))
             .child(el("span").text(label))

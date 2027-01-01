@@ -9,6 +9,7 @@ pub const UNSTYLED: &[&str] = &[
     "card",
     "map-zoom",
     "markdown-renderer",
+    "mzizi-chat-message",
     "mzizi-map-sheet",
     "mzizi-timeline-scrubber",
     "order-summary",

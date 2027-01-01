@@ -31,7 +31,7 @@ const layoutVariants = cva("", {
   variants: {
     layout: {
       inline:
-        "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 ring-1 ring-foreground/10",
+        "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft",
       grid: "grid gap-3",
     },
   },
@@ -115,7 +115,7 @@ function MziziStatsRow({
     >
       {stats.map((stat, i) => {
         const Icon = stat.icon
-        const iconColor = stat.color || "var(--color-malachite)"
+        const iconColor = stat.color || "var(--primary)"
         const isPositiveTrend = stat.trend?.startsWith("+")
         const isNegativeTrend = stat.trend?.startsWith("-")
 
@@ -124,11 +124,11 @@ function MziziStatsRow({
           return (
             <div
               key={i}
-              className="flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10"
+              className="flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft"
             >
               <div className="flex items-start justify-between">
                 <div
-                  className="flex size-8 items-center justify-center rounded-[var(--radius-inner,7px)]"
+                  className="flex size-8 items-center justify-center rounded-sm"
                   style={{ backgroundColor: `color-mix(in srgb, ${iconColor} 20%, transparent)` }}
                 >
                   <Icon className="size-4" style={{ color: iconColor }} />
@@ -137,8 +137,8 @@ function MziziStatsRow({
                   <span
                     className={cn(
                       "text-sm font-medium",
-                      isPositiveTrend && "text-emerald-400",
-                      isNegativeTrend && "text-red-400",
+                      isPositiveTrend && "text-status-success-text",
+                      isNegativeTrend && "text-destructive-text",
                       !isPositiveTrend && !isNegativeTrend && "text-muted-foreground"
                     )}
                   >
@@ -156,7 +156,7 @@ function MziziStatsRow({
         return (
           <div key={i} className="flex min-w-[120px] items-center gap-2">
             <div
-              className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]"
+              className="flex size-8 shrink-0 items-center justify-center rounded-sm"
               style={{ backgroundColor: `color-mix(in srgb, ${iconColor} 20%, transparent)` }}
             >
               <Icon className="size-4" style={{ color: iconColor }} />
@@ -169,8 +169,8 @@ function MziziStatsRow({
                   <span
                     className={cn(
                       "text-sm font-medium",
-                      isPositiveTrend && "text-emerald-400",
-                      isNegativeTrend && "text-red-400"
+                      isPositiveTrend && "text-status-success-text",
+                      isNegativeTrend && "text-destructive-text"
                     )}
                   >
                     {stat.trend}

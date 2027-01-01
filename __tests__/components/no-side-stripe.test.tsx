@@ -37,7 +37,7 @@ const expectNoSideStripe = (el: HTMLElement) => {
 };
 
 describe("no coloured side stripe", () => {
-  it("mzizi-listing-card row: full ring outline, mineral only in the category badge", () => {
+  it("mzizi-listing-card row: the soft lift, no side edge, mineral only in the category badge", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziListingCard
@@ -49,19 +49,19 @@ describe("no coloured side stripe", () => {
       ),
     );
     expectNoSideStripe(el);
-    expect(el.className).toContain("ring-1");
+    expect(el.className).toContain("shadow-soft");
     expect(el.className).toContain("px-3.5");
-    expect(el.innerHTML).toContain("var(--color-gold)");
+    expect(el.innerHTML).toContain("bg-gold-container");
   });
 
-  it("mzizi-place-card row: full ring outline, mineral only in the icon tile", () => {
+  it("mzizi-place-card row: the soft lift, no side edge, mineral only in the icon tile", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziPlaceCard name="Harare Gardens" mineral="malachite" />,
       ),
     );
     expectNoSideStripe(el);
-    expect(el.className).toContain("ring-1");
+    expect(el.className).toContain("shadow-soft");
     expect(el.className).toContain("px-3.5");
   });
 

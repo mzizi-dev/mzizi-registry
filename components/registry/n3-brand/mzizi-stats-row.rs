@@ -40,7 +40,7 @@ pub const CONTRACT: &str = r#"contract
   label is "Statistics"
   layout is "inline"
   stats_layout.inline class uses "--radius-card"
-  every trend_direction class in "text-emerald-400" "text-red-400" "text-muted-foreground"
+  every trend_direction class in "text-status-success-text" "text-destructive-text" "text-muted-foreground"
 end"#;
 
 /// Layout. Matches `layoutVariants` in the `.tsx`.
@@ -62,7 +62,7 @@ impl StatsLayout {
     pub const fn classes(self) -> &'static str {
         match self {
             Self::Inline => {
-                "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 ring-1 ring-foreground/10"
+                "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 shadow-soft"
             }
             Self::Grid => "grid gap-3",
         }
@@ -133,8 +133,8 @@ impl TrendDirection {
     #[must_use]
     pub const fn class(self) -> &'static str {
         match self {
-            Self::Up => "text-emerald-400",
-            Self::Down => "text-red-400",
+            Self::Up => "text-status-success-text",
+            Self::Down => "text-destructive-text",
             Self::Flat => "text-muted-foreground",
         }
     }
@@ -143,15 +143,15 @@ impl TrendDirection {
     #[must_use]
     pub const fn inline_class(self) -> &'static str {
         match self {
-            Self::Up => "text-emerald-400",
-            Self::Down => "text-red-400",
+            Self::Up => "text-status-success-text",
+            Self::Down => "text-destructive-text",
             Self::Flat => "",
         }
     }
 }
 
 /// The default icon square colour.
-pub const DEFAULT_COLOR: &str = "var(--color-malachite)";
+pub const DEFAULT_COLOR: &str = "var(--primary)";
 
 /// One stat.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -282,7 +282,7 @@ pub fn node(props: &MziziStatsRowProps) -> Node {
                         el("div")
                             .class(
                                 "flex flex-col gap-2 rounded-[var(--radius-card,14px)] \
-                                bg-card p-4 ring-1 ring-foreground/10",
+                                bg-card p-4 shadow-soft",
                             )
                             .child(
                                 el("div")
@@ -291,7 +291,7 @@ pub fn node(props: &MziziStatsRowProps) -> Node {
                                         el("div")
                                             .class(
                                                 "flex size-8 items-center justify-center \
-                                                rounded-[var(--radius-inner,7px)]",
+                                                rounded-sm",
                                             )
                                             .attr("style", square)
                                             .child(
@@ -335,7 +335,7 @@ pub fn node(props: &MziziStatsRowProps) -> Node {
                                 el("div")
                                     .class(
                                         "flex size-8 shrink-0 items-center justify-center \
-                                        rounded-[var(--radius-inner,7px)]",
+                                        rounded-sm",
                                     )
                                     .attr("style", square)
                                     .child(

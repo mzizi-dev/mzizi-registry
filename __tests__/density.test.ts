@@ -40,6 +40,7 @@ import {
   TYPE,
   TYPE_STEPS,
 } from "../scripts/render-globals-css";
+import { registryFile } from "./helpers/registry-file";
 
 const ROOT = join(__dirname, "..");
 const CSS = readFileSync(
@@ -316,10 +317,7 @@ describe("components take their size from the roles", () => {
   ];
   it("button and input carry no hard-coded 48px or 56px height", () => {
     for (const f of files) {
-      const src = readFileSync(
-        join(ROOT, "components/registry/n2-primitives", f),
-        "utf8",
-      );
+      const src = readFileSync(registryFile(f), "utf8");
       const classes = [
         ...src.matchAll(/"([^"\n]*\b(?:h|size)-(?:12|14)\b[^"\n]*)"/g),
       ].map((m) => m[1]);

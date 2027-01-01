@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Flame, Languages, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -62,7 +63,7 @@ export function MziziLessonCard({
         data-portal="https://mzizi.dev/components/mzizi-lesson-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
@@ -75,9 +76,9 @@ export function MziziLessonCard({
       </div>
     )
   const diffColors = {
-    beginner: "var(--color-malachite,#64FFDA)",
-    intermediate: "var(--color-cobalt,#00B0FF)",
-    advanced: "var(--color-tanzanite,#B388FF)",
+    beginner: "var(--color-malachite)",
+    intermediate: "var(--color-cobalt)",
+    advanced: "var(--color-tanzanite)",
   }
   return (
     <div
@@ -86,20 +87,26 @@ export function MziziLessonCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         locked && "opacity-60",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm,7px)] bg-[var(--color-cobalt,#00B0FF)]/10 text-lg">
-          {locked ? "🔒" : "🗣"}
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm,7px)] bg-primary/10 text-lg">
+          {locked ? (
+            <>
+              <Lock className="size-5" aria-hidden="true" />
+              <span className="sr-only">Locked</span>
+            </>
+          ) : (
+            <Languages className="size-5" aria-hidden="true" />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <h3
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {title}
           </h3>
@@ -109,8 +116,10 @@ export function MziziLessonCard({
           </p>
         </div>
         {streak != null && streak > 0 && (
-          <div className="flex shrink-0 items-center gap-2 rounded-full bg-[var(--color-gold,#FFD740)]/10 px-2 py-0.5 text-sm font-bold text-[var(--color-gold-text,#FFD740)]">
-            🔥 {streak}
+          <div className="flex shrink-0 items-center gap-2 rounded-full bg-status-warning-container px-2 py-0.5 text-sm font-bold text-status-warning-on-container">
+            <Flame className="size-4" aria-hidden="true" />
+            <span className="sr-only">Streak</span>
+            {streak}
           </div>
         )}
       </div>
@@ -126,7 +135,7 @@ export function MziziLessonCard({
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-[var(--color-cobalt,#00B0FF)] transition-all"
+              className="h-full rounded-full bg-primary transition-all"
               style={{ width: `${Math.min(progress, 100)}%` }}
             />
           </div>
@@ -153,7 +162,7 @@ export function MziziLessonCard({
               e.stopPropagation()
               onStart()
             }}
-            className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-[var(--color-cobalt,#00B0FF)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+            className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-80"
           >
             {progress > 0 ? "Continue" : "Start"}
           </button>

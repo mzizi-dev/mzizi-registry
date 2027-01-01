@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight, ArrowUp } from "@/lib/icons"
 
 interface AnalyticsDashboardCardProps extends React.ComponentProps<"div"> {
   title: string
@@ -36,7 +37,7 @@ function AnalyticsDashboardCard({
       data-slot="analytics-dashboard-card"
       data-portal="https://mzizi.dev/components/analytics-dashboard-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-center justify-between">
@@ -58,13 +59,19 @@ function AnalyticsDashboardCard({
               className={cn(
                 "font-medium",
                 trend === "up"
-                  ? "text-[var(--color-malachite-text,#64FFDA)]"
+                  ? "text-status-success-text"
                   : trend === "down"
-                    ? "text-destructive"
+                    ? "text-destructive-text"
                     : "text-muted-foreground"
               )}
             >
-              {trend === "up" ? "↑" : trend === "down" ? "↓" : "→"}
+              {trend === "up" ? (
+                <ArrowUp className="size-4" />
+              ) : trend === "down" ? (
+                <ArrowDown className="size-4" />
+              ) : (
+                <ArrowRight className="size-4" />
+              )}
             </span>
           )}
           {changePct !== undefined && (
@@ -72,9 +79,9 @@ function AnalyticsDashboardCard({
               className={cn(
                 "font-medium",
                 changePct > 0
-                  ? "text-[var(--color-malachite-text,#64FFDA)]"
+                  ? "text-status-success-text"
                   : changePct < 0
-                    ? "text-destructive"
+                    ? "text-destructive-text"
                     : "text-muted-foreground"
               )}
             >
@@ -93,7 +100,7 @@ function AnalyticsDashboardCard({
             return (
               <div
                 key={i}
-                className="flex-1 rounded-t-[1px] bg-[var(--color-malachite,#64FFDA)]/30"
+                className="flex-1 rounded-t-[1px] bg-primary/30"
                 style={{ height: `${Math.max(2, height)}%` }}
               />
             )

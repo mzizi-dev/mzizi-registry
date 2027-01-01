@@ -37,7 +37,7 @@ export function KPICard({
   return (
     <div
       data-slot="kpi-card"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -51,9 +51,9 @@ export function KPICard({
           className={cn(
             "mt-0.5 text-xs font-medium",
             derivedTrend === "up"
-              ? "text-[var(--status-success,#64FFDA)]"
+              ? "text-status-success-text"
               : derivedTrend === "down"
-                ? "text-[var(--status-error,#FF5252)]"
+                ? "text-destructive-text"
                 : "text-muted-foreground"
           )}
         >

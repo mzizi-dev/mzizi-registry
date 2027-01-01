@@ -253,7 +253,10 @@ export function searchNav(groups: NavGroup[], query: string) {
  * a press on the page still close it, so nothing depends on the gesture (WCAG
  * 2.5.1). Returns what stops it.
  */
-export function closeOnSwipe(shell: HTMLElement, side: HTMLElement): () => void {
+export function closeOnSwipe(
+  shell: HTMLElement,
+  side: HTMLElement,
+): () => void {
   let from: { id: number; x: number; y: number; at: number } | null = null;
   let dragging = false;
   const rest = () => {
@@ -263,7 +266,12 @@ export function closeOnSwipe(shell: HTMLElement, side: HTMLElement): () => void 
     shell.style.removeProperty("--app-drag");
   };
   const down = (e: PointerEvent) => {
-    if (e.pointerType === "mouse" || !e.isPrimary || !side.matches(":popover-open")) return;
+    if (
+      e.pointerType === "mouse" ||
+      !e.isPrimary ||
+      !side.matches(":popover-open")
+    )
+      return;
     from = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
   };
   const move = (e: PointerEvent) => {
@@ -294,7 +302,10 @@ export function closeOnSwipe(shell: HTMLElement, side: HTMLElement): () => void 
         click.stopPropagation();
       };
       shell.addEventListener("click", stop, { capture: true, once: true });
-      setTimeout(() => shell.removeEventListener("click", stop, { capture: true }), 0);
+      setTimeout(
+        () => shell.removeEventListener("click", stop, { capture: true }),
+        0,
+      );
     }
     rest();
     if (close && side.matches(":popover-open")) side.hidePopover();
@@ -320,9 +331,14 @@ export function closeOnSwipe(shell: HTMLElement, side: HTMLElement): () => void 
 export async function copyFrom(id: string): Promise<boolean> {
   const from = document.getElementById(id);
   if (!from) return false;
-  const field = from instanceof HTMLInputElement || from instanceof HTMLTextAreaElement ? from : null;
+  const field =
+    from instanceof HTMLInputElement || from instanceof HTMLTextAreaElement
+      ? from
+      : null;
   try {
-    await navigator.clipboard.writeText(field ? field.value : (from.textContent ?? "").trim());
+    await navigator.clipboard.writeText(
+      field ? field.value : (from.textContent ?? "").trim(),
+    );
     return true;
   } catch {
     if (field) {

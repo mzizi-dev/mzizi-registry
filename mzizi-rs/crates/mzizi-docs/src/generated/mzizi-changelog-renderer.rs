@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n10-documentation/mzizi-changelog-renderer.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/mzizi-changelog-renderer.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -62,10 +62,10 @@ impl NodeAccent {
     #[must_use]
     pub const fn classes(self) -> &'static str {
         match self {
-            Self::Cobalt => "bg-[var(--color-cobalt)]/10 text-cobalt-text",
-            Self::Tanzanite => "bg-[var(--color-tanzanite)]/10 text-tanzanite-text",
-            Self::Malachite => "bg-[var(--color-malachite)]/10 text-malachite-text",
-            Self::Gold => "bg-[var(--color-gold)]/10 text-gold-text",
+            Self::Cobalt => "bg-cobalt-container text-cobalt-on-container",
+            Self::Tanzanite => "bg-tanzanite-container text-tanzanite-on-container",
+            Self::Malachite => "bg-malachite-container text-malachite-on-container",
+            Self::Gold => "bg-gold-container text-gold-on-container",
         }
     }
 }
@@ -153,16 +153,17 @@ fn style_for(styles: &[NodeStyle], n: u16) -> (String, NodeAccent) {
 }
 
 const ROOT: &str = "flex flex-col gap-8";
-const ARTICLE: &str = "relative border-l-2 border-border pl-6";
-const DOT: &str = "absolute top-1 -left-[5px] size-2 rounded-full bg-primary";
+const ARTICLE: &str = "relative pl-6";
+const DOT: &str = "absolute top-2 left-0 size-2 rounded-full bg-primary";
 const VERSION: &str = "font-mono text-sm font-bold text-primary";
 const DATE: &str = "text-xs text-muted-foreground";
 const TITLE: &str = "mt-1 text-lg font-semibold";
 const DESCRIPTION: &str = "mt-1 text-sm text-muted-foreground";
 const NODE_BADGE: &str = "rounded-full px-2 py-0.5 text-xs font-medium";
-const ADDED: &str = "rounded bg-[var(--status-success,#64FFDA)]/10 px-1.5 py-0.5 text-xs text-[var(--status-success,#22C55E)]";
-const MODIFIED: &str = "rounded bg-[var(--color-cobalt)]/10 px-1.5 py-0.5 text-xs text-cobalt-text";
-const DEPRECATED: &str = "rounded bg-[var(--status-warning,#F59E0B)]/10 px-1.5 py-0.5 text-xs text-[var(--status-warning,#F59E0B)] line-through";
+const ADDED: &str =
+    "rounded bg-status-success-container px-1.5 py-0.5 text-xs text-status-success-on-container";
+const MODIFIED: &str = "rounded bg-cobalt-container px-1.5 py-0.5 text-xs text-cobalt-on-container";
+const DEPRECATED: &str = "rounded bg-status-warning-container px-1.5 py-0.5 text-xs text-status-warning-on-container line-through";
 
 /// Props of this component.
 #[derive(Debug, Clone, PartialEq)]

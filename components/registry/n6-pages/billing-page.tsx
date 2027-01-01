@@ -72,7 +72,7 @@ export function BillingPage({
       {currentPlan && (
         <section
           aria-label="Current plan"
-          className="rounded-[var(--radius-xl,17px)] border border-border bg-gradient-to-r from-[var(--status-info,var(--color-cobalt,#00B0FF))]/10 to-[var(--color-tanzanite,#B388FF)]/10 p-6"
+          className="rounded-[var(--radius-xl,17px)] bg-card p-6 shadow-soft"
         >
           <p className="text-sm text-muted-foreground">Current Plan</p>
           <p className="mt-1 text-2xl font-bold">{currentPlan.name}</p>
@@ -90,8 +90,8 @@ export function BillingPage({
               className={cn(
                 "rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1",
                 plan.isCurrent
-                  ? "ring-2 ring-[var(--status-info,var(--color-cobalt,#00B0FF))]"
-                  : "ring-foreground/10"
+                  ? "ring-2 ring-primary"
+                  : "ring-border"
               )}
             >
               <p className="font-semibold">{plan.name}</p>
@@ -102,7 +102,7 @@ export function BillingPage({
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {plan.features.map((f, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <Check size={12} color="var(--status-success,var(--color-malachite,#64FFDA))" />
+                    <Check size={12} color="var(--status-success)" />
                     {f}
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export function BillingPage({
               {!plan.isCurrent && onUpgrade && (
                 <button
                   onClick={() => onUpgrade(plan.name)}
-                  className="mt-4 min-h-[48px] w-full rounded-full bg-primary text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                  className="mt-4 min-h-[48px] w-full rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   Upgrade
                 </button>

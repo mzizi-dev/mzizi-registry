@@ -69,12 +69,12 @@ export function MziziFeatureGate({
       role="status"
       style={animStyle}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 opacity-60 ring-1 ring-foreground/10",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 opacity-60 shadow-soft",
         className
       )}
     >
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--status-info,#3B82F6)]/15">
-        <Zap size={20} color="var(--status-info, #3B82F6)" />
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-status-info/15">
+        <Zap size={20} color="var(--status-info)" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">Coming Soon</p>
