@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils"
 
 type ServiceStatus = "operational" | "degraded" | "outage" | "maintenance" | "unknown"
 const STATUS_COLORS: Record<ServiceStatus, string> = {
-  operational: "var(--health-operational, var(--status-success, #64FFDA))",
-  degraded: "var(--health-degraded, var(--status-warning, #FFD740))",
-  outage: "var(--health-outage, var(--status-error, #FF5252))",
-  maintenance: "var(--health-maintenance, var(--status-info, #00B0FF))",
-  unknown: "var(--status-neutral, currentColor)",
+  operational: "var(--status-success)",
+  degraded: "var(--status-warning)",
+  outage: "var(--destructive)",
+  maintenance: "var(--status-info)",
+  unknown: "var(--status-neutral)",
 }
 interface ServiceHealthCardProps {
   name: string

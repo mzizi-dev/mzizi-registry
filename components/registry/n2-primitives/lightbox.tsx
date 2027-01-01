@@ -49,7 +49,7 @@ function Lightbox({
       data-slot="lightbox"
       data-portal="https://mzizi.dev/components/lightbox"
       className={cn(
-        "fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm",
+        "fixed inset-0 z-50 flex items-center justify-center bg-scrim backdrop-blur-sm",
         className
       )}
       onClick={onClose}

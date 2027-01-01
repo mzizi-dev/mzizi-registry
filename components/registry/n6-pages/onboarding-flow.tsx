@@ -12,16 +12,16 @@ import { Label } from "@/components/ui/label"
 import { ArrowLeft, ArrowRight, Check, Sparkles, Upload } from "@/lib/icons"
 
 const interests = [
-  { label: "Farming", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
-  { label: "Mining", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
-  { label: "Travel", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
-  { label: "Tourism", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
-  { label: "Sports", color: "bg-gold/15 text-gold-text border-gold/30" },
-  { label: "Technology", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
-  { label: "Music", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
-  { label: "Food", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
-  { label: "Business", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
-  { label: "Education", color: "bg-gold/15 text-gold-text border-gold/30" },
+  { label: "Farming", color: "bg-status-success-container text-status-success-on-container border-status-success/30" },
+  { label: "Mining", color: "bg-status-danger-container text-status-danger-on-container border-status-danger/30" },
+  { label: "Travel", color: "bg-status-info-container text-status-info-on-container border-status-info/30" },
+  { label: "Tourism", color: "bg-status-premium-container text-status-premium-on-container border-status-premium/30" },
+  { label: "Sports", color: "bg-status-warning-container text-status-warning-on-container border-status-warning/30" },
+  { label: "Technology", color: "bg-status-info-container text-status-info-on-container border-status-info/30" },
+  { label: "Music", color: "bg-status-premium-container text-status-premium-on-container border-status-premium/30" },
+  { label: "Food", color: "bg-status-success-container text-status-success-on-container border-status-success/30" },
+  { label: "Business", color: "bg-status-danger-container text-status-danger-on-container border-status-danger/30" },
+  { label: "Education", color: "bg-status-warning-container text-status-warning-on-container border-status-warning/30" },
 ]
 
 const steps = ["Welcome", "Profile", "Interests", "Complete"]
@@ -64,9 +64,9 @@ function OnboardingFlow() {
                 <div
                   className={`flex size-8 items-center justify-center rounded-full text-xs font-medium transition-colors ${
                     i < step
-                      ? "bg-malachite text-foreground"
+                      ? "bg-status-success-container text-status-success-on-container"
                       : i === step
-                        ? "bg-cobalt text-white"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -82,7 +82,7 @@ function OnboardingFlow() {
               <div
                 key={i}
                 className={`flex-1 rounded-full transition-colors ${
-                  i <= step ? "bg-cobalt" : "bg-muted"
+                  i <= step ? "bg-status-info" : "bg-muted"
                 }`}
               />
             ))}
@@ -94,11 +94,11 @@ function OnboardingFlow() {
           {step === 0 && (
             <div className="space-y-4 text-center">
               <div className="mx-auto flex h-1 w-32 overflow-hidden rounded-full">
-                <div className="flex-1 bg-cobalt" />
-                <div className="flex-1 bg-tanzanite" />
-                <div className="flex-1 bg-malachite" />
-                <div className="flex-1 bg-gold" />
-                <div className="flex-1 bg-terracotta" />
+                <div className="flex-1 bg-status-info" />
+                <div className="flex-1 bg-status-premium" />
+                <div className="flex-1 bg-status-success" />
+                <div className="flex-1 bg-status-warning" />
+                <div className="flex-1 bg-status-danger" />
               </div>
               <CardTitle className="font-serif text-2xl">Welcome to Mukoko</CardTitle>
               <p className="text-sm text-muted-foreground">
@@ -148,7 +148,7 @@ function OnboardingFlow() {
                     className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all ${
                       selected.includes(interest.label)
                         ? interest.color
-                        : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                        : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     }`}
                   >
                     {selected.includes(interest.label) && <Check className="mr-1 inline size-3" />}
@@ -171,19 +171,19 @@ function OnboardingFlow() {
           {/* Step 4: Complete */}
           {step === 3 && (
             <div className="space-y-4 text-center">
-              <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold/15">
-                <Sparkles className="size-8 text-gold-text" />
+              <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-status-warning/15">
+                <Sparkles className="size-8 text-status-warning-text" />
               </div>
               <CardTitle className="font-serif text-2xl">You are all set!</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Welcome to the Mukoko ecosystem. Start exploring and connecting with your community.
               </p>
               <div className="mx-auto flex h-1 w-32 overflow-hidden rounded-full">
-                <div className="flex-1 bg-cobalt" />
-                <div className="flex-1 bg-tanzanite" />
-                <div className="flex-1 bg-malachite" />
-                <div className="flex-1 bg-gold" />
-                <div className="flex-1 bg-terracotta" />
+                <div className="flex-1 bg-status-info" />
+                <div className="flex-1 bg-status-premium" />
+                <div className="flex-1 bg-status-success" />
+                <div className="flex-1 bg-status-warning" />
+                <div className="flex-1 bg-status-danger" />
               </div>
             </div>
           )}

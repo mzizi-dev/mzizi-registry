@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  temperature: { label: "Temperature", color: "var(--color-cobalt, #00B0FF)" },
+  temperature: { label: "Temperature", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartAreaGradient({ loading = false }: { loading?: boolean } = {}) {

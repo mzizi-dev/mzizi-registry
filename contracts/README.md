@@ -64,11 +64,11 @@ Every format that exists is tested against the contract, here:
 | `app/toolbar`            | Toolbar           | N6   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)             | —                               |
 | `app/toolbar-menu`       | ToolbarMenu       | N6   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)        | —                               |
 | `app/stat-tiles`         | StatTiles         | N6   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)          | —                               |
-| `app/stat-tile`          | StatTile          | N6   | 1.0.0   | `app-stat-tile`             | `app-stat-tile` (contract)           | —                               |
+| `app/stat-tile`          | StatTile          | N6   | 1.0.1   | `app-stat-tile`             | `app-stat-tile` (contract)           | —                               |
 | `app/info-tip`           | InfoTip           | N6   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)            | —                               |
 | `app/empty-state`        | EmptyState        | N6   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                               |
 | `app/brand-mark`         | BrandMark         | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | —                               |
-| `app/data-table`         | DataTable         | N6   | 1.2.0   | `app-data-table`            | `app-data-table` (contract)          | —                               |
+| `app/data-table`         | DataTable         | N6   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                               |
 | `app/plan-summary`       | PlanSummary       | N6   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                               |
 | `app/tier-status`        | TierStatus        | N6   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                               |
 | `app/confirm-action`     | ConfirmAction     | N6   | 1.0.0   | `app-confirm-action`        | `app-confirm-action` (contract)      | —                               |
@@ -84,10 +84,10 @@ Every format that exists is tested against the contract, here:
 | `app/tab-nav`            | TabNav            | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | —                               |
 | `app/notice`             | Notice            | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | —                               |
 | `app/bar-chart`          | BarChart          | N6   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | —                               |
-| `app/button`             | Button            | N2   | 1.0.0   | `app-button`                | `app-button` (contract)              | —                               |
+| `app/button`             | Button            | N2   | 1.0.1   | `app-button`                | `app-button` (contract)              | —                               |
 | `app/badge`              | Badge             | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)              | `badge` (slot+variants)         |
 | `app/card`               | Card              | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)                | —                               |
-| `app/alert`              | Alert             | N2   | 1.1.0   | `app-alert`                 | `app-alert` (contract)               | —                               |
+| `app/alert`              | Alert             | N2   | 1.1.1   | `app-alert`                 | `app-alert` (contract)               | —                               |
 | `app/input`              | Input             | N2   | 1.0.0   | `app-input`                 | `app-input` (contract)               | —                               |
 | `app/label`              | Label             | N2   | 1.0.0   | `app-label`                 | `app-label` (contract)               | —                               |
 | `app/skeleton`           | Skeleton          | N2   | 1.0.0   | `app-skeleton`              | `app-skeleton` (contract)            | —                               |

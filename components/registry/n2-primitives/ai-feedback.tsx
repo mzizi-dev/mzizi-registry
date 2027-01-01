@@ -41,7 +41,7 @@ function AiFeedback({
           className={cn(
             "inline-flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] transition-colors",
             value === "positive"
-              ? "bg-mineral-malachite/15 text-mineral-malachite"
+              ? "bg-status-success/15 text-status-success-text"
               : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
           )}
         >
@@ -54,7 +54,7 @@ function AiFeedback({
           className={cn(
             "inline-flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] transition-colors",
             value === "negative"
-              ? "bg-destructive/10 text-destructive"
+              ? "bg-destructive-container text-destructive-text"
               : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
           )}
         >

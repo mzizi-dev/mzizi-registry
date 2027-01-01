@@ -96,7 +96,7 @@ const HIDE = { sm: "sm:hidden", md: "md:hidden", never: "" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 /** The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in every brand. */
 const CURRENT_NAME =
-  "text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]"
+  "text-[color-mix(in_oklab,var(--primary)_70%,var(--foreground))]"
 /**
  * An item's own share of the pill: each starts as wide as one (the ::before) and all give way together when a
  * long name needs a little more, so the names stay evenly spaced and none runs past the pill.
@@ -180,7 +180,7 @@ export function MziziBottomNav({
           className={cn(
             "flex size-[53px] shrink-0 cursor-pointer items-center justify-center self-center rounded-full",
             !floating && "-translate-y-6",
-            "bg-[var(--brand-accent,var(--color-primary,#00B0FF))] shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))]",
+            "bg-primary shadow-lg",
             "transition-transform active:scale-95",
             FOCUS
           )}
@@ -215,7 +215,7 @@ export function MziziBottomNav({
           // The current place fills its share, edge to edge and top to bottom.
           floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),var(--elevation-lg)]" : "bg-muted"),
           active
-            ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+            ? "text-primary"
             : "text-muted-foreground",
           FOCUS
         )}
@@ -224,7 +224,7 @@ export function MziziBottomNav({
         {active && !floating && (
           <span
             aria-hidden="true"
-            className="absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+            className="absolute -top-[9px] h-[3px] w-7 rounded-full bg-primary"
           />
         )}
         <Icon className="size-[min(1.5rem,32px)] shrink-0 stroke-[1.75]" />

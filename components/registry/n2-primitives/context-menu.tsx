@@ -82,7 +82,7 @@ function ContextMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "group/context-menu-item relative flex cursor-default items-center gap-2.5 rounded-[var(--radius-xl,17px)] px-3 py-2 text-sm outline-hidden transition-colors select-none focus:bg-accent focus:bg-destructive/10 focus:bg-destructive/20 focus:text-accent-foreground focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-9.5 data-[variant=destructive]:text-destructive data-[variant=destructive]:transition-colors dark:data-[variant=destructive]:transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus:*:[svg]:text-accent-foreground data-[variant=destructive]:*:[svg]:text-destructive",
+        "group/context-menu-item relative flex cursor-default items-center gap-2.5 rounded-[var(--radius-xl,17px)] px-3 py-2 text-sm outline-hidden transition-colors select-none focus:bg-accent focus:bg-destructive/10 focus:bg-destructive/20 focus:text-accent-foreground focus:text-destructive-text data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-9.5 data-[variant=destructive]:text-destructive-text data-[variant=destructive]:transition-colors dark:data-[variant=destructive]:transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus:*:[svg]:text-accent-foreground data-[variant=destructive]:*:[svg]:text-destructive-text",
         className
       )}
       {...props}

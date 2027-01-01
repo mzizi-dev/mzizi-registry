@@ -40,19 +40,19 @@ function VoteButtons({
           key: "for" as const,
           label: "For",
           count: votesFor,
-          color: "var(--color-malachite,#64FFDA)",
+          color: "var(--status-success)",
         },
         {
           key: "against" as const,
           label: "Against",
           count: votesAgainst,
-          color: "var(--status-error, #FF5252)",
+          color: "var(--destructive)",
         },
         {
           key: "abstain" as const,
           label: "Abstain",
           count: votesAbstain,
-          color: "var(--color-gold,#FFD740)",
+          color: "var(--status-warning)",
         },
       ].map(({ key, label, count, color }) => (
         <button

@@ -31,7 +31,7 @@ function PriceDisplay({
         </span>
       )}
       {discount && (
-        <span className="rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 px-2 py-0.5 text-xs font-medium text-[var(--status-success,var(--color-malachite,#64FFDA))]">
+        <span className="rounded-full bg-status-success-container px-2 py-0.5 text-xs font-medium text-status-success-on-container">
           {discount}
         </span>
       )}

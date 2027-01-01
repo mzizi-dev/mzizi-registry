@@ -36,7 +36,7 @@ function MedicationReminder({
       role="alert"
       className={cn(
         "rounded-[var(--radius-lg,14px)] border bg-card p-4",
-        taken ? "border-[var(--color-malachite,#64FFDA)]/30 opacity-60" : "border-border",
+        taken ? "border-status-success/30 opacity-60" : "border-border",
         className
       )}
       {...props}
@@ -61,7 +61,7 @@ function MedicationReminder({
           {onTake && (
             <button
               onClick={onTake}
-              className="h-9 flex-1 rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xs font-medium text-[var(--color-malachite-text,#64FFDA)]"
+              className="h-9 flex-1 rounded-full bg-primary text-xs font-medium text-primary-foreground"
             >
               Take
             </button>
@@ -69,7 +69,7 @@ function MedicationReminder({
           {onSnooze && (
             <button
               onClick={onSnooze}
-              className="h-9 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
+              className="h-9 flex-1 rounded-full bg-secondary text-xs font-medium text-foreground ring-1 ring-border-control ring-inset"
             >
               Snooze
             </button>
@@ -85,7 +85,7 @@ function MedicationReminder({
         </div>
       )}
       {taken && (
-        <div className="mt-2 flex items-center gap-2 text-xs text-[var(--color-malachite-text,#64FFDA)]">
+        <div className="mt-2 flex items-center gap-2 text-xs text-status-success-text">
           <Check className="size-4" aria-hidden="true" />
           Taken
         </div>

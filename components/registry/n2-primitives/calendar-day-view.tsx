@@ -95,7 +95,7 @@ function CalendarDayView({
                   top: pos.top,
                   height: pos.height,
                   backgroundColor:
-                    event.color ?? "var(--color-primary, var(--color-cobalt, #00B0FF))",
+                    event.color ?? "var(--primary)",
                   color: "white",
                 }}
               >

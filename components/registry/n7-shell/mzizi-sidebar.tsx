@@ -104,7 +104,7 @@ const LOCKED = cn(
   // A press does nothing, but the pointer still shows the collapsed rail's tooltip.
   "aria-disabled:pointer-events-auto aria-disabled:opacity-100",
   "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-  "focus-visible:outline-[var(--color-primary)]",
+  "focus-visible:outline-ring",
   "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
 )
 
@@ -297,9 +297,9 @@ export function MziziSidebar({
               "group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
               /* L3: A11y — Focus ring using design tokens */
               "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-              "focus-visible:outline-[var(--color-primary)]",
+              "focus-visible:outline-ring",
               "focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
-              "rounded-[var(--radius-inner,7px)]"
+              "rounded-sm"
             )}
             aria-label={appName || shortName ? `${appName ?? shortName} home` : "Home"}
           >
@@ -367,24 +367,24 @@ export function MziziSidebar({
                           className={cn(
                             /* L1: TOKENS — Active state uses brand accent */
                             active &&
-                              "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                              "bg-primary/10 text-foreground",
                             /* L3: A11y — Focus ring tokens + min touch target */
                             "min-h-[45px] md:pointer-fine:min-h-[33px]",
                             folds && "pr-[45px] group-data-[collapsible=icon]:pr-2",
                             "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                            "focus-visible:outline-[var(--color-primary)]",
+                            "focus-visible:outline-ring",
                             "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
                           )}
                         >
                           <AppLink href={item.href} aria-current={active ? "page" : undefined}>
-                            {Icon && <Icon className="size-4" />}
+                            {Icon && <Icon className={cn("size-4", active && "text-primary")} />}
                             <span>{item.label}</span>
                           </AppLink>
                         </SidebarMenuButton>
 
                         {/* L1: TOKENS — Badge uses mineral accent */}
                         {item.badge != null && (
-                          <SidebarMenuBadge className={cn(folds && "right-[45px]", "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]")}>
+                          <SidebarMenuBadge className={cn(folds && "right-[45px]", "bg-primary/15 font-semibold text-foreground")}>
                             {item.badge}
                           </SidebarMenuBadge>
                         )}
@@ -412,10 +412,10 @@ export function MziziSidebar({
                                       isActive={childActive}
                                       className={cn(
                                         childActive &&
-                                          "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                                          "text-primary",
                                         "min-h-[45px] md:pointer-fine:min-h-[33px]",
                                         "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                                        "focus-visible:outline-[var(--color-primary)]"
+                                        "focus-visible:outline-ring"
                                       )}
                                     >
                                       <AppLink

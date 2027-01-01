@@ -46,7 +46,7 @@ function WalletConnectButton({
     >
       {connected ? (
         <>
-          <div className="size-2 rounded-full bg-[var(--color-malachite,#64FFDA)]" />
+          <div className="size-2 rounded-full bg-status-success" />
           <span className="font-mono text-xs">
             {address ? truncateAddress(address) : "Connected"}
           </span>

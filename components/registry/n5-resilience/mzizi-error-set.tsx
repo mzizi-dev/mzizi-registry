@@ -52,11 +52,11 @@ function ErrorCard({
   className,
 }: ErrorCardProps) {
   const mineralColors: Record<string, string> = {
-    malachite: "var(--status-success, #22C55E)",
-    cobalt: "var(--status-info, #3B82F6)",
-    gold: "var(--status-warning, #F59E0B)",
-    tanzanite: "var(--status-info, #3B82F6)",
-    terracotta: "var(--status-error, #EF4444)",
+    malachite: "var(--color-malachite)",
+    cobalt: "var(--color-cobalt)",
+    gold: "var(--color-gold)",
+    tanzanite: "var(--color-tanzanite)",
+    terracotta: "var(--color-terracotta)",
   }
   const color = mineralColors[mineral]
 
@@ -71,7 +71,7 @@ function ErrorCard({
       )}
     >
       <div
-        className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]"
+        className="flex size-9 shrink-0 items-center justify-center rounded-sm"
         style={{ backgroundColor: `color-mix(in srgb, ${color} 15%, transparent)` }}
       >
         <AlertTriangle className="size-4" style={{ color }} />
@@ -83,7 +83,7 @@ function ErrorCard({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="flex size-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <RefreshCw className="size-4 text-muted-foreground" />
         </button>
@@ -121,11 +121,11 @@ function NotFound({
         <span>4</span>
         <div className="flex gap-2 pb-2">
           {[
-            "var(--status-info, #3B82F6)",
-            "var(--status-info, #3B82F6)",
-            "var(--status-success, #22C55E)",
-            "var(--status-warning, #F59E0B)",
-            "var(--status-error, #EF4444)",
+            "var(--status-info)",
+            "var(--status-info)",
+            "var(--status-success)",
+            "var(--status-warning)",
+            "var(--destructive)",
           ].map((c, i) => (
             <div key={i} className="size-2.5 rounded-full" style={{ backgroundColor: c }} />
           ))}
@@ -140,7 +140,7 @@ function NotFound({
         {onBack && (
           <button
             onClick={onBack}
-            className="flex h-control-sm pointer-coarse:h-touch-min items-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="flex h-control-sm pointer-coarse:h-touch-min items-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <ArrowLeft className="size-4" />
             Go Back
@@ -149,7 +149,7 @@ function NotFound({
         {onHome && (
           <button
             onClick={onHome}
-            className="flex h-control-sm pointer-coarse:h-touch-min items-center gap-2 rounded-full bg-[var(--status-success,#22C55E)] px-5 text-sm font-semibold text-background"
+            className="flex h-control-sm pointer-coarse:h-touch-min items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
           >
             <Home className="size-4" />
             Home
@@ -191,7 +191,7 @@ function OfflineBanner({
       className={cn(
         "flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium",
         isOnline
-          ? "bg-[var(--status-warning,#F59E0B)]/10 text-[var(--status-warning,#F59E0B)]"
+          ? "bg-status-warning-container text-status-warning-on-container"
           : "bg-foreground/5 text-muted-foreground",
         className
       )}
@@ -243,10 +243,10 @@ const tierLabels: Record<string, string> = {
 }
 
 const tierColors: Record<string, string> = {
-  community: "var(--status-error, #EF4444)",
-  otp: "var(--status-info, #3B82F6)",
-  government: "var(--status-warning, #F59E0B)",
-  licensed: "var(--status-info, #3B82F6)",
+  community: "var(--destructive)",
+  otp: "var(--status-info)",
+  government: "var(--status-warning)",
+  licensed: "var(--status-info)",
 }
 
 function PermissionGate({
@@ -318,7 +318,7 @@ function SectionFallback({
         className
       )}
     >
-      <AlertTriangle className="size-8 text-[var(--status-error,#EF4444)]" />
+      <AlertTriangle className="size-8 text-destructive-text" />
       <p className="mt-3 text-sm font-medium text-foreground">{sectionName} could not load</p>
       {error && (
         <p className="mt-1 text-xs text-muted-foreground">
@@ -328,7 +328,7 @@ function SectionFallback({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="mt-4 flex h-9 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="mt-4 flex h-9 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <RefreshCw className="size-3.5" />
           Try Again

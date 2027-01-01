@@ -56,16 +56,16 @@ function Signup02() {
                 <div
                   className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
                     i < step
-                      ? "bg-malachite/20 text-malachite-text"
+                      ? "bg-status-success-container text-status-success-on-container"
                       : i === step
-                        ? "bg-cobalt text-white"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {i < step ? <Check className="size-3.5" /> : i + 1}
                 </div>
                 {i < steps.length - 1 && (
-                  <div className={`h-px flex-1 ${i < step ? "bg-malachite/40" : "bg-border"}`} />
+                  <div className={`h-px flex-1 ${i < step ? "bg-status-success/40" : "bg-border"}`} />
                 )}
               </div>
             ))}

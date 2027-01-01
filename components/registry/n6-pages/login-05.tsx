@@ -65,8 +65,8 @@ function Login05() {
           <div className="grid grid-cols-2 gap-4">
             {features.map((f) => (
               <div key={f.label} className="flex items-start gap-3 rounded-xl bg-muted/50 p-4">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-cobalt/10">
-                  <f.icon className="size-4 text-cobalt-text" />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-status-info/10">
+                  <f.icon className="size-4 text-status-info-text" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">{f.label}</p>
@@ -77,11 +77,11 @@ function Login05() {
           </div>
         </div>
         <div className="flex gap-2">
-          <span className="size-2 rounded-full bg-cobalt" />
-          <span className="size-2 rounded-full bg-tanzanite" />
-          <span className="size-2 rounded-full bg-malachite" />
-          <span className="size-2 rounded-full bg-gold" />
-          <span className="size-2 rounded-full bg-terracotta" />
+          <span className="size-2 rounded-full bg-status-info" />
+          <span className="size-2 rounded-full bg-status-premium" />
+          <span className="size-2 rounded-full bg-status-success" />
+          <span className="size-2 rounded-full bg-status-warning" />
+          <span className="size-2 rounded-full bg-status-danger" />
         </div>
       </div>
 
@@ -102,7 +102,7 @@ function Login05() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="login05-password">Password</Label>
-                <a href="#" className="text-xs text-cobalt-text hover:underline">
+                <a href="#" className="text-xs text-status-info-text hover:underline">
                   Forgot?
                 </a>
               </div>

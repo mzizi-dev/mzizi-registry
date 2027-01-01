@@ -57,7 +57,7 @@ function SessionList({
                   {session.device}
                 </span>
                 {session.current && (
-                  <span className="rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 px-2 py-0.5 text-sm font-medium text-[var(--status-success,var(--color-malachite,#64FFDA))]">
+                  <span className="rounded-full bg-status-success-container px-2 py-0.5 text-sm font-medium text-status-success-on-container">
                     Current
                   </span>
                 )}
@@ -74,7 +74,7 @@ function SessionList({
               type="button"
               onClick={() => onRevoke(session.id)}
               disabled={session.current}
-              className="shrink-0 rounded-[var(--radius-lg,14px)] px-3 py-1.5 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
+              className="shrink-0 rounded-[var(--radius-lg,14px)] px-3 py-1.5 text-xs font-medium text-destructive-text transition-colors hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Revoke
             </button>

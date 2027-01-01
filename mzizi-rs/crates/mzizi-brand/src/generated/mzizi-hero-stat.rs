@@ -77,7 +77,7 @@ fn join(base: &str, extra: &str) -> String {
     }
 }
 
-const SHARE: &str = "flex min-h-[48px] min-w-[48px] items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const SHARE: &str = "flex min-h-[48px] min-w-[48px] items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /// Props for [`MziziHeroStat`].
 #[derive(Props, Clone, PartialEq)]
@@ -179,7 +179,7 @@ pub fn MziziHeroStat(props: MziziHeroStatProps) -> Element {
                 }
                 div { class: "flex shrink-0 flex-col items-end gap-2",
                     if let Some(icon) = &props.icon {
-                        div { class: "text-[var(--brand-accent,var(--color-cobalt,#00B0FF))]", {icon} }
+                        div { class: "text-primary", {icon} }
                     }
                     if let Some(on_share) = props.on_share {
                         button {

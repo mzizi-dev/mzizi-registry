@@ -21,29 +21,29 @@ interface CategoryBrowserProps extends Omit<React.ComponentProps<"div">, "onSele
 
 const MINERAL_STYLES: Record<MineralColor, { bg: string; text: string; border: string }> = {
   cobalt: {
-    bg: "bg-mineral-cobalt/10 dark:bg-mineral-cobalt/20",
-    text: "text-mineral-cobalt",
-    border: "border-mineral-cobalt/20",
+    bg: "bg-cobalt/10",
+    text: "text-cobalt-text",
+    border: "border-cobalt/20",
   },
   tanzanite: {
-    bg: "bg-mineral-tanzanite/10 dark:bg-mineral-tanzanite/20",
-    text: "text-mineral-tanzanite",
-    border: "border-mineral-tanzanite/20",
+    bg: "bg-tanzanite/10",
+    text: "text-tanzanite-text",
+    border: "border-tanzanite/20",
   },
   malachite: {
-    bg: "bg-mineral-malachite/10 dark:bg-mineral-malachite/20",
-    text: "text-mineral-malachite",
-    border: "border-mineral-malachite/20",
+    bg: "bg-malachite/10",
+    text: "text-malachite-text",
+    border: "border-malachite/20",
   },
   gold: {
-    bg: "bg-mineral-gold/10 dark:bg-mineral-gold/20",
-    text: "text-mineral-gold",
-    border: "border-mineral-gold/20",
+    bg: "bg-gold/10",
+    text: "text-gold-text",
+    border: "border-gold/20",
   },
   terracotta: {
-    bg: "bg-mineral-terracotta/10 dark:bg-mineral-terracotta/20",
-    text: "text-mineral-terracotta",
-    border: "border-mineral-terracotta/20",
+    bg: "bg-terracotta/10",
+    text: "text-terracotta-text",
+    border: "border-terracotta/20",
   },
 }
 

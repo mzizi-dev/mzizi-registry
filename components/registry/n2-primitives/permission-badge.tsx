@@ -13,7 +13,7 @@ const permissionBadgeVariants = cva(
   {
     variants: {
       variant: {
-        admin: "bg-destructive/10 text-destructive",
+        admin: "bg-destructive-container text-destructive-text",
         editor:
           "bg-tier-otp/15 text-tier-otp-text",
         viewer: "bg-muted text-muted-foreground",

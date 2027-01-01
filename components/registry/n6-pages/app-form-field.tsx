@@ -255,7 +255,7 @@ function FormField({
       {error && (
         <p
           id={`${id}-error`}
-          className="text-body-sm font-medium text-destructive"
+          className="text-body-sm font-medium text-destructive-text"
         >
           {error}
         </p>

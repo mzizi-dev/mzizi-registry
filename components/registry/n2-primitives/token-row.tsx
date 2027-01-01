@@ -63,8 +63,8 @@ export function TokenRow({
             className={cn(
               "text-xs tabular-nums",
               change >= 0
-                ? "text-[var(--status-success,#64FFDA)]"
-                : "text-[var(--status-error,#FF5252)]"
+                ? "text-status-success-text"
+                : "text-destructive-text"
             )}
           >
             {change >= 0 ? "+" : ""}

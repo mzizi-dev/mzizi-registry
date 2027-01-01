@@ -121,7 +121,7 @@ function AssigneePicker({
                   <div
                     className={cn(
                       "size-1.5 rounded-full",
-                      a.available ? "bg-[var(--color-malachite,#64FFDA)]" : "bg-muted-foreground/30"
+                      a.available ? "bg-status-success" : "bg-muted-foreground/30"
                     )}
                   />
                 )}

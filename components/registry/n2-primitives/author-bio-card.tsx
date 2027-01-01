@@ -58,7 +58,7 @@ function AuthorBioCard({
                 Tier > 0 means verified, matching `user-management-row`. */}
             {(verified || (verificationTier !== undefined && verificationTier > 0)) && (
               <span
-                className="text-[var(--color-gold-text,#FFD740)]"
+                className="text-gold-text"
                 title={verificationTier ? `Verification tier ${verificationTier}` : "Verified"}
               >
                 <BadgeCheck className="size-4" aria-hidden="true" />
@@ -73,7 +73,7 @@ function AuthorBioCard({
               <span>{subscriberCount.toLocaleString()} subscribers</span>
             )}
             {revenueSharePct !== undefined && (
-              <span className="text-[var(--color-malachite-text,#64FFDA)]">
+              <span className="text-status-success-text">
                 {revenueSharePct}% revenue share
               </span>
             )}

@@ -14,16 +14,16 @@ interface MziziConnectivityBarProps {
   className?: string
 }
 
-const STATE_CONFIG: Record<ConnectionState, { label: string; color: string }> = {
-  online: { label: "Connected", color: "var(--connection-online, var(--status-success, #64FFDA))" },
-  syncing: { label: "Syncing...", color: "var(--connection-syncing, var(--status-info, #00B0FF))" },
+const STATE_CONFIG: Record<ConnectionState, { label: string; tone: string }> = {
+  online: { label: "Connected", tone: "bg-status-success-container text-status-success-on-container" },
+  syncing: { label: "Syncing...", tone: "bg-status-info-container text-status-info-on-container" },
   cached: {
     label: "Using cached data",
-    color: "var(--connection-cached, var(--status-warning, #FFD740))",
+    tone: "bg-status-warning-container text-status-warning-on-container",
   },
   offline: {
     label: "No connection",
-    color: "var(--connection-offline, var(--status-error, #FF5252))",
+    tone: "bg-destructive-container text-destructive-text",
   },
 }
 
@@ -62,19 +62,19 @@ export function MziziConnectivityBar({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-medium text-white transition-all",
+        "flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-medium transition-all",
+        config.tone,
         className
       )}
-      style={{ backgroundColor: config.color }}
     >
       {state === "syncing" && (
-        <div className="size-3 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+        <div className="size-3 animate-spin rounded-full border-2 border-current/30 border-t-current" />
       )}
       <span>{message || config.label}</span>
       {state === "offline" && onRetry && (
         <button
           onClick={onRetry}
-          className="ml-2 min-h-control-sm pointer-coarse:min-h-touch-min underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="ml-2 min-h-control-sm pointer-coarse:min-h-touch-min underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         >
           Retry
         </button>

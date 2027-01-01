@@ -31,17 +31,15 @@ use dioxus::prelude::*;
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
   slot is "mzizi-meta-tile"
-  tint uses "--brand-accent"
+  tint uses "--primary"
   when date shows span "Sep"
 end"#;
 
 /// The default chip tint: the app's brand accent, falling back to the primary token.
-pub const DEFAULT_TINT: &str = "var(--brand-accent, var(--color-primary))";
+pub const DEFAULT_TINT: &str = "var(--primary)";
 
-const CHIP_SURFACE: &str =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 12%, transparent)";
-const CHIP_BORDER: &str =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 18%, transparent)";
+const CHIP_SURFACE: &str = "color-mix(in srgb, var(--primary) 12%, transparent)";
+const CHIP_BORDER: &str = "color-mix(in srgb, var(--primary) 18%, transparent)";
 
 /// Join a base class string with a consumer's extra classes, without a trailing space.
 fn join(base: &str, extra: &str) -> String {
@@ -163,7 +161,7 @@ mod tests {
     }
 
     #[test]
-    fn default_tint_is_the_brand_accent() {
-        assert!(DEFAULT_TINT.starts_with("var(--brand-accent"));
+    fn default_tint_is_the_main_colour() {
+        assert_eq!(DEFAULT_TINT, "var(--primary)");
     }
 }

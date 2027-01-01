@@ -82,7 +82,7 @@ function PromptInput({
           size="icon"
           disabled={!value.trim()}
           onClick={handleSend}
-          className="mb-0.5 shrink-0 bg-cobalt text-white transition-colors hover:bg-cobalt/80"
+          className="mb-0.5 shrink-0 bg-primary text-primary-foreground transition-colors hover:bg-primary/80"
           aria-label="Send message"
         >
           <Send className="size-4" />

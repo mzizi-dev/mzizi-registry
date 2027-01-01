@@ -43,15 +43,12 @@ function PinnedMessage({
       onClick={onNavigate}
       {...props}
     >
-      {/* Pin accent line */}
-      <div className="h-8 w-0.5 shrink-0 rounded-full bg-[var(--color-cobalt,#00B0FF)]" />
-
       <div className="min-w-0 flex-1">
         {/* `pinnedAt` was destructured and never rendered, and the guard was on
             `pinnedBy` alone — so a message pinned with only a timestamp showed
             no pin attribution line at all. */}
         {(pinnedBy || pinnedAt) && (
-          <div className="text-sm font-medium text-[var(--color-cobalt-text,#00B0FF)]">
+          <div className="text-sm font-medium text-primary">
             Pinned{pinnedBy ? ` by ${pinnedBy}` : ""}
             {pinnedAt ? ` · ${new Date(pinnedAt).toLocaleDateString()}` : ""}
           </div>

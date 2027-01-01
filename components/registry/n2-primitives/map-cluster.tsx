@@ -16,7 +16,7 @@ const sizeClasses = {
 
 function MapCluster({
   count,
-  color = "var(--color-malachite,#64FFDA)",
+  color = "var(--primary)",
   size = "md",
   onClick,
   className,

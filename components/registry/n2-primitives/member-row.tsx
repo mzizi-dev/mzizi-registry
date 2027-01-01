@@ -47,10 +47,10 @@ export function MemberRow({
       <div className="flex shrink-0 items-center gap-2">
         {role && <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{role}</span>}
         {status === "invited" && (
-          <span className="text-xs text-[var(--status-warning,#FFD740)]">Pending</span>
+          <span className="text-xs text-status-warning-text">Pending</span>
         )}
         {status === "suspended" && (
-          <span className="text-xs text-[var(--status-error,#FF5252)]">Suspended</span>
+          <span className="text-xs text-destructive-text">Suspended</span>
         )}
         {action}
       </div>

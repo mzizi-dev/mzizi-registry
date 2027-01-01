@@ -8,10 +8,10 @@ type ChainId =
   "nyuchi-mainnet" | "nyuchi-testnet" | "polygon" | "polygon-amoy" | "ethereum" | "unknown"
 
 const CHAIN_INFO: Record<ChainId, { label: string; color: string }> = {
-  "nyuchi-mainnet": { label: "Nyuchi Network", color: "var(--connection-online, #22C55E)" },
-  "nyuchi-testnet": { label: "Nyuchi Testnet", color: "var(--connection-cached, #F59E0B)" },
-  polygon: { label: "Polygon", color: "var(--status-info, #3B82F6)" },
-  "polygon-amoy": { label: "Polygon Amoy", color: "var(--status-info, #3B82F6)" },
+  "nyuchi-mainnet": { label: "Nyuchi Network", color: "var(--status-success)" },
+  "nyuchi-testnet": { label: "Nyuchi Testnet", color: "var(--status-warning)" },
+  polygon: { label: "Polygon", color: "var(--status-info)" },
+  "polygon-amoy": { label: "Polygon Amoy", color: "var(--status-info)" },
   ethereum: { label: "Ethereum", color: "#627EEA" },
   unknown: { label: "Unknown Network", color: "var(--color-muted-foreground)" },
 }
@@ -70,8 +70,8 @@ export function MziziChainGate({
         className
       )}
     >
-      <div className="flex size-14 items-center justify-center rounded-full bg-[var(--status-info,#3B82F6)]/15">
-        <Link size={28} color="var(--status-info, #3B82F6)" />
+      <div className="flex size-14 items-center justify-center rounded-full bg-status-info/15">
+        <Link size={28} color="var(--status-info)" />
       </div>
       <div>
         <p
@@ -89,7 +89,7 @@ export function MziziChainGate({
           <button
             key={chain}
             onClick={() => onSwitch?.(chain)}
-            className="min-h-[48px] rounded-full px-4 text-sm font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="min-h-[48px] rounded-full px-4 text-sm font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             style={{
               backgroundColor: `color-mix(in srgb, ${CHAIN_INFO[chain].color} 15%, transparent)`,
               color: CHAIN_INFO[chain].color,

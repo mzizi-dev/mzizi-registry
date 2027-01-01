@@ -16,22 +16,22 @@ const priorities: { value: Priority; label: string; color: string; dot: string }
   {
     value: "low",
     label: "Low",
-    color: "text-[var(--color-cobalt-text,#00B0FF)]",
-    dot: "bg-[var(--color-cobalt,#00B0FF)]",
+    color: "text-status-info-text",
+    dot: "bg-status-info",
   },
   {
     value: "medium",
     label: "Medium",
-    color: "text-[var(--color-gold-text,#FFD740)]",
-    dot: "bg-[var(--color-gold,#FFD740)]",
+    color: "text-status-warning-text",
+    dot: "bg-status-warning",
   },
   {
     value: "high",
     label: "High",
-    color: "text-terracotta-text",
-    dot: "bg-[var(--color-terracotta)]",
+    color: "text-status-danger-text",
+    dot: "bg-status-danger",
   },
-  { value: "urgent", label: "Urgent", color: "text-destructive", dot: "bg-destructive" },
+  { value: "urgent", label: "Urgent", color: "text-destructive-text", dot: "bg-destructive" },
 ]
 
 function PrioritySelector({

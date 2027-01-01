@@ -47,8 +47,8 @@ function Login04() {
     >
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-tanzanite/10">
-            <Mail className="size-6 text-tanzanite-text" />
+          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-status-premium/10">
+            <Mail className="size-6 text-status-premium-text" />
           </div>
           <CardTitle className="font-serif text-xl">
             {sent ? "Check your email" : "Sign in with magic link"}
@@ -89,7 +89,7 @@ function Login04() {
               <Button className="w-full">Verify code</Button>
               <button
                 onClick={() => setSent(false)}
-                className="w-full text-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="w-full text-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 Use a different email
               </button>

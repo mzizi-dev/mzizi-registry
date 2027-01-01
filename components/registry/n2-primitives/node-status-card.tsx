@@ -15,8 +15,8 @@ interface NodeStatusCardProps extends React.ComponentProps<"div"> {
 }
 
 const statusStyles = {
-  online: { dot: "bg-[var(--color-malachite,#64FFDA)]", label: "Online" },
-  syncing: { dot: "bg-[var(--color-gold,#FFD740)]", label: "Syncing" },
+  online: { dot: "bg-status-success", label: "Online" },
+  syncing: { dot: "bg-status-warning", label: "Syncing" },
   offline: { dot: "bg-destructive", label: "Offline" },
 }
 
@@ -65,14 +65,14 @@ function NodeStatusCard({
           </div>
           <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-[var(--color-cobalt,#00B0FF)]"
+              className="h-full rounded-full bg-primary"
               style={{ width: `${storagePct}%` }}
             />
           </div>
         </div>
         <div>
           <div className="text-sm text-muted-foreground">NHC Earned</div>
-          <div className="text-sm font-medium text-[var(--color-gold-text,#FFD740)] tabular-nums">
+          <div className="text-sm font-medium text-status-warning-text tabular-nums">
             {nhcEarned.toLocaleString()}
           </div>
         </div>

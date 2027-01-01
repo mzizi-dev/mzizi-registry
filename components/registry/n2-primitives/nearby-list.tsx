@@ -63,7 +63,7 @@ function NearbyList({
             <div className="flex items-center gap-2">
               <span className="truncate text-sm font-medium">{item.title}</span>
               {item.verified && (
-                <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+                <span className="shrink-0 text-gold-text">
                   <BadgeCheck className="size-4" aria-hidden="true" />
                   <span className="sr-only">Verified</span>
                 </span>
@@ -79,7 +79,7 @@ function NearbyList({
                 </span>
               )}
               {item.rating !== undefined && (
-                <span className="inline-flex items-center gap-2 text-[var(--color-gold-text,#FFD740)]">
+                <span className="inline-flex items-center gap-2 text-gold-text">
                   <Star className="size-4 fill-current" aria-hidden="true" />
                   <span className="sr-only">Rating</span>
                   {item.rating.toFixed(1)}

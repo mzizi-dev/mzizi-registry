@@ -116,7 +116,7 @@ function CommandCenter() {
           <CommandGroup heading="Components">
             {components.map((item) => (
               <CommandItem key={item.label}>
-                <item.icon className="size-4 text-cobalt-text" />
+                <item.icon className="size-4 text-primary" />
                 <span>{item.label}</span>
               </CommandItem>
             ))}

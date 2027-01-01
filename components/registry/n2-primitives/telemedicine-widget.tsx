@@ -42,13 +42,13 @@ function TelemedicineWidget({
       data-slot="telemedicine-widget"
       data-portal="https://mzizi.dev/components/telemedicine-widget"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-[var(--muted,#050504)]",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-muted",
         className
       )}
       {...props}
     >
       {/* Video area */}
-      <div className="relative flex aspect-video items-center justify-center bg-[var(--card,#100F0E)]">
+      <div className="relative flex aspect-video items-center justify-center bg-card">
         <div className="flex flex-col items-center gap-2">
           <div className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium text-white/70">
             {providerAvatar ? (
@@ -72,7 +72,7 @@ function TelemedicineWidget({
         {/* Connection pulse */}
         {status === "connecting" && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="absolute size-24 animate-ping rounded-full bg-[var(--color-malachite,#64FFDA)]/10" />
+            <div className="absolute size-24 animate-ping rounded-full bg-status-success/10" />
           </div>
         )}
 

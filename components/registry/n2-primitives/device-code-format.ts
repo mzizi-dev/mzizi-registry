@@ -125,8 +125,8 @@ export const DEVICE_CODE_CLASSES = {
   },
   status: {
     phone:
-      "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
-    tv: "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
+      "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
+    tv: "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
   },
   dot: {
     phone:

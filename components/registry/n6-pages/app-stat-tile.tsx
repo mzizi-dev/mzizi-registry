@@ -73,8 +73,8 @@ function StatTile({
     good === null
       ? "text-muted-foreground"
       : good
-        ? "text-malachite-on-container bg-malachite-container"
-        : "text-terracotta-on-container bg-terracotta-container";
+        ? "text-status-success-on-container bg-status-success-container"
+        : "text-status-danger-on-container bg-status-danger-container";
 
   return (
     <div

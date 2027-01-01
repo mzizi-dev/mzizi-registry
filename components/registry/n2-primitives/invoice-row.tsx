@@ -6,10 +6,10 @@ import { Download } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 
 const statusStyles = {
-  paid: "bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 text-[var(--status-success,var(--color-malachite,#64FFDA))]",
+  paid: "bg-status-success-container text-status-success-on-container",
   pending:
-    "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]",
-  overdue: "bg-destructive/10 text-destructive",
+    "bg-status-warning-container text-status-warning-on-container",
+  overdue: "bg-destructive-container text-destructive-text",
 } as const
 
 function InvoiceRow({

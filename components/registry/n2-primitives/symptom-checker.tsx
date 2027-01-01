@@ -109,7 +109,7 @@ function SymptomChecker({
           max={5}
           value={severity}
           onChange={(e) => setSeverity(parseInt(e.target.value) as Severity)}
-          className="mt-1 h-7 pointer-coarse:h-touch-min w-full accent-[var(--color-terracotta)]"
+          className="mt-1 h-7 pointer-coarse:h-touch-min w-full accent-primary"
         />
       </div>
 
@@ -148,7 +148,7 @@ function SymptomChecker({
               </div>
               <button
                 onClick={() => removeSymptom(i)}
-                className="text-muted-foreground hover:text-destructive"
+                className="text-muted-foreground hover:text-destructive-text"
                 aria-label="Remove"
               >
                 <X className="size-4" aria-hidden="true" />

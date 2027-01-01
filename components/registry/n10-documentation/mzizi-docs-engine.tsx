@@ -114,7 +114,7 @@ export function DocsEngine({
               value={search}
               onChange={(e) => onSearch(e.target.value)}
               placeholder="Search docs..."
-              className="min-h-[48px] w-full rounded-[var(--radius-md,12px)] border border-border bg-input px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+              className="min-h-[48px] w-full rounded-[var(--radius-md,12px)] border border-border bg-input px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
             />
           </div>
         )}
@@ -140,7 +140,7 @@ export function DocsEngine({
                     onKeyDown={(e) => handleKeyDown(e, p.slug)}
                     aria-current={currentSlug === p.slug ? "page" : undefined}
                     className={cn(
-                      "block min-h-control-sm pointer-coarse:min-h-touch-min w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ring)]",
+                      "block min-h-control-sm pointer-coarse:min-h-touch-min w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                       currentSlug === p.slug
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"

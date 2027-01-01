@@ -13,11 +13,11 @@ interface EscrowStatusProps extends React.ComponentProps<"div"> {
 }
 
 const stateConfig: Record<EscrowState, { label: string; color: string; step: number }> = {
-  initiated: { label: "Initiated", color: "var(--color-cobalt,#00B0FF)", step: 1 },
-  held: { label: "Funds Held", color: "var(--color-gold,#FFD740)", step: 2 },
-  released: { label: "Released", color: "var(--color-malachite,#64FFDA)", step: 3 },
-  disputed: { label: "Disputed", color: "var(--color-terracotta)", step: 2 },
-  refunded: { label: "Refunded", color: "var(--color-terracotta)", step: 3 },
+  initiated: { label: "Initiated", color: "var(--status-info)", step: 1 },
+  held: { label: "Funds Held", color: "var(--status-warning)", step: 2 },
+  released: { label: "Released", color: "var(--status-success)", step: 3 },
+  disputed: { label: "Disputed", color: "var(--status-danger)", step: 2 },
+  refunded: { label: "Refunded", color: "var(--status-danger)", step: 3 },
 }
 
 function EscrowStatus({

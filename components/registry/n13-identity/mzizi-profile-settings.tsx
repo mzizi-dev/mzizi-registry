@@ -90,7 +90,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
                 onClick={() => setActive(section.id)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                   active === section.id
-                    ? "bg-cobalt/10 font-medium text-cobalt-text"
+                    ? "bg-primary/10 font-medium text-foreground"
                     : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
                 }`}
               >
@@ -254,7 +254,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
                   {["Light", "Dark", "System"].map((theme) => (
                     <button
                       key={theme}
-                      className="flex flex-col items-center gap-2 rounded-xl border border-border p-4 text-sm text-muted-foreground transition-colors hover:border-cobalt hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                      className="flex flex-col items-center gap-2 rounded-xl border border-border p-4 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       <div
                         className={`size-8 rounded-lg ${theme === "Light" ? "bg-background ring-1 ring-border" : theme === "Dark" ? "bg-foreground" : "bg-gradient-to-br from-background to-foreground"}`}

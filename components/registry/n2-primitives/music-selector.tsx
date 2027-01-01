@@ -59,7 +59,7 @@ function MusicSelector({
             onClick={() => onSelect?.(track.id)}
             className={cn(
               "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-left transition-colors",
-              selectedId === track.id ? "bg-primary/10 text-primary" : "hover:bg-foreground/6"
+              selectedId === track.id ? "bg-primary/10 text-foreground" : "hover:bg-foreground/6"
             )}
           >
             {/* Play preview */}

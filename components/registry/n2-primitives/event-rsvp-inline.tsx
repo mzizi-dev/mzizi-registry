@@ -60,9 +60,9 @@ function EventRsvpInline({
                   "h-8 flex-1 rounded-full text-xs font-medium capitalize transition-colors",
                   rsvpStatus === status
                     ? status === "going"
-                      ? "bg-[var(--color-malachite,#64FFDA)]/15 text-[var(--color-malachite-text,#64FFDA)]"
+                      ? "bg-status-success-container text-status-success-on-container"
                       : status === "maybe"
-                        ? "bg-[var(--color-gold,#FFD740)]/15 text-[var(--color-gold-text,#FFD740)]"
+                        ? "bg-status-warning-container text-status-warning-on-container"
                         : "bg-secondary text-muted-foreground"
                     : "border border-border hover:bg-foreground/6"
                 )}

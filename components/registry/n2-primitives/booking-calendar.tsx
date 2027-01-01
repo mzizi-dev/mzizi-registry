@@ -24,9 +24,9 @@ interface BookingCalendarProps extends React.ComponentProps<"div"> {
 
 const slotStyles: Record<SlotStatus, string> = {
   available:
-    "bg-[var(--color-malachite,#64FFDA)]/10 text-foreground hover:bg-[var(--color-malachite,#64FFDA)]/20 cursor-pointer",
+    "bg-status-success/10 text-foreground hover:bg-status-success/20 cursor-pointer",
   partial:
-    "bg-[var(--color-gold,#FFD740)]/10 text-foreground hover:bg-[var(--color-gold,#FFD740)]/20 cursor-pointer",
+    "bg-status-warning/10 text-foreground hover:bg-status-warning/20 cursor-pointer",
   unavailable: "bg-muted/30 text-muted-foreground/40 cursor-not-allowed",
   selected: "bg-primary text-primary-foreground ring-2 ring-primary/30",
 }
@@ -80,10 +80,10 @@ function BookingCalendar({
       </div>
       <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/40" /> Available
+          <span className="size-2 rounded-full bg-status-success/40" /> Available
         </span>
         <span className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-[var(--color-gold,#FFD740)]/40" /> Limited
+          <span className="size-2 rounded-full bg-status-warning/40" /> Limited
         </span>
         <span className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-muted" /> Unavailable

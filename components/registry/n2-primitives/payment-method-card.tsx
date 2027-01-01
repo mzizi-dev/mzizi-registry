@@ -45,7 +45,7 @@ function PaymentMethodCard({
       data-default={isDefault || undefined}
       className={cn(
         "flex items-center gap-4 rounded-[var(--radius-xl,17px)] bg-card p-4 shadow-soft transition-shadow",
-        isDefault && "ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]/40",
+        isDefault && "ring-2 ring-primary/40",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function PaymentMethodCard({
       </div>
       <span className="text-xs text-muted-foreground tabular-nums">{expiry}</span>
       {isDefault ? (
-        <span className="rounded-full bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/15 px-2 py-0.5 text-xs font-medium text-[var(--color-primary,var(--color-cobalt,#00B0FF))]">
+        <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-foreground">
           Default
         </span>
       ) : (

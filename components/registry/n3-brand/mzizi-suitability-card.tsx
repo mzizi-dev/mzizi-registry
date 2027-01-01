@@ -14,11 +14,11 @@ import { useMziziHarness } from "@/lib/harness"
 type SuitabilityLevel = "excellent" | "good" | "fair" | "poor" | "unsuitable"
 
 const levelConfig: Record<SuitabilityLevel, { color: string; label: string }> = {
-  excellent: { color: "var(--color-malachite, #64FFDA)", label: "Excellent" },
-  good: { color: "var(--color-cobalt, #00B0FF)", label: "Good" },
-  fair: { color: "var(--color-gold, #FFD740)", label: "Fair" },
-  poor: { color: "var(--color-terracotta)", label: "Poor" },
-  unsuitable: { color: "var(--color-destructive, #FF5252)", label: "Unsuitable" },
+  excellent: { color: "var(--status-success)", label: "Excellent" },
+  good: { color: "var(--status-info)", label: "Good" },
+  fair: { color: "var(--status-warning)", label: "Fair" },
+  poor: { color: "var(--status-danger)", label: "Poor" },
+  unsuitable: { color: "var(--destructive)", label: "Unsuitable" },
 }
 
 interface MziziSuitabilityCardProps {
@@ -78,7 +78,7 @@ export function MziziSuitabilityCard({
       role="article"
       style={animStyle}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >

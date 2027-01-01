@@ -132,7 +132,7 @@ export function MziziPaymentSummary({
             <span
               className={cn(
                 item.type === "discount"
-                  ? "text-[var(--color-malachite-text,#64FFDA)]"
+                  ? "text-status-success-text"
                   : item.type === "fee" || item.type === "tax"
                     ? "text-muted-foreground"
                     : "text-foreground"
@@ -144,7 +144,7 @@ export function MziziPaymentSummary({
               className={cn(
                 "font-medium",
                 item.type === "discount"
-                  ? "text-[var(--color-malachite-text,#64FFDA)]"
+                  ? "text-status-success-text"
                   : "text-foreground"
               )}
             >
@@ -176,7 +176,7 @@ export function MziziPaymentSummary({
             </span>
           )}
           {escrow && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 font-medium text-[var(--color-malachite-text,#64FFDA)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-status-success-container px-2 py-0.5 font-medium text-status-success-on-container">
               <Lock className="size-4" aria-hidden="true" />
               Escrow protected
             </span>
@@ -195,7 +195,7 @@ export function MziziPaymentSummary({
                 "flex h-14 w-full items-center justify-center rounded-full text-[15px] font-semibold transition-opacity",
                 processing
                   ? "cursor-not-allowed bg-muted text-muted-foreground"
-                  : "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+                  : "bg-primary text-primary-foreground hover:opacity-80"
               )}
             >
               {processing ? "Processing..." : confirmLabel}
@@ -204,7 +204,7 @@ export function MziziPaymentSummary({
           {onCancel && (
             <button
               onClick={onCancel}
-              className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Cancel
             </button>

@@ -16,10 +16,10 @@ interface DeploymentStatusCardProps extends React.ComponentProps<"div"> {
 }
 
 const statusConfig: Record<HealthStatus, { color: string; label: string }> = {
-  healthy: { color: "var(--color-malachite,#64FFDA)", label: "Healthy" },
-  degraded: { color: "var(--color-gold,#FFD740)", label: "Degraded" },
-  down: { color: "var(--status-error, #FF5252)", label: "Down" },
-  unknown: { color: "var(--muted-foreground,#B2AFA8)", label: "Unknown" },
+  healthy: { color: "var(--status-success)", label: "Healthy" },
+  degraded: { color: "var(--status-warning)", label: "Degraded" },
+  down: { color: "var(--destructive)", label: "Down" },
+  unknown: { color: "var(--muted-foreground)", label: "Unknown" },
 }
 
 function DeploymentStatusCard({

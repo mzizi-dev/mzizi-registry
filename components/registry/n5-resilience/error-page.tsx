@@ -39,7 +39,7 @@ function ErrorPage({ code = 404, title, description }: ErrorPageProps) {
       <div className="text-center">
         {/* Mukoko logo mark */}
         <div className="mx-auto mb-6 flex size-12 items-center justify-center rounded-[var(--radius-xl,17px)] bg-muted">
-          <span className="font-serif text-xl font-bold text-cobalt-text">m</span>
+          <span className="font-serif text-xl font-bold text-status-info-text">m</span>
         </div>
 
         {/* Error code */}
@@ -79,11 +79,11 @@ function ErrorPage({ code = 404, title, description }: ErrorPageProps) {
 
       {/* Mineral accent at bottom */}
       <div className="fixed bottom-0 left-0 flex h-1 w-full">
-        <div className="flex-1 bg-cobalt" />
-        <div className="flex-1 bg-tanzanite" />
-        <div className="flex-1 bg-malachite" />
-        <div className="flex-1 bg-gold" />
-        <div className="flex-1 bg-terracotta" />
+        <div className="flex-1 bg-status-info" />
+        <div className="flex-1 bg-status-premium" />
+        <div className="flex-1 bg-status-success" />
+        <div className="flex-1 bg-status-warning" />
+        <div className="flex-1 bg-status-danger" />
       </div>
     </div>
   )

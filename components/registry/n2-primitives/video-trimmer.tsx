@@ -109,7 +109,7 @@ function VideoTrimmer({
 
         {/* Selection border highlights */}
         <div
-          className="absolute inset-y-0 border-x-2 border-[var(--color-malachite,#64FFDA)]"
+          className="absolute inset-y-0 border-x-2 border-primary"
           style={{ left: `${startPct}%`, width: `${endPct - startPct}%` }}
         />
 
@@ -123,11 +123,11 @@ function VideoTrimmer({
 
         {/* Drag handles */}
         <div
-          className="absolute inset-y-0 w-3 cursor-ew-resize rounded-l-sm bg-[var(--color-malachite,#64FFDA)]"
+          className="absolute inset-y-0 w-3 cursor-ew-resize rounded-l-sm bg-primary"
           style={{ left: `calc(${startPct}% - 6px)` }}
         />
         <div
-          className="absolute inset-y-0 w-3 cursor-ew-resize rounded-r-sm bg-[var(--color-malachite,#64FFDA)]"
+          className="absolute inset-y-0 w-3 cursor-ew-resize rounded-r-sm bg-primary"
           style={{ left: `calc(${endPct}% - 6px)` }}
         />
       </div>
@@ -143,7 +143,7 @@ function VideoTrimmer({
             step={0.1}
             value={startTime}
             onChange={(e) => onStartChange?.(parseFloat(e.target.value))}
-            className="mt-0.5 h-7 pointer-coarse:h-touch-min w-full accent-[var(--color-malachite,#64FFDA)]"
+            className="mt-0.5 h-7 pointer-coarse:h-touch-min w-full accent-primary"
           />
         </label>
         <label className="flex-1 text-sm text-muted-foreground">
@@ -155,7 +155,7 @@ function VideoTrimmer({
             step={0.1}
             value={end}
             onChange={(e) => onEndChange?.(parseFloat(e.target.value))}
-            className="mt-0.5 h-7 pointer-coarse:h-touch-min w-full accent-[var(--color-malachite,#64FFDA)]"
+            className="mt-0.5 h-7 pointer-coarse:h-touch-min w-full accent-primary"
           />
         </label>
       </div>

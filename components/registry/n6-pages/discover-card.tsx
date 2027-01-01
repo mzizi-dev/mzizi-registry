@@ -72,7 +72,7 @@ export interface DiscoverCardProps {
 const has = (n: ReactNode) => n !== undefined && n !== null && n !== false
 
 const tones =
-  "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-cobalt-container data-[tone=info]:text-cobalt-on-container data-[tone=success]:bg-malachite-container data-[tone=success]:text-malachite-on-container data-[tone=warning]:bg-gold-container data-[tone=warning]:text-gold-on-container data-[tone=danger]:bg-terracotta-container data-[tone=danger]:text-terracotta-on-container"
+  "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-status-info-container data-[tone=info]:text-status-info-on-container data-[tone=success]:bg-status-success-container data-[tone=success]:text-status-success-on-container data-[tone=warning]:bg-status-warning-container data-[tone=warning]:text-status-warning-on-container data-[tone=danger]:bg-status-danger-container data-[tone=danger]:text-status-danger-on-container"
 
 export function DiscoverCard({
   variant,

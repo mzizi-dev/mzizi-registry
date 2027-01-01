@@ -24,7 +24,7 @@ function Sidebar10() {
     >
       <Card className="flex h-[calc(100vh-2rem)] w-56 flex-col shadow-lg">
         <div className="flex h-14 items-center gap-2 px-4">
-          <Zap className="size-5 text-cobalt-text" />
+          <Zap className="size-5 text-primary" />
           <span className="font-serif text-lg font-semibold text-foreground">Mukoko</span>
         </div>
         <Separator />

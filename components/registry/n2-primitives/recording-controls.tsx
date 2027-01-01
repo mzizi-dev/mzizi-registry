@@ -50,13 +50,13 @@ function RecordingControls({
       {state === "recording" && (
         <div className="flex items-center gap-2">
           <div className="size-2 animate-pulse rounded-full bg-destructive" />
-          <span className="font-mono text-sm font-medium text-destructive tabular-nums">
+          <span className="font-mono text-sm font-medium text-destructive-text tabular-nums">
             {formatTime(elapsed)}
           </span>
         </div>
       )}
       {state === "paused" && (
-        <span className="font-mono text-sm font-medium text-[var(--color-gold-text,#FFD740)] tabular-nums">
+        <span className="font-mono text-sm font-medium text-status-warning-text tabular-nums">
           {formatTime(elapsed)} (Paused)
         </span>
       )}

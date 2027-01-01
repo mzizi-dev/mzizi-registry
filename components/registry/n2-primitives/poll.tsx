@@ -62,14 +62,14 @@ function Poll({
               className={cn(
                 "relative flex w-full items-center justify-between overflow-hidden rounded-[var(--radius-md,12px)] border px-3 py-2.5 text-left text-sm transition-colors",
                 isSelected
-                  ? "border-[var(--color-malachite,#64FFDA)] bg-[var(--color-malachite,#64FFDA)]/5"
+                  ? "border-primary bg-primary/5"
                   : "border-border hover:bg-foreground/6",
                 (closed || (hasVoted && !multiSelect)) && "cursor-default"
               )}
             >
               {(hasVoted || closed) && (
                 <div
-                  className="absolute inset-y-0 left-0 bg-[var(--color-malachite,#64FFDA)]/10 transition-all"
+                  className="absolute inset-y-0 left-0 bg-primary/10 transition-all"
                   style={{ width: `${pct}%` }}
                 />
               )}

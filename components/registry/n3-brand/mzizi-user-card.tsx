@@ -96,7 +96,7 @@ function UserCard({
         <div className="flex items-center gap-2">
           <p className="truncate font-medium">{name}</p>
           {role && (
-            <span className="shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+            <span className="shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs font-medium text-foreground">
               {role}
             </span>
           )}

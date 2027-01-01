@@ -45,8 +45,8 @@ function Login02() {
       {/* Left — brand image */}
       <div className="hidden flex-1 items-center justify-center bg-muted lg:flex">
         <div className="space-y-4 px-12 text-center">
-          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-cobalt/10">
-            <span className="font-serif text-2xl font-bold text-cobalt-text">m</span>
+          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-status-info/10">
+            <span className="font-serif text-2xl font-bold text-status-info-text">m</span>
           </div>
           <h2 className="font-serif text-2xl font-semibold text-foreground">Mukoko</h2>
           <p className="max-w-xs text-sm text-muted-foreground">
@@ -54,11 +54,11 @@ function Login02() {
             purpose.
           </p>
           <div className="flex justify-center gap-2 pt-2">
-            <span className="size-2 rounded-full bg-cobalt" />
-            <span className="size-2 rounded-full bg-tanzanite" />
-            <span className="size-2 rounded-full bg-malachite" />
-            <span className="size-2 rounded-full bg-gold" />
-            <span className="size-2 rounded-full bg-terracotta" />
+            <span className="size-2 rounded-full bg-status-info" />
+            <span className="size-2 rounded-full bg-status-premium" />
+            <span className="size-2 rounded-full bg-status-success" />
+            <span className="size-2 rounded-full bg-status-warning" />
+            <span className="size-2 rounded-full bg-status-danger" />
           </div>
         </div>
       </div>

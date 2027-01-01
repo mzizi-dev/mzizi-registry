@@ -73,24 +73,24 @@ type WashedThemeName = HeritageTheme | MineralTheme
  */
 const ACCENT: Record<WashedThemeName, { light: string; dark: string }> = {
   // Heritage — lightHex / darkHex straight from palette.source.ts.
-  indigo: { light: "var(--color-indigo, #4527A0)", dark: "var(--color-indigo, #7986CB)" },
-  savanna: { light: "var(--color-savanna, #8D6E1A)", dark: "var(--color-savanna, #E5C158)" },
-  baobab: { light: "var(--color-baobab, #4E342E)", dark: "var(--color-baobab, #A1887F)" },
-  sunset: { light: "var(--color-sunset, #D84315)", dark: "var(--color-sunset, #FF7043)" },
-  river: { light: "var(--color-river, #006064)", dark: "var(--color-river, #4DD0E1)" },
-  hematite: { light: "var(--color-hematite, #546E7A)", dark: "var(--color-hematite, #90A4AE)" },
-  kalahari: { light: "var(--color-kalahari, #C9B589)", dark: "var(--color-kalahari, #E8D9B5)" },
+  indigo: { light: "var(--color-indigo)", dark: "var(--color-indigo)" },
+  savanna: { light: "var(--color-savanna)", dark: "var(--color-savanna)" },
+  baobab: { light: "var(--color-baobab)", dark: "var(--color-baobab)" },
+  sunset: { light: "var(--color-sunset)", dark: "var(--color-sunset)" },
+  river: { light: "var(--color-river)", dark: "var(--color-river)" },
+  hematite: { light: "var(--color-hematite)", dark: "var(--color-hematite)" },
+  kalahari: { light: "var(--color-kalahari)", dark: "var(--color-kalahari)" },
   // Minerals.
-  cobalt: { light: "var(--color-cobalt, #0047AB)", dark: "var(--color-cobalt, #00B0FF)" },
-  tanzanite: { light: "var(--color-tanzanite, #4B0082)", dark: "var(--color-tanzanite, #B388FF)" },
-  malachite: { light: "var(--color-malachite, #004D40)", dark: "var(--color-malachite, #64FFDA)" },
-  sodalite: { light: "var(--color-sodalite, #283593)", dark: "var(--color-sodalite, #3D5AFE)" },
-  gold: { light: "var(--color-gold, #5D4037)", dark: "var(--color-gold, #FFD740)" },
+  cobalt: { light: "var(--color-cobalt)", dark: "var(--color-cobalt)" },
+  tanzanite: { light: "var(--color-tanzanite)", dark: "var(--color-tanzanite)" },
+  malachite: { light: "var(--color-malachite)", dark: "var(--color-malachite)" },
+  sodalite: { light: "var(--color-sodalite)", dark: "var(--color-sodalite)" },
+  gold: { light: "var(--color-gold)", dark: "var(--color-gold)" },
   terracotta: {
-    light: "var(--color-terracotta, #A0522D)",
-    dark: "var(--color-terracotta, #E1B07E)",
+    light: "var(--color-terracotta)",
+    dark: "var(--color-terracotta)",
   },
-  copper: { light: "var(--color-copper, #BF5A36)", dark: "var(--color-copper, #FF8A65)" },
+  copper: { light: "var(--color-copper)", dark: "var(--color-copper)" },
 }
 
 /**
@@ -100,13 +100,13 @@ const ACCENT: Record<WashedThemeName, { light: string; dark: string }> = {
  * derived. Heritage falls through to the mix below.
  */
 const ON_CONTAINER: Partial<Record<WashedThemeName, string>> = {
-  cobalt: "var(--on-container-cobalt, #002966)",
-  tanzanite: "var(--on-container-tanzanite, #2E004D)",
-  malachite: "var(--on-container-malachite, #00332B)",
-  sodalite: "var(--on-container-sodalite, #141A5C)",
-  gold: "var(--on-container-gold, #3E2723)",
-  terracotta: "var(--on-container-terracotta, #5D2906)",
-  copper: "var(--on-container-copper, #5C2410)",
+  cobalt: "var(--color-cobalt-on-container)",
+  tanzanite: "var(--color-tanzanite-on-container)",
+  malachite: "var(--color-malachite-on-container)",
+  sodalite: "var(--color-sodalite-on-container)",
+  gold: "var(--color-gold-on-container)",
+  terracotta: "var(--color-terracotta-on-container)",
+  copper: "var(--color-copper-on-container)",
 }
 
 /** The fully-solved washed theme for one mode. */
@@ -137,7 +137,7 @@ function resolveWashedTheme(
   mode: "light" | "dark" = "light",
   accent?: string
 ): WashedThemeColors {
-  const ink = accent ?? (theme ? ACCENT[theme][mode] : "var(--brand-accent)")
+  const ink = accent ?? (theme ? ACCENT[theme][mode] : "var(--primary)")
 
   // Surface-first, oklab — the same form and space as the `--wash`
   // in app/globals.css, so a page using both stays consistent.

@@ -48,7 +48,7 @@ fn connectivity_bar_colours_match_the_typescript_exactly() {
         ConnectionState::Offline,
     ] {
         assert!(
-            ts.contains(state.colour()),
+            ts.contains(state.tone()),
             "the .tsx no longer contains the colour expression for {state:?}"
         );
         assert!(
