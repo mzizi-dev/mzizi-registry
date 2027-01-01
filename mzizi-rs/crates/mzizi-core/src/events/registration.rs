@@ -7,6 +7,8 @@
 //! - The total is the price in minor units times the number. It is never a fraction, and where it
 //!   would be too large to hold, none is shown and nothing can be sent.
 //! - A price that is words ("Tickets separate") has no total.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use alloc::borrow::ToOwned;
 use alloc::string::String;
@@ -14,7 +16,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use crate::Error;
-use crate::json::{Json, digits, fill};
+use crate::json::{Json, count, digits, fill};
 use crate::money::{Currency, CurrencyDisplay, Money};
 
 /// What one costs.
@@ -71,6 +73,8 @@ pub struct Words {
     pub sold_out: String,
     /// How many are left.
     pub left: String,
+    /// There are no tickets at all.
+    pub none: String,
     /// The button.
     pub send: String,
     /// The button while it is being sent.
@@ -89,6 +93,7 @@ impl Default for Words {
             free: "Free".into(),
             sold_out: "Sold out".into(),
             left: "{n} left".into(),
+            none: "No tickets yet".into(),
             send: "Register".into(),
             sending: "Sending".into(),
             chosen: "{name} chosen".into(),
@@ -313,6 +318,8 @@ pub struct Total {
 pub struct View {
     /// The tickets.
     pub tiers: Vec<TierView>,
+    /// What to say in place of them, where there are none.
+    pub none: Option<String>,
     /// How many.
     pub quantity: u32,
     /// The fewest.
@@ -378,6 +385,7 @@ pub fn view(props: &Props, state: &State) -> View {
                 closed: t.closed(),
             })
             .collect(),
+        none: props.tiers.is_empty().then(|| words.none.clone()),
         quantity: state.quantity,
         min: props.min,
         max,
@@ -395,17 +403,6 @@ pub fn view(props: &Props, state: &State) -> View {
 }
 
 // ── JSON ─────────────────────────────────────────────────────────────────────
-
-/// A count, which is a whole number from 0.
-fn count(value: &Json, name: &str) -> Result<Option<u32>, Error> {
-    match value {
-        Json::Null => Ok(None),
-        Json::Int(n) => u32::try_from(*n)
-            .map(Some)
-            .map_err(|_| Error::new([name, " is not a count: ", &digits(*n)].concat())),
-        _ => Err(Error::new([name, " is not a count"].concat())),
-    }
-}
 
 /// The number somebody typed. What is not a number, or nothing at all, asks for the fewest; one too
 /// long to hold asks for the most.
@@ -508,6 +505,7 @@ pub fn props(value: &Json) -> Result<Props, Error> {
             free: word("free", words.free),
             sold_out: word("soldOut", words.sold_out),
             left: word("left", words.left),
+            none: word("none", words.none),
             send: word("send", words.send),
             sending: word("sending", words.sending),
             chosen: word("chosen", words.chosen),
@@ -575,6 +573,7 @@ pub fn props_json(props: &Props) -> Json {
         ("free", &given.free, own.free),
         ("soldOut", &given.sold_out, own.sold_out),
         ("left", &given.left, own.left),
+        ("none", &given.none, own.none),
         ("send", &given.send, own.send),
         ("sending", &given.sending, own.sending),
         ("chosen", &given.chosen, own.chosen),
@@ -632,6 +631,7 @@ fn show(view: View) -> Json {
                     .collect(),
             ),
         ),
+        ("none", view.none.into()),
         ("quantity", view.quantity.into()),
         ("min", view.min.into()),
         ("max", view.max.into()),

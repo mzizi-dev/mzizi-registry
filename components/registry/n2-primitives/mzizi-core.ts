@@ -34,7 +34,10 @@ export interface Core {
 }
 
 /** What a step answers. */
-export interface Answer<View = Record<string, unknown>, State = Record<string, unknown>> {
+export interface Answer<
+  View = Record<string, unknown>,
+  State = Record<string, unknown>,
+> {
   view: View;
   state: State;
   /** What the app should hear: "changed", "send". */
@@ -59,6 +62,11 @@ export function step<View, State = Record<string, unknown>>(
   part: string,
   input: { props: unknown; state?: unknown; action?: Action },
 ): Answer<View, State> {
+  return call(core, part, input);
+}
+
+/** Gives a module the name of a part and its input, and reads what it answers. */
+export function call<Out>(core: Core, part: string, input: object): Out {
   const name = new TextEncoder().encode(part);
   const text = new TextEncoder().encode(JSON.stringify(input));
   const len = name.length + text.length;
@@ -82,7 +90,10 @@ function read(view: unknown, path: string): unknown {
   if (path[0] === "!") return !read(view, path.slice(1));
   return path
     .split(".")
-    .reduce<unknown>((at, key) => (at as Record<string, unknown> | null)?.[key], view);
+    .reduce<unknown>(
+      (at, key) => (at as Record<string, unknown> | null)?.[key],
+      view,
+    );
 }
 
 /** Shows a view in the elements of a part that are bound to it. */
@@ -97,7 +108,8 @@ function show(root: HTMLElement, view: unknown): void {
         if (element.textContent !== text) element.textContent = text;
       } else if (typeof value === "boolean" && name in element)
         (element as unknown as Record<string, boolean>)[name] = value;
-      else if (name === "value") (element as HTMLInputElement).value = String(value ?? "");
+      else if (name === "value")
+        (element as HTMLInputElement).value = String(value ?? "");
       else if (value == null) element.removeAttribute(name);
       else element.setAttribute(name, String(value));
     }
@@ -143,9 +155,14 @@ function run(root: HTMLElement, core: Core): void {
   }
   for (const type of EVENTS)
     root.addEventListener(type, (event) => {
-      const from = (event.target as Element).closest<HTMLInputElement>(`[data-on-${type}]`);
+      const from = (event.target as Element).closest<HTMLInputElement>(
+        `[data-on-${type}]`,
+      );
       if (!from) return;
-      const answer = act({ do: from.getAttribute(`data-on-${type}`)!, value: from.value });
+      const answer = act({
+        do: from.getAttribute(`data-on-${type}`)!,
+        value: from.value,
+      });
       // The app hears it from the part, with what the person has now. Where it takes what was
       // sent into its own hands with preventDefault, the form stays where it is.
       const go =
@@ -169,14 +186,18 @@ const ready = new WeakSet<Element>();
  * `mzizi:changed` and `mzizi:send`, each with the part's state in `detail`.
  */
 export function setupCore(): void {
-  for (const root of document.querySelectorAll<HTMLElement>("[data-core][data-core-src]")) {
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-core][data-core-src]",
+  )) {
     if (ready.has(root)) continue;
     ready.add(root);
     let started = false;
     // What the person did before the rules came, in the order they did it.
     const waiting = new Set<HTMLInputElement>();
     const note = (event: Event) => {
-      const field = (event.target as Element).closest<HTMLInputElement>("[data-on-change]");
+      const field = (event.target as Element).closest<HTMLInputElement>(
+        "[data-on-change]",
+      );
       if (field) waiting.add(field);
     };
     const start = () => {
@@ -186,10 +207,18 @@ export function setupCore(): void {
         (core) => {
           root.removeEventListener("change", note);
           // A browser that comes back to a page fills its form again without saying so.
-          for (const field of root.querySelectorAll<HTMLInputElement>("[data-on-change]"))
-            if (field.type === "radio" ? field.checked && !field.defaultChecked : field.value !== field.defaultValue)
+          for (const field of root.querySelectorAll<HTMLInputElement>(
+            "[data-on-change]",
+          ))
+            if (
+              field.type === "radio"
+                ? field.checked && !field.defaultChecked
+                : field.value !== field.defaultValue
+            )
               waiting.add(field);
-          const held = [...waiting].map((field) => [field, field.value] as const);
+          const held = [...waiting].map(
+            (field) => [field, field.value] as const,
+          );
           run(root, core);
           for (const [field, value] of held) {
             if (field.type === "radio") field.checked = true;
@@ -201,8 +230,10 @@ export function setupCore(): void {
       );
     };
     root.addEventListener("change", note);
-    for (const type of ["pointerdown", "focusin"]) root.addEventListener(type, start, { passive: true });
-    const { saveData } = (navigator as { connection?: { saveData?: boolean } }).connection ?? {};
+    for (const type of ["pointerdown", "focusin"])
+      root.addEventListener(type, start, { passive: true });
+    const { saveData } =
+      (navigator as { connection?: { saveData?: boolean } }).connection ?? {};
     if (!saveData) {
       const quiet = () => (window.requestIdleCallback ?? setTimeout)(start);
       if (document.readyState === "complete") quiet();

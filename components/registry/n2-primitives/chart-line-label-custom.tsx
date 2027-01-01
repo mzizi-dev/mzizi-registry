@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  temperature: { label: "Temperature", color: "var(--color-malachite, #64FFDA)" },
+  temperature: { label: "Temperature", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 export function ChartLineLabelCustom({ loading = false }: { loading?: boolean } = {}) {

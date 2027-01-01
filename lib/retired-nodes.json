@@ -1,0 +1,26 @@
+{
+  "9": ["mzizi-fundi", "mzizi-fundi-learning", "mzizi-fundi-reporter"],
+  "10": [
+    "mzizi-ai-context",
+    "mzizi-changelog-renderer",
+    "mzizi-docs-api",
+    "mzizi-docs-engine"
+  ],
+  "11": ["mzizi-seo"],
+  "13": [
+    "mzizi-identity",
+    "mzizi-profile-block",
+    "mzizi-profile-card",
+    "mzizi-profile-header",
+    "mzizi-profile-page",
+    "mzizi-profile-page-layout",
+    "mzizi-profile-parts",
+    "mzizi-profile-settings",
+    "mzizi-profile-tabs",
+    "mzizi-profile-words",
+    "mzizi-settings-group",
+    "mzizi-settings-page",
+    "mzizi-settings-row",
+    "mzizi-tv-settings"
+  ]
+}

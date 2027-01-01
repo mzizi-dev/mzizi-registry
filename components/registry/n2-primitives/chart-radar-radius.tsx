@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  score: { label: "Score", color: "var(--color-malachite, #64FFDA)" },
+  score: { label: "Score", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 export function ChartRadarRadius({ loading = false }: { loading?: boolean } = {}) {

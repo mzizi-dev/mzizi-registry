@@ -9,7 +9,7 @@
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
  *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css, mzizi-reading-page.css,
  *                  card-deck.css, mzizi-workspace.css, mzizi-page.css, mzizi-sidebar.css,
- *                  mzizi-payment.css and mzizi-map.css do the same.
+ *                  mzizi-navigation.css, mzizi-payment.css and mzizi-map.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
@@ -17,6 +17,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { registryFile } from "../helpers/registry-file";
 
 const DIR = path.resolve(__dirname, "../../styles/pattern");
 const read = (f: string) => readFileSync(path.join(DIR, f), "utf8");
@@ -86,7 +87,9 @@ describe("tokens.css is values only", () => {
       const inner = rules(r.body);
       // what a device asks for holds in both themes, so it is set on each theme's own rule
       if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
-        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        expect(inner.map((x) => x.prelude)).toEqual([
+          ':root, [data-theme="dark"], :root:not([data-theme])',
+        ]);
         continue;
       }
       expect(
@@ -191,13 +194,13 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     "mzizi-profile-page-layout.astro",
     "mzizi-settings-group.tsx",
     "mzizi-settings-row.tsx",
+    "mzizi-profile-parts.rs",
+    "mzizi-profile-tabs.rs",
+    "mzizi-verified-badge.rs",
+    "mzizi-badge-display.rs",
+    "settings-layout.rs",
   ]
-    .map((file) =>
-      readFileSync(
-        path.join(DIR, "../../components/registry/n13-identity", file),
-        "utf8",
-      ),
-    )
+    .map((file) => readFileSync(registryFile(file), "utf8"))
     .join("\n");
 
   test("every slot it targets is one that the components emit", () => {
@@ -228,9 +231,10 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
       "profile-section-back",
       "profile-row",
       "mzizi-settings-row",
+      "settings-nav-item",
     ]) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        `(?:^|\\n)(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(profile)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -244,7 +248,7 @@ describe.each([
   ["mzizi-tv-nav.css", "n7-shell/mzizi-tv-nav.tsx", ["tv-nav-item"]],
   [
     "mzizi-tv-settings.css",
-    "n13-identity/mzizi-tv-settings.tsx",
+    "n6-pages/mzizi-tv-settings.tsx",
     ["tv-settings-section"],
   ],
   [
@@ -255,7 +259,7 @@ describe.each([
   ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
   [
     "mzizi-workspace.css",
-    "n6-pages/mzizi-search-field.tsx n6-pages/mzizi-task-item.tsx n6-pages/mzizi-task-column.tsx n6-pages/mzizi-plugin-item.tsx n6-pages/mzizi-side-panel.tsx n6-pages/mzizi-action-menu.tsx n6-pages/mzizi-icon-picker.tsx n6-pages/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
+    "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
     [
       "search-field",
       "search-field-input",
@@ -271,37 +275,48 @@ describe.each([
   ],
   [
     "mzizi-status.css",
-    "n5-resilience/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx",
+    "n6-pages/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx",
     ["error-page-action", "connection-notice-close"],
   ],
   [
     "mzizi-page.css",
-    "n6-pages/app-page-header.tsx n6-pages/app-empty-state.tsx n6-pages/app-state-message.tsx",
+    "n2-primitives/app-page-header.tsx n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
     ["docs-pill"],
   ],
   [
     "mzizi-sidebar.css",
-    "n7-shell/app-shell.tsx n7-shell/app-side-nav.tsx",
+    "n7-shell/app-shell.tsx n7-shell/app-side-nav.tsx n7-shell/app-side-nav.rs",
     ["topbar-menu"],
   ],
   [
+    "mzizi-navigation.css",
+    "n7-shell/app-switcher.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
+    [
+      "app-switcher-button",
+      "app-switcher-app",
+      "pagination-link",
+      "search-view-field",
+      "search-view-item",
+    ],
+  ],
+  [
     "mzizi-chat.css",
-    "n6-pages/mzizi-chat-message.tsx n6-pages/mzizi-message-box.tsx n6-pages/mzizi-pick-list.tsx n6-pages/mzizi-pick-list-control.ts",
+    "n3-brand/mzizi-chat-message.tsx n3-brand/mzizi-message-box.tsx n2-primitives/mzizi-pick-list.tsx n2-primitives/mzizi-pick-list-control.ts",
     ["message-box-text", "message-box-send", "pick-item"],
   ],
   [
     "mzizi-payment.css",
-    "n2-primitives/order-summary.tsx n2-primitives/payment-method-picker.tsx n2-primitives/payment-status.tsx n2-primitives/payment-receipt.tsx",
+    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx",
     ["payment-method", "payment-phone-input"],
   ],
   [
     "mzizi-map.css",
-    "n2-primitives/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
+    "n3-brand/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
     ["timeline-range", "map-layer"],
   ],
   [
     "mzizi-events.css",
-    "n3-brand/mzizi-registration-card.astro",
+    "n3-brand/mzizi-registration-card.rs",
     ["registration-tier"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
@@ -337,7 +352,7 @@ describe.each([
   test("its own controls are 45px or more", () => {
     for (const slot of controls) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        `(?:^|\\n)(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(css)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -355,6 +370,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     "n7-shell/app-shell.astro",
     "n7-shell/app-account-panel.astro",
     "n7-shell/app-tab-nav.astro",
+    "n7-shell/app-tab-nav.rs",
     "n7-shell/app-notice.astro",
     "n7-shell/mzizi-update-prompt.astro",
     "n3-brand/app-brand-mark.astro",
@@ -406,7 +422,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ["tab-nav-item", "min-height"],
     ]) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        `(?:^|\\n)(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(css)![1]!;
       // A height may be capped in pixels, so that larger text does not grow it: min(3.125rem, 50px) is 50px at most.
       const [, rem, px] = new RegExp(
@@ -489,10 +505,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
 
   test("a collapsed AppShell keeps every row's name for a screen reader", () => {
     for (const f of ["app-shell.astro", "app-shell.tsx"]) {
-      const shell = readFileSync(
-        path.join(DIR, "../../components/registry/n7-shell", f),
-        "utf8",
-      );
+      const shell = readFileSync(registryFile(f), "utf8");
       const hidden = /:is\(([^{]*)\)\s*\{\s*display: none !important/.exec(
         shell,
       )![1]!;
@@ -507,12 +520,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       "mzizi-bottom-nav.tsx",
       "mzizi-update-prompt.tsx",
     ])
-      expect(
-        readFileSync(
-          path.join(DIR, "../../components/registry/n7-shell", f),
-          "utf8",
-        ),
-      ).not.toContain("data-look");
+      expect(readFileSync(registryFile(f), "utf8")).not.toContain("data-look");
   });
 });
 

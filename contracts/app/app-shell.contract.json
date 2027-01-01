@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/app-shell",
   "title": "AppShell",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "node": 7,
   "kind": "shell",
   "summary": "The signed-in frame of an app or console, laid out as a full-width product dashboard: a fixed left sidebar (workspace switcher, quick search, grouped navigation, collapse toggle) and a main column (top bar, the page in <main>, a quiet footer). No centred page container.",
@@ -17,7 +17,10 @@
       "registry": "app-shell",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-shell",
+      "identity": "contract"
+    },
     "related": ["mzizi-sidebar", "mzizi-dashboard-layout", "sidebar"]
   },
   "props": [
@@ -117,7 +120,7 @@
     },
     {
       "name": "sidebar-footer",
-      "description": "At the foot of the sidebar, on a phone as well, such as the account and a button for a new chat. On a desktop it is beside the collapse toggle."
+      "description": "At the foot of the sidebar, on a phone as well, such as the account and a button for a new chat. On a desktop it is beside the collapse toggle. In the icon rail only what carries `data-rail` stays, such as a theme button, and it stands under the toggle."
     },
     {
       "name": "header",
@@ -156,7 +159,7 @@
   "behaviour": [
     "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
     "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by Escape, a click outside (light dismiss) or, with `drawer=\"over\"`, its bottom-left close button (outside the scrolling navigation, with safe-area clearance). The nav is never rendered twice.",
-    "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
+    "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item. At the foot, what carries `data-rail` stays and stands under the toggle.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
     "The footer renders only when there are `footerLinks` or a `footer` slot.",
@@ -165,7 +168,10 @@
     "With `drawer=\"slide\"` the page moves aside in 200ms, and at once for someone who asked for less motion.",
     "With `drawer=\"slide\"` the drawer takes 85% of the screen and leaves at least 3.5rem of the page, which holds the menu button: it is named by `navLabel`, the browser says whether it is expanded, and there is no second close button.",
     "With the script, a swipe to the left closes a `slide` drawer, which follows the finger. A short, slow swipe springs back.",
-    "A SearchField with `reveal` in `sidebar-actions` takes the workspace's room while it is open."
+    "A SearchField with `reveal` in `sidebar-actions` takes the workspace's room while it is open.",
+    "Each slot is held by a SectionErrorBoundary: one that fails draws its own error version in its place, the failure is reported, and the other slots, the menu and the page stay.",
+    "Where the `header` slot fails, the shell draws its own top bar, so the menu can still be opened. A failed `brand` or `overlay` draws nothing.",
+    "React holds what the page puts side by side one by one. Astro holds the page's slot whole, so wrap the page's own parts there."
   ],
   "states": {
     "default": {
@@ -206,7 +212,8 @@
         "actions": "<a href='/ai'>Ask AI</a>",
         "account": "<span>account</span>",
         "default": "<h1>Page</h1>",
-        "footer": "Footer text"
+        "footer": "Footer text",
+        "sidebar-footer": "<button type='button' data-rail='' aria-label='Theme: dark'></button><a href='/account'>Account</a>"
       }
     },
     "accent": {
@@ -409,6 +416,12 @@
       "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
       "state": "collapsed",
       "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "What the app marks for the rail is at the foot, in the part that gives way to it.",
+      "state": "collapsed",
+      "select": "[data-slot=\"sidebar-foot\"] [data-nav-text] [data-rail]",
       "count": 1
     },
     {

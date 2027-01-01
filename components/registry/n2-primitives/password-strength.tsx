@@ -28,9 +28,9 @@ function getStrength(password: string): { level: number; label: string } {
 
 const SEGMENT_COLORS: Record<number, string> = {
   1: "bg-destructive",
-  2: "bg-mineral-gold",
-  3: "bg-mineral-cobalt",
-  4: "bg-mineral-malachite",
+  2: "bg-status-warning",
+  3: "bg-status-info",
+  4: "bg-status-success",
 }
 
 function PasswordStrength({ className, password, ...props }: PasswordStrengthProps) {
@@ -63,10 +63,10 @@ function PasswordStrength({ className, password, ...props }: PasswordStrengthPro
           <p
             className={cn(
               "text-xs font-medium",
-              level === 1 && "text-destructive",
-              level === 2 && "text-mineral-gold",
-              level === 3 && "text-mineral-cobalt",
-              level === 4 && "text-mineral-malachite"
+              level === 1 && "text-destructive-text",
+              level === 2 && "text-status-warning-text",
+              level === 3 && "text-status-info-text",
+              level === 4 && "text-status-success-text"
             )}
           >
             {label}
@@ -80,7 +80,7 @@ function PasswordStrength({ className, password, ...props }: PasswordStrengthPro
           return (
             <li key={check.label} className="flex items-center gap-2">
               {passed ? (
-                <Check className="text-mineral-malachite size-3.5" />
+                <Check className="text-status-success-text size-3.5" />
               ) : (
                 <X className="size-3.5 text-muted-foreground" />
               )}

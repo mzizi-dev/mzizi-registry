@@ -191,12 +191,7 @@ if (icons?.profile) group.push({ ...icons.profile, icon: "user", label: icons.pr
 {strip && <MineralStrip />}
 
 <script>
-  function read(): void {
-    for (const h of document.querySelectorAll('[data-slot="mzizi-header"][data-look]')) {
-      h.toggleAttribute("data-scrolled", window.scrollY > 7);
-    }
-  }
-  read();
-  window.addEventListener("scroll", read, { passive: true });
-  document.addEventListener("astro:page-load", read);
+  import { setupHeaders } from "./shell-parts";
+  setupHeaders();
+  document.addEventListener("astro:page-load", setupHeaders);
 </script>

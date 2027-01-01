@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/order-summary.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/order-summary.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -184,7 +184,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("section", &attrs, children)
 }
 
-/// Render an order to an HTML string, with no Dioxus and no WASM.
+/// Render an order to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

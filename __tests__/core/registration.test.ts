@@ -1,27 +1,31 @@
 /**
- * The rules under the registration card, as a browser and a server run them: the
- * WebAssembly module and the same module as JavaScript, held to the cases the Rust
- * tests are held to (`mzizi-rs/crates/mzizi-core/tests/registration.rs` writes them).
+ * The rules under the registration card, as a browser runs them: the WebAssembly
+ * module, held to the cases the Rust tests are held to (`mzizi-rs/crates/mzizi-core/tests/registration.rs` writes them).
  * Then the page script itself, on the markup the Rust build draws.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { core as server } from "@/components/registry/n2-primitives/mzizi-core-events-server";
-import { type Core, setupCore, step } from "@/components/registry/n2-primitives/mzizi-core";
+import {
+  type Core,
+  setupCore,
+  step,
+} from "@/components/registry/n2-primitives/mzizi-core";
 import { cases } from "../fixtures/core/registration.cases.json";
 
 const ROOT = path.resolve(__dirname, "../..");
-const bytes = readFileSync(path.join(ROOT, "components/registry/assets/mzizi-core-events.wasm"));
-const browser = new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports as unknown as Core;
+const bytes = readFileSync(
+  path.join(ROOT, "components/registry/assets/mzizi-core-events.wasm"),
+);
+const browser = new WebAssembly.Instance(new WebAssembly.Module(bytes))
+  .exports as unknown as Core;
 
-describe.each([
-  ["the WebAssembly a browser loads", browser],
-  ["the JavaScript a server runs", server],
-])("%s", (_, core) => {
+describe("the WebAssembly a browser loads", () => {
+  const core = browser;
   test.each(cases.map((c) => [c.say, c] as const))("%s", (_name, c) => {
-    const answer = () => step(core, "registration", c.input as Parameters<typeof step>[2]);
+    const answer = () =>
+      step(core, "registration", c.input as Parameters<typeof step>[2]);
     if ("error" in c.output) expect(answer).toThrow(String(c.output.error));
     else expect(answer()).toEqual(c.output);
   });
@@ -51,12 +55,16 @@ describe("the page script", () => {
   /** The card on a page, before its rules are there. */
   function page(): HTMLFormElement {
     // A new address each time: an address is fetched once for a page.
-    document.body.innerHTML = golden.replace("data-core=", `data-core-src="/core-${n++}.wasm" data-core=`);
+    document.body.innerHTML = golden.replace(
+      "data-core=",
+      `data-core-src="/core-${n++}.wasm" data-core=`,
+    );
     return document.querySelector("form")!;
   }
   const part = <T extends HTMLElement = HTMLElement>(slot: string) =>
     document.querySelector<T>(`[data-slot="${slot}"]`)!;
-  const button = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
+  const button = (label: string) =>
+    document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
   const live = (form: HTMLElement) =>
     vi.waitFor(() => expect(form.querySelector("[data-live]")).toBeNull());
 
@@ -82,7 +90,9 @@ describe("the page script", () => {
   test("steps the number, says it, and tells the app", async () => {
     const form = page();
     const heard: unknown[] = [];
-    form.addEventListener("mzizi:changed", (e) => heard.push((e as CustomEvent).detail));
+    form.addEventListener("mzizi:changed", (e) =>
+      heard.push((e as CustomEvent).detail),
+    );
     setupCore();
     await live(form);
     button("One more").click();
@@ -103,7 +113,9 @@ describe("the page script", () => {
     expect(number.value).toBe("3");
     expect(number.max).toBe("3");
     expect(button("One more").disabled).toBe(true);
-    expect(part("registration-said").textContent).toBe("VIP chosen. Quantity 3, $135.00");
+    expect(part("registration-said").textContent).toBe(
+      "VIP chosen. Quantity 3, $135.00",
+    );
   });
 
   test("the app can take what is sent into its own hands", async () => {
@@ -135,7 +147,9 @@ describe("the page script", () => {
       },
       { once: true },
     );
-    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
     expect(stopped).toBe(false);
   });
 
@@ -164,7 +178,10 @@ describe("the page script", () => {
   });
 
   test("where a person saves data nothing is fetched until they touch it", async () => {
-    vi.stubGlobal("navigator", { ...navigator, connection: { saveData: true } });
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      connection: { saveData: true },
+    });
     const form = page();
     setupCore();
     await new Promise((r) => setTimeout(r, 20));

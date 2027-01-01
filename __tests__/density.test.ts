@@ -40,6 +40,7 @@ import {
   TYPE,
   TYPE_STEPS,
 } from "../scripts/render-globals-css";
+import { registryFile } from "./helpers/registry-file";
 
 const ROOT = join(__dirname, "..");
 const CSS = readFileSync(
@@ -177,9 +178,9 @@ describe("one definition, every copy agrees", () => {
       );
     }
   });
-  it("mzizi-rs/contract-eval holds the same table", () => {
+  it("mzizi-roots' contract module holds the same table", () => {
     const rs = readFileSync(
-      join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"),
+      join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"),
       "utf8",
     );
     const rows = [...rs.matchAll(/\("([\w-]+)", (\d+), (\d+)\)/g)].map(
@@ -227,7 +228,7 @@ describe("one definition, every copy agrees", () => {
 
 describe("the runner and the Rust evaluator hold the Bundu floor too", () => {
   const rs = readFileSync(
-    join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"),
+    join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"),
     "utf8",
   );
   it("the runner copies BUNDU_FLOOR", () => {
@@ -297,7 +298,7 @@ describe("hit-region rules: the runner and the Rust evaluator answer the same ca
   });
   it("the Rust evaluator's table is this file", () => {
     const rs = readFileSync(
-      join(ROOT, "mzizi-rs/crates/mzizi-ui/tests/contracts_json.rs"),
+      join(ROOT, "mzizi-rs/crates/mzizi-roots/tests/contracts_styled.rs"),
       "utf8",
     );
     expect(rs).toContain("hit-region-cases.json");
@@ -316,10 +317,7 @@ describe("components take their size from the roles", () => {
   ];
   it("button and input carry no hard-coded 48px or 56px height", () => {
     for (const f of files) {
-      const src = readFileSync(
-        join(ROOT, "components/registry/n2-primitives", f),
-        "utf8",
-      );
+      const src = readFileSync(registryFile(f), "utf8");
       const classes = [
         ...src.matchAll(/"([^"\n]*\b(?:h|size)-(?:12|14)\b[^"\n]*)"/g),
       ].map((m) => m[1]);

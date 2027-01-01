@@ -26,22 +26,22 @@ const LEVEL_ORDER: Record<CryptoLevel, number> = {
 }
 const LEVEL_CONFIG: Record<CryptoLevel, { color: string; label: string; desc: string }> = {
   "quantum-safe": {
-    color: "var(--crypto-quantum-safe, #22C55E)",
+    color: "var(--status-success)",
     label: "Quantum Safe",
     desc: "Dual-signature: CRYSTALS-Dilithium + ECDSA",
   },
   classical: {
-    color: "var(--crypto-classical, #3B82F6)",
+    color: "var(--status-info)",
     label: "Standard Security",
     desc: "Classical ECDSA signatures — secure today",
   },
   weak: {
-    color: "var(--crypto-weak, #F59E0B)",
+    color: "var(--status-warning)",
     label: "Reduced Security",
     desc: "Weak or deprecated algorithm detected",
   },
   none: {
-    color: "var(--crypto-none, #EF4444)",
+    color: "var(--destructive)",
     label: "No Cryptographic Verification",
     desc: "Unsigned or unverified content",
   },
@@ -133,7 +133,7 @@ export function MziziCryptoGate({
       {onUpgrade && (
         <button
           onClick={onUpgrade}
-          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Upgrade Security
         </button>

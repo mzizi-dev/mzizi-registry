@@ -50,7 +50,7 @@ const describe = (item: NavItem) => item.description ?? item.summary;
 const row =
   "group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min";
 const here =
-  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-[var(--app-accent,var(--primary))]";
+  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-app-accent";
 const icon = "h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground";
 const badge = "shrink-0 rounded-sm border border-border px-3.5 text-caption leading-4 font-medium text-muted-foreground";
 const locked =
@@ -170,7 +170,7 @@ const tip =
                       )}
                       <Icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     </summary>
-                    <ul role="list" class="mt-0.5 ml-[1.0625rem] grid gap-2 border-l border-border pl-2" data-slot="nav-children">
+                    <ul role="list" class="mt-0.5 ml-[1.0625rem] grid gap-2 pl-2" data-slot="nav-children">
                       {branch.map((child) => {
                         const childDesc = describe(child);
                         const childTip = nextId();
@@ -242,6 +242,10 @@ const tip =
 </nav>
 
 <style is:global>
+  /* A long name is cut short. A row in a grid is as wide as its longest name unless it is told. */
+  [data-slot="side-nav"] :is([data-slot="nav-group"], [data-slot="nav-group"] > ul, [data-slot="nav-item"]) {
+    min-width: 0;
+  }
   /* Tooltips: fixed, so the sidebar's scroll box cannot clip them. The
      tooltip comes first in its item, so with top: auto it sits at its
      static position, the row's top edge, and is lifted onto the row's
@@ -294,7 +298,7 @@ const tip =
       width: 0.5rem;
       height: 0.5rem;
       border-radius: 999px;
-      background: var(--app-accent, var(--primary));
+      background: var(--app-accent);
     }
   }
   @media (prefers-reduced-motion: reduce) {

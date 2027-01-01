@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/app-money.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/app-money.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -46,7 +46,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("data", &attrs, vec![Node::text(words)])
 }
 
-/// Render an amount to an HTML string, with no Dioxus and no WASM.
+/// Render an amount to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

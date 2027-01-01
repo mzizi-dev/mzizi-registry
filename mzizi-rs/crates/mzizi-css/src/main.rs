@@ -6,7 +6,7 @@
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
 //! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
 //! update prompt and sidebar) `card-deck.css` (the swipeable cards),
-//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-events.css` (the parts of an event), `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
+//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-events.css` (the parts of an event), `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-frame.css` (what makes them work on a page drawn in Rust, generated), `mzizi-navigation.css` (the app switcher, page numbers, tabs and search), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
 //! without Tailwind). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 18] = [
+const SHEETS: [(&str, &str); 20] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -37,6 +37,8 @@ const SHEETS: [(&str, &str); 18] = [
     ("mzizi-workspace.css", "mzizi-workspace.min.css"),
     ("mzizi-page.css", "mzizi-page.min.css"),
     ("mzizi-sidebar.css", "mzizi-sidebar.min.css"),
+    ("mzizi-frame.css", "mzizi-frame.min.css"),
+    ("mzizi-navigation.css", "mzizi-navigation.min.css"),
     ("mzizi-chat.css", "mzizi-chat.min.css"),
     ("mzizi-payment.css", "mzizi-payment.min.css"),
     ("mzizi-map.css", "mzizi-map.min.css"),

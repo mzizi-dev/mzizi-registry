@@ -5,7 +5,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { CategoryChip, type CategoryChipLinkProps } from "@/components/registry/n6-pages/discover-category-chip"
+import { CategoryChip, type CategoryChipLinkProps } from "@/components/registry/n3-brand/discover-category-chip"
 
 const html = (el: React.ReactElement) => {
   const host = document.createElement("div")

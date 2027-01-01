@@ -18,6 +18,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "items",
       "type": "ActivityFeedItem[]",
       "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "address-code": [
@@ -655,6 +680,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "value",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLElement>",
       "required": false
     }
   ],
@@ -10145,6 +10180,23 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-part-react": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "props",
+      "type": "object",
+      "required": false
+    },
+    {
+      "name": "slots",
+      "type": "Record<string, ReactNode>",
+      "required": false
+    }
+  ],
   "mzizi-payment-mandate-card": [
     {
       "name": "summary",
@@ -14530,19 +14582,14 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "section-error-boundary": [
     {
-      "name": "section",
-      "type": "string",
+      "name": "error",
+      "type": "unknown",
       "required": true
     },
     {
-      "name": "fallback",
-      "type": "ReactNode",
-      "required": false
-    },
-    {
-      "name": "onError",
-      "type": "(error: Error, section: string) => void",
-      "required": false
+      "name": "retry",
+      "type": "() => void",
+      "required": true
     }
   ],
   "section-header": [

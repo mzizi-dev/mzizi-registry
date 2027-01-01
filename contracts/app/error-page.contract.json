@@ -3,7 +3,7 @@
   "name": "app/error-page",
   "title": "ErrorPage",
   "version": "1.0.0",
-  "node": 5,
+  "node": 6,
   "kind": "pattern",
   "summary": "The page a person sees when the one they asked for can't be shown: what happened, what to do next, and one or two ways on.",
   "implementations": {
@@ -17,7 +17,10 @@
       "registry": "mzizi-error-page",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-error-page",
+      "identity": "contract"
+    },
     "related": ["error-page", "mzizi-error-screen", "app-state-message"]
   },
   "props": [

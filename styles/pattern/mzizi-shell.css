@@ -269,6 +269,24 @@
 }
 [data-slot="account-panel-name"] { font-weight: 500; }
 [data-slot="account-panel-email"] { color: var(--muted-foreground); }
+/* The app's own links, each a row of its own. */
+[data-slot="account-panel-actions"]:has(> a) {
+  padding: 0.4375rem; /* mzizi-spacing-exempt: each link carries the rest of the inset */
+  & > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    min-height: 2.8125rem;
+    padding-inline: 0.4375rem; /* mzizi-spacing-exempt: with the panel's inset this lines the words up with the name above */
+    border-radius: 9999px;
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    & > svg { flex-shrink: 0; width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); }
+  }
+}
 [data-slot="account-panel-button"] {
   display: flex;
   align-items: center;
@@ -314,6 +332,7 @@
   }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 }
+[data-slot="tab-nav-empty"] { margin: 0; padding: 0.875rem; color: var(--muted-foreground); font-size: 0.875rem; }
 [data-slot="tab-nav-count"] { color: var(--muted-foreground); font-weight: 400; font-variant-numeric: tabular-nums; }
 
 /* ── The phone menu ──────────────────────────────────────────────────────── */

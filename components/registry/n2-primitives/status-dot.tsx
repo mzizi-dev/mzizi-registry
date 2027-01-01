@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 type StatusDotVariant = "success" | "warning" | "error" | "info" | "neutral" | "custom"
 
 const VARIANT_COLORS: Record<Exclude<StatusDotVariant, "custom">, string> = {
-  success: "var(--status-success, #64FFDA)",
-  warning: "var(--status-warning, #FFD740)",
-  error: "var(--status-error, #FF5252)",
-  info: "var(--status-info, #00B0FF)",
-  neutral: "var(--status-neutral, currentColor)",
+  success: "var(--status-success)",
+  warning: "var(--status-warning)",
+  error: "var(--destructive)",
+  info: "var(--status-info)",
+  neutral: "var(--status-neutral)",
 }
 
 interface StatusDotProps {

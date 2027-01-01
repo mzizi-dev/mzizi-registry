@@ -39,7 +39,7 @@ interface SideNavProps {
 const row =
   "group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min"
 const here =
-  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-[var(--app-accent,var(--primary))]"
+  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-app-accent"
 const icon = "h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground"
 const badge = "shrink-0 rounded-sm border border-border px-3.5 text-caption leading-4 font-medium text-muted-foreground"
 const locked =
@@ -49,6 +49,9 @@ const tip =
   "pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-normal text-background shadow-md"
 
 const CSS = `
+[data-slot="side-nav"] :is([data-slot="nav-group"], [data-slot="nav-group"] > ul, [data-slot="nav-item"]) {
+  min-width: 0;
+}
 [data-slot="side-nav"] [data-slot="nav-tip"] {
   position: fixed;
   left: calc(var(--app-sidebar-w, 16.25rem) + 0.5rem);
@@ -95,7 +98,7 @@ const CSS = `
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--app-accent, var(--primary));
+    background: var(--app-accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -234,7 +237,7 @@ function SideNav({ groups: given, items, label = "Sections", current: currentPro
                         )}
                         <Icon name="chevron-right" className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                       </summary>
-                      <ul role="list" className="mt-0.5 ml-[1.0625rem] grid gap-2 border-l border-border pl-2" data-slot="nav-children">
+                      <ul role="list" className="mt-0.5 ml-[1.0625rem] grid gap-2 pl-2" data-slot="nav-children">
                         {branch.map((child, ci) => {
                           const childDesc = describe(child)
                           const childTip = nextId()

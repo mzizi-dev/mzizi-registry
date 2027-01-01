@@ -9,22 +9,27 @@
 
 //! REGISTRATION CARD — N3 brand, Mzizi Roots.
 //!
-//! The Rust build of `contracts/ui/registration-card.contract.json`, beside
-//! `mzizi-registration-card.astro`: the tickets of an event, how many, and the button that sends it.
+//! The one build of `contracts/ui/registration-card.contract.json`: the tickets of an event, how many,
+//! and the button that sends it. An Astro page asks for it with `mzizi-registration-card.astro`, and a
+//! React one with `mzizi-part-react.tsx`; neither has a copy of the markup.
 //! It is a `<form>`, so a person can choose, type a number and send it with no script.
 //!
 //! This file only draws. What can be chosen, how many, what it comes to and every word that depends
 //! on it are in `mzizi_core::events::registration`. A page that should answer to a press without
 //! going back to the server gives `core_src`, the address of `mzizi-core-events.wasm`, and runs
-//! `setupCore` from `mzizi-core.ts`, as the Astro build does.
+//! `setupCore` from `mzizi-core.ts`.
 //!
-//! Unstyled: `styles/pattern/mzizi-events.css` draws it, as it draws the Astro build.
+//! Unstyled: `styles/pattern/mzizi-events.css` draws it.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::events::registration::{self, Props, State, TierView, View};
-use mzizi_core::json::Json;
+use mzizi_core::json::{Json, count};
 
 use super::markdown_renderer::{MarkdownLinks, safe_link};
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The names of the fields and buttons, in the reader's language.
@@ -102,6 +107,39 @@ impl RenderProps {
             core_src: None,
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// What the rules can't work with: a price with no currency, or a number that isn't one.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(registration::props(given.props)?);
+    let labels = given.props.get("labels");
+    let label =
+        |name: &str, default: String| labels.get(name).text().map_or(default, str::to_owned);
+    Ok(RenderProps {
+        selected: given.text("selected"),
+        quantity: count(given.props.get("quantity"), "quantity")?,
+        title: given.text("title").unwrap_or(own.title),
+        helper: given.text("helper"),
+        error: given.text("error"),
+        labels: Labels {
+            tickets: label("tickets", own.labels.tickets),
+            quantity: label("quantity", own.labels.quantity),
+            fewer: label("fewer", own.labels.fewer),
+            more: label("more", own.labels.more),
+            total: label("total", own.labels.total),
+        },
+        action: given.text("action"),
+        get: given.text("method").as_deref() == Some("get"),
+        heading_level: count(given.props.get("headingLevel"), "headingLevel")?
+            .map_or(own.heading_level, |n| u8::try_from(n).unwrap_or(4)),
+        id: given.text("id").unwrap_or(own.id),
+        core_src: given.text("coreSrc"),
+        props: own.props,
+    })
 }
 
 /// A text that is there and not empty.
@@ -221,6 +259,44 @@ fn number(props: &RenderProps, view: &View, still: bool) -> Node {
     )
 }
 
+/// The tickets, how many and what it comes to.
+fn choice(props: &RenderProps, view: &View, still: bool) -> Vec<Node> {
+    let mut group = vec![("data-slot", "registration-tiers")];
+    if still {
+        group.push(("disabled", ""));
+    }
+    let mut tiers = vec![words(
+        "legend",
+        "registration-legend",
+        &props.labels.tickets,
+    )];
+    tiers.extend(view.tiers.iter().enumerate().map(|(i, t)| tier(i, t)));
+    let total = Node::element(
+        "div",
+        &[
+            ("data-slot", "registration-total"),
+            ("data-live", ""),
+            ("hidden", ""),
+        ],
+        vec![
+            words("span", "registration-total-label", &props.labels.total),
+            Node::element(
+                "span",
+                &[
+                    ("data-slot", "registration-total-amount"),
+                    ("data-bind", "text:total.text"),
+                ],
+                vec![],
+            ),
+        ],
+    );
+    vec![
+        Node::element("fieldset", &group, tiers),
+        number(props, view, still),
+        total,
+    ]
+}
+
 /// What the page carries to the script: what the app passed, and what was chosen already.
 fn core_props(props: &RenderProps) -> String {
     let mut json = registration::props_json(&props.props);
@@ -302,37 +378,11 @@ pub fn node(props: &RenderProps) -> Node {
             vec![Node::text(error)],
         ));
     }
-    let mut group = vec![("data-slot", "registration-tiers")];
-    if still {
-        group.push(("disabled", ""));
+    if let Some(none) = &view.none {
+        children.push(words("p", "registration-none", none));
+    } else {
+        children.extend(choice(props, &view, still));
     }
-    let mut tiers = vec![words(
-        "legend",
-        "registration-legend",
-        &props.labels.tickets,
-    )];
-    tiers.extend(view.tiers.iter().enumerate().map(|(i, t)| tier(i, t)));
-    children.push(Node::element("fieldset", &group, tiers));
-    children.push(number(props, &view, still));
-    children.push(Node::element(
-        "div",
-        &[
-            ("data-slot", "registration-total"),
-            ("data-live", ""),
-            ("hidden", ""),
-        ],
-        vec![
-            words("span", "registration-total-label", &props.labels.total),
-            Node::element(
-                "span",
-                &[
-                    ("data-slot", "registration-total-amount"),
-                    ("data-bind", "text:total.text"),
-                ],
-                vec![],
-            ),
-        ],
-    ));
     let mut send = vec![
         ("type", "submit"),
         ("data-slot", "button"),
@@ -379,5 +429,6 @@ pub const CONTRACT: &str = r#"contract
   when default shows button "Register"
   when chosen shows h3 "Registration"
   when sending shows button "Sending"
+  when empty shows p "No tickets yet"
   when localised shows button "Nyoresa"
 end"#;

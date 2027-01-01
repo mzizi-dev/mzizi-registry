@@ -68,7 +68,7 @@ export function CheckoutPage({
       )}
       {step === "confirmed" && (
         <div className="flex flex-col items-center gap-4 py-12">
-          <div className="flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15">
+          <div className="flex size-16 items-center justify-center rounded-full bg-status-success/15">
             <Check size={32} />
           </div>
           <p className="text-xl font-bold">Order Confirmed</p>

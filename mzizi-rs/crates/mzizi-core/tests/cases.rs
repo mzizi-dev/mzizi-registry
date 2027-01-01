@@ -1,4 +1,5 @@
-//! The questions every host is held to, for the navigation and the account families. The TypeScript
+//! The questions every host is held to, for the navigation, the account and the
+//! resilience families. The TypeScript
 //! that has the same rules for the web is held to the same files, in `__tests__/core/`.
 
 use mzizi_core::json::{self, Json};
@@ -70,4 +71,34 @@ fn person() {
 #[test]
 fn theme() {
     hold("theme");
+}
+
+#[test]
+fn trust() {
+    hold("trust");
+}
+
+#[test]
+fn connection() {
+    hold("connection");
+}
+
+#[test]
+fn fault() {
+    hold("fault");
+}
+
+#[test]
+fn address() {
+    hold("address");
+}
+
+#[test]
+fn apps() {
+    hold("apps");
+}
+
+#[test]
+fn words() {
+    hold("words");
 }

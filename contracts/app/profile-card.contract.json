@@ -3,7 +3,7 @@
   "name": "app/profile-card",
   "title": "ProfileCard",
   "version": "1.0.0",
-  "node": 13,
+  "node": 3,
   "kind": "pattern",
   "summary": "The top of a person's own Profile and Settings pages: the band of hexagons or their own cover, a round photo or initials, the name, one useful line and the email, with one corner button that leads to the other page.",
   "implementations": {
@@ -14,7 +14,10 @@
       "since": "1.2.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-profile-card",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-card", "mzizi-profile-header"]
   },
   "props": [

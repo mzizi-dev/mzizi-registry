@@ -3,7 +3,7 @@
   "name": "discover/related-rail",
   "title": "RelatedRail",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "\"More like this\" under one item's page: a titled section of DiscoverCards, a scroll-snap rail on phones and a grid on wide screens, hidden entirely when there are no items.",
   "implementations": {

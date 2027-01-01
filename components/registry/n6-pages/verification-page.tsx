@@ -91,7 +91,7 @@ export function VerificationPage({
                 {t.completed && (
                   <Check
                     size={16}
-                    color="var(--status-success,var(--color-malachite,#64FFDA))"
+                    color="var(--status-success)"
                     role="img"
                     aria-label="Completed"
                   />

@@ -30,7 +30,13 @@
  * no script); `collapsed` sets it from the server, and with `persist` the
  * shell's one small script writes the choice to that cookie so the next
  * page renders the same way. The script also lets Escape hide a tooltip.
+ *
+ * Each slot stands in a SectionErrorBoundary, so one that fails leaves the
+ * others. Wrap the parts of a page in one each as well: the page's slot is held
+ * whole here.
  */
+import SectionErrorBoundary from "./section-error-boundary.astro";
+import { PAGE_ERROR } from "./section-error";
 import Icon from "./site-icon.astro";
 
 export interface FooterLink {
@@ -80,12 +86,12 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 <div data-slot="app-shell" data-persist={persist} data-accent={accent} data-drawer={slide ? "slide" : undefined} data-sidebar-width={sidebarWidth === "quarter" ? "quarter" : undefined} data-look={hasHeader ? "shell" : undefined}>
   <aside id={drawerId} popover aria-label={sidebarLabel} data-slot="app-sidebar">
     <div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head">
-      <div class="min-w-0 flex-1"><slot name="workspace" /></div>
-      {Astro.slots.has("sidebar-actions") && <div class="flex shrink-0 items-center gap-control-between" data-slot="sidebar-actions"><slot name="sidebar-actions" /></div>}
+      <div class="min-w-0 flex-1"><SectionErrorBoundary section="Workspace" size="inline"><slot name="workspace" /></SectionErrorBoundary></div>
+      {Astro.slots.has("sidebar-actions") && <div class="flex shrink-0 items-center gap-control-between" data-slot="sidebar-actions"><SectionErrorBoundary section="Sidebar actions" size="inline"><slot name="sidebar-actions" /></SectionErrorBoundary></div>}
     </div>
-    {Astro.slots.has("search") && <div class="px-2 pt-1 pb-2" data-slot="sidebar-search"><slot name="search" /></div>}
+    {Astro.slots.has("search") && <div class="px-2 pt-1 pb-2" data-slot="sidebar-search"><SectionErrorBoundary section="Search" size="inline"><slot name="search" /></SectionErrorBoundary></div>}
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body">
-      <slot name="nav" />
+      <SectionErrorBoundary section={navLabel} look="plain"><slot name="nav" /></SectionErrorBoundary>
     </div>
     {
       (!hasHeader || hasSidebarFooter) && (
@@ -99,7 +105,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
               </label>
             </Fragment>
           )}
-          <div class="min-w-0 flex-1" data-nav-text><slot name="sidebar-footer" /></div>
+          <div class="min-w-0 flex-1" data-nav-text><SectionErrorBoundary section="Sidebar footer" size="inline"><slot name="sidebar-footer" /></SectionErrorBoundary></div>
         </div>
       )
     }
@@ -115,26 +121,26 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
   </aside>
 
   <div class="flex min-h-dvh min-w-0 flex-col" data-slot="app-main">
-    {
-      hasHeader ? (
-        <slot name="header" />
-      ) : (
+    {/* The top bar stands where there is no header, and where a header failed, so there is always a way to open the menu. */}
+    <SectionErrorBoundary section="Header" state={hasHeader ? undefined : "failed"}>
+      <slot name="header" />
+      <Fragment slot="fallback">
         <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
           <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-foreground/6 lg:hidden" data-slot="topbar-menu" aria-label={openLabel}>
             <Icon name="menu" class="h-5 w-5" />
           </button>
-          <div class="min-w-0 lg:hidden" data-slot="topbar-brand"><slot name="brand" /></div>
+          <div class="min-w-0 lg:hidden" data-slot="topbar-brand"><SectionErrorBoundary section="Mark"><slot name="brand" /><Fragment slot="fallback" /></SectionErrorBoundary></div>
           <div class="ml-auto flex min-w-0 items-center gap-control-between" data-slot="topbar-end">
-            <slot name="actions" />
-            <slot name="account" />
+            <SectionErrorBoundary section="Actions" size="inline"><slot name="actions" /></SectionErrorBoundary>
+            <SectionErrorBoundary section="Account" size="inline"><slot name="account" /></SectionErrorBoundary>
           </div>
         </header>
-      )
-    }
+      </Fragment>
+    </SectionErrorBoundary>
 
     <main id="main" tabindex="-1" class="min-w-0 flex-1 px-[min(var(--space-page-x,1.3125rem),21px)] py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page">
       <div class="grid min-w-0 gap-5" data-slot="app-page-body">
-        <slot />
+        <SectionErrorBoundary {...PAGE_ERROR}><slot /></SectionErrorBoundary>
       </div>
     </main>
 
@@ -153,13 +159,13 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
                 ))}
               </ul>
             )}
-            <slot name="footer" />
+            <SectionErrorBoundary section="Footer" size="inline"><slot name="footer" /></SectionErrorBoundary>
           </div>
         </footer>
       )
     }
   </div>
-  <slot name="overlay" />
+  <SectionErrorBoundary section="Overlay"><slot name="overlay" /><Fragment slot="fallback" /></SectionErrorBoundary>
 </div>
 
 <style is:global>
@@ -330,7 +336,8 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
       --app-sidebar-w: 3.5rem;
     }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
-        [data-slot="sidebar-foot"] [data-nav-text],
+        [data-slot="sidebar-foot"] [data-nav-text]:not(:has([data-rail])),
+        [data-slot="app-sidebar"] [data-slot="section-error-boundary"],
         [data-slot="nav-group-label"],
         [data-slot="sidebar-actions"],
         [data-slot="nav-branch"],
@@ -370,8 +377,16 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-head"] {
       padding-inline: 0.25rem;
     }
+    /* What an app marks with `data-rail` at the foot stays in the rail, under the toggle. The rest has no room. */
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] {
+      flex-direction: column;
       justify-content: center;
+    }
+    [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] > [data-nav-text] {
+      flex: none;
+    }
+    [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-nav-text] > :not([data-rail], :has([data-rail])) {
+      display: none !important;
     }
     [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-icon="panel-left"] {
       transform: scaleX(-1);
@@ -380,37 +395,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
 </style>
 
 <script>
-  import { closeOnSwipe } from "./app-nav";
-
-  function setup(): void {
-    for (const shell of document.querySelectorAll<HTMLElement>('[data-slot="app-shell"]')) {
-      if (shell.dataset.ready) continue;
-      shell.dataset.ready = "1";
-      const toggle = shell.querySelector<HTMLInputElement>("[data-shell-collapse]");
-      const cookie = shell.dataset.persist;
-      if (toggle && cookie && /^[\w-]+$/.test(cookie)) {
-        toggle.addEventListener("change", () => {
-          const secure = window.location.protocol === "https:" ? "; Secure" : "";
-          document.cookie = `${cookie}=${toggle.checked ? "collapsed" : "expanded"}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
-        });
-      }
-      // A place chosen in the drawer closes it, also where the app changes the page itself.
-      const side = shell.querySelector<HTMLElement>('[data-slot="app-sidebar"]');
-      side?.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(e.target as Element).closest('a[href]:not([target="_blank"])')) return;
-        if (side.matches(":popover-open")) side.hidePopover();
-      });
-      if (side && shell.dataset.drawer === "slide") closeOnSwipe(shell, side);
-      // WCAG 1.4.13: a tooltip can be dismissed without moving the pointer
-      // or focus. Escape hides tooltips until the pointer or focus moves.
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") shell.setAttribute("data-tips-hidden", "");
-      });
-      const reset = () => shell.removeAttribute("data-tips-hidden");
-      document.addEventListener("pointerover", reset);
-      document.addEventListener("focusin", reset);
-    }
-  }
-  setup();
-  document.addEventListener("astro:page-load", setup);
+  import { setupShells } from "./shell-parts";
+  setupShells();
+  document.addEventListener("astro:page-load", setupShells);
 </script>

@@ -53,9 +53,12 @@ const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
 const ASSET = /^\.\/assets\/([A-Za-z0-9._-]+)(?:\?url)?$/
 const SPECIFIERS = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g
 
+/** A line of a doc comment: an import in an example there is not the file's own. */
+const DOC_LINE = /^[ \t]*\*.*$/gm
+
 /** Every import specifier in a source file, in order, once each. */
 export function importSpecifiers(source: string): string[] {
-  return [...new Set([...source.matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
+  return [...new Set([...source.replace(DOC_LINE, "").matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
 }
 
 /** The npm package a bare specifier names (`@scope/pkg/sub` → `@scope/pkg`). */

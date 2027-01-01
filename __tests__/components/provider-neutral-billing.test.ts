@@ -11,27 +11,27 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { OrderSummary } from "@/components/registry/n2-primitives/order-summary"
-import { PAYMENT_STATES, paymentState } from "@/components/registry/n2-primitives/payment-parts"
+import { OrderSummary } from "@/components/registry/n3-brand/order-summary"
+import { PAYMENT_STATES, paymentState } from "@/components/registry/n3-brand/payment-parts"
 
 import CASES from "../fixtures/money.cases.json"
-import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n2-primitives/money"
+import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n3-brand/money"
 
 const ROOT = path.resolve(__dirname, "../..")
 const FILES = [
-  "components/registry/n2-primitives/money.ts",
-  "components/registry/n2-primitives/app-money.astro",
-  "components/registry/n2-primitives/app-money.tsx",
-  "components/registry/n6-pages/app-plan-summary.astro",
-  "components/registry/n6-pages/app-plan-summary.tsx",
-  "components/registry/n2-primitives/money.rs",
-  "components/registry/n2-primitives/payment-parts.ts",
+  "components/registry/n3-brand/money.ts",
+  "components/registry/n3-brand/app-money.astro",
+  "components/registry/n3-brand/app-money.tsx",
+  "components/registry/n3-brand/app-plan-summary.astro",
+  "components/registry/n3-brand/app-plan-summary.tsx",
+  "components/registry/n3-brand/money.rs",
+  "components/registry/n3-brand/payment-parts.ts",
   ...["order-summary", "payment-method-picker", "payment-status", "payment-receipt"].flatMap((name) =>
-    ["astro", "tsx", "rs"].map((ext) => `components/registry/n2-primitives/${name}.${ext}`),
+    ["astro", "tsx", "rs"].map((ext) => `components/registry/n3-brand/${name}.${ext}`),
   ),
 ]
 /** Its deprecated props keep the default they had: an app that passes them gets what it got before. */
-const LEGACY = "components/registry/n2-primitives/order-summary.tsx"
+const LEGACY = "components/registry/n3-brand/order-summary.tsx"
 /** Comments explain the rule, so they are stripped before the scan. */
 const code = (f: string) =>
   readFileSync(path.join(ROOT, f), "utf8")
@@ -96,7 +96,7 @@ describe("a payment's state", () => {
   })
 
   it("has the picture and the words the Rust build has", () => {
-    const rust = readFileSync(path.join(ROOT, "components/registry/n2-primitives/payment-status.rs"), "utf8")
+    const rust = readFileSync(path.join(ROOT, "components/registry/n3-brand/payment-status.rs"), "utf8")
     for (const { icon, title, message } of Object.values(PAYMENT_STATES))
       for (const word of [icon, title, message]) expect(rust).toContain(`"${word}"`)
   })

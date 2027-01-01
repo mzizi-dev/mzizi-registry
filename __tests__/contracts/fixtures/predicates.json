@@ -1,5 +1,5 @@
 {
-  "$comment": "One table of value predicates and the verdict both contract runners must give: true (holds), false (does not hold) or \"unevaluable\" (a failure that `not` must never turn into a pass). __tests__/contracts/runner-grammar.test.ts evaluates every row with contracts/runner.ts, and mzizi-ui's tests/contracts_json.rs with mzizi-rs/contract-eval/contract_eval.rs, so the two cannot drift.",
+  "$comment": "One table of value predicates and the verdict both contract runners must give: true (holds), false (does not hold) or \"unevaluable\" (a failure that `not` must never turn into a pass). __tests__/contracts/runner-grammar.test.ts evaluates every row with contracts/runner.ts, and mzizi-roots' tests/contracts_styled.rs with mzizi-rs/crates/mzizi-roots/src/contract.rs, so the two cannot drift.",
   "cases": [
     { "pred": "is \"a\"", "value": "a", "verdict": true },
     { "pred": "is \"a\"", "value": "ab", "verdict": false },

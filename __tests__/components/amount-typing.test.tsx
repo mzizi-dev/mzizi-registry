@@ -3,9 +3,9 @@ import { act } from "react"
 import { createRoot } from "react-dom/client"
 import { describe, expect, it } from "vitest"
 import { CurrencyInput } from "@/components/registry/n2-primitives/currency-input"
-import { amountText, readAmount } from "@/components/registry/n2-primitives/money"
-import { SendMoneyFlow } from "@/components/registry/n2-primitives/send-money-flow"
-import { SplitBill } from "@/components/registry/n2-primitives/split-bill"
+import { amountText, readAmount } from "@/components/registry/n3-brand/money"
+import { SendMoneyFlow } from "@/components/registry/n3-brand/send-money-flow"
+import { SplitBill } from "@/components/registry/n3-brand/split-bill"
 
 // The field is typed into one key at a time, as a person does: each key adds to what
 // the field shows by then, so a dot that the field drops is lost here too.

@@ -29,7 +29,7 @@ source of truth checked from both directions.
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 ```
 
-**744 registry items** (`registry.json`: 538 `registry:ui`, 105 `registry:block` and 101 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
+**752 registry items** (`registry.json`: 538 `registry:ui`, 105 `registry:block` and 109 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.
@@ -71,19 +71,18 @@ its own repo:
 | [`ui.mzizi.dev`](https://ui.mzizi.dev)         | `mzizi-ui/` in this repo — a domain-proxy Worker in front of `mzizi.dev` for the viewable strand (tokens, primitives, brand, pages, shell)                                                                        |
 | `plus.mzizi.dev`                               | `mzizi-plus/` in this repo — the same proxy for the toolchain nodes (safety, resilience, assurance, fundi, documentation, discovery)                                                                              |
 
-`mzizi-rs/` is the Rust half of the bet above: a Cargo workspace whose `mzizi-ui` crate
-(N2 primitives) and `mzizi-tokens` crate (generated from the same palette source as the
-CSS custom properties) are compiled and contract-tested in CI, not just committed as text.
-`mzizi-roots` is the Dioxus-free core (step 1 of [#710](https://github.com/mzizi-dev/mzizi-registry/issues/710)):
-an element tree (`mzizi_roots::node`) whose serialiser escapes every text node and attribute, and the
-eight components that already render through it, unstyled: alert, badge, card, chart, progress,
-separator, safe-area-frame and markdown-renderer. The other Rust components still use Dioxus, in
-`mzizi-ui`, `mzizi-brand` and `mzizi-shell`, until they move onto the core (see
-[`docs/roots/RFC-roots-renderer.md`](docs/roots/RFC-roots-renderer.md)).
+`mzizi-rs/` is the Rust half of the bet above: a Cargo workspace whose components and
+`mzizi-tokens` crate (generated from the same palette source as the CSS custom properties) are
+compiled and contract-tested in CI, not just committed as text. The components are in
+[`mzizi-roots`](mzizi-rs/crates/mzizi-roots/README.md), on Mzizi's own runtime with no UI framework
+underneath: each is a function from its props to an element tree, drawn as HTML on the server and
+kept up to date in the browser by a small client. `mzizi-ui`, `mzizi-brand` and `mzizi-shell` are
+the names those crates had before, and re-export it.
 
-`mzizi-core` is what is under a component and is not drawing: its rules, once, for the Rust and Astro builds and for Swift
-and Kotlin. The ticket card (`mzizi-registration-card`) is the first component on it. `mzizi-core-host` puts it behind a
-WebAssembly module and a C interface, and is not published.
+A part is built once, in Rust. `mzizi-core` is what is under it and is not drawing: its rules, for every host, Swift and
+Kotlin included. `mzizi-roots` draws it, for a Rust app and, through `mzizi-part.ts`, for an Astro or a React page. The
+ticket card (`mzizi-registration-card`) is the first part done this way. `mzizi-core-host` puts both behind a WebAssembly
+module and a C interface, and is not published.
 
 The server crates are host-agnostic and are meant for three build targets: Cloudflare Workers,
 containers and bare metal (owner decision, 2026-10-20). Every Rust crate builds and tests natively
@@ -92,7 +91,7 @@ designed and waits for the Phase 0 gate (see
 [`docs/roots/RFC-roots.md`](docs/roots/RFC-roots.md) §2.2).
 
 `contracts/` holds a versioned, machine-readable contract for each `@bundu/ui` app
-component of the Mzizi Dashboard Standard: 59 in `contracts/app/`, in the format
+component of the Mzizi Dashboard Standard: 65 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`.
 [`contracts/README.md`](./contracts/README.md) has the coverage table; see
 [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts).
@@ -233,18 +232,18 @@ portal. Raw data:
 
 ## Tech Stack
 
-| Layer                | Technology                                                                                                                                       | Version        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
-| Language             | TypeScript (strict mode)                                                                                                                         | 6.0.3          |
-| Styling              | Tailwind CSS 4 + CSS custom properties                                                                                                           | 4.2.4          |
-| Component Primitives | Radix UI + Base UI                                                                                                                               | radix-ui 1.4.3 |
-| Variant Management   | class-variance-authority (CVA)                                                                                                                   | 0.7.1          |
-| Charts               | Recharts                                                                                                                                         | 3.8.1          |
-| Forms                | react-hook-form + zod                                                                                                                            | 7.73.1 / 4.3.6 |
-| Registry storage     | `registry.json` + component files on disk — no database                                                                                          | —              |
-| Rust                 | `mzizi-rs/` workspace — `mzizi-ui` (its third-party UI framework is being replaced by Mzizi's own render path, #635), `mzizi-tokens` (generated) | —              |
-| Testing              | Vitest, `cargo test` for the Rust half                                                                                                           | 5.0.2          |
-| CI/CD                | GitHub Actions — this repo deploys no app                                                                                                        | —              |
+| Layer                | Technology                                                                                                 | Version        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- | -------------- |
+| Language             | TypeScript (strict mode)                                                                                   | 6.0.3          |
+| Styling              | Tailwind CSS 4 + CSS custom properties                                                                     | 4.2.4          |
+| Component Primitives | Radix UI + Base UI                                                                                         | radix-ui 1.4.3 |
+| Variant Management   | class-variance-authority (CVA)                                                                             | 0.7.1          |
+| Charts               | Recharts                                                                                                   | 3.8.1          |
+| Forms                | react-hook-form + zod                                                                                      | 7.73.1 / 4.3.6 |
+| Registry storage     | `registry.json` + component files on disk — no database                                                    | —              |
+| Rust                 | `mzizi-rs/` workspace — `mzizi-roots` (the components, on Mzizi's own runtime), `mzizi-tokens` (generated) | —              |
+| Testing              | Vitest, `cargo test` for the Rust half                                                                     | 5.0.2          |
+| CI/CD                | GitHub Actions — this repo deploys no app                                                                  | —              |
 
 See [`AGENTS.md`](./AGENTS.md) for the full command reference, the CI gate list, and what an
 agent working in this repo needs to know before pushing.

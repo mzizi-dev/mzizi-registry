@@ -77,7 +77,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("span", &attrs, vec![Node::text(props.text.as_str())])
 }
 
-/// Render a badge to an HTML string, with no Dioxus and no WASM.
+/// Render a badge to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

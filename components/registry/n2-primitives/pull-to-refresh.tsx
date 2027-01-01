@@ -67,14 +67,14 @@ function PullToRefresh({
         style={{ height: loading ? `${THRESHOLD * 0.6}px` : `${pullDistance}px` }}
       >
         {loading ? (
-          <Loader2 className="size-5 animate-spin text-[var(--color-primary,var(--color-cobalt,#00B0FF))]" />
+          <Loader2 className="size-5 animate-spin text-primary" />
         ) : (
           <div
             className="flex flex-col items-center gap-2 transition-opacity"
             style={{ opacity: progress }}
           >
             <Loader2
-              className="size-5 text-[var(--color-primary,var(--color-cobalt,#00B0FF))] transition-transform"
+              className="size-5 text-primary transition-transform"
               style={{ transform: `rotate(${progress * 360}deg)` }}
             />
             {progress >= 1 && (

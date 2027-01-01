@@ -414,7 +414,12 @@ fn places(value: &Json) -> Result<Vec<Place>, Error> {
     value.list().iter().map(place).collect()
 }
 
-fn groups(props: &Json) -> Result<Vec<Group>, Error> {
+/// Read what an app passed: `groups`, or flat `entries` in an `order`, or `items` with no group.
+///
+/// # Errors
+///
+/// A place with no label, with no address while it can be opened, or with a count that is not one.
+pub fn groups(props: &Json) -> Result<Vec<Group>, Error> {
     let groups = props.get("groups");
     let entries = props.get("entries");
     if *groups != Json::Null {

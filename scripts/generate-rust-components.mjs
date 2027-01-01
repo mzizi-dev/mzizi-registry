@@ -61,11 +61,8 @@ const CRATE_FOR_NODE = JSON.parse(
 /**
  * `<node>/<file>.rs` → the crate, for the components that move out of their node's crate.
  *
- * Step 1 of #710 moves the eight components that already render without Dioxus into
- * `mzizi-roots`, the Dioxus-free runtime core, while the rest of `n2-primitives` stays in
- * `mzizi-ui` until its own migration. The map is consulted before `CRATE_FOR_NODE`, so a file
- * here overrides its node. Keep it to the files that move; an entry is removed when its
- * component leaves the list.
+ * Empty since every component moved onto `mzizi-roots` (#710). The map is consulted before
+ * `CRATE_FOR_NODE`, so a file here overrides its node.
  */
 const CRATE_FOR_FILE = JSON.parse(
   readFileSync(join(ROOT, "mzizi-rs", "crate-for-file.json"), "utf8")

@@ -207,6 +207,7 @@ function MziziVerifiedBadge({
       key={m.key}
       data-slot="mzizi-verified-badge"
       data-portal={PORTAL}
+      data-size={size}
       {...m.data}
       role="img"
       aria-label={m.key === "level" ? (ariaLabel ?? m.name) : m.name}

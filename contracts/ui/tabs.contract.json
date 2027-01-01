@@ -1,0 +1,349 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/tabs",
+  "title": "Tabs",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Panels that share one place on a page, and the row that chooses between them. Each tab is a link, so it works with no script.",
+  "implementations": {
+    "astro": {
+      "registry": "tabs",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Tabs.astro",
+      "since": "5.0.0"
+    },
+    "tsx": {
+      "registry": "tabs",
+      "identity": "slot"
+    },
+    "rs": {
+      "registry": "tabs",
+      "identity": "contract"
+    },
+    "related": ["app-tab-nav", "mzizi-profile-tabs", "segmented-control"]
+  },
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ id: string; label: string; count?: number; disabled?: boolean }[]",
+      "required": true,
+      "description": "The tabs, in order. What a tab shows is the slot with its `id` as its name. A tab with no slot is a link that asks the server for it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What the row chooses between, for a screen reader."
+    },
+    {
+      "name": "at",
+      "type": "string",
+      "required": false,
+      "description": "The address of the page shown, with its query. The chosen tab is read from it."
+    },
+    {
+      "name": "chosen",
+      "type": "string",
+      "required": false,
+      "description": "The id of the tab chosen, ahead of the address."
+    },
+    {
+      "name": "param",
+      "type": "string",
+      "required": false,
+      "default": "tab",
+      "description": "What the tab is called in the address."
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "required": false,
+      "description": "The tabs stand in a column."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"line\"",
+      "required": false,
+      "default": "default",
+      "description": "A track that the chosen tab stands on, or a line under it.",
+      "values": ["default", "line"]
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "What is said when there are no tabs. Without it, nothing is drawn."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "tabs",
+      "description": "What the ids start with, one of its own on the page."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Each tab is a link to this page with that tab in its address, so a reload and a shared link keep it, and nothing needs a script.",
+    "`setupTabs` in `shell-parts.ts` shows a panel without the trip to the server and adds the arrow keys. A tab whose panel is not on the page stays a link.",
+    "The tab chosen, and where a key goes, are `mzizi_core::navigation::tabs`, held by `__tests__/fixtures/core/tabs.cases.json`.",
+    "A tab that is off is never chosen: the first that is on is shown.",
+    "It carries no class: `styles/pattern/mzizi-navigation.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "Overview"
+          },
+          {
+            "id": "guests",
+            "label": "Guests",
+            "count": 12
+          },
+          {
+            "id": "money",
+            "label": "Money"
+          },
+          {
+            "id": "old",
+            "label": "Archive",
+            "disabled": true
+          }
+        ],
+        "label": "About the event",
+        "at": "/events/7?from=home"
+      },
+      "slots": {
+        "overview": "<p>Who is coming</p>",
+        "guests": "<p>The list</p>",
+        "old": "<p>Old</p>"
+      }
+    },
+    "asked": {
+      "description": "The address says which.",
+      "props": {
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "Overview"
+          },
+          {
+            "id": "guests",
+            "label": "Guests",
+            "count": 12
+          },
+          {
+            "id": "money",
+            "label": "Money"
+          },
+          {
+            "id": "old",
+            "label": "Archive",
+            "disabled": true
+          }
+        ],
+        "label": "About the event",
+        "at": "/events/7?from=home&tab=guests"
+      },
+      "slots": {
+        "overview": "<p>Who is coming</p>",
+        "guests": "<p>The list</p>",
+        "old": "<p>Old</p>"
+      }
+    },
+    "off": {
+      "description": "The address asks for a tab that is off.",
+      "props": {
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "Overview"
+          },
+          {
+            "id": "guests",
+            "label": "Guests",
+            "count": 12
+          },
+          {
+            "id": "money",
+            "label": "Money"
+          },
+          {
+            "id": "old",
+            "label": "Archive",
+            "disabled": true
+          }
+        ],
+        "label": "About the event",
+        "at": "/events/7?tab=old"
+      },
+      "slots": {
+        "overview": "<p>Who is coming</p>",
+        "guests": "<p>The list</p>",
+        "old": "<p>Old</p>"
+      }
+    },
+    "column": {
+      "props": {
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "Overview"
+          },
+          {
+            "id": "guests",
+            "label": "Guests",
+            "count": 12
+          },
+          {
+            "id": "money",
+            "label": "Money"
+          },
+          {
+            "id": "old",
+            "label": "Archive",
+            "disabled": true
+          }
+        ],
+        "label": "About the event",
+        "vertical": true,
+        "variant": "line"
+      },
+      "slots": {
+        "overview": "<p>Who is coming</p>",
+        "guests": "<p>The list</p>",
+        "old": "<p>Old</p>"
+      }
+    },
+    "empty": {
+      "props": {
+        "tabs": [],
+        "label": "About the event",
+        "emptyMessage": "There is nothing to show yet."
+      }
+    },
+    "nothing": {
+      "description": "No tabs and nothing to say: nothing is drawn.",
+      "props": {
+        "tabs": [],
+        "label": "About the event"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["tablist", "tab", "tabpanel"],
+    "keyboard": [
+      "Tab reaches the tabs, then the panel.",
+      "With the script, the arrows, Home and End move between the tabs that are on, and only the chosen one is in the Tab order."
+    ],
+    "focus": ["`--ring` focus ring on each tab and on the panel."],
+    "aria": [
+      "aria-selected on every tab.",
+      "aria-controls names the panel, where it is on the page.",
+      "The panel is named by its tab.",
+      "A tab with a count is named with it: \"Guests, 12\"."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "The line under the chosen tab is the product's `--primary`. The track is the same in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Every tab is a link, and the server draws its panel.",
+    "with": "The panel changes in place, the address follows, and the arrow keys move."
+  },
+  "responsive": [
+    "The row wraps, so no tab is hidden off the side.",
+    "A column of tabs stands over its panel on a phone."
+  ],
+  "contract": "contract\n  slot is \"tabs\"\n  uses tabs-list\n  uses tabs-content\n  a \"Overview\" min_height 45\n  when default shows a \"Guests\"\n  when empty shows p \"There is nothing to show yet.\"\nend",
+  "checks": [
+    {
+      "say": "The row is named.",
+      "select": "[role=\"tablist\"][aria-label=\"About the event\"]",
+      "count": 1
+    },
+    {
+      "say": "The first tab is chosen.",
+      "select": "[role=\"tab\"][aria-selected=\"true\"]",
+      "count": 1,
+      "attr": {
+        "id": "tabs-tab-overview"
+      }
+    },
+    {
+      "say": "One panel shows.",
+      "select": "[role=\"tabpanel\"]:not([hidden])",
+      "count": 1,
+      "text": "Who is coming"
+    },
+    {
+      "say": "The address chooses.",
+      "state": "asked",
+      "select": "[role=\"tab\"][aria-selected=\"true\"]",
+      "count": 1,
+      "attr": {
+        "id": "tabs-tab-guests",
+        "aria-label": "Guests, 12"
+      }
+    },
+    {
+      "say": "A tab that is off is not chosen.",
+      "state": "off",
+      "select": "[role=\"tab\"][aria-selected=\"true\"]",
+      "count": 1,
+      "attr": {
+        "id": "tabs-tab-overview"
+      }
+    },
+    {
+      "say": "A tab is a link that keeps the rest of the address.",
+      "select": "[role=\"tab\"][href=\"/events/7?from=home&tab=money#tabs\"]",
+      "count": 1
+    },
+    {
+      "say": "A tab that is off leads nowhere.",
+      "select": "[role=\"tab\"][aria-disabled=\"true\"]:not([href])",
+      "count": 1
+    },
+    {
+      "say": "A panel that is not on the page is not named.",
+      "select": "[id=\"tabs-tab-money\"]:not([aria-controls])",
+      "count": 1
+    },
+    {
+      "say": "A column says so.",
+      "state": "column",
+      "select": "[role=\"tablist\"][aria-orientation=\"vertical\"][data-variant=\"line\"]",
+      "count": 1
+    },
+    {
+      "say": "With no tabs there is no row.",
+      "state": "empty",
+      "select": "[role=\"tablist\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup. It is `react-tabs` underneath, with the same slots for the tabs, the row, each tab and its panel."
+  ]
+}

@@ -3,7 +3,7 @@
   "name": "app/tier-status",
   "title": "TierStatus",
   "version": "1.2.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "Where an account stands in the Bundu trust model (assurance.py): the current assurance level, the attestations held beside it as separate chips, the five levels as an ordered list with each level's state in words, the facts held, and what the next level needs with a link to submit evidence. Community is an attestation, never a rung below otp. It takes data and computes no access decision.",
   "implementations": {

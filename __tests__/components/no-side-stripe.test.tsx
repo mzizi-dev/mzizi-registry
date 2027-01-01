@@ -2,7 +2,7 @@
  * Owner, 2026-12-22: a thick coloured side stripe on a row or banner is not Mzizi styling.
  * The listing card's row, the place card's row and the alert banner draw quiet rows with a
  * full 1px outline instead; the mineral stays in the badge, icon tile or label. The Rust
- * alert banner is held to the same in `mzizi-rs/crates/mzizi-brand/tests/contract.rs`.
+ * alert banner is held to the same in `mzizi-rs/crates/mzizi-roots/tests/brand.rs`.
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -51,7 +51,7 @@ describe("no coloured side stripe", () => {
     expectNoSideStripe(el);
     expect(el.className).toContain("shadow-soft");
     expect(el.className).toContain("px-3.5");
-    expect(el.innerHTML).toContain("var(--color-gold)");
+    expect(el.innerHTML).toContain("bg-gold-container");
   });
 
   it("mzizi-place-card row: the soft lift, no side edge, mineral only in the icon tile", () => {

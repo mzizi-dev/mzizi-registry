@@ -3,7 +3,7 @@
   "name": "app/stat-tiles",
   "title": "StatTiles",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "One bordered row of equal StatTiles with hairline dividers, as a description list.",
   "implementations": {

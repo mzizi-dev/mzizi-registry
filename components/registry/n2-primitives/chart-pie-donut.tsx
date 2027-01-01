@@ -19,11 +19,11 @@ const DEFAULT_DATA = [
 
 const config = {
   value: { label: "Output" },
-  farming: { label: "Farming", color: "var(--color-cobalt, #00B0FF)" },
-  mining: { label: "Mining", color: "var(--color-tanzanite, #B388FF)" },
-  tourism: { label: "Tourism", color: "var(--color-malachite, #64FFDA)" },
-  tech: { label: "Tech", color: "var(--color-gold, #FFD740)" },
-  trade: { label: "Trade", color: "var(--color-terracotta)" },
+  farming: { label: "Farming", color: "var(--chart-1)" },
+  mining: { label: "Mining", color: "var(--chart-2)" },
+  tourism: { label: "Tourism", color: "var(--chart-3)" },
+  tech: { label: "Tech", color: "var(--chart-4)" },
+  trade: { label: "Trade", color: "var(--chart-5)" },
 } satisfies ChartConfig
 
 export function ChartPieDonut({ loading = false }: { loading?: boolean } = {}) {

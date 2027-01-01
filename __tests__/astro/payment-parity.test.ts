@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 /**
- * The Astro build of each payment part, each map part and each event part is the Rust build: in every state its
+ * The Astro build of each part below is the Rust build: in every state its
  * contract declares, the same elements, attributes and words. The Rust markup
  * is the goldens `mzizi-rs/crates/mzizi-roots/tests/components.rs` holds it to
  * (`tests/goldens/<name>/<state>.html`). Classes are left out: Roots writes none.
@@ -12,6 +12,7 @@ import { isTag, isText, type AnyNode } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { describe, expect, test } from "vitest";
 
+import { hydrate } from "../../contracts/runner";
 import { loadContracts } from "../contracts/contract-files";
 
 const GOLDENS = path.resolve(
@@ -28,9 +29,23 @@ const PARTS = [
   "mzizi-map-sheet",
   "mzizi-timeline-scrubber",
   "mzizi-registration-card",
+  "app-account-panel",
+  "app-pagination",
+  "app-shell",
+  "app-side-nav",
+  "app-tab-nav",
+  "mzizi-connection-notice",
+  "mzizi-error-page",
+  "mzizi-header",
+  "mzizi-profile-card",
+  "mzizi-profile-page-layout",
+  "mzizi-profile-tabs",
+  "mzizi-settings-group",
+  "mzizi-settings-row",
+  "mzizi-verified-badge",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
-  "/components/registry/{n2-primitives,n3-brand}/*.astro",
+  "/components/registry/*/*.astro",
   { eager: true },
 );
 
@@ -52,7 +67,9 @@ function tree(nodes: AnyNode[]): unknown[] {
       )
       .map(([k, v]) => [k, k === "data-core-props" ? JSON.parse(v) : v])
       .sort(([a], [b]) => (a < b ? -1 : 1));
-    return [[n.name, attrs, tree(n.children)]];
+    // The mark of a brand is a part of its own, and a page drawn in Rust passes it in.
+    const mark = n.attribs["data-slot"] === "header-logo";
+    return [[n.name, attrs, mark ? [] : tree(n.children)]];
   });
 }
 const parse = (html: string) => tree(parseDocument(html).children);
@@ -74,7 +91,7 @@ describe("the Astro build is the Rust build", () => {
       Object.entries(modules).find(([file]) =>
         file.endsWith(`/${name}.astro`),
       )![1].default as Parameters<AstroContainer["renderToString"]>[0],
-      { props: body.props ?? {}, slots: body.slots ?? {} },
+      { props: hydrate(body.props), slots: body.slots ?? {} },
     );
     const golden = readFileSync(
       path.join(GOLDENS, name, `${state}.html`),

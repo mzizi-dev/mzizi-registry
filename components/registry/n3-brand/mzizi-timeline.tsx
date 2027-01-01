@@ -24,10 +24,10 @@ import { cn } from "@/lib/utils"
 type Mineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 const mineralDot: Record<Mineral, string> = {
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
-  malachite: "var(--color-malachite,#64FFDA)",
-  gold: "var(--color-gold,#FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -143,7 +143,7 @@ function TimelineRow({ item, index }: { item: TimelineItem; index: number }) {
   )
 
   const classes =
-    "group/timeline flex items-center gap-3 rounded-[var(--radius-card,14px)] border bg-card px-3.5 py-3 text-card-foreground transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+    "group/timeline flex items-center gap-3 rounded-[var(--radius-card,14px)] border bg-card px-3.5 py-3 text-card-foreground transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
   return item.href ? (
     <a data-slot="mzizi-timeline-row" href={item.href} className={classes} style={style}>

@@ -145,15 +145,16 @@ jobs:
           manifest=mzizi-rs/Cargo.toml
           agent="mzizi-registry publish-crates workflow (https://github.com/mzizi-dev/mzizi-registry)"
 
-          # Dependencies first. mzizi-ui depends on mzizi-tokens; mzizi-mongodb on mzizi-data and
+          # Dependencies first. mzizi-roots depends on mzizi-tokens and mzizi-core, and mzizi-ui, mzizi-brand,
+          # mzizi-shell and mzizi-docs on mzizi-roots; mzizi-mongodb on mzizi-data and
           # mzizi-harness; the other node crates stand alone (mzizi-activitypub, mzizi-harness and
-          # mzizi-data are not node crates). The two umbrellas re-export node crates, so they go last.
+          # mzizi-data are not node crates). mzizi-roots-server re-exports node crates, so it goes last.
           # mzizi-core holds the rules under the components, and mzizi-roots draws with them.
           # mzizi-resilience (N5) and mzizi-chaos-engine (N8) have no workspace dependencies.
           order=(
-            mzizi-tokens mzizi-ui mzizi-brand mzizi-shell
+            mzizi-tokens mzizi-core mzizi-roots mzizi-ui mzizi-brand mzizi-shell
             mzizi-assurance mzizi-resilience mzizi-chaos-engine mzizi-fundi mzizi-docs mzizi-discovery
-            mzizi-activitypub mzizi-harness mzizi-data mzizi-mongodb mzizi-core mzizi-roots mzizi-roots-server
+            mzizi-activitypub mzizi-harness mzizi-data mzizi-mongodb mzizi-roots-server
           )
 
           metadata=$(cargo metadata --manifest-path "$manifest" --no-deps --format-version 1)
@@ -175,7 +176,7 @@ jobs:
           position() { printf '%s\n' "${order[@]}" | grep -nx "$1" | cut -d: -f1; }
           for crate in "${order[@]}"; do
             for dep in $(jq -r --arg n "$crate" \
-              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null) | .name' <<<"$metadata"); do
+              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null and .name != $n) | .name' <<<"$metadata"); do
               if [ "$(position "$dep")" -ge "$(position "$crate")" ]; then
                 echo "::error::$crate depends on $dep, which the publish order puts after it."
                 exit 1

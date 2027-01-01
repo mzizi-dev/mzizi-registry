@@ -10,8 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator, site_icon,
-    site_icons,
+    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame,
+    section_error_boundary, separator, site_icon, site_icons,
 };
 use mzizi_roots::node::Node;
 use serde_json::{Value, json};
@@ -21,6 +21,8 @@ mod docs_shell_fixtures;
 
 #[path = "common/events.rs"]
 mod events;
+#[path = "common/family.rs"]
+mod family;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -440,6 +442,117 @@ fn safe_area_cases() -> Vec<Case> {
     ]
 }
 
+fn section_error_cases() -> Vec<Case> {
+    use section_error_boundary::{RenderProps, Size, State, render};
+    let name = "section-error-boundary";
+    vec![
+        case(
+            name,
+            "default",
+            render(&RenderProps::new("Latest events"), State::Failed),
+        ),
+        case(
+            name,
+            "missing",
+            render(&RenderProps::new("Ticket"), State::Missing),
+        ),
+        case(
+            name,
+            "inline",
+            render(
+                &RenderProps {
+                    size: Size::Inline,
+                    ..RenderProps::new("Search")
+                },
+                State::Failed,
+            ),
+        ),
+        case(
+            name,
+            "inline-missing",
+            render(
+                &RenderProps {
+                    size: Size::Inline,
+                    ..RenderProps::new("Search")
+                },
+                State::Missing,
+            ),
+        ),
+        case(name, "page", render(&RenderProps::page(), State::Failed)),
+    ]
+}
+
+#[test]
+fn one_part_fails_and_the_page_around_it_stays_up() {
+    use mzizi_roots::node::render_to_string;
+    use section_error_boundary::{RenderProps, State, hold, hold_panic};
+
+    let part = |text: &str| Node::element("p", &[], vec![Node::text(text)]);
+    let mut reported = Vec::new();
+    let mut report = |error: &&str| {
+        reported.push((*error).to_owned());
+        State::Failed
+    };
+    let page = Node::element(
+        "main",
+        &[],
+        vec![
+            hold(&RenderProps::new("Search"), Ok(part("Search")), &mut report),
+            hold(
+                &RenderProps::new("Latest events"),
+                Err("connection refused: 10.0.0.4"),
+                &mut report,
+            ),
+            hold(&RenderProps::new("News"), Ok(part("News")), &mut report),
+        ],
+    );
+    let html = render_to_string(&[page]);
+
+    assert!(
+        html.contains("<p>Search</p>") && html.contains("<p>News</p>"),
+        "{html}"
+    );
+    assert!(html.contains("Latest events couldn&#39;t load"), "{html}");
+    assert!(
+        !html.contains("10.0.0.4"),
+        "the reader never sees the error: {html}"
+    );
+    assert_eq!(reported, ["connection refused: 10.0.0.4"]);
+
+    // A part that panics is held too, and what it said goes to the report only.
+    let mut said = None;
+    let html = render_to_string(&[hold_panic(
+        &RenderProps::new("Chart"),
+        || panic!("no data for 10.0.0.4"),
+        |panic| said = panic.downcast_ref::<&str>().map(|s| (*s).to_owned()),
+    )]);
+    assert!(html.contains("Chart couldn&#39;t load"), "{html}");
+    assert!(!html.contains("10.0.0.4"), "{html}");
+    assert_eq!(said.as_deref(), Some("no data for 10.0.0.4"));
+}
+
+#[test]
+fn a_link_to_try_again_stays_on_this_site() {
+    use section_error_boundary::{RenderProps, State, render};
+    for (given, wanted) in [
+        ("", "/"),
+        ("//evil.example/x", "/evil.example/x"),
+        ("/events?page=2&q=a\"b", "/events?page=2&#38;q=a&#34;b"),
+    ] {
+        let html = render(
+            &RenderProps {
+                retry_href: given.to_owned(),
+                ..RenderProps::new("Search")
+            },
+            State::Failed,
+        );
+        assert!(
+            html.contains(&format!("href=\"{wanted}\"")),
+            "{given}: {html}"
+        );
+    }
+}
+
 fn separator_cases() -> Vec<Case> {
     use separator::{RenderProps, SeparatorOrientation};
     let s = |orientation, decorative, class: &str| RenderProps {
@@ -644,6 +757,90 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// What a contract's props name and do not write as text: a choice, an icon, a day, and the
+/// markup of a slot.
+const NAMES: &[&str] = &[
+    "accent",
+    "assurance",
+    "checkedAt",
+    "code",
+    "detailIcon",
+    "drawer",
+    "icon",
+    "layout",
+    "locale",
+    "panel",
+    "part",
+    "rarity",
+    "sidebarWidth",
+    "size",
+    "state",
+    "status",
+    "tier",
+    "tone",
+    "type",
+    "variant",
+    "view",
+];
+
+/// The same props with the probe in every text.
+fn probed(value: &Value) -> Value {
+    match value {
+        Value::String(_) => json!(PROBE),
+        Value::Array(items) => items.iter().map(probed).collect(),
+        Value::Object(fields) => fields
+            .iter()
+            .map(|(name, value)| {
+                let kept = NAMES.contains(&name.as_str()) && value.is_string();
+                (
+                    name.clone(),
+                    if kept { value.clone() } else { probed(value) },
+                )
+            })
+            .collect::<serde_json::Map<_, _>>()
+            .into(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of the navigation and the account parts declare, and the first of them
+/// again with the probe in every text. `__tests__/astro/payment-parity.test.ts` holds the Astro
+/// builds to the same goldens.
+fn family_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, contract) in family::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let mut props = probed(&states["default"]["props"]);
+        // Where the first state says nothing of its own.
+        let words: &[&str] = match *registry {
+            "app-pagination" => &["noun"],
+            "app-switcher" => &["label", "hereLabel"],
+            "mzizi-connection-notice" => &["message", "onlineMessage", "closeLabel"],
+            "mzizi-error-page" => &["title", "message", "homeLabel"],
+            "mzizi-verified-badge" => &["label", "ariaLabel"],
+            _ => &[],
+        };
+        for name in words {
+            props[name] = json!(PROBE);
+        }
+        let probe = json!({ "props": props });
+        states.insert("escaped-text".to_owned(), probe);
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                family::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -654,8 +851,10 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
+    all.extend(family_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
+    all.extend(section_error_cases());
     all.extend(separator_cases());
     all.extend(site_icon_cases());
     all

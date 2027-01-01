@@ -1,0 +1,32 @@
+---
+/**
+ * SettingsLayout — a menu of sections beside the section shown. Each item is a link, and the one
+ * shown is marked. On a phone the menu stands over the section and wraps, so nothing is hidden off
+ * the side. It needs no script.
+ *
+ * The markup is the Rust build's own (`settings-layout.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-profile.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The sections, in groups. A group's label is optional. */
+  groups: { label?: string; items: { href: string; label: string; icon?: string }[] }[];
+  /** What the menu is called. "Settings sections" unless given. */
+  label?: string;
+  /** The address of the section shown. This page's own, unless it is given. */
+  current?: string;
+  /** The section is the page's own <main>. Pass `false` inside a shell that draws it already. */
+  landmark?: boolean;
+  /** What is said in the menu when there are no sections. */
+  emptyMessage?: string;
+  /** What the ids start with, one of its own on the page. */
+  id?: string;
+}
+const slots: Record<string, string> = Astro.slots.has("default")
+  ? { default: await Astro.slots.render("default") }
+  : {};
+const html = draw("settings-layout", { ...Astro.props, at: Astro.url.pathname }, slots);
+---
+
+<Fragment set:html={html} />

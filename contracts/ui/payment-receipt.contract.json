@@ -3,7 +3,7 @@
   "name": "ui/payment-receipt",
   "title": "PaymentReceipt",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "What a person keeps after paying: its reference, when it was paid, further facts, what it was for and the total. It prints.",
   "implementations": {

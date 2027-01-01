@@ -3,7 +3,7 @@
   "name": "app/settings-row",
   "title": "SettingsRow",
   "version": "1.0.0",
-  "node": 13,
+  "node": 3,
   "kind": "pattern",
   "summary": "One setting: what it is called, what it is set to or does, and why it is as it is, as a link that opens it or with its control beside it.",
   "implementations": {
@@ -17,7 +17,10 @@
       "registry": "mzizi-settings-row",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-settings-row",
+      "identity": "contract"
+    },
     "related": ["settings-layout"]
   },
   "props": [

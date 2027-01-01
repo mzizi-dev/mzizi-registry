@@ -16,10 +16,10 @@ const deliveryIcons: Record<
   DeliveryStatus,
   { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; color: string }
 > = {
-  sending: { icon: Clock, color: "var(--status-neutral, #6B6B66)" },
-  sent: { icon: Check, color: "var(--status-neutral, #6B6B66)" },
-  delivered: { icon: CheckCheck, color: "var(--status-neutral, #6B6B66)" },
-  read: { icon: CheckCheck, color: "var(--color-malachite,#64FFDA)" },
+  sending: { icon: Clock, color: "var(--status-neutral)" },
+  sent: { icon: Check, color: "var(--status-neutral)" },
+  delivered: { icon: CheckCheck, color: "var(--status-neutral)" },
+  read: { icon: CheckCheck, color: "var(--primary)" },
 }
 
 interface MziziMessageBubbleProps {
@@ -113,7 +113,7 @@ function MziziMessageBubble({
           className={cn(
             "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
             isSent
-              ? "rounded-br-md bg-[var(--color-malachite)] text-background"
+              ? "rounded-br-md bg-primary text-primary-foreground"
               : "rounded-bl-md bg-card text-foreground shadow-soft"
           )}
         >

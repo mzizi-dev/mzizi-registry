@@ -361,7 +361,7 @@ export const CAPTION_EXCEPTIONS: Readonly<Record<string, number>> = {
  * A component with NO known layer (`COMPONENT_LAYERS` has no entry) is held to `BUNDU_FLOOR.spacing.insetPx` (14) and
  * `gapPx` (7): today's floors, so enforcement is never weaker than before. The checker reads each class's own
  * value; `label` is the owner's floor for a label and its field, which the markup check cannot see and is not enforced
- * by it. `contracts/runner.ts` and mzizi-rs/contract-eval hold copies, pinned by `__tests__/spacing-floor.test.ts`.
+ * by it. `contracts/runner.ts` and mzizi-roots' contract module hold copies, pinned by `__tests__/spacing-floor.test.ts`.
  */
 export type SpacingLayer =
   "pills" | "chips" | "controls" | "cards" | "containers" | "layout";
@@ -1098,6 +1098,27 @@ export const ROLES: readonly Role[] = [
     description: "Text and icons on `app-accent`.",
     contrast: fgOnBrandFill("app-accent"),
     default: { role: "brand-accent-foreground" },
+    block: "roles",
+  },
+
+  {
+    name: "shared",
+    group: "identity",
+    kind: "fill",
+    required: true,
+    description:
+      "The parts every app shares (tasks, projects, chat): one colour in every app and brand. Put `data-shared-part` on the part and its actions, icons and counts take it. Hematite, the substrate, in the tier whose label clears 7:1, so it needs no exception.",
+    default: { family: "hematite", tier: "text" },
+    block: "roles",
+  },
+  {
+    name: "shared-foreground",
+    group: "identity",
+    kind: "text",
+    required: true,
+    description: "Text and icons on `shared`.",
+    contrast: { against: ["shared"], min: BODY },
+    default: onWhiteOrInk,
     block: "roles",
   },
 

@@ -3,7 +3,7 @@
   "name": "ui/map-zoom",
   "title": "MapZoomControls",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "The two buttons that bring a map nearer and take it farther: round buttons in one upright pill.",
   "implementations": {

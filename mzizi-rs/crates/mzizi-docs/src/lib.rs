@@ -3,7 +3,7 @@
 //! # Where the components are
 //!
 //! Not authored in this crate. Each is a file under
-//! `components/registry/n10-documentation/<name>.rs`, beside the `.ts`/`.tsx`
+//! `components/registry/n3-brand/<name>.rs`, beside the `.ts`/`.tsx`
 //! implementing the same contract for a JavaScript host.
 //!
 //! `src/generated/` holds a COMMITTED copy of each, written by `pnpm rust:generate`
@@ -19,6 +19,9 @@
 //! `mzizi-ai-context` is the sharp case: it opens by forbidding hardcoded counts
 //! and then hardcodes the entire node list, which duly went stale at N10 while
 //! the node set ran on to N12. Each port turns those literals into parameters.
+
+// The registry files write `crate::node` and `crate::event`, wherever they are compiled.
+use mzizi_roots::{event, node};
 
 #[path = "generated/mzizi-ai-context.rs"]
 pub mod mzizi_ai_context;

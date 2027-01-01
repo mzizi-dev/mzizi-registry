@@ -2,8 +2,8 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/profile-page",
   "title": "ProfilePage",
-  "version": "1.0.0",
-  "node": 13,
+  "version": "1.1.0",
+  "node": 6,
   "kind": "pattern",
   "summary": "A person's own Profile or Settings page inside AppShell: the card, the tab bar and what the open tab holds, at one width in every product.",
   "implementations": {
@@ -14,7 +14,10 @@
       "since": "1.2.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-profile-page-layout",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-page-layout", "mzizi-settings-page"]
   },
   "props": [
@@ -65,7 +68,8 @@
   ],
   "behaviour": [
     "It draws the card, then ProfileTabs with the same props.",
-    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it.",
+    "The card and the tab's page are each held by a SectionErrorBoundary, so one that fails leaves the other and the tabs."
   ],
   "states": {
     "default": {

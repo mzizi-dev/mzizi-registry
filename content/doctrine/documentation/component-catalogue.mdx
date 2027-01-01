@@ -4,8 +4,8 @@ _schemaVersion: "v1"
 author: "nyuchi-team"
 category: "component"
 createdAt: "2026-04-28T16:55:26.349194+00:00"
-currentVersion: 3
-description: "How to navigate the component catalogue: what a registry item says, its node, its builds and owner, how change is recorded, and finding the right component for the job."
+currentVersion: 4
+description: "How to navigate the component catalogue: what a registry item says, its node and family, its builds and owner, how change is recorded, and finding the right component for the job."
 dnaRole: "documentation"
 doctrineVersion: "4.1.7"
 keywords:
@@ -33,7 +33,7 @@ status: "published"
 strand: "transcription"
 subcategory: "overview"
 title: "The Component Catalogue — How to Read a Component"
-updatedAt: "2026-10-07T00:00:00.000+00:00"
+updatedAt: "2027-01-01T00:00:00.000+00:00"
 version: "4.0.34"
 ---
 
@@ -48,7 +48,7 @@ Live counts: read `meta.registryTotal` on `GET https://api.mzizi.dev/v1/ui`, or 
 Every component is an item in `registry.json`, beside its files under `components/registry/n<N>-<node>/`. There is no database behind it. The item answers five questions a developer asks:
 
 1. **What is this for?** — `title` and `description`
-2. **Where does it live in the architecture?** — the `n<N>-<node>` directory its files are in; `meta.collection` and `categories` group it further
+2. **Where does it live in the architecture?** — the `n<N>-<node>` directory its files are in; its family in `lib/component-families.json` says what it is for, and `meta.collection` and `categories` group it further
 3. **Who owns it?** — `meta.owner`: `mzizi`, `nyuchi` or `framework`
 4. **How do I install it?** — `dependencies`, `registryDependencies`, `files`
 5. **How do I use it well?** — `docs`, and `meta.useCases`, `meta.variants`, `meta.sizes`, `meta.features` and `meta.a11y`; where it has one, `meta.contract` names its contract under `contracts/`
@@ -67,21 +67,28 @@ Every component belongs to exactly one node. See `/architecture/architecture-ove
 
 The rule of thumb:
 
-- **N2 Primitives** — leaf components, no harness, no brand styling
-- **N3 Brand** — primitives with Ubuntu in them; the visible aesthetic
-- **N6 Pages** — composition only; no inline buttons or cards
+- **N2 Primitives** — general components that any app could use: no harness, no brand, no one job
+- **N3 Brand** — parts made for one brand or for one job, such as an order summary or a chat message
+- **N6 Pages** — whole pages only, and composition only; no inline buttons or cards
 - **N7 Shell** — the application skeleton
 
 If a component crosses a node boundary, it is wrong. The N4 Safety, N5 Resilience, and N8 Assurance nodes are special — they wrap components rather than render them.
 
+Nodes 9, 10, 11 and 13 hold no components since version 5. Asking for one still lists the ones it used to hold.
+
+## Family
+
+Every component also has exactly one family, which says what a person would look for it under: actions, forms, layout, overlays, navigation, feedback and data; account, chat, content, commerce, events, places, work, health, developer and site; and five for the platform's own parts. A family runs across nodes: commerce has parts in N3 and whole pages in N6.
+
 ## How to find the right component
 
-Four ways:
+Five ways:
 
-1. **By node** — `GET https://api.mzizi.dev/v1/search?node=3`, or `mzizi_list_components` with `node`
-2. **By keyword** — `GET https://api.mzizi.dev/v1/search?q=form`, or `mzizi_search`
-3. **By category** — `GET https://api.mzizi.dev/v1/search?category=<category>`
-4. **By browsing** — the visual catalogue at `mzizi.dev`
+1. **By family** — `lib/component-families.json` in the registry, or `pnpm registry:catalog --family commerce` in a clone of it
+2. **By node** — `GET https://api.mzizi.dev/v1/search?node=3`, or `mzizi_list_components` with `node`
+3. **By keyword** — `GET https://api.mzizi.dev/v1/search?q=form`, or `mzizi_search`
+4. **By category** — `GET https://api.mzizi.dev/v1/search?category=<category>`
+5. **By browsing** — the visual catalogue at `mzizi.dev`
 
 Whichever you use, `registry.json` and the files on disk are the source of truth.
 

@@ -46,6 +46,7 @@
 }
 [data-slot="registration-words"] { min-width: 0; }
 [data-slot="registration-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+[data-slot="registration-none"] { margin: 0; color: var(--muted-foreground); }
 [data-slot="registration-helper"] { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="registration-error"] { margin: 0; color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
 
@@ -141,7 +142,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.1875rem 0.875rem;
+  gap: 0.4375rem 0.875rem;
   padding-block-start: 0.875rem;
   border-block-start: 1px solid var(--border);
   font-size: var(--fs-body-lg);

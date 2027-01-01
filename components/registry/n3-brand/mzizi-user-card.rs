@@ -1,4 +1,4 @@
-//! MZIZI USER CARD — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI USER CARD — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-user-card.tsx`: a person with an avatar or initials, a name, an
 //! optional role pill, an email line and trailing actions. Same `data-slot` (`user-card`, as
@@ -19,10 +19,10 @@
 //! [`MziziUserCardProps::prefers_reduced_motion`] replaces `useMziziHarness`'s
 //! `motion.prefersReduced`, as `mzizi-update-prompt.rs` does in N7.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -54,90 +54,129 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 
 const ROOT: &str = "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm shadow-soft";
 
-/// Props for [`MziziUserCard`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziUserCardProps {
     /// Renders the skeleton instead of the card.
-    #[props(default)]
     pub loading: bool,
     /// Display name.
-    #[props(into)]
     pub name: String,
     /// Email line.
-    #[props(default)]
     pub email: Option<String>,
     /// Avatar image URL; initials are shown without one.
-    #[props(default)]
     pub avatar: Option<String>,
     /// Role pill, e.g. "Admin".
-    #[props(default)]
     pub role: Option<String>,
     /// Trailing actions.
-    #[props(default)]
-    pub actions: Option<Element>,
+    pub actions: Option<Node>,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
-/// A person, with avatar, name, role and actions.
-#[component]
-pub fn MziziUserCard(props: MziziUserCardProps) -> Element {
-    if props.loading {
-        return rsx! {
-            div {
-                "data-slot": "user-card",
-                "data-portal": "https://mzizi.dev/components/user-card",
-                "data-loading": "",
-                role: "article",
-                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3 shadow-soft",
-                div { class: "size-10 shrink-0 rounded-full bg-muted" }
-                div { class: "flex-1 space-y-2",
-                    div { class: "h-3.5 w-1/3 rounded bg-muted" }
-                    div { class: "h-2.5 w-1/4 rounded bg-muted" }
-                }
-            }
-        };
-    }
-    let root = if props.class.is_empty() {
-        ROOT.to_owned()
-    } else {
-        format!("{ROOT} {}", props.class)
-    };
-    rsx! {
-        div {
-            "data-slot": "user-card",
-            style: entrance_style(props.prefers_reduced_motion),
-            role: "article",
-            class: "{root}",
-            div { class: "size-12 shrink-0 overflow-hidden rounded-full",
-                if let Some(avatar) = &props.avatar {
-                    img { src: "{avatar}", alt: "{props.name}", class: "size-full object-cover" }
-                } else {
-                    div { class: "flex size-full items-center justify-center bg-muted text-base font-medium text-muted-foreground",
-                        {initials(&props.name)}
-                    }
-                }
-            }
-            div { class: "min-w-0 flex-1",
-                div { class: "flex items-center gap-2",
-                    p { class: "truncate font-medium", "{props.name}" }
-                    if let Some(role) = &props.role {
-                        span { class: "shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary", "{role}" }
-                    }
-                }
-                if let Some(email) = &props.email {
-                    p { class: "mt-0.5 truncate text-xs text-muted-foreground", "{email}" }
-                }
-            }
-            if let Some(actions) = &props.actions {
-                div { class: "flex shrink-0 items-center gap-2", {actions} }
-            }
+impl MziziUserCardProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            loading: false,
+            email: None,
+            avatar: None,
+            role: None,
+            actions: None,
+            prefers_reduced_motion: false,
+            class: String::new(),
         }
     }
+}
+
+/// A person, with avatar, name, role and actions.
+#[must_use]
+pub fn node(props: &MziziUserCardProps) -> Node {
+    if props.loading {
+        return Node::from(
+            el("div")
+                .attr("data-slot", "user-card")
+                .attr("data-portal", "https://mzizi.dev/components/user-card")
+                .attr("data-loading", "")
+                .attr("role", "article")
+                .class(
+                    "flex animate-pulse items-center gap-3 \
+                    rounded-[var(--radius-lg,14px)] bg-card p-3 shadow-soft",
+                )
+                .child(el("div").class("size-10 shrink-0 rounded-full bg-muted"))
+                .child(
+                    el("div")
+                        .class("flex-1 space-y-2")
+                        .child(el("div").class("h-3.5 w-1/3 rounded bg-muted"))
+                        .child(el("div").class("h-2.5 w-1/4 rounded bg-muted")),
+                ),
+        );
+    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "user-card")
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .attr("role", "article")
+            .class(ROOT)
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class("size-12 shrink-0 overflow-hidden rounded-full")
+                    .child(if let Some(avatar) = &props.avatar {
+                        Node::from(
+                            el("img")
+                                .attr("src", avatar)
+                                .attr("alt", &props.name)
+                                .class("size-full object-cover"),
+                        )
+                    } else {
+                        Node::from(
+                            el("div")
+                                .class(
+                                    "flex size-full items-center justify-center bg-muted \
+                                    text-base font-medium text-muted-foreground",
+                                )
+                                .child(initials(&props.name)),
+                        )
+                    }),
+            )
+            .child(
+                el("div")
+                    .class("min-w-0 flex-1")
+                    .child(
+                        el("div")
+                            .class("flex items-center gap-2")
+                            .child(el("p").class("truncate font-medium").text(&props.name))
+                            .child(props.role.as_ref().map(|role| {
+                                el("span")
+                                    .class(
+                                        "shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs \
+                                        font-medium text-foreground",
+                                    )
+                                    .text(role)
+                            })),
+                    )
+                    .child(props.email.as_ref().map(|email| {
+                        el("p")
+                            .class("mt-0.5 truncate text-xs text-muted-foreground")
+                            .text(email)
+                    })),
+            )
+            .child(props.actions.as_ref().map(|actions| {
+                el("div")
+                    .class("flex shrink-0 items-center gap-2")
+                    .child(actions)
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziUserCardProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

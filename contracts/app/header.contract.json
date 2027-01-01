@@ -14,7 +14,10 @@
       "since": "1.0.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-header",
+      "identity": "contract"
+    },
     "related": ["mzizi-header", "mzizi-sidebar", "app-top-bar-action"]
   },
   "props": [

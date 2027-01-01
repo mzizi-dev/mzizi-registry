@@ -3,7 +3,7 @@
   "name": "app/confirm-action",
   "title": "ConfirmAction",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "A destructive action that asks before it acts. A trigger opens a confirmation panel through the Popover API (no script); the panel is a POST form with hidden fields and a required confirm step (a checkbox, or typing a given text), names the danger in words (\"Warning: …\"), and has Cancel and a destructive submit that names the action.",
   "implementations": {

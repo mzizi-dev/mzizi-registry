@@ -19,24 +19,24 @@ interface MziziChainResilienceProps {
 }
 
 const STATUS_CONFIG: Record<ChainStatus, { color: string; label: string; desc: string }> = {
-  connected: { color: "var(--status-success, #22C55E)", label: "Chain Connected", desc: "" },
+  connected: { color: "var(--status-success)", label: "Chain Connected", desc: "" },
   reconnecting: {
-    color: "var(--status-info, #3B82F6)",
+    color: "var(--status-info)",
     label: "Reconnecting to Chain",
     desc: "Attempting to re-establish connection...",
   },
   "rpc-error": {
-    color: "var(--status-warning, #F59E0B)",
+    color: "var(--status-warning)",
     label: "RPC Error",
     desc: "Node communication failed. Retrying with backup nodes.",
   },
   "chain-reorg": {
-    color: "var(--status-info, #3B82F6)",
+    color: "var(--status-info)",
     label: "Chain Reorganization",
     desc: "Block reorg detected. Waiting for confirmation.",
   },
   "wallet-disconnected": {
-    color: "var(--connection-offline, #EF4444)",
+    color: "var(--destructive)",
     label: "Wallet Disconnected",
     desc: "Your wallet lost connection.",
   },
@@ -103,7 +103,7 @@ export function MziziChainResilience({
       {status === "wallet-disconnected" && onReconnectWallet && (
         <button
           onClick={onReconnectWallet}
-          className="min-h-[48px] rounded-full px-4 text-xs font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full px-4 text-xs font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           style={{
             backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)`,
             color: config.color,
@@ -115,7 +115,7 @@ export function MziziChainResilience({
       {status === "rpc-error" && onRetry && (
         <button
           onClick={onRetry}
-          className="min-h-[48px] rounded-full px-4 text-xs font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full px-4 text-xs font-medium transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           style={{
             backgroundColor: `color-mix(in srgb, ${config.color} 15%, transparent)`,
             color: config.color,

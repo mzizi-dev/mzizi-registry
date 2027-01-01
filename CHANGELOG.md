@@ -10,28 +10,97 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — the rules of the Navigation and Account families in the Rust core (2027-01-01, #988)
+### Removed — the older copy of the beta site (2027-01-01)
 
-Refs #988, #978, #973. Rules only: no component draws from them yet, and nothing an app installs changes.
+Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
 
-- **`mzizi_core::navigation`**, feature `navigation`. `places`: which place is the current one, groups and branches from flat registrations, a page's own views, and the search of a menu. `pagination`: which page numbers are shown and the line that says what is on the page. `tabs`: which tab is chosen and where a key goes, in a row, in a column and right to left.
-- **`mzizi_core::account`**, feature `account`. `person`: the one name every app shows, its initials, who can see a profile, and the interests and activities chosen. `theme`: the theme button.
-- `app-nav.ts` and `mzizi-identity.ts` stay as they are and are held to the same questions and answers as the Rust (`__tests__/fixtures/core/`), so the two cannot drift apart. Search folds the accents of Latin letters, and only makes other scripts small.
-- Both are also behind the C interface, for Swift and Kotlin. Neither is built for a page yet: a menu and a profile need no script.
+### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
 
-### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
+Refs #710. Refs #702.
 
-Refs #978, #973. The rules under a component are now written once, in Rust, and every build draws from them. `mzizi-registration-card` is the first.
+The components of `mzizi-ui`, `mzizi-brand`, `mzizi-shell` and `mzizi-docs` were Dioxus components. They are now functions in `mzizi-roots`, which has no UI framework underneath, and they draw what they drew before: 109 states of the 31 components that moved are held to the markup Dioxus wrote for them, with the colours and edges `main` has given them since (#969, #979). Nothing changes for an app on React or Astro, or for one that already takes `mzizi-roots` without its default features.
+
+What a Rust caller changes, for the crates after 0.29.0:
+
+- **Drawing:** `mzizi_footer::render(&props)` gives the HTML and `mzizi_footer::node(&props)` an element to put inside another. There is no `rsx!`. A prop that took an `Element` takes a `mzizi_roots::Node`.
+- **Events:** a handler prop is gone. A control names its action in the markup (`data-on-click`, `data-arg`) and the module's `Action::read` says what was meant. Where a control showed only when its handler was passed, a flag shows it, such as `dismissible: true`.
+- **Crates:** `mzizi-ui`, `mzizi-brand` and `mzizi-shell` re-export `mzizi_roots::components`, `::brand` and `::shell`, so their module paths hold. New work can depend on `mzizi-roots` alone.
+
+The README of `mzizi-roots` has the table of what to write instead. CI fails when any crate depends on Dioxus.
+
+### Added — a Rust component answers in the browser (2027-01-01, #957)
+
+Refs #710. With the `client` feature of `mzizi-roots`, an app is its state, how that state is drawn and what an event does to it. `mzizi_roots::client::mount` takes over the markup the server wrote, listens at its root, and after an event changes only what is drawn differently, so a field keeps its focus and what was typed. It uses `web-sys` and no framework, and `tests/browser.rs` runs it with the real components in Chrome.
+
+### Added — Rust components without Tailwind, and a contract any build can be held to (2027-01-01, #957)
+
+Refs #702.
+
+- **No classes:** without the new `tailwind` feature of `mzizi-roots` (on by default) a component writes its attributes and no class, for a project that styles it from `tokens.css`. The README says which components write classes.
+- **Contracts:** the checker the crates' own suites use is `mzizi_roots::contract`, behind the `contract` feature. Give it a component's `CONTRACT` and the HTML of any renderer, and `Case::failures` lists what that HTML breaks.
+
+### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
+
+Refs #978, #973. The ticket card, `mzizi-registration-card`, is the first part with one build: Rust, Astro and React apps draw it with the same code, and a browser, Swift and Kotlin use the same rules.
 
 - **`mzizi-core`**, a new crate: what can be chosen, how many, what it comes to, what the app and a screen reader should hear. Plain data in, plain data out, with no dependency, no browser and no HTML, in one feature for each family. `money` moved into it from `mzizi-roots`, which still has it as `components::money`.
-- **`mzizi-core-host`**, not published: the core as a WebAssembly module for a page, and behind a C interface for Swift and Kotlin.
-- **`mzizi-registration-card`** has an Astro build and a Rust build (`mzizi_roots::components::registration_card`) with the same markup in every state, one contract (`ui/registration-card`) and one stylesheet (`styles/pattern/mzizi-events.css`). It is a plain form that works with no script. With `mzizi-core.ts` the number steps, the total shows and each change is read out. The rules are 12.9 KB over the wire, fetched once the page is quiet, or at the first touch where the person saves data.
+- **`mzizi_roots::draw`** draws a part by its name, from props in JSON. `card` and `mzizi-registration-card` have it so far. `Node::Slot` is the place for content of the app's own; **breaking** for code that matches every `Node`.
+- **`mzizi-part`** puts a part in an Astro page, and **`mzizi-part-react`** in a React one, slots included. They run where the page is drawn, and nothing of them goes to the browser. In React that is a server component: one marked "use client" can't draw a part yet.
+- **`mzizi-registration-card`** is a plain form that works with no script. With `mzizi-core.ts` (or `mzizi-core-react`) the number steps, the total shows and each change is read out. The rules are 13 KB over the wire, fetched once the page is quiet, or at the first touch where the person saves data. Contract `ui/registration-card`, stylesheet `styles/pattern/mzizi-events.css`.
 - A page with a Content-Security-Policy adds `'wasm-unsafe-eval'` to `script-src`. Without it the card stays the plain form.
-- The React build is as it was, and keeps its own rules.
+- **`native/`**: one call each for Kotlin and Swift, held to the recorded answers that Rust and the browser give. The core compiles for an Android phone and an iPhone. Nothing has run on a phone yet, and there is no Compose or SwiftUI drawing: those come with the native set, after version 5.
+- The card's React build is as it was, and keeps its own rules.
 - `/v1/astro/{name}` serves an asset that a component imports as an address (`./assets/<file>?url`).
-- `pnpm core:build` builds what a page loads, `pnpm core:build:check` fails where it is stale or too heavy, and the same cases hold the Rust, WebAssembly and JavaScript copies to the same answers.
+- `pnpm core:build` builds what a server draws with and what a page loads; `pnpm core:build:check` fails where either is stale or a family is too heavy.
 - **Fixed, native controls in dark:** `floor.css` sets `color-scheme`, so the browser draws a radio button, a number field and a scroll bar for the theme the page is in. An empty radio button was a white disc in dark and looked chosen, in the payment methods too.
 - A crate added after a version is tagged waits for the next version, so merging a new crate does not release it.
+
+### Added — a Rust part with no look, and a stylesheet under the spacing floor, are found before a release (2027-01-01)
+
+Refs #985. Two checks that ran only on beta.mzizi.dev, against a released registry, run here.
+
+- **A look for every class-free Rust part.** `__tests__/pattern/rust-look.test.ts` fails when a Mzizi Roots component writes no class and no sheet in `styles/pattern/` names it. Seven have none yet, listed there by name: `badge`, `card`, `chart`, `markdown-renderer`, `progress`, `safe-area-frame` and `separator`. The list may only shrink.
+- **`mz floor` over `styles/pattern/`**, in CI. Four lines of `mzizi-map.css` say why they need a negative margin. Nothing is drawn differently.
+
+### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
+
+Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.
+
+- **N2 holds general parts only.** A part made for one job or one brand, such as `order-summary` or `cart-item`, is in N3.
+- **N6 holds whole pages only.** Parts that were kept there, such as `app-data-table` and `mzizi-search-field`, are in N2 or N3.
+- **Resilience and assurance parts are in N5 and N8**, icons and shared helpers in N1, and the shell's own parts in N7.
+- **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
+- `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
+- Tests in Rust and TypeScript find a part's file by its name.
+
+### Added — the rules for a failed part are in Rust, and Rust has the boundary too (2027-01-01, #994)
+
+Refs #472, #973, #978. What a failed part says, where trying again leads and when it may be drawn again was written in TypeScript only, and a Rust page had no way to hold a part that fails.
+
+- **One set of rules.** `section_error` in the crate `mzizi-resilience` holds them, with the contract `lib/section-error` 1.0.0. The TypeScript `section-error` module follows the same test cases, `__tests__/fixtures/resilience/section-error.json`, so every build says the same and never loops.
+- **`section-error-boundary` on Mzizi Roots** (contract 1.1.0): give `hold` the part's `Result` and the function that reports the error, and the rest of the page stays up. `hold_panic` holds a part that may panic, on a native server.
+- **`breaker-set`, `deadline` and `last-good`** are in the component list, so `mz add` finds them. They were in the crate only. Nothing changes for an app that uses the crate.
+
+### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)
+
+Refs #472. A part that waits for data, draws a list or holds something of the app's needs its own version for when that goes wrong. `pnpm versions:list <family>` says which parts lack one, by family, and a new part that lacks one fails the tests, so the list only gets shorter. `docs/error-versions.md` shows how to write each version.
+
+- **`activity-feed`** and **`chart`** are the two finished examples: both take `label`, `state` and `onRetry`, and hold what is drawn in them. The feed also has an empty version. Every chart that hands `loading` to `ChartContainer` has its failed version now.
+
+### Added — one part can fail and the page stays up (2027-01-01, #980)
+
+Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
+
+- **The failed part says so in its own place**, on the soft card, in plain words: "Latest events couldn't load. The rest of the page still works." It has a button to try again. A thing that isn't there (an error with `status: 404`) has a not found version, and a part in a bar a small one. The error's own words are never shown.
+- **Whoever runs the app hears about it.** Every failure is logged, and `onSectionError`, new in the `section-error` module, hands each one to the app's monitoring, the ones inside the shells included. `onSectionRetry` asks for the page's data again when a reader tries a part again: Next.js's `router.refresh()` goes there.
+- **Astro has the boundary too** (`section-error-boundary.astro`, contract `app/section-error-boundary` 1.0.0, in Astro and React). On a page built ahead of time a failure stops the build, so the last good page stays up.
+- **Held in 18 places:** `app-shell`, `discover-shell`, `mzizi-root-layout`, `mzizi-dashboard-layout`, `mzizi-header`, `mzizi-sidebar`, `mzizi-auth-layout`, `mzizi-detail-layout`, `mzizi-detail-page`, `mzizi-feed-page` (row by row), `mzizi-page`, `mzizi-create-page`, `mzizi-reading-page`, `mzizi-settings-page`, `mzizi-profile-page-layout`, `mzizi-tv-nav`, `mzizi-tv-settings` and `mzizi-mini-app-runtime`. Where a header or a menu fails there is still a way on: the top bar takes the place of the app's header, and the dashboard lists its places as plain links.
+- **Trying again** keeps the keyboard where it was and says so when it fails again. Going to another page or another tab clears the failure. Next.js's `redirect()` and `notFound()` pass through.
+- `Button` (`app/button` contract 1.1.0) takes `label`, its name for a screen reader where the words on it don't say enough.
+
+`__tests__/components/one-part-fails.test.tsx` and `__tests__/astro/one-part-fails.test.ts` make one part fail in each place of each of them, and check that the rest is still there.
+
+**Breaking:** `section-error-boundary` installs to `components/ui/`, like every other part (it was `components/`), and takes `EmptyState`'s look with no `className` of its own. An app that has it should install it again and delete the old file.
 
 ### Added — every item has a family, which says what it is for (2027-01-01, #975)
 
@@ -66,6 +135,66 @@ Refs #968. Two screens built from the registry did not feel like one: a card had
 - **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
 
 `__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
+### Changed — every part takes its colours from the shared roles (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every component", "Accessibility wins everytime"). A part that kept a colour of its own did not change with the app's colour, the theme or the device's contrast setting. About 400 React, Astro and Rust files move; no part is added or removed.
+
+- **One setting recolours an app.** The main action, the chosen item, the unread mark and today's date are `--primary`. 50 parts filled them with a mineral or a colour spelled out by hand, so Approve, Take, Send and Start stayed green or blue in every product.
+- **A state has one pill:** `status-success-container` with its own text, and so on for warning, information, danger and premium. The pairs are measured at Lc 73 or more. `StatusBadge` reads `status-stable`, `-beta`, `-alpha` and `-deprecated`.
+- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike. The reader's toolbar and a detail page without a cover had colours a browser can't read, and have them now.
+- **Text that could not be read.** White text on mint in the connection bar, dark text on dark blue in the alert banner's button, black text on dark red in the offline banner, and the brand's colour on its own tint (3.7:1 in light for some brands). Each now reads 4.5:1 or more.
+- **Charts** read `--chart-1` to `--chart-5`.
+- **One backdrop.** Dialogs, sheets, drawers, alerts and the command palette sit over `--scrim`, softer than the 80% black four of them used.
+- **Three more side edges removed:** the pinned message, the section header (a dot now) and the sample profile's cover. A note card's colour is its whole edge, not a stripe on top.
+- **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
+- **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
+- **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+
+### Changed — no black holes in dark, and the lists in a profile read as one card (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "the calm in light and dark").
+
+- **`--muted` steps up in dark.** It was near black (`#050504`), darker than the page, so initials, a photo still loading, a skill chip and a progress track looked like holes cut in a card. It is a quiet fill now: `#2D2B27`, and 9% of the text colour over the card, menu or dialog it lies on, in both themes. Light looks as it did, and a tile in a card in a card can be seen there too.
+- **A row of choices in one box** (tabs, the segmented control) keeps its trough in dark: `--input`, with the chosen one on `--card` in light and `--secondary` in dark.
+- **Profile and settings:** the lists of devices, organizations and apps draw the line between rows as a settings group does, a chip that isn't chosen has no fill of its own, and the theme choice no longer has a second margin in a group, and on a small phone a name keeps its line beside the pencil.
+- **The number beside a place in the side menu** is in the middle of its row.
+
+### Changed — app families share one colour, and shared parts wear one everywhere (2027-01-01, [#973](https://github.com/mzizi-dev/mzizi-registry/issues/973))
+
+Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the brand above them, and Mukoko's own apps come in five app families that each share one colour, a close shade per app.
+
+- **`ecosystem` rows** gain `parent`, `colourFrom` (`own` or `parent`), `appFamily` and `shade`, and `appFamilies` names each family's colour and its one job. Jobs, Calendar and Artifacts join the list.
+- **Changed colours:** Circles `terracotta` (was tanzanite with a terracotta accent), Campfire `ember`, Wallet `savanna`, Transport `gold` towards `savanna`, Planner `protea`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`, Weather `river`, Health `fern`. Kweli, Places and Pulse wear Mukoko's tanzanite, and Kweli's mark and icons follow. Mukoko Events, News, Bushtrade and every Nyuchi and Bundu brand stay as they were.
+- **Every row has a `data-brand` block.** Four apps wear a mix of two families, served as `--shade-transport`, `--shade-bytes`, `--shade-calendar` and `--shade-artifacts` and held to the same contrast bars as the palette.
+- **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
+- **The experimental seven are in full use**, not only for newsroom work.
+
+### Added — the Navigation and Account families, each part built once in Rust (2027-01-01, #988)
+
+Refs #988, #978, #973.
+
+- **Twenty parts have a Rust build**, drawn by `mzizi_roots::draw` for a Rust, an Astro or a server-drawn React page: app-shell, app-side-nav, app-switcher, app-tab-nav, app-pagination, mzizi-header, mzizi-search-view, tabs, app-account-panel, mzizi-profile-card, mzizi-profile-tabs, mzizi-profile-page-layout, mzizi-profile-parts, mzizi-badge-display, mzizi-verified-badge, mzizi-settings-group, mzizi-settings-row, settings-layout, mzizi-connection-notice and mzizi-error-page. Each draws its empty and its failed state too. The Astro file of a part that had none is a thin one that asks for the Rust part. The React builds stay.
+- **Their rules are in `mzizi-core`**, with no browser and no HTML in them: `navigation` (the current place, the search of a menu, page numbers, tabs, addresses, the apps), `account` (names and initials, who can see a profile, the theme, trust marks, every word a page shows) and `resilience` (the connection, and what to say about a fault). `app-nav.ts` and `mzizi-identity.ts` answer the same questions the same way (`__tests__/fixtures/core/`), so the two cannot drift apart.
+- **`mzizi-navigation.css`**, a new pattern sheet for the app switcher, page numbers, tabs and search. The profile, shell and sidebar sheets have the rest.
+- **Contracts** for app-switcher, badge-display, profile-parts, search-view, settings-layout and tabs. A `min_height` clause reads a class-free build's height from its sheet.
+- **`shell-parts`**, the one script behind the header, the side menu and the connection notice of an Astro page.
+- **Changed for Rust callers:** `Node::Slot` holds a `String`, so a part can name a slot after its own data, such as a tab.
+
+### Fixed — the words keep their room on a phone (2027-01-01, #988)
+
+Refs #988.
+
+- **Side menu:** a long name takes two lines. It was cut after one, and before that it pushed the counts and the arrows off the side.
+- **Devices and settings rows:** a button or a value goes under the words when they would have less than 200px.
+- **Profile tabs** wrap. They scrolled sideways, which hid the last one on a small phone.
+- **Badges** are rows in one card, not a card for each inside another.
+- **The chosen tab** stands above its track in dark too.
+- **The list of apps** has the colours the brands have: News cobalt, Weather river, Kweli tanzanite, Lingo storm and BushTrade gold.
+- **Page numbers** stay on one line: in a narrow place the numbers that Previous and Next already open are left out.
+- **`app-shell`:** a menu left open while a tablet turns no longer pushes the page into the menu's column. In the icon rail, what an app marks with `data-rail` at the foot stays, such as a theme button. The foot of the page has its look with no Tailwind.
+- **`app-account-panel`:** the app's own links are rows, each 45px high.
+- **`mzizi-profile-card`:** Sign in is the card's main button again in the Rust build.
 
 ## [4.87.0] - 2027-01-01
 

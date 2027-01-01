@@ -3,7 +3,7 @@
   "name": "app/money",
   "title": "Money",
   "version": "1.0.1",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "An amount of money formatted for a locale, from integer minor units and an ISO 4217 code, inside a <data> element whose value is the exact decimal. No default currency and no default locale: the caller passes both.",
   "implementations": {

@@ -1,12 +1,14 @@
 //! The registry's contracts, evaluated on the Mzizi Roots builds in `mzizi_roots::components`.
 //!
-//! Every contract that declares a `.rs` build whose file is in `mzizi-roots` (listed in
-//! `mzizi-rs/crate-for-file.json`) is evaluated here, with the shared evaluator in
-//! `mzizi-rs/contract-eval/`. Each state the contract declares is rendered with `render`, then
+//! Every contract that declares a `.rs` build with no class of its own (`common/unstyled.rs`) is
+//! evaluated here, with the shared evaluator in
+//! `mzizi-rs/crates/mzizi-roots/src/contract.rs`. Each state the contract declares is rendered with `render`, then
 //! every clause, check and the CSP rule is held to the markup.
 //!
-//! One rule differs from the styled builds, and it is the owner's (#708): a Roots build carries no
-//! class names, so a clause or check that asserts a class cannot hold here. Those are dropped
+//! The builds that write their own Tailwind classes are in `contracts_styled.rs`.
+//!
+//! One rule differs from those, and it is the owner's (#708): an unstyled build carries no class
+//! names, so a clause or check that asserts a class cannot hold here. Those are dropped
 //! before evaluation: a `class contains` clause, and a check whose selector names a class. The
 //! styled builds (`.tsx`, `.astro`) keep them in the same contract file. The rule that replaces
 //! them is `components::no_default_build_writes_a_class_attribute`, in `tests/components.rs`.
@@ -19,21 +21,26 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, site_icon,
+    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, section_error_boundary,
+    site_icon,
 };
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
 #[path = "common/events.rs"]
 mod events;
+#[path = "common/family.rs"]
+mod family;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::{Case, Rendered, select};
+#[path = "common/unstyled.rs"]
+mod unstyled_builds;
+use unstyled_builds::UNSTYLED;
+
+use mzizi_roots::contract::{Case, Rendered, dress, select, sheet_min_heights};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -78,6 +85,7 @@ const RENDERED: &[&str] = &[
     "mzizi-chat-message",
     "markdown-renderer",
     "safe-area-frame",
+    "section-error-boundary",
     "site-icon",
 ];
 
@@ -192,6 +200,36 @@ fn render_state(registry: &str) -> String {
                 class: class(),
             })
         }
+        "section-error-boundary" => {
+            use section_error_boundary::{RenderProps, Size, State, hold};
+            let mut props = RenderProps::new(prop("section").unwrap());
+            if prop("size").as_deref() == Some("inline") {
+                props.size = Size::Inline;
+            }
+            props.plain = prop("look").as_deref() == Some("plain");
+            if let Some(level) = STATE.with(|s| s.borrow()["props"]["level"].as_u64()) {
+                props.level = u8::try_from(level).unwrap();
+            }
+            props.title = prop("title");
+            props.message = prop("message");
+            if let Some(label) = prop("retryLabel") {
+                props.retry_label = label;
+            }
+            if let Some(href) = prop("retryHref") {
+                props.retry_href = href;
+            }
+            let part = match prop("state").as_deref() {
+                Some("failed") => Err(State::Failed),
+                Some("missing") => Err(State::Missing),
+                None => Ok(Node::element(
+                    "p",
+                    &[("id", "part")],
+                    vec![Node::text("Three events this week")],
+                )),
+                Some(other) => panic!("unknown state `{other}`"),
+            };
+            mzizi_roots::node::render_to_string(&[hold(&props, part, |state| *state)])
+        }
         "site-icon" => site_icon::render(&site_icon::RenderProps {
             name: prop("name").expect("site-icon: name"),
             title: prop("title"),
@@ -202,6 +240,7 @@ fn render_state(registry: &str) -> String {
                 payment::render(other, &s.borrow())
                     .or_else(|| map::render(other, &s.borrow()))
                     .or_else(|| events::render(other, &s.borrow()))
+                    .or_else(|| family::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
@@ -304,26 +343,6 @@ fn run_check(name: &str, contract: &Value, case: &Case, check: &Value) {
     }
 }
 
-/// The Roots builds: the `.rs` files `mzizi-rs/crate-for-file.json` places in `mzizi-roots`.
-fn roots_registry_names() -> Vec<String> {
-    let map: Value = serde_json::from_str(
-        &fs::read_to_string(repo().join("mzizi-rs/crate-for-file.json")).unwrap(),
-    )
-    .unwrap();
-    map.as_object()
-        .unwrap()
-        .iter()
-        .filter(|(_, krate)| krate.as_str() == Some("mzizi-roots"))
-        .map(|(path, _)| {
-            path.rsplit('/')
-                .next()
-                .unwrap()
-                .trim_end_matches(".rs")
-                .to_owned()
-        })
-        .collect()
-}
-
 /// Every contract file (`contracts/<family>/<name>.contract.json`).
 fn contract_files() -> Vec<Value> {
     let mut out = Vec::new();
@@ -343,15 +362,29 @@ fn contract_files() -> Vec<Value> {
     out
 }
 
-/// Every contract that declares a Roots build, with its registry name.
+/// The heights the pattern sheets give, which a Roots build is drawn with.
+fn sheet_heights() -> Vec<(String, u32)> {
+    let mut sheets: Vec<PathBuf> = fs::read_dir(repo().join("styles/pattern"))
+        .unwrap()
+        .filter_map(Result::ok)
+        .map(|f| f.path())
+        .filter(|f| f.extension().is_some_and(|e| e == "css"))
+        .collect();
+    sheets.sort();
+    sheets
+        .iter()
+        .flat_map(|f| sheet_min_heights(&fs::read_to_string(f).unwrap()))
+        .collect()
+}
+
+/// Every contract that declares an unstyled build, with its registry name.
 fn roots_contracts() -> Vec<(String, Value)> {
-    let roots = roots_registry_names();
     contract_files()
         .into_iter()
         .filter_map(|c| {
             let registry = c["implementations"]["rs"]["registry"].as_str()?.to_owned();
-            roots
-                .contains(&registry)
+            UNSTYLED
+                .contains(&registry.as_str())
                 .then(|| (c["name"].as_str().unwrap().to_owned(), c))
         })
         .collect()
@@ -372,7 +405,8 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
             RENDERED.contains(&registry)
                 || payment::RENDERED.contains(&registry)
                 || map::RENDERED.contains(&registry)
-                || events::RENDERED.contains(&registry),
+                || events::RENDERED.contains(&registry)
+                || family::RENDERED.iter().any(|(name, _)| *name == registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(
@@ -382,23 +416,43 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
     }
 }
 
+/// Whether the contract itself says that the component draws nothing of its own in a state: a check
+/// that its own `data-slot` is absent there. Every other state has to carry that slot.
+fn draws_nothing_of_its_own(contract: &Value, state: &str) -> bool {
+    let name = contract["name"].as_str().unwrap();
+    let slot = format!("[data-slot=\"{}\"]", name.rsplit('/').next().unwrap());
+    contract["checks"].as_array().unwrap().iter().any(|check| {
+        check["state"] == state && check["absent"] == true && check["select"] == slot.as_str()
+    })
+}
+
 #[test]
 fn every_roots_build_keeps_its_contract_in_every_state() {
+    let heights = sheet_heights();
     for (name, c) in roots_contracts() {
         let registry = c["implementations"]["rs"]["registry"]
             .as_str()
             .unwrap()
             .to_owned();
-        let states = c["states"]
+        let (bare, states) = c["states"]
             .as_object()
             .unwrap()
             .iter()
             .map(|(state, body)| {
                 STATE.with(|s| *s.borrow_mut() = body.clone());
-                (leak(state), Rendered::from_html(&render_state(&registry)))
+                // A state that draws nothing is an empty root, which a check can find nothing in.
+                let html = render_state(&registry);
+                let html = if html.is_empty() {
+                    "<template></template>"
+                } else {
+                    &html
+                };
+                let mut rendered = Rendered::from_html(html);
+                dress(&mut rendered, &heights);
+                (leak(state), rendered)
             })
-            .collect();
-        let case = Case {
+            .partition::<Vec<_>, _>(|(state, _)| draws_nothing_of_its_own(&c, state));
+        let mut case = Case {
             name: leak(&name),
             contract: leak(&unstyled(c["contract"].as_str().unwrap())),
             states,
@@ -407,6 +461,7 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             allowed_styles: &[],
         };
         case.check();
+        case.states.extend(bare);
         for check in c["checks"].as_array().unwrap() {
             run_check(&name, &c, &case, check);
         }

@@ -135,7 +135,7 @@ function FileUpload({
       </div>
 
       {/* Error */}
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-xs text-destructive-text">{error}</p>}
 
       {/* File list */}
       {files.length > 0 && (

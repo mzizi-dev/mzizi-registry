@@ -33,7 +33,9 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { SafeAreaFrame } from "@/components/ui/safe-area-frame"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Tabs } from "@/components/ui/tabs"
 
 const ROOT = path.resolve(__dirname, "../..")
 const DIR = path.join(ROOT, "contracts")
@@ -76,7 +78,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 59, discover: 16, site: 9, ui: 27 } as const
+const FAMILIES = { app: 65, discover: 16, site: 9, ui: 28 } as const
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -234,7 +236,11 @@ const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
   card: Card as ComponentType<Record<string, unknown>>,
   input: Input as ComponentType<Record<string, unknown>>,
   label: Label as ComponentType<Record<string, unknown>>,
+  // While the part works it draws nothing of its own, so its failed version carries the identity.
+  "section-error-boundary": (props) =>
+    createElement(SectionErrorBoundary, { section: "Search", state: "failed", ...props }),
   skeleton: Skeleton as ComponentType<Record<string, unknown>>,
+  tabs: Tabs as ComponentType<Record<string, unknown>>,
   "safe-area-frame": SafeAreaFrame as unknown as ComponentType<Record<string, unknown>>,
 }
 
@@ -295,9 +301,9 @@ describe("Rust (.rs) siblings carry the contract's identity", () => {
   test.each(withRs.map((c) => [c.name, c] as const))("%s", (_name, c) => {
     const sib = c.implementations.rs as Sibling
     const rs = registryFile(sib.registry, "rs")
-    // A Roots build writes its attributes as `("name", "value")` pairs (mzizi-roots `node`); a Dioxus
-    // build wrote `"name": "value"`. Either form names the attribute.
-    const attr = (name: string, value: string) => new RegExp(`"${name}"(?::| ,|,) ?"${value}"`)
+    // A Roots build writes its attributes as `"name", "value"` pairs (mzizi-roots `node`). An element
+    // with attributes that may be missing writes `"name", Some("value")` (`Node::with`).
+    const attr = (name: string, value: string) => new RegExp(`"${name}", ?(?:Some\\()?"${value}"`)
     expect(rs).toMatch(attr("data-slot", slotOf(c) ?? ""))
     if (sib.identity === "slot+variants") {
       expect(rs).toContain(`"data-variant"`)

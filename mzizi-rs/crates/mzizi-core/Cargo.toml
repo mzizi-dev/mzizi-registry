@@ -17,13 +17,15 @@ workspace = true
 [features]
 # One feature for each family (lib/component-families.json), so an app carries the rules of the
 # families it uses and no others.
-default = ["account", "events", "navigation"]
-# A person's name, who can see it, and the theme.
+default = ["account", "events", "navigation", "resilience"]
+# A person's name, who can see it, how far it is verified, and the theme.
 account = []
 # Calendars, tickets and replies to an invitation: the registration card.
 events = []
 # Which place is the current one, page numbers and tabs: the header, the menus and the tab bars.
 navigation = []
+# What a page says when it cannot be shown, and when the connection drops.
+resilience = []
 
 [dev-dependencies]
 # Holds the JSON here to one everybody uses.

@@ -1,6 +1,9 @@
 import { readComponents } from "./registry"
 import index from "../contracts/index.json"
 import { familyOf } from "./component-families"
+import retired from "./retired-nodes.json"
+
+const retiredNodes: Record<string, string[]> = retired
 
 // A node is a source and distribution boundary. Purposes are many-to-many and
 // can cross those boundaries. Never derive install paths or access from them.
@@ -34,6 +37,16 @@ for (const entry of index.contracts) {
   }
 }
 
+/**
+ * Whether an item answers to a node number.
+ *
+ * Nodes 9, 10, 11 and 13 hold no parts since version 5. Anyone who still asks for one gets the
+ * parts it used to hold, wherever they are now, in place of an empty list.
+ */
+export function onNode(item: { name: string; node?: number | null }, node: number): boolean {
+  return item.node === node || (retiredNodes[node]?.includes(item.name) ?? false)
+}
+
 export interface CatalogQuery {
   node?: number
   family?: string
@@ -58,7 +71,7 @@ export function componentCatalog(query: CatalogQuery = {}) {
       contracts: [...(contracts.get(item.name) ?? [])].sort(),
     }
   }).filter((row) =>
-    (query.node === undefined || row.node === query.node) &&
+    (query.node === undefined || onNode(row, query.node)) &&
     (query.family === undefined || row.family === query.family) &&
     (query.collection === undefined || row.collection === query.collection) &&
     (query.purpose === undefined || row.purposes.includes(query.purpose)) &&

@@ -9,6 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ChevronRight, Lock, X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
@@ -104,7 +105,7 @@ const LOCKED = cn(
   // A press does nothing, but the pointer still shows the collapsed rail's tooltip.
   "aria-disabled:pointer-events-auto aria-disabled:opacity-100",
   "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-  "focus-visible:outline-[var(--color-primary)]",
+  "focus-visible:outline-ring",
   "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
 )
 
@@ -288,7 +289,9 @@ export function MziziSidebar({
 
       {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
       <SidebarHeader onClick={closeOnLink} className="pl-[15px] group-data-[collapsible=icon]:pl-2">
-        {header ?? (
+        {header != null ? (
+          <SectionErrorBoundary section="Sidebar header" size="inline">{header}</SectionErrorBoundary>
+        ) : (
           <AppLink
             href="/"
             className={cn(
@@ -297,14 +300,16 @@ export function MziziSidebar({
               "group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
               /* L3: A11y — Focus ring using design tokens */
               "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-              "focus-visible:outline-[var(--color-primary)]",
+              "focus-visible:outline-ring",
               "focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
-              "rounded-[var(--radius-inner,7px)]"
+              "rounded-sm"
             )}
             aria-label={appName || shortName ? `${appName ?? shortName} home` : "Home"}
           >
             <span data-slot="mzizi-sidebar-logo" className="flex shrink-0 items-center">
-              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              <SectionErrorBoundary section="Mark" fallback={null}>
+                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              </SectionErrorBoundary>
             </span>
             {name && (
               <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">
@@ -367,24 +372,28 @@ export function MziziSidebar({
                           className={cn(
                             /* L1: TOKENS — Active state uses brand accent */
                             active &&
-                              "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                              "bg-primary/10 text-foreground",
                             /* L3: A11y — Focus ring tokens + min touch target */
                             "min-h-[45px] md:pointer-fine:min-h-[33px]",
                             folds && "pr-[45px] group-data-[collapsible=icon]:pr-2",
                             "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                            "focus-visible:outline-[var(--color-primary)]",
+                            "focus-visible:outline-ring",
                             "focus-visible:outline-offset-[var(--focusRing-offset,2px)]"
                           )}
                         >
                           <AppLink href={item.href} aria-current={active ? "page" : undefined}>
-                            {Icon && <Icon className="size-4" />}
+                            {Icon && <Icon className={cn("size-4", active && "text-primary")} />}
                             <span>{item.label}</span>
                           </AppLink>
                         </SidebarMenuButton>
 
                         {/* L1: TOKENS — Badge uses mineral accent */}
                         {item.badge != null && (
-                          <SidebarMenuBadge className={cn(folds && "right-[45px]", "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/15 font-semibold text-[var(--brand-accent,var(--color-primary,#00B0FF))]")}>
+                          <SidebarMenuBadge className={cn(
+                              folds && "right-[45px]",
+                              // In the middle of a row of 45px, and of 36px under a mouse.
+                              "bg-primary/15 font-semibold text-foreground peer-data-[size=default]/menu-button:top-[11px] md:pointer-fine:peer-data-[size=default]/menu-button:top-1.5"
+                            )}>
                             {item.badge}
                           </SidebarMenuBadge>
                         )}
@@ -412,10 +421,10 @@ export function MziziSidebar({
                                       isActive={childActive}
                                       className={cn(
                                         childActive &&
-                                          "text-[var(--brand-accent,var(--color-primary,#00B0FF))]",
+                                          "text-primary",
                                         "min-h-[45px] md:pointer-fine:min-h-[33px]",
                                         "focus-visible:outline-[length:var(--focusRing-width,2px)]",
-                                        "focus-visible:outline-[var(--color-primary)]"
+                                        "focus-visible:outline-ring"
                                       )}
                                     >
                                       <AppLink
@@ -442,7 +451,11 @@ export function MziziSidebar({
       </SidebarContent>
 
       <SidebarFooter>
-        {footer ?? (
+        {footer != null ? (
+          <SectionErrorBoundary section="Sidebar footer" size="inline">
+            {footer}
+          </SectionErrorBoundary>
+        ) : (
           <div className="flex items-center justify-between px-2 py-1">
             <ThemeToggle />
             {version && (

@@ -1,4 +1,4 @@
-//! BUTTON — N2 primitive, Dioxus (pattern: unstyled, #708).
+//! BUTTON — N2 primitive, Mzizi Roots (unstyled, #708).
 //!
 //! The Rust sibling of `button.tsx`. They share a CONTRACT and the same attributes, not a
 //! source file: `data-slot`, `data-portal`, `data-variant`, `data-size` and `data-state`,
@@ -10,8 +10,11 @@
 //!
 //! No harness. Primitives are too low-level for observability wiring; brand components
 //! that USE a button wire in at their own level (CLAUDE.md §6.2).
+//!
+//! What a press means is the host's to name: pass `data-on-click` in `attributes` (see
+//! [`crate::event`]), or `type="submit"` in a form.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// Visual treatment. The set matches `button.tsx` exactly; a variant that exists on one
 /// target and not the other is a broken contract, not a feature.
@@ -75,59 +78,66 @@ impl ButtonSize {
     }
 }
 
-/// Props for [`Button`].
-#[derive(Props, Clone, PartialEq)]
-pub struct ButtonProps {
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RenderProps {
     /// Visual treatment.
-    #[props(default)]
     pub variant: ButtonVariant,
     /// Control size.
-    #[props(default)]
     pub size: ButtonSize,
     /// The native `disabled` attribute, mirrored to `data-state`.
-    #[props(default)]
     pub disabled: bool,
     /// The adopter's own classes, passed through untouched. The component adds none.
-    #[props(default)]
     pub class: String,
-    /// Any other HTML attribute — `onclick`, `aria-*`, `type`, and the rest.
-    #[props(extends = GlobalAttributes, extends = button)]
-    pub attributes: Vec<Attribute>,
-    /// Button label or icon.
-    pub children: Element,
+    /// Any other HTML attribute: `type`, `aria-*`, `data-on-click` and the rest.
+    pub attributes: Vec<(String, String)>,
+    /// The button's words, and an icon if it has one.
+    pub children: Vec<Node>,
 }
 
 /// A button with structure, state and ARIA only.
 ///
-/// ```ignore
-/// rsx! { Button { variant: ButtonVariant::Outline, "Cancel" } }
 /// ```
-#[component]
-pub fn Button(props: ButtonProps) -> Element {
+/// use mzizi_roots::components::button::{ButtonVariant, RenderProps, render};
+/// use mzizi_roots::node::Node;
+///
+/// let html = render(&RenderProps {
+///     variant: ButtonVariant::Outline,
+///     children: vec![Node::text("Cancel")],
+///     ..RenderProps::default()
+/// });
+/// assert!(html.contains(r#"data-variant="outline""#) && html.ends_with(">Cancel</button>"));
+/// ```
+#[must_use]
+pub fn node(props: &RenderProps) -> Node {
     let state = if props.disabled {
         "disabled"
     } else {
         "enabled"
     };
-    let class = (!props.class.is_empty()).then(|| props.class.clone());
-    rsx! {
-        button {
-            "data-slot": "button",
-            "data-portal": "https://mzizi.dev/components/button",
-            "data-variant": props.variant.slug(),
-            "data-size": props.size.slug(),
-            "data-state": state,
-            disabled: props.disabled,
-            class: class,
-            ..props.attributes,
-            {props.children}
-        }
-    }
+    Node::from(
+        el("button")
+            .attr("data-slot", "button")
+            .attr("data-portal", "https://mzizi.dev/components/button")
+            .attr("data-variant", props.variant.slug())
+            .attr("data-size", props.size.slug())
+            .attr("data-state", state)
+            .flag("disabled", props.disabled)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &RenderProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 /// The contract this build implements, copied by `pnpm contracts:sync` from
 /// `contracts/ui/button.contract.json`, the one contract the Astro, React and Rust builds
-/// share: edit the contract file, never this copy. `tests/contracts_json.rs` renders every
+/// share: edit the contract file, never this copy. `tests/contracts_styled.rs` renders every
 /// state the contract declares and evaluates every clause and check against the markup.
 pub const CONTRACT: &str = r#"contract
   slot is "button"

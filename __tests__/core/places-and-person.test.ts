@@ -29,7 +29,7 @@ import {
   type ProfileVisibility,
   profileVisibility,
   withChoice,
-} from "@/components/registry/n13-identity/mzizi-identity";
+} from "@/components/registry/n3-brand/mzizi-identity";
 import { cases as people } from "../fixtures/core/person.cases.json";
 import { cases as places } from "../fixtures/core/places.cases.json";
 

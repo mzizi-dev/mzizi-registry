@@ -80,9 +80,9 @@ export function MziziProviderCard({
   const tierMineral = [
     "muted-foreground",
     "var(--color-terracotta)",
-    "var(--color-cobalt,#00B0FF)",
-    "var(--color-gold,#FFD740)",
-    "var(--color-tanzanite,#B388FF)",
+    "var(--color-cobalt)",
+    "var(--color-gold)",
+    "var(--color-tanzanite)",
   ]
   return (
     <div
@@ -91,7 +91,7 @@ export function MziziProviderCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
@@ -115,7 +115,7 @@ export function MziziProviderCard({
             {rating && (
               <span
                 className="inline-flex items-center gap-2 font-medium"
-                style={{ color: "var(--color-gold,#FFD740)" }}
+                style={{ color: "var(--color-gold)" }}
               >
                 <Star className="size-4 fill-current" aria-hidden="true" />
                 <span className="sr-only">Rating</span>
@@ -124,7 +124,7 @@ export function MziziProviderCard({
               </span>
             )}
             {telemedicine && (
-              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-status-info-container px-1.5 py-0.5 text-status-info-on-container">
                 <Video className="size-4" aria-hidden="true" />
                 Tele
               </span>
@@ -149,7 +149,7 @@ export function MziziProviderCard({
               className={cn(
                 "h-control-lg pointer-coarse:h-touch-min rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80",
                 available
-                  ? "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] text-[var(--brand-accent-foreground,#0A0A0A)]"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-muted-foreground"
               )}
             >

@@ -25,6 +25,7 @@ import {
   DENSITY_TABLET_QUERY,
   ROLES,
 } from "../lib/tokens/roles.source";
+import { registryFile } from "./helpers/registry-file";
 
 const ROOT = join(__dirname, "..");
 const CSS = readFileSync(
@@ -279,7 +280,7 @@ describe("the contract runner holds the spacing floor", () => {
     expect(spaceOf("[var(--x)]")).toBeNull();
     expect(spaceOf("floor")).toBeNull();
   });
-  it("answers every shared case as mzizi-rs/contract-eval does", () => {
+  it("answers every shared case as mzizi-roots' contract module does", () => {
     const table = JSON.parse(
       readFileSync(join(ROOT, "contracts/spacing-cases.json"), "utf8"),
     ) as {
@@ -305,8 +306,6 @@ describe("the contract runner holds the spacing floor", () => {
     // Source-level and precise: a bare `px-<n>` (no variant) under INSET_FLOOR_PX on the line that carries the control's
     // classes. The rendered contracts cannot see these (the label sits in a child span), so the source is pinned.
     // Block-axis padding and the fixed heights (45px touch hit regions) are exempt, as the rule says.
-    const N6 = "components/registry/n6-pages";
-    const N7 = "components/registry/n7-shell";
     const controls: [string, string][] = [
       ["app-toolbar-menu", "<summary"],
       ["app-data-table", "<summary"],
@@ -318,10 +317,8 @@ describe("the contract runner holds the spacing floor", () => {
     ];
     for (const [name, anchor] of controls) {
       for (const ext of ["astro", "tsx"]) {
-        const dir =
-          name.startsWith("app-toolbar") || name === "app-data-table" ? N6 : N7;
-        const file = `${dir}/${name}.${ext}`;
-        const lines = readFileSync(join(ROOT, file), "utf8")
+        const file = `${name}.${ext}`;
+        const lines = readFileSync(registryFile(file), "utf8")
           .split("\n")
           .filter((l) => l.includes(anchor));
         expect(lines.length, `${file}: ${anchor}`).toBeGreaterThan(0);
@@ -375,7 +372,7 @@ describe("the contract runner holds the spacing floor", () => {
   });
   it("pins the exceptions equal to the Rust copy, each with a reason", () => {
     const rs = readFileSync(
-      join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"),
+      join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"),
       "utf8",
     );
     const block = /pub const SPACING_GAPS: &\[&str\] = &\[([\s\S]*?)\];/.exec(
@@ -403,7 +400,7 @@ describe("the contract runner holds the spacing floor", () => {
     // which reads .tsx, .astro and .rs), which its .tsx and .astro import: a class there is its class.
     all.set("markdown-renderer", [
       ...(all.get("markdown-renderer") ?? []),
-      readFileSync(join(ROOT, "components/registry/n2-primitives/markdown-parse.ts"), "utf8"),
+      readFileSync(join(ROOT, "components/registry/n3-brand/markdown-parse.ts"), "utf8"),
     ]);
     for (const key of Object.keys(SPACING_GAPS)) {
       const [name, ...rest] = key.split(":");
@@ -458,7 +455,7 @@ function rustComponentLayers(fn: string): Record<string, string> {
 }
 
 describe("the layer-aware checker holds the same table in the runner and the Rust evaluator", () => {
-  const rs = readFileSync(join(ROOT, "mzizi-rs/contract-eval/contract_eval.rs"), "utf8");
+  const rs = readFileSync(join(ROOT, "mzizi-rs/crates/mzizi-roots/src/contract.rs"), "utf8");
   it("every COMPONENT_LAYERS entry is in component_layer(), with the same layer", () => {
     const from = rs.indexOf("pub fn component_layer");
     const fn = rs.slice(from, rs.indexOf("\n}\n", from));

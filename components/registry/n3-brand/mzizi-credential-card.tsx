@@ -15,11 +15,11 @@ const statusConfig: Record<
   CredentialStatus,
   { label: string; color: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
 > = {
-  active: { label: "Active", color: "var(--status-success, #64FFDA)", icon: Check },
-  expired: { label: "Expired", color: "var(--status-warning, #FFD740)", icon: Clock },
-  revoked: { label: "Revoked", color: "var(--status-error, #FF5252)", icon: X },
-  suspended: { label: "Suspended", color: "var(--status-error, #FF5252)", icon: AlertTriangle },
-  pending: { label: "Pending", color: "var(--color-cobalt,#00B0FF)", icon: Clock },
+  active: { label: "Active", color: "var(--status-success)", icon: Check },
+  expired: { label: "Expired", color: "var(--status-warning)", icon: Clock },
+  revoked: { label: "Revoked", color: "var(--destructive)", icon: X },
+  suspended: { label: "Suspended", color: "var(--destructive)", icon: AlertTriangle },
+  pending: { label: "Pending", color: "var(--status-info)", icon: Clock },
 }
 
 interface MziziCredentialCardProps {
@@ -91,15 +91,15 @@ function MziziCredentialCard({
       data-status={status}
       onClick={onClick}
       className={cn(
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft transition-shadow",
         onClick && "cursor-pointer hover:ring-1 hover:ring-border",
         className
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="flex size-control-sm shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)] bg-[var(--color-tanzanite)]/10">
-          <Award className="size-6 text-tanzanite-text" />
+        <div className="flex size-control-sm shrink-0 items-center justify-center rounded-sm bg-status-premium/10">
+          <Award className="size-6 text-status-premium-text" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
@@ -141,7 +141,7 @@ function MziziCredentialCard({
             </div>
           </div>
           {verifiedByPlatform && (
-            <div className="mt-2 flex items-center gap-2 text-sm font-medium text-tanzanite-text">
+            <div className="mt-2 flex items-center gap-2 text-sm font-medium text-status-premium-text">
               <Shield className="size-3" />
               Platform Verified
             </div>

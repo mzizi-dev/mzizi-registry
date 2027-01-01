@@ -1,0 +1,65 @@
+---
+/**
+ * SearchView — a search page: the box, the kinds to choose from, and what was found. It is a
+ * form and links, so it needs no script. A search that failed says so, and never "nothing found".
+ *
+ * The markup is the Rust build's own (`mzizi-search-view.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-navigation.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface SearchItem {
+  title: string;
+  href: string;
+  subtitle?: string;
+  image?: string;
+  /** The icon drawn where there is no picture. */
+  icon?: string;
+  /** What kind it is, in words: "Event". */
+  kind?: string;
+  /** The palette tone of the kind. */
+  tone?: string;
+  /** What is known of it: the props of `mzizi-verified-badge`, drawn beside the title. */
+  trust?: object;
+}
+
+interface Props {
+  /** The address of the search page. "/search" unless given. */
+  action?: string;
+  /** What was asked. */
+  query?: string;
+  /** The kinds to choose from. One with an empty `id` is every kind. */
+  kinds?: { id: string; label: string; count?: number }[];
+  /** The id of the kind chosen. */
+  kind?: string;
+  /** Before the first search: what this person looked for lately. */
+  recent?: string[];
+  /** Before the first search: what many people look for. */
+  popular?: string[];
+  /** What was found. An empty list is an answer too. */
+  items?: SearchItem[];
+  /** The answer is not here yet. */
+  loading?: boolean;
+  /** It could not be looked for. */
+  failed?: boolean;
+  /** Where "Try again" goes. */
+  retryHref?: string;
+  /** What the words are called in the address. "q" unless given. */
+  queryParam?: string;
+  /** What the kind is called in the address. "type" unless given. */
+  kindParam?: string;
+  /** The view's own words, for another language. `{n}` and `{query}` are filled in. */
+  words?: Partial<
+    Record<
+      | "search" | "placeholder" | "kinds" | "found" | "foundOne" | "none"
+      | "noneHint" | "loading" | "failed" | "retry" | "recent" | "popular",
+      string
+    >
+  >;
+  /** What the ids start with, one of its own on the page. */
+  id?: string;
+}
+const html = draw("mzizi-search-view", Astro.props);
+---
+
+<Fragment set:html={html} />

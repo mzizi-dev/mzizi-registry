@@ -1,0 +1,220 @@
+---
+/**
+ * FormField — label, control, hint and error wired together: the hint and
+ * the error are announced with the field (aria-describedby), an error sets
+ * aria-invalid, and the label is always visible (never placeholder-only).
+ *
+ * The control is an input (text, email, tel, url, search, number, date,
+ * file), a textarea (`as="textarea"`) or a native select (`as="select"`
+ * with `options`), all at app density with the same wiring. `wide` spans
+ * both of FormLayout's columns.
+ *
+ * From 1.2 it can also be a choice: a checkbox (`as="checkbox"`), a switch
+ * (`as="switch"`, a native checkbox with role="switch" drawn as a pill) or a
+ * radio group (`as="radio-group"` with `options`, a fieldset whose legend is
+ * the label). Each is a native input inside its own label, so the whole row is
+ * the hit area (36px, 48px on touch), and each posts with its form, no script.
+ *
+ * From 1.3 a set of checkboxes too (`as="checkbox-group"` with `options` and
+ * `values`): every ticked choice posts under the one `name`. No browser can
+ * insist on one of a set, so with `required` the server checks it. A choice in
+ * either group can carry a `hint`, and `columns` sets them side by side.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+import Input from "./app-input.astro";
+import Label from "./app-label.astro";
+import { cn } from "./ui-utils";
+import {
+  appCheckClasses,
+  appChoiceRowClasses,
+  appFileInputClasses,
+  appInputClasses,
+  appSwitchClasses,
+  appTextareaClasses,
+  labelClasses,
+} from "./ui-variants";
+
+export interface FieldOption {
+  value: string;
+  label: string;
+  /** A line under the choice, in a radio or checkbox group. */
+  hint?: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  value?: string | null;
+  type?: "text" | "email" | "tel" | "url" | "search" | "number" | "date" | "file";
+  as?: "input" | "textarea" | "select" | "checkbox" | "switch" | "radio-group" | "checkbox-group";
+  options?: FieldOption[];
+  /** The choices ticked, in a checkbox group. */
+  values?: readonly string[];
+  /** How many columns a group's choices take where there is room. */
+  columns?: 1 | 2 | 3;
+  checked?: boolean;
+  emptyOption?: string;
+  rows?: number;
+  accept?: string;
+  multiple?: boolean;
+  min?: string | number;
+  max?: string | number;
+  step?: string | number;
+  wide?: boolean;
+  hint?: string;
+  error?: string | null;
+  required?: boolean;
+  readonly?: boolean;
+  autocomplete?: string;
+  maxlength?: number;
+  inputmode?: "text" | "tel" | "email" | "url" | "numeric" | "decimal";
+}
+const {
+  name,
+  label,
+  value,
+  type = "text",
+  as = "input",
+  options = [],
+  values = [],
+  columns = 1,
+  checked = false,
+  emptyOption,
+  rows = 5,
+  accept,
+  multiple = false,
+  min,
+  max,
+  step,
+  wide = false,
+  hint,
+  error,
+  required = false,
+  readonly = false,
+  autocomplete,
+  maxlength,
+  inputmode,
+} = Astro.props;
+const id = `field-${name}`;
+const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
+const invalid = error ? "true" : undefined;
+const file = type === "file";
+const toggle = as === "checkbox" || as === "switch";
+const group = as === "radio-group" || as === "checkbox-group";
+const many = as === "checkbox-group";
+---
+
+<div class={cn("grid content-start gap-2", wide && "@xl:col-span-2")} data-slot="form-field">
+  {
+    toggle ? (
+      <label data-slot="label" for={id} class={appChoiceRowClasses}>
+        <input
+          data-slot={as}
+          class={as === "switch" ? appSwitchClasses : appCheckClasses}
+          type="checkbox"
+          role={as === "switch" ? "switch" : undefined}
+          id={id}
+          name={name}
+          value={value ?? "on"}
+          checked={checked}
+          required={required}
+          disabled={readonly}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+        />
+        <span>
+          {label}
+          {required && <span class="text-muted-foreground"> (required)</span>}
+        </span>
+      </label>
+    ) : group ? (
+      <fieldset data-slot={as} id={id} class="grid content-start" aria-describedby={describedBy}>
+        <legend data-slot="label" class={cn(labelClasses, "mb-1")}>
+          {label}
+          {required && <span class="text-muted-foreground"> (required)</span>}
+        </legend>
+        <div class={cn("grid content-start", columns > 1 && "gap-x-6 @lg:grid-cols-2", columns === 3 && "@3xl:grid-cols-3")} data-slot="choices">
+          {
+            options.map((o) => (
+              <label class={cn(appChoiceRowClasses, o.hint && "items-start py-2")}>
+                <input
+                  data-slot={many ? "checkbox" : "radio"}
+                  class={cn(appCheckClasses, o.hint && "mt-0.5")}
+                  type={many ? "checkbox" : "radio"}
+                  id={`${id}-${o.value}`}
+                  name={name}
+                  value={o.value}
+                  checked={many ? values.includes(o.value) : o.value === value}
+                  required={required && !many}
+                  disabled={readonly}
+                  aria-invalid={invalid}
+                />
+                <span>
+                  {o.label}
+                  {o.hint && <span class="block text-body-sm text-muted-foreground">{o.hint}</span>}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    ) : (
+      <Label for={id}>
+        {label}
+        {required && <span class="text-muted-foreground"> (required)</span>}
+      </Label>
+    )
+  }
+  {
+    toggle || group ? null : as === "textarea" ? (
+      <textarea
+        data-slot="textarea"
+        class={cn(appTextareaClasses, readonly && "bg-muted")}
+        id={id}
+        name={name}
+        rows={rows}
+        required={required}
+        readonly={readonly}
+        maxlength={maxlength}
+        aria-describedby={describedBy}
+        aria-invalid={invalid}
+      >{value ?? ""}</textarea>
+    ) : as === "select" ? (
+      <select
+        data-slot="select"
+        class={cn(appInputClasses, readonly && "bg-muted")}
+        id={id}
+        name={name}
+        required={required}
+        disabled={readonly}
+        aria-describedby={describedBy}
+        aria-invalid={invalid}
+      >
+        {emptyOption !== undefined && <option value="" selected={!value}>{emptyOption}</option>}
+        {options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
+      </select>
+    ) : (
+      <Input
+        id={id}
+        name={name}
+        type={type}
+        value={file ? undefined : (value ?? "")}
+        required={required}
+        readonly={readonly}
+        autocomplete={autocomplete as HTMLAttributes<"input">["autocomplete"]}
+        maxlength={maxlength}
+        inputmode={inputmode}
+        accept={accept}
+        multiple={file && multiple ? true : undefined}
+        min={min}
+        max={max}
+        step={step}
+        aria-describedby={describedBy}
+        aria-invalid={invalid}
+        class={cn(readonly && "bg-muted", file && appFileInputClasses) || undefined}
+      />
+    )
+  }
+  {hint && <p id={`${id}-hint`} class="text-body-sm text-muted-foreground">{hint}</p>}
+  {error && <p id={`${id}-error`} class="text-body-sm font-medium text-destructive-text">{error}</p>}
+</div>
