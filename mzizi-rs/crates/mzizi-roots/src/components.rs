@@ -1,9 +1,13 @@
-//! The components that render through the Mzizi Roots core, with no Dioxus.
+//! The N2 primitives.
 //!
 //! Each module is the component's registry source, copied by `pnpm rust:generate` from
 //! `components/registry/n<N>-*/<name>.rs`. Edit the registry file; the copy is overwritten.
-//! Every component here is unstyled: it renders `data-slot`, `data-variant`, `data-size`,
-//! `data-state` and ARIA, and no `class` attribute unless the caller passes one.
+//!
+//! A module has the props its render takes, `node` for the element tree and `render` for the HTML.
+//! Most are unstyled: they carry `data-slot`, `data-variant`, `data-size`, `data-state` and ARIA, and
+//! no `class` attribute unless the caller passes one. `avatar`, `device_code`, `input`, `label`,
+//! `skeleton` and `status_badge` write their own Tailwind classes with the `tailwind` feature, which is
+//! on by default; without it they are unstyled too.
 
 #[path = "generated/alert.rs"]
 pub mod alert;
@@ -11,8 +15,14 @@ pub mod alert;
 #[path = "generated/app-money.rs"]
 pub mod app_money;
 
+#[path = "generated/avatar.rs"]
+pub mod avatar;
+
 #[path = "generated/badge.rs"]
 pub mod badge;
+
+#[path = "generated/button.rs"]
+pub mod button;
 
 #[path = "generated/card.rs"]
 pub mod card;
@@ -23,8 +33,18 @@ pub mod chart;
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
 
+#[cfg(feature = "ui")]
+#[path = "generated/device-code.rs"]
+pub mod device_code;
+
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
+
+#[path = "generated/input.rs"]
+pub mod input;
+
+#[path = "generated/label.rs"]
+pub mod label;
 
 #[path = "generated/mzizi-map-sheet.rs"]
 pub mod map_sheet;
@@ -71,6 +91,12 @@ pub mod site_icon;
 #[path = "generated/site-icons.rs"]
 pub mod site_icons;
 
+#[path = "generated/skeleton.rs"]
+pub mod skeleton;
+
+#[path = "generated/status-badge.rs"]
+pub mod status_badge;
+
 #[path = "generated/mzizi-timeline-scrubber.rs"]
 pub mod timeline_scrubber;
 
@@ -78,7 +104,12 @@ pub mod timeline_scrubber;
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-money", app_money::CONTRACT),
+    ("button", button::CONTRACT),
     ("card", card::CONTRACT),
+    #[cfg(feature = "ui")]
+    ("device-code", device_code::CONTRACT),
+    ("input", input::CONTRACT),
+    ("label", label::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
@@ -89,5 +120,8 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("section-error-boundary", section_error_boundary::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("skeleton", skeleton::CONTRACT),
+    ("status-badge", status_badge::CONTRACT),
 ];

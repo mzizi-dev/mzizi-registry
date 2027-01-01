@@ -1,8 +1,8 @@
-//! AVATAR — N2 primitive, Dioxus.
+//! AVATAR — N2 primitive, Mzizi Roots.
 //!
 //! The Rust sibling of `avatar.tsx`, which wraps Radix's `Avatar.Root`/`Image`/`Fallback`.
-//! Six pieces: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`,
-//! `AvatarGroupCount`.
+//! Six pieces: the avatar itself ([`node`]), and [`image`], [`fallback`], [`badge`], [`group`] and
+//! [`group_count`].
 //!
 //! **`size` is a three-way enum — `"default" | "sm" | "lg"` — not a pixel count.**
 //! Registry issue #223 calls this out directly: a `size` of `12` handed to a component
@@ -15,7 +15,7 @@
 //!
 //! `registry #223`: 30 dependents.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// Avatar size. See the module doc — this is closed on purpose.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -81,206 +81,170 @@ pub fn avatar_variants(size: AvatarSize, extra: &str) -> String {
     out
 }
 
-/// Props for [`Avatar`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarProps {
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RenderProps {
     /// See [`AvatarSize`].
-    #[props(default)]
     pub size: AvatarSize,
     /// A skeleton placeholder instead of the real avatar — used while the identity
     /// behind it is still loading.
-    #[props(default)]
     pub loading: bool,
     /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
     pub class: String,
     /// Any other HTML attribute.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
-    /// `AvatarImage` / `AvatarFallback` / `AvatarBadge`, when not loading.
-    pub children: Element,
+    pub attributes: Vec<(String, String)>,
+    /// The avatar's parts: the [`image`], the [`fallback`], an optional [`badge`].
+    pub children: Vec<Node>,
+}
+
+/// The props for the avatar's image.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct ImageProps {
+    /// Where the photo is.
+    pub src: String,
+    /// Who it shows; empty when the name stands beside it.
+    pub alt: String,
+    /// Extra classes, appended last so a consumer can override.
+    pub class: String,
+    /// Any other HTML attribute.
+    pub attributes: Vec<(String, String)>,
+}
+
+/// The props for every other avatar part.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct PartProps {
+    /// Extra classes, appended last so a consumer can override.
+    pub class: String,
+    /// Any other HTML attribute.
+    pub attributes: Vec<(String, String)>,
+    /// The part's content.
+    pub children: Vec<Node>,
 }
 
 /// A circular identity marker: an image, a text/icon fallback, and an optional badge.
 ///
-/// ```ignore
-/// rsx! {
-///     Avatar {
-///         AvatarImage { src: "/me.png", alt: "Bryan" }
-///         AvatarFallback { "BF" }
-///     }
-/// }
 /// ```
-#[component]
-pub fn Avatar(props: AvatarProps) -> Element {
+/// use mzizi_roots::components::avatar::{ImageProps, RenderProps, image, render};
+///
+/// let photo = image(&ImageProps {
+///     src: "/me.png".into(),
+///     alt: "Tendai".into(),
+///     ..ImageProps::default()
+/// });
+/// let html = render(&RenderProps {
+///     children: vec![photo],
+///     ..RenderProps::default()
+/// });
+/// assert!(html.contains(r#"src="/me.png" alt="Tendai""#));
+/// ```
+#[must_use]
+pub fn node(props: &RenderProps) -> Node {
     if props.loading {
-        let class = format!(
-            "animate-pulse rounded-full bg-muted {}{}",
-            props.size.loading_class(),
-            if props.class.is_empty() {
-                String::new()
-            } else {
-                format!(" {}", props.class)
-            }
+        return Node::from(
+            el("div")
+                .attr("data-slot", "avatar")
+                .attr("data-portal", "https://mzizi.dev/components/avatar")
+                .attr("data-loading", true)
+                .class(format_args!(
+                    "animate-pulse rounded-full bg-muted {}",
+                    props.size.loading_class()
+                ))
+                .extra_class(&props.class)
+                .attrs(&props.attributes),
         );
-        return rsx! {
-            div {
-                "data-slot": "avatar",
-                "data-portal": "https://mzizi.dev/components/avatar",
-                "data-loading": true,
-                class,
-                ..props.attributes,
-            }
-        };
     }
 
-    rsx! {
-        div {
-            "data-slot": "avatar",
-            "data-portal": "https://mzizi.dev/components/avatar",
-            "data-size": props.size.slug(),
-            class: avatar_variants(props.size, &props.class),
-            ..props.attributes,
-            {props.children}
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "avatar")
+            .attr("data-portal", "https://mzizi.dev/components/avatar")
+            .attr("data-size", props.size.slug())
+            .class(avatar_variants(props.size, ""))
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
 }
 
-/// Props for [`AvatarImage`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarImageProps {
-    /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
-    pub class: String,
-    /// Any other HTML attribute — `src`, `alt`, `onerror`, and the rest.
-    #[props(extends = GlobalAttributes, extends = img)]
-    pub attributes: Vec<Attribute>,
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &RenderProps) -> String {
+    render_to_string(&[node(props)])
 }
 
-/// The photo. Renders nothing (falls through to [`AvatarFallback`]) if `src` 404s —
-/// that behaviour is Radix's `Image` load-state machine in the TypeScript; this port
-/// relies on the plain `<img>` `onerror` a consumer wires up, since there is no Radix
-/// underneath here to do it implicitly.
-#[component]
-pub fn AvatarImage(props: AvatarImageProps) -> Element {
+/// The photo. In the TypeScript, Radix's `Image` load-state machine swaps in the fallback when
+/// `src` does not load. A tree has no load state, so here the host chooses the part to render:
+/// this one, or [`fallback`] when it knows there is no photo.
+#[must_use]
+pub fn image(props: &ImageProps) -> Node {
     const BASE: &str = "aspect-square size-full rounded-full object-cover";
-    rsx! {
-        img {
-            "data-slot": "avatar-image",
-            class: if props.class.is_empty() { BASE.to_string() } else { format!("{BASE} {}", props.class) },
-            ..props.attributes,
-        }
-    }
-}
-
-/// Props for [`AvatarFallback`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarFallbackProps {
-    /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
-    pub class: String,
-    /// Any other HTML attribute.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
-    /// Initials or an icon.
-    pub children: Element,
+    Node::from(
+        el("img")
+            .attr("data-slot", "avatar-image")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attr("src", &props.src)
+            .attr("alt", &props.alt)
+            .attrs(&props.attributes),
+    )
 }
 
 /// Initials or an icon, shown while the image is missing or still loading.
-#[component]
-pub fn AvatarFallback(props: AvatarFallbackProps) -> Element {
+#[must_use]
+pub fn fallback(props: &PartProps) -> Node {
     const BASE: &str = "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs";
-    rsx! {
-        div {
-            "data-slot": "avatar-fallback",
-            class: if props.class.is_empty() { BASE.to_string() } else { format!("{BASE} {}", props.class) },
-            ..props.attributes,
-            {props.children}
-        }
-    }
-}
-
-/// Props for [`AvatarBadge`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarBadgeProps {
-    /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
-    pub class: String,
-    /// Any other HTML attribute.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
-    /// The badge's icon or dot.
-    pub children: Element,
+    Node::from(
+        el("div")
+            .attr("data-slot", "avatar-fallback")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
 }
 
 /// A small status marker pinned to the avatar's bottom-right corner (e.g. an
 /// online/offline dot or a platform icon). Sized off the ANCESTOR avatar's `size` via
 /// the `group-data-[size=…]/avatar` selectors — it has no size prop of its own.
-#[component]
-pub fn AvatarBadge(props: AvatarBadgeProps) -> Element {
+#[must_use]
+pub fn badge(props: &PartProps) -> Node {
     const BASE: &str = "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2";
-    rsx! {
-        span {
-            "data-slot": "avatar-badge",
-            class: if props.class.is_empty() { BASE.to_string() } else { format!("{BASE} {}", props.class) },
-            ..props.attributes,
-            {props.children}
-        }
-    }
-}
-
-/// Props for [`AvatarGroup`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarGroupProps {
-    /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
-    pub class: String,
-    /// Any other HTML attribute.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
-    /// The member [`Avatar`]s, and optionally a trailing [`AvatarGroupCount`].
-    pub children: Element,
+    Node::from(
+        el("span")
+            .attr("data-slot", "avatar-badge")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
 }
 
 /// Overlapping stack of avatars, each ringed to separate it from its neighbours.
-#[component]
-pub fn AvatarGroup(props: AvatarGroupProps) -> Element {
+#[must_use]
+pub fn group(props: &PartProps) -> Node {
     const BASE: &str = "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background";
-    rsx! {
-        div {
-            "data-slot": "avatar-group",
-            class: if props.class.is_empty() { BASE.to_string() } else { format!("{BASE} {}", props.class) },
-            ..props.attributes,
-            {props.children}
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "avatar-group")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
 }
 
-/// Props for [`AvatarGroupCount`].
-#[derive(Props, Clone, PartialEq)]
-pub struct AvatarGroupCountProps {
-    /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
-    pub class: String,
-    /// Any other HTML attribute.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
-    /// The overflow count, e.g. `"+3"`.
-    pub children: Element,
-}
-
-/// The trailing "+N" tile at the end of an [`AvatarGroup`], sized off the GROUP's own
+/// The trailing "+N" tile at the end of an [`group`], sized off the GROUP's own
 /// size via `group-has-data-[size=…]/avatar-group` — the group, not an individual
 /// avatar, since this element has no avatar of its own to key off.
-#[component]
-pub fn AvatarGroupCount(props: AvatarGroupCountProps) -> Element {
+#[must_use]
+pub fn group_count(props: &PartProps) -> Node {
     const BASE: &str = "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3";
-    rsx! {
-        div {
-            "data-slot": "avatar-group-count",
-            class: if props.class.is_empty() { BASE.to_string() } else { format!("{BASE} {}", props.class) },
-            ..props.attributes,
-            {props.children}
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "avatar-group-count")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
 }

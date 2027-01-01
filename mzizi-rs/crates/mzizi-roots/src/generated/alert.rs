@@ -86,7 +86,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, props.children.clone())
 }
 
-/// Render an alert to an HTML string, with no Dioxus and no WASM.
+/// Render an alert to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
@@ -112,7 +112,7 @@ pub fn render_action(props: &PartProps) -> Node {
 
 /// The contract this build implements, copied by `pnpm contracts:sync` from
 /// `contracts/ui/alert.contract.json`, the one contract the Astro, React and Rust builds
-/// share: edit the contract file, never this copy. `tests/contracts_json.rs` renders every
+/// share: edit the contract file, never this copy. `tests/contracts.rs` renders every
 /// state the contract declares and evaluates every clause and check against the markup.
 pub const CONTRACT: &str = r#"contract
   slot is "alert"

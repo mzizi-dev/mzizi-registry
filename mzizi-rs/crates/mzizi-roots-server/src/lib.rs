@@ -17,8 +17,8 @@
 //! | `discovery` | `mzizi-discovery` | N11 discovery      | `discovery` (default)   |
 //! | `activitypub` | `mzizi-activitypub` | N11 discovery (fediverse) | `activitypub`  |
 //!
-//! `assurance`, `fundi` and `discovery` have no dependencies. `docs` brings in `dioxus`,
-//! because `mzizi-docs` also carries the two documentation renderers. Leave it out with
+//! `assurance`, `fundi` and `discovery` have no dependencies. `docs` brings in `mzizi-roots`
+//! with none of its component features, for the two documentation renderers. Leave it out with
 //! `default-features = false` if you only need the other three.
 //!
 //! The UI-side components are in `mzizi-roots`.

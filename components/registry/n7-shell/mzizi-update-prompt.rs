@@ -1,4 +1,4 @@
-//! MZIZI UPDATE PROMPT — N7 shell, Dioxus.
+//! MZIZI UPDATE PROMPT — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-update-prompt.tsx`: tells people a new version is ready and
 //! lets them choose when to take it, sharing its contract: same `data-slot`, same
@@ -19,7 +19,8 @@
 //! branches on directly; a host with the full harness passes its `motion.prefersReduced`
 //! through, and a host without one can pass `false` and get the entrance animation.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 const POSITION: &str = "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-popover shadow-2xl";
 const CARD: &str = "max-w-sm rounded-[var(--radius-xl,17px)] p-4";
@@ -47,15 +48,6 @@ pub enum UpdatePromptSize {
 #[must_use]
 pub fn is_compact(size: UpdatePromptSize, is_critical: bool) -> bool {
     size == UpdatePromptSize::Compact && !is_critical
-}
-
-/// Join a base class string with a consumer's extra classes.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
 }
 
 /// The body copy, matching the `.tsx` exactly including its conditional phrasing.
@@ -108,51 +100,75 @@ pub fn entrance_style(prefers_reduced_motion: bool, duration_ms: u32, easing: &s
     }
 }
 
-/// Props for [`UpdatePrompt`].
-#[derive(Props, Clone, PartialEq)]
+/// What a person can do on the prompt. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// "Update" was pressed.
+    Update,
+    /// "Later" was pressed.
+    Dismiss,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "update" => Self::Update,
+            "dismiss" => Self::Dismiss,
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct UpdatePromptProps {
     /// Whether the prompt is shown.
-    #[props(default = false)]
     pub visible: bool,
     /// Version being offered.
-    #[props(default)]
     pub version: Option<String>,
     /// The running release, shown only alongside a known offer.
-    #[props(default)]
     pub current_version: Option<String>,
     /// Whether declining is not an option — hides the dismiss button.
-    #[props(default = false)]
     pub is_critical: bool,
     /// The full card or the one-row badge.
-    #[props(default)]
     pub size: UpdatePromptSize,
-    /// Called when the user chooses to update.
-    #[props(default)]
-    pub on_update: Option<EventHandler<()>>,
-    /// Called when the user dismisses. Ignored when `is_critical` is true, matching the
-    /// `.tsx`'s `{!isCritical && onDismiss && ...}`.
-    #[props(default)]
-    pub on_dismiss: Option<EventHandler<()>>,
+    /// Shows the dismiss control, which sends [`Action::Dismiss`].
+    pub dismissible: bool,
     /// See the module docs.
-    #[props(default = false)]
     pub prefers_reduced_motion: bool,
     /// Entrance animation duration in ms, when motion is not reduced.
-    #[props(default = 220)]
     pub enter_duration_ms: u32,
     /// Entrance animation easing, when motion is not reduced.
-    #[props(default = "ease-out".to_owned())]
     pub enter_easing: String,
     /// Extra classes, merged onto the root.
-    #[props(default)]
     pub class: String,
     /// Any other root attributes.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
+    pub attributes: Vec<(String, String)>,
+}
+
+impl Default for UpdatePromptProps {
+    fn default() -> Self {
+        Self {
+            visible: false,
+            version: None,
+            current_version: None,
+            is_critical: false,
+            size: UpdatePromptSize::default(),
+            dismissible: false,
+            prefers_reduced_motion: false,
+            enter_duration_ms: 220,
+            enter_easing: "ease-out".to_owned(),
+            class: String::new(),
+            attributes: Vec::new(),
+        }
+    }
 }
 
 /// Tells people a new version is ready, as a card or a one-row badge.
-#[component]
-pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
+#[must_use]
+pub fn node(props: &UpdatePromptProps) -> Node {
     let compact = is_compact(props.size, props.is_critical);
     let heading = if props.is_critical {
         "Critical update required"
@@ -166,11 +182,11 @@ pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
         props.size,
     );
     // The live region stays mounted while hidden: see the module docs.
-    let class = if props.visible {
-        let surface = format!("{POSITION} {}", if compact { BADGE } else { CARD });
-        join(&surface, &props.class)
+    let (class, extra) = if props.visible {
+        let surface = if compact { BADGE } else { CARD };
+        (format!("{POSITION} {surface}"), props.class.as_str())
     } else {
-        "sr-only".to_owned()
+        ("sr-only".to_owned(), "")
     };
     let role = match (props.visible, props.is_critical) {
         (false, _) => None,
@@ -187,61 +203,77 @@ pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
         props.enter_duration_ms,
         &props.enter_easing,
     );
-    let show_dismiss = !props.is_critical && props.on_dismiss.is_some();
+    let show_dismiss = !props.is_critical && props.dismissible;
 
-    rsx! {
-        div {
-            "data-slot": "mzizi-update-prompt",
-            "data-portal": "https://mzizi.dev/components/mzizi-update-prompt",
-            "data-state": if props.visible { "open" } else { "closed" },
-            "data-size": if compact { "compact" } else { "default" },
-            role,
-            "aria-label": if props.visible { Some(heading) } else { None },
-            "aria-describedby": if props.visible && props.is_critical { Some(BODY_ID) } else { None },
-            style: if props.visible { Some(style) } else { None },
-            class,
-            ..props.attributes,
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-update-prompt")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-update-prompt",
+            )
+            .attr("data-state", if props.visible { "open" } else { "closed" })
+            .attr("data-size", if compact { "compact" } else { "default" })
+            .attr_opt("role", role)
+            .attr_opt("aria-label", props.visible.then_some(heading))
+            .attr_opt(
+                "aria-describedby",
+                (props.visible && props.is_critical).then_some(BODY_ID),
+            )
+            .attr_opt("style", props.visible.then_some(style))
+            .class(class)
+            .extra_class(extra)
+            .attrs(&props.attributes)
+            .child(
+                el("div")
+                    .attr_opt("role", (!props.is_critical).then_some("status"))
+                    .class("min-w-0")
+                    .child(props.visible.then(|| {
+                        Node::fragment(vec![
+                            Node::from(el("p").class("text-sm font-semibold").text(heading)),
+                            Node::from(body.map(|body| {
+                                el("p")
+                                    .attr("id", BODY_ID)
+                                    .class(if compact {
+                                        "text-sm text-foreground [overflow-wrap:anywhere]"
+                                    } else {
+                                        "mt-1 text-sm text-foreground [overflow-wrap:anywhere]"
+                                    })
+                                    .text(body)
+                            })),
+                        ])
+                    })),
+            )
+            .child(props.visible.then(|| {
+                el("div")
+                    .class(if compact {
+                        "flex shrink-0 items-center gap-2"
+                    } else {
+                        "mt-3 flex gap-2"
+                    })
+                    .child(
+                        el("button")
+                            .attr("type", "button")
+                            .flag("autofocus", props.is_critical)
+                            .class(update_class)
+                            .on("click", "update")
+                            .text("Update"),
+                    )
+                    .child(show_dismiss.then(|| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(dismiss_class)
+                            .on("click", "dismiss")
+                            .text("Later")
+                    }))
+            })),
+    )
+}
 
-            div {
-                role: if props.is_critical { None } else { Some("status") },
-                class: "min-w-0",
-                if props.visible {
-                    p { class: "text-sm font-semibold", "{heading}" }
-                    if let Some(body) = body {
-                        p {
-                            id: BODY_ID,
-                            class: if compact { "text-sm text-foreground [overflow-wrap:anywhere]" } else { "mt-1 text-sm text-foreground [overflow-wrap:anywhere]" },
-                            "{body}"
-                        }
-                    }
-                }
-            }
-            if props.visible {
-                div {
-                    class: if compact { "flex shrink-0 items-center gap-2" } else { "mt-3 flex gap-2" },
-                    button {
-                        r#type: "button",
-                        autofocus: props.is_critical,
-                        class: update_class,
-                        onclick: move |_| {
-                            if let Some(h) = props.on_update { h.call(()) }
-                        },
-                        "Update"
-                    }
-                    if show_dismiss {
-                        button {
-                            r#type: "button",
-                            class: dismiss_class,
-                            onclick: move |_| {
-                                if let Some(h) = props.on_dismiss { h.call(()) }
-                            },
-                            "Later"
-                        }
-                    }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &UpdatePromptProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

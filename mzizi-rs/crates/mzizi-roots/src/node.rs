@@ -22,7 +22,8 @@
 //! - an attribute whose name is not a plain HTML name is skipped; a tag that is not one drops its
 //!   whole element;
 //! - `script` and `style` elements are never written, children included: entity escaping is the
-//!   wrong context inside a raw-text element, so they are refused rather than escaped;
+//!   wrong context inside a raw-text element, so they are refused rather than escaped. A style sheet
+//!   the host generated goes in [`Node::Style`], which cannot close its own element;
 //! - subtrees nested deeper than [`MAX_DEPTH`] are dropped, so a deep tree cannot overflow the
 //!   stack while it is serialised.
 //!
@@ -30,8 +31,36 @@
 //! its attribute, but says nothing about the scheme. A caller that puts a URL into one must pass it
 //! through `markdown-renderer`'s `safe_link` first, as the components in this crate do.
 //!
-//! Nothing here depends on Dioxus or on any renderer. Components produce a [`Node`] and call
+//! Nothing here depends on a UI framework or on any renderer. Components produce a [`Node`] and call
 //! [`render_to_string`]; a browser or a server does the rest.
+//!
+//! # Writing a tree
+//!
+//! [`el`] starts an element and its methods add to it, in the order they are called:
+//!
+//! ```
+//! use mzizi_roots::node::{Node, el, render_to_string};
+//!
+//! let count: Option<u32> = None;
+//! let bell = el("button")
+//!     .attr("type", "button")
+//!     .flag("disabled", true)
+//!     .on("click", "open")
+//!     .text("Notifications")
+//!     .child(count.map(|n| el("span").text(n)));
+//! assert_eq!(
+//!     render_to_string(&[Node::from(bell)]),
+//!     r#"<button type="button" disabled="" data-on-click="open">Notifications</button>"#
+//! );
+//! ```
+//!
+//! # Classes
+//!
+//! [`El::class`] writes a component's OWN classes, and only with the crate's `tailwind` feature (on
+//! by default): without it a component carries its attributes and no class, for a project that styles
+//! them from `tokens.css`. [`El::extra_class`] writes the classes its caller passed, always.
+
+use std::fmt::Display;
 
 /// One node of an element tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -50,6 +79,10 @@ pub enum Node {
     Text(String),
     /// Nodes with no element around them, written one after another.
     Fragment(Vec<Node>),
+    /// A `<style>` element holding CSS the host generated, such as a theme's custom properties. The
+    /// CSS is not escaped, because entities mean nothing in CSS; every `</` in it is written `<\/`,
+    /// which means the same inside a CSS string and cannot close the element.
+    Style(String),
     /// A place for content the host has and this crate never sees: an Astro slot, a React child. It
     /// holds the place's name. [`render_to_string`] writes `<!--mzizi-slot:name-->`, which no text
     /// or attribute can forge, because both have their `<` escaped; the host puts its content there.
@@ -103,6 +136,186 @@ impl Node {
     }
 }
 
+impl Node {
+    /// Nothing at all.
+    #[must_use]
+    pub const fn empty() -> Self {
+        Self::Fragment(Vec::new())
+    }
+
+    /// One node for each item, side by side.
+    pub fn each<I, N>(items: I, mut one: impl FnMut(I::Item) -> N) -> Self
+    where
+        I: IntoIterator,
+        N: Into<Self>,
+    {
+        Self::Fragment(items.into_iter().map(|item| one(item).into()).collect())
+    }
+}
+
+impl From<El> for Node {
+    fn from(el: El) -> Self {
+        Self::Element {
+            tag: el.tag,
+            attrs: el.attrs,
+            children: el.children,
+        }
+    }
+}
+
+impl From<&Node> for Node {
+    fn from(node: &Node) -> Self {
+        node.clone()
+    }
+}
+
+impl From<&str> for Node {
+    fn from(text: &str) -> Self {
+        Self::text(text)
+    }
+}
+
+impl From<String> for Node {
+    fn from(text: String) -> Self {
+        Self::Text(text)
+    }
+}
+
+impl From<Vec<Node>> for Node {
+    fn from(nodes: Vec<Node>) -> Self {
+        Self::Fragment(nodes)
+    }
+}
+
+impl From<&Vec<Node>> for Node {
+    fn from(nodes: &Vec<Node>) -> Self {
+        Self::Fragment(nodes.clone())
+    }
+}
+
+/// `None` is nothing at all.
+impl From<&Option<Node>> for Node {
+    fn from(node: &Option<Node>) -> Self {
+        node.clone().unwrap_or_else(Self::empty)
+    }
+}
+
+/// `None` is nothing at all.
+impl<N: Into<Node>> From<Option<N>> for Node {
+    fn from(node: Option<N>) -> Self {
+        node.map_or_else(Self::empty, Into::into)
+    }
+}
+
+/// An element being written. Start one with [`el`]; it turns into a [`Node`] where one is taken.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[must_use]
+pub struct El {
+    tag: &'static str,
+    attrs: Vec<(String, String)>,
+    children: Vec<Node>,
+}
+
+/// Start an element.
+pub const fn el(tag: &'static str) -> El {
+    El {
+        tag,
+        attrs: Vec::new(),
+        children: Vec::new(),
+    }
+}
+
+impl El {
+    /// Add an attribute.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `name` is not a plain HTML name, as [`Node::element`] does.
+    pub fn attr(mut self, name: &str, value: impl Display) -> Self {
+        assert!(is_plain_name(name), "invalid attribute name `{name}`");
+        self.attrs.push((name.to_owned(), value.to_string()));
+        self
+    }
+
+    /// Add an attribute when there is a value for it.
+    pub fn attr_opt(self, name: &str, value: Option<impl Display>) -> Self {
+        match value {
+            Some(value) => self.attr(name, value),
+            None => self,
+        }
+    }
+
+    /// Add an attribute that is there or not, such as `disabled`.
+    pub fn flag(self, name: &str, on: bool) -> Self {
+        if on { self.attr(name, "") } else { self }
+    }
+
+    /// Add the attributes a caller passed. A name that is not a plain HTML name is left out when the
+    /// tree is written.
+    pub fn attrs(mut self, attributes: &[(String, String)]) -> Self {
+        self.attrs.extend_from_slice(attributes);
+        self
+    }
+
+    /// The component's own classes. Written with the `tailwind` feature only: see the module docs.
+    pub fn class(self, own: impl Display) -> Self {
+        if cfg!(feature = "tailwind") {
+            self.attr("class", own)
+        } else {
+            self
+        }
+    }
+
+    /// The classes a caller passed, after the component's own.
+    pub fn extra_class(mut self, extra: &str) -> Self {
+        if extra.is_empty() {
+            return self;
+        }
+        match self.attrs.iter_mut().find(|(name, _)| name == "class") {
+            Some((_, class)) if !class.is_empty() => {
+                class.push(' ');
+                class.push_str(extra);
+                self
+            }
+            Some((_, class)) => {
+                extra.clone_into(class);
+                self
+            }
+            None => self.attr("class", extra),
+        }
+    }
+
+    /// Name what an event on this element means, for [`crate::event`]: `on("click", "dismiss")`.
+    pub fn on(self, event: &str, action: &str) -> Self {
+        self.attr(&format!("data-on-{event}"), action)
+    }
+
+    /// What the action is about, such as the id of the row a button stands in.
+    pub fn arg(self, arg: impl Display) -> Self {
+        self.attr(crate::event::ARG, arg)
+    }
+
+    /// Add a child. `None` adds nothing.
+    pub fn child(mut self, child: impl Into<Node>) -> Self {
+        match child.into() {
+            Node::Fragment(nodes) => self.children.extend(nodes),
+            node => self.children.push(node),
+        }
+        self
+    }
+
+    /// Add text.
+    pub fn text(mut self, text: impl Display) -> Self {
+        self.children.push(Node::Text(text.to_string()));
+        self
+    }
+}
+
+/// CSS that cannot close the `<style>` it stands in: see [`Node::Style`].
+pub(crate) fn safe_css(css: &str) -> String {
+    css.replace("</", "<\\/")
+}
+
 /// Whether `name` is a plain HTML name, for an attribute or a tag: an ASCII letter, then ASCII
 /// letters, digits and `-`. Nothing else (no space, quote, `=`, `>` or `/`) can end a tag or an
 /// attribute early.
@@ -112,15 +325,23 @@ pub(crate) fn is_plain_name(name: &str) -> bool {
         && chars.all(|c| c.is_ascii_alphanumeric() || c == '-')
 }
 
-/// Whether a node is ever written: an element with a bad tag, or one whose content is raw text, is not.
+/// Whether an element with this tag is written at all: see the module docs.
+pub(crate) fn is_written(tag: &str) -> bool {
+    is_plain_name(tag)
+        && !RAW_TEXT_TAGS
+            .iter()
+            .any(|raw| tag.eq_ignore_ascii_case(raw))
+}
+
+/// Whether an element with this tag has no children and no closing tag.
+pub(crate) fn is_void(tag: &str) -> bool {
+    VOID_TAGS.contains(&tag)
+}
+
+/// Whether a node is ever written: an element this crate would leave out is not.
 pub(crate) fn is_drawn(node: &Node) -> bool {
     match node {
-        Node::Element { tag, .. } => {
-            is_plain_name(tag)
-                && !RAW_TEXT_TAGS
-                    .iter()
-                    .any(|raw| tag.eq_ignore_ascii_case(raw))
-        }
+        Node::Element { tag, .. } => is_written(tag),
         _ => true,
     }
 }
@@ -185,12 +406,17 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
                 write_node(out, child, depth + 1);
             }
         }
+        Node::Style(css) => {
+            out.push_str("<style>");
+            out.push_str(&safe_css(css));
+            out.push_str("</style>");
+        }
         Node::Element {
             tag,
             attrs,
             children,
         } => {
-            if !is_drawn(node) {
+            if !is_written(tag) {
                 return;
             }
             out.push('<');
@@ -206,7 +432,7 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
                 out.push('"');
             }
             out.push('>');
-            if VOID_TAGS.contains(tag) {
+            if is_void(tag) {
                 return;
             }
             for child in children {
@@ -344,6 +570,40 @@ mod tests {
         let upper = element("SCRIPT", &[], vec![Node::text("alert(2)")]);
         let nested = Node::element("div", &[("role", "group")], vec![script, style, upper]);
         assert_eq!(render_to_string(&[nested]), "<div role=\"group\"></div>");
+    }
+
+    #[test]
+    fn a_style_sheet_is_written_as_it_is_and_cannot_close_its_element() {
+        let css = ":root{--a:\"b\"} .x>p{} </style><script>alert(1)</script>";
+        assert_eq!(
+            render_to_string(&[Node::Style(css.to_owned())]),
+            "<style>:root{--a:\"b\"} .x>p{} <\\/style><script>alert(1)<\\/script></style>"
+        );
+    }
+
+    #[test]
+    fn a_callers_classes_follow_the_components_own() {
+        let html = |node: El| render_to_string(&[node.into()]);
+        assert_eq!(html(el("p").extra_class("")), "<p></p>");
+        assert_eq!(html(el("p").extra_class("b")), "<p class=\"b\"></p>");
+        let own = html(el("p").class("a").extra_class("b"));
+        if cfg!(feature = "tailwind") {
+            assert_eq!(own, "<p class=\"a b\"></p>");
+        } else {
+            assert_eq!(own, "<p class=\"b\"></p>");
+        }
+    }
+
+    #[test]
+    fn a_callers_attribute_with_a_hostile_name_is_left_out() {
+        let passed = [
+            ("x onclick=alert(1) y".to_owned(), "v".to_owned()),
+            ("aria-label".to_owned(), "a\"b".to_owned()),
+        ];
+        assert_eq!(
+            render_to_string(&[el("p").attrs(&passed).into()]),
+            "<p aria-label=\"a&#34;b\"></p>"
+        );
     }
 
     #[test]

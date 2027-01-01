@@ -2,7 +2,7 @@
 
 One harness, the same for the UI, the language and every server component.
 
-The UI harness (`useMziziHarness`) gives a component three things: a scoped `log`, a `motion` configuration that honours reduced motion, and `announce` for a screen reader. This crate is that harness as a Rust trait, so a Dioxus component, a Mzizi language program and a Cloudflare Worker client all report to, and take their configuration from, the same thing.
+The UI harness (`useMziziHarness`) gives a component three things: a scoped `log`, a `motion` configuration that honours reduced motion, and `announce` for a screen reader. This crate is that harness as a Rust trait, so a Mzizi Roots component, a Mzizi language program and a Cloudflare Worker client all report to, and take their configuration from, the same thing.
 
 ```toml
 [dependencies]
