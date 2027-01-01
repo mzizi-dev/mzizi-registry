@@ -47,11 +47,14 @@ const PAIRS: [string, string][] = [
  */
 const NOT_BY_FILL: Record<string, "light" | "dark"> = { "input on card": "light", "popover on background": "light" }
 
+/** A quiet button's fill against what it lies on: further than a layer's step, so it never reads as the card. */
+const QUIET_BUTTON_STEP = 1.25
+
 describe("neighbouring layers can be told apart", () => {
   for (const mode of ["light", "dark"] as const) {
     it.each(PAIRS)(`${mode}: %s on %s`, (upper, under) => {
       if (NOT_BY_FILL[`${upper} on ${under}`] === mode) return
-      expect(wcag(paint(upper, mode), paint(under, mode))).toBeGreaterThanOrEqual(LAYER_STEP)
+      expect(wcag(paint(upper, mode), paint(under, mode))).toBeGreaterThanOrEqual(upper === "secondary" ? QUIET_BUTTON_STEP : LAYER_STEP)
     })
 
     it(`${mode}: a control's edge is 3:1 on every layer it stands on`, () => {
@@ -59,6 +62,32 @@ describe("neighbouring layers can be told apart", () => {
         expect(wcag(paint("border-control", mode), paint(on, mode)), on).toBeGreaterThanOrEqual(WCAG_UI)
     })
   }
+
+  it.each(["light", "dark"] as const)("%s: a card in a card steps up by itself, two deep, and a quiet button shows on it", (mode) => {
+    const rule = CSS.slice(CSS.indexOf("LAYERS: which surface"), CSS.indexOf("* DEVICE SETTINGS"))
+    const share = (name: string) => Number(new RegExp(`--${name}: color-mix\\(\\s*in oklab,\\s*var\\(--foreground\\) (\\d+)%`).exec(rule)![1]) / 100
+    const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
+    const over = (a: number, under: string) =>
+      "#" + hex(paint("foreground", mode)).map((c, i) => Math.round(c * a + hex(under)[i]! * (1 - a)).toString(16).padStart(2, "0")).join("")
+    for (const from of mode === "dark" ? ["card", "popover", "overlay"] : ["card", "popover"]) {
+      const under = paint(from, mode)
+      const [first, second] = [over(share(`${from}-1`), under), over(share(`${from}-2`), under)]
+      expect(wcag(first, under), from).toBeGreaterThanOrEqual(LAYER_STEP)
+      expect(wcag(second, first), from).toBeGreaterThanOrEqual(LAYER_STEP)
+      // a quiet button and a control's edge, on the layer itself and on a card one and two deep in it
+      for (const [deep, on] of [under, first, second].entries()) {
+        const base = from === "card" && deep === 0
+        const fill = base ? paint("secondary", mode) : over(share("secondary"), on)
+        const edge = base ? paint("border-control", mode) : over(share("border-control"), on)
+        const where = `${from}, ${deep} deep`
+        expect(wcag(fill, on), `quiet button on ${where}`).toBeGreaterThanOrEqual(QUIET_BUTTON_STEP)
+        expect(wcag(edge, on), `control edge on ${where}`).toBeGreaterThanOrEqual(WCAG_UI)
+        expect(wcag(paint("secondary-foreground", mode), fill), `its label on ${where}`).toBeGreaterThanOrEqual(WCAG_NON_BODY)
+      }
+      expect(wcag(paint("text-primary", mode), second), from).toBeGreaterThanOrEqual(WCAG_BODY)
+      if (from !== "popover") expect(wcag(paint("text-secondary", mode), first), from).toBeGreaterThanOrEqual(WCAG_BODY)
+    }
+  })
 
   it.each(["light", "dark"] as const)("%s: text holds its floor on every layer it stands on", (mode) => {
     for (const on of mode === "dark" ? ["background", "card", "overlay", "popover", "muted"] : ["background", "card", "popover", "muted"]) {

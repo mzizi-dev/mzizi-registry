@@ -17,6 +17,7 @@ import {
   CHROME,
   CONTAINERS,
   SHADOW,
+  SHADOW_DARK,
   SPACING,
   TAILWIND_STEPS,
   SITE_HEADINGS,
@@ -135,7 +136,7 @@ describe("the Bundu Order", () => {
   });
 
   it("puts every shadow offset and blur on the Order", () => {
-    for (const [name, v] of SHADOW)
+    for (const [name, v] of [...SHADOW, ...SHADOW_DARK])
       for (const m of v.matchAll(/(\d+(?:\.\d+)?)px/g))
         expect(Number(m[1]) === 1 || onOrder(Number(m[1])), `--elevation-${name} has ${m[1]}px`).toBe(true); // 1px: the hairline exception
   });

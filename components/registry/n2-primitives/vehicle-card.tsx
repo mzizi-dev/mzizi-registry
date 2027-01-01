@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Star } from "@/lib/icons"
 
 interface VehicleCardProps extends React.ComponentProps<"div"> {
   name: string
@@ -36,7 +37,7 @@ function VehicleCard({
       data-portal="https://mzizi.dev/components/vehicle-card"
       role="article"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
       {...props}
@@ -56,15 +57,22 @@ function VehicleCard({
             </div>
           </div>
           {rating !== undefined && (
-            <span className="text-xs font-medium text-[var(--color-gold-text,#FFD740)]">
-              ★ {rating.toFixed(1)}
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-gold-text,#FFD740)]">
+              <Star className="size-4 fill-current" aria-hidden="true" />
+              <span className="sr-only">Rating</span>
+              {rating.toFixed(1)}
             </span>
           )}
         </div>
         {driverName && (
           <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
             <span>{driverName}</span>
-            {verified && <span className="text-[var(--color-gold-text,#FFD740)]">✓</span>}
+            {verified && (
+              <span className="text-[var(--color-gold-text,#FFD740)]">
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
+              </span>
+            )}
           </div>
         )}
         <div className="mt-3 flex items-center justify-between">

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck } from "@/lib/icons"
 
 interface UserManagementRowProps extends React.ComponentProps<"div"> {
   name: string
@@ -40,7 +41,7 @@ function UserManagementRow({
       data-portal="https://mzizi.dev/components/user-management-row"
       role="listitem"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 transition-colors hover:bg-muted/30",
+        "flex items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 transition-colors hover:bg-foreground/6",
         className
       )}
       {...props}
@@ -64,7 +65,10 @@ function UserManagementRow({
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium">{name}</span>
           {verificationTier !== undefined && verificationTier > 0 && (
-            <span className="text-sm text-[var(--color-gold-text,#FFD740)]">✓</span>
+            <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+              <BadgeCheck className="size-4" aria-hidden="true" />
+              <span className="sr-only">Verified</span>
+            </span>
           )}
         </div>
         <div className="truncate text-xs text-muted-foreground">{email}</div>
@@ -79,7 +83,7 @@ function UserManagementRow({
         {onEditRole && (
           <button
             onClick={onEditRole}
-            className="h-7 rounded-full bg-muted px-2 text-sm font-medium transition-colors hover:bg-border"
+            className="h-7 rounded-full bg-secondary px-2 text-sm font-medium transition-colors hover:bg-border"
           >
             Role
           </button>

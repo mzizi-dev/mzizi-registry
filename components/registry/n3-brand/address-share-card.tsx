@@ -34,7 +34,7 @@ export function AddressShareCard({ code, url, title, directions, codeLabel, clas
       data-slot="address-share-card"
       data-portal="https://mzizi.dev/components/address-share-card"
       className={cn(
-        "flex w-full max-w-sm flex-col items-center gap-4 rounded-lg border border-border bg-card p-6 text-center text-card-foreground",
+        "flex w-full max-w-sm flex-col items-center gap-4 rounded-lg shadow-soft bg-card p-6 text-center text-card-foreground",
         className
       )}
     >

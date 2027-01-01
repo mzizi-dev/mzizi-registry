@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 interface ParagraphComment {
   id: string
@@ -61,13 +62,13 @@ function CommentOnParagraph({
     <div
       data-slot="comment-on-paragraph"
       className={cn(
-        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3 shadow-lg",
+        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-popover p-3.5 shadow-lg",
         className
       )}
       {...props}
     >
       {/* Highlighted text reference */}
-      <div className="mb-2 line-clamp-2 border-l-2 border-[var(--color-cobalt,#00B0FF)] pl-2 text-xs text-muted-foreground italic">
+      <div className="mb-2 line-clamp-2 rounded-[var(--radius-sm,7px)] bg-muted px-3.5 py-2 text-xs text-muted-foreground">
         "{highlightedText}"
       </div>
 
@@ -121,9 +122,10 @@ function CommentOnParagraph({
       {/* Close */}
       <button
         onClick={() => onOpenChange?.(false)}
-        className="absolute -top-2 -right-2 flex h-7 min-w-7 px-1 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground shadow hover:text-foreground leading-none"
+        className="absolute -top-2 -right-2 flex h-7 min-w-7 px-1 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground shadow hover:text-foreground leading-none"
       >
-        ×
+        <X className="size-4" aria-hidden="true" />
+        <span className="sr-only">Close</span>
       </button>
     </div>
   )

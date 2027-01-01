@@ -34,7 +34,7 @@ function AccountMenu({ name = null, email = null, signOutAction, signOutLabel = 
   const hasChildren = children !== undefined && children !== null && children !== false && children !== ""
   return (
     <details className="group relative" data-slot="account-menu">
-      <summary className="flex h-control-sm cursor-pointer list-none items-center gap-2 rounded-sm px-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
+      <summary className="flex h-control-sm cursor-pointer list-none items-center gap-2 rounded-sm px-1 outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
         <span
           aria-hidden="true"
           className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted text-caption font-semibold ring-1 ring-border"

@@ -103,7 +103,7 @@ export function TeamManagementPage({
       {members && (
         <section
           aria-label="Members"
-          className="divide-y divide-border rounded-[var(--radius-lg,14px)] border border-border bg-card"
+          className="divide-y divide-border rounded-[var(--radius-lg,14px)] shadow-soft bg-card"
         >
           {members.map((m, i) => (
             <div key={i} className="flex items-center justify-between px-4 py-3">

@@ -42,7 +42,7 @@ function Sidebar11() {
           <div key={section.title} className="mb-1">
             <button
               onClick={() => setOpen(open === section.title ? null : section.title)}
-              className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+              className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2 text-sm font-medium text-foreground hover:bg-foreground/6"
             >
               <section.icon className="size-4" />
               <span className="flex-1 text-left">{section.title}</span>
@@ -57,7 +57,7 @@ function Sidebar11() {
                 {section.items.map((item) => (
                   <button
                     key={item}
-                    className="block w-full rounded-[var(--radius-md,12px)] px-3 py-1.5 text-left text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                    className="block w-full rounded-[var(--radius-md,12px)] px-3 py-1.5 text-left text-sm text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
                   >
                     {item}
                   </button>

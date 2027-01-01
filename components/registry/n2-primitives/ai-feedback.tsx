@@ -42,7 +42,7 @@ function AiFeedback({
             "inline-flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] transition-colors",
             value === "positive"
               ? "bg-mineral-malachite/15 text-mineral-malachite"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
           )}
         >
           <ThumbsUp className="size-4" />
@@ -55,7 +55,7 @@ function AiFeedback({
             "inline-flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] transition-colors",
             value === "negative"
               ? "bg-destructive/10 text-destructive"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
           )}
         >
           <ThumbsDown className="size-4" />

@@ -41,7 +41,7 @@ function InviteLink({
       data-portal="https://mzizi.dev/components/invite-link"
       role="group"
       aria-label="Invite link"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="text-xs font-medium text-muted-foreground">Invite Link</div>

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight } from "@/lib/icons"
 
 interface GraphNode {
   id: string
@@ -83,7 +84,11 @@ function DependencyGraph({
                 direction === "horizontal" ? "px-2 text-lg" : "py-1"
               )}
             >
-              {direction === "horizontal" ? "→" : "↓"}
+              {direction === "horizontal" ? (
+                <ArrowRight className="size-4" aria-hidden="true" />
+              ) : (
+                <ArrowDown className="size-4" aria-hidden="true" />
+              )}
             </div>
           )}
           <div

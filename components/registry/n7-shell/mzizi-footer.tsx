@@ -395,7 +395,7 @@ export function MziziFooter({
                     <a
                       href={app.href}
                       data-app={app.id}
-                      className={cn(tile, "border-border transition-colors hover:bg-muted", FOCUS)}
+                      className={cn(tile, "border-border transition-colors hover:bg-foreground/6", FOCUS)}
                     >
                       {inner}
                     </a>

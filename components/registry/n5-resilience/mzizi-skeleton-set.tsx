@@ -68,7 +68,7 @@ function ListingSkeleton({
     return (
       <div
         className={cn(
-          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
           className
         )}
       >
@@ -89,7 +89,7 @@ function ListingSkeleton({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-card,14px)] border-l-4 border-l-foreground/[0.06] bg-card py-3 pr-4 pl-3 ring-1 ring-foreground/10",
+        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft",
         className
       )}
     >
@@ -148,7 +148,7 @@ function StatsSkeleton({
         {Array.from({ length: count }).map((_, i) => (
           <div
             key={i}
-            className="flex animate-pulse flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10"
+            className="flex animate-pulse flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft"
           >
             <Bone className="size-8 rounded-[var(--radius-inner,7px)]" />
             <Bone className="h-7 w-16" />
@@ -161,7 +161,7 @@ function StatsSkeleton({
   return (
     <div
       className={cn(
-        "flex animate-pulse gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 ring-1 ring-foreground/10",
+        "flex animate-pulse gap-4 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft",
         className
       )}
     >
@@ -215,7 +215,7 @@ function DetailSkeleton({ className }: { className?: string }) {
       <Bone className="min-h-[222px] rounded-none" />
       {/* Info card */}
       <div className="p-5">
-        <div className="flex flex-col gap-3 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10">
+        <div className="flex flex-col gap-3 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft">
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex items-center gap-3">
               <Bone className="size-9 rounded-[var(--radius-inner,7px)]" />
@@ -227,7 +227,7 @@ function DetailSkeleton({ className }: { className?: string }) {
           ))}
         </div>
         {/* Description block */}
-        <div className="mt-4 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10">
+        <div className="mt-4 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft">
           <Bone className="mb-2 h-3 w-full" />
           <Bone className="mb-2 h-3 w-full" />
           <Bone className="h-3 w-2/3" />
@@ -254,7 +254,7 @@ function CalendarSkeleton({ className }: { className?: string }) {
         ))}
       </div>
       {/* Calendar grid */}
-      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 ring-1 ring-foreground/10">
+      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 shadow-soft">
         <div className="grid grid-cols-7 gap-[2px]">
           {Array.from({ length: 35 }).map((_, i) => (
             <Bone key={i} className="h-control-sm rounded-[var(--radius-inner,7px)]" />

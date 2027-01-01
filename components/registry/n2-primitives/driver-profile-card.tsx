@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Star } from "@/lib/icons"
 
 interface DriverProfileCardProps extends React.ComponentProps<"div"> {
   name: string
@@ -39,7 +40,7 @@ function DriverProfileCard({
       data-portal="https://mzizi.dev/components/driver-profile-card"
       role="article"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         className
       )}
       {...props}
@@ -55,14 +56,17 @@ function DriverProfileCard({
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium">{name}</span>
           {verificationTier !== undefined && verificationTier > 0 && (
-            <span className={cn("text-sm font-medium", tierColors[verificationTier])}>
-              ✓ {tierLabels[verificationTier]}
+            <span className={cn("inline-flex shrink-0 items-center gap-2 text-sm font-medium", tierColors[verificationTier])}>
+              <BadgeCheck className="size-4" aria-hidden="true" />
+              {tierLabels[verificationTier]}
             </span>
           )}
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-medium text-[var(--color-gold-text,#FFD740)]">
-            ★ {rating.toFixed(1)}
+          <span className="inline-flex items-center gap-2 font-medium text-[var(--color-gold-text,#FFD740)]">
+            <Star className="size-4 fill-current" aria-hidden="true" />
+            <span className="sr-only">Rating</span>
+            {rating.toFixed(1)}
           </span>
           <span>{totalTrips} trips</span>
           {memberSince && <span>Since {memberSince}</span>}

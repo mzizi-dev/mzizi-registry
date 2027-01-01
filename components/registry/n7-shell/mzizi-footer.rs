@@ -168,7 +168,7 @@ pub fn MziziFooter(props: MziziFooterProps) -> Element {
                                     a {
                                         href: "{app.href}",
                                         "data-app": "{app.id}",
-                                        class: "{TILE} border-border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                                        class: "{TILE} border-border transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                                         {short_name(app.name)}
                                     }
                                 }

@@ -59,7 +59,7 @@ export function MziziNotificationCenter({
         aria-modal="true"
         style={animStyle}
         className={cn(
-          "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl sm:top-16 sm:top-auto sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
+          "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:top-auto sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
           className
         )}
       >
@@ -84,7 +84,7 @@ export function MziziNotificationCenter({
             <button
               onClick={() => onOpenChange(false)}
               aria-label="Close"
-              className="flex size-control-sm pointer-coarse:size-touch-min items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex size-control-sm pointer-coarse:size-touch-min items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <X size={16} />
             </button>

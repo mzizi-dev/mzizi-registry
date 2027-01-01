@@ -33,7 +33,7 @@ export function TokenRow({
       onClick={onClick}
       className={cn(
         "flex w-full items-center justify-between px-4 py-3 text-left",
-        onClick && "cursor-pointer transition-colors hover:bg-muted",
+        onClick && "cursor-pointer transition-colors hover:bg-foreground/6",
         className
       )}
     >

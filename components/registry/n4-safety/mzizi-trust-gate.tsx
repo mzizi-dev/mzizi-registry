@@ -103,7 +103,7 @@ export function MziziTrustGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 ring-1 ring-foreground/10",
+        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 shadow-soft",
         className
       )}
     >

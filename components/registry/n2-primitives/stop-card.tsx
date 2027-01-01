@@ -35,7 +35,7 @@ function StopCard({
       data-slot="stop-card"
       data-portal="https://mzizi.dev/components/stop-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-2">

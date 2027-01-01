@@ -100,8 +100,15 @@ for (const block of top) {
   if (selectors.includes(":root")) rootDecls.push(...customProps(block.body));
   else if (selectors.includes('[data-theme="dark"]')) darkDecls.push(...customProps(block.body));
   else if (block.prelude.startsWith("@media")) {
-    // only `@media … { :root { … } }` blocks: the density and size tiers
-    const inner = parseBlocks(block.body).filter((b) => b.prelude === ":root");
+    // only `@media … { :root { … } }` blocks: the density and size tiers, and the device settings
+    const blocks = parseBlocks(block.body);
+    // what a device asks for holds in both themes, so it names the dark block too
+    const both = blocks.filter((b) => /^:root,\s*\.dark/.test(b.prelude)).flatMap((b) => customProps(b.body));
+    if (both.length) {
+      const sel = [":root", '[data-theme="dark"]', ":root:not([data-theme])"].join(", ");
+      mediaOut.push(`${block.prelude} {\n  ${sel} {\n${both.map((d) => `  ${d}`).join("\n")}\n  }\n}`);
+    }
+    const inner = blocks.filter((b) => b.prelude === ":root");
     if (inner.length === 0) continue;
     const decls = inner.flatMap((b) => customProps(b.body));
     if (decls.length) mediaOut.push(`${block.prelude} {\n  :root {\n${decls.map((d) => `  ${d}`).join("\n")}\n  }\n}`);

@@ -282,7 +282,7 @@ class MziziSectionBoundary extends React.Component<MziziSectionProps, SectionSta
           aria-label={`${name} loading`}
         >
           {skeleton || (
-            <div className="animate-pulse rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10">
+            <div className="animate-pulse rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft">
               <div className="h-4 w-2/3 rounded bg-foreground/[0.06]" />
               <div className="mt-2 h-3 w-full rounded bg-foreground/[0.06]" />
               <div className="mt-2 h-3 w-1/2 rounded bg-foreground/[0.06]" />
@@ -307,7 +307,7 @@ class MziziSectionBoundary extends React.Component<MziziSectionProps, SectionSta
           aria-label={`${name} error`}
         >
           {fallback || (
-            <div className="flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center ring-1 ring-foreground/10">
+            <div className="flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center shadow-soft">
               <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-[var(--color-terracotta)]/10">
                 <span className="text-lg text-terracotta-text">!</span>
               </div>
@@ -463,7 +463,7 @@ export function MziziHealthPanel({ className }: MziziHealthPanelProps) {
     <div
       data-slot="mzizi-health-panel"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >

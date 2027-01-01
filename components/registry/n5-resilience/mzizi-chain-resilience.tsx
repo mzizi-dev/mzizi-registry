@@ -75,7 +75,7 @@ export function MziziChainResilience({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >

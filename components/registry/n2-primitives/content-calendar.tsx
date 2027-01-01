@@ -68,7 +68,7 @@ function ContentCalendar({
       data-view={view}
       role="grid"
       aria-label={`Content calendar, ${view} view`}
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="grid grid-cols-7 gap-2">

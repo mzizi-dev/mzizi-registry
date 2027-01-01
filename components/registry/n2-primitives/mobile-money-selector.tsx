@@ -74,10 +74,10 @@ function MobileMoneySelector({
             aria-checked={selected === provider.id}
             onClick={() => onSelect?.(provider.id)}
             className={cn(
-              "flex items-center gap-2 rounded-[var(--radius-lg,14px)] border p-3 text-left transition-colors",
+              "flex items-center gap-2 rounded-[var(--radius-lg,14px)] border p-3.5 text-left transition-colors",
               selected === provider.id
                 ? "border-primary bg-primary/5 ring-1 ring-primary"
-                : "border-border hover:bg-muted/30"
+                : "border-border hover:bg-foreground/6"
             )}
           >
             <div

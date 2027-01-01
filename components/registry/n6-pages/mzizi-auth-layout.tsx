@@ -85,7 +85,7 @@ export function MziziAuthLayout({
 
       {/* Auth card container */}
       <div className="w-full max-w-md" style={animStyle}>
-        <div className="rounded-[var(--radius-xl,17px)] border border-border bg-card p-6 shadow-lg sm:p-8">
+        <div className="rounded-[var(--radius-xl,17px)] bg-card p-6 shadow-soft sm:p-8">
           {loading ? (
             <div className="animate-pulse space-y-4" role="status" aria-label="Loading">
               <div className="h-8 w-2/3 rounded bg-muted" />
@@ -106,7 +106,7 @@ export function MziziAuthLayout({
             <button
               key={lang.code}
               onClick={() => onLanguageChange?.(lang.code)}
-              className="min-h-control-sm pointer-coarse:min-h-touch-min rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="min-h-control-sm pointer-coarse:min-h-touch-min rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               {lang.label}
             </button>

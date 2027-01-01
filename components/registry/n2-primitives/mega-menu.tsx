@@ -58,7 +58,7 @@ function MegaMenu({ trigger = "Menu", sections, className }: MegaMenuProps) {
                   <a
                     key={item.href}
                     href={item.href}
-                    className="rounded-[var(--radius-lg,14px)] px-2.5 py-2 transition-colors hover:bg-muted"
+                    className="rounded-[var(--radius-lg,14px)] px-2.5 py-2 transition-colors hover:bg-foreground/6"
                   >
                     <div className="text-sm font-medium">{item.label}</div>
                     {item.description && (

@@ -2471,6 +2471,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "edge",
+      "type": "CardEdge",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "CardTone",
+      "required": false
+    },
+    {
       "name": "loading",
       "type": "boolean",
       "required": false

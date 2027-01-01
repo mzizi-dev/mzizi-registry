@@ -30,7 +30,7 @@ function CookieConsent({
       role="dialog"
       aria-label="Cookie consent"
       className={cn(
-        "fixed inset-x-0 bottom-0 z-50 bg-card p-4 shadow-lg ring-1 ring-foreground/10 md:p-6",
+        "fixed inset-x-0 bottom-0 z-50 bg-popover p-4 shadow-lg ring-1 ring-foreground/10 md:p-6",
         className
       )}
       {...props}

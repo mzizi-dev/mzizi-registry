@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowLeft, ArrowUpRight, Heart } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI DETAIL PAGE — Layer 6 Page Orchestrator
@@ -82,7 +83,7 @@ export function MziziDetailPage({
               className="flex size-10 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm"
               aria-label="Go back"
             >
-              ←
+              <ArrowLeft className="size-5" aria-hidden="true" />
             </button>
           )}
           <div className="ml-auto flex gap-2">
@@ -97,7 +98,7 @@ export function MziziDetailPage({
                 )}
                 aria-label={saved ? "Unsave" : "Save"}
               >
-                {saved ? "♥" : "♡"}
+                <Heart className={cn("size-5", saved && "fill-current")} aria-hidden="true" />
               </button>
             )}
             {onShare && (
@@ -106,7 +107,7 @@ export function MziziDetailPage({
                 className="flex size-10 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm"
                 aria-label="Share"
               >
-                ↗
+                <ArrowUpRight className="size-5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -143,7 +144,7 @@ export function MziziDetailPage({
             {secondaryAction && secondaryLabel && (
               <button
                 onClick={secondaryAction}
-                className="h-14 rounded-full border border-border bg-muted px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80"
+                className="h-14 rounded-full border border-border bg-secondary px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80"
               >
                 {secondaryLabel}
               </button>

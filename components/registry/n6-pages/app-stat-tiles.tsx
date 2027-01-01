@@ -25,7 +25,7 @@ const LG = {
 function StatTiles({ label, columns = 4, children }: StatTilesProps) {
   return (
     <div
-      className="overflow-hidden rounded-md border border-border bg-card"
+      className="overflow-hidden rounded-md shadow-soft bg-card"
       data-slot="stat-tiles"
     >
       <dl

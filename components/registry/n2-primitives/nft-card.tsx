@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Gem } from "@/lib/icons"
 
 type NftType = "ticket" | "badge" | "chapter" | "artwork" | "collectible"
 
@@ -35,7 +36,7 @@ function NftCard({
       data-slot="nft-card"
       data-portal="https://mzizi.dev/components/nft-card"
       className={cn(
-        "group overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "group overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onClick && "cursor-pointer",
         className
       )}
@@ -49,11 +50,11 @@ function NftCard({
           <img
             src={imageUrl}
             alt={name}
-            className="size-full object-cover transition-transform group-hover:scale-105"
+            className="size-full object-cover"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-2xl text-muted-foreground">
-            ◆
+            <Gem className="size-8" aria-hidden="true" />
           </div>
         )}
       </div>

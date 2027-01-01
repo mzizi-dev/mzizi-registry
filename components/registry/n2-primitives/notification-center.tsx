@@ -152,7 +152,7 @@ function NotificationList({ items }: { items: Notification[] }) {
               {groupItems.map((notif) => (
                 <div
                   key={notif.id}
-                  className="flex items-start gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-muted"
+                  className="flex items-start gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-foreground/6"
                 >
                   <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-muted">
                     <notif.icon className={`size-4 ${notif.iconColor}`} />

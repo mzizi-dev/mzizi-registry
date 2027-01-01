@@ -28,7 +28,7 @@ function ExchangeRate({
       data-portal="https://mzizi.dev/components/exchange-rate"
       role="article"
       className={cn(
-        "flex items-center justify-between rounded-[var(--radius-lg,14px)] border border-border bg-card px-4 py-3",
+        "flex items-center justify-between rounded-[var(--radius-lg,14px)] shadow-soft bg-card px-4 py-3",
         className
       )}
       {...props}

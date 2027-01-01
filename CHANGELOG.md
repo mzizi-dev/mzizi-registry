@@ -19,6 +19,28 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 
 An app that installs one of these parts again gets one or more stylesheets with it.
 
+### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
+
+Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
+
+- **One edge.** Where a line is drawn it is `ring-border`. 139 places drew `ring-foreground/10` or `/5`. A menu or panel that floats keeps the stronger one.
+- **One hover.** A row or a quiet button takes a 6% tint of the text colour, and a part with its own fill takes `--secondary`. It was `--muted`, which in dark is under the page: 1.05:1 on the page, and a dark hole in a card. The tint is 1.1:1 or more on every layer, in both themes, in the parts and in `styles/pattern/`.
+- **Buttons stand up in dark.** 64 quiet buttons and chosen tabs were filled with `--muted`, a black hole in a dark card. They take `--secondary`.
+- **Cards do not lift or zoom.** Under a pointer a card gets its hairline. 28 grew a shadow and 12 zoomed.
+- **Shadows.** `--elevation-sm` to `-2xl` are soft ink (6% to 18%, were 15% to 40% black), and dark has its own deeper set, so what floats still shows there. Seven recipes in `styles/pattern/` read the tokens now. Three were made from `--foreground`, which drew a pale glow in dark (the button on the profile cover was one).
+- **A card is soft by default** (owner, 2027-01-01: "the softer card is the default the usual card"). Every card, in React, Astro and Rust and in the shared stylesheets, drops its line for one slight lift, the new `--elevation-soft` (`shadow-soft`). `Card` names its edges: `edge="lift"` (the default), `"line"` (a hairline all the way round) or `"line-lift"` (both), and `tone="cobalt"`, or any of the 21 families, colours the whole hairline where a card has to be told apart (`ui/card` contract 1.1.0).
+- **Layers are automatic** (owner, 2027-01-01: "a lot of our build was struggling to identify and set the different layers in place when needed to and as a default"). The stylesheet paints the page, and each part knows its own layer. A card in a card, in a menu or in a dark dialog steps up by itself, at any depth, with a 7% tint of the text colour. 14 parts that float sat on the card's layer and moved to their own: menus, palettes, prompts and toasts to `popover`, dialogs and sheets to `background`, or `overlay` in dark. The rule and its table are in `design-system/README.md`.
+- **A quiet button is told from any card** (owner, 2027-01-01: "the card and button are the same color", "Accessibility wins everytime"). `Button` with `variant="secondary"` has a 3:1 edge, and its fill is 1.25:1 or more from the page, a card, a menu, a dialog and a card in any of them. `--secondary` is `#dbdad7` in light and `#373532` in dark (were `#e5e4e1` and `#2e2c29`). On a nested layer, a field's, a checkbox's and a button's edge are measured from that layer.
+- **Every part answers the device's own settings.** More contrast or less transparency turns the lift into a 3:1 hairline, more contrast also strengthens every line and sets quiet text in the body colour, forced colours draw an outline where a ring or a lift would vanish, and less motion stops everything but a spinner. They are media queries in the token layer, so an app gets them with the stylesheet. No browser reports bold text, and Safari does not report reduced transparency.
+- **No side edges** (owner, 2027-01-01: "a banned style in Mzizi"). 20 parts had one: event, featured, job, commute, phrase, reminder and error cards, two skeletons, toasts, the event block, the pick list, quotes in three parts, threaded replies, the changelog, the route planner and the current item in the side menu. The colour is a dot, an icon or a tint now, and a quote sits on `--muted`. The side menu's current item is filled, with its icon in the brand colour (`app/side-nav` contract 1.2.0). `EventBlock` mixed its tint with `${color}15`, which is no colour for a `var()`, so it had none.
+- **Mzizi's own icons** replace emoji and typed marks in 54 parts. A mark that carried meaning alone has words for a screen reader.
+- **The Bundu floor.** Body and caption text in 35 more places has a line height of 1.5, and 25 cards that were padded 12px have 14px.
+- **Settings rows.** The line between two rows starts where the words do, and a name sits close to the line under it.
+- **Breaking (Rust, `mzizi-roots`, below 1.0 so in a minor):** `card::RenderProps` gains `edge` and `tone`, so a literal that lists every field must end in `..RenderProps::default()`.
+- **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
+
+`__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

@@ -99,7 +99,7 @@ export function MziziActionSheet({
               }}
               className={cn(
                 "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium transition-colors",
-                "min-h-[48px] hover:bg-muted",
+                "min-h-[48px] hover:bg-foreground/6",
                 action.destructive ? "text-red-400" : "text-foreground"
               )}
             >
@@ -113,7 +113,7 @@ export function MziziActionSheet({
         <div className="px-2 pb-3">
           <button
             onClick={onClose}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-muted text-sm font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
           >
             Cancel
           </button>

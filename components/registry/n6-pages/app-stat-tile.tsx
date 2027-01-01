@@ -78,7 +78,7 @@ function StatTile({
 
   return (
     <div
-      className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card px-4 py-3.5"
+      className="flex min-w-0 flex-col gap-2 rounded-md shadow-soft bg-card px-4 py-3.5"
       data-slot="stat-tile"
     >
       <dt className="flex items-center gap-2 text-body-sm text-muted-foreground">

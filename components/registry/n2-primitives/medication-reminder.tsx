@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 
 interface MedicationReminderProps extends React.ComponentProps<"div"> {
   name: string
@@ -68,7 +69,7 @@ function MedicationReminder({
           {onSnooze && (
             <button
               onClick={onSnooze}
-              className="h-9 flex-1 rounded-full bg-muted text-xs font-medium text-muted-foreground"
+              className="h-9 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
             >
               Snooze
             </button>
@@ -83,7 +84,12 @@ function MedicationReminder({
           )}
         </div>
       )}
-      {taken && <div className="mt-2 text-xs text-[var(--color-malachite-text,#64FFDA)]">✓ Taken</div>}
+      {taken && (
+        <div className="mt-2 flex items-center gap-2 text-xs text-[var(--color-malachite-text,#64FFDA)]">
+          <Check className="size-4" aria-hidden="true" />
+          Taken
+        </div>
+      )}
     </div>
   )
 }

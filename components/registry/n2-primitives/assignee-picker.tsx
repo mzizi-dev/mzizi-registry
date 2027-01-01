@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 
 interface Assignee {
   id: string
@@ -124,7 +125,12 @@ function AssigneePicker({
                     )}
                   />
                 )}
-                {selected.includes(a.id) && <span className="text-primary">✓</span>}
+                {selected.includes(a.id) && (
+                  <span className="text-primary">
+                    <Check className="size-4" aria-hidden="true" />
+                    <span className="sr-only">Selected</span>
+                  </span>
+                )}
               </button>
             ))}
           </div>

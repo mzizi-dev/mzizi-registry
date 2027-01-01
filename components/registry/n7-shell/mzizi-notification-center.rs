@@ -98,7 +98,7 @@ pub fn MziziNotificationCenter(props: MziziNotificationCenterProps) -> Element {
             role: "dialog",
             "aria-label": "Notifications",
             "aria-modal": "true",
-            class: "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
+            class: "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
 
             header { class: "flex items-center justify-between border-b border-border px-4 py-3",
                 div { class: "flex items-center gap-2",
@@ -117,7 +117,7 @@ pub fn MziziNotificationCenter(props: MziziNotificationCenterProps) -> Element {
                     }
                     button {
                         "aria-label": "Close",
-                        class: "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                        class: "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                         onclick: move |_| props.on_open_change.call(false),
                         "\u{2715}"
                     }

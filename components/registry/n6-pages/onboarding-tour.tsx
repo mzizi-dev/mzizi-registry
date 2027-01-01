@@ -110,7 +110,7 @@ function OnboardingTour({
 
       {/* Tooltip */}
       <div
-        className="z-[10000] w-72 rounded-xl border border-border bg-card p-4 shadow-lg"
+        className="z-[10000] w-72 rounded-xl border border-border bg-popover p-4 shadow-lg"
         style={tooltipStyle}
       >
         <div className="flex items-start justify-between gap-2">

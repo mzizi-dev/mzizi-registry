@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowRight, Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -25,6 +26,8 @@ interface MziziCommuteCardProps {
   onClick?: () => void
   className?: string
 }
+
+const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Shuffle } as const
 
 export function MziziCommuteCard({
   loading = false,
@@ -56,7 +59,7 @@ export function MziziCommuteCard({
         data-portal="https://mzizi.dev/components/mzizi-commute-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] border-l-2 border-l-muted bg-card p-4"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4"
       >
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-full bg-muted" />
@@ -67,7 +70,7 @@ export function MziziCommuteCard({
         </div>
       </div>
     )
-  const icons = { bus: "🚌", kombi: "🚐", taxi: "🚕", walk: "🚶", mixed: "🔀" }
+  const ModeIcon = modeIcons[mode]
   return (
     <div
       data-slot="mzizi-commute-card"
@@ -75,19 +78,19 @@ export function MziziCommuteCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] rounded-[var(--radius-lg,14px)] border border-l-2 border-border border-l-[var(--color-gold,#FFD740)] bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div className="flex items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-full bg-[var(--color-gold,#FFD740)]/10 text-lg">
-          {icons[mode]}
+          <ModeIcon className="size-5" aria-hidden="true" />
+          <span className="sr-only">{mode}</span>
         </div>
         <div className="min-w-0 flex-1">
           <p
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {label}
           </p>
@@ -118,9 +121,10 @@ export function MziziCommuteCard({
               e.stopPropagation()
               onStart()
             }}
-            className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-[var(--color-gold,#FFD740)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+            className="h-control-lg pointer-coarse:h-touch-min inline-flex items-center gap-2 rounded-full bg-[var(--color-gold,#FFD740)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
           >
-            Go →
+            Go
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>
