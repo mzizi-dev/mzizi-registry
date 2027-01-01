@@ -5,10 +5,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{El, Node, el, render_to_string};
 use crate::parts::{given, heading, icon, words};
+use mzizi_core::Error;
 
 /// Whether it has a fill of its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -87,6 +89,37 @@ pub(crate) fn draw(root: El, props: &RenderProps) -> Node {
                 .child(&props.children)
         }))
         .into()
+}
+
+fn level(given: Given<'_>) -> Result<u8, Error> {
+    Ok(given
+        .count("level")?
+        .map_or(2, |n| u8::try_from(n).unwrap_or(4)))
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        title: given.must("title")?,
+        message: given.text("message"),
+        icon: given.text("icon"),
+        level: level(given)?,
+        look: given.one_of(
+            "look",
+            &[EmptyLook::Plain, EmptyLook::Card],
+            EmptyLook::slug,
+        )?,
+        size: given.one_of(
+            "size",
+            &[EmptySize::Default, EmptySize::Compact],
+            EmptySize::slug,
+        )?,
+        children: given.slot("default").into_iter().collect(),
+    })
 }
 
 /// The empty place as a node tree.

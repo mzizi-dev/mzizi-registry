@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A few toggles that belong together: one of them, or any of them. One of them is a set of radio buttons; any of them is a set of checkboxes.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "toggle-group",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ToggleGroup.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "toggle-group",
@@ -30,7 +35,7 @@
     },
     {
       "name": "options",
-      "type": "{ value: string; label: string; note?: string; icon?: IconName; disabled?: boolean }[]",
+      "type": "{ value: string; label: string; icon?: IconName; disabled?: boolean }[]",
       "required": true,
       "description": "The toggles, in order."
     },

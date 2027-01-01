@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "A month with what is on each day. A press on a day shows that day.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-calendar",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziCalendar.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-calendar",

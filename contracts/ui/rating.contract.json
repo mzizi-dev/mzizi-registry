@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "Stars: what people gave something, or what a person gives it.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "rating",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Rating.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "rating",

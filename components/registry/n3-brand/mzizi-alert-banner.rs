@@ -6,10 +6,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, icon, words};
+use mzizi_core::Error;
 
 /// How serious it is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -118,6 +120,40 @@ impl Default for RenderProps {
             labels: Labels::default(),
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            severity: given.one_of("severity", &AlertSeverity::ALL, AlertSeverity::slug)?,
+            kind: given.must("type")?,
+            headline: given.must("headline")?,
+            description: given.text("description"),
+            areas: given.texts("areas"),
+            valid: given.text("valid"),
+            instructions: given.text("instructions"),
+            href: given.text("href"),
+            details: given.text_or("details", own.details),
+            dismiss: given.text("dismiss"),
+            dismiss_label: given.text_or("dismissLabel", own.dismiss_label),
+            labels: {
+                let own = Labels::default();
+                let g = given.of("labels");
+                Labels {
+                    watch: g.text_or("watch", own.watch),
+                    moderate: g.text_or("moderate", own.moderate),
+                    severe: g.text_or("severe", own.severe),
+                    areas: g.text_or("areas", own.areas),
+                }
+            },
+        }
+    })
 }
 
 /// The banner as a node tree.

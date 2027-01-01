@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "Something that matters where a person is: the weather, their account, a service. How serious it is stands in words, with an icon, on a soft fill.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-alert-banner",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziAlertBanner.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-alert-banner",

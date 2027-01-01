@@ -14,10 +14,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{Notes, given, words};
+use mzizi_core::Error;
 
 /// How tall it is drawn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -63,6 +65,30 @@ pub struct RenderProps {
     pub disabled: bool,
     /// The id the parts' are built from. The name, unless it is given.
     pub id: Option<String>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        label: given.must("label")?,
+        name: given.must("name")?,
+        value: given.text("value"),
+        on: given.is("on"),
+        hide_label: given.is("hideLabel"),
+        hint: given.text("hint"),
+        error: given.text("error"),
+        size: given.one_of(
+            "size",
+            &[SwitchSize::Default, SwitchSize::Sm],
+            SwitchSize::slug,
+        )?,
+        disabled: given.is("disabled"),
+        id: given.text("id"),
+    })
 }
 
 /// The switch as a node tree.

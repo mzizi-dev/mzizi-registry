@@ -2,7 +2,7 @@
 
 Owner decision, 2026-10-04: "the components should also be updated, same as the mzizi language — every component should have a contract." This directory holds those contracts, one machine-readable file per component. Tracking: [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404).
 
-Four families, all in one format. **Which build leads** (owner, 2027-01-01): a component with rules of its own, such as a limit, a total or a choice that changes what else can be done, starts in Rust. Its rules are in `mzizi-rs/crates/mzizi-core`, once, and its Astro build is paired with it and draws from the same rules. A component that only draws starts in Astro, and its Rust build matches it. React follows both. Every contract has an Astro build in this registry, and where builds disagree on the look, the Astro design is the contract unless the owner decides otherwise. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
+Four families, all in one format. **One build for each new part** (owner, 2027-01-01): it is written once, in Rust, and an Astro or a React page asks for it by its contract's name and props, with no second copy of the markup. Its rules, where it has any, are in `mzizi-rs/crates/mzizi-core`. `AGENTS.md` says how. The Astro and React builds that were here before stay until the owner says which go. Every contract has an Astro build in this registry, and where builds disagree on the look, the Astro design is the contract unless the owner decides otherwise. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
 
 - `app/`: the 60 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
@@ -186,26 +186,26 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/payment-status`        | PaymentStatus         | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
 | `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard      | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
-| `ui/toggle`                | Toggle                | N2   | 1.0.0   | —                         | —                                    | `toggle` (contract)                  |
-| `ui/toggle-group`          | ToggleGroup           | N2   | 1.0.0   | —                         | —                                    | `toggle-group` (contract)            |
-| `ui/theme-toggle`          | ThemeToggle           | N7   | 1.0.0   | —                         | —                                    | `theme-toggle` (contract)            |
-| `ui/checkbox`              | Checkbox              | N2   | 1.0.0   | —                         | —                                    | `checkbox` (contract)                |
-| `ui/switch`                | Switch                | N2   | 1.0.0   | —                         | —                                    | `switch` (contract)                  |
-| `ui/radio-group`           | RadioGroup            | N2   | 1.0.0   | —                         | —                                    | `radio-group` (contract)             |
-| `ui/select`                | Select                | N2   | 1.0.0   | —                         | —                                    | `select` (contract)                  |
-| `ui/textarea`              | Textarea              | N2   | 1.0.0   | —                         | —                                    | `textarea` (contract)                |
-| `ui/rating`                | Rating                | N2   | 1.0.0   | —                         | —                                    | `rating` (contract)                  |
-| `ui/filter-bar`            | FilterBar             | N2   | 1.0.0   | —                         | —                                    | `filter-bar` (contract)              |
-| `ui/calendar`              | Calendar              | N2   | 1.0.0   | —                         | —                                    | `calendar` (contract)                |
-| `ui/mzizi-calendar`        | MziziCalendar         | N3   | 1.0.0   | —                         | —                                    | `mzizi-calendar` (contract)          |
-| `ui/create-listing`        | CreateListing         | N3   | 1.0.0   | —                         | —                                    | `mzizi-create-listing` (contract)    |
-| `ui/sonner`                | Sonner                | N2   | 1.0.0   | —                         | —                                    | `sonner` (contract)                  |
-| `ui/spinner`               | Spinner               | N2   | 1.0.0   | —                         | —                                    | `spinner` (contract)                 |
-| `ui/progress`              | Progress              | N2   | 1.0.0   | —                         | —                                    | `progress` (contract)                |
-| `ui/empty`                 | Empty                 | N2   | 1.0.0   | —                         | —                                    | `empty` (contract)                   |
-| `ui/empty-state`           | MziziEmptyState       | N3   | 1.0.0   | —                         | —                                    | `mzizi-empty-state` (contract)       |
-| `ui/alert-banner`          | MziziAlertBanner      | N3   | 1.0.0   | —                         | —                                    | `mzizi-alert-banner` (contract)      |
-| `ui/notification-item`     | MziziNotificationItem | N3   | 1.0.0   | —                         | —                                    | `mzizi-notification-item` (contract) |
+| `ui/toggle`                | Toggle                | N2   | 1.0.0   | `toggle`                  | —                                    | `toggle` (contract)                  |
+| `ui/toggle-group`          | ToggleGroup           | N2   | 1.0.0   | `toggle-group`            | —                                    | `toggle-group` (contract)            |
+| `ui/theme-toggle`          | ThemeToggle           | N7   | 1.0.0   | `theme-toggle`            | —                                    | `theme-toggle` (contract)            |
+| `ui/checkbox`              | Checkbox              | N2   | 1.0.0   | `checkbox`                | —                                    | `checkbox` (contract)                |
+| `ui/switch`                | Switch                | N2   | 1.0.0   | `switch`                  | —                                    | `switch` (contract)                  |
+| `ui/radio-group`           | RadioGroup            | N2   | 1.0.0   | `radio-group`             | —                                    | `radio-group` (contract)             |
+| `ui/select`                | Select                | N2   | 1.0.0   | `select`                  | —                                    | `select` (contract)                  |
+| `ui/textarea`              | Textarea              | N2   | 1.0.0   | `textarea`                | —                                    | `textarea` (contract)                |
+| `ui/rating`                | Rating                | N2   | 1.0.0   | `rating`                  | —                                    | `rating` (contract)                  |
+| `ui/filter-bar`            | FilterBar             | N2   | 1.0.0   | `filter-bar`              | —                                    | `filter-bar` (contract)              |
+| `ui/calendar`              | Calendar              | N2   | 1.0.0   | `calendar`                | —                                    | `calendar` (contract)                |
+| `ui/mzizi-calendar`        | MziziCalendar         | N3   | 1.0.0   | `mzizi-calendar`          | —                                    | `mzizi-calendar` (contract)          |
+| `ui/create-listing`        | CreateListing         | N3   | 1.0.0   | `mzizi-create-listing`    | —                                    | `mzizi-create-listing` (contract)    |
+| `ui/spinner`               | Spinner               | N2   | 1.0.0   | `spinner`                 | —                                    | `spinner` (contract)                 |
+| `ui/progress`              | Progress              | N2   | 1.0.0   | `progress`                | —                                    | `progress` (contract)                |
+| `ui/empty`                 | Empty                 | N2   | 1.0.0   | `empty`                   | —                                    | `empty` (contract)                   |
+| `ui/empty-state`           | MziziEmptyState       | N3   | 1.0.0   | `mzizi-empty-state`       | —                                    | `mzizi-empty-state` (contract)       |
+| `ui/alert-banner`          | MziziAlertBanner      | N3   | 1.0.0   | `mzizi-alert-banner`      | —                                    | `mzizi-alert-banner` (contract)      |
+| `ui/notification-item`     | MziziNotificationItem | N3   | 1.0.0   | `mzizi-notification-item` | —                                    | `mzizi-notification-item` (contract) |
+| `ui/sonner`                | Sonner                | N2   | 1.0.0   | `sonner`                  | —                                    | `sonner` (contract)                  |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

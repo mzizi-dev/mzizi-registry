@@ -1,0 +1,5 @@
+module CMziziCore [system] {
+  header "../../../../mzizi-rs/crates/mzizi-core-host/include/mzizi_core.h"
+  link "mzizi_core_host"
+  export *
+}

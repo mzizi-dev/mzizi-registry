@@ -5,10 +5,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{icon, words};
+use mzizi_core::Error;
 
 /// How large it is drawn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -56,6 +58,27 @@ impl Default for RenderProps {
             decorative: false,
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            label: given.text_or("label", own.label),
+            show_label: given.is("showLabel"),
+            size: given.one_of(
+                "size",
+                &[SpinnerSize::Sm, SpinnerSize::Default, SpinnerSize::Lg],
+                SpinnerSize::slug,
+            )?,
+            decorative: given.is("decorative"),
+        }
+    })
 }
 
 /// The spinner as a node tree.

@@ -5,10 +5,13 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{given, words};
+use mzizi_core::Error;
+use mzizi_core::json::Json;
 
 /// How thick the bar is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -71,6 +74,38 @@ fn reading(value: Option<i64>, max: i64) -> (Option<i64>, i64) {
     } else {
         (value.map(|v| v.clamp(0, max)), max)
     }
+}
+
+fn whole(given: Given<'_>, name: &str) -> Result<Option<i64>, Error> {
+    match given.props.get(name) {
+        Json::Null => Ok(None),
+        Json::Int(n) => Ok(Some(*n)),
+        _ => Err(Error::new(format!("{name} is not a whole number"))),
+    }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            label: given.must("label")?,
+            value: whole(given, "value")?,
+            max: whole(given, "max")?.unwrap_or(own.max),
+            text: given.text("text"),
+            hide_label: given.is("hideLabel"),
+            size: given.one_of(
+                "size",
+                &[ProgressSize::Default, ProgressSize::Sm],
+                ProgressSize::slug,
+            )?,
+            id: given.text_or("id", own.id),
+        }
+    })
 }
 
 /// The bar as a node tree.

@@ -15,11 +15,13 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use super::empty::{self, EmptyLook, EmptySize};
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::address;
+use mzizi_core::Error;
 
 /// One thing a person can do.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -65,6 +67,33 @@ fn action(action: &EmptyAction, variant: &str) -> Node {
         .attr("data-size", "default")
         .text(&action.label)
         .into()
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let action = |words: &str, to: &str| {
+            given.text(words).map(|label| EmptyAction {
+                label,
+                href: given.text(to),
+            })
+        };
+        let place = empty::read(given)?;
+        RenderProps {
+            title: place.title,
+            message: place.message,
+            icon: place.icon,
+            level: place.level,
+            look: place.look,
+            size: place.size,
+            action: action("action", "actionHref"),
+            secondary: action("secondary", "secondaryHref"),
+        }
+    })
 }
 
 /// The empty state as a node tree.

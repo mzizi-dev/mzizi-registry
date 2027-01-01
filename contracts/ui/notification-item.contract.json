@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "One thing that happened, in a list of them: who, what, when, and whether it was read.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-notification-item",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziNotificationItem.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-notification-item",

@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "A month to choose a day from, in a form. Each day is a radio button, so the form sends it with no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "calendar",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Calendar.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "calendar",

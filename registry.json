@@ -3180,7 +3180,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["react-day-picker"],
       "description": "A date field component that allows users to enter and edit dates.",
-      "docs": "Use it for: Full calendar with day, week, and month views, Booking and scheduling interfaces, Event calendar displays, Availability viewers, Personal and team calendar apps.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add calendar",
+      "docs": "Use it for: Full calendar with day, week, and month views, Booking and scheduling interfaces, Event calendar displays, Availability viewers, Personal and team calendar apps.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Its rules are one Rust core: without the script the server turns the month, with it the page does, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add calendar",
       "files": [
         {
           "path": "components/registry/n2-primitives/calendar.tsx",
@@ -3191,7 +3191,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "components",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Its rules are one Rust core: without the script the server turns the month, with it the page does, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "framework",
         "useCases": [
@@ -6450,7 +6454,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "A control that allows the user to toggle between checked and not checked.",
-      "docs": "Use it for: Form consent checkboxes (terms, privacy), Multi-select filter groups, Task completion tracking, Feature flag opt-ins, Batch-select tables with bulk actions.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add checkbox",
+      "docs": "Use it for: Form consent checkboxes (terms, privacy), Multi-select filter groups, Task completion tracking, Feature flag opt-ins, Batch-select tables with bulk actions.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, A hint, an error and a mixed state are tied to it, and it needs no script, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add checkbox",
       "files": [
         {
           "path": "components/registry/n2-primitives/checkbox.tsx",
@@ -6464,7 +6468,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "A hint, an error and a mixed state are tied to it, and it needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -8521,7 +8526,7 @@
       "categories": ["primitives"],
       "dependencies": ["class-variance-authority"],
       "description": "Displays an empty state with an icon, title, and description.",
-      "docs": "Use it for: Empty inbox and notification states, No search results found displays, Empty list and table states, Getting-started prompts on fresh accounts, Error fallback states with recovery actions.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add empty",
+      "docs": "Use it for: Empty inbox and notification states, No search results found displays, Empty list and table states, Getting-started prompts on fresh accounts, Error fallback states with recovery actions.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, The app puts what to do next in it, in the one build that Astro and Rust share.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add empty",
       "files": [
         {
           "path": "components/registry/n2-primitives/empty.tsx",
@@ -8532,7 +8537,11 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "The app puts what to do next in it, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -9052,7 +9061,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "A horizontal bar of toggleable filter chips with optional counts and a clear button. Each chip is a real <button type=\"button\"> with aria-pressed, styled as a badge, in a role=\"group\" named by label (\"Filters\"), so the bar works fully from the keyboard and announces each chip's state.",
-      "docs": "Use it for: Search result filtering with active indicators, Marketplace listing filters, Inbox and feed filtering, Analytics dashboard filter bar, Content library category filters.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: role=group with an aria-label (label, \"Filters\" by default), Every chip is a <button type=\"button\"> with aria-pressed: in the tab order, operated with Enter and Space, Chips and Clear are at least 45px tall on touch.\nInstall: npx @nyuchi/mzizi-cli add filter-bar",
+      "docs": "Use it for: Search result filtering with active indicators, Marketplace listing filters, Inbox and feed filtering, Analytics dashboard filter bar, Content library category filters.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, It is a form with GET, so a filtered page has an address of its own, in the one build that Astro and Rust share.\nAccessibility: role=group with an aria-label (label, \"Filters\" by default), Every chip is a <button type=\"button\"> with aria-pressed: in the tab order, operated with Enter and Space, Chips and Clear are at least 45px tall on touch.\nInstall: npx @nyuchi/mzizi-cli add filter-bar",
       "files": [
         {
           "path": "components/registry/n2-primitives/filter-bar.tsx",
@@ -9067,7 +9076,11 @@
           "Chips and Clear are at least 45px tall on touch"
         ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "It is a form with GET, so a filtered page has an address of its own, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -11772,7 +11785,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded alert banner with mineral-coded severity levels. Used across all ecosystem apps for weather alerts, system notifications, security warnings, trust advisories, and any time-sensitive information. Severity maps to minerals: watch=cobalt, moderate=terracotta, severe=gold. Renders as a prominent banner with dismiss, detail action, and safety instructions.",
-      "docs": "Use it for: wallet, campfire, circles, transport, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-alert-banner",
+      "docs": "Use it for: wallet, campfire, circles, transport, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, How bad it is stands in a word and a picture as well as a colour, and closing it is a form, in the one build that Astro and Rust share.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-alert-banner",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-alert-banner.tsx",
@@ -11792,7 +11805,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "How bad it is stands in a word and a picture as well as a colour, and closing it is a form, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -12279,7 +12293,7 @@
       "categories": ["brand"],
       "dependencies": ["react-day-picker", "date-fns"],
       "description": "Brand calendar component wrapping react-day-picker with Mukoko event dot indicators, mineral-colored day highlights, and integrated agenda view for the selected day. Used by Mukoko Events, planner, and any Mukoko app that shows date-anchored content. The event dots are the key differentiator — small mineral-colored circles beneath dates that have associated content.",
-      "docs": "Use it for: events, planner, jobs, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-calendar",
+      "docs": "Use it for: events, planner, jobs, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, It is a form with GET, so each month and day has an address, and it needs no script, in the one build that Astro and Rust share.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-calendar",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-calendar.tsx",
@@ -12299,7 +12313,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "It is a form with GET, so each month and day has an address, and it needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -12904,12 +12919,12 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "primitives"],
       "dependencies": [],
-      "description": "The rules under the event components as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
-      "docs": "Use it for: Drawing a registration card on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-events-server",
+      "description": "Brings the Mzizi parts of a React page to life once it is shown. Put it in the layout once.",
+      "docs": "Use it for: A Next.js layout with Mzizi parts in it.\nIncludes: One script for every part with rules, Nothing to hydrate in the parts themselves.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-react",
       "files": [
         {
-          "path": "components/registry/n2-primitives/mzizi-core-events-server.ts",
-          "target": "lib/mzizi-core-events-server.ts",
+          "path": "components/registry/n2-primitives/mzizi-core-react.tsx",
+          "target": "lib/mzizi-core-react.tsx",
           "type": "registry:lib"
         }
       ],
@@ -12917,80 +12932,17 @@
         "a11y": [],
         "collection": "lib",
         "features": [
-          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
-          "Runs on a server that refuses to compile WebAssembly",
-          "Never sent to a browser"
+          "One script for every part with rules",
+          "Nothing to hydrate in the parts themselves"
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
-        "useCases": ["Drawing a registration card on the server"]
+        "targets": ["tsx"],
+        "useCases": ["A Next.js layout with Mzizi parts in it"]
       },
-      "name": "mzizi-core-events-server",
-      "registryDependencies": [],
-      "title": "Mzizi Core Events Server",
-      "type": "registry:lib"
-    },
-    {
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
-      "categories": ["lib", "primitives"],
-      "dependencies": [],
-      "description": "The rules under what an app tells a person: toasts and notifications, as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
-      "docs": "Use it for: Drawing a notification on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-feedback-server",
-      "files": [
-        {
-          "path": "components/registry/n2-primitives/mzizi-core-feedback-server.ts",
-          "target": "lib/mzizi-core-feedback-server.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "meta": {
-        "a11y": [],
-        "collection": "lib",
-        "features": [
-          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
-          "Runs on a server that refuses to compile WebAssembly",
-          "Never sent to a browser"
-        ],
-        "hasDemo": false,
-        "owner": "mzizi",
-        "targets": ["astro", "tsx"],
-        "useCases": ["Drawing a notification on the server"]
-      },
-      "name": "mzizi-core-feedback-server",
-      "registryDependencies": [],
-      "title": "Mzizi Core Feedback Server",
-      "type": "registry:lib"
-    },
-    {
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
-      "categories": ["lib", "primitives"],
-      "dependencies": [],
-      "description": "The rules under the forms: the calendars and the rating, as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
-      "docs": "Use it for: Drawing a calendar or a rating on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-forms-server",
-      "files": [
-        {
-          "path": "components/registry/n2-primitives/mzizi-core-forms-server.ts",
-          "target": "lib/mzizi-core-forms-server.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "meta": {
-        "a11y": [],
-        "collection": "lib",
-        "features": [
-          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
-          "Runs on a server that refuses to compile WebAssembly",
-          "Never sent to a browser"
-        ],
-        "hasDemo": false,
-        "owner": "mzizi",
-        "targets": ["astro", "tsx"],
-        "useCases": ["Drawing a calendar or a rating on the server"]
-      },
-      "name": "mzizi-core-forms-server",
-      "registryDependencies": [],
-      "title": "Mzizi Core Forms Server",
+      "name": "mzizi-core-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-core"],
+      "title": "Mzizi Core React",
       "type": "registry:lib"
     },
     {
@@ -13081,7 +13033,7 @@
       "categories": ["brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Universal create/edit form layout for all Mukoko content types — events, products, news, bush trade listings, directories. Provides the standardized brand creation flow: cover theme picker, grouped form sections in cards, toggle/dropdown rows, description editor, and sticky publish CTA. Every \"Create\" or \"Edit\" screen across the super app uses this composition.",
-      "docs": "Use it for: Event creation in Mukoko Events, Product creation in Bush Trade, News article authoring in Mukoko News, Place submission in Mukoko Places, Any create/edit flow across the super app.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-create-listing",
+      "docs": "Use it for: Event creation in Mukoko Events, Product creation in Bush Trade, News article authoring in Mukoko News, Place submission in Mukoko Places, Any create/edit flow across the super app.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, It is a form that sends files too, with a cover to choose, and needs no script, in the one build that Astro and Rust share.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-create-listing",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-create-listing.tsx",
@@ -13100,7 +13052,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "It is a form that sends files too, with a cover to choose, and needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -13776,7 +13729,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded empty state with dynamic mineral accent, contextual illustration placeholder, title, description, and optional action CTA. Every screen across the ecosystem uses this when there is no content to display — \"No events yet\", \"Your wallet is empty\", \"No messages\", \"Start your first lesson\". The empty state guides users toward the creation action for that domain.",
-      "docs": "Use it for: pulse, campfire, circles, bytes, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-empty-state",
+      "docs": "Use it for: pulse, campfire, circles, bytes, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, What to do next is one or two links, in the one build that Astro and Rust share.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-empty-state",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-empty-state.tsx",
@@ -13795,7 +13748,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "What to do next is one or two links, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15698,7 +15652,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Brand notification item for the Mukoko notification center. Displays a notification with action type icon, actor avatar, message, timestamp, and read/unread state. Mineral-colored icon backgrounds map to notification categories. Used across all Mukoko apps via the shared system.notifications schema.",
-      "docs": "Use it for: pulse, campfire, circles, events, wallet.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-notification-item",
+      "docs": "Use it for: pulse, campfire, circles, events, wallet.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, A loading, a failed and a missing version, each in its own row, in the one build that Astro and Rust share.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-notification-item",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-notification-item.tsx",
@@ -15717,7 +15671,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "A loading, a failed and a missing version, each in its own row, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15939,6 +15894,103 @@
       ],
       "title": "Mzizi Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Puts a Mzizi part, written once in Rust, in a page that is not Rust: its props go in, its finished markup comes out, and there is no second copy to keep the same.",
+      "docs": "Use it for: Using a Mzizi part in an Astro page.\nIncludes: One build of each part, in Rust, Slots for the page's own content, Says which prop is wrong, Runs where the page is drawn, and never in a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part.ts",
+          "target": "lib/mzizi-part.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots for the page's own content",
+          "Says which prop is wrong",
+          "Runs where the page is drawn, and never in a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Using a Mzizi part in an Astro page"]
+      },
+      "name": "mzizi-part",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-core",
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server"
+      ],
+      "title": "Mzizi Part",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "A Mzizi part in a React app, drawn on the server by the same Rust as everywhere else. It comes back as elements, so what is put in its slots stays React.",
+      "docs": "Use it for: Using a Mzizi part in a Next.js page.\nIncludes: One build of each part, in Rust, Slots take React children, For server components: nothing of it goes to the browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part-react",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part-react.tsx",
+          "target": "lib/mzizi-part-react.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots take React children",
+          "For server components: nothing of it goes to the browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["tsx"],
+        "useCases": ["Using a Mzizi part in a Next.js page"]
+      },
+      "name": "mzizi-part-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-part"],
+      "title": "Mzizi Part React",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Every Mzizi part as plain JavaScript, built from the Rust that draws it, for the server of an app that is not Rust. Install mzizi-part, which calls it.",
+      "docs": "Use it for: Drawing a Mzizi part on a server that is not Rust.\nIncludes: Built from mzizi-rs/crates/mzizi-roots by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-parts-server",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-parts-server.ts",
+          "target": "lib/mzizi-parts-server.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "Built from mzizi-rs/crates/mzizi-roots by pnpm core:build",
+          "Runs on a server that refuses to compile WebAssembly",
+          "Never sent to a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Drawing a Mzizi part on a server that is not Rust"]
+      },
+      "name": "mzizi-parts-server",
+      "registryDependencies": [],
+      "title": "Mzizi Parts Server",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -21207,7 +21259,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Displays an indicator showing the completion progress of a task.",
-      "docs": "Use it for: Upload progress feedback, Task completion indicators, Onboarding progress bars, Profile completeness indicators, Multi-step form progress.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add progress",
+      "docs": "Use it for: Upload progress feedback, Task completion indicators, Onboarding progress bars, Profile completeness indicators, Multi-step form progress.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, It is the browser's own progress bar, with its name and its reading in words, in the one build that Astro and Rust share.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add progress",
       "files": [
         {
           "path": "components/registry/n2-primitives/progress.tsx",
@@ -21221,7 +21273,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "It is the browser's own progress bar, with its name and its reading in words, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -21476,7 +21529,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "A set of checkable buttons where only one can be checked at a time.",
-      "docs": "Use it for: Gender selection in registration forms, Subscription tier selection, Payment method selection (mobile money vs card), Mutually exclusive settings options, Survey and form single-choice questions.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add radio-group",
+      "docs": "Use it for: Gender selection in registration forms, Subscription tier selection, Payment method selection (mobile money vs card), Mutually exclusive settings options, Survey and form single-choice questions.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, A note beside each answer, an empty and an error version, and no script, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add radio-group",
       "files": [
         {
           "path": "components/registry/n2-primitives/radio-group.tsx",
@@ -21490,7 +21543,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "A note beside each answer, an empty and an error version, and no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -21546,7 +21600,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "An interactive star rating component with hover preview, read-only mode, and mineral gold accent. Read-only, it is one role=\"img\" named \"<value> out of <max> stars\" with the stars aria-hidden, not a group of disabled buttons; label overrides the name. Interactive, it is a named group of toggle buttons (\"3 stars\", aria-pressed).",
-      "docs": "Use it for: Product reviews in BushTrade commerce, Service quality ratings, Learning content difficulty rating, Restaurant and place reviews in Bundu, User feedback collection on features.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Read-only: role=img with aria-label \"<value> out of <max> stars\" (label overrides), Interactive: role=group named \"Rating\"; each star is a button named \"N stars\" with aria-pressed, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add rating",
+      "docs": "Use it for: Product reviews in BushTrade commerce, Service quality ratings, Learning content difficulty rating, Restaurant and place reviews in Bundu, User feedback collection on features.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Each star is filled in tenths, and giving one is a set of radio buttons, in the one build that Astro and Rust share.\nAccessibility: Read-only: role=img with aria-label \"<value> out of <max> stars\" (label overrides), Interactive: role=group named \"Rating\"; each star is a button named \"N stars\" with aria-pressed, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add rating",
       "files": [
         {
           "path": "components/registry/n2-primitives/rating.tsx",
@@ -21561,7 +21615,11 @@
           "Keyboard accessible"
         ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Each star is filled in tenths, and giving one is a set of radio buttons, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -23001,7 +23059,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Displays a list of options for the user to pick from, triggered by a button.",
-      "docs": "Use it for: Country selector in address forms, Category filter in listing pages, Language and timezone settings, Plan and tier selection, Form field with limited options.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add select",
+      "docs": "Use it for: Country selector in address forms, Category filter in listing pages, Language and timezone settings, Plan and tier selection, Form field with limited options.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, It is the browser's own select, with the phone's own list, and needs no script, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add select",
       "files": [
         {
           "path": "components/registry/n2-primitives/select.tsx",
@@ -23015,7 +23073,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "It is the browser's own select, with the phone's own list, and needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -25080,7 +25139,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["sonner", "next-themes"],
       "description": "An opinionated toast component for React.",
-      "docs": "Use it for: Fast, stackable toast notifications, Form submission success feedback, Quick error notifications, Background action confirmations, Promise-based async feedback (loading/success/error).\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add sonner",
+      "docs": "Use it for: Fast, stackable toast notifications, Form submission success feedback, Quick error notifications, Background action confirmations, Promise-based async feedback (loading/success/error).\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, The app shows a message with one call, and it goes by itself unless it says something went wrong or holds a button, in the one build that Astro and Rust share.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add sonner",
       "files": [
         {
           "path": "components/registry/n2-primitives/sonner.tsx",
@@ -25091,7 +25150,11 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "The app shows a message with one call, and it goes by itself unless it says something went wrong or holds a button, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "framework",
         "useCases": [
@@ -25146,7 +25209,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "A loading spinner component.",
-      "docs": "Use it for: Button loading states, Page-level loading indicators, Inline content loading placeholders, Async operation progress indicators, Refresh and reload feedback.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add spinner",
+      "docs": "Use it for: Button loading states, Page-level loading indicators, Inline content loading placeholders, Async operation progress indicators, Refresh and reload feedback.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, It stands still and says so in words where a device asks for less motion, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add spinner",
       "files": [
         {
           "path": "components/registry/n2-primitives/spinner.tsx",
@@ -25157,7 +25220,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "It stands still and says so in words where a device asks for less motion, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -25671,7 +25738,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "A control that allows the user to toggle between a checked and not checked state.",
-      "docs": "Use it for: Dark mode toggle, Notification opt-in switches, Feature flag enable/disable, Privacy setting toggles, Binary preference settings.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add switch",
+      "docs": "Use it for: Dark mode toggle, Notification opt-in switches, Feature flag enable/disable, Privacy setting toggles, Binary preference settings.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, It is a checkbox with the role of a switch, so it goes with a form and needs no script, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add switch",
       "files": [
         {
           "path": "components/registry/n2-primitives/switch.tsx",
@@ -25685,7 +25752,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "It is a checkbox with the role of a switch, so it goes with a form and needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -25979,7 +26047,7 @@
       "categories": ["components", "primitives"],
       "dependencies": [],
       "description": "Displays a form textarea.",
-      "docs": "Use it for: Comment composition, Long-form feedback and review entry, Bug report and support ticket body, Article summary and description fields, Multi-line settings (bio, about).\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add textarea",
+      "docs": "Use it for: Comment composition, Long-form feedback and review entry, Bug report and support ticket body, Article summary and description fields, Multi-line settings (bio, about).\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, It is as tall as a field twice over, and a longer text scrolls inside it, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add textarea",
       "files": [
         {
           "path": "components/registry/n2-primitives/textarea.tsx",
@@ -25990,7 +26058,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "components",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "It is as tall as a field twice over, and a longer text scrolls inside it, in the one build that Astro and Rust share"
+        ],
         "hasDemo": true,
         "owner": "framework",
         "useCases": [
@@ -26012,7 +26084,7 @@
       "categories": ["shell"],
       "dependencies": ["next-themes"],
       "description": "One button that steps through automatic, light and dark, and says which one is on. The header and the sidebar draw it.",
-      "docs": "Use it for: Theme control in the shared header, Theme control at the foot of the sidebar.\nVariants: default.\nIncludes: Steps through automatic, light and dark, The same first paint on the server and in the browser, Every word can be given in the reader's language (labels).\nAccessibility: The button's name says which theme is on and what a press does, Drawn small, with the full tap area of the button.\nInstall: npx @nyuchi/mzizi-cli add theme-toggle",
+      "docs": "Use it for: Theme control in the shared header, Theme control at the foot of the sidebar.\nVariants: default.\nIncludes: Steps through automatic, light and dark, The same first paint on the server and in the browser, Every word can be given in the reader's language (labels), It is a form that the server answers, so the theme is right before the page is drawn, in the one build that Astro and Rust share.\nAccessibility: The button's name says which theme is on and what a press does, Drawn small, with the full tap area of the button.\nInstall: npx @nyuchi/mzizi-cli add theme-toggle",
       "files": [
         {
           "path": "components/registry/n7-shell/theme-toggle.tsx",
@@ -26029,7 +26101,8 @@
         "features": [
           "Steps through automatic, light and dark",
           "The same first paint on the server and in the browser",
-          "Every word can be given in the reader's language (labels)"
+          "Every word can be given in the reader's language (labels)",
+          "It is a form that the server answers, so the theme is right before the page is drawn, in the one build that Astro and Rust share"
         ],
         "hasDemo": false,
         "owner": "nyuchi",
@@ -26347,7 +26420,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["class-variance-authority", "radix-ui"],
       "description": "A two-state button that can be either on or off.",
-      "docs": "Use it for: Toggle buttons for bold/italic/underline in editors, Settings switches (dark mode, notifications), Enable/disable feature flags, Mute/unmute audio or video controls, Pin/unpin items in lists.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add toggle",
+      "docs": "Use it for: Toggle buttons for bold/italic/underline in editors, Settings switches (dark mode, notifications), Enable/disable feature flags, Mute/unmute audio or video controls, Pin/unpin items in lists.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, It is a checkbox under its own words, so it goes with a form and needs no script, in the one build that Astro and Rust share.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add toggle",
       "files": [
         {
           "path": "components/registry/n2-primitives/toggle.tsx",
@@ -26361,7 +26434,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "It is a checkbox under its own words, so it goes with a form and needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -26384,7 +26458,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["class-variance-authority", "radix-ui"],
       "description": "A set of two-state buttons that can be toggled on or off.",
-      "docs": "Use it for: Text formatting toolbar (bold/italic/underline group), Alignment group (left/center/right/justify), View mode selection (grid/list/gallery), Time range picker (day/week/month/year), Multi-select filter groups in search.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add toggle-group",
+      "docs": "Use it for: Text formatting toolbar (bold/italic/underline group), Alignment group (left/center/right/justify), View mode selection (grid/list/gallery), Time range picker (day/week/month/year), Multi-select filter groups in search.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, One of them is a set of radio buttons, any of them a set of checkboxes, so it goes with a form and needs no script, in the one build that Astro and Rust share.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add toggle-group",
       "files": [
         {
           "path": "components/registry/n2-primitives/toggle-group.tsx",
@@ -26398,7 +26472,8 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "One of them is a set of radio buttons, any of them a set of checkboxes, so it goes with a form and needs no script, in the one build that Astro and Rust share"
         ],
         "hasDemo": true,
         "owner": "framework",

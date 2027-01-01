@@ -5,10 +5,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::given;
+use mzizi_core::Error;
 
 /// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,6 +58,31 @@ impl Default for RenderProps {
             described_by: None,
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            id: given.must("id")?,
+            name: given.text("name"),
+            value: given.text_or("value", own.value),
+            rows: given.count("rows")?.unwrap_or(own.rows),
+            placeholder: given.text("placeholder"),
+            label: given.text("label"),
+            maxlength: given.count("maxlength")?,
+            required: given.is("required"),
+            disabled: given.is("disabled"),
+            readonly: given.is("readonly"),
+            invalid: given.is("invalid"),
+            described_by: given.text("describedBy"),
+        }
+    })
 }
 
 /// The textarea as a node tree.

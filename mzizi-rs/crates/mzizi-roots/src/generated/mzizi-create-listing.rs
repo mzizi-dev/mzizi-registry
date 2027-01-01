@@ -15,10 +15,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, icon, words};
+use mzizi_core::Error;
 
 /// A cover to choose.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -89,6 +91,41 @@ impl Default for RenderProps {
             children: Vec::new(),
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            title: given.must("title")?,
+            cancel_href: given.must("cancelHref")?,
+            cancel_label: given.text_or("cancelLabel", own.cancel_label),
+            covers: given.each("covers", |c| {
+                Ok(Cover {
+                    value: c.must("value")?,
+                    label: c.must("label")?,
+                    tone: c.must("tone")?,
+                })
+            })?,
+            cover: given.text("cover"),
+            cover_legend: given.text_or("coverLegend", own.cover_legend),
+            photo: given.is("photo"),
+            photo_label: given.text_or("photoLabel", own.photo_label),
+            submit: given.text_or("submit", own.submit),
+            sending: given.is("sending"),
+            sending_label: given.text_or("sendingLabel", own.sending_label),
+            disabled: given.is("disabled"),
+            error: given.text("error"),
+            action: given.text("action"),
+            id: given.text_or("id", own.id),
+            children: given.slot("default").into_iter().collect(),
+        }
+    })
 }
 
 /// The page as a node tree.

@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "`empty` with its two actions as props: the one thing to do about it, and another way.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-empty-state",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziEmptyState.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-empty-state",

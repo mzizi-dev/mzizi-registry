@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "The short messages that come up at the edge of a page: \"Saved\", or what went wrong.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "sonner",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Sonner.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "sonner",
@@ -49,12 +54,6 @@
       "required": false,
       "default": "Close",
       "description": "What closing one is called."
-    },
-    {
-      "name": "coreSrc",
-      "type": "string",
-      "required": false,
-      "description": "The address of `mzizi-core-feedback.wasm`, for a page that runs `setupCore`."
     }
   ],
   "slots": [],

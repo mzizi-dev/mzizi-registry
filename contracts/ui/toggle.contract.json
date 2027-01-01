@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "One thing that is on or off and looks like a button: mute, bold, save for later. It is a checkbox under its own words, so it goes with a form and needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "toggle",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Toggle.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "toggle",

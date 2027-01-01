@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A box to tick, with its words beside it. It is the browser's own checkbox, drawn in Mzizi's look.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "checkbox",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Checkbox.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "checkbox",

@@ -16,10 +16,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::forms::rating::{self, Props, Star};
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{given, icon, words};
 
@@ -94,6 +96,30 @@ fn star(star: &Star) -> Node {
                 .child(icon("star")),
         )
         .into()
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::new(rating::props(given.props)?);
+        RenderProps {
+            name: given.text("name"),
+            legend: given.text_or("legend", own.legend),
+            show_value: given.is("showValue"),
+            size: given.one_of(
+                "size",
+                &[RatingSize::Sm, RatingSize::Default, RatingSize::Lg],
+                RatingSize::slug,
+            )?,
+            required: given.is("required"),
+            disabled: given.is("disabled"),
+            props: own.props,
+        }
+    })
 }
 
 /// The rating as a node tree.

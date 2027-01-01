@@ -5,10 +5,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{given, icon};
+use mzizi_core::Error;
 
 /// One of the answers.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -90,6 +92,48 @@ fn option(option: &SelectOption, chosen: Option<&str>) -> Node {
         .flag("disabled", option.disabled)
         .text(&option.label)
         .into()
+}
+
+fn read_option(o: Given<'_>) -> Result<SelectOption, Error> {
+    Ok(SelectOption {
+        value: o.must("value")?,
+        label: o.must("label")?,
+        disabled: o.is("disabled"),
+    })
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        id: given.must("id")?,
+        name: given.text("name"),
+        options: given.each("options", |o| {
+            if o.props.get("options").list().is_empty() {
+                read_option(o).map(SelectEntry::One)
+            } else {
+                Ok(SelectEntry::Group {
+                    label: o.must("label")?,
+                    options: o.each("options", read_option)?,
+                })
+            }
+        })?,
+        value: given.text("value"),
+        placeholder: given.text("placeholder"),
+        label: given.text("label"),
+        size: given.one_of(
+            "size",
+            &[SelectSize::Default, SelectSize::Sm],
+            SelectSize::slug,
+        )?,
+        required: given.is("required"),
+        disabled: given.is("disabled"),
+        invalid: given.is("invalid"),
+        described_by: given.text("describedBy"),
+    })
 }
 
 /// The select as a node tree.

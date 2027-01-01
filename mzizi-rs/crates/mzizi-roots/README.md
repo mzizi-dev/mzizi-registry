@@ -39,9 +39,12 @@ drawn by `styles/pattern/mzizi-map.css`. A page runs `setupTimelines` and `setup
 registry's `map-parts` once, and the app moves its own map on the events they send.
 
 The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mzizi-events.css`. Its rules (what can be
-chosen, how many, what it comes to) are in `mzizi-core`, which the Astro build and the page use too. Pass `core_src`, the
+chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too. Pass `core_src`, the
 address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
+
+A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The
+registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
 
 The four parts of a pay page are the same components as the Astro and React builds, and
 `styles/pattern/mzizi-payment.css` draws them all. Money is integer minor units and an ISO 4217 code

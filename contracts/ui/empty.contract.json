@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "Nothing here yet: what belongs here, and how to add it.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "empty",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Empty.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "empty",

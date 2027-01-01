@@ -4,9 +4,9 @@
 //! as JSON ([`mzizi_core::step`]). Nothing is kept between two calls.
 //!
 //! - Swift, Kotlin and anything else that can call C: `include/mzizi_core.h`.
-//! - A browser: the WebAssembly module, which `mzizi-core.js` in the registry loads.
+//! - A browser: the WebAssembly module, which `mzizi-core.ts` in the registry loads.
 
-#![cfg_attr(target_arch = "wasm32", no_std)]
+#![cfg_attr(all(target_arch = "wasm32", not(feature = "parts")), no_std)]
 
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
@@ -64,7 +64,7 @@ pub use native::{mzizi_core_free, mzizi_core_step};
 /// it, `done` gives all the memory back at once: nothing outlives a call, so there is nothing to keep
 /// count of, and the allocator is a pointer that moves forward. That, and no `std`, is most of the
 /// difference between this module and one of three times the size.
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", not(feature = "parts")))]
 mod page {
     extern crate alloc;
 
@@ -144,5 +144,58 @@ mod page {
     #[unsafe(no_mangle)]
     pub extern "C" fn done() {
         MEMORY.0.store(0, Relaxed);
+    }
+}
+
+/// The server's side: every part, drawn ([`mzizi_roots::draw`]).
+///
+/// It is called the way the page's module is. It is never sent to a browser, so it keeps Rust's own
+/// allocator and `std`, and gives each call's memory back itself.
+#[cfg(all(target_arch = "wasm32", feature = "parts"))]
+mod server {
+    use std::cell::RefCell;
+
+    thread_local! {
+        /// What this call holds.
+        static HELD: RefCell<Vec<Vec<u8>>> = const { RefCell::new(Vec::new()) };
+    }
+
+    fn hold(bytes: Vec<u8>) -> *mut u8 {
+        HELD.with_borrow_mut(|held| {
+            held.push(bytes);
+            held.last_mut()
+                .map_or(core::ptr::null_mut(), Vec::as_mut_ptr)
+        })
+    }
+
+    /// Memory for `len` bytes.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn alloc(len: usize) -> *mut u8 {
+        hold(vec![0; len])
+    }
+
+    /// One part. Its name is the first `part` bytes at `at`, and its input the rest.
+    ///
+    /// # Safety
+    ///
+    /// `at` came from [`alloc`] with this length since the last [`done`], and was filled.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn step(at: *const u8, len: usize, part: usize) -> *const u8 {
+        // SAFETY: the host promises it is ours and was filled.
+        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage (the host fills what `alloc` gave it, as SAFETY says)
+        let given = unsafe { core::slice::from_raw_parts(at, len) };
+        let (name, input) = given.split_at(part.min(len));
+        let text = |bytes| core::str::from_utf8(bytes).unwrap_or_default();
+        let answer = mzizi_roots::draw::draw(text(name), text(input));
+        let mut out = Vec::with_capacity(answer.len() + 4);
+        out.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+        out.extend_from_slice(answer.as_bytes());
+        hold(out)
+    }
+
+    /// The answer was read. Every pointer from before this is over.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn done() {
+        HELD.with_borrow_mut(Vec::clear);
     }
 }

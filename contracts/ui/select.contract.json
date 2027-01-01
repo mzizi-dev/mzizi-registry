@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "One answer from a list too long to show. It is the browser's own select, so a phone opens its own picker and a keyboard types to find.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "select",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Select.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "select",

@@ -14,11 +14,13 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws its chips and `mzizi-forms.css` the rest.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use super::toggle::{ToggleSize, ToggleVariant, face};
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, keep, words};
+use mzizi_core::Error;
 
 /// One of the chips.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -79,6 +81,42 @@ pub struct RenderProps {
     pub found: Option<String>,
     /// The words on the rest.
     pub labels: Labels,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        legend: given.must("legend")?,
+        name: given.must("name")?,
+        options: given.each("options", |o| {
+            Ok(FilterOption {
+                value: o.must("value")?,
+                label: o.must("label")?,
+                count: o.count("count")?,
+                icon: o.text("icon"),
+                disabled: o.is("disabled"),
+            })
+        })?,
+        value: given.texts("value"),
+        single: given.text("type").as_deref() == Some("single"),
+        action: given.text("action"),
+        keep: given.pairs("keep"),
+        clear_href: given.text("clearHref"),
+        found: given.text("found"),
+        labels: {
+            let own = Labels::default();
+            let g = given.of("labels");
+            Labels {
+                all: g.text_or("all", own.all),
+                apply: g.text_or("apply", own.apply),
+                clear: g.text_or("clear", own.clear),
+            }
+        },
+    })
 }
 
 /// The bar as a node tree.

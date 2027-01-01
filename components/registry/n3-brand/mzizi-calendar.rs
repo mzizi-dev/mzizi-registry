@@ -6,12 +6,14 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::date::{Date, Month};
 use mzizi_core::forms::calendar::{self as rules, DayView, Props};
 
-use super::calendar::{Labels, month, number, start};
+use super::calendar::{Labels, day_of, labels, month, month_of, number, start};
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, keep, words};
 
@@ -66,6 +68,32 @@ impl RenderProps {
             children: Vec::new(),
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::new(rules::props(given.props)?);
+        RenderProps {
+            month: month_of(given)?,
+            chosen: day_of(given, "chosen")?,
+            title: given.text_or("title", own.title),
+            action: given.text("action"),
+            keep: given.pairs("keep"),
+            loading: given.is("loading"),
+            error: given.text("error"),
+            retry_href: given.text("retryHref"),
+            retry_label: given.text_or("retryLabel", own.retry_label),
+            labels: labels(given),
+            id: given.text_or("id", own.id),
+            children: given.slot("default").into_iter().collect(),
+            props: own.props,
+        }
+    })
 }
 
 /// The calendar as a node tree.

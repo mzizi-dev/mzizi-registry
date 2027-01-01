@@ -14,10 +14,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{El, Node, el, render_to_string};
 use crate::parts::{given, icon};
+use mzizi_core::Error;
 
 /// How it looks before it is pressed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -112,6 +114,33 @@ pub(crate) fn face(
                 .child(after),
         )
         .into()
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        label: given.must("label")?,
+        name: given.must("name")?,
+        value: given.text("value"),
+        on: given.is("on"),
+        icon: given.text("icon"),
+        hide_label: given.is("hideLabel"),
+        variant: given.one_of(
+            "variant",
+            &[ToggleVariant::Default, ToggleVariant::Outline],
+            ToggleVariant::slug,
+        )?,
+        size: given.one_of(
+            "size",
+            &[ToggleSize::Default, ToggleSize::Sm],
+            ToggleSize::slug,
+        )?,
+        disabled: given.is("disabled"),
+    })
 }
 
 /// The toggle as a node tree.

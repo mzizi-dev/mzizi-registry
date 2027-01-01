@@ -72,6 +72,10 @@ pub enum Node {
     Text(String),
     /// Nodes with no element around them, written one after another.
     Fragment(Vec<Node>),
+    /// A place for content the host has and this crate never sees: an Astro slot, a React child. It
+    /// holds the place's name. [`render_to_string`] writes `<!--mzizi-slot:name-->`, which no text
+    /// or attribute can forge, because both have their `<` escaped; the host puts its content there.
+    Slot(&'static str),
 }
 
 /// Tags with no closing tag and no children, as the language's renderer writes them.
@@ -285,10 +289,23 @@ impl El {
 /// Whether `name` is a plain HTML name, for an attribute or a tag: an ASCII letter, then ASCII
 /// letters, digits and `-`. Nothing else (no space, quote, `=`, `>` or `/`) can end a tag or an
 /// attribute early.
-fn is_plain_name(name: &str) -> bool {
+pub(crate) fn is_plain_name(name: &str) -> bool {
     let mut chars = name.chars();
     matches!(chars.next(), Some(c) if c.is_ascii_alphabetic())
         && chars.all(|c| c.is_ascii_alphanumeric() || c == '-')
+}
+
+/// Whether a node is ever written: an element with a bad tag, or one whose content is raw text, is not.
+pub(crate) fn is_drawn(node: &Node) -> bool {
+    match node {
+        Node::Element { tag, .. } => {
+            is_plain_name(tag)
+                && !RAW_TEXT_TAGS
+                    .iter()
+                    .any(|raw| tag.eq_ignore_ascii_case(raw))
+        }
+        _ => true,
+    }
 }
 
 /// Escape `value` for text and for double-quoted attribute values.
@@ -339,6 +356,13 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
     }
     match node {
         Node::Text(text) => out.push_str(&escape(text)),
+        Node::Slot(name) => {
+            if is_plain_name(name) {
+                out.push_str("<!--mzizi-slot:");
+                out.push_str(name);
+                out.push_str("-->");
+            }
+        }
         Node::Fragment(nodes) => {
             for child in nodes {
                 write_node(out, child, depth + 1);
@@ -349,11 +373,7 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
             attrs,
             children,
         } => {
-            if !is_plain_name(tag)
-                || RAW_TEXT_TAGS
-                    .iter()
-                    .any(|raw| tag.eq_ignore_ascii_case(raw))
-            {
+            if !is_drawn(node) {
                 return;
             }
             out.push('<');
@@ -389,6 +409,21 @@ mod tests {
     #[test]
     fn escapes_the_five_characters_as_decimal_references() {
         assert_eq!(escape(r#"&<>"'"#), "&#38;&#60;&#62;&#34;&#39;");
+    }
+
+    #[test]
+    fn a_slot_is_a_place_no_text_can_forge() {
+        let forged = "<!--mzizi-slot:default-->";
+        let node = Node::element(
+            "p",
+            &[("title", forged)],
+            vec![Node::text(forged), Node::Slot("default")],
+        );
+        assert_eq!(
+            render_to_string(&[node]).matches(forged).count(),
+            1,
+            "only the slot itself"
+        );
     }
 
     #[test]

@@ -14,10 +14,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{Notes, given, icon, words};
+use mzizi_core::Error;
 
 /// One of the answers.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -61,6 +63,36 @@ pub struct RenderProps {
     pub disabled: bool,
     /// The id the parts' are built from. The name, unless it is given.
     pub id: Option<String>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        legend: given.must("legend")?,
+        name: given.must("name")?,
+        options: given.each("options", |o| {
+            Ok(RadioOption {
+                value: o.must("value")?,
+                label: o.must("label")?,
+                note: o.text("note"),
+                icon: o.text("icon"),
+                disabled: o.is("disabled"),
+            })
+        })?,
+        value: given.text("value"),
+        empty: given.text("empty"),
+        hint: given.text("hint"),
+        error: given.text("error"),
+        hide_legend: given.is("hideLegend"),
+        horizontal: given.text("orientation").as_deref() == Some("horizontal"),
+        required: given.is("required"),
+        disabled: given.is("disabled"),
+        id: given.text("id"),
+    })
 }
 
 /// The group as a node tree.

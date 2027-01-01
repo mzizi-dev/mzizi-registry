@@ -9,11 +9,13 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::feedback::toasts::{self, Kind, Props, Toast};
 use mzizi_core::json::Json;
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{given, icon, words};
 
@@ -133,6 +135,33 @@ fn place(at: usize, toast: Option<&Toast>, close: &str) -> Node {
                 .child(icon("close")),
         )
         .into()
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            props: Props {
+                duration: given.count("duration")?.unwrap_or(own.props.duration),
+                limit: given.count("limit")?.unwrap_or(own.props.limit),
+            },
+            messages: given.each("messages", |m| {
+                Ok(Message {
+                    kind: Kind::parse(&m.text("kind").unwrap_or_default()),
+                    text: m.must("text")?,
+                    action: m.text("action"),
+                })
+            })?,
+            label: given.text_or("label", own.label),
+            close: given.text_or("close", own.close),
+            core_src: given.text("coreSrc"),
+        }
+    })
 }
 
 /// The place for messages as a node tree.

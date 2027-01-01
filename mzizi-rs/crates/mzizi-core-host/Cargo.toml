@@ -29,6 +29,10 @@ default = ["events", "feedback", "forms"]
 events = ["mzizi-core/events"]
 feedback = ["mzizi-core/feedback"]
 forms = ["mzizi-core/forms"]
+# Every part, drawn, for the server of an Astro or a React app. Built by itself, without a family.
+parts = ["dep:mzizi-roots"]
 
 [dependencies]
 mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false }
+# The parts are drawn by the same code a Rust app calls.
+mzizi-roots = { path = "../mzizi-roots", version = "0.29.0", default-features = false, optional = true }

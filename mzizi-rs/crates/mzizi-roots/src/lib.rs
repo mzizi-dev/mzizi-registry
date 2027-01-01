@@ -29,6 +29,7 @@
 //! ```
 
 pub mod components;
+pub mod draw;
 pub mod node;
 mod parts;
 

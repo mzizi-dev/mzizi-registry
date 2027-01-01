@@ -15,10 +15,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-theme.css` draws its button.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, icon, keep};
+use mzizi_core::Error;
 
 /// The theme a page is in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -106,6 +108,29 @@ pub struct RenderProps {
     pub back: Option<String>,
     /// What the button is called.
     pub labels: Labels,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        theme: Theme::parse(&given.text("theme").unwrap_or_default()),
+        action: given.must("action")?,
+        name: given.text("name"),
+        back: given.text("back"),
+        labels: {
+            let own = Labels::default();
+            let g = given.of("labels");
+            Labels {
+                system: g.text_or("system", own.system),
+                light: g.text_or("light", own.light),
+                dark: g.text_or("dark", own.dark),
+            }
+        },
+    })
 }
 
 /// The toggle as a node tree.

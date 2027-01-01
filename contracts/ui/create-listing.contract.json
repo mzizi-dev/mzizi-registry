@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "The page a person makes something on: an event, a group, a listing. A bar to leave by, a cover, the fields the app puts in it, and one button at the bottom.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-create-listing",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CreateListing.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-create-listing",
@@ -151,7 +156,7 @@
         "action": "/events"
       },
       "slots": {
-        "default": "<div data-slot='form-section'><label for='name'>Name</label><input id='name' name='name'></div>"
+        "default": "<div data-slot='form-section'><label data-slot='label' for='name'>Name</label><input data-slot='input' id='name' name='name'></div>"
       }
     },
     "plain": {

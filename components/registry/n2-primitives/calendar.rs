@@ -10,12 +10,14 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::date::{Date, Month};
 use mzizi_core::forms::calendar::{self, DayView, Props, State, View};
 use mzizi_core::json::Json;
 
+use crate::draw::Given;
 use crate::node::{El, Node, el, render_to_string};
 use crate::parts::{Notes, given, icon, words};
 
@@ -186,6 +188,57 @@ pub(crate) fn month(
 /// The number of a day.
 pub(crate) fn number(day: &DayView) -> El {
     words("span", "calendar-number", &day.date.day.to_string())
+}
+
+/// The month the app shows first, read for both calendars.
+pub(crate) fn month_of(given: Given<'_>) -> Result<Option<Month>, Error> {
+    given
+        .text("month")
+        .map(|m| Month::parse(&m).ok_or_else(|| Error::new(format!("month is not a month: {m}"))))
+        .transpose()
+}
+
+/// A day by its name, read for both calendars.
+pub(crate) fn day_of(given: Given<'_>, name: &str) -> Result<Option<Date>, Error> {
+    given
+        .text(name)
+        .filter(|d| !d.is_empty())
+        .map(|d| Date::parse(&d).ok_or_else(|| Error::new(format!("{name} is not a day: {d}"))))
+        .transpose()
+}
+
+/// The names of the two buttons, read for both calendars.
+pub(crate) fn labels(given: Given<'_>) -> Labels {
+    let own = Labels::default();
+    let g = given.of("labels");
+    Labels {
+        previous: g.text_or("previous", own.previous),
+        next: g.text_or("next", own.next),
+    }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::new(calendar::props(given.props)?);
+        RenderProps {
+            month: month_of(given)?,
+            chosen: day_of(given, "chosen")?,
+            legend: given.text_or("legend", own.legend),
+            name: given.text_or("name", own.name),
+            hint: given.text("hint"),
+            error: given.text("error"),
+            required: given.is("required"),
+            labels: labels(given),
+            id: given.text("id"),
+            core_src: given.text("coreSrc"),
+            props: own.props,
+        }
+    })
 }
 
 /// The calendar as a node tree.

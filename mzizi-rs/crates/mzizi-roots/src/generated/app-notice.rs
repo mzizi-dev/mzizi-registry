@@ -15,10 +15,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-shell.css` draws it, as it draws the Astro build.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, icon, words};
+use mzizi_core::Error;
 
 /// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -54,6 +56,27 @@ impl Default for RenderProps {
             id: "notice".to_owned(),
         }
     }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            title: given.must("title")?,
+            summary: given.text("summary"),
+            icon: given.text_or("icon", own.icon),
+            action: given.text("action"),
+            action_label: given.text("actionLabel"),
+            href: given.text("href"),
+            hidden: given.is("hidden"),
+            id: given.text_or("id", own.id),
+        }
+    })
 }
 
 /// The notice as a node tree.

@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "Something is on its way, and nobody knows how long it takes.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "spinner",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Spinner.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "spinner",

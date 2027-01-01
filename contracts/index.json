@@ -1015,7 +1015,7 @@
       "title": "Toggle",
       "version": "1.0.0",
       "file": "ui/toggle.contract.json",
-      "astro": null,
+      "astro": "toggle",
       "tsx": null,
       "rs": "toggle"
     },
@@ -1024,7 +1024,7 @@
       "title": "ToggleGroup",
       "version": "1.0.0",
       "file": "ui/toggle-group.contract.json",
-      "astro": null,
+      "astro": "toggle-group",
       "tsx": null,
       "rs": "toggle-group"
     },
@@ -1033,7 +1033,7 @@
       "title": "ThemeToggle",
       "version": "1.0.0",
       "file": "ui/theme-toggle.contract.json",
-      "astro": null,
+      "astro": "theme-toggle",
       "tsx": null,
       "rs": "theme-toggle"
     },
@@ -1042,7 +1042,7 @@
       "title": "Checkbox",
       "version": "1.0.0",
       "file": "ui/checkbox.contract.json",
-      "astro": null,
+      "astro": "checkbox",
       "tsx": null,
       "rs": "checkbox"
     },
@@ -1051,7 +1051,7 @@
       "title": "Switch",
       "version": "1.0.0",
       "file": "ui/switch.contract.json",
-      "astro": null,
+      "astro": "switch",
       "tsx": null,
       "rs": "switch"
     },
@@ -1060,7 +1060,7 @@
       "title": "RadioGroup",
       "version": "1.0.0",
       "file": "ui/radio-group.contract.json",
-      "astro": null,
+      "astro": "radio-group",
       "tsx": null,
       "rs": "radio-group"
     },
@@ -1069,7 +1069,7 @@
       "title": "Select",
       "version": "1.0.0",
       "file": "ui/select.contract.json",
-      "astro": null,
+      "astro": "select",
       "tsx": null,
       "rs": "select"
     },
@@ -1078,7 +1078,7 @@
       "title": "Textarea",
       "version": "1.0.0",
       "file": "ui/textarea.contract.json",
-      "astro": null,
+      "astro": "textarea",
       "tsx": null,
       "rs": "textarea"
     },
@@ -1087,7 +1087,7 @@
       "title": "Rating",
       "version": "1.0.0",
       "file": "ui/rating.contract.json",
-      "astro": null,
+      "astro": "rating",
       "tsx": null,
       "rs": "rating"
     },
@@ -1096,7 +1096,7 @@
       "title": "FilterBar",
       "version": "1.0.0",
       "file": "ui/filter-bar.contract.json",
-      "astro": null,
+      "astro": "filter-bar",
       "tsx": null,
       "rs": "filter-bar"
     },
@@ -1105,7 +1105,7 @@
       "title": "Calendar",
       "version": "1.0.0",
       "file": "ui/calendar.contract.json",
-      "astro": null,
+      "astro": "calendar",
       "tsx": null,
       "rs": "calendar"
     },
@@ -1114,7 +1114,7 @@
       "title": "MziziCalendar",
       "version": "1.0.0",
       "file": "ui/mzizi-calendar.contract.json",
-      "astro": null,
+      "astro": "mzizi-calendar",
       "tsx": null,
       "rs": "mzizi-calendar"
     },
@@ -1123,7 +1123,7 @@
       "title": "CreateListing",
       "version": "1.0.0",
       "file": "ui/create-listing.contract.json",
-      "astro": null,
+      "astro": "mzizi-create-listing",
       "tsx": null,
       "rs": "mzizi-create-listing"
     },
@@ -1132,7 +1132,7 @@
       "title": "Spinner",
       "version": "1.0.0",
       "file": "ui/spinner.contract.json",
-      "astro": null,
+      "astro": "spinner",
       "tsx": null,
       "rs": "spinner"
     },
@@ -1141,7 +1141,7 @@
       "title": "Progress",
       "version": "1.0.0",
       "file": "ui/progress.contract.json",
-      "astro": null,
+      "astro": "progress",
       "tsx": null,
       "rs": "progress"
     },
@@ -1150,7 +1150,7 @@
       "title": "Empty",
       "version": "1.0.0",
       "file": "ui/empty.contract.json",
-      "astro": null,
+      "astro": "empty",
       "tsx": null,
       "rs": "empty"
     },
@@ -1159,7 +1159,7 @@
       "title": "MziziEmptyState",
       "version": "1.0.0",
       "file": "ui/empty-state.contract.json",
-      "astro": null,
+      "astro": "mzizi-empty-state",
       "tsx": null,
       "rs": "mzizi-empty-state"
     },
@@ -1168,7 +1168,7 @@
       "title": "MziziAlertBanner",
       "version": "1.0.0",
       "file": "ui/alert-banner.contract.json",
-      "astro": null,
+      "astro": "mzizi-alert-banner",
       "tsx": null,
       "rs": "mzizi-alert-banner"
     },
@@ -1177,7 +1177,7 @@
       "title": "MziziNotificationItem",
       "version": "1.0.0",
       "file": "ui/notification-item.contract.json",
-      "astro": null,
+      "astro": "mzizi-notification-item",
       "tsx": null,
       "rs": "mzizi-notification-item"
     },
@@ -1186,7 +1186,7 @@
       "title": "Sonner",
       "version": "1.0.0",
       "file": "ui/sonner.contract.json",
-      "astro": null,
+      "astro": "sonner",
       "tsx": null,
       "rs": "sonner"
     }

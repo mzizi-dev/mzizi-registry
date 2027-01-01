@@ -5,10 +5,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use super::toggle::{ToggleSize, ToggleVariant, face};
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
 /// One of the toggles.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -44,6 +46,36 @@ pub struct RenderProps {
     pub size: ToggleSize,
     /// None can be pressed.
     pub disabled: bool,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        legend: given.must("legend")?,
+        name: given.must("name")?,
+        options: given.each("options", |o| {
+            Ok(ToggleOption {
+                value: o.must("value")?,
+                label: o.must("label")?,
+                icon: o.text("icon"),
+                disabled: o.is("disabled"),
+            })
+        })?,
+        value: given.texts("value"),
+        multiple: given.text("type").as_deref() == Some("multiple"),
+        show_legend: given.is("showLegend"),
+        vertical: given.text("orientation").as_deref() == Some("vertical"),
+        size: given.one_of(
+            "size",
+            &[ToggleSize::Default, ToggleSize::Sm],
+            ToggleSize::slug,
+        )?,
+        disabled: given.is("disabled"),
+    })
 }
 
 /// The group as a node tree.

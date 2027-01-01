@@ -299,7 +299,7 @@ describe.each([
   ],
   [
     "mzizi-events.css",
-    "n3-brand/mzizi-registration-card.astro",
+    "n3-brand/mzizi-registration-card.rs",
     ["registration-tier"],
   ],
   [

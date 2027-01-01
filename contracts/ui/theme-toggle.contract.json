@@ -7,7 +7,12 @@
   "kind": "shell",
   "summary": "One button that steps through automatic, light and dark, and says which one is on. It sends the next one to the app, which keeps it and draws the page in it.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "theme-toggle",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ThemeToggle.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "theme-toggle",

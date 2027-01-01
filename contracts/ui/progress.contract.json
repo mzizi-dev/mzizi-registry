@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "How far something is. It is the browser's own progress bar, with its name and its number in words.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "progress",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Progress.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "progress",

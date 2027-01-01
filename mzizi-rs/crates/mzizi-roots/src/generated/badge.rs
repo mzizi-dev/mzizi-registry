@@ -17,7 +17,9 @@
 //! A badge is not interactive on its own. When a consumer wraps it in a link, the link is the
 //! target and the badge inherits its hit area.
 
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
+use mzizi_core::Error;
 
 /// Visual treatment. Matches the `badge` contract's six variants.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -61,6 +63,30 @@ pub struct RenderProps {
     pub class: String,
     /// The label text, escaped when written.
     pub text: String,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        variant: given.one_of(
+            "variant",
+            &[
+                BadgeVariant::Default,
+                BadgeVariant::Secondary,
+                BadgeVariant::Destructive,
+                BadgeVariant::Outline,
+                BadgeVariant::Ghost,
+                BadgeVariant::Link,
+            ],
+            BadgeVariant::slug,
+        )?,
+        class: given.text("class").unwrap_or_default(),
+        text: given.must("text")?,
+    })
 }
 
 /// The badge as a node tree.

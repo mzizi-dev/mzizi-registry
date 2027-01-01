@@ -17,10 +17,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
 use mzizi_core::feedback::notification::{Kind, initials};
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, icon, words};
 
@@ -108,6 +110,38 @@ fn picture(props: &RenderProps) -> Node {
                 .child(icon(props.kind.icon())),
         )
         .into()
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            kind: given
+                .text("kind")
+                .map_or(own.kind, |kind| Kind::parse(&kind)),
+            title: given.text_or("title", own.title),
+            message: given.text("message"),
+            time: given.text("time"),
+            datetime: given.text("datetime"),
+            read: given.is("read"),
+            unread_label: given.text_or("unreadLabel", own.unread_label),
+            actor: given.text("actor"),
+            image: given.text("image"),
+            href: given.text("href"),
+            state: match given.text("state").as_deref() {
+                Some("failed") => ItemState::Failed,
+                Some("missing") => ItemState::Missing,
+                _ if given.is("loading") => ItemState::Loading,
+                _ => ItemState::Ready,
+            },
+            state_text: given.text_or("stateText", own.state_text),
+        }
+    })
 }
 
 /// The row as a node tree.

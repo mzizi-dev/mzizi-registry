@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "Room for more than one line of writing. It grows with what is written, where the browser can.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "textarea",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Textarea.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "textarea",
