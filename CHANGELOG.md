@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Removed — the older copy of the beta site (2027-01-01)
+
+Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
+
 ### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
 
 Refs #710. Refs #702.
