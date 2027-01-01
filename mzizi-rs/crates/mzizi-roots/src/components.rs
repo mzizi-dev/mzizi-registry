@@ -79,6 +79,9 @@ pub mod registration_card;
 #[path = "generated/safe-area-frame.rs"]
 pub mod safe_area_frame;
 
+#[path = "generated/section-error-boundary.rs"]
+pub mod section_error_boundary;
+
 #[path = "generated/separator.rs"]
 pub mod separator;
 
@@ -117,6 +120,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("section-error-boundary", section_error_boundary::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
     ("skeleton", skeleton::CONTRACT),
     ("status-badge", status_badge::CONTRACT),

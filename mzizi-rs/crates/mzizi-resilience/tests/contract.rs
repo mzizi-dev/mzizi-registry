@@ -16,7 +16,7 @@ fn root() -> PathBuf {
 fn crate_sources() -> String {
     let base = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let mut text = String::new();
-    for dir in ["src", "tests"] {
+    for dir in ["src", "src/generated", "tests"] {
         for entry in fs::read_dir(base.join(dir)).unwrap() {
             let path = entry.unwrap().path();
             if path.extension().is_some_and(|e| e == "rs") {
@@ -66,7 +66,7 @@ fn every_lib_contract_is_held_by_real_tests_and_fixtures() {
         }
     }
     assert_eq!(
-        seen, 8,
-        "breaker, breaker set, retry, bulkhead, rate limiter, chain, last good, deadline"
+        seen, 9,
+        "breaker, breaker set, retry, bulkhead, rate limiter, chain, last good, deadline, section error"
     );
 }

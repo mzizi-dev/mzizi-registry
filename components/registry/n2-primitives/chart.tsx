@@ -5,6 +5,7 @@ import * as RechartsPrimitive from "recharts"
 import type { TooltipContentProps } from "recharts"
 import type { LegendPayload } from "recharts/types/component/DefaultLegendContent"
 
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
@@ -42,10 +43,19 @@ function ChartContainer({
   className,
   children,
   config,
+  label = "Chart",
+  state,
+  onRetry,
   ...props
 }: React.ComponentProps<"div"> & {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** What the chart is called where it stands: "<label> couldn't load" (default "Chart"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for its data went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
   config: ChartConfig
   children: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]
 }) {
@@ -86,8 +96,10 @@ function ChartContainer({
         )}
         {...props}
       >
-        <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>{children}</RechartsPrimitive.ResponsiveContainer>
+        <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+          <ChartStyle id={chartId} config={config} />
+          <RechartsPrimitive.ResponsiveContainer>{children}</RechartsPrimitive.ResponsiveContainer>
+        </SectionErrorBoundary>
       </div>
     </ChartContext.Provider>
   )

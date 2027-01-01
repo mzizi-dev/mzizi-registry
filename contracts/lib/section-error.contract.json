@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema/lib-contract.schema.json",
+  "name": "lib/section-error",
+  "title": "A failed part of a page",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "lib",
+  "summary": "What a failed part of a page says, where trying again leads, and when it may be drawn again. Every build of section-error-boundary draws these answers. It never sees the error itself, only whether the thing broke or isn't there.",
+  "implementations": {
+    "rs": {
+      "crate": "mzizi-resilience",
+      "module": "section_error"
+    },
+    "ts": {
+      "registry": "section-error",
+      "file": "components/registry/n5-resilience/section-error.ts"
+    },
+    "py": null
+  },
+  "operations": [
+    {
+      "signature": "State::of_status(status)",
+      "returns": "State",
+      "description": "Missing for 404, and Failed for every other status or none."
+    },
+    {
+      "signature": "words(section, state, tries)",
+      "returns": "Words",
+      "description": "The icon, the title and the message for a part, by the name a reader knows it by."
+    },
+    {
+      "signature": "retry_address(path_and_query)",
+      "returns": "String",
+      "description": "The page's own address, with exactly one slash at the start, so that it never names another site."
+    },
+    {
+      "signature": "Guard::worked()",
+      "returns": "()",
+      "description": "The part was drawn and did not fail. The next failure is a new one."
+    },
+    {
+      "signature": "Guard::retry(asked)",
+      "returns": "()",
+      "description": "The reader asked for it again. `asked` says that its data was asked for too, and comes later."
+    },
+    {
+      "signature": "Guard::moved(now)",
+      "returns": "bool",
+      "description": "The page's address changed. True: draw the part again."
+    },
+    {
+      "signature": "Guard::changed(now)",
+      "returns": "bool",
+      "description": "The part is about another thing now. True: draw the part again."
+    },
+    {
+      "signature": "Guard::arrived(now)",
+      "returns": "bool",
+      "description": "The host was handed a new part. True only when one was on its way."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "same-words",
+      "text": "Every build says the same words for the same failure.",
+      "test": "a_failed_part_says_the_same_in_every_build"
+    },
+    {
+      "id": "own-site",
+      "text": "Trying again never leads to another site.",
+      "test": "trying_again_never_leads_to_another_site"
+    },
+    {
+      "id": "same-rules",
+      "text": "Every build draws a failed part again by the same rules.",
+      "test": "a_failed_part_is_drawn_again_by_the_same_rules_in_every_build"
+    },
+    {
+      "id": "expected-only",
+      "text": "A new part counts only when one was on its way.",
+      "test": "a_new_part_counts_only_when_one_was_on_its_way"
+    },
+    {
+      "id": "no-circles",
+      "text": "A failure that draws the page again stops after five in a row.",
+      "test": "a_page_that_draws_in_circles_stops"
+    },
+    {
+      "id": "clock-steps-back",
+      "text": "A clock that steps back does not start the count again.",
+      "test": "a_clock_that_steps_back_does_not_start_the_count_again"
+    }
+  ],
+  "fixtures": ["section-error.json"],
+  "gaps": ["No Python build: nothing in Python draws a page yet."]
+}
