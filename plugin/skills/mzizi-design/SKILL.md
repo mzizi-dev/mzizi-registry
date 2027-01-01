@@ -273,11 +273,13 @@ Create static HTML files for the user to view. `@import` `tokens-update.css` at 
 
 ### When working on production code
 
-Use the registry's components, never hand-rolled copies. **Rust first:** Mzizi Roots is the lead build (`cargo add mzizi-roots`; see the `mzizi-roots` skill). The React build installs by absolute URL, for existing React apps:
+Use the registry's components, never hand-rolled copies. `mz add` puts one into the project, in the build that fits it: Astro, React, or the crate to depend on in Rust, which is the lead build.
 
 ```bash
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>
+npx @nyuchi/mzizi-cli add <name>     # or: mz add <name>
 ```
+
+The `mzizi-roots` skill says what it writes, and when to depend on `@bundu/ui` instead. Run `mz floor` on the result: it fails on spacing under the floor.
 
 Take CSS variables from `tokens-update.css` or `tokens/palette.css` in this skill — it is generated from `palette.canonical.json` and carries all 21 families. The upstream equivalent is `mzizi-registry/styles/globals.css`, which is generated from the same canon. There is no database to refresh from.
 
