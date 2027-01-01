@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  revenue: { label: "Revenue", color: "var(--color-cobalt, #00B0FF)" },
+  revenue: { label: "Revenue", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartTooltipFormatter({ loading = false }: { loading?: boolean } = {}) {

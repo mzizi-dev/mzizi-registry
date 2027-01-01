@@ -112,7 +112,7 @@ export function MziziContentComposer({
                 {onAttachMedia && (
                   <button
                     onClick={onAttachMedia}
-                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     aria-label="Attach media"
                   >
                     <Camera className="size-5" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function MziziContentComposer({
                 {onMention && (
                   <button
                     onClick={onMention}
-                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     aria-label="Mention someone"
                   >
                     <AtSign className="size-5" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function MziziContentComposer({
               className={cn(
                 "h-control-lg pointer-coarse:h-touch-min rounded-full px-5 text-sm font-medium transition-opacity",
                 text.trim() && !submitting
-                  ? "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+                  ? "bg-primary text-primary-foreground hover:opacity-80"
                   : "cursor-not-allowed bg-muted text-muted-foreground"
               )}
             >

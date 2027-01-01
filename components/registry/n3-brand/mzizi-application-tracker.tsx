@@ -83,7 +83,7 @@ export function MziziApplicationTracker({
       aria-label="Application stages"
       onClick={onClick}
       className={cn(
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         onClick && "cursor-pointer",
         className
@@ -105,11 +105,11 @@ export function MziziApplicationTracker({
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full text-sm",
                   s.stage === "rejected" || s.stage === "withdrawn"
-                    ? "bg-[var(--status-error,#FF5252)]/10 text-red-400"
+                    ? "bg-destructive/10 text-destructive-text"
                     : s.active
-                      ? "bg-[var(--color-gold,#FFD740)]/20 text-[var(--color-gold-text,#FFD740)]"
+                      ? "bg-status-warning-container text-status-warning-on-container"
                       : s.date
-                        ? "bg-[var(--color-malachite,#64FFDA)]/20 text-[var(--color-malachite-text,#64FFDA)]"
+                        ? "bg-status-success-container text-status-success-on-container"
                         : "bg-muted text-muted-foreground/40"
                 )}
               >

@@ -119,9 +119,9 @@ export function MziziHealthDashboard({
                   className={cn(
                     "inline-flex items-center gap-2 text-sm font-medium",
                     v.trend === "up"
-                      ? "text-[var(--status-success,#22C55E)]"
+                      ? "text-status-success-text"
                       : v.trend === "down"
-                        ? "text-red-400"
+                        ? "text-destructive-text"
                         : "text-muted-foreground"
                   )}
                 >
@@ -138,7 +138,7 @@ export function MziziHealthDashboard({
           <p className="text-sm font-semibold text-muted-foreground">Upcoming</p>
           {appointments.slice(0, 2).map((a, i) => (
             <div key={i} className="flex items-center gap-3">
-              <div className="flex size-8 items-center justify-center rounded-full bg-[var(--status-success,#22C55E)]/10 text-sm">
+              <div className="flex size-8 items-center justify-center rounded-full bg-status-success/10 text-sm">
                 <Building2 className="size-4" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
@@ -160,7 +160,7 @@ export function MziziHealthDashboard({
                 className={cn(
                   "flex h-6 min-w-6 items-center justify-center rounded-full border-2 text-sm leading-none",
                   m.taken
-                    ? "border-[var(--status-success,#22C55E)] bg-[var(--status-success,#22C55E)]/20 text-[var(--status-success,#22C55E)]"
+                    ? "border-status-success bg-status-success-container text-status-success-on-container"
                     : "border-border text-transparent"
                 )}
               >
@@ -183,7 +183,7 @@ export function MziziHealthDashboard({
         <div className="border-t border-border p-3">
           <button
             onClick={onViewAll}
-            className="flex h-12 w-full items-center justify-center rounded-full bg-[var(--status-success,#22C55E)] text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             View All Health Data
           </button>

@@ -3,7 +3,7 @@
   "name": "app/form-field",
   "title": "FormField",
   "version": "1.3.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid. The control is an input, a textarea, a native select, a checkbox, a switch or a radio group.",
   "implementations": {

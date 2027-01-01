@@ -78,13 +78,13 @@ export function MziziCommuteCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-full bg-[var(--color-gold,#FFD740)]/10 text-lg">
+        <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-lg">
           <ModeIcon className="size-5" aria-hidden="true" />
           <span className="sr-only">{mode}</span>
         </div>
@@ -121,7 +121,7 @@ export function MziziCommuteCard({
               e.stopPropagation()
               onStart()
             }}
-            className="h-control-lg pointer-coarse:h-touch-min inline-flex items-center gap-2 rounded-full bg-[var(--color-gold,#FFD740)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+            className="h-control-lg pointer-coarse:h-touch-min inline-flex items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
             Go
             <ArrowRight className="size-4" aria-hidden="true" />

@@ -167,7 +167,7 @@ export const semanticColors: BrandColorToken[] = [
   {
     name: "brand-accent",
     usage:
-      "The one saturated brand fill per product, for accent fills and CTAs, with --brand-accent-foreground on it. The registry default is gold; each product sets it to its own ecosystem mineral (see `ecosystem`: tanzanite for Mukoko, gold for Nyuchi, sodalite for Shamwari, copper for Bundu). Distinct from the semantic --accent (a pale fill for hover/selected states).",
+      "A second brand colour for accent fills and the page wash, with --brand-accent-foreground on it. It follows --primary unless a product names one (Mukoko Circles: terracotta). Actions take --primary. Distinct from the semantic --accent (a pale fill for hover/selected states).",
     colorType: "semantic",
     darkValue: "#FFD740",
     lightValue: "#7A5C00",
@@ -231,7 +231,7 @@ export const semanticColors: BrandColorToken[] = [
   {
     name: "primary",
     usage:
-      "Ink: near-black in light, near-white in dark. The default button, checked controls and active states use it, so the UI is ink-first and colour is kept for meaning. A product's saturated colour is --brand-accent, not --primary. Cobalt is for links and info only (see the info token).",
+      "The product's action colour: the main button, the chosen item, the unread mark, checked controls. Each product sets it to its own ecosystem mineral (see `ecosystem`), and that one setting recolours every part. Cobalt is for information only (see the info token).",
     colorType: "semantic",
     darkValue: "#F5F5F4",
     lightValue: "#141413",

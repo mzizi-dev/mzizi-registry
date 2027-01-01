@@ -46,8 +46,8 @@ function StatsCard({
               <span
                 className={cn(
                   "inline-flex items-center gap-2",
-                  trend === "up" && "text-[var(--status-success,var(--color-malachite,#64FFDA))]",
-                  trend === "down" && "text-destructive"
+                  trend === "up" && "text-status-success-text",
+                  trend === "down" && "text-destructive-text"
                 )}
               >
                 {trend === "up" && <TrendingUp className="size-3" />}

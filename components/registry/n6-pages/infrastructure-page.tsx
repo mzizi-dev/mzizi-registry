@@ -76,12 +76,12 @@ export function InfrastructurePage({
                   style={{
                     backgroundColor:
                       s.status === "operational"
-                        ? "var(--health-operational, var(--status-success, var(--color-malachite, #64FFDA)))"
+                        ? "var(--status-success)"
                         : s.status === "degraded"
-                          ? "var(--health-degraded, var(--status-warning, var(--color-gold, #FFD740)))"
+                          ? "var(--status-warning)"
                           : s.status === "outage"
-                            ? "var(--health-outage, var(--destructive, #FF5252))"
-                            : "var(--health-maintenance, var(--status-info, var(--color-cobalt, #00B0FF)))",
+                            ? "var(--destructive)"
+                            : "var(--status-info)",
                   }}
                 />
               </div>

@@ -81,7 +81,7 @@ export function MziziPhraseCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
@@ -96,7 +96,7 @@ export function MziziPhraseCard({
               {phrase}
             </p>
             {pronunciation && (
-              <p className="text-xs text-[var(--color-cobalt-text,#00B0FF)] italic">/{pronunciation}/</p>
+              <p className="text-xs text-primary italic">/{pronunciation}/</p>
             )}
           </div>
           {onPlayAudio && (
@@ -105,7 +105,7 @@ export function MziziPhraseCard({
                 e.stopPropagation()
                 onPlayAudio()
               }}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 text-[var(--color-cobalt-text,#00B0FF)] transition-colors hover:bg-[var(--color-cobalt,#00B0FF)]/20"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20"
               aria-label="Play audio"
             >
               <Volume2 className="size-5" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function MziziPhraseCard({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {category && (
-              <span className="rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
+              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-foreground">
                 {category}
               </span>
             )}
@@ -133,7 +133,7 @@ export function MziziPhraseCard({
               {targetLanguage ? ` → ${targetLanguage}` : ""}
             </span>
             {mastered && (
-              <span className="inline-flex items-center gap-2 text-[var(--color-malachite-text,#64FFDA)]">
+              <span className="inline-flex items-center gap-2 text-status-success-text">
                 <Check className="size-4" aria-hidden="true" />
                 Mastered
               </span>
@@ -145,7 +145,7 @@ export function MziziPhraseCard({
                 e.stopPropagation()
                 onPractice()
               }}
-              className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-[var(--color-cobalt,#00B0FF)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+              className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-80"
             >
               Practice
             </button>

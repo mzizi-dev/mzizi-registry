@@ -51,7 +51,7 @@ describe("no coloured side stripe", () => {
     expectNoSideStripe(el);
     expect(el.className).toContain("shadow-soft");
     expect(el.className).toContain("px-3.5");
-    expect(el.innerHTML).toContain("var(--color-gold)");
+    expect(el.innerHTML).toContain("bg-gold-container");
   });
 
   it("mzizi-place-card row: the soft lift, no side edge, mineral only in the icon tile", () => {

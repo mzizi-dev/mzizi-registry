@@ -17,11 +17,11 @@ import {
    ═══════════════════════════════════════════════════════════════ */
 
 const MINERAL_COLORS = [
-  "var(--color-cobalt, #00B0FF)",
-  "var(--color-tanzanite, #B388FF)",
-  "var(--color-malachite, #64FFDA)",
-  "var(--color-gold, #FFD740)",
-  "var(--color-terracotta)",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
 ]
 
 const DEFAULT_DATA = [

@@ -30,10 +30,10 @@ interface MziziGaugeCardProps {
 }
 
 const mineralStrokes: Record<string, string> = {
-  cobalt: "var(--color-cobalt, #00B0FF)",
-  tanzanite: "var(--color-tanzanite, #B388FF)",
-  malachite: "var(--color-malachite, #64FFDA)",
-  gold: "var(--color-gold, #FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -85,7 +85,7 @@ export function MziziGaugeCard({
       role="article"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >

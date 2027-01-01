@@ -3,7 +3,7 @@
   "name": "ui/payment-method-picker",
   "title": "PaymentMethodPicker",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "How a person wants to pay: the app's own methods as radio buttons, and a phone number where one is needed. A plain form control with no script. It names, orders and chooses no provider.",
   "implementations": {

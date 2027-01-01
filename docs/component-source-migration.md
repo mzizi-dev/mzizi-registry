@@ -85,7 +85,7 @@ changelog, docs. Only the bytes moved.
 components/registry/n<N>-<label>/<name>.tsx
 ```
 
-e.g. `components/registry/n11-discovery/mzizi-seo.tsx`.
+e.g. `components/registry/n3-brand/mzizi-seo.tsx`.
 
 The directory mirrors the DNA helix so a directory listing teaches the model. Note the
 distinction that trips people up: the registry's `files[].path` (e.g.

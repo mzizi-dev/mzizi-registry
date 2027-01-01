@@ -42,10 +42,10 @@ const POSITION_CLASSES = {
 /** The dot before the title. A plain toast has none. */
 const TYPE_DOT: Record<string, string> = {
   default: "",
-  success: "bg-[var(--status-success,#64FFDA)]",
-  error: "bg-[var(--status-error,#FF5252)]",
-  warning: "bg-[var(--status-warning,#FFD740)]",
-  info: "bg-[var(--status-info,#00B0FF)]",
+  success: "bg-status-success",
+  error: "bg-destructive",
+  warning: "bg-status-warning",
+  info: "bg-status-info",
 }
 
 export function MziziToastProvider({

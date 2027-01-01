@@ -109,22 +109,22 @@ function MziziBalanceDisplay({
             label: "Send",
             icon: ArrowUpRight,
             action: onSend,
-            color: "var(--color-malachite,#64FFDA)",
+            color: "var(--primary)",
           },
           {
             label: "Receive",
             icon: ArrowDownLeft,
             action: onReceive,
-            color: "var(--color-cobalt,#00B0FF)",
+            color: "var(--primary)",
           },
-          { label: "Swap", icon: Repeat, action: onSwap, color: "var(--color-tanzanite,#B388FF)" },
+          { label: "Swap", icon: Repeat, action: onSwap, color: "var(--primary)" },
         ].map(
           (a) =>
             a.action && (
               <button
                 key={a.label}
                 onClick={a.action}
-                className="flex min-h-[48px] flex-1 flex-col items-center gap-2 rounded-[var(--radius-inner,7px)] py-3 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="flex min-h-[48px] flex-1 flex-col items-center gap-2 rounded-sm py-3 transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <div
                   className="flex size-10 items-center justify-center rounded-full"

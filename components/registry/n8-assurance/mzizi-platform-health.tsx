@@ -12,10 +12,10 @@ interface ServiceHealth {
 }
 
 const STATUS_CONFIG: Record<ServiceStatus, { color: string; label: string }> = {
-  operational: { color: "var(--health-operational, #22C55E)", label: "Operational" },
-  degraded: { color: "var(--health-degraded, #F59E0B)", label: "Degraded" },
-  outage: { color: "var(--health-outage, #EF4444)", label: "Outage" },
-  maintenance: { color: "var(--health-maintenance, #3B82F6)", label: "Maintenance" },
+  operational: { color: "var(--status-success)", label: "Operational" },
+  degraded: { color: "var(--status-warning)", label: "Degraded" },
+  outage: { color: "var(--destructive)", label: "Outage" },
+  maintenance: { color: "var(--status-info)", label: "Maintenance" },
   unknown: { color: "var(--color-muted-foreground)", label: "Unknown" },
 }
 

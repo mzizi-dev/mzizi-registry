@@ -29,7 +29,6 @@
 //! appear in at least one.
 
 use std::fs;
-use std::path::PathBuf;
 
 use dioxus::prelude::*;
 use mzizi_brand::*;
@@ -38,11 +37,13 @@ use mzizi_brand::*;
 mod contract_eval;
 use contract_eval::*;
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 /// Read a registry component's TypeScript source.
 fn tsx(name: &str) -> String {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n3-brand")
-        .join(format!("{name}.tsx"));
+    let path = registry_file(&format!("{name}.tsx"));
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }
@@ -153,7 +154,7 @@ fn alert_banner() -> Case {
         ],
         // A recorded CSP gap (#481): only these inline style properties.
         // No `border-left-color`: the banner draws no coloured side stripe (2026-12-22).
-        allowed_styles: &["background-color", "color", "font-family"],
+        allowed_styles: &["background-color", "font-family"],
     }
 }
 
@@ -616,7 +617,7 @@ fn every_variant_value_appears_in_the_typescript() {
 fn alert_banner_details_button_is_raised_to_the_touch_floor() {
     let ts = tsx("mzizi-alert-banner");
     assert!(
-        ts.contains("h-control pointer-coarse:h-touch-min rounded-full px-4"),
+        ts.contains("h-control pointer-coarse:h-touch-min rounded-full bg-primary px-4"),
         "the .tsx no longer ships the 45px touch details button — remove this divergence"
     );
 }

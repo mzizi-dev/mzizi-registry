@@ -37,7 +37,7 @@ function ProductCard({
           className="size-full object-cover"
         />
         {badge && (
-          <span className="absolute top-3 left-3 rounded-4xl bg-[var(--color-cobalt)] px-2.5 py-0.5 text-xs font-medium text-white">
+          <span className="absolute top-3 left-3 rounded-4xl bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground">
             {badge}
           </span>
         )}

@@ -45,7 +45,12 @@
         "./components/registry/n11-discovery/*",
         "./components/registry/n13-identity/*"
       ],
-      "@/hooks/*": ["./hooks/*", "./components/registry/n2-primitives/*"],
+      "@/hooks/*": [
+        "./hooks/*",
+        "./components/registry/n1-tokens/*",
+        "./components/registry/n2-primitives/*",
+        "./components/registry/n5-resilience/*"
+      ],
       "@/lib/*": [
         "./lib/*",
         "./components/registry/n1-tokens/*",
@@ -66,7 +71,7 @@
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": [
     "node_modules",
-    "components/registry/n10-documentation/mzizi-docs-api.ts",
+    "components/registry/n3-brand/mzizi-docs-api.ts",
     "plugin-dev/hooks"
   ]
 }

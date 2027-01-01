@@ -3,7 +3,7 @@
   "name": "app/profile-page",
   "title": "ProfilePage",
   "version": "1.0.0",
-  "node": 13,
+  "node": 6,
   "kind": "pattern",
   "summary": "A person's own Profile or Settings page inside AppShell: the card, the tab bar and what the open tab holds, at one width in every product.",
   "implementations": {

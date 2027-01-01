@@ -21,10 +21,10 @@ interface BadgeItem {
 }
 
 const rarityColors = {
-  common: "var(--status-neutral, #6B6B66)",
-  uncommon: "var(--color-cobalt,#00B0FF)",
-  rare: "var(--color-tanzanite,#B388FF)",
-  legendary: "var(--color-gold,#FFD740)",
+  common: "var(--status-neutral)",
+  uncommon: "var(--color-cobalt)",
+  rare: "var(--color-tanzanite)",
+  legendary: "var(--color-gold)",
 }
 
 interface MziziBadgeDisplayProps {
