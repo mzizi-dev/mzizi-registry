@@ -14,7 +14,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
 
-### Fixed — an amount can be typed with cents (2027-01-01, #PRNUM)
+### Fixed — an amount can be typed with cents (2027-01-01, #966)
 
 Closes #956. `currency-input`, `send-money-flow` and `split-bill` dropped the decimal point as it was typed, so 12.50 became 1250. The field now keeps what was typed while it still stands for the amount, through `readAmount` and `amountText`, new in `money`. In `send-money-flow` an amount can also be cleared.
 
