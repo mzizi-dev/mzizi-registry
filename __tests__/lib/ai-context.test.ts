@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest"
 import {
   aiContextPresets,
   generateAIContext,
-} from "@/components/registry/n10-documentation/mzizi-ai-context"
+} from "@/components/registry/n3-brand/mzizi-ai-context"
 
 const golden = (name: string) =>
   readFileSync(path.resolve(__dirname, `../fixtures/ai-context/${name}.txt`), "utf8")

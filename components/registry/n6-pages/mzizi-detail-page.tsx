@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ArrowLeft, ArrowUpRight, Heart } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -71,7 +72,7 @@ export function MziziDetailPage({
           backgroundPosition: "center",
           background: !coverUrl
             ? coverGradient ||
-              "linear-gradient(135deg, var(--brand-accent,var(--status-success, var(--color-malachite, #64FFDA)))/20, var(--muted))"
+              "linear-gradient(135deg, color-mix(in oklab, var(--primary) 20%, var(--muted)), var(--muted))"
             : undefined,
         }}
       >
@@ -93,7 +94,7 @@ export function MziziDetailPage({
                 className={cn(
                   "flex size-10 items-center justify-center rounded-full backdrop-blur-sm",
                   saved
-                    ? "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)]"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-background/80 text-foreground"
                 )}
                 aria-label={saved ? "Unsave" : "Save"}
@@ -116,7 +117,9 @@ export function MziziDetailPage({
 
       {/* Content body — overlaps hero slightly */}
       <div className="relative -mt-6 rounded-t-[var(--radius-xl,17px)] bg-background">
-        <div className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">{children}</div>
+        <div className="mx-auto max-w-2xl px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">
+          <PageErrorBoundary>{children}</PageErrorBoundary>
+        </div>
       </div>
 
       {/* Related items */}
@@ -126,7 +129,9 @@ export function MziziDetailPage({
             {relatedTitle && (
               <h3 className="mb-4 text-sm font-semibold text-foreground">{relatedTitle}</h3>
             )}
-            {relatedItems}
+            <SectionErrorBoundary section={relatedTitle ?? "This part"} level={3}>
+              {relatedItems}
+            </SectionErrorBoundary>
           </div>
         </div>
       )}
@@ -137,7 +142,7 @@ export function MziziDetailPage({
           <div className="mx-auto flex max-w-2xl gap-2">
             <button
               onClick={ctaAction}
-              className="h-14 flex-1 rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[15px] font-semibold text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+              className="h-14 flex-1 rounded-full bg-primary text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-80"
             >
               {ctaLabel}
             </button>

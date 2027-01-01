@@ -126,7 +126,7 @@ pub fn MziziUserCard(props: MziziUserCardProps) -> Element {
                 div { class: "flex items-center gap-2",
                     p { class: "truncate font-medium", "{props.name}" }
                     if let Some(role) = &props.role {
-                        span { class: "shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary", "{role}" }
+                        span { class: "shrink-0 rounded-4xl bg-primary/10 px-2 py-0.5 text-xs font-medium text-foreground", "{role}" }
                     }
                 }
                 if let Some(email) = &props.email {

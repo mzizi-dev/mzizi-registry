@@ -3,7 +3,7 @@
   "name": "site/hero",
   "title": "Hero",
   "version": "1.0.1",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The top band of a marketing page: an optional status badge and eyebrow, the page's one serif <h1>, a lead, and at most two pill calls to action, with an optional media region beside (split) or below (stack) the text.",
   "implementations": {

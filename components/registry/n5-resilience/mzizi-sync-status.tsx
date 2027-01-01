@@ -23,29 +23,29 @@ interface MziziSyncStatusProps {
 }
 
 const STATE_CONFIG: Record<SyncState, { color: string; label: string; icon: LucideIcon }> = {
-  synced: { color: "var(--connection-online, #22C55E)", label: "Synced", icon: Check },
+  synced: { color: "var(--status-success)", label: "Synced", icon: Check },
   syncing: {
-    color: "var(--connection-syncing, #3B82F6)",
+    color: "var(--status-info)",
     label: "Syncing",
     icon: RefreshCw,
   },
   conflicts: {
-    color: "var(--status-warning, #F59E0B)",
+    color: "var(--status-warning)",
     label: "Conflicts",
     icon: TriangleAlert,
   },
   error: {
-    color: "var(--status-error, #EF4444)",
+    color: "var(--destructive)",
     label: "Sync Error",
     icon: Ban,
   },
   queued: {
-    color: "var(--status-info, #3B82F6)",
+    color: "var(--status-info)",
     label: "Changes Queued",
     icon: Save,
   },
   offline: {
-    color: "var(--connection-offline, #EF4444)",
+    color: "var(--destructive)",
     label: "Offline",
     icon: WifiOff,
   },
@@ -113,12 +113,12 @@ export function MziziSyncStatus({
         {sync.lastSynced && (
           <p className="text-xs text-muted-foreground/60">Last synced: {sync.lastSynced}</p>
         )}
-        {sync.error && <p className="text-xs text-destructive">{sync.error}</p>}
+        {sync.error && <p className="text-xs text-destructive-text">{sync.error}</p>}
       </div>
       {sync.state === "conflicts" && onResolveConflicts && (
         <button
           onClick={onResolveConflicts}
-          className="min-h-[48px] px-2 text-xs font-medium transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] px-2 text-xs font-medium transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           style={{ color: config.color }}
         >
           Resolve
@@ -127,7 +127,7 @@ export function MziziSyncStatus({
       {sync.state === "error" && onRetry && (
         <button
           onClick={onRetry}
-          className="min-h-[48px] px-2 text-xs font-medium text-destructive transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] px-2 text-xs font-medium text-destructive-text transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Retry
         </button>

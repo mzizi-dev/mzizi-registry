@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ChevronLeft } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -67,7 +68,7 @@ export function MziziPageBody({
         <h1>{title}</h1>
         {intro && <div data-slot="page-body-intro">{intro}</div>}
       </header>
-      {children}
+      <PageErrorBoundary>{children}</PageErrorBoundary>
     </div>
   )
 }
@@ -82,11 +83,11 @@ export interface MziziReadingPageProps extends MziziPageBodyProps {
 export function MziziReadingPage({ header, nav, ...body }: MziziReadingPageProps) {
   return (
     <div data-slot="mzizi-reading-page" data-nav={nav ? "" : undefined}>
-      {header}
+      <SectionErrorBoundary section="Header" size="inline">{header}</SectionErrorBoundary>
       <main id="main-content" tabIndex={-1}>
         <MziziPageBody {...body} />
       </main>
-      {nav}
+      <SectionErrorBoundary section="Menu" size="inline">{nav}</SectionErrorBoundary>
     </div>
   )
 }

@@ -3,7 +3,7 @@
   "name": "app/toolbar",
   "title": "Toolbar",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "The row above a list: a full-width search box (a GET form) joined to a button group of filters or menus.",
   "implementations": {

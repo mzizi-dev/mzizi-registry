@@ -3,7 +3,7 @@ _bodyField: "instruction_text"
 _schemaVersion: "v1"
 applies_to_categories:
 - "all"
-currentVersion: 3
+currentVersion: 4
 description: "System prompt for the Mzizi MCP server. Tells AI assistants how to use the design-system tools."
 dnaRole: "machinery"
 doctrineVersion: "4.1.7"
@@ -76,8 +76,8 @@ A rung is never imported by a node.
 
 Every node's components live in ONE directory under `components/registry/`, named `n<N>-<label>`:
 N1 → n1-tokens, N2 → n2-primitives, N3 → n3-brand, N4 → n4-safety, N5 → n5-resilience,
-N6 → n6-pages, N7 → n7-shell, N8 → n8-assurance, N9 → n9-fundi, N10 → n10-documentation,
-N11 → n11-discovery, N13 → n13-identity. N12 (skills) has no directory here: the skills are
+N6 → n6-pages, N7 → n7-shell, N8 → n8-assurance. The rungs (N9 to N13) hold no components. Each component also has one family,
+which says what it is for (lib/component-families.json). The skills are
 published as @nyuchi/mzizi-skills.
 
 ═══════════════════════════════════════════════
@@ -112,17 +112,17 @@ Get counts/numbers → mzizi_get_architecture or GET /v1/stats
 NODE DECISION GUIDE — WHERE DOES X BELONG?
 ═══════════════════════════════════════════════
 
-Is it a pure value (colour, number, duration, font name) with no runtime behaviour?
+Is it a pure value (colour, number, duration, font name), or something every part stands on (an icon, a shared helper)?
 → Node 1 (Tokens)
 
-Is it a generic UI element any product could use (button, card, input, dialog, segmented-control, toolbar, bento-grid, inline-edit)?
+Is it a general UI element any product could use, with no brand and no one job in it (button, card, input, dialog, segmented-control, toolbar, bento-grid, inline-edit)?
 → Node 2 (Primitives)
 Rules: no useMziziHarness, use cn() for classNames, data-slot attribute,
 no raw mineral colours — only semantic tokens.
 
-Is it a Nyuchi-branded composed component using minerals and harness integration?
+Is it made for one brand, or for one job (an order summary, a chat message, a ticket, a profile card)?
 → Node 3 (Brand)
-Rules: must use mzizi- prefix, import useMziziHarness,
+A part for one job has a plain name and may do without the harness. Rules for a part that carries the brand: must use mzizi- prefix, import useMziziHarness,
 destructure { log, motion, LiveRegion }, include animStyle with prefersReduced,
 ARIA attributes, data-slot + data-portal, focus-visible ring, hit region 45px on touch and 24px on a desktop with a fine pointer (the Bundu floor).
 
@@ -132,8 +132,8 @@ Is it a conditional-rendering guard (permission check, geo gate, rate limit)?
 Is it a failure-case handler (error boundary, skeleton loader, offline banner, fallback chain)?
 → Node 5 (Resilience)
 
-Is it a full-screen page composition?
-→ Node 6 (Pages)
+Is it a whole page?
+→ Node 6 (Pages). A part of a page is in Node 2 or 3.
 Rules: no inline buttons/cards/SVGs (those must come from N2/N3),
 use only semantic CSS vars, accept children/slots for content.
 

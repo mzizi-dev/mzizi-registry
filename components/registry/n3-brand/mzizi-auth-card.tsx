@@ -73,9 +73,9 @@ export function MziziAuthCard({
     : { animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both` }
 
   const field = cn(
-    "min-h-[48px] rounded-[var(--radius,10px)] border border-border bg-[var(--background)]",
+    "min-h-[48px] rounded-[var(--radius,10px)] border border-border bg-background",
     "px-3 text-sm focus-visible:outline-none focus-visible:ring-2",
-    "focus-visible:ring-[var(--brand-accent,var(--ring))]"
+    "focus-visible:ring-ring"
   )
 
   return (
@@ -87,8 +87,8 @@ export function MziziAuthCard({
       aria-modal="true"
       style={animStyle}
       className={cn(
-        "w-full max-w-sm rounded-[var(--radius-xl,17px)] border border-border",
-        "bg-[var(--card)] p-6 text-[var(--card-foreground)] shadow-[var(--shadow-lg)]",
+        "w-full max-w-sm rounded-[var(--radius-xl,17px)]",
+        "bg-card p-6 text-card-foreground shadow-soft",
         className
       )}
     >
@@ -96,7 +96,7 @@ export function MziziAuthCard({
         <h2 className="text-lg font-semibold tracking-tight">
           {isRegister ? `Join ${surface}` : `Sign in to ${surface}`}
         </h2>
-        <p className="text-sm text-[var(--muted-foreground)]">
+        <p className="text-sm text-muted-foreground">
           {isRegister
             ? "Create your account — no browser, it happens right here."
             : "Authenticate inline — no browser tab needed."}
@@ -112,16 +112,16 @@ export function MziziAuthCard({
               onClick={() => onProvider?.(p.id)}
               className={cn(
                 "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[var(--radius,10px)]",
-                "border border-border bg-[var(--background)] px-4 text-sm font-medium",
-                "transition-colors hover:bg-[var(--muted)]",
-                "focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none"
+                "border border-border bg-background px-4 text-sm font-medium",
+                "transition-colors hover:bg-foreground/6",
+                "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               )}
             >
               {p.icon}
               <span>Continue with {p.label}</span>
             </button>
           ))}
-          <div className="my-1 flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <div className="my-1 flex items-center gap-3 text-xs text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             or
             <span className="h-px flex-1 bg-border" />
@@ -157,7 +157,7 @@ export function MziziAuthCard({
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-[var(--destructive)]">
+          <p role="alert" className="text-sm text-destructive-text">
             {error}
           </p>
         )}
@@ -167,23 +167,23 @@ export function MziziAuthCard({
           disabled={pending}
           className={cn(
             "mt-1 inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius,10px)]",
-            "bg-[var(--brand-accent,var(--primary))] px-4 text-sm font-semibold text-[var(--primary-foreground)]",
+            "bg-primary px-4 text-sm font-semibold text-primary-foreground",
             "transition-opacity hover:opacity-90 disabled:opacity-60",
-            "focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none"
+            "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           )}
         >
           {pending ? "…" : isRegister ? "Create account" : "Sign in"}
         </button>
       </form>
 
-      <footer className="mt-4 text-center text-sm text-[var(--muted-foreground)]">
+      <footer className="mt-4 text-center text-sm text-muted-foreground">
         {isRegister ? "Already have an account? " : "New here? "}
         <button
           type="button"
           onClick={() => setMode(isRegister ? "login" : "register")}
           className={cn(
-            "rounded font-medium text-[var(--brand-accent,var(--primary))] underline-offset-4 hover:underline",
-            "focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none"
+            "rounded font-medium text-primary underline-offset-4 hover:underline",
+            "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           )}
         >
           {isRegister ? "Sign in" : "Create one"}

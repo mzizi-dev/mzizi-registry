@@ -3,7 +3,7 @@
   "name": "ui/address-selector",
   "title": "AddressSelector",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "\"Deliver to\": a radio group of the user's saved addresses in a fieldset with a legend. Each option is a whole-row label with the name, a line and the Kweli code; private addresses say so in words.",
   "implementations": {

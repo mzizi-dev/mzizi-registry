@@ -33,7 +33,7 @@ gives you the registry surface of N9, not the loop.
 
 ## The source lives in the registry, not in this crate
 
-Each module is authored as `components/registry/n9-fundi/<name>.rs`, beside the `.ts` that
+Each module is authored as `components/registry/n8-assurance/<name>.rs`, beside the `.ts` that
 implements the same contract for a JavaScript host. `src/generated/` holds a committed
 copy, written by `pnpm rust:generate` and gated in CI by `pnpm rust:generate:check`;
 editing it directly is overwritten on the next run. The copy exists because

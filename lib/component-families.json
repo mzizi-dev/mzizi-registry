@@ -927,6 +927,7 @@
         "offline-banner",
         "rate-limiter",
         "retry",
+        "section-error",
         "section-error-boundary",
         "timeout",
         "use-memory-pressure"
@@ -966,7 +967,6 @@
     "invoice": "commerce",
     "last-good": "resilience",
     "plan-picker": "commerce",
-    "section-error": "resilience",
     "subscription-status": "commerce",
     "usage-meter": "commerce"
   }

@@ -83,8 +83,8 @@ export function MziziRateGate({
         className
       )}
     >
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning,#F59E0B)]/15">
-        <Clock size={24} color="var(--status-warning, #F59E0B)" />
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-status-warning/15">
+        <Clock size={24} color="var(--status-warning)" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">Too many attempts</p>
@@ -98,7 +98,7 @@ export function MziziRateGate({
         {remainingAttempts != null && maxAttempts != null && (
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-[var(--status-warning,#F59E0B)] transition-all"
+              className="h-full rounded-full bg-status-warning transition-all"
               style={{ width: `${(remainingAttempts / maxAttempts) * 100}%` }}
             />
           </div>

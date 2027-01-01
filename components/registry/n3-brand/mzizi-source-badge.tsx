@@ -16,7 +16,7 @@ const credibilityConfig: Record<
   { color: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; label: string }
 > = {
   verified: {
-    color: "var(--status-success, #64FFDA)",
+    color: "var(--status-success)",
     icon: CheckCircle,
     label: "Verified Source",
   },
@@ -26,11 +26,11 @@ const credibilityConfig: Record<
     label: "Community Source",
   },
   unverified: {
-    color: "var(--status-neutral, #6B6B66)",
+    color: "var(--status-neutral)",
     icon: HelpCircle,
     label: "Unverified Source",
   },
-  disputed: { color: "var(--status-error, #FF5252)", icon: AlertCircle, label: "Disputed Source" },
+  disputed: { color: "var(--destructive)", icon: AlertCircle, label: "Disputed Source" },
 }
 
 interface MziziSourceBadgeProps {

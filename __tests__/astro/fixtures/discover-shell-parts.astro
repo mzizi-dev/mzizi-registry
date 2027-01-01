@@ -1,0 +1,17 @@
+---
+/** Fixture: every place in DiscoverShell filled, with one part that `fails`. */
+import DiscoverShell from "../../../components/registry/n7-shell/discover-shell.astro";
+import Part from "./part.astro";
+
+interface Props {
+  fails?: string;
+}
+const { fails } = Astro.props;
+---
+
+<DiscoverShell homeLabel="Mukoko Circles, home">
+  <Part slot="brand" name="brand" {fails} />
+  <Part slot="action" name="action" {fails} />
+  <Part slot="footer" name="footer" {fails} />
+  <Part name="page" {fails} />
+</DiscoverShell>

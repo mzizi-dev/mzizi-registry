@@ -25,10 +25,10 @@ import { Badge } from "@/components/ui/badge"
 export type StatusBadgeStatus = "stable" | "beta" | "alpha" | "deprecated"
 
 const STATUS_STYLES: Record<StatusBadgeStatus, string> = {
-  stable: "bg-malachite/10 text-malachite-text",
-  beta: "bg-cobalt/10 text-cobalt-text",
-  alpha: "bg-gold/10 text-gold-text",
-  deprecated: "bg-terracotta/10 text-terracotta-text line-through",
+  stable: "bg-status-stable-container text-status-stable-on-container",
+  beta: "bg-status-beta-container text-status-beta-on-container",
+  alpha: "bg-status-alpha-container text-status-alpha-on-container",
+  deprecated: "bg-status-deprecated-container text-status-deprecated-on-container line-through",
 }
 
 export interface StatusBadgeProps extends React.ComponentProps<"span"> {

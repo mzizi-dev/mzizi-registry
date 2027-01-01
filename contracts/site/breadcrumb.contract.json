@@ -3,7 +3,7 @@
   "name": "site/breadcrumb",
   "title": "Breadcrumb",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The breadcrumb trail of a marketing page: a labelled <nav> with an ordered list of links, and the matching schema.org BreadcrumbList JSON-LD, both from one `items` array. Fewer than two items render nothing.",
   "implementations": {

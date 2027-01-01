@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   DeviceList,
   ThemeChoice,
-} from "@/components/registry/n13-identity/mzizi-profile-parts";
+} from "@/components/registry/n3-brand/mzizi-profile-parts";
 import {
   PROFILE_WORDS,
   ProfileWordsProvider,

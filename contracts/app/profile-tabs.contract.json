@@ -3,7 +3,7 @@
   "name": "app/profile-tabs",
   "title": "ProfileTabs",
   "version": "1.0.0",
-  "node": 13,
+  "node": 3,
   "kind": "pattern",
   "summary": "The tab bar under the profile card, and the page shown in it, as links: the same one for Profile and for Settings.",
   "implementations": {

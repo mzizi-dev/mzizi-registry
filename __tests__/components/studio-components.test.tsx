@@ -6,9 +6,9 @@ import { createRoot } from "react-dom/client"
 import {
   SafeAreaFrame,
   safeAreaBands,
-} from "@/components/registry/n2-primitives/safe-area-frame"
-import { PreviewCanvas, zoomStyle } from "@/components/registry/n2-primitives/preview-canvas"
-import { PresetPicker } from "@/components/registry/n2-primitives/preset-picker"
+} from "@/components/registry/n3-brand/safe-area-frame"
+import { PreviewCanvas, zoomStyle } from "@/components/registry/n3-brand/preview-canvas"
+import { PresetPicker } from "@/components/registry/n3-brand/preset-picker"
 import { MziziEmailPreview } from "@/components/registry/n3-brand/mzizi-email-preview"
 
 /** Mount into jsdom with React's own act — no extra test dependency. */

@@ -72,9 +72,9 @@ export function ReportPage({
                   className={cn(
                     "rounded-full px-2 py-0.5 font-medium",
                     status === "published"
-                      ? "bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15 text-[var(--status-success,var(--color-malachite,#64FFDA))]"
+                      ? "bg-status-success-container text-status-success-on-container"
                       : status === "draft"
-                        ? "bg-[var(--status-warning,var(--color-gold,#FFD740))]/15 text-[var(--status-warning,var(--color-gold,#FFD740))]"
+                        ? "bg-status-warning-container text-status-warning-on-container"
                         : "bg-muted text-muted-foreground"
                   )}
                 >
@@ -87,7 +87,7 @@ export function ReportPage({
             {onPrint && (
               <button
                 onClick={onPrint}
-                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 Print
               </button>
@@ -95,7 +95,7 @@ export function ReportPage({
             {onExport && (
               <button
                 onClick={onExport}
-                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 Export
               </button>

@@ -3,7 +3,7 @@
   "name": "discover/breadcrumb",
   "title": "DiscoverBreadcrumb",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The trail above one item's page on a Discover site: a named <nav> with an ordered list of crumbs, the last the current page (aria-current=\"page\"), and the same trail as BreadcrumbList JSON-LD.",
   "implementations": {
