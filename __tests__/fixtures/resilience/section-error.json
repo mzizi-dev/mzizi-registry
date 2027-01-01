@@ -1,0 +1,117 @@
+{
+  "name": "section-error",
+  "note": "What a failed part of a page says, where trying again leads, and when it may be drawn again. The Rust and TypeScript builds both run this file (mzizi-registry#472). Time is in ms. In 'guard', each run starts with a new guard and applies its steps in order; 'draw' is the answer to whether the part may be drawn again, and 'tries' the count after the step.",
+  "states": [
+    { "status": 404, "state": "missing" },
+    { "status": 410, "state": "failed" },
+    { "status": 500, "state": "failed" },
+    { "status": 200, "state": "failed" },
+    { "status": null, "state": "failed" }
+  ],
+  "words": [
+    {
+      "section": "Latest events",
+      "state": "failed",
+      "tries": 0,
+      "icon": "alert-circle",
+      "title": "Latest events couldn't load",
+      "message": "The rest of the page still works."
+    },
+    {
+      "section": "Latest events",
+      "state": "failed",
+      "tries": 2,
+      "icon": "alert-circle",
+      "title": "Latest events still can't load",
+      "message": "The rest of the page still works."
+    },
+    {
+      "section": "Ticket",
+      "state": "missing",
+      "tries": 0,
+      "icon": "search",
+      "title": "Ticket can't be found",
+      "message": "It may have moved, or it may be gone."
+    },
+    {
+      "section": "Ticket",
+      "state": "missing",
+      "tries": 3,
+      "icon": "search",
+      "title": "Ticket can't be found",
+      "message": "It may have moved, or it may be gone."
+    }
+  ],
+  "page": {
+    "section": "This page",
+    "message": "The menu still works. You can try again, or go to another page."
+  },
+  "addresses": [
+    { "of": "/events?when=today", "is": "/events?when=today" },
+    { "of": "/", "is": "/" },
+    { "of": "", "is": "/" },
+    { "of": "events", "is": "/events" },
+    { "of": "//evil.example/events", "is": "/evil.example/events" },
+    { "of": "///evil.example", "is": "/evil.example" },
+    { "of": "/\\evil.example", "is": "/evil.example" },
+    { "of": "\\\\evil.example", "is": "/evil.example" },
+    { "of": "/a//b?next=//c", "is": "/a//b?next=//c" }
+  ],
+  "guard": [
+    {
+      "name": "the reader tries again, and it works the third time",
+      "steps": [
+        { "do": "retry", "asked": false, "tries": 1 },
+        { "do": "retry", "asked": false, "tries": 2 },
+        { "do": "worked", "tries": 0 },
+        { "do": "retry", "asked": false, "tries": 1 }
+      ]
+    },
+    {
+      "name": "a part that is handed over again is not drawn again by itself",
+      "steps": [
+        { "do": "arrived", "at": 10, "draw": false, "tries": 0 },
+        { "do": "retry", "asked": false, "tries": 1 },
+        { "do": "arrived", "at": 20, "draw": false, "tries": 1 }
+      ]
+    },
+    {
+      "name": "the data the reader asked for comes later",
+      "steps": [
+        { "do": "retry", "asked": true, "tries": 1 },
+        { "do": "arrived", "at": 400, "draw": true, "tries": 0 },
+        { "do": "worked", "tries": 0 },
+        { "do": "arrived", "at": 2000, "draw": false, "tries": 0 }
+      ]
+    },
+    {
+      "name": "the address changes before the new page is there",
+      "steps": [
+        { "do": "retry", "asked": false, "tries": 1 },
+        { "do": "moved", "at": 1000, "draw": true, "tries": 0 },
+        { "do": "arrived", "at": 1300, "draw": true, "tries": 0 }
+      ]
+    },
+    {
+      "name": "another tab, and the one after it",
+      "steps": [
+        { "do": "changed", "at": 0, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 5000, "draw": true, "tries": 0 }
+      ]
+    },
+    {
+      "name": "a page that draws in circles stops, and goes on after a pause",
+      "steps": [
+        { "do": "changed", "at": 0, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 1, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 2, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 3, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 4, "draw": true, "tries": 0 },
+        { "do": "changed", "at": 5, "draw": false, "tries": 0 },
+        { "do": "moved", "at": 1004, "draw": false, "tries": 0 },
+        { "do": "changed", "at": 2003, "draw": false, "tries": 0 },
+        { "do": "changed", "at": 3003, "draw": true, "tries": 0 }
+      ]
+    }
+  ]
+}
