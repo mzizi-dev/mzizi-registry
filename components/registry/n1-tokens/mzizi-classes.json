@@ -6690,6 +6690,10 @@
    ".before\\:transition-transform:before{content:var(--tw-content);transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}"
   ],
   [
+   "before:content-['']",
+   ".before\\:content-\\[\\'\\'\\]:before{--tw-content:\"\";content:var(--tw-content)}"
+  ],
+  [
    "after:absolute",
    ".after\\:absolute:after{content:var(--tw-content);position:absolute}"
   ],
@@ -6776,6 +6780,10 @@
   [
    "after:transition-opacity",
    ".after\\:transition-opacity:after{content:var(--tw-content);transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}"
+  ],
+  [
+   "after:content-['']",
+   ".after\\:content-\\[\\'\\'\\]:after{--tw-content:\"\";content:var(--tw-content)}"
   ],
   [
    "group-data-[collapsible=offcanvas]:after:left-full",
@@ -10114,12 +10122,24 @@
    ".\\[\\&_\\.recharts-cartesian-axis-tick_text\\]\\:fill-muted-foreground .recharts-cartesian-axis-tick text{fill:var(--muted-foreground)}"
   ],
   [
+   "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50",
+   ".\\[\\&_\\.recharts-cartesian-grid_line\\[stroke\\=\\'\\#ccc\\'\\]\\]\\:stroke-border\\/50 .recharts-cartesian-grid line[stroke=\\#ccc]{stroke:color-mix(in oklab, var(--border) 50%, transparent)}"
+  ],
+  [
    "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border",
    ".\\[\\&_\\.recharts-curve\\.recharts-tooltip-cursor\\]\\:stroke-border .recharts-curve.recharts-tooltip-cursor{stroke:var(--border)}"
   ],
   [
+   "[&_.recharts-dot[stroke='#fff']]:stroke-transparent",
+   ".\\[\\&_\\.recharts-dot\\[stroke\\=\\'\\#fff\\'\\]\\]\\:stroke-transparent .recharts-dot[stroke=\\#fff]{stroke:#0000}"
+  ],
+  [
    "[&_.recharts-layer]:outline-hidden",
    ".\\[\\&_\\.recharts-layer\\]\\:outline-hidden .recharts-layer{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.\\[\\&_\\.recharts-layer\\]\\:outline-hidden .recharts-layer{outline-offset:2px;outline:2px solid #0000}}"
+  ],
+  [
+   "[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border",
+   ".\\[\\&_\\.recharts-polar-grid_\\[stroke\\=\\'\\#ccc\\'\\]\\]\\:stroke-border .recharts-polar-grid [stroke=\\#ccc]{stroke:var(--border)}"
   ],
   [
    "[&_.recharts-radial-bar-background-sector]:fill-muted",
@@ -10130,8 +10150,16 @@
    ".\\[\\&_\\.recharts-rectangle\\.recharts-tooltip-cursor\\]\\:fill-muted .recharts-rectangle.recharts-tooltip-cursor{fill:var(--muted)}"
   ],
   [
+   "[&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
+   ".\\[\\&_\\.recharts-reference-line_\\[stroke\\=\\'\\#ccc\\'\\]\\]\\:stroke-border .recharts-reference-line [stroke=\\#ccc]{stroke:var(--border)}"
+  ],
+  [
    "[&_.recharts-sector]:outline-hidden",
    ".\\[\\&_\\.recharts-sector\\]\\:outline-hidden .recharts-sector{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.\\[\\&_\\.recharts-sector\\]\\:outline-hidden .recharts-sector{outline-offset:2px;outline:2px solid #0000}}"
+  ],
+  [
+   "[&_.recharts-sector[stroke='#fff']]:stroke-transparent",
+   ".\\[\\&_\\.recharts-sector\\[stroke\\=\\'\\#fff\\'\\]\\]\\:stroke-transparent .recharts-sector[stroke=\\#fff]{stroke:#0000}"
   ],
   [
    "[&_.recharts-surface]:outline-hidden",
@@ -10208,6 +10236,22 @@
   [
    "[&_svg]:shrink-0",
    ".\\[\\&_svg\\]\\:shrink-0 svg{flex-shrink:0}"
+  ],
+  [
+   "[&_svg:not([class*='size-'])]:size-3",
+   ".\\[\\&_svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-3 svg:not([class*=size-]){width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}"
+  ],
+  [
+   "[&_svg:not([class*='size-'])]:size-4",
+   ".\\[\\&_svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-4 svg:not([class*=size-]){width:1.0625rem;height:1.0625rem}"
+  ],
+  [
+   "[&_svg:not([class*='size-'])]:size-6",
+   ".\\[\\&_svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-6 svg:not([class*=size-]){width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}"
+  ],
+  [
+   "[&_svg:not([class*='size-'])]:size-[21px]",
+   ".\\[\\&_svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-\\[21px\\] svg:not([class*=size-]){width:21px;height:21px}"
   ],
   [
    "[&_tr]:border-b",
@@ -10378,6 +10422,14 @@
    ":is(.data-\\[variant\\=destructive\\]\\:\\*\\:\\[svg\\]\\:text-destructive-text\\![data-variant=destructive]>*):is(svg){color:var(--destructive-text)!important}"
   ],
   [
+   "*:[svg:not([class*='size-'])]:size-4",
+   ":is(.\\*\\:\\[svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-4>*):is(svg:not([class*=size-])){width:1.0625rem;height:1.0625rem}"
+  ],
+  [
+   "*:[svg:not([class*='size-'])]:size-8",
+   ":is(.\\*\\:\\[svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-8>*):is(svg:not([class*=size-])){width:2.0625rem;height:2.0625rem}"
+  ],
+  [
    "[&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
    ".\\[\\&\\:last-child\\[data-selected\\=true\\]_button\\]\\:rounded-r-\\(--cell-radius\\):last-child[data-selected=true] button{border-top-right-radius:var(--cell-radius);border-bottom-right-radius:var(--cell-radius)}"
   ],
@@ -10440,6 +10492,10 @@
   [
    "has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-full",
    ".has-\\[select\\[aria-hidden\\=true\\]\\:last-child\\]\\:\\[\\&\\>\\[data-slot\\=select-trigger\\]\\:last-of-type\\]\\:rounded-r-full:has(:is(select[aria-hidden=true]:last-child))>[data-slot=select-trigger]:last-of-type{border-top-right-radius:var(--r-full);border-bottom-right-radius:var(--r-full)}"
+  ],
+  [
+   "[&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit",
+   ".\\[\\&\\>\\[data-slot\\=select-trigger\\]\\:not\\(\\[class\\*\\=\\'w-\\'\\]\\)\\]\\:w-fit>[data-slot=select-trigger]:not([class*=w-]){width:fit-content}"
   ],
   [
    "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-full!",
@@ -10508,6 +10564,10 @@
   [
    "[&>a]:before:w-[100cqi]",
    ".\\[\\&\\>a\\]\\:before\\:w-\\[100cqi\\]>a:before{content:var(--tw-content);width:100cqi}"
+  ],
+  [
+   "[&>a]:before:content-['']",
+   ".\\[\\&\\>a\\]\\:before\\:content-\\[\\'\\'\\]>a:before{--tw-content:\"\";content:var(--tw-content)}"
   ],
   [
    "@max-[16.25rem]/bottom-nav:[&>a]:before:hidden",
@@ -10680,6 +10740,14 @@
   [
    "[&>svg:first-child]:text-app-accent",
    ".\\[\\&\\>svg\\:first-child\\]\\:text-app-accent>svg:first-child{color:var(--app-accent)}"
+  ],
+  [
+   "[&>svg:not([class*='size-'])]:size-3.5",
+   ".\\[\\&\\>svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-3\\.5>svg:not([class*=size-]){width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}"
+  ],
+  [
+   "[&>svg:not([class*='size-'])]:size-4",
+   ".\\[\\&\\>svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-4>svg:not([class*=size-]){width:1.0625rem;height:1.0625rem}"
   ],
   [
    "[&>tr]:last:border-b-0",

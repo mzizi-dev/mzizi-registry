@@ -16,13 +16,16 @@
 //! assert!(less.len() <= css.len());
 //! ```
 //!
+//! Some parts have no sheet yet: [`BARE`] names them. Asking for one gives the values and the floor, and
+//! the part shows with the browser's own look.
+//!
 //! To use your own look, leave this module out, or serve only the `tokens` and `floor` sheets: `floor`
 //! holds the sizes and spaces that keep a part usable, and `tokens` the values.
 
 #[rustfmt::skip]
 mod generated;
 
-pub use generated::{PARTS, SETS, SHEETS};
+pub use generated::{BARE, PARTS, SETS, SHEETS};
 
 /// What every part needs, whichever it is.
 const BASE: [&str; 3] = ["tokens", "floor", "mzizi-theme"];
@@ -71,6 +74,9 @@ mod tests {
         }
         for (set, parts) in SETS {
             assert_eq!(for_set(set).unwrap(), for_parts(parts).unwrap(), "{set}");
+        }
+        for part in BARE {
+            assert!(find(PARTS, part).unwrap().is_empty(), "{part}");
         }
         assert!(SETS.iter().any(|(n, p)| *n == "payments" && p.len() == 5));
     }

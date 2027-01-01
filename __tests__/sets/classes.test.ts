@@ -27,6 +27,14 @@ describe("the classes an app without Tailwind gets", () => {
     expect(missing).toEqual([])
   })
 
+  test("a class that holds a quote has its rule too", () => {
+    const quoted = Object.values(sets).flatMap((s) =>
+      s.parts.flatMap((p) => [...(readComponentSource(p) ?? "").matchAll(/(?<=["\s])\[&[^\s"]*'[^\s"]*:[a-z][\w[\]-]*(?=["\s])/g)].map(([c]) => c))
+    )
+    expect(quoted.length).toBeGreaterThan(0)
+    expect(quoted.filter((c) => !rules.has(c))).toEqual([])
+  })
+
   test("a rule reads only values the app has: the values sheet, or what comes with the rule", () => {
     const sheet = readFileSync("styles/pattern/tokens.css", "utf8")
     const known = new Set([...sheet.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))

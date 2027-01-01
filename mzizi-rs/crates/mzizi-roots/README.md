@@ -21,7 +21,7 @@ The core has no dependency and no renderer. It has three parts:
   `styles/pattern/docs-shell.css`.
 
 - **`styles`**: the stylesheets that draw those hooks, the same files a React or Astro app gets, built with
-  Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, `styles::for_parts(&["card"])`
+  Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, `styles::for_parts(&["map-zoom"])`
   for what you use. Serve it as `text/css`, or leave it out and bring your own look.
 
 ```rust

@@ -41,9 +41,16 @@ export function documentFor(route: string, name: string): unknown {
 if (process.argv[1]?.endsWith("serve-registry.ts")) {
   const port = Number(process.env.PORT ?? 8791)
   createServer((req, res) => {
-    const [, route, name] = /^\/v1\/(ui|astro|rs)\/([^/?]+)/.exec(req.url ?? "") ?? []
-    const body = route && name ? documentFor(route, decodeURIComponent(name)) : null
-    res.writeHead(body ? 200 : 404, { "content-type": "application/json" })
-    res.end(JSON.stringify(body ?? { error: "not found" }))
+    const answer = (status: number, body: unknown) => {
+      res.writeHead(status, { "content-type": "application/json" })
+      res.end(JSON.stringify(body))
+    }
+    try {
+      const [, route, name] = /^\/v1\/(ui|astro|rs)\/([a-z0-9-]+)(?:\?|$)/.exec(req.url ?? "") ?? []
+      const body = route && name ? documentFor(route, name) : null
+      answer(body ? 200 : 404, body ?? { error: "not found" })
+    } catch (e) {
+      answer(500, { error: e instanceof Error ? e.message : String(e) })
+    }
   }).listen(port, "127.0.0.1", () => console.log(`serving this registry at http://127.0.0.1:${port}/v1`))
 }

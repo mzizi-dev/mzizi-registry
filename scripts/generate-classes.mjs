@@ -21,8 +21,12 @@ const OUT = `${REGISTRY}/n1-tokens/mzizi-classes.json`
 const VALUES = "styles/pattern/tokens.css"
 const read = (p) => readFileSync(p, "utf8")
 
-/** What separates two classes in source code. The same as `words` in mzizi-cli `src/add/classes.rs`. */
-export const SEPARATORS = /[\s"'`]+/
+/**
+ * What separates two classes in source code. A class can hold a quote of the other kind
+ * (`[&_svg:not([class*='size-'])]:size-4`), so each text is also split with one kind left whole.
+ * The same as `words` in mzizi-cli `src/add/classes.rs`.
+ */
+const SEPARATORS = [/[\s"'`]+/, /[\s"`]+/, /[\s'`]+/]
 
 // The browsers of mzizi-rs/crates/mzizi-css.
 const targets = { chrome: 111 << 16, edge: 111 << 16, firefox: 113 << 16, safari: (16 << 16) | (2 << 8) }
@@ -43,7 +47,7 @@ const system = await loadDesignSystem(
 const parts = readdirSync(REGISTRY, { recursive: true })
   .filter((f) => /\.(tsx?|astro|rs)$/.test(f))
   .map((f) => read(join(REGISTRY, f)))
-const words = new Set(parts.flatMap((text) => text.split(SEPARATORS)))
+const words = new Set(parts.flatMap((text) => SEPARATORS.flatMap((s) => text.split(s))))
 const list = [...words]
 const compiled = system.candidatesToCss(list)
 const order = new Map(system.getClassOrder(list.filter((_, i) => compiled[i])))

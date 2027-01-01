@@ -29,6 +29,16 @@ const parts = Object.entries(json("mzizi-rs/crate-for-file.json"))
     return [file.split("/")[1].replace(/\.rs$/, ""), [...new Set(sheets)].sort()]
   })
   .sort(([a], [b]) => (a < b ? -1 : 1))
+// A part that draws something, and that no sheet draws yet: it has `data-slot` and no class, so it shows
+// bare. The list gets shorter as parts get their look, and the crate says so until then.
+const drawn = BASE.map((s) => readFileSync(`styles/pattern/${s}.css`, "utf8")).join("\n")
+const bare = parts
+  .filter(([name, sheets]) => !sheets.length && !drawn.includes(`[data-slot="${name}"]`))
+  .filter(([name]) => {
+    const file = Object.keys(json("mzizi-rs/crate-for-file.json")).find((f) => f.endsWith(`/${name}.rs`))
+    return readFileSync(join("components/registry", file), "utf8").match(new RegExp(`data-slot[\\\\"=, ]+${name}[\\\\"]`))
+  })
+  .map(([name]) => name)
 const has = new Set(parts.map(([name]) => name))
 const used = [...BASE, ...new Set(parts.flatMap(([, s]) => s).sort())]
 
@@ -47,6 +57,9 @@ ${used.map(sheetRow).join("\n")}
 pub const PARTS: &[(&str, &[&str])] = &[
 ${parts.map(([n, s]) => row(n, s)).join("\n")}
 ];
+
+/// The parts that no sheet draws yet. They show with the browser's own look until they have one.
+pub const BARE: &[&str] = ${list(bare)};
 
 /// Each set (\`mz add payments\`), and its parts that this crate has.
 pub const SETS: &[(&str, &[&str])] = &[

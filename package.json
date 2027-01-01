@@ -81,7 +81,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.consumer-strict.json",
     "typecheck:packages": "pnpm --filter \"./packages/*\" typecheck",
     "ui:dev": "wrangler dev --config mzizi-ui/wrangler.jsonc --local",
-    "generate": "pnpm skills:generate && pnpm plugin:skills && pnpm changelog:generate && pnpm doctrine:generate && pnpm icons:sync && pnpm contracts:sync && pnpm tokens:sync && pnpm design-system:generate && pnpm tokens:registry && pnpm sets:generate && pnpm classes:generate && pnpm registry:normalize && pnpm registry:metadata && pnpm registry:paths && pnpm registry:index && pnpm registry:source && pnpm props:extract && pnpm openapi:generate && pnpm node-map:generate && pnpm rust:generate && pnpm pattern:generate && pnpm py:generate && prettier --write --log-level warn registry.json",
+    "generate": "pnpm skills:generate && pnpm plugin:skills && pnpm changelog:generate && pnpm doctrine:generate && pnpm icons:sync && pnpm contracts:sync && pnpm tokens:sync && pnpm design-system:generate && pnpm tokens:registry && pnpm pattern:generate && pnpm pattern:build && pnpm sets:generate && pnpm classes:generate && pnpm registry:normalize && pnpm registry:metadata && pnpm registry:paths && pnpm registry:index && pnpm registry:source && pnpm props:extract && pnpm openapi:generate && pnpm node-map:generate && pnpm rust:generate && pnpm py:generate && pnpm updates:generate && prettier --write --log-level warn registry.json",
     "test:astro": "vitest run --config vitest.astro.config.ts"
   },
   "dependencies": {

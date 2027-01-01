@@ -5,6 +5,7 @@ import { join } from "node:path"
 import { describe, expect, test } from "vitest"
 import { readComponent } from "@/lib/registry"
 
+const registry = JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string; files?: { path: string; target?: string }[] }[] }
 const DIR = "components/registry"
 const data = JSON.parse(readFileSync(join(DIR, "n1-tokens/mzizi-updates.json"), "utf8")) as {
   past: Record<string, string[]>
@@ -12,6 +13,7 @@ const data = JSON.parse(readFileSync(join(DIR, "n1-tokens/mzizi-updates.json"), 
   retired: Record<string, string>
   banned: { id: string; pattern: string; why: string; instead: string }[]
   renames: Record<string, string>
+  shared: Record<string, Record<string, string>>
 }
 const parts = (readdirSync(DIR, { recursive: true }) as string[]).filter((f) => /\.(tsx|astro|css)$/.test(f))
 
@@ -67,6 +69,15 @@ describe("what mz update reads", () => {
       (f) => /\.(?:tsx|astro)$/.test(f) && f !== "index.tsx" && !now.has(f) && !(f.replace(/\.\w+$/, "") in data.renames)
     )
     expect(gone.filter((f) => !PLAIN.split(" ").includes(f.replace(/\.\w+$/, "")))).toEqual([])
+  })
+
+  test("a place that two parts can land in says which part each version there is", () => {
+    const places = new Map<string, string[]>()
+    for (const { name, files } of registry.items)
+      for (const f of files ?? []) places.set(f.target ?? f.path, [...(places.get(f.target ?? f.path) ?? []), name])
+    const both = [...places].filter(([, names]) => names.length > 1)
+    expect(Object.keys(data.shared).sort()).toEqual(both.map(([place]) => place).sort())
+    for (const [place, names] of both) expect(new Set(Object.values(data.shared[place] ?? {})), place).toEqual(new Set(names))
   })
 
   test("an old name points at a part that is here", () => {

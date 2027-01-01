@@ -14,20 +14,23 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
  *   --background --border --card --elevation-2xl --elevation-lg --foreground
+ *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
+ *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta
  *   --muted --muted-foreground --popover --popover-foreground --primary
  *   --primary-foreground --ring --secondary --space-page-x
  *   --space-pill-x-dense
+ * An app with the minerals under their Tailwind names only may leave those seven out.
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
 [data-slot="app-shell"][data-look="shell"] {
-  &[data-accent="cobalt"] { --shell-accent: var(--color-cobalt); }
-  &[data-accent="tanzanite"] { --shell-accent: var(--color-tanzanite); }
-  &[data-accent="malachite"] { --shell-accent: var(--color-malachite); }
-  &[data-accent="gold"] { --shell-accent: var(--color-gold); }
-  &[data-accent="terracotta"] { --shell-accent: var(--color-terracotta); }
-  &[data-accent="sodalite"] { --shell-accent: var(--color-sodalite); }
-  &[data-accent="copper"] { --shell-accent: var(--color-copper); }
+  &[data-accent="cobalt"] { --shell-accent: var(--mineral-cobalt, var(--color-cobalt)); }
+  &[data-accent="tanzanite"] { --shell-accent: var(--mineral-tanzanite, var(--color-tanzanite)); }
+  &[data-accent="malachite"] { --shell-accent: var(--mineral-malachite, var(--color-malachite)); }
+  &[data-accent="gold"] { --shell-accent: var(--mineral-gold, var(--color-gold)); }
+  &[data-accent="terracotta"] { --shell-accent: var(--mineral-terracotta, var(--color-terracotta)); }
+  &[data-accent="sodalite"] { --shell-accent: var(--mineral-sodalite, var(--color-sodalite)); }
+  &[data-accent="copper"] { --shell-accent: var(--mineral-copper, var(--color-copper)); }
 }
 
 /* ── The header ──────────────────────────────────────────────────────────── */
@@ -664,8 +667,8 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
     z-index: 1;
     width: 6px;
     background-image: linear-gradient(
-      var(--color-cobalt) 0 14.29%, var(--color-tanzanite) 0 28.57%, var(--color-malachite) 0 42.86%,
-      var(--color-gold) 0 57.14%, var(--color-terracotta) 0 71.43%, var(--color-sodalite) 0 85.71%, var(--color-copper) 0
+      var(--mineral-cobalt, var(--color-cobalt)) 0 14.29%, var(--mineral-tanzanite, var(--color-tanzanite)) 0 28.57%, var(--mineral-malachite, var(--color-malachite)) 0 42.86%,
+      var(--mineral-gold, var(--color-gold)) 0 57.14%, var(--mineral-terracotta, var(--color-terracotta)) 0 71.43%, var(--mineral-sodalite, var(--color-sodalite)) 0 85.71%, var(--mineral-copper, var(--color-copper)) 0
     );
   }
 }

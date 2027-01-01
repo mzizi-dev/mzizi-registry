@@ -4442,7 +4442,7 @@
   "lib/data/index.tsx": "mzizi-data",
   "lib/dx/index.ts": "mzizi-dx",
   "styles/mzizi/floor.css": "mzizi-floor-styles",
-  "lib/harness/index.tsx": "mzizi-harness-prewire",
+  "lib/harness/index.tsx": "mzizi-harness",
   "lib/icons/index.tsx": "mzizi-icons",
   "lib/layout/index.tsx": "mzizi-layout",
   "lib/locale/index.tsx": "mzizi-locale",
@@ -4465,8 +4465,16 @@
   "lib/tokens/index.ts": "mzizi-tokens-typescript",
   "styles/mzizi/mzizi-tv-nav.css": "mzizi-tv-nav-styles",
   "styles/mzizi/mzizi-tv-settings.css": "mzizi-tv-settings-styles",
-  "styles/mzizi/mzizi-workspace.css": "mzizi-workspace-styles",
-  "styles/mzizi/reset.css": "reset-styles"
+  "styles/mzizi/mzizi-workspace.css": "mzizi-workspace-styles"
+ },
+ "shared": {
+  "lib/harness/index.tsx": {
+   "32edb8a3e6b44df8": "mzizi-harness",
+   "38d054463bd93d03": "mzizi-harness",
+   "45b6de40a3fe9798": "mzizi-harness-prewire",
+   "6825fdff0a14e6a5": "mzizi-harness-prewire",
+   "f097f3d446d61d47": "mzizi-harness-prewire"
+  }
  },
  "tokens": {
   "light": {
