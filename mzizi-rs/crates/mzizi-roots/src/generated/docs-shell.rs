@@ -33,6 +33,8 @@
 //! number of links, as the Starlight shell's options do; the rest are dropped.
 
 use crate::components::markdown_renderer::{MarkdownLinks, safe_link};
+use crate::components::site_mineral_strip;
+pub use crate::components::site_mineral_strip::Accent;
 use crate::node::{Node, render_to_string};
 
 /// The most section links the header shows, as in the Starlight shell.
@@ -47,52 +49,6 @@ pub const DEFAULT_TAGLINE: &str = "I am because we are.";
 pub const SIDEBAR_ID: &str = "docs-sidebar";
 /// The `id` of `<main>`, which the skip link targets.
 pub const MAIN_ID: &str = "main";
-
-/// The seven accent colours, in strip order (top to bottom): the minerals of the palette.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Accent {
-    /// Cobalt.
-    Cobalt,
-    /// Tanzanite.
-    Tanzanite,
-    /// Malachite.
-    Malachite,
-    /// Gold.
-    Gold,
-    /// Terracotta.
-    Terracotta,
-    /// Sodalite.
-    Sodalite,
-    /// Copper.
-    Copper,
-}
-
-impl Accent {
-    /// Every accent, in strip order.
-    pub const ALL: [Self; 7] = [
-        Self::Cobalt,
-        Self::Tanzanite,
-        Self::Malachite,
-        Self::Gold,
-        Self::Terracotta,
-        Self::Sodalite,
-        Self::Copper,
-    ];
-
-    /// The token name: `--mineral-<slug>` in `tokens.css`.
-    #[must_use]
-    pub const fn slug(self) -> &'static str {
-        match self {
-            Self::Cobalt => "cobalt",
-            Self::Tanzanite => "tanzanite",
-            Self::Malachite => "malachite",
-            Self::Gold => "gold",
-            Self::Terracotta => "terracotta",
-            Self::Sodalite => "sodalite",
-            Self::Copper => "copper",
-        }
-    }
-}
 
 /// A link in the header or the footer.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -267,15 +223,7 @@ fn brand(props: &Brand, slot: &'static str) -> Node {
 /// stylesheet. Decorative, so hidden from the accessibility tree.
 #[must_use]
 pub fn mineral_strip() -> Node {
-    let segments = Accent::ALL
-        .iter()
-        .map(|m| Node::element("span", &[("data-mineral", m.slug())], vec![]))
-        .collect();
-    Node::element(
-        "div",
-        &[("data-slot", "mineral-strip"), ("aria-hidden", "true")],
-        segments,
-    )
+    site_mineral_strip::node(&site_mineral_strip::RenderProps)
 }
 
 fn header(props: &RenderProps) -> Node {

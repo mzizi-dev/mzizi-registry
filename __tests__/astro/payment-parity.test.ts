@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 /**
- * The Astro build of each payment part, each map part and each event part is the Rust build: in every state its
+ * The Astro build of each payment part, each map part, each event part and each part of a Discover page is the Rust build: in every state its
  * contract declares, the same elements, attributes and words. The Rust markup
  * is the goldens `mzizi-rs/crates/mzizi-roots/tests/components.rs` holds it to
  * (`tests/goldens/<name>/<state>.html`). Classes are left out: Roots writes none.
@@ -48,6 +48,9 @@ const PARTS = [
   "qr-code",
   "stats-card",
   "table",
+  "discover-category-chip",
+  "discover-category-chips",
+  "discover-hero",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
   "/components/registry/{n1-tokens,n2-primitives,n3-brand}/*.astro",

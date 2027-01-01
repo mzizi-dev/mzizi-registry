@@ -13,6 +13,7 @@ and what the app should hear, comes out.
 | -------- | --------------------------------------------------------------------------------------------------------------- |
 | `events` | `events::registration`: the ticket card (`mzizi-registration-card`). `events::rsvp`: an answer to an invitation |
 | `data`   | `data::bars`: a bar chart. `data::days`: what is on, day by day                                                 |
+| `layout` | `layout::deck`: a deck of cards to swipe through (`card-deck`)      |
 
 `money`, `price`, `number` and `json` are always in.
 

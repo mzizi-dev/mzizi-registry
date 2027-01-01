@@ -19,6 +19,8 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/asked.rs"]
+mod asked;
 #[path = "common/events.rs"]
 mod events;
 
@@ -551,11 +553,37 @@ fn money_cases() -> Vec<Case> {
 /// The same props with the probe in every text. What picks a value, a picture or a day stays.
 fn probed(name: &str, value: &Value) -> Value {
     const KEPT: &[&str] = &[
-        "activity", "align", "currency", "ecc", "from", "icon", "kind", "layout", "links",
-        "locale", "privacy", "size", "status", "trend", "variant",
+        "activity",
+        "align",
+        "as",
+        "currency",
+        "ecc",
+        "from",
+        "icon",
+        "kind",
+        "layout",
+        "level",
+        "links",
+        "locale",
+        "mediaPosition",
+        "mineral",
+        "orientation",
+        "privacy",
+        "service",
+        "side",
+        "size",
+        "space",
+        "status",
+        "tone",
+        "trend",
+        "variant",
     ];
     match value {
-        Value::String(text) if KEPT.contains(&name) || text.starts_with("202") => value.clone(),
+        Value::String(text)
+            if KEPT.contains(&name) || (text.starts_with("202") && name != "datetime") =>
+        {
+            value.clone()
+        }
         Value::String(_) => PROBE.into(),
         Value::Array(list) => list.iter().map(|v| probed(name, v)).collect(),
         Value::Object(pairs) => pairs
@@ -624,6 +652,54 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of these parts declare, and one more with the probe in every text. A part
+/// with no text of its own has no such state.
+fn asked_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
+        .iter()
+        .flat_map(|family| {
+            let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts");
+            fs::read_dir(dir.join(family)).unwrap()
+        })
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let mut out = Vec::new();
+    for registry in asked::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let default = states["default"].clone();
+        let probe = probed("", &default["props"]);
+        if probe.to_string().contains("ünï") {
+            states.insert(
+                "escaped-text".to_owned(),
+                json!({ "props": probe, "slots": default["slots"] }),
+            );
+        }
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                asked::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// A row of categories with no category is no landmark.
+#[test]
+fn a_row_of_no_chips_renders_nothing() {
+    let body = json!({ "props": { "label": "Categories", "items": [] } });
+    assert_eq!(
+        asked::render("discover-category-chips", &body).as_deref(),
+        Some("")
+    );
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -633,6 +709,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(markdown_cases());
     all.extend(money_cases());
     all.extend(event_cases());
+    all.extend(asked_cases());
     all.extend(progress_cases());
     all.extend(section_error_cases());
     all.extend(separator_cases());
@@ -804,4 +881,21 @@ fn a_payment_nobody_could_confirm_is_never_failed() {
     }
     let html = render(&RenderProps::new(PaymentState::Unconfirmed));
     assert!(!html.to_lowercase().contains("fail"), "{html}");
+}
+
+/// The words of a tooltip reach a screen reader through the control, so a control that an app passes
+/// has to point at them, whatever it points at already.
+#[test]
+fn a_tooltips_control_is_told_where_its_words_are() {
+    use mzizi_roots::components::tooltip::{RenderProps, render};
+    use mzizi_roots::node::Node;
+    let html = render(&RenderProps::new(
+        "why",
+        "Sent to everybody",
+        Node::element("button", &[("type", "button")], vec![Node::text("Send")]),
+    ));
+    assert!(
+        html.contains(r#"<button type="button" aria-describedby="why""#),
+        "{html}"
+    );
 }

@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "site/mineral-strip",
   "title": "MineralStrip",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 3,
   "kind": "primitive",
   "summary": "The decorative seven-mineral accent bar: a full-height ~6px strip fixed to the left edge of the page, in seven equal segments coloured cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper, top to bottom.",
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/MineralStrip.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "site-mineral-strip", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "site-mineral-strip",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "site-mineral-strip",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [
@@ -70,7 +76,9 @@
     {
       "say": "The strip is decorative.",
       "select": "[data-slot=\"mineral-strip\"]",
-      "attr": { "aria-hidden": "true" }
+      "attr": {
+        "aria-hidden": "true"
+      }
     },
     {
       "say": "Seven segments.",
@@ -80,37 +88,51 @@
     {
       "say": "Cobalt is the top segment.",
       "select": "[data-slot=\"mineral-strip\"] > span:first-child",
-      "attr": { "data-mineral": "cobalt" }
+      "attr": {
+        "data-mineral": "cobalt"
+      }
     },
     {
       "say": "Tanzanite is second.",
       "select": "[data-slot=\"mineral-strip\"] > span:nth-child(2)",
-      "attr": { "data-mineral": "tanzanite" }
+      "attr": {
+        "data-mineral": "tanzanite"
+      }
     },
     {
       "say": "Malachite is third.",
       "select": "[data-slot=\"mineral-strip\"] > span:nth-child(3)",
-      "attr": { "data-mineral": "malachite" }
+      "attr": {
+        "data-mineral": "malachite"
+      }
     },
     {
       "say": "Gold is fourth.",
       "select": "[data-slot=\"mineral-strip\"] > span:nth-child(4)",
-      "attr": { "data-mineral": "gold" }
+      "attr": {
+        "data-mineral": "gold"
+      }
     },
     {
       "say": "Terracotta is fifth.",
       "select": "[data-slot=\"mineral-strip\"] > span:nth-child(5)",
-      "attr": { "data-mineral": "terracotta" }
+      "attr": {
+        "data-mineral": "terracotta"
+      }
     },
     {
       "say": "Sodalite is sixth.",
       "select": "[data-slot=\"mineral-strip\"] > span:nth-child(6)",
-      "attr": { "data-mineral": "sodalite" }
+      "attr": {
+        "data-mineral": "sodalite"
+      }
     },
     {
       "say": "Copper is the bottom segment.",
       "select": "[data-slot=\"mineral-strip\"] > span:last-child",
-      "attr": { "data-mineral": "copper" }
+      "attr": {
+        "data-mineral": "copper"
+      }
     },
     {
       "say": "The segments are empty.",

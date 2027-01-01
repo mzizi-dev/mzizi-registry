@@ -1123,5 +1123,8 @@ export function declaredSlots(source: string): string[] {
     names.add(m[1] ?? "default");
   for (const m of source.matchAll(/Astro\.slots\.render\("([^"]+)"/g))
     names.add(m[1] ?? "default");
+  // A file that only hands its slots to the Rust build lists them (mzizi-part.ts).
+  for (const m of source.matchAll(/filled\(Astro\.slots, \[([^\]]*)\]/g))
+    for (const name of m[1]!.matchAll(/"([^"]+)"/g)) names.add(name[1]!);
   return [...names].sort();
 }

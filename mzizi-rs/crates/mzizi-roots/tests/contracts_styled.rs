@@ -292,7 +292,7 @@ fn a_declared_rust_build_no_suite_evaluates_fails() {
 #[should_panic(expected = "no Rust suite evaluates it")]
 fn a_declared_primitive_without_a_renderer_fails() {
     // A real component that no contract declares, so it has no renderer here.
-    suite_for("ui/x", "separator");
+    suite_for("ui/x", "progress");
 }
 
 fn render_state(registry: &str, state: &Value) -> Rendered {

@@ -14,11 +14,16 @@ use mzizi_core::money::Currency;
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    avatar, avatar_stack, bar_chart, card, content_composer, device_code, group_card,
-    leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
-    order_summary, payment_method_picker, payment_receipt, payment_status, place_card,
-    programme_item, qr_code, registration_card, review_card, rsvp_button, safe_area_frame,
-    stats_card, status_badge, table, ticket_card, timeline, timeline_scrubber,
+    action_sheet, app_brand_mark, app_page_header, app_quick_search, avatar, avatar_stack,
+    bar_chart, card, card_deck, content_composer, cover_wash_header, device_code, dialog,
+    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
+    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
+    discover_section, drawer, dropdown_menu, group_card, lazy_section, leaderboard_row,
+    listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile, order_summary,
+    payment_method_picker, payment_receipt, payment_status, place_card, popover, programme_item,
+    qr_code, registration_card, review_card, rsvp_button, safe_area_frame, separator, sheet,
+    site_mineral_strip, stats_card, status_badge, table, ticket_card, timeline, timeline_scrubber,
+    tooltip,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -42,6 +47,12 @@ impl Given<'_> {
     #[must_use]
     pub fn text(&self, name: &str) -> Option<String> {
         self.props.get(name).text().map(str::to_owned)
+    }
+
+    /// The same place, as the content of a part: one node, or none.
+    #[must_use]
+    pub fn content(&self, slot: &'static str) -> Vec<Node> {
+        self.slot(slot).into_iter().collect()
     }
 
     /// A text prop, or the part's own where it is not given.
@@ -182,6 +193,16 @@ impl Given<'_> {
         Ok(price.map(|p| p.say(&locale, &self.word("free", "Free"))))
     }
 
+    /// A small count, such as a number of columns or the level of a heading. 0 where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count, or it is more than 255.
+    pub fn small(&self, name: &str) -> Result<u8, Error> {
+        let n = json::count(self.props.get(name), name)?.unwrap_or_default();
+        u8::try_from(n).map_err(|_| Error::new(format!("{name} is too many: {n}")))
+    }
+
     /// A prop with a closed list of values.
     ///
     /// # Errors
@@ -204,6 +225,18 @@ impl Given<'_> {
     }
 }
 
+/// A text in `of` that a part can't be drawn without.
+///
+/// # Errors
+///
+/// It is not given.
+pub fn need(of: &Json, name: &str) -> Result<String, Error> {
+    of.get(name)
+        .text()
+        .map(str::to_owned)
+        .ok_or_else(|| Error::new(format!("{name} is missing")))
+}
+
 /// How a part reads its props and draws itself.
 type Part = fn(Given<'_>) -> Result<Node, Error>;
 
@@ -212,20 +245,80 @@ pub const PARTS: &[(&str, Part)] = &[
     ("app-bar-chart", |g| {
         Ok(bar_chart::node(&bar_chart::read(g)?))
     }),
+    ("app-brand-mark", |g| {
+        Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-page-header", |g| {
+        Ok(app_page_header::node(&app_page_header::read(g)?))
+    }),
+    ("app-quick-search", |g| {
+        Ok(app_quick_search::node(&app_quick_search::read(g)?))
+    }),
     ("avatar", |g| Ok(avatar::node(&avatar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
     ("device-code", |g| {
         Ok(device_code::node(&device_code::read(g)?))
+    }),
+    ("dialog", |g| Ok(dialog::node(&dialog::read(g)?))),
+    ("discover-card", |g| {
+        Ok(discover_card::node(&discover_card::read(g)?))
+    }),
+    ("discover-category-chip", |g| {
+        Ok(discover_category_chip::node(&discover_category_chip::read(
+            g,
+        )?))
+    }),
+    ("discover-category-chips", |g| {
+        Ok(discover_category_chips::node(
+            &discover_category_chips::read(g)?,
+        ))
+    }),
+    ("discover-detail-actions", |g| {
+        Ok(discover_detail_actions::node(
+            &discover_detail_actions::read(g)?,
+        ))
+    }),
+    ("discover-detail-hero", |g| {
+        Ok(discover_detail_hero::node(&discover_detail_hero::read(g)?))
+    }),
+    ("discover-hero", |g| {
+        Ok(discover_hero::node(&discover_hero::read(g)?))
+    }),
+    ("discover-meta-list", |g| {
+        Ok(discover_meta_list::node(&discover_meta_list::read(g)?))
+    }),
+    ("discover-result-grid", |g| {
+        Ok(discover_result_grid::node(&discover_result_grid::read(g)?))
+    }),
+    ("discover-search", |g| {
+        Ok(discover_search::node(&discover_search::read(g)?))
+    }),
+    ("discover-section", |g| {
+        Ok(discover_section::node(&discover_section::read(g)?))
+    }),
+    ("drawer", |g| Ok(drawer::node(&drawer::read(g)?))),
+    ("dropdown-menu", |g| {
+        Ok(dropdown_menu::node(&dropdown_menu::read(g)?))
+    }),
+    ("lazy-section", |g| {
+        Ok(lazy_section::node(&lazy_section::read(g)?))
     }),
     ("map-zoom", |g| Ok(map_zoom::node(&map_zoom::read(g)?))),
     ("markdown-renderer", |g| {
         Ok(markdown_renderer::node(&markdown_renderer::read(g)?))
+    }),
+    ("mzizi-action-sheet", |g| {
+        Ok(action_sheet::node(&action_sheet::read(g)?))
     }),
     ("mzizi-avatar-stack", |g| {
         Ok(avatar_stack::node(&avatar_stack::read(g)?))
     }),
     ("mzizi-content-composer", |g| {
         Ok(content_composer::node(&content_composer::read(g)?))
+    }),
+    ("mzizi-cover-wash-header", |g| {
+        Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
     }),
     ("mzizi-group-card", |g| {
         Ok(group_card::node(&group_card::read(g)?))
@@ -280,9 +373,15 @@ pub const PARTS: &[(&str, Part)] = &[
     ("payment-status", |g| {
         Ok(payment_status::node(&payment_status::read(g)?))
     }),
+    ("popover", |g| Ok(popover::node(&popover::read(g)?))),
     ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
     ("safe-area-frame", |g| {
         Ok(safe_area_frame::node(&safe_area_frame::read(g)?))
+    }),
+    ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
+    ("site-mineral-strip", |g| {
+        Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
     }),
     ("stats-card", |g| {
         Ok(stats_card::node(&stats_card::read(g)?))
@@ -291,6 +390,7 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(status_badge::node(&status_badge::read(g)?))
     }),
     ("table", |g| Ok(table::node(&table::read(g)?))),
+    ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
 ];
 
 /// One part, drawn. See the module.

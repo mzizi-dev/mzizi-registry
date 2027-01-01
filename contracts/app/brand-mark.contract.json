@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/brand-mark",
   "title": "BrandMark",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "node": 3,
   "kind": "primitive",
   "summary": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, or, for a brand with no pair, its own shipped mark, never redrawn), with its serif wordmark in an initial capital (Nyuchi, Mukoko, Kweli, Bundu Foundation, Bundu Family) and an optional tagline when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme.",
@@ -17,7 +17,14 @@
       "registry": "app-brand-mark",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-brand-mark",
+      "identity": "contract",
+      "divergences": [
+        "A crate can't carry an app's pictures and names no brand, so it takes `name`, `light` and `dark` (the addresses of the two marks) beside `brand`. The other builds look them up.",
+        "The two images carry `data-page=\"light\"` and `\"dark\"` in place of a class."
+      ]
+    },
     "related": ["mzizi-logo"]
   },
   "props": [
