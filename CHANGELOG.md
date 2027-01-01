@@ -15,6 +15,8 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `payments` or `events`. The sets are one file, `lib/sets.json`, and each is a registry item that lists its parts. They use the parts the registry already had.
 
 - **A part now arrives with its look.** A part that carries no class names the stylesheet that draws it, and nothing installed it: `mz add mzizi-profile-card` gave a card with no style. Each of the 17 stylesheets in `styles/pattern/` is now an item (`mzizi-profile-styles` and so on), and the parts that name one depend on it, in React and in Astro. They install into `styles/mzizi/` and `src/styles/mzizi/`.
+- **`mzizi-tailwind-styles`** is the same values with the utilities Tailwind needs, for a project that still uses it. `mz add` picks it, and only then.
+- **An import in a comment is not a dependency.** `/v1/astro/ui-variants` asked for `@bundu/ui` because a comment showed how to import from it.
 - **`pnpm registry:serve`** serves a checkout the way api.mzizi.dev does, so the CLI can be tested against a branch.
 
 An app that installs one of these parts again gets one or more stylesheets with it.

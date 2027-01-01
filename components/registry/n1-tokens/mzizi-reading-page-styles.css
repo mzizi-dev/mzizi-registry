@@ -8,7 +8,7 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --font-family-serif --foreground --fs-body-lg --muted
+ *   --background --font-family-serif --foreground --fs-body-lg
  *   --muted-foreground --primary --ring --space-page-x
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -90,5 +90,5 @@
   }
 }
 @media (hover: hover) {
-  [data-slot="page-body-back"]:hover { background-color: var(--muted); }
+  [data-slot="page-body-back"]:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
 }

@@ -18535,6 +18535,27 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "Mzizi's tokens with their Tailwind names, for an app that uses Tailwind and has no Mzizi stylesheet yet. Load it after Tailwind.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-tailwind-styles.css",
+          "target": "styles/mzizi/mzizi-tailwind.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-tailwind-styles",
+      "registryDependencies": [],
+      "title": "Mzizi Tailwind Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "pages"],
       "dependencies": [],
       "description": "One column of a board: its name, how many tasks are in it, and the tasks. Columns stand side by side where there is room and under each other on a phone.",

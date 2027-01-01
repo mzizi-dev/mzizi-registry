@@ -70,7 +70,7 @@ function sheetDocument(name: string): AstroDocument | null {
     type: "registry:file",
     target: "astro",
     dependencies: [],
-    registryDependencies: sheet === "tokens" ? [] : [`${ASTRO_ROUTE}/mzizi-tokens-styles`],
+    registryDependencies: sheet === "tokens" || sheet === "mzizi-tailwind" ? [] : [`${ASTRO_ROUTE}/mzizi-tokens-styles`],
     files: [
       {
         path: `components/registry/${componentTargets(name).css}`,
@@ -86,9 +86,10 @@ const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
 const ASSET = /^\.\/assets\/([A-Za-z0-9._-]+)$/
 const SPECIFIERS = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g
 
-/** Every import specifier in a source file, in order, once each. */
+/** Every import specifier in a source file, in order, once each. An import in a comment is an example, not one. */
 export function importSpecifiers(source: string): string[] {
-  return [...new Set([...source.matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
+  const code = source.replace(/^\s*\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "")
+  return [...new Set([...code.matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
 }
 
 /** The npm package a bare specifier names (`@scope/pkg/sub` → `@scope/pkg`). */
@@ -139,6 +140,21 @@ export function hasAstro(name: string): boolean {
   return astroSource(name) !== null || sheetDocument(name) !== null
 }
 
+/** The image an `./assets/<file>` import names, installed beside the component in `dir`. */
+export function assetFile(name: string, spec: string, dir: string): AstroFile | null {
+  const file = ASSET.exec(spec)?.[1]
+  if (!file) return null
+  const content = (ASSETS as Record<string, string>)[`assets/${file}`]
+  if (content === undefined) throw new Error(`${name}: imports ${spec}, which is not in components/registry/assets/`)
+  return {
+    path: `components/registry/assets/${file}`,
+    type: "registry:asset",
+    target: `${dir}/assets/${file}`,
+    content,
+    encoding: "base64",
+  }
+}
+
 /**
  * The registry document for `/v1/astro/{name}`, or null when the name has no Astro
  * implementation (the route's 404). Throws when the source imports a flat name that has
@@ -161,18 +177,9 @@ export function astroDocument(name: string): AstroDocument | null {
   const deps = new Set<string>()
   const registryDeps: string[] = []
   for (const spec of importSpecifiers(found.source)) {
-    const asset = ASSET.exec(spec)
+    const asset = assetFile(name, spec, ASTRO_INSTALL_DIR)
     if (asset) {
-      const key = `assets/${asset[1]}`
-      const content = (ASSETS as Record<string, string>)[key]
-      if (content === undefined) throw new Error(`${name}: imports ${spec}, which is not at components/registry/${key}`)
-      files.push({
-        path: `components/registry/${key}`,
-        type: "registry:asset",
-        target: `${ASTRO_INSTALL_DIR}/assets/${asset[1]}`,
-        content,
-        encoding: "base64",
-      })
+      files.push(asset)
       continue
     }
     const flat = FLAT.exec(spec)

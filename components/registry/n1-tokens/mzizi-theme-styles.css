@@ -112,10 +112,12 @@
   }
 
   &[data-variant="secondary"] {
+    /* A fill and a 3:1 edge: it is told from any layer it lies on, a card in a card included. */
+    border-color: var(--border-control);
     background-color: var(--secondary);
     color: var(--secondary-foreground);
     @media (hover: hover) {
-      &:hover { background-color: color-mix(in oklab, var(--secondary) 80%, transparent); }
+      &:hover { background-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
     }
     &[aria-expanded="true"] {
       background-color: var(--secondary);

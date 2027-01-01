@@ -8,7 +8,7 @@
  * on this machine only.
  */
 import { createServer } from "node:http"
-import { astroDocument } from "@/lib/astro"
+import { assetFile, astroDocument, importSpecifiers } from "@/lib/astro"
 import { readComponent } from "@/lib/registry"
 import { readComponentSource } from "@/lib/registry-source"
 import { crateFor } from "@/lib/rust-crates"
@@ -20,7 +20,11 @@ export function documentFor(route: string, name: string): unknown {
   if (!item) return null
   const { type, title, description, dependencies = [], registryDependencies = [], categories } = item
   if (route === "ui") {
-    const files = (item.files ?? []).map((f) => ({ ...f, content: readComponentSource(item.name) ?? "" }))
+    const content = readComponentSource(item.name) ?? ""
+    const own = (item.files ?? []).map((f) => ({ ...f, content }))
+    // The pictures a part imports come beside it, as they do on the Astro route.
+    const pictures = importSpecifiers(content).flatMap((s) => assetFile(name, s, "components/ui") ?? [])
+    const files = own.length ? [...own, ...pictures] : own
     return { name: item.name, type, title, description, categories, dependencies, registryDependencies, files }
   }
   const rs = item.sources?.rs

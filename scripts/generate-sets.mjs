@@ -72,6 +72,28 @@ for (const file of sheets) {
   })
 }
 
+// Mzizi's values with their Tailwind names, for an app that builds its styles with Tailwind and has
+// no Mzizi stylesheet yet. It is the whole `globals.css` without the line that loads Tailwind, which
+// the app's own stylesheet already has.
+{
+  const name = "mzizi-tailwind-styles"
+  const path = `${SHEET_DIR}/${name}.css`
+  const globals = readFileSync(join(ROOT, SHEET_DIR, "mzizi-tokens-globals.css"), "utf8")
+  const css = globals.replace(/^@import "tailwindcss"[^\n]*\n/m, "")
+  if (css === globals) throw new Error('mzizi-tokens-globals.css no longer has its `@import "tailwindcss"` line')
+  files.set(path, `/* GENERATED from mzizi-tokens-globals.css by \`pnpm sets:generate\`. Edit lib/tokens. */\n${css}`)
+  items.push({
+    name,
+    type: "registry:file",
+    description:
+      "Mzizi's tokens with their Tailwind names, for an app that uses Tailwind and has no Mzizi stylesheet yet. Load it after Tailwind.",
+    dependencies: [],
+    registryDependencies: [],
+    files: [{ path, target: "styles/mzizi/mzizi-tailwind.css", type: "registry:file" }],
+    meta: { collection: "styling-libs", owner: "mzizi" },
+  })
+}
+
 const known = new Set([...registry.items.map((i) => i.name), ...items.map((i) => i.name)])
 const problems = []
 for (const [name, set] of Object.entries(sets)) {

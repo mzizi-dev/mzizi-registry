@@ -63,10 +63,32 @@ describe.each(Object.entries(sets))("mz add %s", (name, set) => {
 test("every stylesheet an app installs is the one in styles/pattern", () => {
   for (const item of registry.items) {
     const path = item.files?.[0]?.path ?? ""
-    if (!/n1-tokens\/.*-styles\.css$/.test(path)) continue
+    if (!/n1-tokens\/.*-styles\.css$/.test(path) || item.name === "mzizi-tailwind-styles") continue
     const file = item.files?.[0]?.target?.split("/").pop() ?? ""
     const source = join(process.cwd(), "styles", "pattern", file)
     expect(existsSync(source), path).toBe(true)
     expect(readFileSync(join(process.cwd(), path), "utf8").split("\n").slice(1).join("\n")).toBe(readFileSync(source, "utf8"))
   }
+})
+
+describe("what an installer gets", () => {
+  test("has one Tailwind stylesheet, which brings no second copy of the values", () => {
+    const astro = documentFor("astro", "mzizi-tailwind-styles") as { registryDependencies?: string[] }
+    expect(astro.registryDependencies ?? []).toEqual([])
+    const source = readFileSync("components/registry/n1-tokens/mzizi-tailwind-styles.css", "utf8")
+    expect(source).toContain("@theme inline")
+    expect(source).not.toContain('@import "tailwindcss"')
+  })
+
+  test("sends the pictures a React part imports beside it", () => {
+    const doc = documentFor("ui", "app-brand-mark") as { files: { target: string; encoding?: string }[] }
+    const pictures = doc.files.filter((f) => f.encoding === "base64")
+    expect(pictures.length).toBeGreaterThan(0)
+    for (const p of pictures) expect(p.target).toMatch(/^components\/ui\/assets\/.+\.png$/)
+  })
+
+  test("does not read an import in a comment as a dependency", () => {
+    const doc = documentFor("astro", "ui-variants") as { dependencies?: string[] }
+    expect(doc.dependencies ?? []).not.toContain("@bundu/ui")
+  })
 })

@@ -514,6 +514,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-suitability-card": "n3",
   "mzizi-sync-status": "n5",
   "mzizi-synthetic-probe": "n8",
+  "mzizi-tailwind-styles": "n1",
   "mzizi-task-column": "n6",
   "mzizi-task-item": "n6",
   "mzizi-task-state": "n6",

@@ -11,12 +11,12 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --border-control --card --destructive
- *   --font-family-serif --foreground --fs-body --fs-small --heritage-baobab
- *   --mineral-cobalt-light --mineral-copper-light --mineral-gold-light
- *   --mineral-malachite-light --mineral-sodalite-light
+ *   --elevation-md --elevation-soft --font-family-serif --foreground --fs-body --fs-small
+ *   --heritage-baobab --mineral-cobalt-light --mineral-copper-light
+ *   --mineral-gold-light --mineral-malachite-light --mineral-sodalite-light
  *   --mineral-tanzanite-light --mineral-terracotta-light --muted
  *   --muted-foreground --primary --primary-foreground --radius-unit --ring
- *   --space-card-dense --space-control-gap
+ *   --secondary --space-card-dense --space-control-gap
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── Shared ───────────────────────────────────────────────────────────────── */
@@ -130,7 +130,8 @@
   overflow: hidden;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
 
   & h1 {
     min-width: 0;
@@ -260,7 +261,7 @@
   border: 0;
   border-radius: 9999px;
   background-color: var(--background);
-  box-shadow: 0 3px 7px color-mix(in oklab, var(--foreground) 20%, transparent);
+  box-shadow: var(--elevation-md);
   color: var(--foreground);
   font-size: var(--fs-small);
   font-weight: 600;
@@ -275,7 +276,7 @@
   [data-slot="profile-card-pencil"]:hover,
   [data-slot="profile-section-back"]:hover,
   [data-slot="profile-tab"][data-state="inactive"]:hover,
-  a[data-slot="profile-row"]:hover { background-color: var(--muted); }
+  a[data-slot="profile-row"]:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
 }
 
 /* The settings view: the same card, shorter. */
@@ -456,11 +457,20 @@ a[data-slot="profile-tab"] {
   padding: 1.0625rem;
   border-radius: calc(var(--radius-unit) * 2);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   &[data-rows] {
     overflow: hidden;
     padding: 0; /* mzizi-spacing-exempt: the rows carry the inset */
-    & > * + * { border-top: 1px solid var(--border); }
+    /* The line starts where the words do and stops at the inset, so a list reads as one card. */
+    & > * { position: relative; }
+    & > * + *::before {
+      content: "";
+      position: absolute;
+      inset: 0 0.875rem auto;
+      border-top: 1px solid var(--border);
+    }
+    & > * + [data-slot="mzizi-settings-row"]:has(> [data-slot="settings-row-icon"])::before { inset-inline-start: 3.0625rem; }
   }
 }
 
@@ -468,7 +478,7 @@ a[data-slot="profile-tab"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5625rem 0.75rem;
+  gap: 0.5625rem 0.875rem;
   min-height: 3.9375rem;
   padding: 0.5625rem 0.875rem;
   color: var(--foreground);
@@ -482,7 +492,7 @@ a[data-slot="mzizi-settings-row"] {
   flex-wrap: nowrap;
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   @media (hover: hover) {
-    &:hover { background-color: var(--muted); }
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   }
 }
 [data-slot="settings-row-icon"] {
@@ -493,7 +503,7 @@ a[data-slot="mzizi-settings-row"] {
   display: flex;
   flex: 1 1 9rem;
   flex-direction: column;
-  gap: 0.4375rem;
+  gap: 0.125rem; /* mzizi-spacing-exempt: a name and the line under it, one thing to read */
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -664,7 +674,7 @@ a[data-slot="mzizi-settings-row"] {
     text-transform: none;
     & > svg { width: 1.0625rem; height: 1.0625rem; }
     @media (hover: hover) {
-      &:hover { background-color: var(--muted); }
+      &:hover { background-color: var(--secondary); }
     }
   }
 }
@@ -700,7 +710,8 @@ a[data-slot="mzizi-settings-row"] {
   padding: 1.3125rem;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   font-size: var(--fs-body);
   & h1 {
     font-family: var(--font-family-serif);

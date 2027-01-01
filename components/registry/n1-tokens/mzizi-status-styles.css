@@ -10,10 +10,10 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks; without a popover fill it uses the card's):
- *   --border-control --card --font-family-serif --foreground --fs-body --fs-h1
- *   --fs-small --muted --muted-foreground --popover --primary
- *   --primary-foreground --ring --space-page-x --status-success-text
- *   --status-warning-text
+ *   --border-control --card --font-family-serif --foreground --fs-body
+ *   --fs-h1 --fs-small --muted-foreground --popover --primary
+ *   --primary-foreground --ring --secondary --space-page-x
+ *   --status-success-text --status-warning-text
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The page ─────────────────────────────────────────────────────────────── */
@@ -79,7 +79,7 @@
   font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
-  &:hover { background-color: var(--muted); }
+  &:hover { background-color: var(--secondary); }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   &[data-main] {
     background-color: var(--primary);
@@ -149,7 +149,7 @@
   color: inherit;
   cursor: pointer;
   & > svg { display: block; width: 1.0625rem; height: 1.0625rem; }
-  &:hover { background-color: var(--muted); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   &[hidden] { display: none; }
 }
