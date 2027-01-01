@@ -279,9 +279,9 @@
   }
   [data-slot="discover-card"] [data-place="end"] {
     flex-shrink: 0;
-    width: 4.8125rem;
-    height: 4.8125rem;
-    @media (min-width: 24rem) { width: 6.125rem; height: 6.125rem; }
+    /* A narrow card gives its words the room, and the picture is smaller. */
+    width: clamp(4.8125rem, 29%, 6.125rem);
+    aspect-ratio: 1;
     overflow: hidden;
     border-radius: var(--r-md);
     background-color: var(--muted);
@@ -329,7 +329,7 @@
     font-weight: 700;
   }
   /* What stands beside the words goes under them before they get too narrow. */
-  [data-slot="discover-card-words"] { flex: 1 1 9.6875rem; min-width: 0; }
+  [data-slot="discover-card-words"] { flex: 1 1 9.6875rem; min-width: 0; @media (min-width: 24rem) { flex-basis: 12.5625rem; } }
   [data-slot="discover-card-title"] {
     margin: 0;
     font-family: inherit;

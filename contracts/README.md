@@ -57,17 +57,17 @@ Every format that exists is tested against the contract, here:
 | `app/update-prompt`          | UpdatePrompt         | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (slot)        |
 | `app/side-nav`               | SideNav              | N7   | 1.2.0   | `app-side-nav`              | `app-side-nav` (contract)            | —                                   |
 | `app/workspace-switcher`     | WorkspaceSwitcher    | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                                   |
-| `app/quick-search`           | QuickSearch          | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)        | —                                   |
+| `app/quick-search`           | QuickSearch          | N7   | 1.2.0   | `app-quick-search`          | `app-quick-search` (contract)        | `app-quick-search` (contract)       |
 | `app/command-palette`        | CommandPalette       | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)     | —                                   |
 | `app/top-bar-action`         | TopBarAction         | N7   | 1.0.0   | `app-top-bar-action`        | `app-top-bar-action` (contract)      | —                                   |
-| `app/page-header`            | PageHeader           | N2   | 1.1.0   | `app-page-header`           | `app-page-header` (contract)         | —                                   |
+| `app/page-header`            | PageHeader           | N2   | 1.2.0   | `app-page-header`           | `app-page-header` (contract)         | `app-page-header` (contract)        |
 | `app/toolbar`                | Toolbar              | N2   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)             | —                                   |
 | `app/toolbar-menu`           | ToolbarMenu          | N2   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)        | —                                   |
 | `app/stat-tiles`             | StatTiles            | N2   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)          | —                                   |
 | `app/stat-tile`              | StatTile             | N2   | 1.0.1   | `app-stat-tile`             | `app-stat-tile` (contract)           | —                                   |
 | `app/info-tip`               | InfoTip              | N2   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)            | —                                   |
 | `app/empty-state`            | EmptyState           | N2   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                                   |
-| `app/brand-mark`             | BrandMark            | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | —                                   |
+| `app/brand-mark`             | BrandMark            | N3   | 1.6.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | `app-brand-mark` (contract)         |
 | `app/data-table`             | DataTable            | N2   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                                   |
 | `app/plan-summary`           | PlanSummary          | N3   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                                   |
 | `app/tier-status`            | TierStatus           | N3   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                                   |

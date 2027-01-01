@@ -188,7 +188,7 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the 
 - **Every Discover part, and all of these, can be asked for by name** with `mzizi_roots::draw`. An Astro page uses a file of a few lines with no markup of its own.
 - **`mzizi-core.ts`** reads two more attributes, for any part: `data-key`, a key that presses a button, and `data-on-swipe`. Somebody on the keyboard stays with the part when what they were on goes out of reach.
 - **For a console:** `app-page-header` and `app-quick-search` have a Rust build too.
-- **On a phone the width goes to the content:** a card's words start 14px in, and a dialog and a sheet reach nearer to the edge. They take more room from 640px.
+- **The width goes to the content, on every screen:** at 320px the words in a card have 244px or more, and at 390px 314px or more. A card's words start 14px in, a dialog and a sheet reach nearer to the edge, the cards behind a deck stand in the page's own edge, and a picture beside words is smaller. They take more room from 640px. A long button label wraps, so nothing scrolls sideways at 390px with text at 200%.
 
 ## [4.87.0] - 2027-01-01
 

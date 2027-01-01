@@ -365,7 +365,8 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "Fills its grid cell; images on top keep 16:9; text wraps and the summary clamps at three lines."
+    "Fills its grid cell; images on top keep 16:9; text wraps and the summary clamps at three lines.",
+    "What stands beside the words, a label or a picture, goes under them before they have less than 201px, or 155px on the smallest phone."
   ],
   "contract": "contract\n  slot is \"discover-card\"\n  uses discover-card-badge\n  uses discover-card-meta\n  a \"Join in Mukoko\" min_height 44\n  when default shows a \"Harare Runners\"\n  when article shows h3 \"Rains arrive early in Mashonaland\"\n  when event shows time \"Sat 24 Oct, 18:00\"\n  when place shows span \"24°\"\n  when template shows a \"{{name}}\"\n  when media shows a \"7-day forecast\"\n  when city shows a \"Tendai Moyo\"\n  when city shows p \"24°, partly cloudy\"\n  when beside shows p \"Harare Gardens\"\nend",
   "checks": [
