@@ -1,4 +1,4 @@
-//! MZIZI EMPTY STATE — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI EMPTY STATE — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-empty-state.tsx`: the branded empty state every feed and list
 //! shows when there is nothing in it. Same `data-slot`, same `role="status"`, same compact and
@@ -15,10 +15,11 @@
 //! the secondary. [`EmptyStateAction`] carries the two together, so the half-configured case
 //! the `.tsx` silently drops cannot be written.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -91,12 +92,10 @@ impl EmptyStateDensity {
 }
 
 /// A labelled action button.
-#[derive(Clone, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EmptyStateAction {
     /// Button label.
     pub label: String,
-    /// Fired on press.
-    pub on_press: EventHandler<()>,
 }
 
 /// The entrance animation, empty when motion is reduced — the `.tsx`'s `animStyle`, with the
@@ -113,98 +112,133 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 const PRIMARY: &str = "h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const SECONDARY: &str = "h-12 rounded-full border border-border bg-secondary px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/// Props for [`MziziEmptyState`].
-#[derive(Props, Clone, PartialEq)]
+/// What a person can do on the empty state. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The first button was pressed.
+    Primary,
+    /// The second button was pressed.
+    Secondary,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "action" => Self::Primary,
+            "secondary" => Self::Secondary,
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziEmptyStateProps {
     /// Illustration or glyph above the title.
-    #[props(default)]
-    pub icon: Option<Element>,
+    pub icon: Option<Node>,
     /// What is empty.
-    #[props(into)]
     pub title: String,
     /// What the user can do about it.
-    #[props(default)]
     pub description: Option<String>,
     /// Primary call to action.
-    #[props(default)]
     pub action: Option<EmptyStateAction>,
     /// Secondary action.
-    #[props(default)]
     pub secondary: Option<EmptyStateAction>,
     /// Full or compact spacing.
-    #[props(default)]
     pub density: EmptyStateDensity,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
-/// The branded empty state.
-#[component]
-pub fn MziziEmptyState(props: MziziEmptyStateProps) -> Element {
-    let d = props.density;
-    let root = if props.class.is_empty() {
-        format!(
-            "flex flex-col items-center justify-center text-center {}",
-            d.padding()
-        )
-    } else {
-        format!(
-            "flex flex-col items-center justify-center text-center {} {}",
-            d.padding(),
-            props.class
-        )
-    };
-    let has_actions = props.action.is_some() || props.secondary.is_some();
-    rsx! {
-        div {
-            "data-slot": "mzizi-empty-state",
-            "data-portal": "https://mzizi.dev/components/mzizi-empty-state",
-            role: "status",
-            style: entrance_style(props.prefers_reduced_motion),
-            class: "{root}",
-            if let Some(icon) = &props.icon {
-                div { class: "flex items-center justify-center rounded-full bg-primary/10 {d.icon()}",
-                    {icon}
-                }
-            }
-            h3 { class: "font-semibold text-foreground {d.title()}", style: "font-family: var(--font-serif);",
-                "{props.title}"
-            }
-            if let Some(description) = &props.description {
-                p { class: "max-w-[280px] leading-relaxed text-muted-foreground {d.description()}", "{description}" }
-            }
-            if has_actions {
-                div { class: "flex items-center gap-2 {d.actions()}",
-                    if let Some(action) = &props.action {
-                        button {
-                            r#type: "button",
-                            class: PRIMARY,
-                            onclick: {
-                                let on_press = action.on_press;
-                                move |_| on_press.call(())
-                            },
-                            "{action.label}"
-                        }
-                    }
-                    if let Some(secondary) = &props.secondary {
-                        button {
-                            r#type: "button",
-                            class: SECONDARY,
-                            onclick: {
-                                let on_press = secondary.on_press;
-                                move |_| on_press.call(())
-                            },
-                            "{secondary.label}"
-                        }
-                    }
-                }
-            }
+impl MziziEmptyStateProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            title: title.into(),
+            icon: None,
+            description: None,
+            action: None,
+            secondary: None,
+            density: EmptyStateDensity::default(),
+            prefers_reduced_motion: false,
+            class: String::new(),
         }
     }
+}
+
+/// The branded empty state.
+#[must_use]
+pub fn node(props: &MziziEmptyStateProps) -> Node {
+    let d = props.density;
+    let has_actions = props.action.is_some() || props.secondary.is_some();
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-empty-state")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-empty-state",
+            )
+            .attr("role", "status")
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class(format_args!(
+                "flex flex-col items-center justify-center text-center {}",
+                d.padding()
+            ))
+            .extra_class(&props.class)
+            .child(props.icon.as_ref().map(|icon| {
+                el("div")
+                    .class(format_args!(
+                        "flex items-center justify-center rounded-full \
+                        bg-primary/10 \
+                        {}",
+                        d.icon()
+                    ))
+                    .child(icon)
+            }))
+            .child(
+                el("h3")
+                    .class(format_args!("font-semibold text-foreground {}", d.title()))
+                    .attr("style", "font-family: var(--font-serif);")
+                    .text(&props.title),
+            )
+            .child(props.description.as_ref().map(|description| {
+                el("p")
+                    .class(format_args!(
+                        "max-w-[280px] leading-relaxed text-muted-foreground {}",
+                        d.description()
+                    ))
+                    .text(description)
+            }))
+            .child(has_actions.then(|| {
+                el("div")
+                    .class(format_args!("flex items-center gap-2 {}", d.actions()))
+                    .child(props.action.as_ref().map(|action| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(PRIMARY)
+                            .on("click", "action")
+                            .text(&action.label)
+                    }))
+                    .child(props.secondary.as_ref().map(|secondary| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(SECONDARY)
+                            .on("click", "secondary")
+                            .text(&secondary.label)
+                    }))
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziEmptyStateProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

@@ -12,7 +12,7 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{card, registration_card};
-use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string};
+use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
 #[derive(Debug, Clone, Copy)]
@@ -103,6 +103,11 @@ fn tree(node: &Node, depth: usize) -> Json {
         Node::Text(text) => text.as_str().into(),
         Node::Slot(name) => Json::object(vec![("slot", (*name).into())]),
         Node::Fragment(nodes) => Json::object(vec![("all", list(nodes))]),
+        Node::Style(css) => Json::List(vec![
+            "style".into(),
+            Json::Object(Vec::new()),
+            Json::List(vec![safe_css(css).as_str().into()]),
+        ]),
         Node::Element {
             tag,
             attrs,

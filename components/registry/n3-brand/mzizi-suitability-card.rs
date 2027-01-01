@@ -1,4 +1,4 @@
-//! MZIZI SUITABILITY CARD — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI SUITABILITY CARD — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-suitability-card.tsx`: a scored recommendation — "good for
 //! drying laundry", "fair for a game drive" — with the level mapped to a mineral. Same
@@ -9,10 +9,10 @@
 //! [`MziziSuitabilityCardProps::prefers_reduced_motion`] replaces `useMziziHarness`'s
 //! `motion.prefersReduced`, as `mzizi-update-prompt.rs` does in N7.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -112,84 +112,120 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 
 const ROOT: &str = "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/// Props for [`MziziSuitabilityCard`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziSuitabilityCardProps {
     /// Renders the skeleton instead of the card.
-    #[props(default)]
     pub loading: bool,
     /// Icon in a tinted well.
-    #[props(default)]
-    pub icon: Option<Element>,
+    pub icon: Option<Node>,
     /// What is being rated.
-    #[props(into)]
     pub title: String,
     /// Why.
-    #[props(default)]
     pub description: Option<String>,
     /// The rating.
     pub level: SuitabilityLevel,
     /// A score, shown as a percentage in place of the level label.
-    #[props(default)]
     pub score: Option<u8>,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
-/// A scored recommendation with a mineral-coded level.
-#[component]
-pub fn MziziSuitabilityCard(props: MziziSuitabilityCardProps) -> Element {
-    if props.loading {
-        return rsx! {
-            div {
-                "data-slot": "mzizi-suitability-card",
-                "data-portal": "https://mzizi.dev/components/mzizi-suitability-card",
-                "data-loading": "",
-                role: "article",
-                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
-                div { class: "size-10 rounded-[var(--radius-sm,7px)] bg-muted" }
-                div { class: "flex-1 space-y-2",
-                    div { class: "h-3.5 w-1/2 rounded bg-muted" }
-                    div { class: "h-2.5 w-2/3 rounded bg-muted" }
-                }
-                div { class: "h-6 w-16 rounded-full bg-muted" }
-            }
-        };
-    }
-    let root = if props.class.is_empty() {
-        ROOT.to_owned()
-    } else {
-        format!("{ROOT} {}", props.class)
-    };
-    let tint = tint_style(props.level);
-    rsx! {
-        div {
-            "data-slot": "mzizi-suitability-card",
-            "data-portal": "https://mzizi.dev/components/mzizi-suitability-card",
-            "data-level": props.level.slug(),
-            role: "article",
-            style: entrance_style(props.prefers_reduced_motion),
-            class: "{root}",
-            if let Some(icon) = &props.icon {
-                div { class: "flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm,7px)] text-lg", style: "{tint}",
-                    {icon}
-                }
-            }
-            div { class: "min-w-0 flex-1",
-                p { class: "text-sm font-medium text-foreground", "{props.title}" }
-                if let Some(description) = &props.description {
-                    p { class: "mt-0.5 text-xs text-muted-foreground", "{description}" }
-                }
-            }
-            span { class: "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold", style: "{tint}",
-                {pill_text(props.level, props.score)}
-            }
+impl MziziSuitabilityCardProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(title: impl Into<String>, level: SuitabilityLevel) -> Self {
+        Self {
+            title: title.into(),
+            level,
+            loading: false,
+            icon: None,
+            description: None,
+            score: None,
+            prefers_reduced_motion: false,
+            class: String::new(),
         }
     }
+}
+
+/// A scored recommendation with a mineral-coded level.
+#[must_use]
+pub fn node(props: &MziziSuitabilityCardProps) -> Node {
+    if props.loading {
+        return Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-suitability-card")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-suitability-card",
+                )
+                .attr("data-loading", "")
+                .attr("role", "article")
+                .class(
+                    "flex animate-pulse items-center gap-3 \
+                    rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
+                )
+                .child(el("div").class("size-10 rounded-[var(--radius-sm,7px)] bg-muted"))
+                .child(
+                    el("div")
+                        .class("flex-1 space-y-2")
+                        .child(el("div").class("h-3.5 w-1/2 rounded bg-muted"))
+                        .child(el("div").class("h-2.5 w-2/3 rounded bg-muted")),
+                )
+                .child(el("div").class("h-6 w-16 rounded-full bg-muted")),
+        );
+    }
+    let tint = tint_style(props.level);
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-suitability-card")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-suitability-card",
+            )
+            .attr("data-level", props.level.slug())
+            .attr("role", "article")
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class(ROOT)
+            .extra_class(&props.class)
+            .child(props.icon.as_ref().map(|icon| {
+                el("div")
+                    .class(
+                        "flex size-10 shrink-0 items-center justify-center \
+                        rounded-[var(--radius-sm,7px)] text-lg",
+                    )
+                    .attr("style", &tint)
+                    .child(icon)
+            }))
+            .child(
+                el("div")
+                    .class("min-w-0 flex-1")
+                    .child(
+                        el("p")
+                            .class("text-sm font-medium text-foreground")
+                            .text(&props.title),
+                    )
+                    .child(props.description.as_ref().map(|description| {
+                        el("p")
+                            .class("mt-0.5 text-xs text-muted-foreground")
+                            .text(description)
+                    })),
+            )
+            .child(
+                el("span")
+                    .class("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold")
+                    .attr("style", &tint)
+                    .child(pill_text(props.level, props.score)),
+            ),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziSuitabilityCardProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

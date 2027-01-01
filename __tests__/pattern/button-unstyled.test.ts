@@ -7,7 +7,7 @@
  *      variant, size and state, unless the adopter passes one.
  *
  * The Astro build is rendered and held to the same rule in __tests__/astro/button-unstyled.test.ts.
- * The Rust build is held by mzizi-rs/crates/mzizi-ui/tests/button_unstyled.rs.
+ * The Rust build is held by mzizi-rs/crates/mzizi-roots/tests/button.rs.
  */
 import { readFileSync } from "node:fs"
 import path from "node:path"

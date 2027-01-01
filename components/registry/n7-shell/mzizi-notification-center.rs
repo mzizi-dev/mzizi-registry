@@ -1,4 +1,4 @@
-//! NYUCHI NOTIFICATION CENTER — N7 shell, Dioxus.
+//! NYUCHI NOTIFICATION CENTER — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-notification-center.tsx`: a slide-over notification list, sharing
 //! its contract — same `data-slot`, same unread-count badge.
@@ -10,7 +10,8 @@
 //!
 //! **The `.tsx` sibling still has this.**
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{El, Node, el, render_to_string};
 
 /// The kind of event a notification represents.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,104 +59,157 @@ pub fn unread_count(notifications: &[Notification]) -> usize {
     notifications.iter().filter(|n| !n.read).count()
 }
 
-/// Props for [`MziziNotificationCenter`].
-#[derive(Props, Clone, PartialEq)]
+const PANEL: &str = "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border";
+const COUNT: &str =
+    "rounded-full bg-primary px-1.5 py-0.5 text-sm font-bold text-primary-foreground";
+const MARK_ALL: &str =
+    "min-h-[48px] px-2 text-xs text-muted-foreground transition-colors hover:text-foreground";
+const CLOSE: &str = "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const EMPTY: &str = "flex flex-col items-center justify-center py-16 text-sm text-muted-foreground";
+const DISMISS: &str = "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center self-start text-muted-foreground/40 hover:text-muted-foreground";
+
+/// What a person can do on the panel. The markup names each one: see [`crate::event`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The close button, or the page behind the panel, was pressed.
+    Close,
+    /// "Mark all read" was pressed.
+    MarkAllRead,
+    /// A notification was dismissed: its id.
+    Dismiss(String),
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "close" => Self::Close,
+            "mark-all-read" => Self::MarkAllRead,
+            "dismiss" => Self::Dismiss(event.arg.to_owned()),
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziNotificationCenterProps {
     /// Whether the panel is currently shown.
     pub open: bool,
     /// Notifications to display, most recent first.
     pub notifications: Vec<Notification>,
     /// Shown when `notifications` is empty.
-    #[props(default = "You are all caught up".to_string())]
     pub empty_message: String,
     /// Replaces `useMziziHarness(...).motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
-    /// Fired to open or close the panel.
-    #[props(default)]
-    pub on_open_change: EventHandler<bool>,
-    /// Fired when "Mark all read" is pressed.
-    #[props(default)]
-    pub on_mark_all_read: EventHandler<()>,
-    /// Fired with a notification's `id` when it is dismissed.
-    #[props(default)]
-    pub on_dismiss: EventHandler<String>,
+}
+
+impl Default for MziziNotificationCenterProps {
+    fn default() -> Self {
+        Self {
+            open: false,
+            notifications: Vec::new(),
+            empty_message: "You are all caught up".to_owned(),
+            prefers_reduced_motion: false,
+        }
+    }
+}
+
+/// One notification: what it says, when, and a way to dismiss it.
+fn row(n: &Notification) -> El {
+    let words = el("div")
+        .class("min-w-0 flex-1")
+        .child(el("p").class("text-sm").text(&n.title))
+        .child(n.message.as_ref().map(|message| {
+            el("p")
+                .class("mt-0.5 line-clamp-2 text-xs text-muted-foreground")
+                .text(message)
+        }))
+        .child(
+            el("div").class("mt-1 flex items-center gap-2").child(
+                el("time")
+                    .class("text-sm text-muted-foreground/60")
+                    .text(&n.timestamp),
+            ),
+        );
+    el("div")
+        .class("flex gap-3 border-b border-border px-4 py-3 transition-colors")
+        .child(words)
+        .child(
+            el("button")
+                .attr("aria-label", "Dismiss")
+                .class(DISMISS)
+                .on("click", "dismiss")
+                .arg(&n.id)
+                .text("\u{2715}"),
+        )
 }
 
 /// Slide-over panel listing notifications with an unread-count badge.
-#[component]
-pub fn MziziNotificationCenter(props: MziziNotificationCenterProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziNotificationCenterProps) -> Node {
     if !props.open {
-        return rsx! {};
+        return Node::empty();
     }
     let unread = unread_count(&props.notifications);
 
-    rsx! {
-        div { class: "fixed inset-0 z-40", "aria-hidden": "true", onclick: move |_| props.on_open_change.call(false) }
-        div {
-            "data-slot": "mzizi-notification-center",
-            "data-portal": "https://mzizi.dev/components/mzizi-notification-center",
-            role: "dialog",
-            "aria-label": "Notifications",
-            "aria-modal": "true",
-            class: "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
+    let scrim = el("div")
+        .class("fixed inset-0 z-40")
+        .attr("aria-hidden", "true")
+        .on("click", "close");
+    let title = el("div")
+        .class("flex items-center gap-2")
+        .child(
+            el("h2")
+                .class("text-sm font-semibold")
+                .text("Notifications"),
+        )
+        .child((unread > 0).then(|| el("span").class(COUNT).text(unread)));
+    let controls = el("div")
+        .class("flex items-center gap-2")
+        .child((unread > 0).then(|| {
+            el("button")
+                .class(MARK_ALL)
+                .on("click", "mark-all-read")
+                .text("Mark all read")
+        }))
+        .child(
+            el("button")
+                .attr("aria-label", "Close")
+                .class(CLOSE)
+                .on("click", "close")
+                .text("\u{2715}"),
+        );
+    let list = if props.notifications.is_empty() {
+        el("div").class(EMPTY).text(&props.empty_message).into()
+    } else {
+        Node::each(&props.notifications, row)
+    };
+    let panel = el("div")
+        .attr("data-slot", "mzizi-notification-center")
+        .attr(
+            "data-portal",
+            "https://mzizi.dev/components/mzizi-notification-center",
+        )
+        .attr("role", "dialog")
+        .attr("aria-label", "Notifications")
+        .attr("aria-modal", "true")
+        .class(PANEL)
+        .child(
+            el("header")
+                .class("flex items-center justify-between border-b border-border px-4 py-3")
+                .child(title)
+                .child(controls),
+        )
+        .child(el("div").class("flex-1 overflow-y-auto").child(list));
+    Node::fragment(vec![scrim.into(), panel.into()])
+}
 
-            header { class: "flex items-center justify-between border-b border-border px-4 py-3",
-                div { class: "flex items-center gap-2",
-                    h2 { class: "text-sm font-semibold", "Notifications" }
-                    if unread > 0 {
-                        span { class: "rounded-full bg-primary px-1.5 py-0.5 text-sm font-bold text-primary-foreground", "{unread}" }
-                    }
-                }
-                div { class: "flex items-center gap-2",
-                    if unread > 0 {
-                        button {
-                            class: "min-h-[48px] px-2 text-xs text-muted-foreground transition-colors hover:text-foreground",
-                            onclick: move |_| props.on_mark_all_read.call(()),
-                            "Mark all read"
-                        }
-                    }
-                    button {
-                        "aria-label": "Close",
-                        class: "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                        onclick: move |_| props.on_open_change.call(false),
-                        "\u{2715}"
-                    }
-                }
-            }
-
-            div { class: "flex-1 overflow-y-auto",
-                if props.notifications.is_empty() {
-                    div { class: "flex flex-col items-center justify-center py-16 text-sm text-muted-foreground", "{props.empty_message}" }
-                } else {
-                    for n in props.notifications.iter() {
-                        div {
-                            key: "{n.id}",
-                            class: "flex gap-3 border-b border-border px-4 py-3 transition-colors",
-                            div { class: "min-w-0 flex-1",
-                                p { class: "text-sm", "{n.title}" }
-                                if let Some(msg) = &n.message {
-                                    p { class: "mt-0.5 line-clamp-2 text-xs text-muted-foreground", "{msg}" }
-                                }
-                                div { class: "mt-1 flex items-center gap-2",
-                                    time { class: "text-sm text-muted-foreground/60", "{n.timestamp}" }
-                                }
-                            }
-                            button {
-                                "aria-label": "Dismiss",
-                                class: "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center self-start text-muted-foreground/40 hover:text-muted-foreground",
-                                onclick: {
-                                    let id = n.id.clone();
-                                    move |_| props.on_dismiss.call(id.clone())
-                                },
-                                "\u{2715}"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziNotificationCenterProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

@@ -9,8 +9,8 @@
  *   `style` attribute. Every state of every contract-held build is rendered
  *   and checked: each `.astro` by `__tests__/astro/contracts.test.ts`, each
  *   `.tsx` with identity `contract` by `tsx-contracts.test.tsx`, the other
- *   `.tsx` here, and each `.rs` by `Case::check` in `mzizi-rs/contract-eval/`
- *   (mzizi-ui's `tests/contracts_json.rs`, which also fails when a declared
+ *   `.tsx` here, and each `.rs` by `Case::check` in `mzizi-rs/crates/mzizi-roots/src/contract.rs`
+ *   (mzizi-roots' `tests/contracts_styled.rs`, which also fails when a declared
  *   `.rs` is missing or no crate's suite evaluates it).
  * - **Source: a backstop, with real parsers.** `inlineStylesInSource`
  *   (`contracts/source-scan.ts`) walks the TypeScript compiler's tree for a

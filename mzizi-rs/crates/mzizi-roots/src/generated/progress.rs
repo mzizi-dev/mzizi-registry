@@ -120,7 +120,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, vec![indicator])
 }
 
-/// Render a progress bar to an HTML string, with no Dioxus and no WASM.
+/// Render a progress bar to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

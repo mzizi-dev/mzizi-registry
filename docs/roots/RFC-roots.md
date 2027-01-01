@@ -4,7 +4,7 @@
 implementation beside `.tsx`, `.rs` and `.mz` (the original §2.5 is Appendix B). **Amended**
 2026-10-20: §2.2 names three build targets (Workers, containers, bare metal), and §2.1 and §3
 note the Dioxus removal decided in [RFC-roots-renderer](./RFC-roots-renderer.md), which is
-proposed and not built.
+built since 2026-12-29: where this document says Dioxus, the components now run on `mzizi-roots`.
 **Scope:** Mzizi's own branded components (`mzizi`- and `nyuchi`-owned registry items),
 converted to Rust as UI components and server components for the agentic web.
 **Snapshot:** registry `main` at `f19bb0b`. Every count below is computed from
@@ -15,9 +15,8 @@ converted to Rust as UI components and server components for the agentic web.
 ## Summary
 
 Mzizi Roots is the Rust build of Mzizi's own components. UI components are Rust
-components: Dioxus today, with Mzizi's own `render(props) -> String` path replacing Dioxus
-(see [RFC-roots-renderer](./RFC-roots-renderer.md); Dioxus stays a dependency until that
-migration finishes). Server components are host-agnostic Rust that a Cloudflare Worker
+components on Mzizi's own runtime (`render(props) -> String`, see
+[RFC-roots-renderer](./RFC-roots-renderer.md)). Server components are host-agnostic Rust that a Cloudflare Worker
 (through `workers-rs`), a container (through an axum-class server) or bare metal (a native
 binary) mounts. Those are the three build targets, decided by the owner on 2026-10-20, and
 the server components are the building blocks Mzizi's backend services are meant to be built
