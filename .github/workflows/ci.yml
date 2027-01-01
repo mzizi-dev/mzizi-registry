@@ -206,6 +206,19 @@ jobs:
         run: cargo clippy --manifest-path mzizi-rs/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Contract tests against the TypeScript siblings
         run: cargo test --manifest-path mzizi-rs/Cargo.toml --workspace
+      # The same components with the parts a default build leaves out, and without the Tailwind
+      # classes it puts in (#702).
+      - name: Mzizi Roots with its other features
+        run: |
+          cargo test --manifest-path mzizi-rs/Cargo.toml -p mzizi-roots --all-features
+          cargo test --manifest-path mzizi-rs/Cargo.toml -p mzizi-roots --no-default-features --features ui,brand,shell,client
+      # The components run on Mzizi's own runtime (#710), so no crate brings a UI framework back in.
+      - name: No crate depends on Dioxus
+        run: |
+          if grep -n '^name = "dioxus' mzizi-rs/Cargo.lock; then
+            echo "::error::A crate depends on Dioxus. Components are functions to an element tree: see mzizi-rs/crates/mzizi-roots."
+            exit 1
+          fi
       # The pattern stylesheets (issue #708): styles/pattern/dist is the Lightning CSS build of
       # floor.css and mzizi-theme.css. It fails when a committed bundle has drifted from its source.
       - name: Pattern stylesheets are built
@@ -218,14 +231,40 @@ jobs:
       # `crates/*/src/generated/` is the committed copy that fixed it; this step is
       # what stops the next `#[path]` up and out of the crate from merging.
       #
-      # `--workspace` rather than one `-p` run per crate: `mzizi-ui` has a path dependency
-      # on `mzizi-tokens`, and until a release of it is on crates.io, packaging `mzizi-ui`
+      # `--workspace` rather than one `-p` run per crate: `mzizi-roots` has a path dependency
+      # on `mzizi-tokens`, and until a release of it is on crates.io, packaging `mzizi-roots`
       # alone cannot resolve. `--workspace` packages the siblings together and verifies
       # against them. `publish-crates.yml` re-runs this gate before it uploads anything.
       #
       # NEVER add `--no-verify`. The verify build is the whole assertion.
       - name: Package every crate
         run: cargo package --manifest-path mzizi-rs/Cargo.toml --workspace
+
+  rust-browser:
+    name: Rust in a browser
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # `mzizi_roots::client` takes over a page and answers to its events. Only a browser can say
+    # whether it does, so `tests/browser.rs` runs in the Chrome the runner has.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mzizi-rs
+      # The runner speaks one version of the bindings: the one the tests are built with.
+      - name: Install the browser test runner
+        run: |
+          version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p}' mzizi-rs/Cargo.lock)
+          cargo install wasm-bindgen-cli --version "$version" --locked
+      - name: Tests in Chrome
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+        run: |
+          export CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver"
+          cargo test --manifest-path mzizi-rs/Cargo.toml --target wasm32-unknown-unknown -p mzizi-roots --features client --test browser
 
   python:
     name: Python (${{ matrix.python }})

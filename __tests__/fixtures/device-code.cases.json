@@ -1,5 +1,5 @@
 {
-  "$comment": "Shared by __tests__/components/device-code.test.tsx (qr-code.ts, device-code-format.ts) and mzizi-rs/crates/mzizi-ui/tests/contract.rs (device-code.rs). qr: for each level, the longest text each version 1-40 holds (the first `length` characters of `seed` repeated) and the FNV-1a 64 hash of its matrix as row-major '0'/'1'; version null is one byte too long for version 40. qrLiteral: whole matrices, rows top to bottom, 1 = dark.",
+  "$comment": "Shared by __tests__/components/device-code.test.tsx (qr-code.ts, device-code-format.ts) and mzizi-rs/crates/mzizi-roots/tests/siblings.rs (device-code.rs). qr: for each level, the longest text each version 1-40 holds (the first `length` characters of `seed` repeated) and the FNV-1a 64 hash of its matrix as row-major '0'/'1'; version null is one byte too long for version 40. qrLiteral: whole matrices, rows top to bottom, 1 = dark.",
   "seed": "https://mukoko.com/link?code=KTQB4RMX&device=kitchen-display-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJKLMNOPQRSTUVWXYZ/",
   "qr": [
     {

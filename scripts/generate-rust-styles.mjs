@@ -7,6 +7,9 @@
  * app gets the same files from the crate. A crate can only ship what is under it, so they are copied to
  * `src/styles/`, as the components are (scripts/generate-rust-components.mjs).
  *
+ * A part that still writes utility classes gets `classes`, the rules for those from `mzizi-classes.json`, so
+ * it has its look in an app with no Tailwind too.
+ *
  * Which part needs which sheet is read from the part: its source names it, or a sheet has rules for it. The sets are lib/sets.json.
  *
  *   node scripts/generate-rust-styles.mjs [--check]
@@ -23,29 +26,58 @@ const BASE = ["tokens", "floor", "mzizi-theme"]
 
 /** The sheets that have rules for a part, for one that doesn't name its own. */
 const SHEETS = readdirSync("styles/pattern").filter((f) => f.endsWith(".css")).map((f) => [f.slice(0, -4), readFileSync(`styles/pattern/${f}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")])
-const drawing = (name) => SHEETS.filter(([s, css]) => !BASE.includes(s) && css.includes(`[data-slot="${name}"]`)).map(([s]) => s)
+const drawn = BASE.map((s) => readFileSync(`styles/pattern/${s}.css`, "utf8")).join("\n")
+const drawing = (name) => drawn.includes(`[data-slot="${name}"]`) ? [] : SHEETS.filter(([s, css]) => !BASE.includes(s) && css.includes(`[data-slot="${name}"]`)).map(([s]) => s)
 
-const parts = Object.entries(json("mzizi-rs/crate-for-file.json"))
-  .filter(([, crate]) => crate === "mzizi-roots")
-  .map(([file]) => {
-    const source = readFileSync(join("components/registry", file), "utf8")
+const COPIES = "mzizi-rs/crates/mzizi-roots/src/generated"
+/** A part that writes its own utility classes, and a part that only has hooks. */
+const classed = (source) => /\.class\(/.test(source)
+const copies = readdirSync(COPIES).filter((f) => f.endsWith(".rs")).map((f) => [f.slice(0, -3), readFileSync(join(COPIES, f), "utf8")])
+const parts = copies
+  .map(([name, source]) => {
     const sheets = [...source.matchAll(/styles\/pattern\/([\w-]+)\.css/g)].map((m) => m[1]).filter((s) => !BASE.includes(s))
-    const name = file.split("/")[1].replace(/\.rs$/, "")
-    return [name, [...new Set(sheets.length ? sheets : drawing(name))].sort()]
+    return [name, [...[...new Set(sheets.length ? sheets : drawing(name))].sort(), ...(classed(source) ? ["classes"] : [])]]
   })
   .sort(([a], [b]) => (a < b ? -1 : 1))
+
+/**
+ * The sheet for the classes those parts write, from `mzizi-classes.json`, for an app with no Tailwind.
+ * The same steps as `Data::sheet` in mzizi-cli `src/add/classes.rs`.
+ */
+function classesSheet() {
+  const data = json("components/registry/n1-tokens/mzizi-classes.json")
+  const used = new Set(copies.filter(([, source]) => classed(source)).flatMap(([, source]) => [/[\s"'`]+/, /[\s"`]+/, /[\s'`]+/].flatMap((by) => source.split(by))))
+  const rules = data.rules.filter(([name]) => used.has(name)).map(([, css]) => css)
+  const [values, properties, frames] = [new Map(), new Map(), new Map()]
+  const queue = [...rules]
+  for (let css = queue.pop(); css !== undefined; css = queue.pop()) {
+    for (const [name] of css.matchAll(/--[\w-]+/g)) {
+      if (name in data.values && !values.has(name)) queue.push(values.set(name, data.values[name]).get(name))
+      if (name in data.properties) properties.set(name, data.properties[name])
+    }
+    if (css.includes("animation") || !css.includes("{"))
+      for (const [word] of css.matchAll(/[\w-]+/g))
+        if (word in data.keyframes && !frames.has(word)) queue.push(frames.set(word, data.keyframes[word]).get(word))
+  }
+  const sorted = (map) => [...map].sort(([a], [b]) => (a < b ? -1 : 1))
+  return [
+    "@layer mzizi-reset,mzizi-classes;",
+    ...sorted(properties).map(([, css]) => css),
+    `:root{${sorted(values).map(([name, v]) => `${name}:${v}`).join(";")}}`,
+    ...sorted(frames).map(([, css]) => css),
+    `@layer mzizi-reset{${data.reset.trim()}}`,
+    `@layer mzizi-classes{${rules.join("")}}\n`,
+  ].join("\n")
+}
+
 // A part that draws something, and that no sheet draws yet: it has `data-slot` and no class, so it shows
 // bare. The list gets shorter as parts get their look, and the crate says so until then.
-const drawn = BASE.map((s) => readFileSync(`styles/pattern/${s}.css`, "utf8")).join("\n")
 const bare = parts
   .filter(([name, sheets]) => !sheets.length && !drawn.includes(`[data-slot="${name}"]`))
-  .filter(([name]) => {
-    const file = Object.keys(json("mzizi-rs/crate-for-file.json")).find((f) => f.endsWith(`/${name}.rs`))
-    return readFileSync(join("components/registry", file), "utf8").match(new RegExp(`data-slot[\\\\"=, ]+${name}[\\\\"]`))
-  })
+  .filter(([name]) => copies.find(([n]) => n === name)[1].match(new RegExp(`data-slot[\\\\"=, ]+${name}[\\\\"]`)))
   .map(([name]) => name)
 const has = new Set(parts.map(([name]) => name))
-const used = [...BASE, ...new Set(parts.flatMap(([, s]) => s).sort())]
+const used = [...BASE, ...[...new Set(parts.flatMap(([, s]) => s))].filter((s) => s !== "classes").sort(), "classes"]
 
 const { $comment: _, ...sets } = json("lib/sets.json")
 const list = (items) => `&[${items.map((i) => `"${i}"`).join(", ")}]`
@@ -76,7 +108,7 @@ ${Object.entries(sets)
 ];
 `
 
-const files = new Map([["generated.rs", module], ...used.map((s) => [`${s}.min.css`, readFileSync(join(DIST, `${s}.min.css`), "utf8")])])
+const files = new Map([["generated.rs", module], ...used.map((s) => [`${s}.min.css`, s === "classes" ? classesSheet() : readFileSync(join(DIST, `${s}.min.css`), "utf8")])])
 const extra = existsSync(CRATE) ? readdirSync(CRATE).filter((f) => !files.has(f)) : []
 const stale = [...files].filter(([f, text]) => !existsSync(join(CRATE, f)) || readFileSync(join(CRATE, f), "utf8") !== text)
 if (process.argv.includes("--check")) {

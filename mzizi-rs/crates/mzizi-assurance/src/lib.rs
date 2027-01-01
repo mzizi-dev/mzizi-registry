@@ -18,7 +18,7 @@
 //!
 //! N8 holds *logic*, not UI: probe execution, error aggregation, alert
 //! evaluation, telemetry encoding. Logic does not need a copy per framework, so
-//! unlike N2 there is no "Dioxus alternative" here — there is an implementation,
+//! unlike N2 there is no build per framework here — there is an implementation,
 //! and each target's shim is a thin call into it.
 //!
 //! The boundary is drawn at **I/O, not at language**. Everything that must

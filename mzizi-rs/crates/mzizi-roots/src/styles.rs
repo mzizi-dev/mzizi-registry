@@ -1,8 +1,9 @@
 //! The styles of the components in this crate, from the same files that React and Astro apps get:
 //! `styles/pattern/` in the registry, built with Lightning CSS.
 //!
-//! A component renders `data-slot` and `data-state` and no class names, so it needs the sheet that
-//! draws those. Serve the one for what you use:
+//! A component renders `data-slot` and `data-state`, and needs the sheet that draws those. Some also
+//! write utility classes (the `tailwind` feature), and for those the sheet has a plain rule for each
+//! class, so they have their look in an app with no Tailwind. Serve the one for what you use:
 //!
 //! ```
 //! use mzizi_roots::styles;
@@ -79,6 +80,25 @@ mod tests {
             assert!(find(PARTS, part).unwrap().is_empty(), "{part}");
         }
         assert!(SETS.iter().any(|(n, p)| *n == "payments" && p.len() == 5));
+    }
+
+    #[cfg(feature = "tailwind")]
+    #[test]
+    fn every_class_a_part_writes_has_a_rule() {
+        use crate::components::input;
+        let html = input::render(&input::RenderProps::default());
+        let classes = html.split_once("class=\"").unwrap().1;
+        let css = for_parts(&["input"]).unwrap();
+        for class in classes.split_once('"').unwrap().0.split(' ') {
+            let rule: String = class
+                .chars()
+                .flat_map(|c| {
+                    let plain = c.is_ascii_alphanumeric() || c == '-' || c == '_';
+                    (!plain).then_some('\\').into_iter().chain([c])
+                })
+                .collect();
+            assert!(css.contains(&format!(".{rule}")), "{class}");
+        }
     }
 
     #[test]

@@ -2871,7 +2871,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, blocks_nodes(&blocks, props.heading_base))
 }
 
-/// Render Markdown to an HTML string, with no Dioxus and no WASM.
+/// Render Markdown to an HTML string.
 ///
 /// The text is parsed by [`markdown_blocks`], and every text node and attribute value is escaped
 /// by the runtime. A link address is kept only when [`safe_link`] allows it.

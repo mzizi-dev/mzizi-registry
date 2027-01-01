@@ -1,4 +1,4 @@
-//! MZIZI ALERT BANNER — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI ALERT BANNER — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-alert-banner.tsx`: the mineral-coded severity alert used for
 //! weather, security, trust and system alerts across the ecosystem. Same `data-slot`, same
@@ -8,7 +8,7 @@
 //!
 //! The `.tsx` exports this component as `MziziWeatherAlert`, a name from before it was
 //! generalised. The registry item is `mzizi-alert-banner`, so the Rust component is
-//! [`MziziAlertBanner`].
+//! `mzizi_alert_banner`.
 //!
 //! # The details button meets the touch floor here
 //!
@@ -16,10 +16,11 @@
 //! claims (`TOUCH 45px+`). This port renders it `min-h-[48px]`, and the contract asserts it.
 //! **The `.tsx` sibling now draws `h-control` and holds the 45px touch floor (`pointer-coarse:h-touch-min`).**
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -110,114 +111,178 @@ pub fn validity_line(valid_from: Option<&str>, valid_until: Option<&str>) -> Opt
     }
 }
 
-/// Join a base class string with a consumer's extra classes, without a trailing space.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
-}
-
 const DISMISS: &str = "min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const DETAILS: &str = "min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80";
 
-/// Props for [`MziziAlertBanner`].
-#[derive(Props, Clone, PartialEq)]
+/// What a person can do on an alert. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The dismiss control was pressed.
+    Dismiss,
+    /// "View Details" was pressed.
+    Details,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "dismiss" => Self::Dismiss,
+            "details" => Self::Details,
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziAlertBannerProps {
     /// Alert type, shown after the severity label (e.g. "Thunderstorm").
-    #[props(into)]
     pub r#type: String,
     /// How serious the alert is.
     pub severity: AlertSeverity,
     /// The headline.
-    #[props(into)]
     pub headline: String,
     /// Supporting description.
-    #[props(default)]
     pub description: Option<String>,
     /// Affected areas, joined with commas.
-    #[props(default)]
     pub areas: Vec<String>,
     /// Start of validity, as the host formats it.
-    #[props(default)]
     pub valid_from: Option<String>,
     /// End of validity, as the host formats it.
-    #[props(default)]
     pub valid_until: Option<String>,
     /// What to do.
-    #[props(default)]
     pub instructions: Option<String>,
-    /// Shows a dismiss control when set.
-    #[props(default)]
-    pub on_dismiss: Option<EventHandler<()>>,
-    /// Shows a "View Details" button when set.
-    #[props(default)]
-    pub on_details: Option<EventHandler<()>>,
+    /// Shows the dismiss control, which sends [`Action::Dismiss`].
+    pub dismissible: bool,
+    /// Shows a "View Details" button, which sends [`Action::Details`].
+    pub details: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziAlertBannerProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(
+        r#type: impl Into<String>,
+        severity: AlertSeverity,
+        headline: impl Into<String>,
+    ) -> Self {
+        Self {
+            r#type: r#type.into(),
+            severity,
+            headline: headline.into(),
+            description: None,
+            areas: Vec::new(),
+            valid_from: None,
+            valid_until: None,
+            instructions: None,
+            dismissible: false,
+            details: false,
+            class: String::new(),
+        }
+    }
+}
+
 /// A mineral-coded severity alert.
-#[component]
-pub fn MziziAlertBanner(props: MziziAlertBannerProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziAlertBannerProps) -> Node {
     let severity = props.severity;
     let mineral = severity.mineral();
     let validity = validity_line(props.valid_from.as_deref(), props.valid_until.as_deref());
     let areas = props.areas.join(", ");
-    rsx! {
-        div {
-            "data-slot": "mzizi-alert-banner",
-            "data-portal": "https://mzizi.dev/components/mzizi-alert-banner",
-            "data-severity": severity.slug(),
-            role: "alert",
-            class: join("space-y-2 rounded-[var(--radius-lg,14px)] border border-border p-4", &props.class),
-            style: "background-color: color-mix(in srgb, {mineral} 8%, var(--card));",
-            div { class: "flex items-start justify-between gap-2",
-                div { class: "flex items-center gap-2",
-                    span { {severity.icon()} }
-                    span { class: "text-xs font-bold tracking-wider uppercase {severity.text()}",
-                        "{severity.label()} — {props.r#type}"
-                    }
-                }
-                if let Some(on_dismiss) = props.on_dismiss {
-                    button {
-                        r#type: "button",
-                        class: DISMISS,
-                        "aria-label": "Dismiss",
-                        onclick: move |_| on_dismiss.call(()),
-                        "✕"
-                    }
-                }
-            }
-            p { class: "text-sm font-semibold text-foreground", style: "font-family: var(--font-serif);",
-                "{props.headline}"
-            }
-            if let Some(description) = &props.description {
-                p { class: "text-xs leading-relaxed text-muted-foreground", "{description}" }
-            }
-            if !props.areas.is_empty() {
-                p { class: "text-sm text-muted-foreground", "Areas: {areas}" }
-            }
-            if let Some(validity) = validity {
-                p { class: "text-sm text-muted-foreground", "{validity}" }
-            }
-            if let Some(instructions) = &props.instructions {
-                div { class: "rounded-[var(--radius-sm,7px)] bg-muted p-2.5",
-                    p { class: "text-xs leading-relaxed text-foreground", "⚡ {instructions}" }
-                }
-            }
-            if let Some(on_details) = props.on_details {
-                button {
-                    r#type: "button",
-                    class: DETAILS,
-                    onclick: move |_| on_details.call(()),
-                    "View Details"
-                }
-            }
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-alert-banner")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-alert-banner",
+            )
+            .attr("data-severity", severity.slug())
+            .attr("role", "alert")
+            .class(
+                "space-y-2 rounded-[var(--radius-lg,14px)] border \
+                border-border p-4",
+            )
+            .extra_class(&props.class)
+            .attr(
+                "style",
+                format_args!(
+                    "background-color: color-mix(in srgb, {mineral} 8%, \
+                    var(--card));"
+                ),
+            )
+            .child(
+                el("div")
+                    .class("flex items-start justify-between gap-2")
+                    .child(
+                        el("div")
+                            .class("flex items-center gap-2")
+                            .child(el("span").child(severity.icon()))
+                            .child(
+                                el("span")
+                                    .class(format_args!(
+                                        "text-xs font-bold tracking-wider uppercase {}",
+                                        severity.text()
+                                    ))
+                                    .text(format_args!("{} — {}", severity.label(), props.r#type)),
+                            ),
+                    )
+                    .child(props.dismissible.then(|| {
+                        el("button")
+                            .attr("type", "button")
+                            .class(DISMISS)
+                            .attr("aria-label", "Dismiss")
+                            .on("click", "dismiss")
+                            .text("✕")
+                    })),
+            )
+            .child(
+                el("p")
+                    .class("text-sm font-semibold text-foreground")
+                    .attr("style", "font-family: var(--font-serif);")
+                    .text(&props.headline),
+            )
+            .child(props.description.as_ref().map(|description| {
+                el("p")
+                    .class("text-xs leading-relaxed text-muted-foreground")
+                    .text(description)
+            }))
+            .child((!props.areas.is_empty()).then(|| {
+                el("p")
+                    .class("text-sm text-muted-foreground")
+                    .text(format_args!("Areas: {areas}"))
+            }))
+            .child(validity.map(|validity| {
+                el("p")
+                    .class("text-sm text-muted-foreground")
+                    .text(validity)
+            }))
+            .child(props.instructions.as_ref().map(|instructions| {
+                el("div")
+                    .class("rounded-[var(--radius-sm,7px)] bg-muted p-2.5")
+                    .child(
+                        el("p")
+                            .class("text-xs leading-relaxed text-foreground")
+                            .text(format_args!("⚡ {instructions}")),
+                    )
+            }))
+            .child(props.details.then(|| {
+                el("button")
+                    .attr("type", "button")
+                    .class(DETAILS)
+                    .on("click", "details")
+                    .text("View Details")
+            })),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziAlertBannerProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

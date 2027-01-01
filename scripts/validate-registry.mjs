@@ -145,7 +145,7 @@ const primaryRank = (ext) => {
  * rule are written in Tailwind terms and the Rust sibling carries the identical class
  * strings, so running them twice would double every finding without catching anything new.
  * The Rust side is gated by `cargo check`, `clippy -D warnings` and the contract tests in
- * `mzizi-rs/crates/mzizi-ui/tests/contract.rs`, which compare it back to the TypeScript.
+ * `mzizi-rs/crates/mzizi-roots/tests/`, which compare it back to the TypeScript.
  *
  * Two files with one name in DIFFERENT node directories is still an error — the component's
  * node would be ambiguous, and a node decides what may import what.
