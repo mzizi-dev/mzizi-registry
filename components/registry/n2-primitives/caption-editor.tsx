@@ -84,7 +84,7 @@ function CaptionEditor({
                 "h-8 rounded-full px-2.5 text-xs font-medium transition-colors",
                 fontFamily === f.key
                   ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground"
+                  : "bg-secondary text-muted-foreground"
               )}
               style={{ fontFamily: f.family }}
             >

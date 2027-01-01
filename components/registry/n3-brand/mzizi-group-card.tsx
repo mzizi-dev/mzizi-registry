@@ -177,7 +177,7 @@ export function MziziGroupCard({
             className={cn(
               "flex h-12 w-full items-center justify-center rounded-full text-sm font-medium transition-opacity hover:opacity-80",
               joined
-                ? "border border-border bg-muted text-foreground"
+                ? "border border-border bg-secondary text-foreground"
                 : "bg-[var(--brand-accent,var(--color-terracotta))] text-[var(--brand-accent-foreground,#0A0A0A)]"
             )}
           >

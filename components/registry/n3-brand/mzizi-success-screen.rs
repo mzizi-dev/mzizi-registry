@@ -48,7 +48,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
 pub const SUCCESS_STROKE: &str = "var(--status-success, var(--color-malachite, #64FFDA))";
 
 const PRIMARY: &str = "min-h-[48px] rounded-full bg-[var(--color-cobalt,#00B0FF)] px-6 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
-const SECONDARY: &str = "min-h-[48px] rounded-full bg-muted px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const SECONDARY: &str = "min-h-[48px] rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
 
 /// Props for [`MziziSuccessScreen`].
 #[derive(Props, Clone, PartialEq)]

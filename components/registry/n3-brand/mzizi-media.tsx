@@ -191,7 +191,7 @@ export function MziziImageGallery({
             key={i}
             onClick={() => onImageTap?.(i)}
             className={cn(
-              "relative overflow-hidden bg-muted",
+              "relative overflow-hidden bg-secondary",
               count === 1
                 ? "aspect-video"
                 : count === 3 && i === 0

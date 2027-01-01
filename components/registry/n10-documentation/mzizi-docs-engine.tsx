@@ -142,7 +142,7 @@ export function DocsEngine({
                     className={cn(
                       "block min-h-control-sm pointer-coarse:min-h-touch-min w-full rounded-[var(--radius-sm,7px)] px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ring)]",
                       currentSlug === p.slug
-                        ? "bg-muted font-medium text-foreground"
+                        ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
                     )}
                   >

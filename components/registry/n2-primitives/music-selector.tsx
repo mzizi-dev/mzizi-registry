@@ -69,7 +69,7 @@ function MusicSelector({
                 onPreview?.(track.id)
               }}
               aria-label={`Preview ${track.title}`}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs hover:bg-border"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs hover:bg-border"
             >
               <Play className="size-4" aria-hidden="true" />
             </button>

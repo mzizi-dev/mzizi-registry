@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/card",
   "title": "Card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "primitive",
   "summary": "The registry card: the card surface (14px radius, hairline ring), default or sm, with a built-in loading skeleton. Header, title, description, action, content and footer are its parts.",
@@ -33,6 +33,20 @@
       "description": "sm tightens the gap and padding."
     },
     {
+      "name": "edge",
+      "type": "\"line\" | \"line-lift\" | \"lift\"",
+      "required": false,
+      "default": "line",
+      "values": ["line", "line-lift", "lift"],
+      "description": "line: a hairline all the way round. line-lift: the hairline with a hint of lift. lift: no line, a slight lift (in dark, a lighter surface). Never an edge on one side."
+    },
+    {
+      "name": "tone",
+      "type": "a palette family, such as \"cobalt\", \"baobab\" or \"ember\"",
+      "required": false,
+      "description": "Gives the whole hairline a palette colour. Only where a card has to be told apart; most cards have none."
+    },
+    {
       "name": "loading",
       "type": "boolean",
       "required": false,
@@ -53,7 +67,8 @@
   ],
   "behaviour": [
     "While loading, the content is not rendered: three muted bars pulse in its place.",
-    "data-size carries the size so the parts can tighten with it."
+    "data-size carries the size so the parts can tighten with it.",
+    "The edge goes all the way round. A card never has an edge on one side only, coloured or not (owner, 2027-01-01)."
   ],
   "states": {
     "default": {
@@ -89,10 +104,13 @@
   "density": [],
   "theming": {
     "tokens": [
+      "--border",
       "--card",
       "--card-foreground",
-      "--foreground",
+      "--elevation-md",
+      "--elevation-xs",
       "--muted",
+      "--overlay",
       "--radius-lg",
       "--radius-md"
     ],
@@ -109,6 +127,11 @@
     {
       "say": "The default size.",
       "select": "[data-slot=\"card\"][data-size=\"default\"]",
+      "count": 1
+    },
+    {
+      "say": "The default edge is the hairline.",
+      "select": "[data-slot=\"card\"][data-edge=\"line\"]",
       "count": 1
     },
     {

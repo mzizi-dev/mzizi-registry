@@ -169,7 +169,7 @@ export function MziziJobCard({
                 e.stopPropagation()
                 onSave()
               }}
-              className="h-control-lg pointer-coarse:h-touch-min rounded-full border border-border bg-muted px-4 text-sm font-medium text-foreground hover:opacity-80"
+              className="h-control-lg pointer-coarse:h-touch-min rounded-full border border-border bg-secondary px-4 text-sm font-medium text-foreground hover:opacity-80"
             >
               Save
             </button>

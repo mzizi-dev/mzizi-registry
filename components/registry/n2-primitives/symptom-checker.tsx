@@ -82,7 +82,7 @@ function SymptomChecker({
               "h-8 rounded-full px-3 text-xs font-medium transition-colors",
               region === r.key
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
           >
             {r.label}

@@ -108,7 +108,7 @@ function PhoneInput({
                 className={cn(
                   "flex w-full items-center gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-sm transition-colors",
                   "hover:bg-foreground/6",
-                  selectedCountry.code === country.code && "bg-muted"
+                  selectedCountry.code === country.code && "bg-secondary"
                 )}
               >
                 <span>{country.flag}</span>
@@ -125,7 +125,7 @@ function PhoneInput({
                 className={cn(
                   "flex w-full items-center gap-2 rounded-[var(--radius-lg,14px)] px-2 py-1.5 text-sm transition-colors",
                   "hover:bg-foreground/6",
-                  selectedCountry.code === country.code && "bg-muted"
+                  selectedCountry.code === country.code && "bg-secondary"
                 )}
               >
                 <span>{country.flag}</span>

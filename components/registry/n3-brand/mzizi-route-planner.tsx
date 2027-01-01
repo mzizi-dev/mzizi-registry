@@ -84,7 +84,7 @@ export function MziziRoutePlanner({
           </div>
         </div>
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="ml-5 flex items-center gap-3 border-l-2 border-muted py-2 pl-4">
+          <div key={i} className="ml-5 flex items-center gap-3 py-2 pl-4">
             <div className="size-2 rounded-full bg-muted" />
             <div className="flex-1">
               <div className="h-3 w-1/3 rounded bg-muted" />
@@ -106,7 +106,7 @@ export function MziziRoutePlanner({
           <div className="size-8 rounded-full bg-muted" />
           <div className="h-3.5 w-1/2 rounded bg-muted" />
         </div>
-        <div className="ml-4 space-y-3 border-l-2 border-muted pl-4">
+        <div className="ml-4 space-y-3 pl-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3">
               <div className="size-6 rounded-full bg-muted" />
@@ -219,7 +219,7 @@ export function MziziRoutePlanner({
                 e.stopPropagation()
                 onSave()
               }}
-              className="h-12 rounded-full border border-border bg-muted px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full border border-border bg-secondary px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               Save
             </button>

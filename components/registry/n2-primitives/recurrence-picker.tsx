@@ -107,7 +107,7 @@ function RecurrencePicker({
                     "size-9 rounded-full text-xs font-medium transition-colors",
                     daysOfWeek.includes(i)
                       ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:text-foreground"
+                      : "bg-secondary text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {day.charAt(0)}

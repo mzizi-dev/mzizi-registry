@@ -153,8 +153,8 @@ fn style_for(styles: &[NodeStyle], n: u16) -> (String, NodeAccent) {
 }
 
 const ROOT: &str = "flex flex-col gap-8";
-const ARTICLE: &str = "relative border-l-2 border-border pl-6";
-const DOT: &str = "absolute top-1 -left-[5px] size-2 rounded-full bg-primary";
+const ARTICLE: &str = "relative pl-6";
+const DOT: &str = "absolute top-2 left-0 size-2 rounded-full bg-primary";
 const VERSION: &str = "font-mono text-sm font-bold text-primary";
 const DATE: &str = "text-xs text-muted-foreground";
 const TITLE: &str = "mt-1 text-lg font-semibold";

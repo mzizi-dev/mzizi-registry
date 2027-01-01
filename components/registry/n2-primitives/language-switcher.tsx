@@ -63,7 +63,7 @@ function LanguageSwitcher({
               "h-8 rounded-full px-3 text-xs font-medium transition-colors",
               current === lang.code
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
           >
             {lang.nativeName}

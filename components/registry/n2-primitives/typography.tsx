@@ -62,7 +62,7 @@ function TypographyBlockquote({ className, ...props }: React.ComponentProps<"blo
   return (
     <blockquote
       data-slot="typography-blockquote"
-      className={cn("mt-6 border-l-2 pl-6 italic", className)}
+      className={cn("mt-6 rounded-lg bg-muted p-3.5 text-muted-foreground", className)}
       {...props}
     />
   )

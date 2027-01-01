@@ -163,8 +163,8 @@ fn card_cases() -> Vec<Case> {
     let c = |size, loading, children| card::RenderProps {
         size,
         loading,
-        class: String::new(),
         children,
+        ..card::RenderProps::default()
     };
     let header = card::render_header(&card::SlotProps {
         class: String::new(),
@@ -184,6 +184,24 @@ fn card_cases() -> Vec<Case> {
             "card",
             "sm",
             card::render(&c(card::CardSize::Sm, false, text("Body"))),
+        ),
+        case(
+            "card",
+            "lift",
+            card::render(&card::RenderProps {
+                edge: card::CardEdge::Lift,
+                children: text("Body"),
+                ..card::RenderProps::default()
+            }),
+        ),
+        case(
+            "card",
+            "tone",
+            card::render(&card::RenderProps {
+                tone: "cobalt".into(),
+                children: text("Body"),
+                ..card::RenderProps::default()
+            }),
         ),
         case(
             "card",

@@ -204,7 +204,7 @@ export function MziziPaymentSummary({
           {onCancel && (
             <button
               onClick={onCancel}
-              className="flex h-12 w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               Cancel
             </button>

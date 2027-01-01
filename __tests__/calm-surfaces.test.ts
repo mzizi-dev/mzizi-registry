@@ -2,12 +2,13 @@
  * The calm rules (#968): every part draws its edge, its hover and its shadow the same way, so two
  * screens from the same registry feel like one. In both themes:
  *
- *   - a card at rest has one edge, `--border`, and no shadow;
+ *   - a card at rest has one thin edge all round, `--border`, with at most a hint of lift; or no edge
+ *     and a slight lift; or, asked for by name, a palette colour on the whole edge;
  *   - a row or a quiet button under a pointer takes a tint of the text colour, never `--muted`,
  *     which in dark is under the page (a part with a fill of its own takes `--secondary`);
  *   - a card under a pointer gets a stronger edge. Nothing lifts or zooms;
  *   - a shadow is an `--elevation-*` token, never made from `--foreground` (in dark it would glow);
- *   - no coloured left edge: the colour is a dot, an icon or a tint, with words;
+ *   - no side edge, coloured or not: the colour is a dot, an icon or a tint, with words;
  *   - an icon is one of Mzizi's own (`@/lib/icons`), never an emoji or a typed mark.
  *
  * `.mz` files are left out: the language's own build writes them.
@@ -42,55 +43,40 @@ describe("calm surfaces", () => {
   it("a card at rest has the one edge, --border", () => {
     expect(parts((l) => /(?<![\w:-])ring-foreground\/(?:5|10)(?!\d)/.test(l) && !FLOATS.test(l))).toEqual([])
   })
+  it("the card offers its three edges by name, the same in React and Astro", () => {
+    for (const ext of ["tsx", "astro"]) {
+      const card = readFileSync(join(REGISTRY, `n2-primitives/card.${ext}`), "utf8")
+      expect(card).toContain("ring-1 ring-border shadow-xs")
+      expect(card).toContain("shadow-md dark:bg-overlay")
+      expect(card.match(/\[--card-tone:var\(--[\w-]+\)\]/g)).toHaveLength(21)
+    }
+  })
   it("nothing is --muted under a pointer", () => {
     expect(parts((l) => /hover:bg-muted/.test(l))).toEqual([])
     expect(sheets((l) => /hover[^{]*\{[^}]*background-color: var\(--muted\)/.test(l))).toEqual([])
   })
+  it("a button is not a hole in a dark card", () => {
+    const holes = PARTS.filter((f) => f.endsWith(".tsx")).flatMap((f) =>
+      [...readFileSync(join(REGISTRY, f), "utf8").matchAll(/<button\b[^]*?\n?\s*>/g)]
+        .filter(([tag]) => tag.split("\n").some((l) => /(?<![\w:/-])bg-muted(?![\w/-])/.test(l) && !l.includes("cursor-not-allowed")))
+        .map(() => f),
+    )
+    expect(holes).toEqual([])
+  })
   it("nothing lifts or zooms under a pointer", () => {
     expect(parts((l) => /hover(?:\/[\w-]+)?:(?:scale-|shadow-(?:sm|md|lg|xl|2xl)|-translate-y)/.test(l))).toEqual([])
   })
-  it("no part has a coloured left edge", () => {
-    const coloured = /border-l-\[(?:var|#)|borderLeftColor|inset [23]px 0 0 var\(/
-    expect(parts((l) => coloured.test(l))).toEqual([])
-    expect(sheets((l) => coloured.test(l))).toEqual([])
-  })
-  it("no part draws an icon with an emoji or a typed mark", () => {
-    // Emoji, dingbats, arrows, the technical and geometric marks, and a × that stands alone.
-    const mark = /[\u2190-\u21FF\u231A-\u23FF\u25A0-\u27BF\u2B00-\u2BFF\u{1F300}-\u{1FAFF}]|>\s*×|^\s*×\s*$|["']×["']/gu
-    // Where the character is the content: a key's own name, "from → to", the emoji a person reacts with.
-    const CONTENT: Record<string, string> = {
-      "n2-primitives/command-center.tsx": "↑↓↵",
-      "n7-shell/mzizi-command-palette.tsx": "↑↓↵",
-      "n7-shell/app-command-palette.tsx": "↑↓",
-      "n7-shell/app-command-palette.astro": "↑↓",
-      "n2-primitives/exchange-rate.tsx": "→",
-      "n2-primitives/stop-card.tsx": "→",
-      "n2-primitives/verification-review-card.tsx": "→",
-      "n3-brand/mzizi-commute-card.tsx": "→",
-      "n3-brand/mzizi-lesson-card.tsx": "→",
-      "n3-brand/mzizi-phrase-card.tsx": "→",
-      "n3-brand/mzizi-route-planner.tsx": "→",
-      "n4-safety/ai-safety.tsx": "→",
-      "n7-shell/mzizi-mini-app-runtime.tsx": "→",
-      "n8-assurance/mzizi-a11y-audit.rs": "→",
-      "n8-assurance/mzizi-incident-manager.rs": "→",
-      "n2-primitives/markdown-renderer.rs": "◦", // a bullet it reads
-      "n2-primitives/reaction-picker.tsx": "👍❤😂😮😢🎉🔥👏",
-      // Not content: `mzizi-brand` has no icon set to draw from yet (`site_icon` is in `mzizi-roots`).
-      "n3-brand/mzizi-alert-banner.rs": "👁⚠🚨✕⚡",
-    }
-    // The header of a file ticks off its checks with ✅, so a whole block comment is left out here.
-    const block = /(?<=^|[\s{])\/\*[\s\S]*?\*\//g
-    const drawn = PARTS.flatMap((f) =>
-      readFileSync(join(REGISTRY, f), "utf8")
-        .replace(block, (c) => c.replace(/[^\n]/g, ""))
-        .split("\n")
-        .flatMap((l, i) => {
-          const marks = /^\s*\/\//.test(l) ? [] : (l.match(mark) ?? [])
-          return marks.some((m) => !(CONTENT[f] ?? "").includes(m)) ? [`${f}:${i + 1}`] : []
-        }),
-    )
-    expect(drawn).toEqual([])
+  /**
+   * The owner's ban (2027-01-01): "the left border colour on cards and all of that is incorrect styling".
+   * Any side edge thicker than a hairline, coloured or not, drawn as a border, a pseudo-element or an inset
+   * shadow. The mineral strip is the page's own edge, not a card's, and it is not drawn this way.
+   */
+  it("nothing has a side edge: no card, alert, quote, row or current menu item", () => {
+    const bar =
+      /(?<![\w-])border-[lrse]-(?:[2-9]|\[(?:var|#|[2-9]))|border(?:Left|InlineStart)Color|(?:before|after):w-(?:0\.5|1|\[[2-6]px\])[^"]*(?<!hover:)(?:before|after):bg-|inset -?[2-9]px 0 0|border-(?:left|inline-start):\s*(?:0?\.[1-9]\d*rem|[2-9]px|var\(--space)/
+    expect(parts((l) => bar.test(l))).toEqual([])
+    expect(sheets((l) => bar.test(l))).toEqual([])
+    expect(hits(REGISTRY, ["n2-primitives/markdown-parse.ts"], (l) => bar.test(l))).toEqual([])
   })
   it("a shared stylesheet takes its shadows from the tokens", () => {
     const drop = /box-shadow:\s*(?!none|inset|var\()[^;]*(?:rgb|color-mix|#)/

@@ -40,11 +40,40 @@ impl CardSize {
     }
 }
 
+/// A card's edge, written as `data-edge`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum CardEdge {
+    /// A hairline all the way round.
+    #[default]
+    Line,
+    /// The hairline with a hint of lift.
+    LineLift,
+    /// No line, a slight lift.
+    Lift,
+}
+
+impl CardEdge {
+    /// The `data-edge` value.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Line => "line",
+            Self::LineLift => "line-lift",
+            Self::Lift => "lift",
+        }
+    }
+}
+
 /// The props a card render takes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct RenderProps {
     /// Density.
     pub size: CardSize,
+    /// The edge: a hairline, with or without a hint of lift, or a lift with no line.
+    pub edge: CardEdge,
+    /// A palette family (`cobalt`, `baobab`, `ember`…) for the whole hairline, as `data-tone`.
+    /// Empty, as it should be on most cards, writes none.
+    pub tone: String,
     /// Render the built-in skeleton instead of the children.
     pub loading: bool,
     /// Extra classes, passed through as the `class` attribute when not empty.
@@ -96,7 +125,14 @@ pub fn node(props: &RenderProps) -> Node {
             .collect();
         return Node::element("div", &attrs, bars);
     }
-    let mut attrs = vec![("data-slot", "card"), ("data-size", props.size.slug())];
+    let mut attrs = vec![
+        ("data-slot", "card"),
+        ("data-size", props.size.slug()),
+        ("data-edge", props.edge.slug()),
+    ];
+    if !props.tone.is_empty() {
+        attrs.push(("data-tone", props.tone.as_str()));
+    }
     if !props.class.is_empty() {
         attrs.push(("class", props.class.as_str()));
     }

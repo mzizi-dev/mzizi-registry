@@ -93,7 +93,7 @@ function PaymentPinPad({
           <button
             key={d}
             onClick={() => handleDigit(d)}
-            className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium transition-colors hover:bg-border active:bg-primary active:text-primary-foreground"
+            className="flex size-16 items-center justify-center rounded-full bg-secondary text-xl font-medium transition-colors hover:bg-border active:bg-primary active:text-primary-foreground"
           >
             {d}
           </button>
@@ -104,7 +104,7 @@ function PaymentPinPad({
           {showBiometric && onBiometric ? (
             <button
               onClick={onBiometric}
-              className="flex size-16 items-center justify-center rounded-full bg-muted text-lg hover:bg-border"
+              className="flex size-16 items-center justify-center rounded-full bg-secondary text-lg hover:bg-border"
               aria-label="Use biometric"
             >
               <Fingerprint className="size-5" aria-hidden="true" />
@@ -113,7 +113,7 @@ function PaymentPinPad({
         </div>
         <button
           onClick={() => handleDigit("0")}
-          className="flex size-16 items-center justify-center rounded-full bg-muted text-xl font-medium hover:bg-border active:bg-primary active:text-primary-foreground"
+          className="flex size-16 items-center justify-center rounded-full bg-secondary text-xl font-medium hover:bg-border active:bg-primary active:text-primary-foreground"
         >
           0
         </button>

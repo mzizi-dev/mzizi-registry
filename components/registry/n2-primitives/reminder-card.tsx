@@ -105,7 +105,7 @@ function ReminderCard({
           {onSnooze && (
             <button
               onClick={onSnooze}
-              className="h-8 flex-1 rounded-full bg-muted text-xs font-medium text-muted-foreground"
+              className="h-8 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
             >
               Snooze
             </button>

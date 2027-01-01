@@ -90,7 +90,7 @@ function FontSettingsPanel({ settings, onChange, className, ...props }: FontSett
                 "h-control-lg pointer-coarse:h-touch-min flex-1 rounded-full text-sm font-medium transition-colors",
                 settings.fontFamily === f.key
                   ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground"
+                  : "bg-secondary text-muted-foreground"
               )}
               style={{ fontFamily: f.family }}
             >

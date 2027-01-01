@@ -92,7 +92,7 @@ function TimeTracker({
           <button
             onClick={stop}
             className={cn(
-              "rounded-full bg-muted px-3 text-xs font-medium text-muted-foreground",
+              "rounded-full bg-secondary px-3 text-xs font-medium text-muted-foreground",
               compact ? "h-7" : "h-8"
             )}
           >

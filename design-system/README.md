@@ -20,10 +20,10 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 - Content sits on `card` (white in light; darker than the page in dark). A menu uses `popover`, a step above the card it opens over, and modals and sheets use `overlay` over a `scrim`. A quiet button is `secondary` with a `border-control` edge, never the card's own colour.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
-- Borders are hairlines: `border` is 6% ink. **A card at rest has one edge, `border`, and no shadow.** Separate surfaces with borders, not shadows.
+- Borders are hairlines: `border` is 6% ink. **A card has one thin edge, `border`, all the way round**, sometimes with a hint of lift (`elevation-xs`). Or it has no edge and a slight lift (`elevation-md`; in dark, the lighter `overlay` surface, because a shadow hardly shows there). Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
 - The `elevation-*` tokens are only for things that float above the page (menus, sheets, the phone bar). Never make a shadow from `foreground`: in dark it glows.
 - Under a pointer, a row or a quiet button takes a 6% tint of `foreground`, a part with its own fill takes `secondary`, and a card's edge goes to `border-control`. Nothing lifts or zooms. Never use `muted` for a hover: in dark it is under the page.
-- No coloured left edge on a card. Show the colour as a dot, an icon or a tint, with words.
+- **A side edge is banned**: no card, alert, quote, row or menu item has a line on one side, coloured or not. Show the colour as a dot, an icon or a tint, with words.
 - Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.
 
 ### Ink and accent

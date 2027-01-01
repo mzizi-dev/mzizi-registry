@@ -46,7 +46,7 @@ export function ChartLineInteractive({ loading = false }: { loading?: boolean } 
               <button
                 key={city}
                 onClick={() => setActiveCity(city)}
-                className={`rounded-[var(--radius-md,12px)] px-2 py-1 text-xs ${activeCity === city ? "bg-muted font-medium" : ""}`}
+                className={`rounded-[var(--radius-md,12px)] px-2 py-1 text-xs ${activeCity === city ? "bg-secondary font-medium" : ""}`}
               >
                 {config[city].label}
               </button>

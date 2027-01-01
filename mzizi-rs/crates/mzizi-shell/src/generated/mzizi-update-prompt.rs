@@ -35,7 +35,7 @@ const CARD: &str = "max-w-sm rounded-[var(--radius-xl,17px)] p-4";
 const BADGE: &str =
     "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4";
 const UPDATE_BUTTON: &str = "min-h-[48px] flex-1 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const DISMISS_BUTTON: &str = "min-h-[48px] rounded-full bg-muted px-4 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const DISMISS_BUTTON: &str = "min-h-[48px] rounded-full bg-secondary px-4 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const BADGE_UPDATE_BUTTON: &str = "min-h-[45px] rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const BADGE_DISMISS_BUTTON: &str = "min-h-[45px] rounded-full px-3 text-sm font-medium text-foreground transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 

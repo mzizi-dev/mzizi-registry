@@ -83,7 +83,7 @@ function UserManagementRow({
         {onEditRole && (
           <button
             onClick={onEditRole}
-            className="h-7 rounded-full bg-muted px-2 text-sm font-medium transition-colors hover:bg-border"
+            className="h-7 rounded-full bg-secondary px-2 text-sm font-medium transition-colors hover:bg-border"
           >
             Role
           </button>

@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/side-nav",
   "title": "SideNav",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
-  "summary": "An app's navigation, dense like a product console: quiet group labels, one 32px row per item (45px on touch) with an icon and the label, a badge, nested items under a disclosure, and the current item filled with a brand-coloured indicator. Descriptions are tooltips and accessible descriptions, never printed.",
+  "summary": "An app's navigation, dense like a product console: quiet group labels, one 32px row per item (45px on touch) with an icon and the label, a badge, nested items under a disclosure, and the current item filled, with its icon in the brand colour. Descriptions are tooltips and accessible descriptions, never printed.",
   "implementations": {
     "astro": {
       "registry": "app-side-nav",
@@ -62,7 +62,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "Exactly one item, the current one, carries aria-current=\"page\" and the filled row with a 2px `--primary` indicator.",
+    "Exactly one item, the current one, carries aria-current=\"page\" and the filled row, with its icon in `--app-accent`. It has no side edge.",
     "An item with children is a <details> disclosure, open when it contains the current page. A parent that is a page itself is listed first among its children (\"Overview\", or `overviewLabel`).",
     "An item's `description` (0.3: `summary`) is a role=\"tooltip\" element and the link's aria-describedby; it is shown on hover and keyboard focus from 64rem, and never printed in the list.",
     "In AppShell's collapsed rail each tooltip also shows the label, and a nested group is replaced by one rail link to its first item.",
@@ -224,11 +224,12 @@
       "--border",
       "--muted",
       "--muted-foreground",
+      "--sidebar-accent",
       "--ring",
       "--primary",
       "--app-accent"
     ],
-    "brandOverlay": "The current item's indicator is AppShell's `--app-accent` (the brand fill), else `--primary` (Nyuchi gold, Mukoko tanzanite, …) and the focus ring is `--ring`. Rows, spacing and type are identical in every brand.",
+    "brandOverlay": "The current item's icon takes AppShell's `--app-accent` (the brand fill), else `--primary` (Nyuchi gold, Mukoko tanzanite, …) and the focus ring is `--ring`. Rows, spacing and type are identical in every brand.",
     "statusColours": []
   },
   "noJs": {

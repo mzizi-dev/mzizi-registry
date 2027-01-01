@@ -63,7 +63,7 @@ function EventRsvpInline({
                       ? "bg-[var(--color-malachite,#64FFDA)]/15 text-[var(--color-malachite-text,#64FFDA)]"
                       : status === "maybe"
                         ? "bg-[var(--color-gold,#FFD740)]/15 text-[var(--color-gold-text,#FFD740)]"
-                        : "bg-muted text-muted-foreground"
+                        : "bg-secondary text-muted-foreground"
                     : "border border-border hover:bg-foreground/6"
                 )}
               >

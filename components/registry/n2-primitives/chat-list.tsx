@@ -61,7 +61,7 @@ function ChatListItem({
       className={cn(
         "flex w-full items-center gap-3 rounded-[var(--radius-xl,17px)] px-3 py-3 text-left transition-colors outline-none",
         "hover:bg-foreground/6 focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        isActive && "bg-muted"
+        isActive && "bg-secondary"
       )}
     >
       <Avatar className="shrink-0">

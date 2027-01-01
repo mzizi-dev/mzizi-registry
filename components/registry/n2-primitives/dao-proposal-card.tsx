@@ -128,7 +128,7 @@ function DaoProposalCard({
           </button>
           <button
             onClick={() => onVote("abstain")}
-            className="h-9 flex-1 rounded-full bg-muted text-xs font-medium text-muted-foreground"
+            className="h-9 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
           >
             Abstain
           </button>

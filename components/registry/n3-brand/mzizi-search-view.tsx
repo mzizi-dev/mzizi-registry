@@ -132,7 +132,7 @@ export function MziziSearchView({
               "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
               activeCategory === cat.key
                 ? "text-[var(--brand-accent-foreground,#0A0A0A)]"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
             style={
               activeCategory === cat.key
@@ -230,7 +230,7 @@ export function MziziSearchView({
                       setLocalQuery(t)
                       onSearch?.(t)
                     }}
-                    className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    className="rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {t}
                   </button>

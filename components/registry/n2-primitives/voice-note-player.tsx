@@ -119,7 +119,7 @@ function VoiceNotePlayer({
         </span>
         <button
           onClick={cycleSpeed}
-          className="rounded-full bg-muted px-1.5 py-0.5 text-sm font-bold text-muted-foreground"
+          className="rounded-full bg-secondary px-1.5 py-0.5 text-sm font-bold text-muted-foreground"
         >
           {speed}×
         </button>

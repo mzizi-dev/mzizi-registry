@@ -623,9 +623,9 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
   &:hover { background-color: color-mix(in oklab, var(--primary) 90%, transparent); }
 }
 [data-slot="update-prompt-later"] {
-  background-color: var(--muted);
+  background-color: var(--secondary);
   color: var(--foreground);
-  &:hover { background-color: var(--secondary); }
+  &:hover { background-color: color-mix(in oklab, var(--secondary) 80%, transparent); }
 }
 [data-size="compact"] > [data-slot="update-prompt-actions"] > button {
   flex: none;

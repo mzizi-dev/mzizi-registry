@@ -43,7 +43,7 @@ function CommentNode({
       data-portal="https://mzizi.dev/components/comment-node"
       className="flex flex-col"
     >
-      <div className={cn("flex gap-3 py-3", depth > 0 && "ml-8 border-l-2 border-border pl-4")}>
+      <div className={cn("flex gap-3 py-3", depth > 0 && "ml-8 pl-4")}>
         <div className="size-8 shrink-0 overflow-hidden rounded-full bg-muted">
           {comment.avatar ? (
             <img src={comment.avatar} alt={comment.author} className="size-full object-cover" />

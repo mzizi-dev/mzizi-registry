@@ -122,7 +122,7 @@ export function MziziUpdatePrompt({
                 DISMISS,
                 compact
                   ? "min-h-[45px] px-3 hover:bg-foreground/6"
-                  : "min-h-[48px] bg-muted px-4 hover:bg-secondary"
+                  : "min-h-[48px] bg-secondary px-4 hover:bg-secondary/80"
               )}
             >
               Later

@@ -78,7 +78,7 @@ function LogViewer({ className, entries, maxHeight = "400px", ...props }: LogVie
             className={cn(
               "rounded-[var(--radius-md,12px)] px-2 py-1 text-xs font-medium capitalize transition-colors",
               filter === level
-                ? "bg-muted text-foreground"
+                ? "bg-secondary text-foreground"
                 : "text-muted-foreground hover:text-foreground"
             )}
             onClick={() => setFilter(level)}

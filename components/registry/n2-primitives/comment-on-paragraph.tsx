@@ -68,7 +68,7 @@ function CommentOnParagraph({
       {...props}
     >
       {/* Highlighted text reference */}
-      <div className="mb-2 line-clamp-2 border-l-2 border-border pl-2 text-xs text-muted-foreground italic">
+      <div className="mb-2 line-clamp-2 rounded-[var(--radius-sm,7px)] bg-muted px-3.5 py-2 text-xs text-muted-foreground">
         "{highlightedText}"
       </div>
 
@@ -122,7 +122,7 @@ function CommentOnParagraph({
       {/* Close */}
       <button
         onClick={() => onOpenChange?.(false)}
-        className="absolute -top-2 -right-2 flex h-7 min-w-7 px-1 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground shadow hover:text-foreground leading-none"
+        className="absolute -top-2 -right-2 flex h-7 min-w-7 px-1 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground shadow hover:text-foreground leading-none"
       >
         <X className="size-4" aria-hidden="true" />
         <span className="sr-only">Close</span>

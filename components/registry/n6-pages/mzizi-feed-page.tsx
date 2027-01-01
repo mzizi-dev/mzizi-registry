@@ -155,7 +155,7 @@ export function MziziFeedPage<T>({
             {hasMore && onLoadMore && (
               <button
                 onClick={onLoadMore}
-                className="flex h-12 w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Load more
               </button>
