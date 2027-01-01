@@ -10,6 +10,22 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
+
+Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and no prop changes. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
+
+- **One edge.** A card at rest has `ring-border`. 139 places drew `ring-foreground/10` or `/5`. A menu or panel that floats keeps the stronger one.
+- **One hover.** A row or a quiet button takes a 6% tint of the text colour, and a part with its own fill takes `--secondary`. It was `--muted`, which in dark is under the page: 1.05:1 on the page, and a dark hole in a card. The tint is 1.1:1 or more on every layer, in both themes, in the parts and in `styles/pattern/`.
+- **Cards do not lift or zoom.** Under a pointer a card's edge goes to `--border-control`. 28 grew a shadow and 12 zoomed.
+- **Shadows.** `--elevation-sm` to `-2xl` are soft ink (6% to 18%, were 15% to 40% black), and dark has its own deeper set, so what floats still shows there. Seven recipes in `styles/pattern/` read the tokens now. Three were made from `--foreground`, which drew a pale glow in dark (the button on the profile cover was one).
+- **No coloured left edge.** Event, featured, job, commute, phrase, reminder and error cards, toasts and the event block show their colour as a dot, an icon or a tint. `EventBlock` mixed its tint with `${color}15`, which is no colour for a `var()`, so it had none.
+- **Mzizi's own icons** replace emoji and typed marks in 54 parts. A mark that carried meaning alone has words for a screen reader.
+- **The Bundu floor.** Body and caption text in 35 more places has a line height of 1.5, and 25 cards that were padded 12px have 14px.
+- **Settings rows.** The line between two rows starts where the words do, and a name sits close to the line under it.
+- **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
+
+`__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
 ## [4.86.0] - 2026-12-30
 
 Releases the changes merged since 4.85.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.29.0, the shared task row description and attention markers, and the accumulated resilience, navigation, map and security improvements below.

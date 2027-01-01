@@ -52,8 +52,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str =
-    "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-border";
+const ROOT: &str = "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-border";
 
 /// Props for [`MziziUserCard`].
 #[derive(Props, Clone, PartialEq)]
