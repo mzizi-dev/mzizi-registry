@@ -7,8 +7,10 @@
 #     emits the CSS custom properties, the Swift file and the Kotlin file. It is
 #     not a Rust re-authoring of the palette; it is one more emitter, which is the
 #     whole claim N1 makes.
-#   * `mzizi-ui` — N2. Dioxus primitives. A Dioxus `Button` and the React `Button`
-#     share a contract and a token set, not a source file.
+#   * `mzizi-roots` — N2, N3 and N7. The components, on Mzizi's own runtime with no UI
+#     framework (#710). A Rust `Button` and the React `Button` share a contract and a
+#     token set, not a source file. `mzizi-ui`, `mzizi-brand` and `mzizi-shell` are the
+#     names these had before, and re-export it.
 #
 # WHY THIS CRATE EXISTS BEFORE THE COMPONENTS DO.
 #

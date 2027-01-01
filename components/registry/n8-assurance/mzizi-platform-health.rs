@@ -1,13 +1,13 @@
 //! Mzizi N8 assurance — what a set of service statuses adds up to.
 //!
 //! The Rust core behind `mzizi-platform-health`. The component is a UI surface and
-//! gets a Dioxus alternative rather than an implementation (CLAUDE.md §6.2); what
+//! is drawn by each build in its own language; what
 //! lives here is the part that is not UI at all — the rollup from a list of
 //! services to the single line at the top of the panel, and the status → label
 //! mapping that has to agree across every target.
 //!
 //! Putting it here is what makes that agreement possible. In the `.tsx` the rollup
-//! is three chained ternaries inside the render, so a Swift panel and a Dioxus
+//! is three chained ternaries inside the render, so a Swift panel and a Rust
 //! panel would each re-derive it, and the three would drift silently — the failure
 //! being that two dashboards showing the same services disagree about whether
 //! anything is wrong.

@@ -1,7 +1,7 @@
-//! NYUCHI CHANGELOG RENDERER — N10 documentation, Dioxus.
+//! NYUCHI CHANGELOG RENDERER — N10 documentation, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-changelog-renderer.tsx`, sharing its contract: the same
-//! `data-slot`, the same timeline structure, and the same class strings, so a Dioxus app
+//! `data-slot`, the same timeline structure, and the same class strings, so a Rust host
 //! renders markup a React-authored stylesheet already styles.
 //!
 //! # The node table went stale, again
@@ -29,7 +29,7 @@
 //! a model this repo no longer uses. Every class string is byte-identical to the `.tsx`; the
 //! contract test asserts each one appears there.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// Which mineral a node's badge is painted in.
 ///
@@ -156,34 +156,35 @@ const ADDED: &str =
 const MODIFIED: &str = "rounded bg-cobalt-container px-1.5 py-0.5 text-xs text-cobalt-on-container";
 const DEPRECATED: &str = "rounded bg-status-warning-container px-1.5 py-0.5 text-xs text-status-warning-on-container line-through";
 
-/// Join a base class string with a consumer's extra classes.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
-}
-
-/// Props for [`ChangelogRenderer`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct ChangelogRendererProps {
     /// Entries, newest first.
     pub entries: Vec<ChangelogEntry>,
     /// Node styling. Empty means [`default_node_styles`].
-    #[props(default)]
     pub node_styles: Vec<NodeStyle>,
     /// Extra classes, merged onto the root.
-    #[props(default)]
     pub class: String,
     /// Any other root attributes.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
+    pub attributes: Vec<(String, String)>,
+}
+
+impl ChangelogRendererProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(entries: Vec<ChangelogEntry>) -> Self {
+        Self {
+            entries,
+            node_styles: Vec::new(),
+            class: String::new(),
+            attributes: Vec::new(),
+        }
+    }
 }
 
 /// The database changelog as a visual timeline.
-#[component]
-pub fn ChangelogRenderer(props: ChangelogRendererProps) -> Element {
+#[must_use]
+pub fn node(props: &ChangelogRendererProps) -> Node {
     let owned = default_node_styles();
     let styles: &[NodeStyle] = if props.node_styles.is_empty() {
         &owned
@@ -192,89 +193,93 @@ pub fn ChangelogRenderer(props: ChangelogRendererProps) -> Element {
     };
     let total = props.entries.len();
 
-    rsx! {
-        div {
-            "data-slot": "mzizi-changelog-renderer",
-            "data-portal": "https://mzizi.dev/components/mzizi-changelog-renderer",
-            class: join(ROOT, &props.class),
-            role: "feed",
-            "aria-label": "Changelog",
-            ..props.attributes,
-
-            for (index , entry) in props.entries.iter().enumerate() {
-                article {
-                    key: "{entry.version}",
-                    class: ARTICLE,
-                    // `role="feed"` requires its articles to carry their position, or a
-                    // screen reader announces an unbounded stream with no sense of where the
-                    // user is. The `.tsx` sets `role="feed"` and omits both.
-                    "aria-posinset": "{index + 1}",
-                    "aria-setsize": "{total}",
-                    "aria-labelledby": "changelog-{entry.version}",
-
-                    div { class: DOT }
-
-                    div { class: "flex flex-wrap items-baseline gap-3",
-                        span { class: VERSION, "{entry.version}" }
-                        time { class: DATE, "{entry.date}" }
-                    }
-
-                    h3 { id: "changelog-{entry.version}", class: TITLE, "{entry.title}" }
-                    p { class: DESCRIPTION, "{entry.description}" }
-
-                    if !entry.nodes_affected.is_empty() {
-                        div {
-                            class: "mt-2 flex flex-wrap gap-2",
-                            "aria-label": "Nodes affected",
-                            for n in entry.nodes_affected.iter().copied() {
-                                {
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-changelog-renderer")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-changelog-renderer",
+            )
+            .class(ROOT)
+            .extra_class(&props.class)
+            .attr("role", "feed")
+            .attr("aria-label", "Changelog")
+            .attrs(&props.attributes)
+            .child(Node::each(
+                props.entries.iter().enumerate(),
+                |(index, entry)| {
+                    el("article")
+                        .class(ARTICLE)
+                        .attr("aria-posinset", index + 1)
+                        .attr("aria-setsize", total)
+                        .attr(
+                            "aria-labelledby",
+                            format_args!("changelog-{}", entry.version),
+                        )
+                        .child(el("div").class(DOT))
+                        .child(
+                            el("div")
+                                .class("flex flex-wrap items-baseline gap-3")
+                                .child(el("span").class(VERSION).text(&entry.version))
+                                .child(el("time").class(DATE).text(&entry.date)),
+                        )
+                        .child(
+                            el("h3")
+                                .attr("id", format_args!("changelog-{}", entry.version))
+                                .class(TITLE)
+                                .text(&entry.title),
+                        )
+                        .child(el("p").class(DESCRIPTION).text(&entry.description))
+                        .child((!entry.nodes_affected.is_empty()).then(|| {
+                            el("div")
+                                .class("mt-2 flex flex-wrap gap-2")
+                                .attr("aria-label", "Nodes affected")
+                                .child(Node::each(entry.nodes_affected.iter().copied(), |n| {
                                     let (label, accent) = style_for(styles, n);
-                                    rsx! {
-                                        span {
-                                            key: "{n}",
-                                            class: "{NODE_BADGE} {accent.classes()}",
-                                            title: "{label}",
-                                            "N{n}"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                                    Node::from(
+                                        el("span")
+                                            .class(format_args!(
+                                                "{NODE_BADGE} {}",
+                                                accent.classes()
+                                            ))
+                                            .attr("title", label)
+                                            .text(format_args!("N{n}")),
+                                    )
+                                }))
+                        }))
+                        .child((!entry.components_added.is_empty()).then(|| {
+                            el("div")
+                                .class("mt-2 flex flex-wrap gap-2")
+                                .attr("aria-label", "Components added")
+                                .child(Node::each(entry.components_added.iter(), |c| {
+                                    el("span").class(ADDED).text(format_args!("+{c}"))
+                                }))
+                        }))
+                        .child((!entry.components_modified.is_empty()).then(|| {
+                            el("div")
+                                .class("mt-1 flex flex-wrap gap-2")
+                                .attr("aria-label", "Components modified")
+                                .child(Node::each(entry.components_modified.iter(), |c| {
+                                    el("span").class(MODIFIED).text(format_args!("~{c}"))
+                                }))
+                        }))
+                        .child((!entry.components_deprecated.is_empty()).then(|| {
+                            el("div")
+                                .class("mt-1 flex flex-wrap gap-2")
+                                .attr("aria-label", "Components deprecated")
+                                .child(Node::each(entry.components_deprecated.iter(), |c| {
+                                    el("span").class(DEPRECATED).text(c)
+                                }))
+                        }))
+                },
+            )),
+    )
+}
 
-                    if !entry.components_added.is_empty() {
-                        div {
-                            class: "mt-2 flex flex-wrap gap-2",
-                            "aria-label": "Components added",
-                            for c in entry.components_added.iter() {
-                                span { key: "{c}", class: ADDED, "+{c}" }
-                            }
-                        }
-                    }
-
-                    if !entry.components_modified.is_empty() {
-                        div {
-                            class: "mt-1 flex flex-wrap gap-2",
-                            "aria-label": "Components modified",
-                            for c in entry.components_modified.iter() {
-                                span { key: "{c}", class: MODIFIED, "~{c}" }
-                            }
-                        }
-                    }
-
-                    if !entry.components_deprecated.is_empty() {
-                        div {
-                            class: "mt-1 flex flex-wrap gap-2",
-                            "aria-label": "Components deprecated",
-                            for c in entry.components_deprecated.iter() {
-                                span { key: "{c}", class: DEPRECATED, "{c}" }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &ChangelogRendererProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]
