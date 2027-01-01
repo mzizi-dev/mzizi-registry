@@ -89,7 +89,7 @@ describe("the failed part", () => {
 
   it("says that the menu still works, and tries the same address again", async () => {
     const html = await draw(DiscoverShell, { fails: "page" })
-    expect(html).toContain("This page couldn't load".replace("'", "&#39;"))
+    expect(html).toContain("This page couldn&#39;t load")
     expect(html).toContain("The menu still works.")
     expect(html).toContain('href="/events?when=today"')
   })
