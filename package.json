@@ -65,6 +65,8 @@
     "test": "vitest run && vitest run --config vitest.astro.config.ts",
     "test:packages": "pnpm --filter \"./packages/*\" test",
     "test:watch": "vitest",
+    "versions:list": "tsx scripts/error-versions.ts",
+    "versions:write": "tsx scripts/error-versions.ts --write",
     "tokens:registry": "node scripts/generate-theme-tokens.mjs",
     "tokens:registry:check": "node scripts/generate-theme-tokens.mjs --check",
     "tokens:sync": "tsx scripts/sync-tokens.ts",

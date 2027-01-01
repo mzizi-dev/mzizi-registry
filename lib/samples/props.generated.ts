@@ -18,6 +18,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "items",
       "type": "ActivityFeedItem[]",
       "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "address-code": [

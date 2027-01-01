@@ -10,6 +10,12 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #PRNUM)
+
+Refs #472. A part that waits for data, draws a list or holds something of the app's needs its own version for when that goes wrong. `pnpm versions:list <family>` says which parts lack one, by family, and a new part that lacks one fails the tests, so the list only gets shorter. `docs/error-versions.md` shows how to write each version.
+
+- **`activity-feed`** and **`chart`** are the two finished examples: both take `label`, `state` and `onRetry`, and hold what is drawn in them. The feed also has an empty version. Every chart that hands `loading` to `ChartContainer` has its failed version now.
+
 ### Added — one part can fail and the page stays up (2027-01-01, #980)
 
 Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
