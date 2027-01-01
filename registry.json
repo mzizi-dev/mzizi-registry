@@ -885,7 +885,10 @@
         "useCases": ["The account menu behind the header's profile button"]
       },
       "name": "app-account-panel",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-shell-styles"
+      ],
       "title": "App Account Panel",
       "type": "registry:ui"
     },
@@ -1602,7 +1605,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/site-icons"
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-shell-styles"
       ],
       "title": "App Notice",
       "type": "registry:ui"
@@ -1806,7 +1810,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-nav",
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-shell-styles"
       ],
       "title": "App Shell",
       "type": "registry:ui"
@@ -2075,7 +2080,10 @@
         "useCases": ["The views of one page, each with its own address"]
       },
       "name": "app-tab-nav",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-nav"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-nav",
+        "https://api.mzizi.dev/v1/ui/mzizi-shell-styles"
+      ],
       "title": "App Tab Nav",
       "type": "registry:ui"
     },
@@ -3176,7 +3184,12 @@
         ]
       },
       "name": "button",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/ui-variants"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/ui-variants",
+        "https://api.mzizi.dev/v1/ui/mzizi-floor-styles",
+        "https://api.mzizi.dev/v1/ui/mzizi-theme-styles",
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
       "title": "Button",
       "type": "registry:ui"
     },
@@ -3526,10 +3539,34 @@
       "name": "card-deck",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/card-deck-styles"
       ],
       "title": "Card Deck",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a deck of cards to swipe through.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/card-deck-styles.css",
+          "target": "styles/mzizi/card-deck.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "card-deck-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Card Deck Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -6319,6 +6356,35 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "A conversation between people or with an assistant: the list of conversations, a message with its receipt, and the box it is written in.",
+      "docs": "Use it for: Messages between people, A conversation with an assistant.\nIncludes: 6 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add chat",
+      "meta": {
+        "collection": "sets",
+        "features": ["6 parts, each also installable by its own name"],
+        "node": 3,
+        "nodeLabel": "pages",
+        "owner": "mzizi",
+        "useCases": [
+          "Messages between people",
+          "A conversation with an assistant"
+        ]
+      },
+      "name": "chat",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-chat-message",
+        "https://api.mzizi.dev/v1/ui/mzizi-message-box",
+        "https://api.mzizi.dev/v1/ui/mzizi-pick-list",
+        "https://api.mzizi.dev/v1/ui/mzizi-conversation-row",
+        "https://api.mzizi.dev/v1/ui/typing-indicator",
+        "https://api.mzizi.dev/v1/ui/mzizi-copy-button"
+      ],
+      "title": "Chat",
+      "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Single message display with sent/received variants, avatar, timestamp, and status.",
@@ -7953,7 +8019,8 @@
       "name": "discover-category-chip",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/site-icons"
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-discover-styles"
       ],
       "title": "Discover Category Chip",
       "type": "registry:ui"
@@ -7993,7 +8060,8 @@
       },
       "name": "discover-category-chips",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/discover-category-chip"
+        "https://api.mzizi.dev/v1/ui/discover-category-chip",
+        "https://api.mzizi.dev/v1/ui/mzizi-discover-styles"
       ],
       "title": "Discover Category Chips",
       "type": "registry:ui"
@@ -8115,7 +8183,9 @@
         ]
       },
       "name": "discover-hero",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-discover-styles"
+      ],
       "title": "Discover Hero",
       "type": "registry:ui"
     },
@@ -8484,6 +8554,71 @@
       ],
       "title": "Discover Shell",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["shell"],
+      "dependencies": [],
+      "description": "The frame of a technical site in Rust: a skip link, the mineral strip, a header with section links, a sidebar of labelled groups, the page and a footer. Its stylesheet is docs-shell-styles.",
+      "docs": "Use it for: Documentation sites, Standards and vocabulary sites, Any Rust site with a sidebar of pages.\nVariants: default.\nIncludes: The brand and the accent mineral are the only things that change between sites, The sidebar opens from a menu button on a small screen, with no script, Sub-groups open when they hold the current page, Every address is checked; a refused one is plain text, data-slot and data-state attributes, no class names.\nAccessibility: Skip link to the page, Each navigation is a labelled landmark, The current page is marked with aria-current, The small-screen menu is a native popover, so Escape closes it.\nInstall: npx @nyuchi/mzizi-cli add docs-shell",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/docs-shell.rs",
+          "target": "components/mzizi/docs_shell.rs",
+          "type": "registry:block"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Skip link to the page",
+          "Each navigation is a labelled landmark",
+          "The current page is marked with aria-current",
+          "The small-screen menu is a native popover, so Escape closes it"
+        ],
+        "collection": "shell",
+        "features": [
+          "The brand and the accent mineral are the only things that change between sites",
+          "The sidebar opens from a menu button on a small screen, with no script",
+          "Sub-groups open when they hold the current page",
+          "Every address is checked; a refused one is plain text",
+          "data-slot and data-state attributes, no class names"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Documentation sites",
+          "Standards and vocabulary sites",
+          "Any Rust site with a sidebar of pages"
+        ],
+        "variants": ["default"]
+      },
+      "name": "docs-shell",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/docs-shell-styles"],
+      "title": "Docs Shell",
+      "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the docs shell (n7-shell/docs-shell.rs).",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/docs-shell-styles.css",
+          "target": "styles/mzizi/docs-shell.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "docs-shell-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Docs Shell Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -8930,6 +9065,41 @@
       ],
       "title": "Event Rsvp Inline",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "Finding an event or a place and saying you will be there: search and categories, the results, one event's page, the RSVP button and the ticket.",
+      "docs": "Use it for: A list of events, One event's page, A person's ticket.\nIncludes: 11 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add events",
+      "meta": {
+        "collection": "sets",
+        "features": ["11 parts, each also installable by its own name"],
+        "node": 3,
+        "nodeLabel": "pages",
+        "owner": "mzizi",
+        "useCases": [
+          "A list of events",
+          "One event's page",
+          "A person's ticket"
+        ]
+      },
+      "name": "events",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/discover-search",
+        "https://api.mzizi.dev/v1/ui/discover-category-chips",
+        "https://api.mzizi.dev/v1/ui/discover-section",
+        "https://api.mzizi.dev/v1/ui/discover-result-grid",
+        "https://api.mzizi.dev/v1/ui/discover-card",
+        "https://api.mzizi.dev/v1/ui/discover-detail-hero",
+        "https://api.mzizi.dev/v1/ui/discover-meta-list",
+        "https://api.mzizi.dev/v1/ui/discover-detail-actions",
+        "https://api.mzizi.dev/v1/ui/mzizi-place-card",
+        "https://api.mzizi.dev/v1/ui/mzizi-rsvp-button",
+        "https://api.mzizi.dev/v1/ui/mzizi-ticket-card"
+      ],
+      "title": "Events",
+      "type": "registry:block"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -11060,7 +11230,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "map-view",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/map-zoom"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/map-zoom",
+        "https://api.mzizi.dev/v1/ui/mzizi-map-styles"
+      ],
       "title": "Map View",
       "type": "registry:ui"
     },
@@ -11097,7 +11270,10 @@
         "useCases": ["Any map a person can move"]
       },
       "name": "map-zoom",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-map-styles"
+      ],
       "title": "Map Zoom",
       "type": "registry:ui"
     },
@@ -11844,7 +12020,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/site-icons"
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
       ],
       "title": "Mzizi Action Menu",
       "type": "registry:ui"
@@ -12665,10 +12842,55 @@
       "name": "mzizi-chat-message",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-message-receipt",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-chat-styles"
       ],
       "title": "Mzizi Chat Message",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a chat: its messages and the box they are written in, and the list \"/\" opens.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-chat-styles.css",
+          "target": "styles/mzizi/mzizi-chat.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-chat-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Chat Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The style of every utility class a part uses, built with Lightning CSS. `mz add` writes the ones the installed parts need to styles/mzizi/classes.css in an app that has no Tailwind. Written by scripts/generate-classes.mjs.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-classes.json",
+          "target": "mzizi-classes.json",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-classes",
+      "registryDependencies": [],
+      "title": "Mzizi Classes",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -12824,7 +13046,8 @@
       "name": "mzizi-connection-notice",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-status-words",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-status-styles"
       ],
       "title": "Mzizi Connection Notice",
       "type": "registry:ui"
@@ -13022,7 +13245,8 @@
       "name": "mzizi-copy-button",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-nav",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
       ],
       "title": "Mzizi Copy Button",
       "type": "registry:ui"
@@ -13687,6 +13911,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a Discover page: the top of the page, the categories, the search box, the bands and their cards, and the page of one item.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-discover-styles.css",
+          "target": "styles/mzizi/mzizi-discover.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-discover-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Discover Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["documentation-engine", "brand"],
       "dependencies": [],
       "description": "Documentation read API for N10. Runs as a Supabase Deno edge function (`Deno.serve`, `jsr:@supabase/supabase-js@2`) — NOT a Cloudflare Worker and not Rust/WASM, which is what this description claimed while the file said otherwise. Serves documentation pages, AI instructions, architecture nodes and changelog entries over PostgREST: /docs, /ai-instructions, /architecture, /changelog, /counts. Public read, no auth. Deno-runtime source, so it is excluded from tsconfig and is not installable into a React app via the shadcn CLI.",
@@ -13949,7 +14196,8 @@
       "name": "mzizi-error-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-status-words",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-status-styles"
       ],
       "title": "Mzizi Error Page",
       "type": "registry:ui"
@@ -14159,6 +14407,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the parts of an event: the ticket card.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-events-styles.css",
+          "target": "styles/mzizi/mzizi-events.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-events-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Events Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["safety"],
       "dependencies": [],
       "description": "Feature flag gate. Instantly show/hide features based on remote config without deployment. Supports kill switch for instant feature disable. Based on Netflix feature flag pattern + OpenFeature standard. Checks local flag cache first (device-first), then remote config.",
@@ -14287,6 +14558,29 @@
       ],
       "title": "Mzizi Feed Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The identity-neutral minimums.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-floor-styles.css",
+          "target": "styles/mzizi/floor.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-floor-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Floor Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -14892,7 +15186,8 @@
       "name": "mzizi-icon-picker",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/project-icons",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
       ],
       "title": "Mzizi Icon Picker",
       "type": "registry:ui"
@@ -15083,6 +15378,29 @@
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-tokens"],
       "title": "Mzizi Layout",
       "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of what holds or parts other things: a card, a line between two things, a section that waits, the top of a page in its own colour, and the mineral strip and the brand mark that stand on every page.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-layout-styles.css",
+          "target": "styles/mzizi/mzizi-layout.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-layout-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Layout Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -15331,10 +15649,34 @@
       "name": "mzizi-map-sheet",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/map-parts",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-map-styles"
       ],
       "title": "Mzizi Map Sheet",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of what lies on a map: the zoom buttons, the slider that moves it through time, and the sheet that floats over its foot.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-map-styles.css",
+          "target": "styles/mzizi/mzizi-map.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-map-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Map Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -15484,7 +15826,10 @@
         "useCases": ["Writing to a person, a group or an assistant"]
       },
       "name": "mzizi-message-box",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-chat-styles"
+      ],
       "title": "Mzizi Message Box",
       "type": "registry:ui"
     },
@@ -16004,6 +16349,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of what opens over a page: a dialog, a sheet, a drawer, an action sheet, a popover, a menu and a tooltip.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-overlays-styles.css",
+          "target": "styles/mzizi/mzizi-overlays.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-overlays-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Overlays Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
       "description": "Canonical page wrapper with SEO metadata, Open Graph, Schema.org structured data, and canonical layouts (feed, detail, settings, dashboard, auth). Architecture doc: MukokoPage. Every screen in the app is wrapped in MziziPage which handles head metadata, breadcrumbs, and the page-level section arrangement.",
@@ -16042,6 +16410,29 @@
       ],
       "title": "Mzizi Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a page's header and of its empty, error and loading states, for an app that does not use Tailwind.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-page-styles.css",
+          "target": "styles/mzizi/mzizi-page.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-page-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Page Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -16184,6 +16575,29 @@
       ],
       "title": "Mzizi Payment Mandate Card",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the parts of a pay page: what is paid for, how to pay, how the payment is doing and the receipt.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-payment-styles.css",
+          "target": "styles/mzizi/mzizi-payment.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-payment-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Payment Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -16420,7 +16834,8 @@
       },
       "name": "mzizi-pick-list",
       "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/mzizi-pick-list-control"
+        "https://api.mzizi.dev/v1/ui/mzizi-pick-list-control",
+        "https://api.mzizi.dev/v1/ui/mzizi-chat-styles"
       ],
       "title": "Mzizi Pick List",
       "type": "registry:ui"
@@ -16619,7 +17034,8 @@
         "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/mzizi-plugin-state",
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/site-icons"
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
       ],
       "title": "Mzizi Plugin Item",
       "type": "registry:ui"
@@ -16874,7 +17290,8 @@
         "https://api.mzizi.dev/v1/ui/input",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/mzizi-identity",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-styles"
       ],
       "title": "Mzizi Profile Card",
       "type": "registry:ui"
@@ -17061,7 +17478,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/mzizi-identity",
         "https://api.mzizi.dev/v1/ui/mzizi-profile-card",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-styles"
       ],
       "title": "Mzizi Profile Parts",
       "type": "registry:ui"
@@ -17118,6 +17536,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a person's own Profile and Settings pages.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-profile-styles.css",
+          "target": "styles/mzizi/mzizi-profile.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-profile-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Profile Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["identity", "brand"],
       "dependencies": [],
       "description": "The tab bar under mzizi-profile-card and the page shown in it, the same for Profile and Settings. The app holds the active tab and the open section, so both can live in the address. A row can open its section in place of the tab's page, with a way back.",
@@ -17154,7 +17595,8 @@
       "name": "mzizi-profile-tabs",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-profile-words"
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-styles"
       ],
       "title": "Mzizi Profile Tabs",
       "type": "registry:ui"
@@ -17355,10 +17797,34 @@
       "name": "mzizi-reading-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-reading-page-styles"
       ],
       "title": "Mzizi Reading Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a page that is read or filled in from top to bottom.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-reading-page-styles.css",
+          "target": "styles/mzizi/mzizi-reading-page.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-reading-page-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Reading Page Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -17732,7 +18198,10 @@
         ]
       },
       "name": "mzizi-search-field",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
+      ],
       "title": "Mzizi Search Field",
       "type": "registry:ui"
     },
@@ -17891,7 +18360,9 @@
         "useCases": ["A group of settings or profile details under a tab"]
       },
       "name": "mzizi-settings-group",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-styles"
+      ],
       "title": "Mzizi Settings Group",
       "type": "registry:ui"
     },
@@ -17971,7 +18442,8 @@
       "name": "mzizi-settings-row",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/site-icons"
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-styles"
       ],
       "title": "Mzizi Settings Row",
       "type": "registry:ui"
@@ -18020,6 +18492,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the Astro header and phone menu, of AppShell's sidebar when the shell is given that header, of the account panel, the link tabs and the notice (Astro and React), and of the Astro update prompt.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-shell-styles.css",
+          "target": "styles/mzizi/mzizi-shell.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-shell-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Shell Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "primitives"],
       "dependencies": [],
       "description": "More about what is on the page: a column beside it on a desktop, a sheet over its lower part on a phone.",
@@ -18053,7 +18548,10 @@
         ]
       },
       "name": "mzizi-side-panel",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icon"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
+      ],
       "title": "Mzizi Side Panel",
       "type": "registry:ui"
     },
@@ -18151,6 +18649,29 @@
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Sidebar Nav",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of an app's frame, its sidebar and the list of places in it, for an app that does not use Tailwind.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-sidebar-styles.css",
+          "target": "styles/mzizi/mzizi-sidebar.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-sidebar-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Sidebar Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -18330,6 +18851,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the page that says why a page can't be shown, and of the line that says the device is offline.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-status-styles.css",
+          "target": "styles/mzizi/mzizi-status.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-status-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Status Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "resilience"],
       "dependencies": [],
       "description": "The words and pictures of the error page and the connection notice, in one place for the Astro and React builds.",
@@ -18500,6 +19044,27 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "Mzizi's tokens with their Tailwind names, for an app that uses Tailwind and has no Mzizi stylesheet yet. Load it after Tailwind.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-tailwind-styles.css",
+          "target": "styles/mzizi/mzizi-tailwind.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-tailwind-styles",
+      "registryDependencies": [],
+      "title": "Mzizi Tailwind Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["app", "brand"],
       "dependencies": [],
       "description": "One column of a board: its name, how many tasks are in it, and the tasks. Columns stand side by side where there is room and under each other on a phone.",
@@ -18526,7 +19091,9 @@
         "useCases": ["A board of tasks"]
       },
       "name": "mzizi-task-column",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
+      ],
       "title": "Mzizi Task Column",
       "type": "registry:ui"
     },
@@ -18569,7 +19136,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/mzizi-task-state",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
       ],
       "title": "Mzizi Task Item",
       "type": "registry:ui"
@@ -18644,6 +19212,29 @@
       ],
       "title": "Mzizi Theme Provider",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the button.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-theme-styles.css",
+          "target": "styles/mzizi/mzizi-theme.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-theme-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Theme Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -18779,7 +19370,8 @@
       "name": "mzizi-timeline-scrubber",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/map-parts",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-map-styles"
       ],
       "title": "Mzizi Timeline Scrubber",
       "type": "registry:ui"
@@ -19323,6 +19915,27 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
+      "description": "GENERATED by scripts/generate-pattern-tokens.mjs from components/registry/n1-tokens/mzizi-tokens-globals.css.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-tokens-styles.css",
+          "target": "styles/mzizi/tokens.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-tokens-styles",
+      "registryDependencies": [],
+      "title": "Mzizi Tokens Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
       "description": "Mzizi design tokens for Swift / SwiftUI. Generated by `pnpm tokens:sync` from the same source that emits the web CSS custom properties — seven African Minerals + seven Heritage tones, both themes. Color extensions, spacing, radius and typography constants for iOS, macOS, watchOS and tvOS. Never hand-edited: adding a target means adding an emitter, never re-authoring the palette (CLAUDE.md §8.4.1).",
       "files": [
         {
@@ -19616,10 +20229,34 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/use-remote-navigation",
-        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-tv-nav-styles"
       ],
       "title": "Mzizi Tv Nav",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of an app's menu on a television.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-tv-nav-styles.css",
+          "target": "styles/mzizi/mzizi-tv-nav.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-tv-nav-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Tv Nav Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -19661,10 +20298,34 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/use-remote-navigation",
-        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-tv-settings-styles"
       ],
       "title": "Mzizi Tv Settings",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of Settings on a television.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-tv-settings-styles.css",
+          "target": "styles/mzizi/mzizi-tv-settings.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-tv-settings-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Tv Settings Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -19702,6 +20363,27 @@
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Update Prompt",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "What `mz update` reads: a fingerprint of every past version of every part, each token's past values, and the styles Mzizi no longer allows. Written by scripts/generate-updates.mjs at each release.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-updates.json",
+          "target": "mzizi-updates.json",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-updates",
+      "registryDependencies": [],
+      "title": "Mzizi Updates",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -19933,6 +20615,29 @@
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
       "title": "Mzizi Washed Theme",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a page of work: its search box, its tasks as rows or cards, the columns of a board, its plugins, a panel beside it, a menu, the choice of an icon and a colour, and a button that copies.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-workspace-styles.css",
+          "target": "styles/mzizi/mzizi-workspace.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-workspace-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Workspace Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -20608,7 +21313,8 @@
       "name": "order-summary",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-money",
-        "https://api.mzizi.dev/v1/ui/payment-parts"
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Order Summary",
       "type": "registry:ui"
@@ -20829,7 +21535,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/markdown-parse",
         "https://api.mzizi.dev/v1/ui/payment-parts",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Payment Method Picker",
       "type": "registry:ui"
@@ -20971,7 +21678,8 @@
       "name": "payment-receipt",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/order-summary",
-        "https://api.mzizi.dev/v1/ui/payment-parts"
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Payment Receipt",
       "type": "registry:ui"
@@ -21015,10 +21723,36 @@
       "name": "payment-status",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/payment-parts",
-        "https://api.mzizi.dev/v1/ui/site-icon"
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Payment Status",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "Paying for something, from what it costs to the receipt: the order, the ways to pay, how the payment is going, and what a person keeps.",
+      "docs": "Use it for: A checkout, A payment's own page.\nIncludes: 5 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add payments",
+      "meta": {
+        "collection": "sets",
+        "features": ["5 parts, each also installable by its own name"],
+        "node": 3,
+        "nodeLabel": "pages",
+        "owner": "mzizi",
+        "useCases": ["A checkout", "A payment's own page"]
+      },
+      "name": "payments",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/order-summary",
+        "https://api.mzizi.dev/v1/ui/payment-method-picker",
+        "https://api.mzizi.dev/v1/ui/payment-status",
+        "https://api.mzizi.dev/v1/ui/payment-receipt",
+        "https://api.mzizi.dev/v1/ui/app-money"
+      ],
+      "title": "Payments",
+      "type": "registry:block"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -21407,6 +22141,34 @@
       ],
       "title": "Priority Selector",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "A person's own Profile and Settings pages: the card with the band of hexagons, the tabs, and the rows and groups inside them.",
+      "docs": "Use it for: A profile page, A settings page.\nIncludes: 8 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add profile",
+      "meta": {
+        "collection": "sets",
+        "features": ["8 parts, each also installable by its own name"],
+        "node": 3,
+        "nodeLabel": "identity",
+        "owner": "mzizi",
+        "useCases": ["A profile page", "A settings page"]
+      },
+      "name": "profile",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-page-layout",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-card",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-tabs",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-profile-words",
+        "https://api.mzizi.dev/v1/ui/mzizi-settings-group",
+        "https://api.mzizi.dev/v1/ui/mzizi-settings-row",
+        "https://api.mzizi.dev/v1/ui/settings-layout"
+      ],
+      "title": "Profile",
+      "type": "registry:block"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -23845,6 +24607,43 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "The frame round an app: the Bundu header, the sidebar, the phone menu, the footer, the account panel, and what shows when the app is offline, has an update or fails.",
+      "docs": "Use it for: A new app's first screen, Bringing an app's header and menu up to date.\nIncludes: 14 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add shell",
+      "meta": {
+        "collection": "sets",
+        "features": ["14 parts, each also installable by its own name"],
+        "node": 7,
+        "nodeLabel": "shell",
+        "owner": "mzizi",
+        "useCases": [
+          "A new app's first screen",
+          "Bringing an app's header and menu up to date"
+        ]
+      },
+      "name": "shell",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-header",
+        "https://api.mzizi.dev/v1/ui/app-shell",
+        "https://api.mzizi.dev/v1/ui/app-side-nav",
+        "https://api.mzizi.dev/v1/ui/mzizi-sidebar",
+        "https://api.mzizi.dev/v1/ui/mzizi-bottom-nav",
+        "https://api.mzizi.dev/v1/ui/mzizi-footer",
+        "https://api.mzizi.dev/v1/ui/app-account-panel",
+        "https://api.mzizi.dev/v1/ui/app-tab-nav",
+        "https://api.mzizi.dev/v1/ui/app-switcher",
+        "https://api.mzizi.dev/v1/ui/theme-toggle",
+        "https://api.mzizi.dev/v1/ui/app-notice",
+        "https://api.mzizi.dev/v1/ui/mzizi-update-prompt",
+        "https://api.mzizi.dev/v1/ui/mzizi-connection-notice",
+        "https://api.mzizi.dev/v1/ui/mzizi-error-page"
+      ],
+      "title": "Shell",
+      "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["components", "primitives"],
       "dependencies": ["class-variance-authority", "radix-ui"],
       "description": "A composable, themeable and customizable sidebar component.",
@@ -26092,6 +26891,33 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["sets"],
+      "dependencies": [],
+      "description": "Tasks as a list or a board: the task, its column, the search box above them, and the menu and panel that open from one.",
+      "docs": "Use it for: A to-do list, A team's board.\nIncludes: 7 parts, each also installable by its own name.\nInstall: npx @nyuchi/mzizi-cli add tasks",
+      "meta": {
+        "collection": "sets",
+        "features": ["7 parts, each also installable by its own name"],
+        "node": 3,
+        "nodeLabel": "pages",
+        "owner": "mzizi",
+        "useCases": ["A to-do list", "A team's board"]
+      },
+      "name": "tasks",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-task-item",
+        "https://api.mzizi.dev/v1/ui/mzizi-task-column",
+        "https://api.mzizi.dev/v1/ui/mzizi-search-field",
+        "https://api.mzizi.dev/v1/ui/mzizi-side-panel",
+        "https://api.mzizi.dev/v1/ui/mzizi-action-menu",
+        "https://api.mzizi.dev/v1/ui/mzizi-icon-picker",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
+      ],
+      "title": "Tasks",
+      "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
       "description": "Team/organization management page. Member list, role assignment, invitations, permissions, activity log. For Mukoko orgs, Nyuchi Web Services teams, B2B partners.",
@@ -27057,7 +27883,9 @@
         "useCases": ["Class recipes shared by the Astro and React builds"]
       },
       "name": "ui-variants",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-theme-styles"
+      ],
       "title": "UI Variants",
       "type": "registry:lib"
     },

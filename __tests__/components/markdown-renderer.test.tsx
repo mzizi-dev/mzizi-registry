@@ -552,7 +552,7 @@ describe("MarkdownRenderer (React)", () => {
 
   it("passes extra attributes and classes to the root", () => {
     const out = html("x", { className: "mt-2", id: "notes", "aria-label": "Notes" })
-    expect(out).toMatch(/^<div data-slot="markdown-renderer"[^>]*class="text-sm leading-relaxed text-foreground mt-2"[^>]*id="notes"/)
+    expect(out).toMatch(/^<div data-slot="markdown-renderer"[^>]*class="[^"]* mt-2"[^>]*id="notes"/)
     expect(out).toContain('aria-label="Notes"')
   })
 

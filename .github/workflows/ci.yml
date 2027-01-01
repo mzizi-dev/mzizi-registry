@@ -167,6 +167,9 @@ jobs:
           pnpm rust:generate:check
           pnpm core:build:check
           pnpm pattern:generate:check
+          pnpm sets:generate:check
+          pnpm updates:generate:check
+          pnpm classes:generate:check
           pnpm py:generate:check
           pnpm changelog:generate:check
 

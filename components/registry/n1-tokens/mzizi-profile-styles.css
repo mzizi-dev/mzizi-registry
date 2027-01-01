@@ -1,0 +1,744 @@
+/* GENERATED from styles/pattern/mzizi-profile.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-profile.css: the Mzizi look of a person's own Profile and Settings pages.
+ *
+ * It targets the attributes that mzizi-profile-card, mzizi-profile-tabs,
+ * mzizi-profile-parts, mzizi-settings-group and mzizi-settings-row emit, and
+ * reads values only from tokens.css. Load it once in the app's global
+ * stylesheet, beside mzizi-theme.css (the button's look). Those components
+ * carry no class of their own, so without this sheet they are plain.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --card --destructive
+ *   --elevation-md --elevation-soft --font-family-serif --foreground --fs-body --fs-small
+ *   --heritage-baobab --mineral-cobalt-light --mineral-copper-light
+ *   --mineral-gold-light --mineral-malachite-light --mineral-sodalite-light
+ *   --mineral-tanzanite-light --mineral-terracotta-light --muted
+ *   --muted-foreground --primary --primary-foreground --radius-unit --ring
+ *   --secondary --space-card-dense --space-control-gap
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Shared ───────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-profile-card"],
+[data-slot="mzizi-profile-tabs"],
+[data-slot="welcome-step"] {
+  color: var(--foreground);
+  & svg { flex-shrink: 0; }
+}
+/* In a layer, so that what an app puts inside the tabs keeps the app's own margins and lists. */
+@layer components {
+  :is([data-slot="mzizi-profile-card"], [data-slot="mzizi-profile-tabs"], [data-slot="welcome-step"]) {
+    & :is(h1, h2, h3, p, ul) { margin: 0; }
+    & ul { padding: 0; list-style: none; } /* mzizi-spacing-exempt: the rows carry the inset */
+  }
+}
+/* Low specificity, so that a control clipped by its container can draw the ring inside. */
+:is(button, a):where([data-slot^="profile-"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[data-slot="profile-spoken"],
+[data-slot="theme-choice-option"] > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-slot="profile-hint"],
+[data-slot="profile-card-note"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & strong { color: var(--foreground); font-weight: 600; }
+}
+
+[data-slot="save-status"] {
+  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+  &:empty { display: none; }
+  &[data-state="failed"] { color: var(--destructive); }
+}
+
+[data-slot="profile-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-gap);
+}
+
+[data-slot="profile-card-text"] > [data-slot="profile-actions"] {
+  justify-content: center;
+  margin-top: 0.5625rem;
+}
+
+[data-slot="profile-loading"],
+[data-slot="profile-failed"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: var(--space-card-dense);
+  font-size: var(--fs-body);
+}
+[data-slot="profile-bone"] {
+  width: 11rem;
+  max-width: 100%;
+  height: 1.3125rem;
+  border-radius: 9999px;
+  background-color: var(--muted);
+  & + & { width: 8rem; }
+}
+[data-slot="profile-empty"] {
+  padding: var(--space-card-dense);
+  color: var(--muted-foreground);
+  font-size: var(--fs-body);
+}
+
+/* A photo, or initials on the product's own colour. */
+[data-slot="profile-photo"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 7.4375rem;
+  height: 7.4375rem;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-family-serif);
+  font-size: 2.5625rem;
+  font-weight: 700;
+  line-height: 1; /* mzizi-spacing-exempt: one or two initials, centred in the circle */
+  & > img { width: 100%; height: 100%; object-fit: cover; }
+  & > svg { width: 50%; height: 50%; }
+  &[data-size="sm"] { width: 2.625rem; height: 2.625rem; font-size: var(--fs-small); }
+}
+
+/* ── The top card ─────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-profile-card"] {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+
+  & h1 {
+    min-width: 0;
+    font-family: var(--font-family-serif);
+    font-size: 1.5625rem;
+    font-weight: 700;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading at 25px or more, not body text */
+    overflow-wrap: anywhere;
+  }
+  & [data-slot="profile-loading"],
+  & [data-slot="profile-failed"] { align-items: center; padding: 0; } /* mzizi-spacing-exempt: the card's body carries the inset */
+}
+
+[data-slot="profile-band"] {
+  display: block;
+  width: 100%;
+  height: 6.5625rem;
+  object-fit: cover; /* a person's own cover in place of the hexagons */
+  & [data-mineral="cobalt"] { fill: var(--mineral-cobalt-light); }
+  & [data-mineral="tanzanite"] { fill: var(--mineral-tanzanite-light); }
+  & [data-mineral="malachite"] { fill: var(--mineral-malachite-light); }
+  & [data-mineral="gold"] { fill: var(--mineral-gold-light); }
+  & [data-mineral="terracotta"] { fill: var(--mineral-terracotta-light); }
+  & [data-mineral="sodalite"] { fill: var(--mineral-sodalite-light); }
+  & [data-mineral="copper"] { fill: var(--mineral-copper-light); }
+}
+
+[data-slot="profile-card-body"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5625rem;
+  padding: 0 0.875rem 1.0625rem; /* mzizi-spacing-exempt: the photo above hangs over the band, so the top needs no inset */
+  text-align: center;
+}
+
+[data-slot="profile-card-photo"] {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: -3.75rem; /* mzizi-spacing-exempt: the photo hangs over the band; no text or control is under it */
+  & > [data-slot="profile-photo"] { box-shadow: 0 0 0 5px var(--card); }
+}
+
+[data-slot="profile-card-camera"] {
+  position: absolute;
+  right: -0.5625rem;
+  bottom: -0.3125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8125rem;
+  height: 2.8125rem;
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 3px solid var(--card);
+  border-radius: 9999px;
+  background-color: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  &:disabled { opacity: 0.5; }
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+
+[data-slot="profile-card-text"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4375rem;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-slot="profile-card-name"],
+[data-slot="profile-card-detail"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+}
+[data-slot="profile-card-detail"] {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  & svg { display: block; width: 1.0625rem; height: 1.0625rem; }
+  & > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. In a narrow card the room
+   before the name goes to the name, so a short one is not broken over two lines. */
+[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: clamp(0rem, 100% - 17rem, 2.8125rem) 2.8125rem; }
+[data-slot="profile-card-pencil"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.8125rem;
+  height: 2.8125rem;
+  margin-right: -2.8125rem; /* mzizi-spacing-exempt: the pencil stands in the room the name keeps for it on both sides */
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  &:disabled { opacity: 0.5; cursor: default; }
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+
+[data-slot="profile-card-form"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  text-align: left;
+  & > label { font-size: var(--fs-small); font-weight: 600; }
+}
+
+/* Its own solid surface: no words sit on the hexagons. */
+[data-slot="profile-card-switch"] {
+  position: absolute;
+  top: 0.6875rem;
+  right: 0.6875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--background);
+  box-shadow: var(--elevation-md);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration-line: none;
+  cursor: pointer;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+
+@media (hover: hover) {
+  [data-slot="profile-card-switch"]:hover,
+  [data-slot="profile-card-camera"]:hover,
+  [data-slot="profile-card-pencil"]:hover,
+  [data-slot="profile-section-back"]:hover,
+  [data-slot="profile-tab"][data-state="inactive"]:hover,
+  a[data-slot="profile-row"]:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
+}
+
+/* The settings view: the same card, shorter. */
+[data-slot="mzizi-profile-card"][data-view="settings"] {
+  & [data-slot="profile-band"] { height: 3.9375rem; }
+  & [data-slot="profile-card-body"] {
+    flex-direction: row;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    text-align: left;
+  }
+  & [data-slot="profile-card-photo"] { margin-top: -1.3125rem; } /* mzizi-spacing-exempt: as above, on the shorter band */
+  & [data-slot="profile-photo"] { width: 4.125rem; height: 4.125rem; font-size: 1.4375rem; }
+  & [data-slot="profile-card-text"] { padding-top: 0.3125rem; }
+  & [data-slot="profile-loading"],
+  & [data-slot="profile-failed"] { align-items: flex-start; }
+  & [data-slot="profile-card-text"] > [data-slot="profile-actions"] { justify-content: flex-start; }
+}
+
+@media (min-width: 48rem) {
+  [data-slot="profile-band"] { height: 9.375rem; }
+  [data-slot="profile-card-body"] {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding: 0 1.75rem 1.3125rem; /* mzizi-spacing-exempt: as on a phone, the photo hangs over the band */
+    text-align: left;
+  }
+  [data-slot="mzizi-profile-card"][data-view="profile"] {
+    & h1 { font-size: 1.8125rem; }
+    & [data-slot="profile-photo"] { width: 8.4375rem; height: 8.4375rem; }
+    & [data-slot="profile-card-text"] { padding-top: 0.5625rem; }
+    & [data-slot="profile-loading"],
+    & [data-slot="profile-failed"] { align-items: flex-start; }
+  }
+  [data-slot="profile-card-name"],
+  [data-slot="profile-card-text"] > [data-slot="profile-actions"],
+  [data-slot="profile-card-detail"] { justify-content: flex-start; }
+  [data-slot="profile-card-pencil"] { margin-right: 0; }
+  [data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 0; } /* mzizi-spacing-exempt: the card's body carries the inset */
+  [data-slot="profile-card-form"] { margin-inline: 0; }
+  [data-slot="mzizi-profile-card"][data-view="settings"] {
+    & [data-slot="profile-band"] { height: 6rem; }
+    & [data-slot="profile-card-body"] { align-items: center; gap: 1.3125rem; padding-bottom: 0.875rem; }
+    & [data-slot="profile-card-photo"] { margin-top: -1.75rem; } /* mzizi-spacing-exempt: as above, on the shorter band */
+    & [data-slot="profile-photo"] { width: 5.25rem; height: 5.25rem; font-size: 1.8125rem; }
+  }
+}
+
+/* ── The tab bar and what is under it ─────────────────────────────────────── */
+
+[data-slot="mzizi-profile-tabs"] { min-width: 0; }
+
+[data-slot="profile-tab-list"] {
+  display: flex;
+  gap: 0; /* mzizi-spacing-exempt: the tabs share the bar's line, and each carries its own inset */
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-slot="profile-tab"] {
+  flex: 1 0 auto;
+  min-height: 3.0625rem;
+  padding-inline: 0.3125rem; /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar, so four show on a small phone */
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background-color: transparent;
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  cursor: pointer;
+  &[data-state="active"] {
+    border-bottom-color: var(--primary);
+    color: color-mix(in oklab, var(--primary) 85%, var(--foreground)); /* 4.5:1 on the page, copper too */
+    font-weight: 600;
+  }
+  &:focus-visible { outline-offset: -2px; }
+}
+/* A tab that is a link, as in the Astro build. */
+a[data-slot="profile-tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration-line: none;
+}
+[data-slot="profile-tab-count"] { margin-left: 0.4375rem; color: var(--muted-foreground); }
+
+[data-slot="profile-tab-panel"] {
+  padding-top: 0.875rem;
+  &:focus { outline: none; }
+}
+
+[data-slot="profile-tab-page"],
+[data-slot="profile-section"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3125rem;
+  font-size: var(--fs-body);
+}
+[data-slot="profile-section"] {
+  gap: 0.4375rem;
+  & > h2 {
+    padding-inline: 0.875rem;
+    font-family: var(--font-family-serif);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading, not body text */
+    &:focus { outline: none; }
+  }
+}
+[data-slot="profile-section-description"] {
+  padding-inline: 0.875rem;
+  margin-bottom: 0.4375rem;
+  color: var(--muted-foreground);
+}
+[data-slot="profile-section-back"] {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4375rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+
+@media (min-width: 40rem) {
+  [data-slot="profile-tab"] { font-size: var(--fs-body); }
+}
+@media (min-width: 48rem) {
+  [data-slot="profile-tab-list"],
+  [data-slot="profile-section"] { max-width: 42rem; }
+}
+@media (min-width: 64rem) {
+  [data-slot="profile-tab-page"][data-columns] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ── The page, its groups and their rows ──────────────────────────────────── */
+
+[data-slot="mzizi-profile-page-layout"][data-look="profile"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+[data-slot="mzizi-settings-group"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  color: var(--foreground);
+}
+[data-slot="settings-group-title"],
+[data-slot="settings-group-description"] {
+  padding-inline: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+[data-slot="settings-group-title"] { font-weight: 600; }
+[data-slot="settings-group-card"] {
+  min-width: 0;
+  padding: 1.0625rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  &[data-rows] {
+    overflow: hidden;
+    padding: 0; /* mzizi-spacing-exempt: the rows carry the inset */
+    /* The line starts where the words do and stops at the inset, so a list reads as one card. */
+    & > * { position: relative; }
+    & > * + *::before {
+      content: "";
+      position: absolute;
+      inset: 0 0.875rem auto;
+      border-top: 1px solid var(--border);
+    }
+    & > * + [data-slot="mzizi-settings-row"]:has(> [data-slot="settings-row-icon"])::before { inset-inline-start: 3.0625rem; }
+  }
+}
+
+[data-slot="mzizi-settings-row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-decoration-line: none;
+  & svg { display: block; flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &[data-tone="danger"] { color: var(--destructive); }
+}
+a[data-slot="mzizi-settings-row"] {
+  flex-wrap: nowrap;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (hover: hover) {
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
+  }
+}
+[data-slot="settings-row-icon"] {
+  flex-shrink: 0;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="settings-row-text"] {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 0.125rem; /* mzizi-spacing-exempt: a name and the line under it, one thing to read */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="settings-row-label"] { font-weight: 500; }
+[data-slot="settings-row-description"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="settings-row-note"] { color: var(--foreground); font-size: var(--fs-small); font-weight: 500; }
+[data-slot="settings-row-control"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-gap);
+  min-width: 0;
+}
+
+/* ── The parts ────────────────────────────────────────────────────────────── */
+
+[data-slot="device-list"],
+[data-slot="organization-list"],
+[data-slot="app-list"] {
+  /* As in a settings group: the line stops at the inset, and starts where the words do after an icon. */
+  & > li { position: relative; }
+  & > li + li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.875rem auto;
+    border-top: 1px solid var(--border);
+  }
+  & > li + li:has([data-slot="profile-row-icon"])::before { inset-inline-start: 2.9375rem; }
+  & + [data-slot="save-status"] { padding: 0.5625rem 0.875rem; }
+}
+
+[data-slot="profile-row"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  color: var(--foreground);
+  text-decoration-line: none;
+  & svg { width: 1.0625rem; height: 1.0625rem; }
+  &:focus-visible { outline-offset: -2px; }
+}
+[data-slot="profile-row-icon"] {
+  flex-shrink: 0;
+  & svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="profile-row-text"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+[data-slot="theme-choice"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-control-gap);
+  padding: 0.875rem;
+  [data-slot="settings-group-card"]:not([data-rows]) > & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
+}
+[data-slot="theme-choice-option"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  padding: 0.4375rem; /* mzizi-spacing-exempt: a picture with one centred word under it, three across on a small phone */
+  border-radius: calc(var(--radius-unit) * 2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: var(--fs-small);
+  text-align: center;
+  cursor: pointer;
+  &:has(:checked) { box-shadow: inset 0 0 0 2px var(--primary); font-weight: 600; }
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+/* A picture of the two themes, so the same white and black in both. */
+[data-slot="theme-choice-preview"] {
+  display: flex;
+  overflow: hidden;
+  height: 3rem;
+  border-radius: var(--radius-unit);
+  box-shadow: 0 0 0 1px var(--border);
+  & > * { flex: 1; }
+  & > [data-theme-preview="light"] { background-color: white; }
+  & > [data-theme-preview="dark"] { background-color: black; }
+}
+
+[data-slot="interest-picker"],
+[data-slot="activity-picker"],
+[data-slot="address-form"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+[data-slot="activity-picker"] { gap: 1.3125rem; }
+[data-slot="activity-group"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  & > h3 {
+    font-family: inherit;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+}
+[data-slot="address-form"] {
+  align-items: stretch;
+  padding: var(--space-card-dense);
+  font-size: var(--fs-body);
+  & > label { font-weight: 600; }
+}
+
+[data-slot="profile-sign-in"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  font-size: var(--fs-body);
+}
+[data-slot="interest-picker"] > [data-slot="profile-sign-in"] { margin-bottom: 0.5625rem; }
+
+[data-slot="profile-chips"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-gap);
+}
+[data-slot="profile-chip"] {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--border-control);
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  cursor: pointer;
+  &[aria-pressed="true"] {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  &:disabled { cursor: default; }
+  & > svg { width: 1.0625rem; height: 1.0625rem; }
+}
+
+/* The buttons beside the chips are the chips' size and shape, whatever the app's own button looks like. */
+[data-slot="interest-picker"],
+[data-slot="activity-picker"],
+[data-slot="profile-failed"] {
+  & :is(button, a):not([data-slot="profile-chip"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4375rem;
+    height: auto;
+    min-height: 2.8125rem;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--border-control);
+    border-radius: 9999px;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-decoration-line: none;
+    text-transform: none;
+    & > svg { width: 1.0625rem; height: 1.0625rem; }
+    @media (hover: hover) {
+      &:hover { background-color: var(--secondary); }
+    }
+  }
+}
+
+[data-slot="app-list-icon"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 0.75rem;
+  background-color: var(--primary);
+  color: white;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  &[data-mineral="cobalt"] { background-color: var(--mineral-cobalt-light); }
+  &[data-mineral="tanzanite"] { background-color: var(--mineral-tanzanite-light); }
+  &[data-mineral="malachite"] { background-color: var(--mineral-malachite-light); }
+  &[data-mineral="gold"] { background-color: var(--mineral-gold-light); }
+  &[data-mineral="terracotta"] { background-color: var(--mineral-terracotta-light); }
+  &[data-mineral="sodalite"] { background-color: var(--mineral-sodalite-light); }
+  &[data-mineral="copper"] { background-color: var(--mineral-copper-light); }
+  &[data-mineral="baobab"] { background-color: var(--heritage-baobab); }
+}
+
+[data-slot="welcome-step"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3125rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: 1.3125rem;
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  font-size: var(--fs-body);
+  & h1 {
+    font-family: var(--font-family-serif);
+    font-size: 1.5625rem;
+    font-weight: 700;
+    line-height: 1.25; /* mzizi-spacing-exempt: a heading at 25px or more, not body text */
+  }
+  & > [type="submit"] { width: 100%; }
+}
+[data-slot="welcome-step-intro"] {
+  text-align: center;
+  & > p { margin-top: 0.4375rem; color: var(--muted-foreground); }
+}
+[data-slot="welcome-step-field"] {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.4375rem;
+  & > label { font-weight: 600; }
+}

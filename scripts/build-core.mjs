@@ -48,7 +48,8 @@ function digestOf(...crates) {
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name);
-      if (entry.isDirectory()) walk(path);
+      // `mzizi-roots/src/styles` is the stylesheets a Rust app serves. Drawing a part never reads them.
+      if (entry.isDirectory()) entry.name === "styles" || walk(path);
       else if (entry.name.endsWith(".rs")) found.push(path);
     }
   };
