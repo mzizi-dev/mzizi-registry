@@ -172,7 +172,7 @@ function MyComponent({
 export { MyComponent, myComponentVariants }
 ```
 
-1. **Write the component file** under `components/registry/n<N>-<label>/<name>.tsx` — the component IS the file, and the build compiles and typechecks it. Then add its item to `registry.json`: `name`, `type`, `description`, `dependencies`, `registryDependencies`, `files[].path`, and the `meta` block (`useCases`, `variants`, `sizes`, `features`, `a11y`, `owner`, `collection`).
+1. **Write the component file** under `components/registry/n<N>-<label>/<name>.tsx` — the component IS the file, and the build compiles and typechecks it. Then add its item to `registry.json`: `name`, `type`, `description`, `dependencies`, `registryDependencies`, `files[].path`, and the `meta` block (`useCases`, `variants`, `sizes`, `features`, `a11y`, `owner`, `collection`). Put its name in one family in `lib/component-families.json`, which says what it is for.
 
 1. **Canonicalise and validate the manifest.** `registry.json` is authored (CLAUDE.md §15 rule 2); `pnpm registry:normalize` sorts and formats it, `pnpm registry:validate` proves the item resolves on disk and its dependencies are addressable, and CI runs both:
 

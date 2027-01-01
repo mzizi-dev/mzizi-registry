@@ -9,6 +9,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ChevronRight, Lock, X } from "@/lib/icons"
 import { BrandMark, type BrandName } from "@/components/ui/app-brand-mark"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
@@ -288,7 +289,9 @@ export function MziziSidebar({
 
       {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
       <SidebarHeader onClick={closeOnLink} className="pl-[15px] group-data-[collapsible=icon]:pl-2">
-        {header ?? (
+        {header != null ? (
+          <SectionErrorBoundary section="Sidebar header" size="inline">{header}</SectionErrorBoundary>
+        ) : (
           <AppLink
             href="/"
             className={cn(
@@ -304,7 +307,9 @@ export function MziziSidebar({
             aria-label={appName || shortName ? `${appName ?? shortName} home` : "Home"}
           >
             <span data-slot="mzizi-sidebar-logo" className="flex shrink-0 items-center">
-              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              <SectionErrorBoundary section="Mark" fallback={null}>
+                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              </SectionErrorBoundary>
             </span>
             {name && (
               <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">
@@ -442,7 +447,11 @@ export function MziziSidebar({
       </SidebarContent>
 
       <SidebarFooter>
-        {footer ?? (
+        {footer != null ? (
+          <SectionErrorBoundary section="Sidebar footer" size="inline">
+            {footer}
+          </SectionErrorBoundary>
+        ) : (
           <div className="flex items-center justify-between px-2 py-1">
             <ThemeToggle />
             {version && (

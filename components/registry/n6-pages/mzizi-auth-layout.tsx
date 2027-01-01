@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -94,7 +95,14 @@ export function MziziAuthLayout({
               <div className="h-12 rounded-full bg-muted" />
             </div>
           ) : (
-            children
+            <SectionErrorBoundary
+              section="This page"
+              message="Try again in a moment."
+              look="plain"
+              resetKey={variant}
+            >
+              {children}
+            </SectionErrorBoundary>
           )}
         </div>
       </div>

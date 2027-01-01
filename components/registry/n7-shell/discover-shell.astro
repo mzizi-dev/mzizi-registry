@@ -13,8 +13,14 @@
  * `BUNDU_FLOOR.keyboardHelp`): the footer names Tab, Shift+Tab and Enter and links to the
  * accessibility statement. The shell defines no shortcut and no `accesskey`.
  *
+ * Each slot stands in a SectionErrorBoundary, so one that fails leaves the
+ * others. Wrap the parts of a page in one each as well: the page's slot is held
+ * whole here.
+ *
  * Mzizi Discover Standard (contracts/discover/discover-shell).
  */
+import SectionErrorBoundary from "./section-error-boundary.astro";
+import { PAGE_ERROR } from "./section-error";
 import MineralStrip from "./site-mineral-strip.astro";
 import { buttonVariants } from "./ui-variants";
 
@@ -49,7 +55,7 @@ const link = "text-foreground underline decoration-border underline-offset-4 tra
   <header class="border-b border-border bg-background">
     <div class="container-custom flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
       <a href={homeHref} aria-label={homeLabel} class="inline-flex min-h-control-sm pointer-coarse:min-h-touch-min items-center gap-2 text-foreground no-underline" data-slot="discover-home">
-        <slot name="brand" />
+        <SectionErrorBoundary section="Mark"><slot name="brand" /><Fragment slot="fallback">{homeLabel}</Fragment></SectionErrorBoundary>
       </a>
       {
         nav.length > 0 && (
@@ -69,18 +75,18 @@ const link = "text-foreground underline decoration-border underline-offset-4 tra
       {
         Astro.slots.has("action") && (
           <div class="flex items-center gap-2">
-            <slot name="action" />
+            <SectionErrorBoundary section="Actions" size="inline"><slot name="action" /></SectionErrorBoundary>
           </div>
         )
       }
     </div>
   </header>
   <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
-    <slot />
+    <SectionErrorBoundary {...PAGE_ERROR}><slot /></SectionErrorBoundary>
   </main>
   <footer class="mt-auto border-t border-border bg-secondary">
     <div class="container-custom grid gap-8 py-12 md:grid-cols-3">
-      <slot name="footer" />
+      <SectionErrorBoundary section="Footer" size="inline"><slot name="footer" /></SectionErrorBoundary>
       {
         footerLinks.length > 0 && (
           <nav aria-label="Footer" class="text-body-sm">

@@ -1,12 +1,13 @@
 ---
 _schemaVersion: "v1"
 covenant: "A primitive does one thing well."
-currentVersion: 3
+currentVersion: 4
 description: "The smallest composable unit of UI, and framework-specific by nature: a primitive is a contract plus a token set, not one source file shared across targets. Astro is the default build: pure Astro with flat imports and no framework underneath, installed from /v1/astro/{name}. The Rust build is in the mzizi-ui crate (Mzizi Roots, on crates.io), held to the same contract by a contract test in CI. React is kept at parity for consumers on React, installed shadcn-style from /v1/ui/{name}. Every build matches the Astro markup, behaviour and no-JS story; not every primitive has every build yet, and the registry files are the inventory. No harness and no business logic here — the harness stays N3-only."
 dnaRole: "documentation"
 doctrineVersion: "4.1.0"
 helix_model: "double-helix"
 implementation_rules:
+- "General parts only. A part made for one brand or for one job (an order summary, a chat message) is in N3, and its family says which job."
 - "One variants map per primitive (CVA in the React build, a typed record in the Astro and Rust builds); no inline conditional classes."
 - "In the React build, expose asChild / Slot where composition matters."
 - "Focus, keyboard and screen-reader behaviour come from native HTML first; the React build uses Radix UI where native HTML falls short, and still matches the Astro markup."
@@ -16,7 +17,7 @@ model: "mzizi-dna-helix"
 node: 0
 node_number: 2
 owner: "nyuchi"
-role: "N2 — smallest composable unit of UI"
+role: "N2 — smallest composable unit of UI, general enough for any app"
 rust:
   kind: "ui-framework"
   note: "N2's Rust build is an ALTERNATIVE, not a shared implementation. A Rust Button and an Astro Button share a contract and a token set, not a source file. The contract is what keeps them one component: the Rust build is evaluated against it in CI, so a Rust primitive that drifts fails the build instead of shipping as a different design."

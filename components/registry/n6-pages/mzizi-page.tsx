@@ -4,6 +4,7 @@
    rendering breadcrumbs inline. Currently approved for use as-is. */
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary } from "@/components/ui/section-error-boundary"
 import { useMziziHarness } from "@/lib/harness"
 import { ArrowLeft } from "@/lib/icons"
 
@@ -151,7 +152,7 @@ export function MziziPage({
         </header>
       )}
 
-      {children}
+      <PageErrorBoundary>{children}</PageErrorBoundary>
     </main>
   )
 }

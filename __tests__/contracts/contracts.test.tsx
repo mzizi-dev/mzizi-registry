@@ -33,6 +33,7 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { SafeAreaFrame } from "@/components/ui/safe-area-frame"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Skeleton } from "@/components/ui/skeleton"
 
 const ROOT = path.resolve(__dirname, "../..")
@@ -76,7 +77,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 59, discover: 16, site: 9, ui: 46 } as const
+const FAMILIES = { app: 60, discover: 16, site: 9, ui: 46 } as const
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -234,6 +235,9 @@ const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
   card: Card as ComponentType<Record<string, unknown>>,
   input: Input as ComponentType<Record<string, unknown>>,
   label: Label as ComponentType<Record<string, unknown>>,
+  // While the part works it draws nothing of its own, so its failed version carries the identity.
+  "section-error-boundary": (props) =>
+    createElement(SectionErrorBoundary, { section: "Search", state: "failed", ...props }),
   skeleton: Skeleton as ComponentType<Record<string, unknown>>,
   "safe-area-frame": SafeAreaFrame as unknown as ComponentType<Record<string, unknown>>,
 }
