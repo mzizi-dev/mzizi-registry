@@ -1027,6 +1027,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mzizi-core"
+version = "0.29.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "mzizi-core-host"
+version = "0.29.0"
+dependencies = [
+ "mzizi-core",
+]
+
+[[package]]
 name = "mzizi-css"
 version = "0.29.0"
 dependencies = [
@@ -1098,6 +1112,7 @@ dependencies = [
  "dioxus",
  "dioxus-ssr",
  "mzizi-brand",
+ "mzizi-core",
  "mzizi-shell",
  "mzizi-tokens",
  "mzizi-ui",

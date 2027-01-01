@@ -10,6 +10,19 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
+
+Refs #978, #973. The rules under a component are now written once, in Rust, and every build draws from them. `mzizi-registration-card` is the first.
+
+- **`mzizi-core`**, a new crate: what can be chosen, how many, what it comes to, what the app and a screen reader should hear. Plain data in, plain data out, with no dependency, no browser and no HTML, in one feature for each family. `money` moved into it from `mzizi-roots`, which still has it as `components::money`.
+- **`mzizi-core-host`**, not published: the core as a WebAssembly module for a page, and behind a C interface for Swift and Kotlin.
+- **`mzizi-registration-card`** has an Astro build and a Rust build (`mzizi_roots::components::registration_card`) with the same markup in every state, one contract (`ui/registration-card`) and one stylesheet (`styles/pattern/mzizi-events.css`). It is a plain form that works with no script. With `mzizi-core.ts` the number steps, the total shows and each change is read out. The rules are 12.9 KB over the wire, fetched once the page is quiet, or at the first touch where the person saves data.
+- A page with a Content-Security-Policy adds `'wasm-unsafe-eval'` to `script-src`. Without it the card stays the plain form.
+- The React build is as it was, and keeps its own rules.
+- `/v1/astro/{name}` serves an asset that a component imports as an address (`./assets/<file>?url`).
+- `pnpm core:build` builds what a page loads, `pnpm core:build:check` fails where it is stale or too heavy, and the same cases hold the Rust, WebAssembly and JavaScript copies to the same answers.
+- A crate added after a version is tagged waits for the next version, so merging a new crate does not release it.
+
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 
 Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.

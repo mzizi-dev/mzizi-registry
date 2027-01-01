@@ -1,0 +1,516 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/registration-card",
+  "title": "RegistrationCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The tickets of an event, how many, and the button that sends it. A plain form with no script; with it, the number steps, the total shows and each change is read out. Its rules are in the Rust core.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-registration-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/RegistrationCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-registration-card",
+      "identity": "contract"
+    },
+    "related": [
+      "mzizi-rsvp-button",
+      "mzizi-ticket-card",
+      "order-summary",
+      "payment-method-picker"
+    ]
+  },
+  "props": [
+    {
+      "name": "tiers",
+      "type": "{ id: string; name: string; priceMinor?: number; priceText?: string; note?: string; remaining?: number; soldOut?: boolean }[]",
+      "required": true,
+      "description": "The tickets, in the order they are shown. A price is a whole number of the currency's smallest unit (1500 is 15.00), or words in its place. `remaining` is how many are left, where the app knows."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "The ISO 4217 code of the prices. Required where one is not free: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing money, such as \"en-ZW\"."
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false,
+      "description": "The id of the ticket chosen already. Without it, the first that can be had."
+    },
+    {
+      "name": "quantity",
+      "type": "number",
+      "required": false,
+      "description": "How many already, brought inside the limits."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": 1,
+      "description": "The fewest a person can take."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": 10,
+      "description": "The most a person can take, before what is left is counted."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Registration",
+      "description": "What the card is called."
+    },
+    {
+      "name": "helper",
+      "type": "string",
+      "required": false,
+      "description": "A line under the title."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong, from the server."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Nothing can be changed."
+    },
+    {
+      "name": "sending",
+      "type": "boolean",
+      "required": false,
+      "description": "It was sent and the answer is not here yet."
+    },
+    {
+      "name": "words",
+      "type": "{ free?: string; soldOut?: string; left?: string; send?: string; sending?: string; chosen?: string; number?: string; numberAndTotal?: string }",
+      "required": false,
+      "description": "The words that depend on what is chosen, for another language. {n}, {name} and {total} are filled in."
+    },
+    {
+      "name": "labels",
+      "type": "{ tickets?: string; quantity?: string; fewer?: string; more?: string; total?: string }",
+      "required": false,
+      "description": "The names of the fields and buttons, for another language."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form goes. An address that is not a web address is left out."
+    },
+    {
+      "name": "method",
+      "type": "\"get\" | \"post\"",
+      "required": false,
+      "default": "post",
+      "description": "How the form goes.",
+      "values": ["get", "post"]
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "description": "The level of the title's heading.",
+      "values": [2, 3, 4]
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "registration",
+      "description": "The id the parts' are built from."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <form> that sends `tier` (the chosen ticket's id) and `quantity`. With no script a person chooses, types a number and sends it, and the server checks it and gives the page back with `error`.",
+    "Every rule is in `mzizi_core::events::registration`, in Rust. The Rust build calls it, the Astro build draws with the same module as JavaScript, and the page loads it as WebAssembly once it is quiet. The cases it is held to are in `__tests__/fixtures/core/registration.cases.json`.",
+    "A ticket with none left is sold out, whether the app or the count says so, and cannot be chosen.",
+    "A person can take no more than are left of the ticket they chose, and never more than `max`. Choosing another ticket brings the number back inside what that one allows.",
+    "The total is whole minor units. A ticket priced in words has no total.",
+    "The steps and the total are in the markup, hidden, until the rules are in the page to answer them, so a page without the script shows nothing that does not work.",
+    "With the script, the app hears `mzizi:changed` and `mzizi:send` from the form, each with { tier, quantity }. If it answers `mzizi:send` with preventDefault, it sends the registration itself.",
+    "A page whose Content-Security-Policy refuses WebAssembly (no 'wasm-unsafe-eval') keeps the plain form.",
+    "It carries no class of its own: `styles/pattern/mzizi-events.css` draws both builds, and `mzizi-theme.css` the buttons."
+  ],
+  "states": {
+    "default": {
+      "description": "Three tickets, one sold out; the first is chosen.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 24
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "note": "Front rows and a meal",
+            "remaining": 3
+          },
+          {
+            "id": "early",
+            "name": "Early bird",
+            "priceMinor": 1000,
+            "soldOut": true
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-US",
+        "helper": "Doors open at 18:00",
+        "action": "/register"
+      }
+    },
+    "chosen": {
+      "description": "Given back by the server with what the person chose, three of a ticket that has three left.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 24
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "note": "Front rows and a meal",
+            "remaining": 3
+          },
+          {
+            "id": "early",
+            "name": "Early bird",
+            "priceMinor": 1000,
+            "soldOut": true
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-US",
+        "selected": "vip",
+        "quantity": 5,
+        "error": "Choose fewer tickets or another kind.",
+        "headingLevel": 3,
+        "id": "again"
+      }
+    },
+    "free": {
+      "description": "A free ticket needs no currency, and no locale.",
+      "props": {
+        "tiers": [
+          {
+            "id": "free",
+            "name": "Free entry",
+            "priceMinor": 0
+          }
+        ],
+        "title": "Reserve a place",
+        "max": 4
+      }
+    },
+    "words": {
+      "description": "A price that is words, sold somewhere else.",
+      "props": {
+        "tiers": [
+          {
+            "id": "gate",
+            "name": "At the gate",
+            "priceText": "Pay on arrival"
+          }
+        ]
+      }
+    },
+    "sold-out": {
+      "description": "Nothing is left, so nothing can be sent.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 0
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "soldOut": true
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-US"
+      }
+    },
+    "empty": {
+      "description": "No tickets yet.",
+      "props": {
+        "tiers": []
+      }
+    },
+    "sending": {
+      "description": "Sent, and the answer is not here yet.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 24
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "note": "Front rows and a meal",
+            "remaining": 3
+          },
+          {
+            "id": "early",
+            "name": "Early bird",
+            "priceMinor": 1000,
+            "soldOut": true
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-US",
+        "quantity": 2,
+        "sending": true
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona, with an address that runs a script.",
+      "props": {
+        "tiers": [
+          {
+            "id": "zvese",
+            "name": "Munhu wese",
+            "priceMinor": 250000,
+            "remaining": 8
+          },
+          {
+            "id": "vana",
+            "name": "Vana",
+            "priceMinor": 0
+          }
+        ],
+        "currency": "ZWG",
+        "locale": "en-ZW",
+        "title": "Kunyoresa",
+        "words": {
+          "free": "Mahara",
+          "left": "{n} asara",
+          "send": "Nyoresa",
+          "number": "Huwandu {n}"
+        },
+        "labels": {
+          "tickets": "Matikiti",
+          "quantity": "Huwandu",
+          "fewer": "Bvisa imwe",
+          "more": "Wedzera imwe",
+          "total": "Zvese"
+        },
+        "action": "javascript:alert(1)",
+        "method": "get"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "form, named by its title",
+      "group (fieldset), named Tickets",
+      "radio",
+      "spinbutton (the number)",
+      "status (each change)",
+      "alert (what is wrong)"
+    ],
+    "keyboard": [
+      "Tab reaches the tickets, the steps, the number and the button.",
+      "The arrow keys move between tickets that can be had.",
+      "Enter sends the form."
+    ],
+    "focus": [
+      "`--ring` focus ring on each radio button, the number and each button.",
+      "Nothing moves the focus."
+    ],
+    "aria": [
+      "Each ticket is named by its name, its note and its price.",
+      "The steps are named by words, not by a sign.",
+      "A change is said once, in one sentence, with the total.",
+      "What is wrong is the form's description.",
+      "The button is aria-busy while it is being sent."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.10",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--input",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--space-card",
+      "--space-control-between",
+      "--space-control-gap",
+      "--space-field-x",
+      "--space-label-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Everything a person needs: native radio buttons, a native number field and a button that sends the form. The steps and the total stay hidden."
+  },
+  "responsive": [
+    "One ticket to a row at every width, 56px tall or more; a long price wraps inside its own side."
+  ],
+  "contract": "contract\n  slot is \"mzizi-registration-card\"\n  uses registration-tier\n  uses button\n  when default shows h2 \"Registration\"\n  when default shows button \"Register\"\n  when chosen shows h3 \"Registration\"\n  when sending shows button \"Sending\"\n  when localised shows button \"Nyoresa\"\nend",
+  "checks": [
+    {
+      "say": "A radio button for each ticket, in one group of a form.",
+      "select": "form fieldset label > input[type=\"radio\"][name=\"tier\"][required]",
+      "count": 3
+    },
+    {
+      "say": "One that can be had is chosen.",
+      "select": "input[type=\"radio\"][checked]",
+      "count": 1,
+      "attr": {
+        "value": "general"
+      }
+    },
+    {
+      "say": "One that is sold out cannot be.",
+      "select": "input[value=\"early\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "The number is a native field, inside what is left.",
+      "state": "chosen",
+      "select": "input[type=\"number\"][name=\"quantity\"][min=\"1\"][max=\"3\"][value=\"3\"]",
+      "count": 1
+    },
+    {
+      "say": "The number is named by its label.",
+      "select": "label[for=\"registration-quantity\"]",
+      "count": 1,
+      "text": "Quantity"
+    },
+    {
+      "say": "What was chosen comes back.",
+      "state": "chosen",
+      "select": "input[value=\"vip\"][checked]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong is tied to the form.",
+      "state": "chosen",
+      "select": "form[aria-describedby=\"again-error\"] [id=\"again-error\"][role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "The steps are hidden until the script is there to answer them.",
+      "state": "*",
+      "select": "button[data-live][hidden]",
+      "count": 2
+    },
+    {
+      "say": "So is the total.",
+      "state": "*",
+      "select": "div[data-live][hidden]",
+      "count": 1
+    },
+    {
+      "say": "Each change has one place to be said.",
+      "state": "*",
+      "select": "[role=\"status\"]",
+      "count": 1
+    },
+    {
+      "say": "Each step is named.",
+      "select": "button[type=\"button\"][aria-label]",
+      "count": 2
+    },
+    {
+      "say": "Nothing can be sent when nothing is left.",
+      "state": "sold-out",
+      "select": "button[type=\"submit\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "Nothing can be sent when there are no tickets.",
+      "state": "empty",
+      "select": "button[type=\"submit\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "It says that it is being sent, and cannot be sent twice.",
+      "state": "sending",
+      "select": "button[type=\"submit\"][aria-busy=\"true\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is not sent to.",
+      "state": "localised",
+      "select": "form[action]",
+      "absent": true
+    },
+    {
+      "say": "A price in words is shown as it is.",
+      "state": "words",
+      "select": "[data-slot=\"registration-tier-price\"]",
+      "count": 1,
+      "text": "Pay on arrival"
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet: it keeps its own rules, its Tailwind classes and inline styles for its `accent`, takes a price as a whole amount (`price`), and has no number field to type in. It follows after version 5 (#973)."
+  ]
+}

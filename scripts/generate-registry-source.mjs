@@ -37,7 +37,7 @@ const ROOT = join(process.cwd(), "components", "registry")
 // Binary files under `components/registry/assets/` (the raster brand marks) are not
 // source: inlining them as UTF-8 would corrupt them and bloat the bundle. They are
 // listed by path in `lib/registry.generated.ts` and never inlined.
-const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf)$/i
+const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf|wasm)$/i
 const OUT = join(process.cwd(), "lib", "registry-source.generated.json")
 // The binary assets an Astro component imports (`./assets/nyuchi-mark-light.png`,
 // from `components/registry/assets/`), base64-encoded, for `/v1/astro/{name}` to hand
@@ -73,7 +73,7 @@ for (const dir of readdirSync(ROOT).sort()) {
 
 for (const [key, text] of Object.entries(sources)) {
   if (!key.endsWith(".astro")) continue
-  for (const m of text.matchAll(/from\s*["']\.\/assets\/([A-Za-z0-9._-]+)["']/g)) {
+  for (const m of text.matchAll(/from\s*["']\.\/assets\/([A-Za-z0-9._-]+)(?:\?url)?["']/g)) {
     const file = join(ROOT, "assets", m[1])
     if (!existsSync(file)) fail(`${key} imports ./assets/${m[1]}, which is not in components/registry/assets/`)
     assets[`assets/${m[1]}`] = readFileSync(file).toString("base64")

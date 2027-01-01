@@ -288,6 +288,11 @@ describe.each([
     "n2-primitives/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
     ["timeline-range", "map-layer"],
   ],
+  [
+    "mzizi-events.css",
+    "n3-brand/mzizi-registration-card.astro",
+    ["registration-tier"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -600,6 +605,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-events",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

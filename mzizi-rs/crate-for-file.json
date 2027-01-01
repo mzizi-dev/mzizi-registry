@@ -5,7 +5,7 @@
   "n2-primitives/card.rs": "mzizi-roots",
   "n2-primitives/chart.rs": "mzizi-roots",
   "n2-primitives/map-zoom.rs": "mzizi-roots",
-  "n2-primitives/money.rs": "mzizi-roots",
+  "n2-primitives/money.rs": "mzizi-core",
   "n2-primitives/order-summary.rs": "mzizi-roots",
   "n2-primitives/payment-method-picker.rs": "mzizi-roots",
   "n2-primitives/payment-receipt.rs": "mzizi-roots",
@@ -19,5 +19,6 @@
   "n3-brand/mzizi-map-sheet.rs": "mzizi-roots",
   "n3-brand/mzizi-timeline-scrubber.rs": "mzizi-roots",
   "n6-pages/mzizi-chat-message.rs": "mzizi-roots",
-  "n7-shell/docs-shell.rs": "mzizi-roots"
+  "n7-shell/docs-shell.rs": "mzizi-roots",
+  "n3-brand/mzizi-registration-card.rs": "mzizi-roots"
 }

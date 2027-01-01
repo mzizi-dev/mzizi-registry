@@ -1,0 +1,1014 @@
+{
+  "$comment": "What the Rust core answers for the registration card (mzizi-rs/crates/mzizi-core/src/events/registration.rs). Rust, Node, Swift and Kotlin are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core.",
+  "cases": [
+    {
+      "say": "it starts on the first ticket that can be had",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 1,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": false,
+          "total": { "minor": 1000, "value": "10.00", "text": "US$10.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one more",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "action": { "do": "add" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 2000, "value": "20.00", "text": "US$20.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "event": "changed",
+        "say": "Quantity 2, US$20.00"
+      }
+    },
+    {
+      "say": "one fewer",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 3 },
+        "action": { "do": "take" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 2000, "value": "20.00", "text": "US$20.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "event": "changed",
+        "say": "Quantity 2, US$20.00"
+      }
+    },
+    {
+      "say": "one fewer than the fewest does nothing",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "action": { "do": "take" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 1,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": false,
+          "total": { "minor": 1000, "value": "10.00", "text": "US$10.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "another ticket brings the number inside what is left",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 8 },
+        "action": { "do": "choose", "value": "front" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 3,
+          "min": 1,
+          "max": 3,
+          "canAdd": false,
+          "canTake": true,
+          "total": { "minor": 7650, "value": "76.50", "text": "US$76.50" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "front", "quantity": 3 },
+        "event": "changed",
+        "say": "Front row chosen. Quantity 3, US$76.50"
+      }
+    },
+    {
+      "say": "a ticket that is gone cannot be chosen",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "action": { "do": "choose", "value": "early" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 2000, "value": "20.00", "text": "US$20.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a number that was typed and is too large",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "front", "quantity": 1 },
+        "action": { "do": "set", "value": "400" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 3,
+          "min": 1,
+          "max": 3,
+          "canAdd": false,
+          "canTake": true,
+          "total": { "minor": 7650, "value": "76.50", "text": "US$76.50" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "front", "quantity": 3 },
+        "event": "changed",
+        "say": "Quantity 3, US$76.50"
+      }
+    },
+    {
+      "say": "a number that was cleared",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "ga", "quantity": 4 },
+        "action": { "do": "set", "value": "" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 1,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": false,
+          "total": { "minor": 1000, "value": "10.00", "text": "US$10.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "event": "changed",
+        "say": "Quantity 1, US$10.00"
+      }
+    },
+    {
+      "say": "sent",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ]
+        },
+        "state": { "tier": "front", "quantity": 2 },
+        "action": { "do": "send" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 3,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 5100, "value": "51.00", "text": "US$51.00" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "front", "quantity": 2 },
+        "event": "send",
+        "say": null
+      }
+    },
+    {
+      "say": "nothing moves while it is sent",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ],
+          "sending": true
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "action": { "do": "add" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "3 left",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": false,
+          "canTake": false,
+          "total": { "minor": 2000, "value": "20.00", "text": "US$20.00" },
+          "send": "Sending",
+          "canSend": false,
+          "sending": true
+        },
+        "state": { "tier": "ga", "quantity": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "three at 19.99 rand, written the South African way",
+      "input": {
+        "props": {
+          "currency": "ZAR",
+          "locale": "en-ZA",
+          "tiers": [{ "id": "a", "name": "Entry", "priceMinor": 1999 }]
+        },
+        "state": { "tier": "a", "quantity": 2 },
+        "action": { "do": "add" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "a",
+              "name": "Entry",
+              "price": "R 19,99",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            }
+          ],
+          "quantity": 3,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 5997, "value": "59.97", "text": "R 59,97" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "a", "quantity": 3 },
+        "event": "changed",
+        "say": "Quantity 3, R 59,97"
+      }
+    },
+    {
+      "say": "a currency with no cents",
+      "input": {
+        "props": {
+          "currency": "UGX",
+          "locale": "en-UG",
+          "tiers": [{ "id": "a", "name": "Entry", "priceMinor": 50000 }]
+        },
+        "state": { "tier": "a", "quantity": 1 },
+        "action": { "do": "add" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "a",
+              "name": "Entry",
+              "price": "USh 50,000",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": {
+            "minor": 100000,
+            "value": "100000",
+            "text": "USh 100,000"
+          },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "a", "quantity": 2 },
+        "event": "changed",
+        "say": "Quantity 2, USh 100,000"
+      }
+    },
+    {
+      "say": "free, with the app's own first choice and number",
+      "input": {
+        "props": {
+          "tiers": [
+            {
+              "id": "a",
+              "name": "Guest list",
+              "priceMinor": 0,
+              "note": "Doors at 6"
+            },
+            { "id": "b", "name": "Table", "priceMinor": 0 }
+          ],
+          "selected": "b",
+          "quantity": 4
+        }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "a",
+              "name": "Guest list",
+              "price": "Free",
+              "note": "Doors at 6",
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "b",
+              "name": "Table",
+              "price": "Free",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            }
+          ],
+          "quantity": 4,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": { "minor": 0, "value": "0.00", "text": "Free" },
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "b", "quantity": 4 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a price that is words has no total",
+      "input": {
+        "props": {
+          "tiers": [
+            { "id": "a", "name": "Entry", "priceText": "Tickets separate" }
+          ]
+        },
+        "state": { "tier": "a", "quantity": 1 },
+        "action": { "do": "add" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "a",
+              "name": "Entry",
+              "price": "Tickets separate",
+              "note": null,
+              "chosen": true,
+              "closed": false
+            }
+          ],
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "canAdd": true,
+          "canTake": true,
+          "total": null,
+          "send": "Register",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "a", "quantity": 2 },
+        "event": "changed",
+        "say": "Quantity 2"
+      }
+    },
+    {
+      "say": "everything is gone",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "priceMinor": 1000,
+              "remaining": 0
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 0
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true,
+              "remaining": 0
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Sold out",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 1,
+          "min": 1,
+          "max": 10,
+          "canAdd": false,
+          "canTake": false,
+          "total": null,
+          "send": "Register",
+          "canSend": false,
+          "sending": false
+        },
+        "state": { "tier": null, "quantity": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "in Shona",
+      "input": {
+        "props": {
+          "currency": "USD",
+          "locale": "en-ZW",
+          "tiers": [
+            { "id": "ga", "name": "General admission", "priceMinor": 1000 },
+            {
+              "id": "front",
+              "name": "Front row",
+              "priceMinor": 2550,
+              "remaining": 3
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "priceMinor": 500,
+              "soldOut": true
+            }
+          ],
+          "words": {
+            "free": "Mahara",
+            "soldOut": "Apera",
+            "left": "Asara {n}",
+            "send": "Nyoresa",
+            "chosen": "{name} yasarudzwa",
+            "number": "Huwandu {n}",
+            "numberAndTotal": "Huwandu {n}, {total}"
+          }
+        },
+        "state": { "tier": "ga", "quantity": 1 },
+        "action": { "do": "choose", "value": "front" }
+      },
+      "output": {
+        "view": {
+          "tiers": [
+            {
+              "id": "ga",
+              "name": "General admission",
+              "price": "US$10.00",
+              "note": null,
+              "chosen": false,
+              "closed": false
+            },
+            {
+              "id": "front",
+              "name": "Front row",
+              "price": "US$25.50",
+              "note": "Asara 3",
+              "chosen": true,
+              "closed": false
+            },
+            {
+              "id": "early",
+              "name": "Early bird",
+              "price": "US$5.00",
+              "note": "Apera",
+              "chosen": false,
+              "closed": true
+            }
+          ],
+          "quantity": 1,
+          "min": 1,
+          "max": 3,
+          "canAdd": true,
+          "canTake": false,
+          "total": { "minor": 2550, "value": "25.50", "text": "US$25.50" },
+          "send": "Nyoresa",
+          "canSend": true,
+          "sending": false
+        },
+        "state": { "tier": "front", "quantity": 1 },
+        "event": "changed",
+        "say": "Front row yasarudzwa. Huwandu 1, US$25.50"
+      }
+    },
+    {
+      "say": "what is wrong is said in words",
+      "input": {
+        "props": {
+          "tiers": [{ "id": "a", "name": "Entry", "priceMinor": 1000 }]
+        }
+      },
+      "output": {
+        "error": "currency is missing. Pass the currency the amount is in; there is no default."
+      }
+    }
+  ]
+}

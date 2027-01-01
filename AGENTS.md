@@ -72,6 +72,17 @@ and must be the same component, not a fallback or a different design:
 - Never leave a non-Astro build as a different component under the same name. Bring it to the
   contract, or say in the contract's `gaps` why it can't be brought there yet.
 
+**A component with rules of its own starts in Rust** (owner, 2027-01-01: "most of the architecture underneath the component
+not the visual layer should be fully built in the Mzizi or rust language"; "a lot of the components should by default be
+Rust by nature anyway"). Rules are a limit, a total, or a choice that changes what else can be done:
+
+- The rules go in `mzizi-rs/crates/mzizi-core`, once, in the component's family: plain data in, what to show and what the app
+  should hear out, with no browser and no HTML in them, so Swift and Kotlin use the same ones. Its README says how to add one.
+- The Rust build draws with them. The Astro build is paired with it, draws from the same rules and is the same markup. It is
+  complete with no script; `mzizi-core.ts` then loads the rules as WebAssembly once the page is quiet. React follows.
+- `pnpm core:build` builds what a page loads, and fails where a family is heavier than `scripts/build-core.mjs` allows.
+- A component that only draws has no rules to share: it starts in Astro with no script, and its Rust build matches it.
+
 - **Astro (#397).** A `.astro` is pure Astro: no React or any framework under it, no client
   JavaScript unless its contract allows one enhancement script. Registry `.astro` files and
   the framework-free `.ts` modules they use (`ui-utils`, `ui-variants`, `app-nav`,

@@ -1,0 +1,32 @@
+[package]
+name = "mzizi-core-host"
+description = "mzizi-core for a host that is not Rust: a WebAssembly module for the browser and a C interface for Swift and Kotlin."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+# A library for other languages to load, not a crate to depend on.
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+# The one crate in the workspace with `unsafe` in it, because a pointer from another language cannot
+# be checked. Everything behind it is mzizi-core, where it is forbidden.
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+[features]
+default = ["events"]
+# The families this build carries. Each is a module of its own in a page.
+events = ["mzizi-core/events"]
+
+[dependencies]
+mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false }

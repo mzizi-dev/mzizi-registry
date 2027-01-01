@@ -29,7 +29,7 @@ source of truth checked from both directions.
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 ```
 
-**741 registry items** (`registry.json`: 538 `registry:ui`, 105 `registry:block` and 98 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
+**744 registry items** (`registry.json`: 538 `registry:ui`, 105 `registry:block` and 101 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.
@@ -80,6 +80,10 @@ eight components that already render through it, unstyled: alert, badge, card, c
 separator, safe-area-frame and markdown-renderer. The other Rust components still use Dioxus, in
 `mzizi-ui`, `mzizi-brand` and `mzizi-shell`, until they move onto the core (see
 [`docs/roots/RFC-roots-renderer.md`](docs/roots/RFC-roots-renderer.md)).
+
+`mzizi-core` is what is under a component and is not drawing: its rules, once, for the Rust and Astro builds and for Swift
+and Kotlin. The ticket card (`mzizi-registration-card`) is the first component on it. `mzizi-core-host` puts it behind a
+WebAssembly module and a C interface, and is not published.
 
 The server crates are host-agnostic and are meant for three build targets: Cloudflare Workers,
 containers and bare metal (owner decision, 2026-10-20). Every Rust crate builds and tests natively
