@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/section-error-boundary",
   "title": "SectionErrorBoundary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 5,
   "kind": "pattern",
   "summary": "Holds one part of a page, so that the page stays up when the part fails. The failed part draws its own calm version in the room it had, with a way to try again, and the failure is reported to whoever runs the app.",
@@ -22,7 +22,14 @@
         "`fallback` is a prop, also a function that gets the error and `retry`. It adds `pending`, `resetKey`, `onRetry` and `onError`."
       ]
     },
-    "rs": null,
+    "rs": {
+      "registry": "section-error-boundary",
+      "identity": "contract",
+      "divergences": [
+        "A part that can fail gives a `Result` to `hold`, with the function that reports the error. `hold_panic` holds one that may panic, on a host that unwinds. There is no slot and no `fallback`: the caller draws another node in its place.",
+        "`look` is the flag `plain`, and `state` is the second argument of `node` and `render`."
+      ]
+    },
     "related": [
       "error-boundary",
       "mzizi-section",
@@ -283,7 +290,7 @@
     {
       "say": "A working part stands by itself.",
       "state": "working",
-      "select": "#part",
+      "select": "p[id=\"part\"]",
       "count": 1,
       "text": "Three events this week"
     },

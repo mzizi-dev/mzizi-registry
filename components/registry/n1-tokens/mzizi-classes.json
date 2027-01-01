@@ -6510,6 +6510,10 @@
    ":is(:where(.peer\\/menu-button)[data-size=default]~.peer-data-\\[size\\=default\\]\\/menu-button\\:top-2){top:.5625rem}"
   ],
   [
+   "peer-data-[size=default]/menu-button:top-[11px]",
+   ":is(:where(.peer\\/menu-button)[data-size=default]~.peer-data-\\[size\\=default\\]\\/menu-button\\:top-\\[11px\\]){top:11px}"
+  ],
+  [
    "peer-data-[size=lg]/menu-button:top-2.5",
    ":is(:where(.peer\\/menu-button)[data-size=lg]~.peer-data-\\[size\\=lg\\]\\/menu-button\\:top-2\\.5){top:.6875rem}"
   ],
@@ -9618,12 +9622,20 @@
    ".rtl\\:checked\\:before\\:-translate-x-4:where(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)),[dir=rtl],[dir=rtl] *):checked:before{content:var(--tw-content);--tw-translate-x:calc(1.0625rem * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}"
   ],
   [
+   "dark:bg-input",
+   ".dark\\:bg-input:is(.dark *),.dark\\:bg-input:is([data-theme=dark] *){background-color:var(--input)}"
+  ],
+  [
    "dark:bg-input/30",
    ".dark\\:bg-input\\/30:is(.dark *),.dark\\:bg-input\\/30:is([data-theme=dark] *){background-color:color-mix(in oklab, var(--input) 30%, transparent)}"
   ],
   [
    "dark:bg-overlay",
    ".dark\\:bg-overlay:is(.dark *),.dark\\:bg-overlay:is([data-theme=dark] *){background-color:var(--overlay)}"
+  ],
+  [
+   "dark:bg-secondary",
+   ".dark\\:bg-secondary:is(.dark *),.dark\\:bg-secondary:is([data-theme=dark] *){background-color:var(--secondary)}"
   ],
   [
    "dark:bg-status-info/20",
@@ -9648,6 +9660,10 @@
   [
    "dark:transition-colors",
    ".dark\\:transition-colors:is(.dark *),.dark\\:transition-colors:is([data-theme=dark] *){transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}"
+  ],
+  [
+   "dark:peer-checked:bg-secondary",
+   ":is(:where(.peer):checked~:is(.dark\\:peer-checked\\:bg-secondary:is(.dark *),.dark\\:peer-checked\\:bg-secondary:is([data-theme=dark] *))){background-color:var(--secondary)}"
   ],
   [
    "dark:before:bg-overlay",
@@ -9806,6 +9822,10 @@
    "@media (min-width:48rem){@media (pointer:fine){.md\\:pointer-fine\\:min-h-\\[33px\\]{min-height:33px}}}"
   ],
   [
+   "md:pointer-fine:peer-data-[size=default]/menu-button:top-1.5",
+   "@media (min-width:48rem){@media (pointer:fine){:is(:where(.peer\\/menu-button)[data-size=default]~.md\\:pointer-fine\\:peer-data-\\[size\\=default\\]\\/menu-button\\:top-1\\.5){top:calc(var(--spacing) * 1.5)}}}"
+  ],
+  [
    "data-open:animate-accordion-down",
    ".data-open\\:animate-accordion-down[data-state=open],.data-open\\:animate-accordion-down[data-open]:not([data-open=false]){animation:accordion-down var(--tw-animation-duration,var(--tw-duration,.2s))var(--tw-ease,ease-out)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)}"
   ],
@@ -9926,8 +9946,8 @@
    ".data-\\[side\\=top\\]\\:data-closed\\:slide-out-to-top-10[data-side=top][data-state=closed],.data-\\[side\\=top\\]\\:data-closed\\:slide-out-to-top-10[data-side=top][data-closed]:not([data-closed=false]){--tw-exit-translate-y:calc(.1*-100%)}"
   ],
   [
-   "data-active:bg-background",
-   ".data-active\\:bg-background[data-state=active],.data-active\\:bg-background[data-active]:not([data-active=false]){background-color:var(--background)}"
+   "data-active:bg-card",
+   ".data-active\\:bg-card[data-state=active],.data-active\\:bg-card[data-active]:not([data-active=false]){background-color:var(--card)}"
   ],
   [
    "data-active:bg-sidebar-accent",
@@ -9946,24 +9966,24 @@
    ".data-active\\:text-sidebar-accent-foreground[data-state=active],.data-active\\:text-sidebar-accent-foreground[data-active]:not([data-active=false]){color:var(--sidebar-accent-foreground)}"
   ],
   [
+   "data-active:shadow-sm",
+   ".data-active\\:shadow-sm[data-state=active],.data-active\\:shadow-sm[data-active]:not([data-active=false]){--tw-shadow:var(--elevation-sm);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}"
+  ],
+  [
    "group-data-[variant=line]/tabs-list:data-active:bg-transparent",
    ":is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:bg-transparent)[data-state=active],:is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:bg-transparent)[data-active]:not([data-active=false]){background-color:#0000}"
+  ],
+  [
+   "group-data-[variant=line]/tabs-list:data-active:shadow-none",
+   ":is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:shadow-none)[data-state=active],:is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:shadow-none)[data-active]:not([data-active=false]){--tw-shadow:0 0 #0000;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}"
   ],
   [
    "group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
    ":is(:is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:after\\:opacity-100)[data-state=active],:is(:where(.group\\/tabs-list)[data-variant=line] .group-data-\\[variant\\=line\\]\\/tabs-list\\:data-active\\:after\\:opacity-100)[data-active]:not([data-active=false])):after{content:var(--tw-content);opacity:1}"
   ],
   [
-   "dark:data-active:border-input",
-   ":is(.dark\\:data-active\\:border-input:is(.dark *),.dark\\:data-active\\:border-input:is([data-theme=dark] *))[data-state=active],:is(.dark\\:data-active\\:border-input:is(.dark *),.dark\\:data-active\\:border-input:is([data-theme=dark] *))[data-active]:not([data-active=false]){border-color:var(--input)}"
-  ],
-  [
-   "dark:data-active:bg-input/30",
-   ":is(.dark\\:data-active\\:bg-input\\/30:is(.dark *),.dark\\:data-active\\:bg-input\\/30:is([data-theme=dark] *))[data-state=active],:is(.dark\\:data-active\\:bg-input\\/30:is(.dark *),.dark\\:data-active\\:bg-input\\/30:is([data-theme=dark] *))[data-active]:not([data-active=false]){background-color:color-mix(in oklab, var(--input) 30%, transparent)}"
-  ],
-  [
-   "dark:data-active:text-foreground",
-   ":is(.dark\\:data-active\\:text-foreground:is(.dark *),.dark\\:data-active\\:text-foreground:is([data-theme=dark] *))[data-state=active],:is(.dark\\:data-active\\:text-foreground:is(.dark *),.dark\\:data-active\\:text-foreground:is([data-theme=dark] *))[data-active]:not([data-active=false]){color:var(--foreground)}"
+   "dark:data-active:bg-secondary",
+   ":is(.dark\\:data-active\\:bg-secondary:is(.dark *),.dark\\:data-active\\:bg-secondary:is([data-theme=dark] *))[data-state=active],:is(.dark\\:data-active\\:bg-secondary:is(.dark *),.dark\\:data-active\\:bg-secondary:is([data-theme=dark] *))[data-active]:not([data-active=false]){background-color:var(--secondary)}"
   ],
   [
    "dark:group-data-[variant=line]/tabs-list:data-active:border-transparent",

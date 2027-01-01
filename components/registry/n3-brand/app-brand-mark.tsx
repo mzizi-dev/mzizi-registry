@@ -3,7 +3,7 @@
  * when asked. The images are the official bundu-ecosystem-icons pair
  * (./assets/nyuchi-mark-{light,dark}.png, ./assets/mukoko-icon-{light,dark}.png;
  * Kweli, which has no bundu-ecosystem-icons pair, uses its own shipped mark,
- * ./assets/kweli-mark-{light,dark}.png, mono in malachite;
+ * ./assets/kweli-mark-{light,dark}.png, mono in tanzanite;
  * the Bundu Foundation its round mark, ./assets/bundu-icon-{light,dark}.png;
  * Bundu Family its wild dog, ./assets/bundu-family-icon-{light,dark}.png, in baobab),
  * scaled to 128px and never redrawn: both marks are in

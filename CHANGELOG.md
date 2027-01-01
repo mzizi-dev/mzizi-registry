@@ -31,6 +31,10 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 
 An app that installs one of these parts again gets one or more stylesheets with it.
 
+### Removed — the older copy of the beta site (2027-01-01)
+
+Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
+
 ### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
 
 Refs #710. Refs #702.
@@ -89,6 +93,20 @@ Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families:
 - **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
 - `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
 - Tests in Rust and TypeScript find a part's file by its name.
+
+### Added — the rules for a failed part are in Rust, and Rust has the boundary too (2027-01-01, #994)
+
+Refs #472, #973, #978. What a failed part says, where trying again leads and when it may be drawn again was written in TypeScript only, and a Rust page had no way to hold a part that fails.
+
+- **One set of rules.** `section_error` in the crate `mzizi-resilience` holds them, with the contract `lib/section-error` 1.0.0. The TypeScript `section-error` module follows the same test cases, `__tests__/fixtures/resilience/section-error.json`, so every build says the same and never loops.
+- **`section-error-boundary` on Mzizi Roots** (contract 1.1.0): give `hold` the part's `Result` and the function that reports the error, and the rest of the page stays up. `hold_panic` holds a part that may panic, on a native server.
+- **`breaker-set`, `deadline` and `last-good`** are in the component list, so `mz add` finds them. They were in the crate only. Nothing changes for an app that uses the crate.
+
+### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)
+
+Refs #472. A part that waits for data, draws a list or holds something of the app's needs its own version for when that goes wrong. `pnpm versions:list <family>` says which parts lack one, by family, and a new part that lacks one fails the tests, so the list only gets shorter. `docs/error-versions.md` shows how to write each version.
+
+- **`activity-feed`** and **`chart`** are the two finished examples: both take `label`, `state` and `onRetry`, and hold what is drawn in them. The feed also has an empty version. Every chart that hands `loading` to `ChartContainer` has its failed version now.
 
 ### Added — one part can fail and the page stays up (2027-01-01, #980)
 
@@ -153,6 +171,25 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 - **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
 - **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
 - **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+
+### Changed — no black holes in dark, and the lists in a profile read as one card (2027-01-01, #973)
+
+Refs #973 (owner, 2027-01-01: "the calm in light and dark").
+
+- **`--muted` steps up in dark.** It was near black (`#050504`), darker than the page, so initials, a photo still loading, a skill chip and a progress track looked like holes cut in a card. It is a quiet fill now: `#2D2B27`, and 9% of the text colour over the card, menu or dialog it lies on, in both themes. Light looks as it did, and a tile in a card in a card can be seen there too.
+- **A row of choices in one box** (tabs, the segmented control) keeps its trough in dark: `--input`, with the chosen one on `--card` in light and `--secondary` in dark.
+- **Profile and settings:** the lists of devices, organizations and apps draw the line between rows as a settings group does, a chip that isn't chosen has no fill of its own, and the theme choice no longer has a second margin in a group, and on a small phone a name keeps its line beside the pencil.
+- **The number beside a place in the side menu** is in the middle of its row.
+
+### Changed — app families share one colour, and shared parts wear one everywhere (2027-01-01, [#973](https://github.com/mzizi-dev/mzizi-registry/issues/973))
+
+Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the brand above them, and Mukoko's own apps come in five app families that each share one colour, a close shade per app.
+
+- **`ecosystem` rows** gain `parent`, `colourFrom` (`own` or `parent`), `appFamily` and `shade`, and `appFamilies` names each family's colour and its one job. Jobs, Calendar and Artifacts join the list.
+- **Changed colours:** Circles `terracotta` (was tanzanite with a terracotta accent), Campfire `ember`, Wallet `savanna`, Transport `gold` towards `savanna`, Planner `protea`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`, Weather `river`, Health `fern`. Kweli, Places and Pulse wear Mukoko's tanzanite, and Kweli's mark and icons follow. Mukoko Events, News, Bushtrade and every Nyuchi and Bundu brand stay as they were.
+- **Every row has a `data-brand` block.** Four apps wear a mix of two families, served as `--shade-transport`, `--shade-bytes`, `--shade-calendar` and `--shade-artifacts` and held to the same contrast bars as the palette.
+- **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
+- **The experimental seven are in full use**, not only for newsroom work.
 
 ## [4.87.0] - 2027-01-01
 

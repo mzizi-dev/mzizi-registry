@@ -646,13 +646,6 @@ name = "mzizi-assurance"
 version = "0.29.0"
 
 [[package]]
-name = "mzizi-beta"
-version = "0.29.0"
-dependencies = [
- "mzizi-roots",
-]
-
-[[package]]
 name = "mzizi-brand"
 version = "0.29.0"
 dependencies = [
@@ -752,6 +745,7 @@ version = "0.29.0"
 dependencies = [
  "js-sys",
  "mzizi-core",
+ "mzizi-resilience",
  "mzizi-roots",
  "mzizi-tokens",
  "qrcode",

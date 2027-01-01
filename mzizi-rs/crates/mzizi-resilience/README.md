@@ -2,11 +2,12 @@
 
 Mzizi **N5 (resilience)**: the shared core. "Failure in one part never breaks the whole."
 
-Circuit breaker, retry backoff, bulkhead, token-bucket rate limiter, fallback chain, last
-good answer and deadline, each a **sans-IO state machine**: no clock, no timer, no thread, no random
-number generator. The host passes the time in (milliseconds) and, where needed, a random
-draw in `[0, 1)`. So the same code runs on Cloudflare Workers (`wasm32`), in containers
-and on bare metal, and every behaviour is tested with a script rather than sleeps.
+Circuit breaker, retry backoff, bulkhead, token-bucket rate limiter, fallback chain, last good
+answer, deadline and the rules for a failed part of a page, each a **sans-IO state machine**:
+no clock, no timer, no thread, no random number generator. The host passes the time in
+(milliseconds) and, where needed, a random draw in `[0, 1)`. So the same code runs on
+Cloudflare Workers (`wasm32`), in containers and on bare metal, and every behaviour is tested
+with a script rather than sleeps.
 
 ```rust
 use mzizi_resilience::breaker::{Admission, Breaker, Config};
@@ -105,6 +106,21 @@ The audit in mzizi-registry#472 found these in the TypeScript primitives; each i
 - A bulkhead queue-wait giving up (`abandon`) is not a rejection.
 - A fallback chain's total failure carries **counts and fixed reasons, not error text**, so it
   cannot move personal data into a log.
+
+## A failed part of a page
+
+`section_error` holds what a failed part says, where trying again leads, and when it may be drawn
+again. It draws nothing: `section-error-boundary` does, in Mzizi Roots
+(`mzizi_roots::components::section_error_boundary`), Astro and React, and all three are held to
+`__tests__/fixtures/resilience/section-error.json`.
+
+```rust
+use mzizi_resilience::section_error::{State, retry_address, words};
+
+let words = words("Latest events", State::of_status(Some(503)), 0);
+assert_eq!(words.title, "Latest events couldn't load");
+assert_eq!(retry_address("//evil.example"), "/evil.example"); // never another site
+```
 
 ## Shared vectors and contracts
 

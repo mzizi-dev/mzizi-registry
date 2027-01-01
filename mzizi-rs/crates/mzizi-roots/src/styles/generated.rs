@@ -65,6 +65,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("payment-status", &["mzizi-payment"]),
     ("progress", &[]),
     ("safe-area-frame", &[]),
+    ("section-error-boundary", &["mzizi-page"]),
     ("separator", &[]),
     ("site-icon", &[]),
     ("site-icons", &[]),

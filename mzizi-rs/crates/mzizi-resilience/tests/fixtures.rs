@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use mzizi_resilience::breaker::{Admission, Breaker, Config as BreakerConfig, Permit, State};
 use mzizi_resilience::rate_limit::{Config as RateConfig, Decision, RateLimiter};
 use mzizi_resilience::retry::{Backoff, Jitter};
+use mzizi_resilience::section_error::{self, Guard, PAGE_MESSAGE, PAGE_SECTION, retry_address};
 use serde_json::Value;
 
 fn fixture(name: &str) -> Value {
@@ -122,5 +123,74 @@ fn backoff_cases() {
         .unwrap();
         let got = b.delay_ms(u64_of(case, "retry") as u32, case["unit"].as_f64().unwrap());
         assert_eq!(got, u64_of(case, "delay_ms"), "{case}");
+    }
+}
+
+fn section_state(slug: &str) -> section_error::State {
+    match slug {
+        "failed" => section_error::State::Failed,
+        "missing" => section_error::State::Missing,
+        other => panic!("unknown state {other}"),
+    }
+}
+
+#[test]
+fn a_failed_part_says_the_same_in_every_build() {
+    let f = fixture("section-error.json");
+    for c in f["states"].as_array().unwrap() {
+        let status = c["status"].as_u64().map(|s| u16::try_from(s).unwrap());
+        let got = section_error::State::of_status(status);
+        assert_eq!(got.slug(), c["state"].as_str().unwrap(), "{c}");
+    }
+    for c in f["words"].as_array().unwrap() {
+        let got = section_error::words(
+            c["section"].as_str().unwrap(),
+            section_state(c["state"].as_str().unwrap()),
+            u32::try_from(u64_of(c, "tries")).unwrap(),
+        );
+        assert_eq!(got.icon, c["icon"].as_str().unwrap(), "{c}");
+        assert_eq!(got.title, c["title"].as_str().unwrap(), "{c}");
+        assert_eq!(got.message, c["message"].as_str().unwrap(), "{c}");
+    }
+    assert_eq!(PAGE_SECTION, f["page"]["section"]);
+    assert_eq!(PAGE_MESSAGE, f["page"]["message"]);
+}
+
+#[test]
+fn trying_again_never_leads_to_another_site() {
+    for c in fixture("section-error.json")["addresses"]
+        .as_array()
+        .unwrap()
+    {
+        assert_eq!(
+            retry_address(c["of"].as_str().unwrap()),
+            c["is"].as_str().unwrap()
+        );
+    }
+}
+
+#[test]
+fn a_failed_part_is_drawn_again_by_the_same_rules_in_every_build() {
+    for run in fixture("section-error.json")["guard"].as_array().unwrap() {
+        let mut guard = Guard::new();
+        for (i, s) in run["steps"].as_array().unwrap().iter().enumerate() {
+            let ctx = format!("{}, step {i}: {s}", run["name"]);
+            let draw = match s["do"].as_str().unwrap() {
+                "worked" => {
+                    guard.worked();
+                    None
+                }
+                "retry" => {
+                    guard.retry(s["asked"].as_bool().unwrap());
+                    None
+                }
+                "moved" => Some(guard.moved(u64_of(s, "at"))),
+                "changed" => Some(guard.changed(u64_of(s, "at"))),
+                "arrived" => Some(guard.arrived(u64_of(s, "at"))),
+                other => panic!("{ctx}: unknown step {other}"),
+            };
+            assert_eq!(draw, s["draw"].as_bool(), "{ctx}");
+            assert_eq!(u64::from(guard.tries()), u64_of(s, "tries"), "{ctx}");
+        }
     }
 }

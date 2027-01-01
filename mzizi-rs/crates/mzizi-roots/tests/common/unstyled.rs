@@ -18,5 +18,6 @@ pub const UNSTYLED: &[&str] = &[
     "payment-receipt",
     "payment-status",
     "safe-area-frame",
+    "section-error-boundary",
     "site-icon",
 ];

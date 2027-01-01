@@ -910,11 +910,14 @@
       "group": "platform",
       "description": "What keeps the rest working when a part, a service or the connection fails.",
       "components": [
+        "breaker-set",
         "bulkhead",
         "circuit-breaker",
+        "deadline",
         "error-boundary",
         "error-page",
         "fallback-chain",
+        "last-good",
         "maintenance-page",
         "mzizi-abr-content",
         "mzizi-chain-resilience",
@@ -969,10 +972,7 @@
     }
   ],
   "upcoming": {
-    "breaker-set": "resilience",
-    "deadline": "resilience",
     "invoice": "commerce",
-    "last-good": "resilience",
     "plan-picker": "commerce",
     "subscription-status": "commerce",
     "usage-meter": "commerce"

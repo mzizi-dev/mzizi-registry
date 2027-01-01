@@ -217,8 +217,9 @@
   & > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 }
 
-/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. */
-[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 2.8125rem; }
+/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. In a narrow card the room
+   before the name goes to the name, so a short one is not broken over two lines. */
+[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: clamp(0rem, 100% - 17rem, 2.8125rem) 2.8125rem; }
 [data-slot="profile-card-pencil"] {
   display: flex;
   flex-shrink: 0;
@@ -523,7 +524,15 @@ a[data-slot="mzizi-settings-row"] {
 [data-slot="device-list"],
 [data-slot="organization-list"],
 [data-slot="app-list"] {
-  & > li + li { border-top: 1px solid var(--border); }
+  /* As in a settings group: the line stops at the inset, and starts where the words do after an icon. */
+  & > li { position: relative; }
+  & > li + li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.875rem auto;
+    border-top: 1px solid var(--border);
+  }
+  & > li + li:has([data-slot="profile-row-icon"])::before { inset-inline-start: 2.9375rem; }
   & + [data-slot="save-status"] { padding: 0.5625rem 0.875rem; }
 }
 
@@ -558,6 +567,7 @@ a[data-slot="mzizi-settings-row"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-control-gap);
   padding: 0.875rem;
+  [data-slot="settings-group-card"]:not([data-rows]) > & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
 }
 [data-slot="theme-choice-option"] {
   position: relative;
@@ -635,7 +645,7 @@ a[data-slot="mzizi-settings-row"] {
   padding-inline: 0.875rem;
   border: 1px solid var(--border-control);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
   font-size: var(--fs-body);
   cursor: pointer;
@@ -662,7 +672,7 @@ a[data-slot="mzizi-settings-row"] {
     padding: 0.4375rem 0.875rem;
     border: 1px solid var(--border-control);
     border-radius: 9999px;
-    background-color: var(--background);
+    background-color: transparent;
     box-shadow: none;
     color: var(--foreground);
     font-family: inherit;

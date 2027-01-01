@@ -5849,6 +5849,30 @@
      "#141413"
     ]
    },
+   "--shade-artifacts": {
+    "now": "#872b80",
+    "was": []
+   },
+   "--shade-bytes": {
+    "now": "#4340ac",
+    "was": []
+   },
+   "--shade-calendar": {
+    "now": "#8d314e",
+    "was": []
+   },
+   "--shade-transport": {
+    "now": "#74572f",
+    "was": []
+   },
+   "--shared": {
+    "now": "var(--heritage-hematite-text)",
+    "was": []
+   },
+   "--shared-foreground": {
+    "now": "#ffffff",
+    "was": []
+   },
    "--sidebar": {
     "now": "var(--card)",
     "was": [
@@ -7413,10 +7437,11 @@
     "was": []
    },
    "--muted": {
-    "now": "#050504",
+    "now": "#2d2b27",
     "was": [
      "#1E1E1E",
-     "#1e1e1e"
+     "#1e1e1e",
+     "#050504"
     ]
    },
    "--muted-foreground": {
@@ -7498,6 +7523,30 @@
      "#f5f5f4",
      "#F5F5F4"
     ]
+   },
+   "--shade-artifacts": {
+    "now": "#eac6e5",
+    "was": []
+   },
+   "--shade-bytes": {
+    "now": "#add5fa",
+    "was": []
+   },
+   "--shade-calendar": {
+    "now": "#f0c6d0",
+    "was": []
+   },
+   "--shade-transport": {
+    "now": "#f5d364",
+    "was": []
+   },
+   "--shared": {
+    "now": "var(--heritage-hematite-text)",
+    "was": []
+   },
+   "--shared-foreground": {
+    "now": "#0e0d0c",
+    "was": []
    },
    "--sidebar": {
     "now": "var(--card)",
@@ -8549,6 +8598,14 @@
    },
    "--color-secondary-foreground": {
     "now": "var(--secondary-foreground)",
+    "was": []
+   },
+   "--color-shared": {
+    "now": "var(--shared)",
+    "was": []
+   },
+   "--color-shared-foreground": {
+    "now": "var(--shared-foreground)",
     "was": []
    },
    "--color-sidebar": {

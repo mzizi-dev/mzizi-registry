@@ -136,7 +136,7 @@ describe("the role manifest", () => {
       expect(names.has(`category-${i}`)).toBe(true)
     }
     for (const n of [
-      "primary", "primary-foreground", "ring", "brand-accent", "brand-accent-foreground", "app-accent", "app-accent-foreground",
+      "primary", "primary-foreground", "ring", "brand-accent", "brand-accent-foreground", "app-accent", "app-accent-foreground", "shared", "shared-foreground",
       "destructive", "destructive-foreground", "destructive-text", "spacing-touch", "spacing-touch-min", "spacing-control",
       "radius-control", "radius-field", "radius-badge", "radius-card", "radius-dialog", "font-body", "font-display", "font-code",
     ]) {

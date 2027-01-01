@@ -195,6 +195,8 @@
   --color-brand-accent-foreground: var(--brand-accent-foreground);
   --color-app-accent: var(--app-accent);
   --color-app-accent-foreground: var(--app-accent-foreground);
+  --color-shared: var(--shared);
+  --color-shared-foreground: var(--shared-foreground);
   --color-pitch: var(--pitch);
   --color-void: var(--void);
   --color-surface-base: var(--base);
@@ -663,6 +665,12 @@
   --exp-protea-aa: #932464; /* canonical value already clears the bar */
   --exp-protea-text: #8f2361; /* APCA Lc 79.8 on --base. #932464 measures 78.9 as text on #F3F3F1; derived — canon lightHex toward #000000 */
 
+  /* ── APP SHADES — between two families, held to the same bars ────────────── */
+  --shade-bytes: #4340ac; /* cobalt 62% towards dusk */
+  --shade-transport: #74572f; /* gold 50% towards savanna */
+  --shade-calendar: #8d314e; /* protea 62% towards ember */
+  --shade-artifacts: #872b80; /* protea 62% towards dusk */
+
   /* ── SURFACE LADDER — nine steps, deepest to highest ─────────────────────── */
   --pitch: #fafafa; /* Deepest surface — media wells, splash (prime step P2) */
   --void: #f8f8f7; /* App shell behind base (prime step P3) */
@@ -677,7 +685,7 @@
     var(--surface) 93%,
     var(--brand-accent)
   ); /* Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark) */
-  --muted: #eeeeec; /* Deepest inset fill — not a ladder rung */
+  --muted: #eeeeec; /* Quiet fill — not a ladder rung; a card, menu or dialog measures its own */
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #373635; /* APCA Lc 90.4 on --base, 87.4 on --surface */
@@ -744,6 +752,8 @@
   /* ── ROLES — identity, status tones, lifecycle, destructive, categories (#484) ── */
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #ffffff;
   --surface-qr: #ffffff;
   --on-surface-qr: #0e0d0c;
   --status-success: var(--mineral-malachite);
@@ -1224,6 +1234,12 @@
   --exp-protea-aa: #f1c4dd; /* #DF7BB4 measures -48.7 — APCA Silver on #0E0D0C. derived — canon darkHex toward #FFFFFF */
   --exp-protea-text: #f1c4dd; /* APCA Lc -78.1 on --base. #DF7BB4 measures -48.7 as text on #0E0D0C; the dark -aa value, already text on base-dark */
 
+  /* ── APP SHADES — between two families, held to the same bars ────────────── */
+  --shade-bytes: #add5fa; /* cobalt 62% towards dusk */
+  --shade-transport: #f5d364; /* gold 50% towards savanna */
+  --shade-calendar: #f0c6d0; /* protea 62% towards ember */
+  --shade-artifacts: #eac6e5; /* protea 62% towards dusk */
+
   /* ── SURFACE LADDER — nine steps, deepest to highest ─────────────────────── */
   --pitch: #050505; /* Deepest surface — media wells, splash (prime step P2) */
   --void: #080807; /* App shell behind base (prime step P3) */
@@ -1238,7 +1254,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   ); /* Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark) */
-  --muted: #050504; /* Deepest inset fill — not a ladder rung */
+  --muted: #2d2b27; /* Quiet fill — not a ladder rung; a card, menu or dialog measures its own */
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #e5e5e3; /* APCA Lc -90.7 on --base, -90.3 on --surface */
@@ -1305,6 +1321,8 @@
   /* ── ROLES — identity, status tones, lifecycle, destructive, categories (#484) ── */
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #0e0d0c;
   --status-success: var(--mineral-malachite);
   --status-success-container: var(--mineral-malachite-container);
   --status-success-on-container: var(--mineral-malachite-on-container);
@@ -1739,7 +1757,8 @@
  *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
  *   menu     popover      menus, toasts, palettes: what opens over a card
  *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
- *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *   quiet    muted        initials, a loading photo, a chip: 9% of the text colour over its layer
+ *   control  secondary    a quiet button. Never muted: that is for what is not pressed
  *
  * Use the part and say nothing. Name a layer only to override it.
  * ════════════════════════════════════════════════════════════════════════════ */
@@ -1764,6 +1783,7 @@
     --card: var(--card-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     :is(.bg-card, [data-slot="card"])
@@ -1779,11 +1799,13 @@
       var(--foreground) 62%,
       var(--popover)
     );
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--popover));
   }
   :where(.bg-popover :is([data-slot="card"], .shadow-soft)) {
     --card: var(--popover-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     .bg-popover
@@ -1799,6 +1821,7 @@
       var(--foreground) 62%,
       var(--overlay)
     );
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--overlay));
   }
   :where(
     :is(.dark, [data-theme="dark"])
@@ -1808,6 +1831,7 @@
     --card: var(--overlay-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     :is(.dark, [data-theme="dark"])
@@ -1902,7 +1926,7 @@
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* mzizi — hematite.
- * /v1/brand ecosystem[name=mzizi].mineral (owner decision, 2026-09-30) */
+ * /v1/brand ecosystem[name=mzizi].mineral */
 [data-brand="mzizi"] {
   --primary: var(--heritage-hematite-aa);
   --ring: var(--mineral-cobalt-aa);
@@ -1936,15 +1960,8 @@
   --ring: var(--mineral-cobalt-aa);
 }
 
-/* news — cobalt.
- * /v1/brand ecosystem[name=news].mineral (owner decision, 2026-10-04) */
-[data-brand="news"] {
-  --primary: var(--mineral-cobalt-aa);
-  --ring: var(--mineral-cobalt-aa);
-}
-
 /* events — malachite.
- * /v1/brand ecosystem[name=events].mineral, Mukoko Events (owner decision, 2026-10-04; agrees with lib/tokens/index.ts mukoko.events)
+ * /v1/brand ecosystem[name=events].mineral, app family gatherings-and-wellbeing
  * Deprecated alias, still honoured: nhimbe. */
 [data-brand="events"],
 [data-brand="nhimbe"] {
@@ -1953,46 +1970,159 @@
 }
 
 /* bushtrade — gold.
- * /v1/brand ecosystem[name=bushtrade].mineral (agrees with lib/tokens/index.ts mukoko.commerce) */
+ * /v1/brand ecosystem[name=bushtrade].mineral, app family business-and-places */
 [data-brand="bushtrade"] {
   --primary: var(--mineral-gold-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 
-/* weather — cobalt.
- * /v1/brand ecosystem[name=weather].mineral (owner decision, 2026-10-04) */
-[data-brand="weather"] {
-  --primary: var(--mineral-cobalt-aa);
+/* lingo — storm.
+ * /v1/brand ecosystem[name=lingo].mineral, app family media-and-learning */
+[data-brand="lingo"] {
+  --primary: var(--exp-storm-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 
-/* kweli — malachite.
- * /v1/brand ecosystem[name=kweli].mineral (owner decision, 2026-10-04) */
+/* campfire — ember.
+ * /v1/brand ecosystem[name=campfire].mineral, app family communications */
+[data-brand="campfire"] {
+  --primary: var(--exp-ember-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* bytes — cobalt towards dusk.
+ * /v1/brand ecosystem[name=bytes].mineral, app family media-and-learning */
+[data-brand="bytes"] {
+  --primary: var(--shade-bytes);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* novels — indigo.
+ * /v1/brand ecosystem[name=novels].mineral, app family media-and-learning */
+[data-brand="novels"] {
+  --primary: var(--heritage-indigo-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* places — tanzanite.
+ * /v1/brand ecosystem[name=places].mineral, the brand above it (mukoko) */
+[data-brand="places"] {
+  --primary: var(--mineral-tanzanite-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* transport — gold towards savanna.
+ * /v1/brand ecosystem[name=transport].mineral, app family business-and-places */
+[data-brand="transport"] {
+  --primary: var(--shade-transport);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* planner — protea.
+ * /v1/brand ecosystem[name=planner].mineral, app family productivity */
+[data-brand="planner"] {
+  --primary: var(--exp-protea-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* wallet — savanna.
+ * /v1/brand ecosystem[name=wallet].mineral, app family business-and-places */
+[data-brand="wallet"] {
+  --primary: var(--heritage-savanna-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* pulse — tanzanite.
+ * /v1/brand ecosystem[name=pulse].mineral, the brand above it (mukoko) */
+[data-brand="pulse"] {
+  --primary: var(--mineral-tanzanite-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* health — fern.
+ * /v1/brand ecosystem[name=health].mineral, app family gatherings-and-wellbeing */
+[data-brand="health"] {
+  --primary: var(--exp-fern-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* circles — terracotta.
+ * /v1/brand ecosystem[name=circles].mineral, app family communications */
+[data-brand="circles"] {
+  --primary: var(--mineral-terracotta-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* kweli — tanzanite.
+ * /v1/brand ecosystem[name=kweli].mineral, the brand above it (mukoko) */
 [data-brand="kweli"] {
-  --primary: var(--mineral-malachite-aa);
+  --primary: var(--mineral-tanzanite-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 
 /* learning — gold.
- * /v1/brand ecosystem[name=learning].mineral (owner decision, 2026-10-04: every Nyuchi brand is gold) */
+ * /v1/brand ecosystem[name=learning].mineral, the brand above it (nyuchi) */
 [data-brand="learning"] {
   --primary: var(--mineral-gold-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 
-/* circles — tanzanite, terracotta accent.
- * /v1/brand ecosystem[name=circles].mineral, Mukoko Circles; accent from ecosystem[name=circles].accent (owner decision, 2026-10-06) */
-[data-brand="circles"] {
-  --primary: var(--mineral-tanzanite-aa);
+/* news — cobalt.
+ * /v1/brand ecosystem[name=news].mineral, app family media-and-learning */
+[data-brand="news"] {
+  --primary: var(--mineral-cobalt-aa);
   --ring: var(--mineral-cobalt-aa);
-  --brand-accent: var(--mineral-terracotta-aa);
+}
+
+/* weather — river.
+ * /v1/brand ecosystem[name=weather].mineral, app family gatherings-and-wellbeing */
+[data-brand="weather"] {
+  --primary: var(--heritage-river-aa);
+  --ring: var(--mineral-cobalt-aa);
 }
 
 /* bundu-family — baobab.
- * /v1/brand ecosystem[name=bundu-family].mineral, a heritage tone (owner decision, 2026-12-24) */
+ * /v1/brand ecosystem[name=bundu-family].mineral */
 [data-brand="bundu-family"] {
   --primary: var(--heritage-baobab-aa);
   --ring: var(--mineral-cobalt-aa);
+}
+
+/* jobs — kalahari.
+ * /v1/brand ecosystem[name=jobs].mineral, app family business-and-places */
+[data-brand="jobs"] {
+  --primary: var(--heritage-kalahari-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* calendar — protea towards ember.
+ * /v1/brand ecosystem[name=calendar].mineral, app family productivity */
+[data-brand="calendar"] {
+  --primary: var(--shade-calendar);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* artifacts — protea towards dusk.
+ * /v1/brand ecosystem[name=artifacts].mineral, app family productivity */
+[data-brand="artifacts"] {
+  --primary: var(--shade-artifacts);
+  --ring: var(--mineral-cobalt-aa);
+}
+
+/* Shared parts (owner decision, 2027-01-01): tasks, projects and chat wear one colour inside
+ * every app and brand. The app around them keeps its own. */
+[data-shared-part] {
+  --primary: var(--shared);
+  --primary-foreground: var(--shared-foreground);
+  /* These follow --primary, but a custom property is worked out where it is declared, so a part
+   * inside an app would inherit the app's. Say them again here. */
+  --accent: color-mix(in oklab, var(--primary) 12%, var(--base));
+  --brand-accent: var(--primary);
+  --brand-accent-foreground: var(--primary-foreground);
+  --app-accent: var(--primary);
+  --app-accent-foreground: var(--primary-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
