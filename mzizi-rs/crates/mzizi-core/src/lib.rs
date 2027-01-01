@@ -50,6 +50,8 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+#[cfg(feature = "account")]
+pub mod account;
 #[cfg(feature = "events")]
 pub mod events;
 

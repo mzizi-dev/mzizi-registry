@@ -9,9 +9,10 @@ and what the app should hear, comes out.
 
 ## One feature for each family
 
-| Feature  | What is in it                                                       |
-| -------- | ------------------------------------------------------------------- |
-| `events` | `events::registration`: the ticket card (`mzizi-registration-card`) |
+| Feature   | What is in it                                                                                                                                        |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account` | `account::interests`, `account::device`, `account::address` and `account::handover`: shared interests, device names, areas and a sign-in handed over |
+| `events`  | `events::registration`: the ticket card (`mzizi-registration-card`)                                                                                  |
 
 `money` and `json` are always in.
 

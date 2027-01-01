@@ -406,6 +406,7 @@
       "group": "products",
       "description": "Who a person is: sign-in, profile, settings, teams, trust, badges and first steps in an app.",
       "components": [
+        "address-areas",
         "admin-page",
         "ancestry-memorial",
         "app-account-menu",
@@ -415,6 +416,7 @@
         "contrast-mode-toggle",
         "device-code",
         "device-code-format",
+        "device-info",
         "individual-profile-page",
         "invite-link",
         "language-switcher",
@@ -459,6 +461,7 @@
         "pod-storage-meter",
         "session-list",
         "settings-layout",
+        "shared-interests",
         "signup-01",
         "signup-02",
         "signup-03",
@@ -467,6 +470,8 @@
         "team-management-page",
         "text-size-adjuster",
         "theme-toggle",
+        "use-picks",
+        "use-tab-address",
         "user-management-row",
         "verification-page",
         "verification-review-card"
@@ -863,6 +868,7 @@
       "group": "platform",
       "description": "Helpers that run on a server: cookies, sealed values, redirects and headers.",
       "components": [
+        "server-account-handover",
         "server-base64url",
         "server-cookies",
         "server-flash",

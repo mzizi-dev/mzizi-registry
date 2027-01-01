@@ -1,0 +1,344 @@
+{
+  "$comment": "Questions and answers for a sign-in handed to an account site. The challenge is the one of RFC 7636, appendix B. Times are in seconds. The Rust core and the TypeScript are both held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test account, and read the answer before keeping it.",
+  "cases": [
+    {
+      "say": "an ask from a site on the list",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": [
+        "https://account.example.org/auth/callback/app?state=a-state-0123456789&iss=https://app.example.org",
+        "https://account.example.org/auth/callback/app?state=a-state-0123456789&iss=https://app.example.org&code=c0de"
+      ]
+    },
+    {
+      "say": "a site that only starts the same",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org.evil.example",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a site with a path",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org/",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "the same site without https",
+      "input": {
+        "ask": {
+          "site": "http://account.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "no site",
+      "input": {
+        "ask": {
+          "site": "",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a site without https, though it is on the list",
+      "input": {
+        "ask": {
+          "site": "http://plain.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a state that is too short",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "short",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a state with something to escape in it",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "a-state-0123456789&code=x",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a state that is too long",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a challenge that is the verifier itself is still a hash by its shape",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+        }
+      },
+      "output": [
+        "https://account.example.org/auth/callback/app?state=a-state-0123456789&iss=https://app.example.org",
+        "https://account.example.org/auth/callback/app?state=a-state-0123456789&iss=https://app.example.org&code=c0de"
+      ]
+    },
+    {
+      "say": "a challenge that is too short",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "plain"
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a challenge that is not base64url",
+      "input": {
+        "ask": {
+          "site": "https://account.example.org",
+          "state": "a-state-0123456789",
+          "challenge": "==========================================="
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "what is sealed: no refresh token, and nobody is given an empty name",
+      "input": {
+        "grant": {
+          "ask": {
+            "site": "https://account.example.org",
+            "state": "a-state-0123456789",
+            "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+          },
+          "who": {
+            "accessToken": "header.payload.signature",
+            "id": "user_1",
+            "email": "tariro@example.org",
+            "firstName": "Tariro",
+            "lastName": ""
+          },
+          "now": 1800000000
+        }
+      },
+      "output": {
+        "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+        "exp": 1800000060,
+        "answer": {
+          "access_token": "header.payload.signature",
+          "user": {
+            "id": "user_1",
+            "email": "tariro@example.org",
+            "first_name": "Tariro",
+            "last_name": null
+          }
+        }
+      }
+    },
+    {
+      "say": "the answer, in the last second of the minute",
+      "input": {
+        "redeem": {
+          "grant": {
+            "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+            "exp": 1800000060,
+            "answer": {
+              "access_token": "header.payload.signature",
+              "user": {
+                "id": "user_1",
+                "email": "tariro@example.org",
+                "first_name": "Tariro",
+                "last_name": null
+              }
+            }
+          },
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+          "now": 1800000059
+        }
+      },
+      "output": {
+        "access_token": "header.payload.signature",
+        "user": {
+          "id": "user_1",
+          "email": "tariro@example.org",
+          "first_name": "Tariro",
+          "last_name": null
+        }
+      }
+    },
+    {
+      "say": "nothing once the minute is over",
+      "input": {
+        "redeem": {
+          "grant": {
+            "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+            "exp": 1800000060,
+            "answer": {
+              "access_token": "header.payload.signature",
+              "user": {
+                "id": "user_1",
+                "email": "tariro@example.org",
+                "first_name": "Tariro",
+                "last_name": null
+              }
+            }
+          },
+          "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+          "now": 1800000060
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "nothing for another verifier",
+      "input": {
+        "redeem": {
+          "grant": {
+            "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+            "exp": 1800000060,
+            "answer": {
+              "access_token": "header.payload.signature",
+              "user": {
+                "id": "user_1",
+                "email": "tariro@example.org",
+                "first_name": "Tariro",
+                "last_name": null
+              }
+            }
+          },
+          "challenge": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+          "now": 1800000000
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "nothing for no verifier at all",
+      "input": {
+        "redeem": {
+          "grant": {
+            "challenge": "",
+            "exp": 1800000060,
+            "answer": {
+              "access_token": "header.payload.signature",
+              "user": {
+                "id": "user_1",
+                "email": "tariro@example.org",
+                "first_name": "Tariro",
+                "last_name": null
+              }
+            }
+          },
+          "challenge": "",
+          "now": 1800000000
+        }
+      },
+      "output": null
+    },
+    {
+      "say": "a verifier of 43 characters",
+      "input": { "verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" },
+      "output": true
+    },
+    {
+      "say": "a verifier that is too short",
+      "input": { "verifier": "BjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" },
+      "output": false
+    },
+    {
+      "say": "a verifier that is too long",
+      "input": {
+        "verifier": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+      },
+      "output": false
+    },
+    {
+      "say": "a verifier with a space in it",
+      "input": { "verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk " },
+      "output": false
+    },
+    {
+      "say": "an origin",
+      "input": { "origin": "https://app.example.org" },
+      "output": true
+    },
+    {
+      "say": "an origin with a port",
+      "input": { "origin": "https://localhost:8443" },
+      "output": true
+    },
+    {
+      "say": "an origin with a slash",
+      "input": { "origin": "https://app.example.org/" },
+      "output": false
+    },
+    {
+      "say": "an origin without https",
+      "input": { "origin": "http://app.example.org" },
+      "output": false
+    },
+    {
+      "say": "an origin with somebody in it",
+      "input": { "origin": "https://a@app.example.org" },
+      "output": false
+    },
+    {
+      "say": "an origin in capitals, which no browser writes",
+      "input": { "origin": "https://App.example.org" },
+      "output": false
+    },
+    {
+      "say": "an origin with no host",
+      "input": { "origin": "https://" },
+      "output": false
+    },
+    {
+      "say": "an origin with no port after its colon",
+      "input": { "origin": "https://app.example.org:" },
+      "output": false
+    },
+    {
+      "say": "an origin with an empty part",
+      "input": { "origin": "https://app..example.org" },
+      "output": false
+    },
+    { "say": "no origin", "input": { "origin": "" }, "output": false }
+  ]
+}
