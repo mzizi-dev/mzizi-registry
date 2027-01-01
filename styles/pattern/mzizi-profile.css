@@ -216,8 +216,9 @@
   & > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 }
 
-/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. */
-[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 2.8125rem; }
+/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. In a narrow card the room
+   before the name goes to the name, so a short one is not broken over two lines. */
+[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: clamp(0rem, 100% - 17rem, 2.8125rem) 2.8125rem; }
 [data-slot="profile-card-pencil"] {
   display: flex;
   flex-shrink: 0;
