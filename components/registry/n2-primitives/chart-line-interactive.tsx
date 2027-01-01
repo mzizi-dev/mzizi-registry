@@ -24,8 +24,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  harare: { label: "Harare", color: "var(--color-cobalt, #00B0FF)" },
-  lagos: { label: "Lagos", color: "var(--color-tanzanite, #B388FF)" },
+  harare: { label: "Harare", color: "var(--chart-1)" },
+  lagos: { label: "Lagos", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartLineInteractive({ loading = false }: { loading?: boolean } = {}) {

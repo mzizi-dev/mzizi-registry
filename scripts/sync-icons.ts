@@ -1,12 +1,12 @@
 #!/usr/bin/env tsx
 /**
- * Draw Mzizi's icons once, in `components/registry/n2-primitives/site-icons.ts`, and write them
+ * Draw Mzizi's icons once, in `components/registry/n1-tokens/site-icons.ts`, and write them
  * into the builds that need their own copy:
  *
  *   - `components/registry/n1-tokens/mzizi-icons.tsx`: the React components `@/lib/icons` exports,
  *     between the BEGIN and END markers. Each glyph's path is inlined in its own component so a
  *     bundler keeps only the icons an app imports; reading ICON_PATHS there would ship all of them.
- *   - `components/registry/n2-primitives/site-icons.rs`: the same paths for the Rust build.
+ *   - `components/registry/n1-tokens/site-icons.rs`: the same paths for the Rust build.
  *
  * The React names come from `lib/icon-names.source.ts`.
  *
@@ -18,12 +18,12 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ICON_PATHS, type IconName } from "../components/registry/n2-primitives/site-icons"
+import { ICON_PATHS, type IconName } from "../components/registry/n1-tokens/site-icons"
 import { ICON_EXPORTS } from "../lib/icon-names.source"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const REACT = "components/registry/n1-tokens/mzizi-icons.tsx"
-const RUST = "components/registry/n2-primitives/site-icons.rs"
+const RUST = "components/registry/n1-tokens/site-icons.rs"
 const BEGIN = "// BEGIN GENERATED: icons (pnpm icons:sync)"
 const END = "// END GENERATED: icons"
 

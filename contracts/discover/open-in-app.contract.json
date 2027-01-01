@@ -3,7 +3,7 @@
   "name": "discover/open-in-app",
   "title": "OpenInApp",
   "version": "1.2.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The \"Open in Mukoko\" action: an https link to the item in the Mukoko super-app, by default the canonical universal link `https://mukoko.com/open/<service>/<id>`, with one line saying what happens. Never a bare custom scheme.",
   "implementations": {

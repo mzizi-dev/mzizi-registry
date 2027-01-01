@@ -3,7 +3,7 @@
   "name": "ui/order-summary",
   "title": "OrderSummary",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "What a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. Provider-neutral: no default currency or locale.",
   "implementations": {

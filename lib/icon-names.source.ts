@@ -1,4 +1,4 @@
-import type { IconName } from "../components/registry/n2-primitives/site-icons";
+import type { IconName } from "../components/registry/n1-tokens/site-icons";
 
 /**
  * The React names each Mzizi glyph answers to in `mzizi-icons.tsx` (`@/lib/icons`).

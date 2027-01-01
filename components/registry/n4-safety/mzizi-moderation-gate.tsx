@@ -10,24 +10,24 @@ const STATUS_CONFIG: Record<
   ModerationStatus,
   { color: string; label: string; showContent: boolean }
 > = {
-  approved: { color: "var(--moderation-approved, #22C55E)", label: "Approved", showContent: true },
+  approved: { color: "var(--status-success)", label: "Approved", showContent: true },
   pending: {
-    color: "var(--moderation-pending, #F59E0B)",
+    color: "var(--status-warning)",
     label: "Under Review",
     showContent: false,
   },
   reviewing: {
-    color: "var(--moderation-pending, #3B82F6)",
+    color: "var(--status-info)",
     label: "Being Reviewed",
     showContent: false,
   },
   flagged: {
-    color: "var(--moderation-flagged, #F97316)",
+    color: "var(--status-danger)",
     label: "Flagged for Review",
     showContent: false,
   },
   rejected: {
-    color: "var(--moderation-rejected, #EF4444)",
+    color: "var(--destructive)",
     label: "Content Removed",
     showContent: false,
   },
@@ -120,7 +120,7 @@ export function MziziModerationGate({
       {onAppeal && status === "rejected" && (
         <button
           onClick={onAppeal}
-          className="min-h-[48px] rounded-full bg-secondary px-5 text-xs font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-secondary px-5 text-xs font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Appeal Decision
         </button>

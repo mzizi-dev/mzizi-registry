@@ -39,7 +39,7 @@ interface SideNavProps {
 const row =
   "group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min"
 const here =
-  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-[var(--app-accent,var(--primary))]"
+  "bg-sidebar-accent font-medium hover:bg-sidebar-accent [&>svg:first-child]:text-app-accent"
 const icon = "h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground"
 const badge = "shrink-0 rounded-sm border border-border px-3.5 text-caption leading-4 font-medium text-muted-foreground"
 const locked =
@@ -95,7 +95,7 @@ const CSS = `
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--app-accent, var(--primary));
+    background: var(--app-accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  users: { label: "Users", color: "var(--color-cobalt, #00B0FF)" },
+  users: { label: "Users", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartBarLabel({ loading = false }: { loading?: boolean } = {}) {

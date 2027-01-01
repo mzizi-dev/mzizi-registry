@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/device-code.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/device-code.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -145,8 +145,8 @@ pub mod classes {
     ];
     /// The status line, by size.
     pub const STATUS: [&str; 2] = [
-        "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
-        "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive group-data-[status=error]/device-code:text-destructive",
+        "flex items-center justify-center gap-2 text-base font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
+        "flex items-center justify-center gap-3 text-3xl font-medium text-foreground group-data-[status=denied]/device-code:text-destructive-text group-data-[status=error]/device-code:text-destructive-text",
     ];
     /// The pending dot, by size (still under reduced motion).
     pub const DOT: [&str; 2] = [

@@ -3,7 +3,7 @@
   "name": "app/detail-panel",
   "title": "DetailPanel",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions. Used beside a DataTable and for single-record sections.",
   "implementations": {

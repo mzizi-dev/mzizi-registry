@@ -154,8 +154,8 @@ export function MziziReviewCard({
             className={cn(
               "flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
               markedHelpful
-                ? "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))]/10 text-[var(--brand-accent,var(--color-malachite,#64FFDA))]"
-                : "min-h-[48px] text-muted-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                ? "bg-primary/10 text-foreground"
+                : "min-h-[48px] text-muted-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             )}
           >
             <ThumbsUp className="size-4" aria-hidden="true" />

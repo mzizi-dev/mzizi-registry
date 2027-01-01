@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  visitors: { label: "Visitors", color: "var(--color-cobalt, #00B0FF)" },
+  visitors: { label: "Visitors", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartTooltipIndicatorNone({ loading = false }: { loading?: boolean } = {}) {

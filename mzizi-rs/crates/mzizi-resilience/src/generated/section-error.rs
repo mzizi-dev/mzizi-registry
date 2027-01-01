@@ -17,6 +17,8 @@
 //!
 //! It never sees the error itself. An error's own words can hold private detail, so a host
 //! hands it to its monitoring and passes only the [`State`] here.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 /// More than this many failures cleared in a row, each within [`IN_A_ROW_MS`] of the last,
 /// is a page that draws in circles.

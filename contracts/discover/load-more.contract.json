@@ -3,7 +3,7 @@
   "name": "discover/load-more",
   "title": "LoadMore",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "Cursor pagination for a Discover page: one rel=\"next\" link to `?cursor=…`, so it works with no JavaScript and every page is a URL. At the end it shows `endLabel`, or nothing.",
   "implementations": {

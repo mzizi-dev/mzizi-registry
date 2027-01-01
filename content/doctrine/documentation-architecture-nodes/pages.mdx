@@ -1,12 +1,13 @@
 ---
 _schemaVersion: "v1"
 covenant: "A page is a composition, not an implementation."
-currentVersion: 3
+currentVersion: 4
 description: "Pure composition of N2 and N3 — pages arrange brand components into full-screen experiences and implement nothing. That covenant is exactly what makes N6 the cheapest node in the helix to move across targets: porting a page re-expresses an arrangement, it does not re-derive behaviour. Framework-specific like every UI node — Astro by default (the Dashboard, Discover and Site Standard compositions), Mzizi Roots on the Rust path, React kept at parity — with no Rust implementation of its own, because there is nothing here to implement. Semantic tokens only, no inline primitives."
 dnaRole: "documentation"
 doctrineVersion: "4.1.0"
 helix_model: "double-helix"
 implementation_rules:
+- "Whole pages only. A part of a page (a table, a filter bar, a message) is in N2 or N3."
 - "Pages import from N2 and N3, never define new primitives."
 - "All copy, data, and metadata come from the database or props — not hardcoded."
 - "Pages render on the server by default (Astro with no client JavaScript; server components in React); add client code only where the component contract allows it."

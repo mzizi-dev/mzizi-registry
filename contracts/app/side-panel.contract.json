@@ -3,7 +3,7 @@
   "name": "app/side-panel",
   "title": "SidePanel",
   "version": "1.1.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "More about what is on the page: a column beside it on a desktop, a sheet over its lower part on a phone.",
   "implementations": {

@@ -92,7 +92,7 @@ const ALLOW: { prefix: string; why: string }[] = [
     why: "Colour DATA, not styling — see the block comment above.",
   },
   {
-    prefix: "components/registry/n2-primitives/caption-editor.tsx",
+    prefix: "components/registry/n3-brand/caption-editor.tsx",
     why: "Colour DATA, not styling — see the block comment above.",
   },
 ]

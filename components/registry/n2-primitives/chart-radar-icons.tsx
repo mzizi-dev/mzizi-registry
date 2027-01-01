@@ -21,7 +21,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  output: { label: "Output", color: "var(--color-cobalt, #00B0FF)", icon: Sprout },
+  output: { label: "Output", color: "var(--chart-1)", icon: Sprout },
 } satisfies ChartConfig
 
 export function ChartRadarIcons({ loading = false }: { loading?: boolean } = {}) {

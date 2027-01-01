@@ -2,8 +2,8 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/stat-tile",
   "title": "StatTile",
-  "version": "1.0.0",
-  "node": 6,
+  "version": "1.0.1",
+  "node": 2,
   "kind": "pattern",
   "summary": "One headline figure: a label, the value, an optional trend in words and a note. A missing value reads \"Not available\", never 0.",
   "implementations": {
@@ -161,7 +161,7 @@
     {
       "say": "A fall that is good news is green, and still said as a fall.",
       "state": "down",
-      "select": "[data-slot=\"stat-trend\"] .bg-malachite-container",
+      "select": "[data-slot=\"stat-trend\"] .bg-status-success-container",
       "count": 1,
       "text": "−50%"
     },

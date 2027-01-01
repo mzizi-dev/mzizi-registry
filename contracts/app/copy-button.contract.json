@@ -3,7 +3,7 @@
   "name": "app/copy-button",
   "title": "CopyButton",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "Copies the text of an element on the page, such as a client secret, and says in words what came of it.",
   "implementations": {

@@ -24,8 +24,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  lagos: { label: "Lagos", color: "var(--color-cobalt, #00B0FF)" },
-  accra: { label: "Accra", color: "var(--color-tanzanite, #B388FF)" },
+  lagos: { label: "Lagos", color: "var(--chart-1)" },
+  accra: { label: "Accra", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartAreaInteractive({ loading = false }: { loading?: boolean } = {}) {

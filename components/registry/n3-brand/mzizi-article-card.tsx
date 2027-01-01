@@ -15,11 +15,11 @@ const factCheckConfig: Record<
   FactCheckStatus,
   { label: string; color: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
 > = {
-  verified: { label: "Verified", color: "var(--status-success, #64FFDA)", icon: CheckCircle },
-  disputed: { label: "Disputed", color: "var(--status-warning, #FFD740)", icon: AlertTriangle },
-  unverified: { label: "Unverified", color: "var(--status-neutral, #6B6B66)", icon: HelpCircle },
-  false: { label: "False", color: "var(--status-error, #FF5252)", icon: AlertTriangle },
-  pending: { label: "Checking", color: "var(--color-cobalt,#00B0FF)", icon: Clock },
+  verified: { label: "Verified", color: "var(--status-success)", icon: CheckCircle },
+  disputed: { label: "Disputed", color: "var(--status-warning)", icon: AlertTriangle },
+  unverified: { label: "Unverified", color: "var(--status-neutral)", icon: HelpCircle },
+  false: { label: "False", color: "var(--destructive)", icon: AlertTriangle },
+  pending: { label: "Checking", color: "var(--status-info)", icon: Clock },
 }
 
 interface MziziArticleCardProps {
@@ -97,7 +97,7 @@ function MziziArticleCard({
         tabIndex={0}
         onClick={onClick}
         className={cn(
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "relative flex min-h-[201px] flex-col justify-end overflow-hidden rounded-[var(--radius-card,14px)] p-5",
           onClick && "cursor-pointer",
           className
@@ -189,7 +189,7 @@ function MziziArticleCard({
           {sourceName && (
             <span className="flex items-center gap-2">
               {sourceName}
-              {sourceVerified && <CheckCircle className="size-2.5 text-malachite-text" />}
+              {sourceVerified && <CheckCircle className="size-2.5 text-status-success-text" />}
             </span>
           )}
           {publishedAt && <span>· {publishedAt}</span>}
@@ -211,7 +211,7 @@ function MziziArticleCard({
         )}
       </div>
       {image && (
-        <div className="size-16 shrink-0 overflow-hidden rounded-[var(--radius-inner,7px)] bg-muted">
+        <div className="size-16 shrink-0 overflow-hidden rounded-sm bg-muted">
           <img src={image} alt="" className="size-full object-cover" />
         </div>
       )}

@@ -1,0 +1,233 @@
+---
+/**
+ * DiscoverCard — ONE card for every Discover page, with typed variants that
+ * share one anatomy:
+ *
+ *   media (image, `media` slot, or a monogram) · eyebrow · title (the
+ *   primary link, covering the card) · time · badge · figure · summary ·
+ *   meta (place, then `meta` items) · facts (`facts` slot: one to a line, each
+ *   with its icon) · actions ("Open in Mukoko", `actions`)
+ *
+ * Variants change emphasis, never structure:
+ * - `article` (news): a 16:9 image on top; eyebrow = source or category;
+ *   time = published.
+ * - `event` (events): a 16:9 image on top; time = when it starts, in bold;
+ *   `place` = venue and town.
+ * - `circle` (circles): a monogram (`initial`) beside the title when there
+ *   is no image; badge = Public / Broadcast; meta = members, categories.
+ * - `place` (weather, directories): `figure` large on the right (e.g.
+ *   "24°"), `figureLabel` under it ("Partly cloudy"); eyebrow = region.
+ *   With a photo (`mediaPosition="top"`, or `media`) and its `credit`, and
+ *   `facts` such as "24 events" and the weather now, it is a city's card.
+ *
+ * Renders its own `<li>` for a ResultGrid, or a `<div>` (`as`) where it isn't
+ * in a list, such as in a card deck. An empty child of `facts` keeps its
+ * line's room, so a fact that is read later moves nothing. Every prop is a plain
+ * string, and empty text hides itself, so a server-filled shell can use it
+ * as a fragment with `{{placeholders}}`. Badge tones are a data attribute
+ * styled by classes (no inline style), so a placeholder can set the tone.
+ *
+ * Mzizi Discover Standard (contracts/discover/discover-card).
+ */
+import { cn } from "./ui-utils";
+import { buttonVariants } from "./ui-variants";
+
+interface Props {
+  variant: "article" | "event" | "circle" | "place";
+  /** The item's page: the title link, which covers the card. */
+  href: string;
+  title: string;
+  eyebrow?: string;
+  summary?: string;
+  /** An image URL. Decorative by default: the title names the item. */
+  image?: string;
+  imageAlt?: string;
+  /** A monogram when there is no image (one or two characters). */
+  initial?: string;
+  /** ISO 8601 for <time datetime>; `dateLabel` is what reads. */
+  datetime?: string;
+  dateLabel?: string;
+  /** Venue, town or region. */
+  place?: string;
+  /** A large figure, e.g. a temperature or a price. */
+  figure?: string;
+  figureLabel?: string;
+  /** More facts, in order: "1,204 members", "Running · Harare". */
+  meta?: string[];
+  badge?: string;
+  /** neutral | brand | info | success | warning | danger (or a placeholder). */
+  badgeTone?: string;
+  /** An "Open in Mukoko" link to the item in the app. */
+  appHref?: string;
+  appLabel?: string;
+  /** The title link leaves the site (a news source): rel="external noopener". */
+  external?: boolean;
+  /** Heading level of the title (default 3: under a section's h2). */
+  level?: 2 | 3 | 4;
+  /**
+   * Where the picture goes: across the top, or a small square on the right.
+   * Unset, `media` and the images of `article` and `event` go on top, and the
+   * image of `circle` and `place` is a small round one beside the title.
+   */
+  mediaPosition?: "top" | "end";
+  /** `div` where the card isn't in a list. */
+  as?: "li" | "div";
+}
+const {
+  variant,
+  href,
+  title,
+  eyebrow,
+  summary,
+  image,
+  imageAlt = "",
+  initial,
+  datetime,
+  dateLabel,
+  place,
+  figure,
+  figureLabel,
+  meta = [],
+  badge,
+  badgeTone = "neutral",
+  appHref,
+  appLabel = "Open in Mukoko",
+  external = false,
+  level = 3,
+  mediaPosition,
+  as: Card = "li",
+} = Astro.props;
+const Heading = `h${level}` as "h2" | "h3" | "h4";
+const hasMedia = Astro.slots.has("media");
+const top = variant === "article" || variant === "event";
+const picture = hasMedia || image !== undefined;
+const atEnd = picture && mediaPosition === "end";
+const onTop = picture && !atEnd && (hasMedia || top || mediaPosition === "top");
+const hasMeta = place !== undefined || meta.length > 0;
+const hasActions = appHref !== undefined || Astro.slots.has("actions");
+// Beside a square picture they go under the title, so the card stays short.
+const facts =
+  "grid gap-2 text-body-sm text-foreground *:flex *:min-h-[1lh] *:items-start *:gap-2 [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:size-4 [&_svg]:shrink-0";
+const tones =
+  "data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=brand]:bg-primary/15 data-[tone=brand]:text-foreground data-[tone=info]:bg-status-info-container data-[tone=info]:text-status-info-on-container data-[tone=success]:bg-status-success-container data-[tone=success]:text-status-success-on-container data-[tone=warning]:bg-status-warning-container data-[tone=warning]:text-status-warning-on-container data-[tone=danger]:bg-status-danger-container data-[tone=danger]:text-status-danger-on-container";
+---
+
+<Card class="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg bg-card shadow-soft text-card-foreground transition-colors duration-200 hover:ring-1 hover:ring-border has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring" data-slot="discover-card" data-variant={variant} data-media={onTop ? "top" : undefined}>
+  <article class="flex h-full flex-col">
+    {
+      onTop && (
+        <div class="relative bg-muted" data-slot={hasMedia ? "discover-card-media" : undefined}>
+          {hasMedia ? (
+            <slot name="media" />
+          ) : (
+            <img src={image} alt={imageAlt} width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full bg-muted object-cover" data-slot="discover-card-media" />
+          )}
+          {Astro.slots.has("credit") && (
+            <span class="dark absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-background/80 px-3.5 py-0.5 text-caption text-foreground [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-ring" data-slot="discover-card-credit">
+              <slot name="credit" />
+            </span>
+          )}
+        </div>
+      )
+    }
+    <div class="flex flex-1 flex-col gap-3 p-5">
+      <div class="flex items-start gap-3">
+        {
+          !picture && !top && initial !== undefined && (
+            <span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-h5 font-bold text-foreground" data-slot="discover-card-initial">
+              {initial}
+            </span>
+          )
+        }
+        {
+          picture && !onTop && !atEnd && (
+            <img src={image} alt={imageAlt} width="48" height="48" loading="lazy" decoding="async" class="size-12 shrink-0 rounded-full bg-muted object-cover" data-slot="discover-card-media" />
+          )
+        }
+        <div class="min-w-0 flex-1">
+          {eyebrow !== undefined && <p class="mb-1 text-caption font-semibold uppercase tracking-wider text-muted-foreground empty:hidden">{eyebrow}</p>}
+          <Heading class="font-sans text-h5 leading-snug font-semibold text-balance">
+            <a
+              href={href}
+              rel={external ? "external noopener" : undefined}
+              class="text-foreground no-underline outline-none after:absolute after:inset-0 after:content-[''] hover:underline"
+              data-card-link
+            >
+              {title}
+            </a>
+          </Heading>
+          {
+            dateLabel !== undefined && (
+              <p class="mt-1 text-body-sm text-muted-foreground empty:hidden group-data-[variant=event]/card:font-semibold group-data-[variant=event]/card:text-foreground">
+                <time datetime={datetime}>{dateLabel}</time>
+              </p>
+            )
+          }
+          {
+            atEnd && Astro.slots.has("facts") && (
+              <div class={cn(facts, "mt-3")} data-slot="discover-card-facts">
+                <slot name="facts" />
+              </div>
+            )
+          }
+        </div>
+        {
+          figure !== undefined && (
+            <p class="shrink-0 text-end" data-slot="discover-card-figure">
+              <span class="block font-serif text-h3 leading-none font-bold text-foreground">{figure}</span>
+              {figureLabel !== undefined && <span class="mt-1 block text-caption text-muted-foreground empty:hidden">{figureLabel}</span>}
+            </p>
+          )
+        }
+        {
+          badge !== undefined && (
+            <span class={cn("inline-flex shrink-0 items-center rounded-full px-3.5 py-1 text-caption font-medium empty:hidden", tones)} data-slot="discover-card-badge" data-tone={badgeTone}>
+              {badge}
+            </span>
+          )
+        }
+        {
+          atEnd && (
+            <div class="size-24 shrink-0 overflow-hidden rounded-md bg-muted" data-slot={hasMedia ? "discover-card-media" : undefined}>
+              {hasMedia ? (
+                <slot name="media" />
+              ) : (
+                <img src={image} alt={imageAlt} width="96" height="96" loading="lazy" decoding="async" class="size-full object-cover" data-slot="discover-card-media" />
+              )}
+            </div>
+          )
+        }
+      </div>
+      {summary !== undefined && <p class="line-clamp-3 text-body-sm text-muted-foreground empty:hidden">{summary}</p>}
+      {
+        hasMeta && (
+          <ul class="mt-auto flex flex-wrap gap-x-3 gap-y-2 text-caption text-muted-foreground" data-slot="discover-card-meta">
+            {place !== undefined && <li class="empty:hidden">{place}</li>}
+            {meta.map((m) => (
+              <li class="empty:hidden">{m}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        !atEnd && Astro.slots.has("facts") && (
+          <div class={cn(facts, "mt-auto")} data-slot="discover-card-facts">
+            <slot name="facts" />
+          </div>
+        )
+      }
+      {
+        hasActions && (
+          <div class="relative z-10 flex flex-wrap items-center gap-2" data-slot="discover-card-actions">
+            {appHref !== undefined && (
+              <a href={appHref} class={buttonVariants({ variant: "outline", size: "sm" })} data-slot="discover-card-app">
+                {appLabel}<span class="sr-only">: {title}</span>
+              </a>
+            )}
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+  </article>
+</Card>

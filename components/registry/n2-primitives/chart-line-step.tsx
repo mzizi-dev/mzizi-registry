@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  signups: { label: "Signups", color: "var(--color-gold, #FFD740)" },
+  signups: { label: "Signups", color: "var(--chart-4)" },
 } satisfies ChartConfig
 
 export function ChartLineStep({ loading = false }: { loading?: boolean } = {}) {

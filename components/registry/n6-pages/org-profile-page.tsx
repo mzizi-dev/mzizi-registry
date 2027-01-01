@@ -98,7 +98,7 @@ export function OrgProfilePage({
           {isAdmin && onManage && (
             <button
               onClick={onManage}
-              className="min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Manage
             </button>
@@ -110,7 +110,7 @@ export function OrgProfilePage({
             {org?.verified && (
               <BadgeCheck
                 size={18}
-                color="var(--status-warning, var(--color-gold, #FFD740))"
+                color="var(--status-warning)"
                 role="img"
                 aria-label="Verified"
               />

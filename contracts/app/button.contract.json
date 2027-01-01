@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/button",
   "title": "Button",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "node": 2,
   "kind": "primitive",
   "summary": "The app-density button: a link with `href`, a <button> otherwise. 36px with a fine pointer (33 sm, 41 lg), 48–49px on touch, small corners.",
@@ -189,7 +189,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": ["No breakpoints; height follows the pointer."],
-  "contract": "contract\n  slot is \"button\"\n  class uses \"--app-accent\"\n  class uses \"--primary\"\n  button \"Save\" min_height 36\n  when link shows a \"Go\"\n  when destructive class contains \"bg-destructive\"\n  when destructive-outline class contains \"border-destructive\"\nend",
+  "contract": "contract\n  slot is \"button\"\n  class contains \"bg-app-accent\"\n  button \"Save\" min_height 36\n  when link shows a \"Go\"\n  when destructive class contains \"bg-destructive\"\n  when destructive-outline class contains \"border-destructive\"\nend",
   "checks": [
     {
       "say": "A submit button.",

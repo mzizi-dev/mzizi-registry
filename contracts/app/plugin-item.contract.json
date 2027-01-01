@@ -3,7 +3,7 @@
   "name": "app/plugin-item",
   "title": "PluginItem",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "One plugin or outside service: what it is, whether it is connected, in words and a picture, and the one thing to do about it.",
   "implementations": {

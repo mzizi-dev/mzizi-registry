@@ -3,7 +3,7 @@
   "name": "ui/device-code",
   "title": "DeviceCode",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "The device side of OAuth 2.0 Device Authorization (RFC 8628 §3.3): the user code large and monospace, the short verification address, a QR code of the complete address drawn on the device, an expiry countdown and a live status line. For pairing a TV, display or desktop app from a phone. One contract for the Astro, React and Mzizi Roots builds.",
   "implementations": {

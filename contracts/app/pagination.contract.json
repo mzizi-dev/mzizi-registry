@@ -3,7 +3,7 @@
   "name": "app/pagination",
   "title": "Pagination",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "\"Showing 26–50 of 112\" with previous, next and page links. Links, not buttons: every page is a URL. The links are hidden when everything fits on one page.",
   "implementations": {

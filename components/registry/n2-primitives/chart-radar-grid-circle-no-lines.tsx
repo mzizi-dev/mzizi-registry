@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  score: { label: "Score", color: "var(--color-gold, #FFD740)" },
+  score: { label: "Score", color: "var(--chart-4)" },
 } satisfies ChartConfig
 
 export function ChartRadarGridCircleNoLines({ loading = false }: { loading?: boolean } = {}) {

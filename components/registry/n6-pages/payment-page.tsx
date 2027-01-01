@@ -80,15 +80,15 @@ export function PaymentPage({
       {/* Processing state */}
       {step === "processing" && (
         <div className="flex flex-col items-center gap-4 py-16" role="status">
-          <div className="size-16 animate-spin rounded-full border-4 border-muted border-t-[var(--status-info,var(--color-cobalt,#00B0FF))]" />
+          <div className="size-16 animate-spin rounded-full border-4 border-muted border-t-primary" />
           <p className="text-sm text-muted-foreground">Processing payment...</p>
         </div>
       )}
       {/* Complete state */}
       {step === "complete" && (
         <div className="flex flex-col items-center gap-4 py-16">
-          <div className="flex size-16 items-center justify-center rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))]/15">
-            <Check size={32} color="var(--status-success, var(--color-malachite, #64FFDA))" />
+          <div className="flex size-16 items-center justify-center rounded-full bg-status-success/15">
+            <Check size={32} color="var(--status-success)" />
           </div>
           <p className="text-lg font-semibold">Payment Sent</p>
           {amount && (
