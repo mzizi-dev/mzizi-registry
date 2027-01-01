@@ -17,7 +17,10 @@
       "registry": "app-shell",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-shell",
+      "identity": "contract"
+    },
     "related": ["mzizi-sidebar", "mzizi-dashboard-layout", "sidebar"]
   },
   "props": [
@@ -117,7 +120,7 @@
     },
     {
       "name": "sidebar-footer",
-      "description": "At the foot of the sidebar, on a phone as well, such as the account and a button for a new chat. On a desktop it is beside the collapse toggle."
+      "description": "At the foot of the sidebar, on a phone as well, such as the account and a button for a new chat. On a desktop it is beside the collapse toggle. In the icon rail only what carries `data-rail` stays, such as a theme button, and it stands under the toggle."
     },
     {
       "name": "header",
@@ -156,7 +159,7 @@
   "behaviour": [
     "From 64rem the sidebar is a sticky 16.25rem column and the main column fills the rest of the viewport; nothing centres the page.",
     "Below 64rem the same <aside> is a Popover API drawer, opened at the top-left by the top bar's menu button and closed by Escape, a click outside (light dismiss) or, with `drawer=\"over\"`, its bottom-left close button (outside the scrolling navigation, with safe-area clearance). The nav is never rendered twice.",
-    "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item.",
+    "Collapse is a real checkbox. Checked, the sidebar becomes a 3.5rem icon rail: labels, group names, badges, the wordmark and the search text hide; tooltips show the label; a nested group becomes one link to its first item. At the foot, what carries `data-rail` stays and stands under the toggle.",
     "`collapsed` sets the checkbox from the server, so a persisted preference renders without a flash.",
     "Headings inside the shell use the body sans; only the wordmark keeps the serif.",
     "The footer renders only when there are `footerLinks` or a `footer` slot.",
@@ -209,7 +212,8 @@
         "actions": "<a href='/ai'>Ask AI</a>",
         "account": "<span>account</span>",
         "default": "<h1>Page</h1>",
-        "footer": "Footer text"
+        "footer": "Footer text",
+        "sidebar-footer": "<button type='button' data-rail='' aria-label='Theme: dark'></button><a href='/account'>Account</a>"
       }
     },
     "accent": {
@@ -412,6 +416,12 @@
       "say": "The mobile close footer follows the scrollable body even with a custom header or without navigation.",
       "state": "collapsed",
       "select": "aside[data-slot=\"app-sidebar\"] > [data-slot=\"sidebar-body\"] ~ [data-slot=\"sidebar-mobile-foot\"] > button[popovertargetaction=\"hide\"]",
+      "count": 1
+    },
+    {
+      "say": "What the app marks for the rail is at the foot, in the part that gives way to it.",
+      "state": "collapsed",
+      "select": "[data-slot=\"sidebar-foot\"] [data-nav-text] [data-rail]",
       "count": 1
     },
     {

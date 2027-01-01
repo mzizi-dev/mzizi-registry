@@ -14,7 +14,10 @@
       "since": "1.2.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-profile-tabs",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-tabs", "app-tab-nav"]
   },
   "props": [
@@ -158,7 +161,7 @@
     "without": "Everything: it is server-rendered HTML with no script."
   },
   "responsive": [
-    "The bar scrolls sideways if the tabs do not fit.",
+    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the bar scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.",
     "With `columns`, two columns from 64rem."
   ],
   "contract": "contract\n  slot is \"mzizi-profile-tabs\"\n  uses profile-tab\n  when default shows a \"General\"\n  when section shows a \"Privacy\"\nend",

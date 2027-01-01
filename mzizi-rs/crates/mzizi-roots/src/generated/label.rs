@@ -20,8 +20,12 @@
 //! issue #222, rule 1).
 //!
 //! `registry #223`: 31 dependents.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
 /// The classes every label carries. No variants — `label.tsx` has none either, only the
 /// `for` association and these two external-state selectors.
@@ -47,6 +51,19 @@ pub struct RenderProps {
     pub attributes: Vec<(String, String)>,
     /// The words, and the control they name when the label wraps it.
     pub children: Vec<Node>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        class: given.text_or("class", String::new()),
+        attributes: given.attributes(&["class"]),
+        children: given.slot("default").into_iter().collect(),
+    })
 }
 
 /// A form-control label.

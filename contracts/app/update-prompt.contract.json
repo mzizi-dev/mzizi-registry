@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/update-prompt",
   "title": "UpdatePrompt",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "Tells people a new version is ready and lets them choose when to take it: a card, or a one-row badge.",
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/app/UpdatePrompt.astro",
       "since": "1.3.0"
     },
-    "tsx": { "registry": "mzizi-update-prompt", "identity": "slot" },
-    "rs": { "registry": "mzizi-update-prompt", "identity": "slot" },
+    "tsx": {
+      "registry": "mzizi-update-prompt",
+      "identity": "slot"
+    },
+    "rs": {
+      "registry": "mzizi-update-prompt",
+      "identity": "contract"
+    },
     "related": ["app-toast", "mzizi-toast-provider"]
   },
   "props": [
@@ -58,6 +64,12 @@
       "default": "default",
       "values": ["default", "compact"],
       "description": "The full card, or the one-row badge."
+    },
+    {
+      "name": "labels",
+      "type": "{ title?: string; critical?: string; ready?: string; both?: string; unknown?: string; refresh?: string; required?: string; short?: string; update?: string; later?: string }",
+      "required": false,
+      "description": "Every word on it, for another language. {version} and {currentVersion} are filled in."
     }
   ],
   "slots": [],
@@ -150,6 +162,20 @@
       "props": {
         "size": "compact"
       }
+    },
+    "localised": {
+      "description": "In another language.",
+      "props": {
+        "visible": true,
+        "version": "4.64.0",
+        "labels": {
+          "title": "Pane shanduro itsva",
+          "ready": "Shanduro {version} yagadzirira.",
+          "refresh": "Vhura zvakare kuti uiwane.",
+          "update": "Shandura",
+          "later": "Gare gare"
+        }
+      }
     }
   },
   "accessibility": {
@@ -191,7 +217,7 @@
   "responsive": [
     "The card is at most 24rem wide and the badge is as wide as its words, both 17px in from the sides from 320px up."
   ],
-  "contract": "contract\n  slot is \"mzizi-update-prompt\"\n  portal is \"https://mzizi.dev/components/mzizi-update-prompt\"\n  role is \"group\"\n  when default shows p \"Update available\"\n  when default shows p \"Version 4.64.0 is ready. Refresh to get the latest improvements.\"\n  when default shows button \"Update\"\n  when default shows button \"Later\"\n  when compact shows p \"Update available\"\n  when compact shows p \"Version 4.64.0\"\n  when compact shows button \"Later\"\n  when critical role is \"alertdialog\"\n  when critical shows p \"Critical update required\"\n  when critical shows p \"Version 4.64.0 is ready. This update is required to continue.\"\n  when unknown shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when compact-both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when critical-both shows p \"Version 0.25.0 is ready. You have 0.24.1. This update is required to continue.\"\n  when current-only shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when empty-current shows p \"Version 0.25.0 is ready. Refresh to get the latest improvements.\"\nend",
+  "contract": "contract\n  slot is \"mzizi-update-prompt\"\n  portal is \"https://mzizi.dev/components/mzizi-update-prompt\"\n  role is \"group\"\n  when default shows p \"Update available\"\n  when default shows p \"Version 4.64.0 is ready. Refresh to get the latest improvements.\"\n  when default shows button \"Update\"\n  when default shows button \"Later\"\n  when compact shows p \"Update available\"\n  when compact shows p \"Version 4.64.0\"\n  when compact shows button \"Later\"\n  when critical role is \"alertdialog\"\n  when critical shows p \"Critical update required\"\n  when critical shows p \"Version 4.64.0 is ready. This update is required to continue.\"\n  when unknown shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when compact-both shows p \"Version 0.25.0 is ready. You have 0.24.1.\"\n  when critical-both shows p \"Version 0.25.0 is ready. You have 0.24.1. This update is required to continue.\"\n  when current-only shows p \"A new version is ready. Refresh to get the latest improvements.\"\n  when empty-current shows p \"Version 0.25.0 is ready. Refresh to get the latest improvements.\"\n  when localised shows p \"Pane shanduro itsva\"\n  when localised shows p \"Shanduro 4.64.0 yagadzirira. Vhura zvakare kuti uiwane.\"\n  when localised shows button \"Gare gare\"\nend",
   "checks": [
     {
       "say": "It is named by its title.",
@@ -243,10 +269,16 @@
       "text": "Update"
     },
     {
-      "say": "Closed, the status region is on the page and empty.",
+      "say": "Closed, the status region is on the page.",
       "state": "closed",
-      "select": "[role=\"status\"]:empty",
+      "select": "[role=\"status\"]",
       "count": 1
+    },
+    {
+      "say": "Closed, nothing is in it.",
+      "state": "closed",
+      "select": "[role=\"status\"] > p",
+      "absent": true
     },
     {
       "say": "Closed, it has no role or name.",

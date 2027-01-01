@@ -9,17 +9,32 @@
 //! `skeleton` and `status_badge` write their own Tailwind classes with the `tailwind` feature, which is
 //! on by default; without it they are unstyled too.
 
+#[path = "generated/app-account-panel.rs"]
+pub mod account_panel;
+
 #[path = "generated/mzizi-action-sheet.rs"]
 pub mod action_sheet;
 
 #[path = "generated/alert.rs"]
 pub mod alert;
 
+#[path = "generated/mzizi-alert-banner.rs"]
+pub mod alert_banner;
+
 #[path = "generated/app-brand-mark.rs"]
 pub mod app_brand_mark;
 
 #[path = "generated/app-money.rs"]
 pub mod app_money;
+
+#[path = "generated/app-shell.rs"]
+pub mod app_shell;
+
+#[path = "generated/app-switcher.rs"]
+pub mod app_switcher;
+
+#[path = "generated/app-notice.rs"]
+pub mod app_notice;
 
 #[path = "generated/app-page-header.rs"]
 pub mod app_page_header;
@@ -33,8 +48,14 @@ pub mod avatar;
 #[path = "generated/badge.rs"]
 pub mod badge;
 
+#[path = "generated/mzizi-badge-display.rs"]
+pub mod badge_display;
+
 #[path = "generated/button.rs"]
 pub mod button;
+
+#[path = "generated/calendar.rs"]
+pub mod calendar;
 
 #[path = "generated/card.rs"]
 pub mod card;
@@ -48,8 +69,17 @@ pub mod chart;
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
 
+#[path = "generated/mzizi-connection-notice.rs"]
+pub mod connection_notice;
+
+#[path = "generated/checkbox.rs"]
+pub mod checkbox;
+
 #[path = "generated/mzizi-cover-wash-header.rs"]
 pub mod cover_wash_header;
+
+#[path = "generated/mzizi-create-listing.rs"]
+pub mod create_listing;
 
 #[cfg(feature = "ui")]
 #[path = "generated/device-code.rs"]
@@ -91,11 +121,26 @@ pub mod discover_section;
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
+#[path = "generated/mzizi-error-page.rs"]
+pub mod error_page;
+
+#[path = "generated/mzizi-header.rs"]
+pub mod header;
+
 #[path = "generated/drawer.rs"]
 pub mod drawer;
 
 #[path = "generated/dropdown-menu.rs"]
 pub mod dropdown_menu;
+
+#[path = "generated/empty.rs"]
+pub mod empty;
+
+#[path = "generated/mzizi-empty-state.rs"]
+pub mod empty_state;
+
+#[path = "generated/filter-bar.rs"]
+pub mod filter_bar;
 
 #[path = "generated/input.rs"]
 pub mod input;
@@ -115,8 +160,17 @@ pub mod map_zoom;
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
+#[path = "generated/mzizi-calendar.rs"]
+pub mod mzizi_calendar;
+
+#[path = "generated/mzizi-notification-item.rs"]
+pub mod notification_item;
+
 #[path = "generated/order-summary.rs"]
 pub mod order_summary;
+
+#[path = "generated/app-pagination.rs"]
+pub mod pagination;
 
 #[path = "generated/payment-method-picker.rs"]
 pub mod payment_method_picker;
@@ -127,11 +181,32 @@ pub mod payment_receipt;
 #[path = "generated/payment-status.rs"]
 pub mod payment_status;
 
+#[path = "generated/mzizi-profile-card.rs"]
+pub mod profile_card;
+
+#[path = "generated/mzizi-profile-page-layout.rs"]
+pub mod profile_page_layout;
+
+#[path = "generated/mzizi-profile-parts.rs"]
+pub mod profile_parts;
+
+#[path = "generated/mzizi-profile-tabs.rs"]
+pub mod profile_tabs;
+
+#[path = "generated/mzizi-profile-words.rs"]
+pub mod profile_words;
+
 #[path = "generated/popover.rs"]
 pub mod popover;
 
 #[path = "generated/progress.rs"]
 pub mod progress;
+
+#[path = "generated/radio-group.rs"]
+pub mod radio_group;
+
+#[path = "generated/rating.rs"]
+pub mod rating;
 
 #[path = "generated/mzizi-registration-card.rs"]
 pub mod registration_card;
@@ -139,11 +214,29 @@ pub mod registration_card;
 #[path = "generated/safe-area-frame.rs"]
 pub mod safe_area_frame;
 
+#[path = "generated/mzizi-search-view.rs"]
+pub mod search_view;
+
 #[path = "generated/section-error-boundary.rs"]
 pub mod section_error_boundary;
 
+#[path = "generated/select.rs"]
+pub mod select;
+
 #[path = "generated/separator.rs"]
 pub mod separator;
+
+#[path = "generated/mzizi-settings-group.rs"]
+pub mod settings_group;
+
+#[path = "generated/settings-layout.rs"]
+pub mod settings_layout;
+
+#[path = "generated/mzizi-settings-row.rs"]
+pub mod settings_row;
+
+#[path = "generated/app-side-nav.rs"]
+pub mod side_nav;
 
 #[path = "generated/sheet.rs"]
 pub mod sheet;
@@ -154,20 +247,56 @@ pub mod site_icon;
 #[path = "generated/site-icons.rs"]
 pub mod site_icons;
 
+#[path = "generated/app-tab-nav.rs"]
+pub mod tab_nav;
+
+#[path = "generated/tabs.rs"]
+pub mod tabs;
+
 #[path = "generated/site-mineral-strip.rs"]
 pub mod site_mineral_strip;
 
 #[path = "generated/skeleton.rs"]
 pub mod skeleton;
 
+#[path = "generated/sonner.rs"]
+pub mod sonner;
+
+#[path = "generated/spinner.rs"]
+pub mod spinner;
+
+#[path = "generated/app-state-message.rs"]
+pub mod state_message;
+
 #[path = "generated/status-badge.rs"]
 pub mod status_badge;
+
+#[path = "generated/switch.rs"]
+pub mod switch;
+
+#[path = "generated/textarea.rs"]
+pub mod textarea;
+
+#[path = "generated/theme-toggle.rs"]
+pub mod theme_toggle;
 
 #[path = "generated/mzizi-timeline-scrubber.rs"]
 pub mod timeline_scrubber;
 
+#[path = "generated/mzizi-verified-badge.rs"]
+pub mod verified_badge;
+
+#[path = "generated/toggle.rs"]
+pub mod toggle;
+
+#[path = "generated/toggle-group.rs"]
+pub mod toggle_group;
+
 #[path = "generated/tooltip.rs"]
 pub mod tooltip;
+
+#[path = "generated/mzizi-update-prompt.rs"]
+pub mod update_prompt;
 
 /// Money, from the core the parts share with every other host (`mzizi-core`).
 pub use mzizi_core::money;
@@ -175,14 +304,23 @@ pub use mzizi_core::money;
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
+    ("app-account-panel", account_panel::CONTRACT),
     ("app-brand-mark", app_brand_mark::CONTRACT),
     ("app-money", app_money::CONTRACT),
+    ("app-notice", app_notice::CONTRACT),
     ("app-page-header", app_page_header::CONTRACT),
+    ("app-pagination", pagination::CONTRACT),
     ("app-quick-search", app_quick_search::CONTRACT),
+    ("app-shell", app_shell::CONTRACT),
+    ("app-side-nav", side_nav::CONTRACT),
+    ("app-state-message", state_message::CONTRACT),
+    ("app-switcher", app_switcher::CONTRACT),
+    ("app-tab-nav", tab_nav::CONTRACT),
     ("button", button::CONTRACT),
-    ("card", card::CONTRACT),
+    ("calendar", calendar::CONTRACT),
     ("card", card::CONTRACT),
     ("card-deck", card_deck::CONTRACT),
+    ("checkbox", checkbox::CONTRACT),
     #[cfg(feature = "ui")]
     ("device-code", device_code::CONTRACT),
     ("dialog", dialog::CONTRACT),
@@ -198,27 +336,61 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("discover-section", discover_section::CONTRACT),
     ("drawer", drawer::CONTRACT),
     ("dropdown-menu", dropdown_menu::CONTRACT),
+    ("empty", empty::CONTRACT),
+    ("filter-bar", filter_bar::CONTRACT),
     ("input", input::CONTRACT),
     ("label", label::CONTRACT),
     ("lazy-section", lazy_section::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-action-sheet", action_sheet::CONTRACT),
+    ("mzizi-alert-banner", alert_banner::CONTRACT),
+    ("mzizi-badge-display", badge_display::CONTRACT),
+    ("mzizi-calendar", mzizi_calendar::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
+    ("mzizi-connection-notice", connection_notice::CONTRACT),
     ("mzizi-cover-wash-header", cover_wash_header::CONTRACT),
+    ("mzizi-create-listing", create_listing::CONTRACT),
+    ("mzizi-empty-state", empty_state::CONTRACT),
+    ("mzizi-error-page", error_page::CONTRACT),
+    ("mzizi-header", header::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
+    ("mzizi-notification-item", notification_item::CONTRACT),
+    ("mzizi-profile-card", profile_card::CONTRACT),
+    ("mzizi-profile-page-layout", profile_page_layout::CONTRACT),
+    ("mzizi-profile-parts", profile_parts::CONTRACT),
+    ("mzizi-profile-tabs", profile_tabs::CONTRACT),
+    ("mzizi-registration-card", registration_card::CONTRACT),
+    ("mzizi-search-view", search_view::CONTRACT),
+    ("mzizi-settings-group", settings_group::CONTRACT),
+    ("mzizi-settings-row", settings_row::CONTRACT),
     ("mzizi-timeline-scrubber", timeline_scrubber::CONTRACT),
+    ("mzizi-update-prompt", update_prompt::CONTRACT),
+    ("mzizi-verified-badge", verified_badge::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
     ("payment-method-picker", payment_method_picker::CONTRACT),
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
     ("popover", popover::CONTRACT),
+    ("progress", progress::CONTRACT),
+    ("radio-group", radio_group::CONTRACT),
+    ("rating", rating::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("settings-layout", settings_layout::CONTRACT),
     ("section-error-boundary", section_error_boundary::CONTRACT),
+    ("select", select::CONTRACT),
     ("sheet", sheet::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
     ("site-mineral-strip", site_mineral_strip::CONTRACT),
+    ("tabs", tabs::CONTRACT),
     ("skeleton", skeleton::CONTRACT),
+    ("sonner", sonner::CONTRACT),
+    ("spinner", spinner::CONTRACT),
     ("status-badge", status_badge::CONTRACT),
+    ("switch", switch::CONTRACT),
+    ("textarea", textarea::CONTRACT),
+    ("theme-toggle", theme_toggle::CONTRACT),
+    ("toggle", toggle::CONTRACT),
+    ("toggle-group", toggle_group::CONTRACT),
     ("tooltip", tooltip::CONTRACT),
 ];

@@ -74,6 +74,7 @@ function classesSheet() {
 // bare. The list gets shorter as parts get their look, and the crate says so until then.
 const bare = parts
   .filter(([name, sheets]) => !sheets.length && !drawn.includes(`[data-slot="${name}"]`))
+  .filter(([name]) => !BASE.some((s) => copies.find(([n]) => n === name)[1].includes(`styles/pattern/${s}.css`)))
   .filter(([name]) => copies.find(([n]) => n === name)[1].match(new RegExp(`data-slot[\\\\"=, ]+${name}[\\\\"]`)))
   .map(([name]) => name)
 const has = new Set(parts.map(([name]) => name))

@@ -17,7 +17,10 @@
       "registry": "mzizi-connection-notice",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-connection-notice",
+      "identity": "contract"
+    },
     "related": ["offline-banner", "mzizi-sync-status", "mzizi-update-prompt"]
   },
   "props": [

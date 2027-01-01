@@ -22,20 +22,20 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
 ---
 
 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between" data-slot="pagination">
-  <p class="text-caption text-muted-foreground" aria-live="polite">
+  <p class="text-caption text-muted-foreground" aria-live="polite" data-slot="pagination-summary">
     {total === 0 ? `No ${noun}` : `Showing ${from}–${to} of ${total} ${noun}`}
   </p>
   {
     pageCount > 1 && (
-      <nav aria-label="Pagination">
+      <nav aria-label="Pagination" data-slot="pagination-nav">
         <ul class="flex flex-wrap items-center gap-2">
           <li>
             {page > 1 ? (
-              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page - 1 })} rel="prev">
+              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page - 1 })} rel="prev" data-slot="pagination-link">
                 Previous
               </a>
             ) : (
-              <span class={`${link} text-muted-foreground`} aria-disabled="true">
+              <span class={`${link} text-muted-foreground`} aria-disabled="true" data-slot="pagination-link">
                 Previous
               </span>
             )}
@@ -43,7 +43,7 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
           {pages.map((p, i) => (
             <>
               {i > 0 && p - (pages[i - 1] ?? p) > 1 && (
-                <li aria-hidden="true" class="px-2 text-muted-foreground">
+                <li aria-hidden="true" class="px-2 text-muted-foreground" data-slot="pagination-gap">
                   …
                 </li>
               )}
@@ -53,6 +53,7 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
                   href={withParams(url, { page: p })}
                   aria-current={p === page ? "page" : undefined}
                   aria-label={`Page ${p}`}
+                  data-slot="pagination-link"
                 >
                   {p}
                 </a>
@@ -61,11 +62,11 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
           ))}
           <li>
             {page < pageCount ? (
-              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page + 1 })} rel="next">
+              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page + 1 })} rel="next" data-slot="pagination-link">
                 Next
               </a>
             ) : (
-              <span class={`${link} text-muted-foreground`} aria-disabled="true">
+              <span class={`${link} text-muted-foreground`} aria-disabled="true" data-slot="pagination-link">
                 Next
               </span>
             )}

@@ -40,10 +40,10 @@ const REGISTRY = join(ROOT, "components", "registry");
  * The families a page can load, and the most each may weigh over the wire, in bytes after brotli. A
  * family that reaches its limit is split or trimmed; the limit is not raised to fit it.
  */
-const FAMILIES = { events: 16_384, layout: 16_384 };
+const FAMILIES = { events: 16_384, feedback: 16_384, forms: 16_384, layout: 16_384 };
 
-/** What the built files are made from, in these crates. */
-function digestOf(...crates) {
+/** What the built files are made from, in these crates, each text as `read` gives it. */
+function digestOf(crates, read = (path) => readFileSync(path)) {
   const found = [];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -55,16 +55,44 @@ function digestOf(...crates) {
   };
   for (const crate of crates) walk(join(RUST, "crates", crate, "src"));
   const digest = createHash("sha256");
-  for (const path of found.sort())
+  for (const path of found.sort()) {
+    const text = read(path);
+    if (text === null) continue;
     digest
       .update(relative(ROOT, path).replaceAll("\\", "/"))
       .update("\0")
-      .update(readFileSync(path));
+      .update(text);
+  }
   return digest.digest("hex").slice(0, 16);
 }
 
-const source = digestOf("mzizi-core", "mzizi-core-host");
-const partsSource = digestOf("mzizi-core", "mzizi-core-host", "mzizi-roots");
+/**
+ * The digest of what one family is built from: the shared files and its own. What is behind another
+ * family's feature is left out, so a change to one family does not make the others out of date, and
+ * two people can work on two families at once.
+ */
+function sourceOf(family) {
+  const others = Object.keys(FAMILIES).filter((name) => name !== family);
+  return digestOf(["mzizi-core", "mzizi-core-host"], (path) =>
+    others.some((name) =>
+      path.replaceAll("\\", "/").includes(`/src/${name}/`),
+    )
+      ? null
+      : others.reduce(
+          (text, name) =>
+            text.replace(
+              new RegExp(
+                `^[ \\t]*#\\[cfg\\(feature = "${name}"\\)\\]\\n.*\\n`,
+                "gm",
+              ),
+              "",
+            ),
+          readFileSync(path, "utf8"),
+        ),
+  );
+}
+
+const partsSource = digestOf(["mzizi-core", "mzizi-core-host", "mzizi-roots"]);
 const PARTS = join(REGISTRY, "n2-primitives", "mzizi-parts-server.ts");
 
 const wasmOf = (family) =>
@@ -83,7 +111,7 @@ if (process.argv.includes("--check")) {
       new WebAssembly.Module(module),
       "source",
     )[0];
-    if (!mark || Buffer.from(mark).toString() !== source)
+    if (!mark || Buffer.from(mark).toString() !== sourceOf(family))
       fail(
         `${relative(ROOT, wasm)} is not built from this source. Run: pnpm core:build`,
       );
@@ -102,7 +130,7 @@ if (process.argv.includes("--check")) {
 }
 
 /** `module` with the digest of its source in a section of its own. */
-function marked(module) {
+function marked(module, source) {
   const text = (s) =>
     Buffer.concat([Buffer.from([Buffer.byteLength(s)]), Buffer.from(s)]);
   const body = Buffer.concat([text("source"), Buffer.from(source)]);
@@ -172,7 +200,7 @@ try {
       "-o",
       small,
     );
-    const module = marked(readFileSync(small));
+    const module = marked(readFileSync(small), sourceOf(family));
     writeFileSync(wasmOf(family), module);
 
     console.log(

@@ -55,6 +55,7 @@ pub mod contract;
 pub mod draw;
 pub mod event;
 pub mod node;
+mod parts;
 pub mod styles;
 
 #[cfg(feature = "brand")]

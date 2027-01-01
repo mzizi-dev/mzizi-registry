@@ -62,7 +62,6 @@
   "--default-transition-timing-function": "cubic-bezier(0.4, 0, 0.2, 1)",
   "--drop-shadow-sm": "0 1px 2px rgb(0 0 0 / 0.15)",
   "--ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
-  "--ease-out": "cubic-bezier(0, 0, 0.2, 1)",
   "--font-body": "\"Noto Sans\", ui-sans-serif, system-ui, sans-serif",
   "--font-code": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
   "--font-display": "\"Noto Serif\", ui-serif, Georgia, serif",
@@ -240,6 +239,10 @@
   [
    "sr-only",
    ".sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}"
+  ],
+  [
+   "!fixed",
+   ".\\!fixed{position:fixed!important}"
   ],
   [
    "absolute",
@@ -4898,26 +4901,6 @@
    ".whitespace-pre-wrap{white-space:pre-wrap}"
   ],
   [
-   "text-(--color-baobab)",
-   ".text-\\(--color-baobab\\){color:var(--color-baobab)}"
-  ],
-  [
-   "text-(--color-cobalt)",
-   ".text-\\(--color-cobalt\\){color:var(--color-cobalt)}"
-  ],
-  [
-   "text-(--color-malachite)",
-   ".text-\\(--color-malachite\\){color:var(--color-malachite)}"
-  ],
-  [
-   "text-(--color-tanzanite)",
-   ".text-\\(--color-tanzanite\\){color:var(--color-tanzanite)}"
-  ],
-  [
-   "text-(--color-terracotta)",
-   ".text-\\(--color-terracotta\\){color:var(--color-terracotta)}"
-  ],
-  [
    "text-[#5B4636]",
    ".text-\\[\\#5B4636\\]{color:#5b4636}"
   ],
@@ -5724,10 +5707,6 @@
   [
    "ease-linear",
    ".ease-linear{--tw-ease:linear;transition-timing-function:linear}"
-  ],
-  [
-   "ease-out",
-   ".ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}"
   ],
   [
    "fade-in-0",

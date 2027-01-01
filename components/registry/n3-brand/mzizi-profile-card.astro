@@ -14,7 +14,6 @@
  * place. Neither carries a class: the look is in
  * `styles/pattern/mzizi-profile.css`, which an app loads once.
  */
-import Button from "./app-button.astro";
 import type { IconName } from "./site-icons";
 import Icon from "./site-icon.astro";
 import { MINERAL_HEXAGONS, profileInitials } from "./mzizi-identity";
@@ -103,7 +102,7 @@ const initials = known ? profileInitials(name || email || "") : "";
           <div role="alert" data-slot="profile-failed">
             <h1>{settings ? title : "Your profile"}</h1>
             <p>Your details did not load.</p>
-            {retryHref && <a href={retryHref}>Try again</a>}
+            {retryHref && <a data-slot="button" data-variant="outline" data-size="default" href={retryHref}>Try again</a>}
           </div>
         ) : signIn ? (
           <>
@@ -112,7 +111,7 @@ const initials = known ? profileInitials(name || email || "") : "";
               {signIn.text ?? (settings ? "You are not signed in" : "Sign in to see your profile in every app")}
             </p>
             <div data-slot="profile-actions">
-              <Button href={signIn.href}>Sign in</Button>
+              <a data-slot="button" data-variant="default" data-size="default" href={signIn.href}>Sign in</a>
             </div>
           </>
         ) : settings ? (

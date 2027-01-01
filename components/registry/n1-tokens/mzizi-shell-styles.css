@@ -13,8 +13,8 @@
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
- *   --background --border --card --elevation-2xl --elevation-lg --foreground
- *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
+ *   --background --border --card --elevation-2xl --elevation-lg --elevation-soft
+ *   --foreground --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
  *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta
  *   --muted --muted-foreground --popover --popover-foreground --primary
  *   --primary-foreground --ring --secondary --space-page-x
@@ -202,6 +202,9 @@
   & > svg { width: min(1.4375rem, 27px); height: min(1.4375rem, 27px); }
 }
 
+/* An action that a phone has beside its menu, as the round button there, so that the name keeps its line. */
+@media (max-width: 47.99rem) { [data-slot="header-icon"][data-wide] { display: none; } }
+
 [data-slot="header-avatar"] { width: min(2.1875rem, 42px); height: min(2.1875rem, 42px); border-radius: 9999px; object-fit: cover; }
 
 [data-slot="header-unread"] {
@@ -273,6 +276,24 @@
 }
 [data-slot="account-panel-name"] { font-weight: 500; }
 [data-slot="account-panel-email"] { color: var(--muted-foreground); }
+/* The app's own links, each a row of its own. */
+[data-slot="account-panel-actions"]:has(> a) {
+  padding: 0.4375rem; /* mzizi-spacing-exempt: each link carries the rest of the inset */
+  & > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    min-height: 2.8125rem;
+    padding-inline: 0.4375rem; /* mzizi-spacing-exempt: with the panel's inset this lines the words up with the name above */
+    border-radius: 9999px;
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    & > svg { flex-shrink: 0; width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); }
+  }
+}
 [data-slot="account-panel-button"] {
   display: flex;
   align-items: center;
@@ -293,23 +314,52 @@
 
 /* ── The views of a page, as links ───────────────────────────────────────── */
 
+/* One row where the names don't fit: it scrolls sideways in its own box, never the page, and only the side that holds
+   more fades. `setupTabRows` allows it with `data-row="scroll"`, and keeps the chosen tab and the one with the focus
+   clear of the fade. Without it the row wraps, so nothing is out of sight. It also wraps where the device asks for
+   more contrast, forced colours or less motion, where the text is at 175% or more (the sum is under zero until a rem
+   is 28px), and where a browser can't tell which side has more. */
+@property --row-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --row-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tab-row {
+  0%, 2% { --row-start: 0px; --row-end: 1.75rem; } /* 2%: a browser may stop a pixel short of an end */
+  10% { --row-start: 1.75rem; }
+  90% { --row-end: 1.75rem; }
+  98%, 100% { --row-start: 1.75rem; --row-end: 0px; }
+}
+[data-slot="tab-nav"][data-look="shell"] { display: flex; box-shadow: inset 0 -1px var(--border); }
 [data-slot="tab-nav"][data-look="shell"] {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
+  --tab-row: wrap;
+  --tab-room: 0px;
+  flex-wrap: var(--tab-row);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+  &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+    @supports (animation-timeline: scroll()) {
+      &[data-row="scroll"] {
+        --tab-row: nowrap;
+        animation: tab-row auto linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+  }
 }
 [data-slot="tab-nav-item"] {
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
   min-height: 3.0625rem;
-  margin-bottom: -1px; /* mzizi-spacing-exempt: the current view's line lies on the bar's */
-  padding-inline: 0.875rem;
+  padding-inline: max(0.5625rem, 0.875rem + var(--tab-room));
   border-bottom: 3px solid transparent;
   color: var(--foreground);
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: var(--tab-row);
   &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   &[aria-current="page"] {
     border-bottom-color: var(--shell-accent);
@@ -318,6 +368,7 @@
   }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 }
+[data-slot="tab-nav-empty"] { margin: 0; padding: 0.875rem; color: var(--muted-foreground); font-size: 0.875rem; }
 [data-slot="tab-nav-count"] { color: var(--muted-foreground); font-weight: 400; font-variant-numeric: tabular-nums; }
 
 /* ── The phone menu ──────────────────────────────────────────────────────── */
@@ -497,9 +548,10 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid var(--muted-foreground);
   border-radius: 17px;
   background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   color: var(--foreground);
   line-height: 1.5;
 }
@@ -509,8 +561,9 @@
   background-color: color-mix(in oklab, var(--primary) 12%, transparent);
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
-/* The button goes under the words only when they have less than 7rem beside it. */
-[data-slot="notice-text"] { flex: 1 1 7rem; min-width: 0; overflow-wrap: anywhere; }
+/* The button goes under the words, as wide as the notice, when it leaves them less than 12.5rem, and they go under the
+   picture when that leaves them less than 9.5rem. */
+[data-slot="notice-text"] { flex: 999 1 min(12.5rem, max(100% - 3.5rem, 9.5rem)); max-width: 42rem; min-width: 0; overflow-wrap: anywhere; }
 [data-slot="notice-title"],
 [data-slot="notice-summary"] { margin: 0; }
 [data-slot="notice-title"] { font-weight: 600; }
@@ -520,13 +573,14 @@
   box-sizing: border-box;
   align-items: center;
   min-height: 2.8125rem;
+  flex: 1 0 auto;
+  justify-content: center;
   margin: 0;
-  margin-inline-start: auto;
   padding: 0.4375rem 1.0625rem;
   border: 0;
   border-radius: 9999px;
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
   font: inherit;
   font-weight: 500;
   text-decoration-line: none;
@@ -545,13 +599,15 @@
   max-width: 24rem;
   margin-inline: auto;
   padding: 1.0625rem;
-  border: 1px solid var(--border);
   border-radius: 17px;
   background-color: var(--popover);
   color: var(--foreground);
   font-size: 0.875rem;
   line-height: 1.5;
+  /* Its lift sets it apart from the page; a person's own settings bring the edge. */
   box-shadow: var(--elevation-2xl);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  @media (prefers-contrast: more) { outline: 1px solid; outline-offset: -1px; }
   &[data-size="compact"] {
     display: flex;
     align-items: center;
@@ -569,7 +625,6 @@
     margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     padding: 0; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     overflow: hidden;
-    border: 0;
     clip-path: inset(50%);
   }
 }
@@ -601,6 +656,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 
 [data-slot="update-prompt-actions"] {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5625rem;
   margin-top: 0.75rem;
   &[hidden] { display: none; }

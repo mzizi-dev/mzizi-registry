@@ -9,7 +9,7 @@
       "file": "app/app-shell.contract.json",
       "astro": "app-shell",
       "tsx": "app-shell",
-      "rs": null
+      "rs": "app-shell"
     },
     {
       "name": "app/header",
@@ -18,7 +18,7 @@
       "file": "app/header.contract.json",
       "astro": "mzizi-header",
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-header"
     },
     {
       "name": "app/bottom-nav",
@@ -32,7 +32,7 @@
     {
       "name": "app/update-prompt",
       "title": "UpdatePrompt",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/update-prompt.contract.json",
       "astro": "mzizi-update-prompt",
       "tsx": "mzizi-update-prompt",
@@ -41,11 +41,11 @@
     {
       "name": "app/side-nav",
       "title": "SideNav",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "file": "app/side-nav.contract.json",
       "astro": "app-side-nav",
       "tsx": "app-side-nav",
-      "rs": null
+      "rs": "app-side-nav"
     },
     {
       "name": "app/workspace-switcher",
@@ -203,11 +203,11 @@
     {
       "name": "app/pagination",
       "title": "Pagination",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/pagination.contract.json",
       "astro": "app-pagination",
       "tsx": "app-pagination",
-      "rs": null
+      "rs": "app-pagination"
     },
     {
       "name": "app/detail-panel",
@@ -239,11 +239,11 @@
     {
       "name": "app/state-message",
       "title": "StateMessage",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/state-message.contract.json",
       "astro": "app-state-message",
       "tsx": "app-state-message",
-      "rs": null
+      "rs": "app-state-message"
     },
     {
       "name": "app/toast",
@@ -270,7 +270,7 @@
       "file": "app/account-panel.contract.json",
       "astro": "app-account-panel",
       "tsx": "app-account-panel",
-      "rs": null
+      "rs": "app-account-panel"
     },
     {
       "name": "app/tab-nav",
@@ -279,7 +279,7 @@
       "file": "app/tab-nav.contract.json",
       "astro": "app-tab-nav",
       "tsx": "app-tab-nav",
-      "rs": null
+      "rs": "app-tab-nav"
     },
     {
       "name": "app/bar-chart",
@@ -369,7 +369,7 @@
       "file": "app/profile-card.contract.json",
       "astro": "mzizi-profile-card",
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-profile-card"
     },
     {
       "name": "app/profile-tabs",
@@ -378,7 +378,7 @@
       "file": "app/profile-tabs.contract.json",
       "astro": "mzizi-profile-tabs",
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-profile-tabs"
     },
     {
       "name": "app/profile-page",
@@ -387,7 +387,7 @@
       "file": "app/profile-page.contract.json",
       "astro": "mzizi-profile-page-layout",
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-profile-page-layout"
     },
     {
       "name": "app/settings-group",
@@ -396,7 +396,7 @@
       "file": "app/settings-group.contract.json",
       "astro": "mzizi-settings-group",
       "tsx": "mzizi-settings-group",
-      "rs": null
+      "rs": "mzizi-settings-group"
     },
     {
       "name": "app/settings-row",
@@ -405,7 +405,7 @@
       "file": "app/settings-row.contract.json",
       "astro": "mzizi-settings-row",
       "tsx": "mzizi-settings-row",
-      "rs": null
+      "rs": "mzizi-settings-row"
     },
     {
       "name": "app/search-field",
@@ -864,7 +864,7 @@
       "file": "ui/mzizi-verified-badge.contract.json",
       "astro": "mzizi-verified-badge",
       "tsx": "mzizi-verified-badge",
-      "rs": null
+      "rs": "mzizi-verified-badge"
     },
     {
       "name": "ui/device-code",
@@ -936,7 +936,7 @@
       "file": "app/notice.contract.json",
       "astro": "app-notice",
       "tsx": "app-notice",
-      "rs": null
+      "rs": "app-notice"
     },
     {
       "name": "app/icon-picker",
@@ -963,7 +963,7 @@
       "file": "app/error-page.contract.json",
       "astro": "mzizi-error-page",
       "tsx": "mzizi-error-page",
-      "rs": null
+      "rs": "mzizi-error-page"
     },
     {
       "name": "app/connection-notice",
@@ -972,7 +972,7 @@
       "file": "app/connection-notice.contract.json",
       "astro": "mzizi-connection-notice",
       "tsx": "mzizi-connection-notice",
-      "rs": null
+      "rs": "mzizi-connection-notice"
     },
     {
       "name": "app/section-error-boundary",
@@ -1108,6 +1108,240 @@
       "astro": "card-deck",
       "tsx": null,
       "rs": "card-deck"
+    },
+    {
+      "name": "ui/toggle",
+      "title": "Toggle",
+      "version": "1.0.0",
+      "file": "ui/toggle.contract.json",
+      "astro": "toggle",
+      "tsx": null,
+      "rs": "toggle"
+    },
+    {
+      "name": "ui/toggle-group",
+      "title": "ToggleGroup",
+      "version": "1.0.0",
+      "file": "ui/toggle-group.contract.json",
+      "astro": "toggle-group",
+      "tsx": null,
+      "rs": "toggle-group"
+    },
+    {
+      "name": "ui/theme-toggle",
+      "title": "ThemeToggle",
+      "version": "1.0.0",
+      "file": "ui/theme-toggle.contract.json",
+      "astro": "theme-toggle",
+      "tsx": null,
+      "rs": "theme-toggle"
+    },
+    {
+      "name": "ui/checkbox",
+      "title": "Checkbox",
+      "version": "1.0.0",
+      "file": "ui/checkbox.contract.json",
+      "astro": "checkbox",
+      "tsx": null,
+      "rs": "checkbox"
+    },
+    {
+      "name": "ui/switch",
+      "title": "Switch",
+      "version": "1.0.0",
+      "file": "ui/switch.contract.json",
+      "astro": "switch",
+      "tsx": null,
+      "rs": "switch"
+    },
+    {
+      "name": "ui/radio-group",
+      "title": "RadioGroup",
+      "version": "1.0.0",
+      "file": "ui/radio-group.contract.json",
+      "astro": "radio-group",
+      "tsx": null,
+      "rs": "radio-group"
+    },
+    {
+      "name": "ui/select",
+      "title": "Select",
+      "version": "1.0.0",
+      "file": "ui/select.contract.json",
+      "astro": "select",
+      "tsx": null,
+      "rs": "select"
+    },
+    {
+      "name": "ui/textarea",
+      "title": "Textarea",
+      "version": "1.0.0",
+      "file": "ui/textarea.contract.json",
+      "astro": "textarea",
+      "tsx": null,
+      "rs": "textarea"
+    },
+    {
+      "name": "ui/rating",
+      "title": "Rating",
+      "version": "1.0.0",
+      "file": "ui/rating.contract.json",
+      "astro": "rating",
+      "tsx": null,
+      "rs": "rating"
+    },
+    {
+      "name": "ui/filter-bar",
+      "title": "FilterBar",
+      "version": "1.0.0",
+      "file": "ui/filter-bar.contract.json",
+      "astro": "filter-bar",
+      "tsx": null,
+      "rs": "filter-bar"
+    },
+    {
+      "name": "ui/calendar",
+      "title": "Calendar",
+      "version": "1.0.0",
+      "file": "ui/calendar.contract.json",
+      "astro": "calendar",
+      "tsx": null,
+      "rs": "calendar"
+    },
+    {
+      "name": "ui/mzizi-calendar",
+      "title": "MziziCalendar",
+      "version": "1.0.0",
+      "file": "ui/mzizi-calendar.contract.json",
+      "astro": "mzizi-calendar",
+      "tsx": null,
+      "rs": "mzizi-calendar"
+    },
+    {
+      "name": "ui/create-listing",
+      "title": "CreateListing",
+      "version": "1.0.0",
+      "file": "ui/create-listing.contract.json",
+      "astro": "mzizi-create-listing",
+      "tsx": null,
+      "rs": "mzizi-create-listing"
+    },
+    {
+      "name": "ui/spinner",
+      "title": "Spinner",
+      "version": "1.0.0",
+      "file": "ui/spinner.contract.json",
+      "astro": "spinner",
+      "tsx": null,
+      "rs": "spinner"
+    },
+    {
+      "name": "ui/progress",
+      "title": "Progress",
+      "version": "1.0.0",
+      "file": "ui/progress.contract.json",
+      "astro": "progress",
+      "tsx": null,
+      "rs": "progress"
+    },
+    {
+      "name": "ui/empty",
+      "title": "Empty",
+      "version": "1.0.0",
+      "file": "ui/empty.contract.json",
+      "astro": "empty",
+      "tsx": null,
+      "rs": "empty"
+    },
+    {
+      "name": "ui/empty-state",
+      "title": "MziziEmptyState",
+      "version": "1.0.0",
+      "file": "ui/empty-state.contract.json",
+      "astro": "mzizi-empty-state",
+      "tsx": null,
+      "rs": "mzizi-empty-state"
+    },
+    {
+      "name": "ui/alert-banner",
+      "title": "MziziAlertBanner",
+      "version": "1.0.0",
+      "file": "ui/alert-banner.contract.json",
+      "astro": "mzizi-alert-banner",
+      "tsx": null,
+      "rs": "mzizi-alert-banner"
+    },
+    {
+      "name": "ui/notification-item",
+      "title": "MziziNotificationItem",
+      "version": "1.0.0",
+      "file": "ui/notification-item.contract.json",
+      "astro": "mzizi-notification-item",
+      "tsx": null,
+      "rs": "mzizi-notification-item"
+    },
+    {
+      "name": "ui/sonner",
+      "title": "Sonner",
+      "version": "1.0.0",
+      "file": "ui/sonner.contract.json",
+      "astro": "sonner",
+      "tsx": null,
+      "rs": "sonner"
+    },
+    {
+      "name": "ui/tabs",
+      "title": "Tabs",
+      "version": "1.0.0",
+      "file": "ui/tabs.contract.json",
+      "astro": "tabs",
+      "tsx": "tabs",
+      "rs": "tabs"
+    },
+    {
+      "name": "app/app-switcher",
+      "title": "AppSwitcher",
+      "version": "1.0.0",
+      "file": "app/app-switcher.contract.json",
+      "astro": "app-switcher",
+      "tsx": null,
+      "rs": "app-switcher"
+    },
+    {
+      "name": "app/profile-parts",
+      "title": "ProfileParts",
+      "version": "1.0.0",
+      "file": "app/profile-parts.contract.json",
+      "astro": "mzizi-profile-parts",
+      "tsx": null,
+      "rs": "mzizi-profile-parts"
+    },
+    {
+      "name": "app/badge-display",
+      "title": "BadgeDisplay",
+      "version": "1.0.0",
+      "file": "app/badge-display.contract.json",
+      "astro": "mzizi-badge-display",
+      "tsx": null,
+      "rs": "mzizi-badge-display"
+    },
+    {
+      "name": "app/settings-layout",
+      "title": "SettingsLayout",
+      "version": "1.0.0",
+      "file": "app/settings-layout.contract.json",
+      "astro": "settings-layout",
+      "tsx": null,
+      "rs": "settings-layout"
+    },
+    {
+      "name": "app/search-view",
+      "title": "SearchView",
+      "version": "1.0.0",
+      "file": "app/search-view.contract.json",
+      "astro": "mzizi-search-view",
+      "tsx": null,
+      "rs": "mzizi-search-view"
     }
   ]
 }

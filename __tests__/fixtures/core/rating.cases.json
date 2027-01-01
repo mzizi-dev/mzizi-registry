@@ -1,0 +1,137 @@
+{
+  "$comment": "What the Rust core answers for rating (mzizi-rs/crates/mzizi-core/src/forms/rating.rs). Rust and Node are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "four and a half",
+      "input": { "props": { "tenths": 45 } },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 10, "label": "1 star" },
+            { "n": 2, "tenths": 10, "label": "2 stars" },
+            { "n": 3, "tenths": 10, "label": "3 stars" },
+            { "n": 4, "tenths": 10, "label": "4 stars" },
+            { "n": 5, "tenths": 5, "label": "5 stars" }
+          ],
+          "value": "4.5",
+          "label": "4.5 out of 5 stars"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "three tenths of the last star",
+      "input": { "props": { "tenths": 43 } },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 10, "label": "1 star" },
+            { "n": 2, "tenths": 10, "label": "2 stars" },
+            { "n": 3, "tenths": 10, "label": "3 stars" },
+            { "n": 4, "tenths": 10, "label": "4 stars" },
+            { "n": 5, "tenths": 3, "label": "5 stars" }
+          ],
+          "value": "4.3",
+          "label": "4.3 out of 5 stars"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "none yet",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 0, "label": "1 star" },
+            { "n": 2, "tenths": 0, "label": "2 stars" },
+            { "n": 3, "tenths": 0, "label": "3 stars" },
+            { "n": 4, "tenths": 0, "label": "4 stars" },
+            { "n": 5, "tenths": 0, "label": "5 stars" }
+          ],
+          "value": null,
+          "label": "No ratings yet"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "no stars is a rating too",
+      "input": { "props": { "tenths": 0 } },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 0, "label": "1 star" },
+            { "n": 2, "tenths": 0, "label": "2 stars" },
+            { "n": 3, "tenths": 0, "label": "3 stars" },
+            { "n": 4, "tenths": 0, "label": "4 stars" },
+            { "n": 5, "tenths": 0, "label": "5 stars" }
+          ],
+          "value": "0",
+          "label": "0 out of 5 stars"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "never more than there are",
+      "input": { "props": { "tenths": 99, "max": 3 } },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 10, "label": "1 star" },
+            { "n": 2, "tenths": 10, "label": "2 stars" },
+            { "n": 3, "tenths": 10, "label": "3 stars" }
+          ],
+          "value": "3",
+          "label": "3 out of 3 stars"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "another language",
+      "input": {
+        "props": {
+          "tenths": 40,
+          "words": {
+            "rating": "Nyeredzi {n} pa{max}",
+            "star": "Nyeredzi 1",
+            "stars": "Nyeredzi {n}"
+          }
+        }
+      },
+      "output": {
+        "view": {
+          "stars": [
+            { "n": 1, "tenths": 10, "label": "Nyeredzi 1" },
+            { "n": 2, "tenths": 10, "label": "Nyeredzi 2" },
+            { "n": 3, "tenths": 10, "label": "Nyeredzi 3" },
+            { "n": 4, "tenths": 10, "label": "Nyeredzi 4" },
+            { "n": 5, "tenths": 0, "label": "Nyeredzi 5" }
+          ],
+          "value": "4",
+          "label": "Nyeredzi 4 pa5"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "not a count",
+      "input": { "props": { "tenths": -1 } },
+      "output": { "error": "tenths is not a count: -1" }
+    }
+  ]
+}

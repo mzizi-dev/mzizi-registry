@@ -193,8 +193,8 @@
   background-color: var(--muted);
   color: var(--muted-foreground);
 }
-/* While nothing is typed it is one row: the tools, the words, the buttons. Notes, attachments and an
-   open list keep the two rows, because they stand above the words. */
+/* While nothing is typed it is one row: the tools, the words, the buttons. Notes and
+   attachments keep the two rows, because they stand above the words. */
 [data-slot="mzizi-message-box"]:has(> [data-slot="message-box-text"]:placeholder-shown):not(
     :has(> :is([data-slot="message-box-notes"], [data-slot="message-box-attachments"]))
   ) {

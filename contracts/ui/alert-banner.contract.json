@@ -1,0 +1,226 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/alert-banner",
+  "title": "MziziAlertBanner",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Something that matters where a person is: the weather, their account, a service. How serious it is stands in words, with an icon, on a soft fill.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-alert-banner",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziAlertBanner.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-alert-banner",
+      "identity": "contract"
+    },
+    "related": ["alert", "app-alert", "app-notice"]
+  },
+  "props": [
+    {
+      "name": "severity",
+      "type": "\"watch\" | \"moderate\" | \"severe\"",
+      "required": true,
+      "values": ["watch", "moderate", "severe"],
+      "description": "How serious it is."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "required": true,
+      "description": "What kind it is: \"Flood\"."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "required": true,
+      "description": "What is happening."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "More about it."
+    },
+    {
+      "name": "areas",
+      "type": "string[]",
+      "required": false,
+      "description": "Where."
+    },
+    {
+      "name": "valid",
+      "type": "string",
+      "required": false,
+      "description": "When, in words: \"Until 18:00 on Saturday\"."
+    },
+    {
+      "name": "instructions",
+      "type": "string",
+      "required": false,
+      "description": "What to do."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Where to read more."
+    },
+    {
+      "name": "details",
+      "type": "string",
+      "required": false,
+      "default": "View details",
+      "description": "The words on that link."
+    },
+    {
+      "name": "dismiss",
+      "type": "string",
+      "required": false,
+      "description": "Where closing it goes. Left out, it cannot be closed. It is sent with post."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "required": false,
+      "default": "Dismiss",
+      "description": "What closing it is called."
+    },
+    {
+      "name": "labels",
+      "type": "{ watch?: string; moderate?: string; severe?: string; areas?: string }",
+      "required": false,
+      "description": "How serious it is, in words, for another language."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Only `severe` interrupts a person: it is an alert. The others are a status, and wait.",
+    "How serious it is is said in words and with an icon; the fill is a soft one, all round. It has no edge on one side.",
+    "Times are the app's own words, for the person's own place.",
+    "Closing it is a form, so it works with no script; an app that closes it in place listens for `submit`.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "severity": "severe",
+        "type": "Flood",
+        "headline": "The Mazowe is over the road at Christon Bank",
+        "description": "The low bridge is closed.",
+        "areas": ["Mazowe", "Christon Bank"],
+        "valid": "Until 18:00 on Saturday",
+        "instructions": "Use the Bindura road.",
+        "href": "/alerts/12",
+        "dismiss": "/alerts/12/close"
+      }
+    },
+    "watch": {
+      "props": {
+        "severity": "watch",
+        "type": "Mvura",
+        "headline": "Mvura ichauya manheru",
+        "labels": {
+          "watch": "Chenjera"
+        }
+      }
+    },
+    "moderate": {
+      "props": {
+        "severity": "moderate",
+        "type": "Service",
+        "headline": "Payments are slow today"
+      }
+    },
+    "unsafe": {
+      "props": {
+        "severity": "moderate",
+        "type": "Service",
+        "headline": "Payments are slow today",
+        "href": "javascript:alert(1)",
+        "dismiss": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["alert (severe)", "status (the others)", "link", "button"],
+    "keyboard": ["Tab reaches the link, then closing it."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["The icon is decorative: the words say how serious it is."],
+    "wcag": ["1.3.1", "1.4.1", "1.4.3", "2.4.4", "2.5.8", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--foreground",
+      "--ring"
+    ],
+    "brandOverlay": "Nothing: how serious it is looks the same in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["The words wrap; closing it stays in the corner."],
+  "contract": "contract\n  slot is \"mzizi-alert-banner\"\n  role is \"alert\"\n  when default shows p \"The Mazowe is over the road at Christon Bank\"\n  when watch shows span \"Chenjera\"\n  when watch role is \"status\"\nend",
+  "checks": [
+    {
+      "say": "How serious it is is in words.",
+      "select": "[data-slot=\"alert-banner-severity\"]",
+      "count": 1,
+      "text": "Severe"
+    },
+    {
+      "say": "Where is said.",
+      "select": "[data-slot=\"alert-banner-areas\"]",
+      "count": 1,
+      "text": "Mazowe, Christon Bank"
+    },
+    {
+      "say": "More is a link.",
+      "select": "a[href=\"/alerts/12\"]",
+      "count": 1,
+      "text": "View details"
+    },
+    {
+      "say": "Closing it is a form.",
+      "select": "form[method=\"post\"][action=\"/alerts/12/close\"] > button[type=\"submit\"][aria-label=\"Dismiss\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "watch",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "Nor is a way to close it.",
+      "state": "watch",
+      "select": "form",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "unsafe",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "unsafe",
+      "select": "form",
+      "absent": true
+    }
+  ]
+}

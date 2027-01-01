@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/side-nav",
   "title": "SideNav",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "node": 7,
   "kind": "shell",
   "summary": "An app's navigation, dense like a product console: quiet group labels, one 32px row per item (45px on touch) with an icon and the label, a badge, nested items under a disclosure, and the current item filled, with its icon in the brand colour. Descriptions are tooltips and accessible descriptions, never printed.",
@@ -17,7 +17,10 @@
       "registry": "app-side-nav",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-side-nav",
+      "identity": "contract"
+    },
     "related": ["mzizi-sidebar", "sidebar"]
   },
   "props": [

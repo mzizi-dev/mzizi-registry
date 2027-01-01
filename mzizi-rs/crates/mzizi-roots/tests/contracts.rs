@@ -33,6 +33,10 @@ use serde_json::Value;
 mod asked;
 #[path = "common/events.rs"]
 mod events;
+#[path = "common/families.rs"]
+mod families;
+#[path = "common/family.rs"]
+mod family;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -42,7 +46,7 @@ mod payment;
 mod unstyled_builds;
 use unstyled_builds::UNSTYLED;
 
-use mzizi_roots::contract::{Case, Rendered, select};
+use mzizi_roots::contract::{Case, Rendered, dress, select, sheet_min_heights};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -242,6 +246,8 @@ fn render_state(registry: &str) -> String {
                 payment::render(other, &s.borrow())
                     .or_else(|| map::render(other, &s.borrow()))
                     .or_else(|| events::render(other, &s.borrow()))
+                    .or_else(|| families::render(other, &s.borrow()))
+                    .or_else(|| family::render(other, &s.borrow()))
                     .or_else(|| asked::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
@@ -366,6 +372,21 @@ fn contract_files() -> Vec<Value> {
     out
 }
 
+/// The heights the pattern sheets give, which a Roots build is drawn with.
+fn sheet_heights() -> Vec<(String, u32)> {
+    let mut sheets: Vec<PathBuf> = fs::read_dir(repo().join("styles/pattern"))
+        .unwrap()
+        .filter_map(Result::ok)
+        .map(|f| f.path())
+        .filter(|f| f.extension().is_some_and(|e| e == "css"))
+        .collect();
+    sheets.sort();
+    sheets
+        .iter()
+        .flat_map(|f| sheet_min_heights(&fs::read_to_string(f).unwrap()))
+        .collect()
+}
+
 /// Every contract that declares an unstyled build, with its registry name.
 fn roots_contracts() -> Vec<(String, Value)> {
     contract_files()
@@ -395,6 +416,8 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
                 || payment::RENDERED.contains(&registry)
                 || map::RENDERED.contains(&registry)
                 || events::RENDERED.contains(&registry)
+                || families::RENDERED.iter().any(|(name, _)| *name == registry)
+                || family::RENDERED.iter().any(|(name, _)| *name == registry)
                 || asked::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
@@ -417,6 +440,12 @@ fn draws_nothing_of_its_own(contract: &Value, state: &str) -> bool {
 
 #[test]
 fn every_roots_build_keeps_its_contract_in_every_state() {
+    let heights = sheet_heights();
+    let drawn = |html: &str| {
+        let mut rendered = Rendered::from_html(html);
+        dress(&mut rendered, &heights);
+        rendered
+    };
     for (name, c) in roots_contracts() {
         let registry = c["implementations"]["rs"]["registry"]
             .as_str()
@@ -434,9 +463,9 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             if html.is_empty() {
                 nothing.push(state.clone());
             } else if draws_nothing_of_its_own(&c, state) {
-                bare.push((leak(state), Rendered::from_html(&html)));
+                bare.push((leak(state), drawn(&html)));
             } else {
-                states.push((leak(state), Rendered::from_html(&html)));
+                states.push((leak(state), drawn(&html)));
             }
         }
         let mut case = Case {

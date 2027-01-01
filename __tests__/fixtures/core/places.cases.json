@@ -1,0 +1,3001 @@
+{
+  "$comment": "Questions and answers for the rules under the menus, which app-nav.ts has for the web. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "the place under a branch is current, and the branch is open",
+      "input": {
+        "props": {
+          "path": "/content/news/42?from=home",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/content/news",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": true,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": true,
+                      "open": true,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the home page is current on itself only",
+      "input": {
+        "props": {
+          "path": "/nowhere",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "and is, there",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the longest address wins, so one place is current",
+      "input": {
+        "props": {
+          "path": "/dashboard/people/7",
+          "items": [
+            { "href": "/dashboard", "label": "Dashboard" },
+            { "href": "/dashboard/people", "label": "People" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/dashboard/people",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/dashboard",
+                  "label": "Dashboard",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/dashboard/people",
+                  "label": "People",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a place that says exact is not current under itself",
+      "input": {
+        "props": {
+          "path": "/dashboard/settings",
+          "items": [
+            { "href": "/dashboard", "label": "Dashboard", "exact": true },
+            { "href": "/help/", "label": "Help" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/dashboard",
+                  "label": "Dashboard",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/help/",
+                  "label": "Help",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "and is on its own page, whatever the slashes at the end",
+      "input": {
+        "props": {
+          "path": "/dashboard//",
+          "items": [
+            { "href": "/dashboard", "label": "Dashboard", "exact": true },
+            { "href": "/help/", "label": "Help" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/dashboard",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/dashboard",
+                  "label": "Dashboard",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/help/",
+                  "label": "Help",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "an address with a slash at its end still holds what is under it",
+      "input": {
+        "props": {
+          "path": "/help/start",
+          "items": [
+            { "href": "/dashboard", "label": "Dashboard", "exact": true },
+            { "href": "/help/", "label": "Help" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/help/",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/dashboard",
+                  "label": "Dashboard",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/help/",
+                  "label": "Help",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a name that only starts the same is another place",
+      "input": {
+        "props": {
+          "path": "/dashboards",
+          "items": [
+            { "href": "/dashboard", "label": "Dashboard" },
+            { "href": "/dashboard/people", "label": "People" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/dashboard",
+                  "label": "Dashboard",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/dashboard/people",
+                  "label": "People",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a locked place is never current and names nothing under it",
+      "input": {
+        "props": {
+          "path": "/team/people",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the app can say which is current",
+      "input": {
+        "props": {
+          "path": "/",
+          "current": "/team",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/team",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a link to a part of a page is no place",
+      "input": {
+        "props": {
+          "path": "/",
+          "items": [
+            { "href": "/#who", "label": "Who" },
+            { "href": "#what", "label": "What" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/#who",
+                  "label": "Who",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "#what",
+                  "label": "What",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a page's own views are set apart by their query",
+      "input": {
+        "props": {
+          "path": "/me?sort=name&tab=apps",
+          "views": true,
+          "items": [
+            { "href": "/me", "label": "Overview" },
+            { "href": "/me?tab=apps", "label": "Apps" },
+            { "href": "/me?tab=apps&sort=name", "label": "By name" },
+            { "href": "?tab=my%20devices", "label": "Devices" },
+            {
+              "href": "https://other.example/me?tab=apps",
+              "label": "Elsewhere"
+            },
+            { "href": "/me#who", "label": "Who" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/me?tab=apps&sort=name",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/me",
+                  "label": "Overview",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps",
+                  "label": "Apps",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps&sort=name",
+                  "label": "By name",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "?tab=my%20devices",
+                  "label": "Devices",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "https://other.example/me?tab=apps",
+                  "label": "Elsewhere",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me#who",
+                  "label": "Who",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "with none of it, it is the first",
+      "input": {
+        "props": {
+          "path": "/me?x=1",
+          "views": true,
+          "items": [
+            { "href": "/me", "label": "Overview" },
+            { "href": "/me?tab=apps", "label": "Apps" },
+            { "href": "/me?tab=apps&sort=name", "label": "By name" },
+            { "href": "?tab=my%20devices", "label": "Devices" },
+            {
+              "href": "https://other.example/me?tab=apps",
+              "label": "Elsewhere"
+            },
+            { "href": "/me#who", "label": "Who" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/me",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/me",
+                  "label": "Overview",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps",
+                  "label": "Apps",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps&sort=name",
+                  "label": "By name",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "?tab=my%20devices",
+                  "label": "Devices",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "https://other.example/me?tab=apps",
+                  "label": "Elsewhere",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me#who",
+                  "label": "Who",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a query is read as it was written",
+      "input": {
+        "props": {
+          "path": "https://app.example/me?tab=my+devices",
+          "views": true,
+          "items": [
+            { "href": "/me", "label": "Overview" },
+            { "href": "/me?tab=apps", "label": "Apps" },
+            { "href": "/me?tab=apps&sort=name", "label": "By name" },
+            { "href": "?tab=my%20devices", "label": "Devices" },
+            {
+              "href": "https://other.example/me?tab=apps",
+              "label": "Elsewhere"
+            },
+            { "href": "/me#who", "label": "Who" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "?tab=my%20devices",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/me",
+                  "label": "Overview",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps",
+                  "label": "Apps",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me?tab=apps&sort=name",
+                  "label": "By name",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "?tab=my%20devices",
+                  "label": "Devices",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "https://other.example/me?tab=apps",
+                  "label": "Elsewhere",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/me#who",
+                  "label": "Who",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "flat registrations become groups and branches",
+      "input": {
+        "props": {
+          "path": "/a/b",
+          "order": ["Later", "Nobody", "First"],
+          "entries": [
+            { "href": "/home", "label": "Home" },
+            { "href": "/a", "label": "A", "group": "First" },
+            { "href": "/a/b", "label": "B", "parent": "/a" },
+            { "href": "/a/b/c", "label": "C", "parent": "/a/b" },
+            { "href": "/l", "label": "L", "group": "Later" },
+            {
+              "href": "/o",
+              "label": "Lost",
+              "group": "Other",
+              "parent": "/nowhere"
+            },
+            { "href": "/s", "label": "Self", "parent": "/s" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "current": "/a/b",
+          "groups": [
+            {
+              "label": null,
+              "items": [
+                {
+                  "href": "/home",
+                  "label": "Home",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                },
+                {
+                  "href": "/s",
+                  "label": "Self",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Later",
+              "items": [
+                {
+                  "href": "/l",
+                  "label": "L",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "First",
+              "items": [
+                {
+                  "href": "/a",
+                  "label": "A",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": true,
+                  "children": [
+                    {
+                      "href": "/a/b",
+                      "label": "B",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": true,
+                      "open": true,
+                      "children": [
+                        {
+                          "href": "/a/b/c",
+                          "label": "C",
+                          "description": null,
+                          "icon": null,
+                          "badge": null,
+                          "count": null,
+                          "countLabel": null,
+                          "locked": null,
+                          "overviewLabel": null,
+                          "current": false,
+                          "open": false,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Other",
+              "items": [
+                {
+                  "href": "/o",
+                  "label": "Lost",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "words are found whatever the accents and capitals",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "evenements EKO" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [
+            {
+              "href": "/content/events",
+              "label": "Ẹ̀kọ́ Événements",
+              "group": "Content"
+            }
+          ],
+          "nothing": false
+        },
+        "state": { "query": "evenements EKO" },
+        "event": null,
+        "say": "1 place found"
+      }
+    },
+    {
+      "say": "a group's name finds what is in it",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "content" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [
+            { "href": "/content", "label": "Content", "group": "Content" },
+            { "href": "/content/news", "label": "News", "group": "Content" },
+            {
+              "href": "/content/events",
+              "label": "Ẹ̀kọ́ Événements",
+              "group": "Content"
+            }
+          ],
+          "nothing": false
+        },
+        "state": { "query": "content" },
+        "event": null,
+        "say": "3 places found"
+      }
+    },
+    {
+      "say": "a place's own line finds it",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "dashboard" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [{ "href": "/", "label": "Home", "group": "Overview" }],
+          "nothing": false
+        },
+        "state": { "query": "dashboard" },
+        "event": null,
+        "say": "1 place found"
+      }
+    },
+    {
+      "say": "a locked place is not found",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "team" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": true
+        },
+        "state": { "query": "team" },
+        "event": null,
+        "say": "No places found"
+      }
+    },
+    {
+      "say": "nothing typed finds nothing, and says nothing",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "   " }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "   " },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "what is not there is said once",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "action": { "do": "search", "value": "zebra" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": true
+        },
+        "state": { "query": "zebra" },
+        "event": null,
+        "say": "No places found"
+      }
+    },
+    {
+      "say": "and not again",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ]
+        },
+        "state": { "query": "zebra" },
+        "action": { "do": "search", "value": "zebra" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [],
+          "nothing": true
+        },
+        "state": { "query": "zebra" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the words can be in another language",
+      "input": {
+        "props": {
+          "path": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "icon": "home",
+                  "description": "Your dashboard"
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "badge": "New",
+                  "count": 128,
+                  "countLabel": "128 new"
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "overviewLabel": "All",
+                  "children": [
+                    { "href": "/content/news", "label": "News" },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "href": "/team",
+                  "label": "Team",
+                  "locked": "Admins only",
+                  "children": [{ "href": "/team/people", "label": "People" }]
+                }
+              ]
+            }
+          ],
+          "words": {
+            "one": "Nzvimbo 1",
+            "many": "Nzvimbo {n}",
+            "none": "Hapana"
+          }
+        },
+        "action": { "do": "search", "value": "o" }
+      },
+      "output": {
+        "view": {
+          "current": "/",
+          "groups": [
+            {
+              "label": "Overview",
+              "items": [
+                {
+                  "href": "/",
+                  "label": "Home",
+                  "description": "Your dashboard",
+                  "icon": "home",
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": true,
+                  "open": true,
+                  "children": []
+                },
+                {
+                  "href": "/analytics",
+                  "label": "Analytics",
+                  "description": null,
+                  "icon": null,
+                  "badge": "New",
+                  "count": "99+",
+                  "countLabel": "128 new",
+                  "locked": null,
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Content",
+              "items": [
+                {
+                  "href": "/content",
+                  "label": "Content",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": null,
+                  "overviewLabel": "All",
+                  "current": false,
+                  "open": false,
+                  "children": [
+                    {
+                      "href": "/content/news",
+                      "label": "News",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": null,
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    },
+                    {
+                      "href": "/content/events",
+                      "label": "Ẹ̀kọ́ Événements",
+                      "description": null,
+                      "icon": null,
+                      "badge": null,
+                      "count": "3",
+                      "countLabel": null,
+                      "locked": null,
+                      "overviewLabel": null,
+                      "current": false,
+                      "open": false,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "href": null,
+                  "label": "Team",
+                  "description": null,
+                  "icon": null,
+                  "badge": null,
+                  "count": null,
+                  "countLabel": null,
+                  "locked": "Admins only",
+                  "overviewLabel": null,
+                  "current": false,
+                  "open": false,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "found": [
+            { "href": "/", "label": "Home", "group": "Overview" },
+            { "href": "/analytics", "label": "Analytics", "group": "Overview" },
+            { "href": "/content", "label": "Content", "group": "Content" },
+            { "href": "/content/news", "label": "News", "group": "Content" },
+            {
+              "href": "/content/events",
+              "label": "Ẹ̀kọ́ Événements",
+              "group": "Content"
+            }
+          ],
+          "nothing": false
+        },
+        "state": { "query": "o" },
+        "event": null,
+        "say": "Nzvimbo 5"
+      }
+    },
+    {
+      "say": "with no places there is an empty menu",
+      "input": { "props": { "path": "/" } },
+      "output": {
+        "view": {
+          "current": null,
+          "groups": [{ "label": null, "items": [] }],
+          "found": [],
+          "nothing": false
+        },
+        "state": { "query": "" },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the page's address is needed",
+      "input": { "props": { "items": [] } },
+      "output": { "error": "path is missing. Pass the page's address." }
+    },
+    {
+      "say": "a place needs a name",
+      "input": { "props": { "path": "/", "items": [{ "href": "/a" }] } },
+      "output": { "error": "a place's label is missing" }
+    },
+    {
+      "say": "nothing else can be done",
+      "input": { "props": { "path": "/" }, "action": { "do": "fly" } },
+      "output": { "error": "nothing here does \"fly\"" }
+    }
+  ]
+}

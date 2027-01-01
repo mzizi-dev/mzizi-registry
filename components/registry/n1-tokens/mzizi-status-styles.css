@@ -107,6 +107,13 @@
   justify-content: center;
   pointer-events: none;
 }
+/* While it shows, the page ends above it, so that it never lies on the page's last words. */
+body:has([data-slot="connection-notice-line"]:not([hidden])) [data-slot="app-main"]::after {
+  content: "";
+  flex: 0 0 auto;
+  height: 6.125rem;
+  @media (min-width: 48rem) { height: 5.25rem; }
+}
 [data-slot="connection-notice-line"] {
   display: flex;
   align-items: center;

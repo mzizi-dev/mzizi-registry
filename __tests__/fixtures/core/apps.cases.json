@@ -1,0 +1,611 @@
+{
+  "$comment": "Questions and answers for the rules under the list of Bundu apps. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "everyone's apps, in order",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "an invited app is for those who belong to it",
+      "input": { "props": { "memberOf": ["bundu-family"] } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            },
+            {
+              "id": "bundu-family",
+              "name": "Bundu Family",
+              "href": "https://home.bundu.family",
+              "icon": "users",
+              "tone": "baobab",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "belonging to one that is not there adds nothing",
+      "input": { "props": { "memberOf": ["nowhere"] } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the app a person is in, by its id",
+      "input": { "props": { "current": "weather" } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": true
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the app a person is in, by its name",
+      "input": { "props": { "current": "Mukoko Events" } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": true
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "an app that is not in the list marks none",
+      "input": { "props": { "current": "Shamwari" } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "an invited app can be the one a person is in",
+      "input": {
+        "props": { "memberOf": ["bundu-family"], "current": "bundu-family" }
+      },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            },
+            {
+              "id": "bundu-family",
+              "name": "Bundu Family",
+              "href": "https://home.bundu.family",
+              "icon": "users",
+              "tone": "baobab",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "an invited app is not shown because a person is in it",
+      "input": { "props": { "current": "bundu-family" } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "belonging twice shows it once",
+      "input": { "props": { "memberOf": ["bundu-family", "bundu-family"] } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            },
+            {
+              "id": "bundu-family",
+              "name": "Bundu Family",
+              "href": "https://home.bundu.family",
+              "icon": "users",
+              "tone": "baobab",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a name in other letters marks none",
+      "input": { "props": { "current": "WEATHER" } },
+      "output": {
+        "view": {
+          "apps": [
+            {
+              "id": "news",
+              "name": "Mukoko News",
+              "href": "https://news.mukoko.com",
+              "icon": "newspaper",
+              "tone": "cobalt",
+              "current": false
+            },
+            {
+              "id": "weather",
+              "name": "Mukoko Weather",
+              "href": "https://weather.mukoko.com",
+              "icon": "cloud-sun",
+              "tone": "river",
+              "current": false
+            },
+            {
+              "id": "events",
+              "name": "Mukoko Events",
+              "href": "https://events.mukoko.com",
+              "icon": "calendar",
+              "tone": "malachite",
+              "current": false
+            },
+            {
+              "id": "kweli",
+              "name": "Mukoko Kweli",
+              "href": "https://kweli.mukoko.com",
+              "icon": "shield-check",
+              "tone": "tanzanite",
+              "current": false
+            },
+            {
+              "id": "lingo",
+              "name": "Mukoko Lingo",
+              "href": "https://lingo.mukoko.com",
+              "icon": "book-open",
+              "tone": "storm",
+              "current": false
+            },
+            {
+              "id": "bushtrade",
+              "name": "BushTrade",
+              "href": "https://www.bushtrade.co.zw",
+              "icon": "bag",
+              "tone": "gold",
+              "current": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
