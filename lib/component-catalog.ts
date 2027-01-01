@@ -1,5 +1,6 @@
 import { readComponents } from "./registry"
 import index from "../contracts/index.json"
+import { familyOf } from "./component-families"
 
 // A node is a source and distribution boundary. Purposes are many-to-many and
 // can cross those boundaries. Never derive install paths or access from them.
@@ -35,6 +36,7 @@ for (const entry of index.contracts) {
 
 export interface CatalogQuery {
   node?: number
+  family?: string
   purpose?: string
   collection?: string
   source?: string
@@ -49,6 +51,7 @@ export function componentCatalog(query: CatalogQuery = {}) {
     return {
       name: item.name,
       node: item.node ?? null,
+      family: familyOf(item.name),
       collection: item.meta?.collection ?? null,
       purposes: tags,
       sources: Object.keys(item.sources ?? {}).sort(),
@@ -56,6 +59,7 @@ export function componentCatalog(query: CatalogQuery = {}) {
     }
   }).filter((row) =>
     (query.node === undefined || row.node === query.node) &&
+    (query.family === undefined || row.family === query.family) &&
     (query.collection === undefined || row.collection === query.collection) &&
     (query.purpose === undefined || row.purposes.includes(query.purpose)) &&
     (query.source === undefined || row.sources.includes(query.source)) &&

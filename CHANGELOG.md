@@ -21,7 +21,12 @@ Refs #978, #973. The rules under a component are now written once, in Rust, and 
 - The React build is as it was, and keeps its own rules.
 - `/v1/astro/{name}` serves an asset that a component imports as an address (`./assets/<file>?url`).
 - `pnpm core:build` builds what a page loads, `pnpm core:build:check` fails where it is stale or too heavy, and the same cases hold the Rust, WebAssembly and JavaScript copies to the same answers.
+- **Fixed, native controls in dark:** `floor.css` sets `color-scheme`, so the browser draws a radio button, a number field and a scroll bar for the theme the page is in. An empty radio button was a white disc in dark and looked chosen, in the payment methods too.
 - A crate added after a version is tagged waits for the next version, so merging a new crate does not release it.
+
+### Added — every item has a family, which says what it is for (2027-01-01, #975)
+
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Names that open pull requests are about to add, such as `invoice`, `docs-shell` and `deadline`, have their family already, under `upcoming`. Nodes, install names, install paths and the API are unchanged.
 
 ### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
 

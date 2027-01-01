@@ -135,6 +135,7 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
     "outline",
     "outline-offset",
     "transition",
+    "color-scheme",
   ]);
 
   test("only the minimums are declared", () => {
@@ -150,6 +151,16 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
   test("it reads only custom properties that tokens.css defines", () => {
     for (const v of floor.matchAll(/var\((--[\w-]+)/g))
       expect(TOKENS.has(v[1]!), v[1]).toBe(true);
+  });
+
+  test("the browser draws its own controls for the theme the page is in", () => {
+    const scheme = (theme: string) =>
+      rules(floor).find((r) => r.prelude === theme)?.body;
+    expect(scheme(":root")).toContain("color-scheme: light");
+    expect(scheme('[data-theme="dark"]')).toContain("color-scheme: dark");
+    expect(scheme("@media (prefers-color-scheme: dark)")).toMatch(
+      /:root:not\(\[data-theme\]\) \{ color-scheme: dark/,
+    );
   });
 
   test("it carries no colour literal", () => {
