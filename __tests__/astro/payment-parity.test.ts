@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 /**
- * The Astro build of each payment part, and of each map part, is the Rust build: in every state its
+ * The Astro build of each payment part, each map part and each event part is the Rust build: in every state its
  * contract declares, the same elements, attributes and words. The Rust markup
  * is the goldens `mzizi-rs/crates/mzizi-roots/tests/components.rs` holds it to
  * (`tests/goldens/<name>/<state>.html`). Classes are left out: Roots writes none.
@@ -27,6 +27,7 @@ const PARTS = [
   "map-zoom",
   "mzizi-map-sheet",
   "mzizi-timeline-scrubber",
+  "mzizi-registration-card",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
   "/components/registry/{n2-primitives,n3-brand}/*.astro",
@@ -45,8 +46,11 @@ function tree(nodes: AnyNode[]): unknown[] {
         ([k]) =>
           k !== "class" &&
           !k.startsWith("data-astro-") &&
+          // Where the rules are is the app's own address in Rust, and the build's in Astro.
+          k !== "data-core-src" &&
           !(n.name === "svg" && (k === "width" || k === "height")),
       )
+      .map(([k, v]) => [k, k === "data-core-props" ? JSON.parse(v) : v])
       .sort(([a], [b]) => (a < b ? -1 : 1));
     return [[n.name, attrs, tree(n.children)]];
   });

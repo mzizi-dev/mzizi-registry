@@ -1,0 +1,26 @@
+[package]
+name = "mzizi-core"
+description = "Mzizi core: what sits under a component and is not drawing. State, limits, money and what a press means, as plain data in and plain data out, for Rust, Astro, Swift and Kotlin."
+readme = "README.md"
+keywords = ["ui", "state", "components", "sans-io", "mzizi"]
+categories = ["gui", "wasm"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# One feature for each family (lib/component-families.json), so an app carries the rules of the
+# families it uses and no others.
+default = ["events"]
+# Calendars, tickets and replies to an invitation: the registration card.
+events = []
+
+[dev-dependencies]
+# Holds the JSON here to one everybody uses.
+serde_json = "1"

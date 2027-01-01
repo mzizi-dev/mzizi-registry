@@ -19,6 +19,8 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/events.rs"]
+mod events;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -605,6 +607,43 @@ fn map_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the event parts declare, and one more with the probe in every text.
+/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
+fn event_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for registry in events::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts/ui")
+            .join(format!(
+                "{}.contract.json",
+                registry.trim_start_matches("mzizi-")
+            ));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let props = json!({
+            "tiers": [
+                { "id": PROBE, "name": PROBE, "priceText": PROBE, "note": PROBE },
+                { "id": "2", "name": PROBE, "priceMinor": 0, "soldOut": true },
+            ],
+            "title": PROBE, "helper": PROBE, "error": PROBE, "id": PROBE, "action": PROBE,
+            "words": { "free": PROBE, "soldOut": PROBE, "send": PROBE },
+            "labels": {
+                "tickets": PROBE, "quantity": PROBE, "fewer": PROBE, "more": PROBE, "total": PROBE,
+            },
+        });
+        states.insert("escaped-text".to_owned(), json!({ "props": props }));
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                events::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -614,6 +653,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(markdown_cases());
     all.extend(map_cases());
     all.extend(payment_cases());
+    all.extend(event_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());

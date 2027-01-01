@@ -29,6 +29,7 @@
 //! ```
 
 pub mod components;
+pub mod draw;
 pub mod node;
 
 pub use node::{Node, escape, render_to_string};
