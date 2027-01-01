@@ -1041,6 +1041,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n7-shell/mzizi-dashboard-layout.tsx",
   "n7-shell/mzizi-deep-link-handler.rs",
   "n7-shell/mzizi-deep-link-handler.tsx",
+  "n7-shell/mzizi-footer.astro",
   "n7-shell/mzizi-footer.rs",
   "n7-shell/mzizi-footer.tsx",
   "n7-shell/mzizi-header.astro",

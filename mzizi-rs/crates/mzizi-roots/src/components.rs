@@ -121,8 +121,12 @@ pub mod discover_section;
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
+#[path = "generated/mzizi-bottom-nav.rs"]
+pub mod bottom_nav;
 #[path = "generated/mzizi-error-page.rs"]
 pub mod error_page;
+#[path = "generated/mzizi-footer.rs"]
+pub mod footer;
 
 #[path = "generated/mzizi-header.rs"]
 pub mod header;
@@ -346,6 +350,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-action-sheet", action_sheet::CONTRACT),
     ("mzizi-alert-banner", alert_banner::CONTRACT),
     ("mzizi-badge-display", badge_display::CONTRACT),
+    ("mzizi-bottom-nav", bottom_nav::CONTRACT),
     ("mzizi-calendar", mzizi_calendar::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
     ("mzizi-connection-notice", connection_notice::CONTRACT),
@@ -353,6 +358,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-create-listing", create_listing::CONTRACT),
     ("mzizi-empty-state", empty_state::CONTRACT),
     ("mzizi-error-page", error_page::CONTRACT),
+    ("mzizi-footer", footer::CONTRACT),
     ("mzizi-header", header::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
     ("mzizi-notification-item", notification_item::CONTRACT),

@@ -272,7 +272,7 @@
     "with": "The panel changes in place, the address follows, and the arrow keys move."
   },
   "responsive": [
-    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.",
+    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, beside a name so long that no other can be partly in view, and where a browser can't tell which side has more.",
     "A column of tabs stands over its panel on a phone."
   ],
   "contract": "contract\n  slot is \"tabs\"\n  uses tabs-list\n  uses tabs-content\n  a \"Overview\" min_height 45\n  when default shows a \"Guests\"\n  when empty shows p \"There is nothing to show yet.\"\nend",

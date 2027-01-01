@@ -5,7 +5,20 @@
 //!
 //! An icon is its path on Mzizi's 24px grid, as `mzizi_roots::components::site_icons::icon_path`
 //! gives it, so this crate carries no icon set of its own.
+//!
+//! [`menu`] is the Rust build of `contracts/app/bottom-nav.contract.json`, for an app that has
+//! `app-shell`: the same bar with no class of its own, drawn by `styles/pattern/mzizi-shell.css`. An
+//! Astro or a React page asks for it by [`read`], and its icons are names from Mzizi's own set.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+use mzizi_core::navigation::places::{Place, current, groups};
+
+use super::markdown_renderer::{MarkdownLinks, safe_href};
+use super::site_icon;
+use crate::draw::Given;
 use crate::event::Event;
 use crate::node::{Node, el, render_to_string};
 
@@ -405,9 +418,263 @@ pub fn render(props: &MziziBottomNavProps) -> String {
     render_to_string(&[node(props)])
 }
 
+/// How a place in [`menu`] is marked.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum Mark {
+    /// The menu works it out, from the page's address.
+    #[default]
+    Auto,
+    /// The page shown.
+    Here,
+    /// Not the page shown.
+    Elsewhere,
+    /// Written as it is, for a page built once as a shell that its server fills in.
+    Written(String),
+}
+
+/// A place in [`menu`].
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MenuPlace {
+    /// Its name, its address, its icon and the places it holds.
+    pub place: Place,
+    /// Whether it is the page shown.
+    pub mark: Mark,
+    /// It stands to the pill's right, as a round button that shows its icon only.
+    pub aside: bool,
+}
+
+/// The width from which [`menu`] is hidden, because the sidebar takes over.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum HideFrom {
+    /// 48rem.
+    Md,
+    /// 64rem.
+    #[default]
+    Lg,
+    /// It is never hidden.
+    Never,
+}
+
+/// The props of [`menu`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RenderProps {
+    /// Up to five places, at most one of them set apart.
+    pub items: Vec<MenuPlace>,
+    /// The menu's accessible name.
+    pub label: String,
+    /// The place shown, by its address. Worked out from `at` unless it is given.
+    pub current: Option<String>,
+    /// The address of the page being drawn.
+    pub at: String,
+    /// The width from which it is hidden.
+    pub hide_from: HideFrom,
+}
+
+impl Default for RenderProps {
+    fn default() -> Self {
+        Self {
+            items: Vec::new(),
+            label: "Main menu".to_owned(),
+            current: None,
+            at: String::new(),
+            hide_from: HideFrom::default(),
+        }
+    }
+}
+
+/// The props, as a host that is not Rust gives them, by the names the contract has.
+/// `at` is the address of the page shown.
+///
+/// # Errors
+///
+/// A place with no label or no address, or a width the menu does not know.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::default();
+    let items = given.props.get("items");
+    let places = groups(&Json::object(vec![("items", items.clone())]))?;
+    Ok(RenderProps {
+        items: places
+            .into_iter()
+            .flat_map(|group| group.items)
+            .zip(items.list())
+            .map(|(place, item)| MenuPlace {
+                place,
+                mark: match item.get("current") {
+                    Json::Bool(true) => Mark::Here,
+                    Json::Bool(false) => Mark::Elsewhere,
+                    said => said
+                        .text()
+                        .map_or(Mark::Auto, |said| Mark::Written(said.to_owned())),
+                },
+                aside: item.get("aside").is_true(),
+            })
+            .collect(),
+        label: given.text("label").unwrap_or(own.label),
+        current: given.text("current"),
+        at: given.text("at").unwrap_or(own.at),
+        hide_from: match given.text("hideFrom").as_deref() {
+            None | Some("lg") => HideFrom::Lg,
+            Some("md") => HideFrom::Md,
+            Some("never") => HideFrom::Never,
+            Some(other) => {
+                return Err(Error::new(format!(
+                    "hideFrom is \"md\", \"lg\" or \"never\", not \"{other}\""
+                )));
+            }
+        },
+    })
+}
+
+/// One place of [`menu`]: its link, icon and name.
+fn menu_link(item: &MenuPlace, shown: Option<&str>, aside: bool) -> Node {
+    let Place {
+        href, label, icon, ..
+    } = &item.place;
+    let here = || shown.is_some_and(|at| at == href || item.place.holds(at));
+    let mark = match &item.mark {
+        Mark::Auto => here().then_some("page"),
+        Mark::Here => Some("page"),
+        Mark::Elsewhere => None,
+        Mark::Written(said) => Some(said.as_str()),
+    };
+    let href = safe_href(href, MarkdownLinks::Safe);
+    let mut children: Vec<Node> = icon
+        .as_deref()
+        .filter(|name| !name.is_empty())
+        .map(|name| {
+            site_icon::node(&site_icon::RenderProps {
+                name: name.to_owned(),
+                ..site_icon::RenderProps::default()
+            })
+        })
+        .into_iter()
+        .collect();
+    children.push(Node::element(
+        "span",
+        &[("data-slot", "bottom-nav-label")],
+        vec![Node::text(label.as_str())],
+    ));
+    Node::with(
+        "a",
+        &[
+            ("href", href.as_deref()),
+            ("aria-current", mark),
+            ("data-slot", Some("bottom-nav-item")),
+            ("data-aside", aside.then_some("")),
+        ],
+        children,
+    )
+}
+
+/// The menu with no class of its own. A place nobody may open is left out: the sidebar has room to
+/// say why. With no place left there is no menu, and the page keeps no room for one.
+#[must_use]
+pub fn menu(props: &RenderProps) -> Node {
+    let items: Vec<&MenuPlace> = props
+        .items
+        .iter()
+        .filter(|item| item.place.locked.is_none())
+        .collect();
+    if items.is_empty() {
+        return Node::empty();
+    }
+    let shown = [mzizi_core::navigation::places::Group {
+        label: None,
+        items: items.iter().map(|item| item.place.clone()).collect(),
+    }];
+    let shown = props
+        .current
+        .as_deref()
+        .or_else(|| current(&props.at, &shown));
+    let apart = items.iter().position(|item| item.aside);
+    let in_pill = items
+        .iter()
+        .enumerate()
+        .filter(|(index, _)| Some(*index) != apart)
+        .map(|(_, item)| menu_link(item, shown, false))
+        .collect();
+    let mut children = vec![Node::element(
+        "div",
+        &[("data-slot", "bottom-nav-group")],
+        in_pill,
+    )];
+    children.extend(apart.map(|index| menu_link(items[index], shown, true)));
+    Node::element(
+        "nav",
+        &[
+            ("aria-label", props.label.as_str()),
+            ("data-slot", "mzizi-bottom-nav"),
+            ("data-look", "shell"),
+            (
+                "data-hide-from",
+                match props.hide_from {
+                    HideFrom::Md => "md",
+                    HideFrom::Lg => "lg",
+                    HideFrom::Never => "never",
+                },
+            ),
+        ],
+        children,
+    )
+}
+
+/// Render [`menu`] to an HTML string.
+#[must_use]
+pub fn render_menu(props: &RenderProps) -> String {
+    render_to_string(&[menu(props)])
+}
+
+/// The contract [`menu`] implements, copied by `pnpm contracts:sync` from
+/// `contracts/app/bottom-nav.contract.json`, the one contract every build shares: edit the contract file, never
+/// this copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "mzizi-bottom-nav"
+  label is "Main menu"
+  uses bottom-nav-item
+  when default shows a "News"
+  when crowded shows a "Themes"
+end"#;
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn places(items: Vec<MenuPlace>) -> String {
+        render_menu(&RenderProps {
+            items,
+            at: "/news".to_owned(),
+            ..RenderProps::default()
+        })
+    }
+
+    #[test]
+    fn a_place_nobody_may_open_is_left_out_and_with_no_place_there_is_no_menu() {
+        let open = |href: &str| MenuPlace {
+            place: Place::new(href, "A place"),
+            ..MenuPlace::default()
+        };
+        let mut shut = open("/staff");
+        shut.place.locked = Some("For the team".to_owned());
+        assert_eq!(places(vec![shut.clone()]), "");
+        let html = places(vec![open("/news"), shut]);
+        assert!(!html.contains("/staff"));
+        assert_eq!(html.matches(r#"aria-current="page""#).count(), 1);
+    }
+
+    #[test]
+    fn a_place_says_itself_whether_it_is_the_page_shown() {
+        let place = |mark| MenuPlace {
+            place: Place::new("/news", "News"),
+            mark,
+            aside: false,
+        };
+        assert!(places(vec![place(Mark::Auto)]).contains(r#"aria-current="page""#));
+        assert!(!places(vec![place(Mark::Elsewhere)]).contains("aria-current"));
+        assert!(
+            places(vec![place(Mark::Written("{{ here }}".to_owned()))])
+                .contains(r#"aria-current="{{ here }}""#)
+        );
+    }
 
     fn item(id: &str, href: &str) -> BottomNavItem {
         BottomNavItem {

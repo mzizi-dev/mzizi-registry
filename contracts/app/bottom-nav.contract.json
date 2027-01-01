@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bottom-nav",
   "title": "BottomNav",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "node": 7,
   "kind": "shell",
   "summary": "A product's main menu on a phone: up to five places that share one pill equally, each a button holding its icon and its name, with an optional round button beside it, on a solid strip in the page's own colour at the foot of the page.",
@@ -14,7 +14,10 @@
       "since": "1.0.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-bottom-nav",
+      "identity": "contract"
+    },
     "related": ["mzizi-bottom-nav", "app-side-nav"]
   },
   "props": [
@@ -50,7 +53,9 @@
   "behaviour": [
     "Put it in AppShell's `overlay` slot: the main column then keeps its last row clear of the bar.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it.",
-    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6.5625rem plus the safe area clear under the page."
+    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6.5625rem plus the safe area clear under the page.",
+    "With no place to show there is no menu, and AppShell keeps no room for one.",
+    "The Rust build of this contract is `menu`, and `read` takes its props from a page that is not Rust. `node`, in the same file, is the sibling of the React build and has classes."
   ],
   "states": {
     "default": {
@@ -106,7 +111,8 @@
             "label": "Themes",
             "icon": "palette"
           }
-        ]
+        ],
+        "current": "/me"
       }
     },
     "aside": {
@@ -129,7 +135,8 @@
             "icon": "search",
             "aside": true
           }
-        ]
+        ],
+        "current": "/"
       }
     },
     "nested": {

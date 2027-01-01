@@ -13,12 +13,12 @@ use mzizi_core::json::{self, Json};
 
 use crate::components::{
     account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
-    app_quick_search, app_shell, app_switcher, badge, badge_display, button, calendar, card,
-    card_deck, checkbox, connection_notice, cover_wash_header, create_listing, dialog,
+    app_quick_search, app_shell, app_switcher, badge, badge_display, bottom_nav, button, calendar,
+    card, card_deck, checkbox, connection_notice, cover_wash_header, create_listing, dialog,
     discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
     discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
-    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, header,
-    input, label, lazy_section, mzizi_calendar, notification_item, pagination, popover,
+    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, footer,
+    header, input, label, lazy_section, mzizi_calendar, notification_item, pagination, popover,
     profile_card, profile_page_layout, profile_parts, profile_tabs, progress, radio_group, rating,
     registration_card, search_view, select, separator, settings_group, settings_layout,
     settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message,
@@ -337,12 +337,16 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-badge-display", |g| {
         Ok(badge_display::node(&badge_display::read(g)?))
     }),
+    ("mzizi-bottom-nav", |g| {
+        Ok(bottom_nav::menu(&bottom_nav::read(g)?))
+    }),
     ("mzizi-connection-notice", |g| {
         Ok(connection_notice::node(&connection_notice::read(g)?))
     }),
     ("mzizi-error-page", |g| {
         Ok(error_page::node(&error_page::read(g)?))
     }),
+    ("mzizi-footer", |g| Ok(footer::foot(&footer::read(g)?))),
     ("mzizi-header", |g| Ok(header::node(&header::read(g)?))),
     ("mzizi-profile-card", |g| {
         Ok(profile_card::node(&profile_card::read(g)?))

@@ -1,0 +1,43 @@
+---
+/**
+ * MziziFooter — the foot of every Mukoko app: the row of apps to move between, the app's own
+ * links, the shared Ecosystem links, and the company line. It needs no script.
+ *
+ * The markup is the Rust build's own (`mzizi-footer.rs`): this file only puts it in the page. What
+ * each slot is for is in `contracts/app/footer.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-navigation.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** The app's name, as it is written: "Mukoko Weather". */
+  appName: string;
+  /** The id or the name of the app this is: marked in the row of apps, and not a link. */
+  currentApp?: string;
+  /** One line about the app. */
+  tagline?: string;
+  /** Where its name leads. */
+  homeHref?: string;
+  /** The app's own columns. Three fit beside its name and Ecosystem on a desktop. */
+  sections?: { title: string; links: { label: string; href: string; external?: boolean }[] }[];
+  /** The apps in the row. Everyone's Bundu apps, unless they are given. */
+  apps?: { id: string; name: string; href: string; icon: string; tone?: string }[];
+  /** The ids of the invited apps this person belongs to. */
+  memberOf?: string[];
+  /** The year in the company line. This year, unless it is given. */
+  year?: number;
+  /** The search shortcut's keys, where `labels.keyboard` names `{search}`. */
+  searchKeys?: string;
+  /** The texts in the reader's language. English for each one left out. */
+  labels?: Partial<
+    Record<
+      "apps" | "here" | "ecosystem" | "openMukoko" | "standards" | "newTab" | "keyboard" | "legal",
+      string
+    >
+  >;
+}
+const slots = await filled(Astro.slots, ["logo", "languages", "controls", "notice", "credits"]);
+const html = draw("mzizi-footer", { year: new Date().getFullYear(), ...Astro.props }, slots);
+---
+
+<Fragment set:html={html} />

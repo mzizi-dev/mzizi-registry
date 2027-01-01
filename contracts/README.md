@@ -53,7 +53,7 @@ Every format that exists is tested against the contract, here:
 | ---------------------------- | -------------------- | ---- | ------- | --------------------------- | ------------------------------------ | -------------------------------------- |
 | `app/app-shell`              | AppShell             | N7   | 1.6.0   | `app-shell`                 | `app-shell` (contract)               | `app-shell` (contract)                 |
 | `app/header`                 | Header               | N7   | 1.2.0   | `mzizi-header`              | —                                    | `mzizi-header` (contract)              |
-| `app/bottom-nav`             | BottomNav            | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                    | —                                      |
+| `app/bottom-nav`             | BottomNav            | N7   | 1.4.0   | `mzizi-bottom-nav`          | —                                    | `mzizi-bottom-nav` (contract)          |
 | `app/update-prompt`          | UpdatePrompt         | N7   | 1.2.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (contract)       |
 | `app/side-nav`               | SideNav              | N7   | 1.2.1   | `app-side-nav`              | `app-side-nav` (contract)            | `app-side-nav` (contract)              |
 | `app/workspace-switcher`     | WorkspaceSwitcher    | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                                      |
@@ -116,6 +116,7 @@ Every format that exists is tested against the contract, here:
 | `app/profile-parts`          | ProfileParts         | N3   | 1.0.0   | `mzizi-profile-parts`       | —                                    | `mzizi-profile-parts` (contract)       |
 | `app/badge-display`          | BadgeDisplay         | N3   | 1.0.0   | `mzizi-badge-display`       | —                                    | `mzizi-badge-display` (contract)       |
 | `app/app-switcher`           | AppSwitcher          | N7   | 1.0.0   | `app-switcher`              | —                                    | `app-switcher` (contract)              |
+| `app/footer`                 | MziziFooter          | N7   | 1.0.0   | `mzizi-footer`              | —                                    | `mzizi-footer` (contract)              |
 
 ### The Discover Standard (`discover/`)
 
@@ -223,8 +224,6 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/cover-wash-header`     | CoverWashHeader       | N3   | 1.0.0   | `mzizi-cover-wash-header` | —                                    | `mzizi-cover-wash-header` (contract) |
 | `ui/card-deck`             | CardDeck              | N2   | 1.0.0   | `card-deck`               | —                                    | `card-deck` (contract)               |
 | `ui/tabs`                  | Tabs                  | N2   | 1.0.0   | `tabs`                    | `tabs` (slot)                        | `tabs` (contract)                    |
-
-> > > > > > > 9fa2e21204dfc81f1969ad652928a81b49c52c1c
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

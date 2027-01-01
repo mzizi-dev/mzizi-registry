@@ -305,6 +305,14 @@ describe("a row of tabs longer than its place", () => {
     expect(row.scrollLeft).toBe(before);
   });
 
+  test("wraps beside a name so long that no other can be partly in view", () => {
+    const row = views(0, 3);
+    lay(row, 278, [270, 200, 80]);
+    setupTabRows();
+    expect(row.dataset.row).toBe("wrap");
+    expect(row.style.getPropertyValue("--tab-room")).toBe("");
+  });
+
   test("wraps where the page's text is at 200%", () => {
     document.documentElement.style.fontSize = "32px";
     const row = views(0);
