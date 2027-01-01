@@ -62,7 +62,7 @@ export function MziziLessonCard({
         data-portal="https://mzizi.dev/components/mzizi-lesson-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="flex gap-3">
           <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
@@ -86,7 +86,7 @@ export function MziziLessonCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         locked && "opacity-60",
         onClick && "cursor-pointer",
         className

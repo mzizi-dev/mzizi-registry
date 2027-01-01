@@ -174,7 +174,7 @@ function MziziTrustMeter({
         data-loading
         role="meter"
         aria-label="Trust score"
-        className="animate-pulse space-y-3 rounded-lg bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-lg bg-card p-4 ring-1 ring-border"
       >
         <div className="h-3 w-20 rounded bg-muted" />
         <div className="h-2 rounded-full bg-muted" />
@@ -235,7 +235,7 @@ function MziziTrustMeter({
       aria-valuemax={1}
       aria-valuenow={trustScore}
       aria-valuetext={showScore ? undefined : LEVEL_LABEL[level]}
-      className={cn("rounded-lg bg-card p-4 text-card-foreground ring-1 ring-foreground/10", className)}
+      className={cn("rounded-lg bg-card p-4 text-card-foreground ring-1 ring-border", className)}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

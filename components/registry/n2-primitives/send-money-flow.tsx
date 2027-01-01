@@ -172,7 +172,7 @@ function SendMoneyFlow({
             <div className="flex gap-2">
               <button
                 onClick={onCancel}
-                className="h-12 flex-1 rounded-full border border-border text-sm font-medium transition-colors hover:bg-muted"
+                className="h-12 flex-1 rounded-full border border-border text-sm font-medium transition-colors hover:bg-foreground/6"
               >
                 Cancel
               </button>

@@ -83,7 +83,7 @@ function AuthorBioCard({
             className={cn(
               "h-8 shrink-0 rounded-full px-4 text-xs font-medium",
               isFollowing
-                ? "border border-border text-muted-foreground transition-colors hover:bg-muted"
+                ? "border border-border text-muted-foreground transition-colors hover:bg-foreground/6"
                 : "bg-primary text-primary-foreground"
             )}
           >

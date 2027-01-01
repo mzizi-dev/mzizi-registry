@@ -35,7 +35,7 @@ function CartItem({
         data-slot="cart-item"
         data-portal="https://mzizi.dev/components/cart-item"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -64,7 +64,7 @@ function CartItem({
           type="button"
           onClick={() => onQuantityChange(Math.max(1, quantity - 1))}
           disabled={quantity <= 1}
-          className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] border border-border text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50"
+          className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] border border-border text-muted-foreground transition-colors hover:bg-foreground/6 disabled:opacity-50"
           aria-label="Decrease quantity"
         >
           <Minus className="size-3.5" />
@@ -73,7 +73,7 @@ function CartItem({
         <button
           type="button"
           onClick={() => onQuantityChange(quantity + 1)}
-          className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] border border-border text-muted-foreground transition-colors hover:bg-muted"
+          className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] border border-border text-muted-foreground transition-colors hover:bg-foreground/6"
           aria-label="Increase quantity"
         >
           <Plus className="size-3.5" />

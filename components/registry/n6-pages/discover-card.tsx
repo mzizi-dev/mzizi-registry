@@ -124,7 +124,7 @@ export function DiscoverCard({
   )
   return (
     <Card
-      className="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-shadow duration-200 hover:shadow-sm has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring"
+      className="group/card relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors duration-200 hover:border-border-control has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring"
       data-slot="discover-card"
       data-variant={variant}
       data-media={onTop ? "top" : undefined}

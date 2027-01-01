@@ -187,7 +187,7 @@ export function MziziShareSheet({ title, text, url, onClose, className }: MziziS
     <div
       data-slot="mzizi-share-sheet"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-5 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-5 ring-1 ring-border",
         className
       )}
     >

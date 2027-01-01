@@ -57,7 +57,7 @@ function NovelCover({
           <img
             src={coverUrl}
             alt={title}
-            className="size-full object-cover transition-transform group-hover:scale-105"
+            className="size-full object-cover"
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-gradient-to-br from-muted to-muted/50 p-4 text-center text-sm font-medium text-muted-foreground">
@@ -82,7 +82,7 @@ function NovelCover({
       </div>
       {/* Info */}
       <div className="p-2">
-        <div className="line-clamp-2 text-sm leading-tight font-medium">{title}</div>
+        <div className="line-clamp-2 text-sm leading-normal font-medium">{title}</div>
         <div className="mt-0.5 truncate text-xs text-muted-foreground">{author}</div>
         {/* `type` (the WorkType — novel, manhwa, comic …) was destructured and
             never rendered, so a mixed library gave the reader no way to tell one

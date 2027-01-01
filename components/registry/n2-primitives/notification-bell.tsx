@@ -86,7 +86,7 @@ function NotificationBell({
                   key={notification.id}
                   onClick={() => onNotificationClick?.(notification)}
                   className={cn(
-                    "flex gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/50",
+                    "flex gap-3 px-4 py-3 text-left transition-colors hover:bg-foreground/6",
                     !notification.read && "bg-muted/30"
                   )}
                 >
@@ -94,7 +94,7 @@ function NotificationBell({
                   <div className="flex-1 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <p
-                        className={cn("text-sm leading-tight", !notification.read && "font-medium")}
+                        className={cn("text-sm leading-normal", !notification.read && "font-medium")}
                       >
                         {notification.title}
                       </p>

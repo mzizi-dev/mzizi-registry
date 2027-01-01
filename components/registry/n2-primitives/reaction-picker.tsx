@@ -61,7 +61,7 @@ function ReactionPicker({
               <button
                 key={emoji}
                 onClick={() => onReact?.(emoji)}
-                className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] text-base transition-colors hover:bg-muted"
+                className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] text-base transition-colors hover:bg-foreground/6"
               >
                 {emoji}
               </button>

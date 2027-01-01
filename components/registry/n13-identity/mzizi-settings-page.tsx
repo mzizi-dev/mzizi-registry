@@ -74,7 +74,7 @@ export function MziziSettingsPage({
                     "flex min-h-touch-min shrink-0 items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-sm font-medium transition-colors",
                     active === s.id
                       ? "bg-muted text-foreground"
-                      : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                      : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
                   )}
                 >
                   {s.icon && <span className="text-base">{s.icon}</span>}

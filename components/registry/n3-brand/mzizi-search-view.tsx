@@ -155,7 +155,7 @@ export function MziziSearchView({
             <button
               key={r.id}
               onClick={() => onResultClick?.(r)}
-              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5 text-left transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm,7px)] bg-muted">
                 {r.imageUrl ? (
@@ -202,7 +202,7 @@ export function MziziSearchView({
                       setLocalQuery(s)
                       onSearch?.(s)
                     }}
-                    className="flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
                   >
                     🕐 {s}
                   </button>

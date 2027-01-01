@@ -43,7 +43,7 @@ function AgendaView({
             {dayEvents.map((event, index) => (
               <div
                 key={index}
-                className="flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card px-3 py-2.5 ring-1 ring-foreground/10"
+                className="flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card px-3 py-2.5 ring-1 ring-border"
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <span className="truncate text-sm font-medium text-foreground">

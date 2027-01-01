@@ -69,7 +69,7 @@ export function MziziForecastCard({
         data-portal="https://mzizi.dev/components/mzizi-forecast-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
       >
         <div className="space-y-3 p-4">
           <div className="flex justify-between">

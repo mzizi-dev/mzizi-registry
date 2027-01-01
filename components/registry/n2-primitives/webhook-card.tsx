@@ -25,7 +25,7 @@ function WebhookCard({
         data-slot="webhook-card"
         data-portal="https://mzizi.dev/components/webhook-card"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -38,7 +38,7 @@ function WebhookCard({
       data-slot="webhook-card"
       data-status={status}
       className={cn(
-        "flex flex-col gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 text-card-foreground ring-1 ring-foreground/10",
+        "flex flex-col gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 text-card-foreground ring-1 ring-border",
         className
       )}
       {...props}

@@ -202,7 +202,7 @@ export function MziziImageGallery({
             <img
               src={img.src}
               alt={img.alt || ""}
-              className="size-full object-cover transition-transform hover:scale-105"
+              className="size-full object-cover"
             />
             {isLast && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/50">
@@ -281,7 +281,7 @@ export function MziziReaderMode({
       {/* Reading controls panel */}
       {showControls && (
         <div
-          className="mx-5 mb-4 flex items-center justify-between rounded-[var(--radius-card,14px)] p-3"
+          className="mx-5 mb-4 flex items-center justify-between rounded-[var(--radius-card,14px)] p-3.5"
           style={{
             backgroundColor:
               theme === "dark" ? "var(--card,#100F0E)" : theme === "light" ? "#F0F0F0" : "#EDE3CC",

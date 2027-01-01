@@ -91,7 +91,7 @@ export function BillingPage({
                 "rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1",
                 plan.isCurrent
                   ? "ring-2 ring-[var(--status-info,var(--color-cobalt,#00B0FF))]"
-                  : "ring-foreground/10"
+                  : "ring-border"
               )}
             >
               <p className="font-semibold">{plan.name}</p>

@@ -28,7 +28,7 @@ function ReviewCard({
         data-slot="review-card"
         data-portal="https://mzizi.dev/components/review-card"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -40,7 +40,7 @@ function ReviewCard({
     <div
       data-slot="review-card"
       className={cn(
-        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm text-card-foreground ring-1 ring-foreground/10",
+        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm text-card-foreground ring-1 ring-border",
         className
       )}
     >

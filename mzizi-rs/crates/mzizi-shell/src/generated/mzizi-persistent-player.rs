@@ -110,13 +110,13 @@ pub fn MziziPersistentPlayer(props: MziziPersistentPlayerProps) -> Element {
                 div { class: "flex shrink-0 items-center gap-2",
                     button {
                         "aria-label": if props.is_playing { "Pause" } else { "Play" },
-                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                         onclick: move |_| if props.is_playing { props.on_pause.call(()) } else { props.on_play.call(()) },
                         if props.is_playing { "\u{23F8}" } else { "\u{25B6}" }
                     }
                     button {
                         "aria-label": "Close player",
-                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted",
+                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6",
                         onclick: move |_| props.on_close.call(()),
                         "\u{2715}"
                     }

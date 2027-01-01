@@ -56,7 +56,7 @@ export function MziziCommuteCard({
         data-portal="https://mzizi.dev/components/mzizi-commute-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] border-l-2 border-l-muted bg-card p-4"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4"
       >
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-full bg-muted" />
@@ -75,7 +75,7 @@ export function MziziCommuteCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] rounded-[var(--radius-lg,14px)] border border-l-2 border-border border-l-[var(--color-gold,#FFD740)] bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}
@@ -87,7 +87,6 @@ export function MziziCommuteCard({
         <div className="min-w-0 flex-1">
           <p
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {label}
           </p>

@@ -454,7 +454,7 @@ class MziziHarnessBoundary extends React.Component<MziziHarnessProps, HarnessSta
           aria-label={`${name} loading`}
         >
           {skeleton || (
-            <div className="animate-pulse rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10">
+            <div className="animate-pulse rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-border">
               <div className="h-4 w-2/3 rounded-[var(--radius-inner,7px)] bg-foreground/[0.06]" />
               <div className="mt-2 h-3 w-full rounded-[var(--radius-inner,7px)] bg-foreground/[0.06]" />
               <div className="mt-2 h-3 w-1/2 rounded-[var(--radius-inner,7px)] bg-foreground/[0.06]" />
@@ -479,7 +479,7 @@ class MziziHarnessBoundary extends React.Component<MziziHarnessProps, HarnessSta
           aria-label={`${name} error`}
         >
           {fallback || (
-            <div className="flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center ring-1 ring-foreground/10">
+            <div className="flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center ring-1 ring-border">
               <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-[var(--color-terracotta)]/10">
                 <span className="text-lg text-terracotta-text">!</span>
               </div>

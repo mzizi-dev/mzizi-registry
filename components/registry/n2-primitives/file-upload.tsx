@@ -103,7 +103,7 @@ function FileUpload({
           "flex cursor-pointer flex-col items-center gap-2 rounded-[var(--radius-xl,17px)] border-2 border-dashed p-8 text-center transition-colors",
           isDragging
             ? "border-primary bg-primary/5"
-            : "border-border hover:border-primary/50 hover:bg-muted/30",
+            : "border-border hover:border-primary/50 hover:bg-foreground/6",
           disabled && "cursor-not-allowed opacity-50"
         )}
       >

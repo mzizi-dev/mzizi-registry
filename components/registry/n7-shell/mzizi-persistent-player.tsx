@@ -87,7 +87,7 @@ export function MziziPersistentPlayer({
           <button
             onClick={isPlaying ? onPause : onPlay}
             aria-label={isPlaying ? "Pause" : "Play"}
-            className="flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {isPlaying ? (
               <Pause size={20} fill="currentColor" />
@@ -98,7 +98,7 @@ export function MziziPersistentPlayer({
           <button
             onClick={onClose}
             aria-label="Close player"
-            className="flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted"
+            className="flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6"
           >
             <X size={16} />
           </button>

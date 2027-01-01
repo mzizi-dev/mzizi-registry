@@ -67,7 +67,7 @@ function MfaSetup({
       {step === 1 && (
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-sm font-medium text-foreground">Scan QR Code</h3>
-          <div className="overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-white p-3">
+          <div className="overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-white p-3.5">
             <img src={qrCodeUrl} alt="MFA QR Code" className="size-48" />
           </div>
           <div className="flex w-full flex-col gap-2">

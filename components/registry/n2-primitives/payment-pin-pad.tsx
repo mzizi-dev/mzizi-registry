@@ -119,7 +119,7 @@ function PaymentPinPad({
         <button
           onClick={handleBackspace}
           disabled={pin.length === 0}
-          className="flex size-16 items-center justify-center rounded-full text-lg text-muted-foreground hover:bg-muted disabled:opacity-30"
+          className="flex size-16 items-center justify-center rounded-full text-lg text-muted-foreground hover:bg-foreground/6 disabled:opacity-30"
           aria-label="Backspace"
         >
           ⌫

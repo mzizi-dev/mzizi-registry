@@ -111,7 +111,7 @@ export function MziziContentComposer({
                 {onAttachMedia && (
                   <button
                     onClick={onAttachMedia}
-                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
                     aria-label="Attach media"
                   >
                     📷
@@ -120,7 +120,7 @@ export function MziziContentComposer({
                 {onMention && (
                   <button
                     onClick={onMention}
-                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                    className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
                     aria-label="Mention someone"
                   >
                     @

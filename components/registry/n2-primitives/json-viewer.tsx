@@ -18,7 +18,7 @@ function JsonViewer({ className, data, initialExpanded = 2, ...props }: JsonView
       role="tree"
       aria-label="JSON data"
       className={cn(
-        "overflow-auto rounded-[var(--radius-xl,17px)] bg-card p-4 font-mono text-xs ring-1 ring-foreground/10",
+        "overflow-auto rounded-[var(--radius-xl,17px)] bg-card p-4 font-mono text-xs ring-1 ring-border",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ function JsonNode({
     return (
       <div>
         <span
-          className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm,7px)] hover:bg-muted/50"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm,7px)] hover:bg-foreground/6"
           onClick={() => setExpanded(!expanded)}
         >
           <ChevronRight
@@ -133,7 +133,7 @@ function JsonNode({
     return (
       <div>
         <span
-          className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm,7px)] hover:bg-muted/50"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm,7px)] hover:bg-foreground/6"
           onClick={() => setExpanded(!expanded)}
         >
           <ChevronRight

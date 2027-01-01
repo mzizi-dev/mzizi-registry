@@ -64,7 +64,7 @@ function LogViewer({ className, entries, maxHeight = "400px", ...props }: LogVie
       aria-label="Logs"
       aria-live="polite"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] bg-card ring-1 ring-border",
         className
       )}
       {...props}
@@ -98,7 +98,7 @@ function LogViewer({ className, entries, maxHeight = "400px", ...props }: LogVie
         {filtered.map((entry, index) => (
           <div
             key={index}
-            className="flex items-start gap-2 px-3 py-1 transition-colors hover:bg-muted/30"
+            className="flex items-start gap-2 px-3 py-1 transition-colors hover:bg-foreground/6"
           >
             <span className="shrink-0 text-muted-foreground tabular-nums select-none">
               {entry.timestamp}

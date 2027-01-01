@@ -102,7 +102,7 @@ function AppointmentCard({
             {onReschedule && status === "scheduled" && (
               <button
                 onClick={onReschedule}
-                className="h-8 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-muted"
+                className="h-8 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-foreground/6"
               >
                 Reschedule
               </button>

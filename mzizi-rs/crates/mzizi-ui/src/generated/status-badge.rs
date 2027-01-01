@@ -98,7 +98,7 @@ const BADGE_BASE: &str = "h-6 gap-2 rounded-md border border-transparent px-3.5 
 
 /// The `Badge` outline variant's classes.
 const BADGE_OUTLINE: &str =
-    "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground bg-input/30";
+    "border-border text-foreground [a]:hover:bg-secondary [a]:hover:text-muted-foreground bg-input/30";
 
 /// The status badge's own classes: a pill in small mono capitals.
 const STATUS_BASE: &str =

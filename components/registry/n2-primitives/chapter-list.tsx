@@ -44,7 +44,7 @@ function ChapterList({
             "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-left text-sm transition-colors",
             ch.id === currentChapterId
               ? "bg-primary/10 font-medium text-primary"
-              : "hover:bg-muted",
+              : "hover:bg-foreground/6",
             ch.locked && "cursor-not-allowed opacity-50",
             ch.read && ch.id !== currentChapterId && "text-muted-foreground"
           )}

@@ -110,7 +110,7 @@ export function LogsPage({
             "min-h-control-sm pointer-coarse:min-h-touch-min rounded px-2 py-1 text-xs font-medium transition-colors",
             activeLevel === "all"
               ? "bg-muted text-foreground"
-              : "text-muted-foreground hover:bg-muted"
+              : "text-muted-foreground hover:bg-foreground/6"
           )}
         >
           All
@@ -121,7 +121,7 @@ export function LogsPage({
             onClick={() => onLevelChange?.(l)}
             className={cn(
               "min-h-control-sm pointer-coarse:min-h-touch-min rounded px-2 py-1 font-mono text-xs font-medium transition-colors",
-              activeLevel === l ? "bg-muted" : "hover:bg-muted"
+              activeLevel === l ? "bg-muted" : "hover:bg-foreground/6"
             )}
             style={{ color: LEVEL_COLORS[l] }}
           >

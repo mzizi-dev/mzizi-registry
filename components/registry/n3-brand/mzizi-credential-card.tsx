@@ -66,7 +66,7 @@ function MziziCredentialCard({
         data-portal="https://mzizi.dev/components/mzizi-credential-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-full bg-muted" />
@@ -92,8 +92,8 @@ function MziziCredentialCard({
       onClick={onClick}
       className={cn(
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10 transition-shadow",
-        onClick && "cursor-pointer hover:shadow-md",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-border transition-shadow",
+        onClick && "cursor-pointer hover:ring-border-control",
         className
       )}
     >

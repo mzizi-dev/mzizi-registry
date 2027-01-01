@@ -146,7 +146,7 @@ pub fn MziziCommandPalette(props: MziziCommandPaletteProps) -> Element {
                             button {
                                 key: "{item.id}",
                                 role: "option",
-                                class: "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
+                                class: "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-muted focus-visible:outline-none",
                                 onclick: {
                                     let id = item.id.clone();
                                     move |_| { props.on_select.call(id.clone()); props.on_open_change.call(false); }
@@ -164,7 +164,7 @@ pub fn MziziCommandPalette(props: MziziCommandPaletteProps) -> Element {
                             button {
                                 key: "{item.id}",
                                 role: "option",
-                                class: "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
+                                class: "flex min-h-[48px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-muted focus-visible:outline-none",
                                 onclick: {
                                     let id = item.id.clone();
                                     move |_| { props.on_select.call(id.clone()); props.on_open_change.call(false); }

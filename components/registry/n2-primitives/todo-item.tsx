@@ -45,7 +45,7 @@ function TodoItem({
         data-slot="todo-item"
         data-portal="https://mzizi.dev/components/todo-item"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -58,7 +58,7 @@ function TodoItem({
       data-slot="todo-item"
       data-completed={completed || undefined}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-muted/50",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-foreground/6",
         className
       )}
       {...props}

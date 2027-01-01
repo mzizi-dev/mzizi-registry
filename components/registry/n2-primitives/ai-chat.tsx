@@ -106,7 +106,7 @@ function AiChat({
                     key={prompt}
                     type="button"
                     onClick={() => onSend?.(prompt)}
-                    className="rounded-[var(--radius-xl,17px)] border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="rounded-[var(--radius-xl,17px)] border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors outline-none hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {prompt}
                   </button>

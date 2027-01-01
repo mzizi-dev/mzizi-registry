@@ -32,7 +32,7 @@ function NoteCard({
         data-slot="note-card"
         data-portal="https://mzizi.dev/components/note-card"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -45,7 +45,7 @@ function NoteCard({
       data-slot="note-card"
       data-color={color}
       className={cn(
-        "flex flex-col gap-2 rounded-[var(--radius-xl,17px)] bg-card p-4 ring-1 ring-foreground/10",
+        "flex flex-col gap-2 rounded-[var(--radius-xl,17px)] bg-card p-4 ring-1 ring-border",
         color ? `border-t-4 ${mineralBorders[color]}` : "",
         className
       )}

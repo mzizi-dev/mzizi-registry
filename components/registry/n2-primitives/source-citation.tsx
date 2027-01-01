@@ -46,7 +46,7 @@ function SourceCitation({
       data-slot="source-citation"
       data-portal="https://mzizi.dev/components/source-citation"
       className={cn(
-        "group flex flex-col gap-2 rounded-[var(--radius-xl,17px)] bg-card p-3 text-sm ring-1 ring-foreground/10",
+        "group flex flex-col gap-2 rounded-[var(--radius-xl,17px)] bg-card p-3.5 text-sm ring-1 ring-border",
         className
       )}
       {...props}

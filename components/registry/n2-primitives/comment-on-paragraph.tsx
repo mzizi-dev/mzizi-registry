@@ -61,13 +61,13 @@ function CommentOnParagraph({
     <div
       data-slot="comment-on-paragraph"
       className={cn(
-        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3 shadow-lg",
+        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3.5 shadow-lg",
         className
       )}
       {...props}
     >
       {/* Highlighted text reference */}
-      <div className="mb-2 line-clamp-2 border-l-2 border-[var(--color-cobalt,#00B0FF)] pl-2 text-xs text-muted-foreground italic">
+      <div className="mb-2 line-clamp-2 border-l-2 border-border pl-2 text-xs text-muted-foreground italic">
         "{highlightedText}"
       </div>
 

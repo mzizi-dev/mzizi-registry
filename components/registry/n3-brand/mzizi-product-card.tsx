@@ -25,7 +25,7 @@ function ProductCard({
     <div
       data-slot="product-card"
       className={cn(
-        "group/product flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground ring-1 ring-foreground/10 transition-shadow hover:shadow-md",
+        "group/product flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground ring-1 ring-border transition-shadow hover:ring-border-control",
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ function ProductCard({
         <img
           src={image}
           alt={title}
-          className="size-full object-cover transition-transform group-hover/product:scale-105"
+          className="size-full object-cover"
         />
         {badge && (
           <span className="absolute top-3 left-3 rounded-4xl bg-[var(--color-cobalt)] px-2.5 py-0.5 text-xs font-medium text-white">

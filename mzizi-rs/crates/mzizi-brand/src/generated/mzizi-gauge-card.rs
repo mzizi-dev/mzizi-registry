@@ -178,7 +178,7 @@ pub fn MziziGaugeCard(props: MziziGaugeCardProps) -> Element {
                 "data-portal": "https://mzizi.dev/components/mzizi-gauge-card",
                 "data-loading": "",
                 role: "article",
-                class: "flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10",
+                class: "flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border",
                 div { class: "size-16 rounded-full bg-muted" }
                 div { class: "h-3 w-16 rounded bg-muted" }
                 div { class: "h-2.5 w-24 rounded bg-muted" }
@@ -190,7 +190,7 @@ pub fn MziziGaugeCard(props: MziziGaugeCardProps) -> Element {
         .clone()
         .unwrap_or_else(|| props.mineral.stroke().to_owned());
     let now = clamp_percent(props.percent).round();
-    let base = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+    let base = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-border transition-shadow hover:ring-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
     let root = if props.class.is_empty() {
         base.to_owned()
     } else {

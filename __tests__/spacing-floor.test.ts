@@ -310,7 +310,7 @@ describe("the contract runner holds the spacing floor", () => {
     const controls: [string, string][] = [
       ["app-toolbar-menu", "<summary"],
       ["app-data-table", "<summary"],
-      ["app-quick-search", "transition-colors hover:bg-muted"],
+      ["app-quick-search", "transition-colors hover:bg-secondary"],
       ["app-top-bar-action", "inline-flex h-control-sm"],
       ["app-command-palette", "gap-2.5 rounded-sm"],
       ["app-command-palette", "text-caption font-medium text-muted-foreground"],

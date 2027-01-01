@@ -10,10 +10,10 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks; without an input fill it uses the card's):
- *   --border --border-control --card --destructive-text --foreground --fs-body
- *   --fs-body-lg --fs-small --input --muted --muted-foreground --primary
- *   --radius-unit
- *   --ring --space-card --space-control-gap --space-field-x --space-label-gap
+ *   --border --border-control --card --destructive-text --foreground
+ *   --fs-body --fs-body-lg --fs-small --input --muted --muted-foreground
+ *   --primary --radius-unit --ring --secondary --space-card
+ *   --space-control-gap --space-field-x --space-label-gap
  *   --status-danger-container --status-danger-on-container
  *   --status-info-container --status-info-on-container
  *   --status-success-container --status-success-on-container
@@ -127,7 +127,7 @@ section[data-slot="order-summary"],
     &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   }
   &:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
-  @media (hover: hover) { &:hover { background-color: var(--muted); } }
+  @media (hover: hover) { &:hover { background-color: var(--secondary); } }
 }
 [data-slot="payment-method-mark"] {
   display: grid;

@@ -998,11 +998,11 @@
   /* ── ELEVATION — 8 rungs ─────────────────────────────────────────────────── */
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
-  --elevation-md: 0 5px 12px rgba(0, 0, 0, 0.2);
-  --elevation-lg: 0 9px 24px rgba(0, 0, 0, 0.25);
-  --elevation-xl: 0 21px 60px rgba(0, 0, 0, 0.4);
-  --elevation-2xl: 0 27px 51px -12px rgba(0, 0, 0, 0.25);
+  --elevation-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --elevation-md: 0 3px 9px rgba(20, 20, 19, 0.08);
+  --elevation-lg: 0 5px 21px rgba(20, 20, 19, 0.1);
+  --elevation-xl: 0 9px 35px rgba(20, 20, 19, 0.12);
+  --elevation-2xl: 0 21px 49px -12px rgba(20, 20, 19, 0.18);
   --elevation-inner: inset 0 2px 5px rgba(20, 20, 19, 0.06);
   --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
 
@@ -1404,6 +1404,15 @@
   --destructive-text: #f4c2bf; /* derived: #F2B8B5 measures Lc 70.5 against base / surface / card; walked toward #FFFFFF to Lc 75 and 7:1 */
   --status-error: var(--destructive);
   --border-control: #807f7d; /* derived: #393734 measures Lc 0.0 against pitch / void / base / surface / container / overlay / raised / muted / wash / background / card / popover / sidebar; walked toward #FFFFFF to Lc 30 and 3:1 */
+
+  /* ── ELEVATION — black and deeper, so a layer that floats still shows on a dark page ── */
+  --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
+  --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
+  --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
+  --elevation-2xl: 0 21px 49px -12px rgba(0, 0, 0, 0.6);
+  --elevation-inner: inset 0 2px 5px rgba(0, 0, 0, 0.3);
 
   /* ── UNRESOLVED — the registry and /v1/brand disagree; this is NOT a ruling ── */
   /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: #393734

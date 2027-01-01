@@ -216,7 +216,7 @@ function NotificationCenterFull({
                               data-mention={!!n.mention}
                               data-selected={isSelected}
                               className={cn(
-                                "flex items-start gap-3 border-b px-4 py-3 transition-colors last:border-b-0 focus-within:bg-muted/60 hover:bg-muted/60",
+                                "flex items-start gap-3 border-b px-4 py-3 transition-colors last:border-b-0 focus-within:bg-muted/60 hover:bg-foreground/6",
                                 !n.read && "bg-accent/30",
                                 isSelected && "bg-primary/10"
                               )}

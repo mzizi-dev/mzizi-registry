@@ -51,7 +51,7 @@ function NearbyList({
           key={item.id}
           role="listitem"
           onClick={() => onItemClick?.(item.id)}
-          className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-3 text-left transition-colors hover:bg-muted/30"
+          className="flex w-full items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-3 text-left transition-colors hover:bg-foreground/6"
         >
           {item.imageUrl && (
             <div className="size-12 shrink-0 overflow-hidden rounded-[var(--radius-sm,7px)] bg-muted">

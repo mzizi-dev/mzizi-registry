@@ -29,8 +29,8 @@ function MapCard({
       data-slot="map-card"
       data-portal="https://mzizi.dev/components/map-card"
       className={cn(
-        "flex gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3 shadow-md",
-        onTap && "cursor-pointer transition-colors hover:bg-muted/30",
+        "flex gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3.5 shadow-md",
+        onTap && "cursor-pointer transition-colors hover:bg-foreground/6",
         className
       )}
       onClick={onTap}

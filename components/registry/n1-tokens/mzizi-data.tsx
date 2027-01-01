@@ -242,7 +242,7 @@ export function MziziListView<T>({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="min-h-12 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50"
+            className="min-h-12 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/6 disabled:opacity-50"
           >
             {loading ? "Refreshing…" : "Refresh"}
           </button>
@@ -256,9 +256,9 @@ export function MziziListView<T>({
             <div
               key={i}
               className={cn(
-                "animate-pulse rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+                "animate-pulse rounded-[var(--radius-card,14px)] bg-card ring-1 ring-border",
                 skeletonVariant === "row"
-                  ? "flex items-center gap-3 border-l-4 border-l-foreground/[0.06] py-3 pr-4 pl-3"
+                  ? "flex items-center gap-3 p-3.5"
                   : "aspect-video"
               )}
             >
@@ -278,7 +278,7 @@ export function MziziListView<T>({
 
       {/* Error state */}
       {error && (
-        <div className="flex items-center gap-3 rounded-[var(--radius-card,14px)] border-l-4 border-l-[var(--color-terracotta)] bg-card px-4 py-3 ring-1 ring-foreground/10">
+        <div className="flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 ring-1 ring-border">
           <div className="min-w-0 flex-1">
             <div className="text-sm font-medium text-foreground">Something went wrong</div>
             <div className="mt-0.5 text-xs text-muted-foreground">

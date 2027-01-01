@@ -16,10 +16,12 @@ interface ReminderCardProps extends React.ComponentProps<"div"> {
 }
 
 const priorityColors = {
-  low: "border-l-[var(--color-cobalt,#00B0FF)]",
-  medium: "border-l-[var(--color-gold,#FFD740)]",
-  high: "border-l-[var(--color-terracotta)]",
+  low: "bg-[var(--color-cobalt,#00B0FF)]",
+  medium: "bg-[var(--color-gold,#FFD740)]",
+  high: "bg-[var(--color-terracotta)]",
 }
+
+const priorityLabels = { low: "Low priority", medium: "Medium priority", high: "High priority" }
 
 function ReminderCard({
   title,
@@ -43,15 +45,24 @@ function ReminderCard({
       data-portal="https://mzizi.dev/components/reminder-card"
       role="alert"
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border bg-card p-4",
-        priority ? `border-l-[3px] ${priorityColors[priority]}` : "border-border",
+        "rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
         className
       )}
       {...props}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-sm font-medium">{title}</div>
+          <div className="flex items-center gap-2 text-sm font-medium">
+            {priority && (
+              <span
+                data-slot="reminder-card-priority"
+                role="img"
+                aria-label={priorityLabels[priority]}
+                className={cn("size-2 shrink-0 rounded-full", priorityColors[priority])}
+              />
+            )}
+            {title}
+          </div>
           <div
             className={cn(
               "text-xs",

@@ -126,7 +126,7 @@ pub fn MziziNotificationCenter(props: MziziNotificationCenterProps) -> Element {
                     }
                     button {
                         "aria-label": "Close",
-                        class: "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                        class: "flex size-8 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                         onclick: move |_| props.on_open_change.call(false),
                         "\u{2715}"
                     }

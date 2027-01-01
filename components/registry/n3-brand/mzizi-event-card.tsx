@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /**
  * EventCard — an event at a glance: category, title, time and place, with an optional
- * description, price (or "Free") and share action. The left rule is the event's mineral.
+ * description, price (or "Free") and share action. A dot before the category (or the title, with none) is the event's mineral.
  *
  * #543 (Kweli): `price` / `free`, `description` and `share` slots, and all seven minerals
  * (cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper).
@@ -15,13 +15,13 @@ type EventMineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 /* Complete literal class strings, so Tailwind generates every one. */
 const mineralColors: Record<EventMineral, string> = {
-  cobalt: "border-l-[var(--color-cobalt)]",
-  tanzanite: "border-l-[var(--color-tanzanite)]",
-  malachite: "border-l-[var(--color-malachite)]",
-  gold: "border-l-[var(--color-gold)]",
-  terracotta: "border-l-[var(--color-terracotta)]",
-  sodalite: "border-l-[var(--color-sodalite)]",
-  copper: "border-l-[var(--color-copper)]",
+  cobalt: "bg-[var(--color-cobalt)]",
+  tanzanite: "bg-[var(--color-tanzanite)]",
+  malachite: "bg-[var(--color-malachite)]",
+  gold: "bg-[var(--color-gold)]",
+  terracotta: "bg-[var(--color-terracotta)]",
+  sodalite: "bg-[var(--color-sodalite)]",
+  copper: "bg-[var(--color-copper)]",
 }
 
 interface EventCardProps extends Omit<React.ComponentProps<"div">, "title"> {
@@ -58,23 +58,33 @@ function EventCard({
 }: EventCardProps) {
   const cost = free ? freeLabel : price
   const hasCost = free || (price != null && price !== "")
+  const dot = (
+    <span
+      data-slot="event-card-mineral"
+      aria-hidden="true"
+      className={cn("size-2 shrink-0 rounded-full", mineralColors[mineral] ?? mineralColors.cobalt)}
+    />
+  )
   return (
     <div
       data-slot="event-card"
       data-mineral={mineral}
       className={cn(
-        "flex flex-col gap-2 rounded-lg border-l-4 bg-card py-2.5 pr-4 pl-3 ring-1 ring-foreground/10",
-        mineralColors[mineral] ?? mineralColors.cobalt,
+        "flex flex-col gap-2 rounded-lg bg-card p-3.5 ring-1 ring-border",
         className
       )}
       {...props}
     >
       {category && (
-        <span className="text-sm font-medium tracking-wider text-muted-foreground uppercase">
+        <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          {dot}
           {category}
         </span>
       )}
-      <h4 className="text-sm font-medium text-foreground">{title}</h4>
+      <h4 className="flex items-center gap-2 text-sm font-medium text-foreground">
+        {!category && dot}
+        {title}
+      </h4>
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-2">
           <Clock className="size-3" aria-hidden="true" />

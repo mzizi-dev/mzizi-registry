@@ -105,7 +105,7 @@ function TypographySmall({ className, ...props }: React.ComponentProps<"small">)
   return (
     <small
       data-slot="typography-small"
-      className={cn("text-sm leading-none font-medium", className)}
+      className={cn("text-sm leading-normal font-medium", className)}
       {...props}
     />
   )

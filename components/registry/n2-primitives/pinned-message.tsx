@@ -36,7 +36,7 @@ function PinnedMessage({
       aria-label="Pinned message"
       className={cn(
         "flex items-center gap-3 border-b border-border bg-muted/30 px-4 py-2 text-sm",
-        onNavigate && "cursor-pointer transition-colors hover:bg-muted/50",
+        onNavigate && "cursor-pointer transition-colors hover:bg-foreground/6",
         className
       )}
       onClick={onNavigate}
@@ -64,7 +64,7 @@ function PinnedMessage({
             e.stopPropagation()
             onUnpin()
           }}
-          className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
           aria-label="Unpin message"
         >
           ×

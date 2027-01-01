@@ -68,7 +68,7 @@ export function MziziGroupCard({
         data-slot="mzizi-group-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
       >
         <div className="h-20 bg-muted" />
         <div className="space-y-2 p-4">
@@ -89,7 +89,7 @@ export function MziziGroupCard({
       onClick={onClick}
       style={animStyle}
       className={cn(
-        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card text-card-foreground transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card text-card-foreground transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}

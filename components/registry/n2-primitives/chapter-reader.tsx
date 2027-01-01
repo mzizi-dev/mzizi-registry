@@ -152,7 +152,7 @@ function ChapterReader({
         {onBookmark && (
           <button
             onClick={onBookmark}
-            className="mt-3 inline-flex h-8 items-center gap-2 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-muted"
+            className="mt-3 inline-flex h-8 items-center gap-2 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-foreground/6"
             aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
           >
             {isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
@@ -176,7 +176,7 @@ function ChapterReader({
           {hasPrev && onPrevChapter ? (
             <button
               onClick={onPrevChapter}
-              className="h-12 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-muted"
+              className="h-12 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-foreground/6"
             >
               ← Previous
             </button>

@@ -75,7 +75,7 @@ export function AdminPage({
                 "flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm transition-colors",
                 activeNav === item.key
                   ? "bg-muted font-medium text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
               )}
             >
               <div className="flex items-center gap-2">

@@ -49,7 +49,7 @@ function NftCard({
           <img
             src={imageUrl}
             alt={name}
-            className="size-full object-cover transition-transform group-hover:scale-105"
+            className="size-full object-cover"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-2xl text-muted-foreground">

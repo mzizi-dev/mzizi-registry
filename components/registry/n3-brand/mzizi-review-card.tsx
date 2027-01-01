@@ -83,7 +83,7 @@ export function MziziReviewCard({
         data-portal="https://mzizi.dev/components/mzizi-review-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="flex items-center gap-2.5">
           <div className="size-9 rounded-full bg-muted" />
@@ -154,7 +154,7 @@ export function MziziReviewCard({
               "flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
               markedHelpful
                 ? "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))]/10 text-[var(--brand-accent,var(--color-malachite,#64FFDA))]"
-                : "min-h-[48px] text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                : "min-h-[48px] text-muted-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             )}
           >
             👍 Helpful{helpfulCount ? ` (${helpfulCount})` : ""}

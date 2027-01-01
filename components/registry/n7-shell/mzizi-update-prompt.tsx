@@ -121,8 +121,8 @@ export function MziziUpdatePrompt({
               className={cn(
                 DISMISS,
                 compact
-                  ? "min-h-[45px] px-3 hover:bg-muted"
-                  : "min-h-[48px] bg-muted px-4 hover:bg-muted/80"
+                  ? "min-h-[45px] px-3 hover:bg-foreground/6"
+                  : "min-h-[48px] bg-muted px-4 hover:bg-secondary"
               )}
             >
               Later

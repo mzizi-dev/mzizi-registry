@@ -68,7 +68,7 @@ export function MziziJobCard({
         data-portal="https://mzizi.dev/components/mzizi-job-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] border-l-2 border-l-muted bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="flex gap-3">
           <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
@@ -90,7 +90,7 @@ export function MziziJobCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-l-2 border-border border-l-[var(--color-gold,#FFD740)] bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}
@@ -106,7 +106,6 @@ export function MziziJobCard({
         <div className="min-w-0 flex-1">
           <h3
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {title}
           </h3>

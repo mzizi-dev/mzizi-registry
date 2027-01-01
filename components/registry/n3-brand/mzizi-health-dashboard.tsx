@@ -68,14 +68,14 @@ export function MziziHealthDashboard({
         data-loading
         role="region"
         aria-label="Health overview"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
       >
         <div className="border-b border-border px-4 py-3">
           <div className="h-4 w-1/3 rounded bg-muted" />
         </div>
         <div className="grid grid-cols-2 gap-px bg-border">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="space-y-2 bg-card p-3">
+            <div key={i} className="space-y-2 bg-card p-3.5">
               <div className="h-2.5 w-1/2 rounded bg-muted" />
               <div className="h-5 w-2/3 rounded bg-muted" />
             </div>
@@ -107,7 +107,7 @@ export function MziziHealthDashboard({
       {vitals.length > 0 && (
         <div className="grid grid-cols-2 gap-px bg-border">
           {vitals.slice(0, 4).map((v, i) => (
-            <div key={i} className="space-y-2 bg-card p-3">
+            <div key={i} className="space-y-2 bg-card p-3.5">
               <p className="text-sm text-muted-foreground">{v.label}</p>
               <p className="text-lg font-bold text-foreground">
                 {v.value}

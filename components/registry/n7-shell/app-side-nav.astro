@@ -48,7 +48,7 @@ const nextId = () => `${idPrefix}-tip-${++n}`;
 const describe = (item: NavItem) => item.description ?? item.summary;
 
 const row =
-  "group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min";
+  "group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min";
 const here =
   "bg-muted font-medium before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-[var(--app-accent,var(--primary))]";
 const icon = "h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground";
@@ -57,7 +57,7 @@ const locked =
   "relative flex min-h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min";
 const count = "shrink-0 text-caption font-medium tabular-nums text-muted-foreground";
 const tip =
-  "pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-snug text-background shadow-md";
+  "pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-normal text-background shadow-md";
 ---
 
 <nav aria-label={label} id={id} data-slot="side-nav" class="grid gap-3">

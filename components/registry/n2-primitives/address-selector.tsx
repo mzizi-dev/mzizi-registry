@@ -60,7 +60,7 @@ export function AddressSelector({
         <label
           key={a.id}
           data-slot="address-option"
-          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-foreground transition-colors hover:bg-muted has-[:checked]:border-primary has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50"
+          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-foreground transition-colors hover:bg-secondary has-[:checked]:border-primary has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50"
         >
           <input
             type="radio"
@@ -91,7 +91,7 @@ export function AddressSelector({
         <a
           href={addHref}
           data-slot="address-selector-add"
-          className="inline-flex min-h-control-sm pointer-coarse:min-h-touch-min items-center self-start rounded-full px-3.5 text-body-sm font-medium text-primary no-underline outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="inline-flex min-h-control-sm pointer-coarse:min-h-touch-min items-center self-start rounded-full px-3.5 text-body-sm font-medium text-primary no-underline outline-none hover:bg-foreground/6 focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {addLabel}
         </a>

@@ -70,7 +70,7 @@ export function MziziGaugeCard({
         data-portal="https://mzizi.dev/components/mzizi-gauge-card"
         data-loading
         role="article"
-        className="flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="size-16 rounded-full bg-muted" />
         <div className="h-3 w-16 rounded bg-muted" />
@@ -85,7 +85,7 @@ export function MziziGaugeCard({
       role="article"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-border transition-shadow hover:ring-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         className
       )}
     >

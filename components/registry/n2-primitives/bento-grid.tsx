@@ -26,7 +26,7 @@ const bentoGridVariants = cva("grid auto-rows-[minmax(180px,auto)] gap-4", {
 })
 
 const bentoTileVariants = cva(
-  "relative overflow-hidden rounded-lg border bg-card p-6 shadow-sm transition-all hover:shadow-md focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+  "relative overflow-hidden rounded-lg border border-border bg-card p-6 transition-colors hover:border-border-control focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
   {
     variants: {
       size: {

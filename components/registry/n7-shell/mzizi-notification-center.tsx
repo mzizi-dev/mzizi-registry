@@ -84,7 +84,7 @@ export function MziziNotificationCenter({
             <button
               onClick={() => onOpenChange(false)}
               aria-label="Close"
-              className="flex size-control-sm pointer-coarse:size-touch-min items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex size-control-sm pointer-coarse:size-touch-min items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <X size={16} />
             </button>

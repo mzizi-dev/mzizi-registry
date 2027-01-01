@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
    ✅ Radius: rounded-[var(--radius-lg,14px)] — THE Nyuchi card radius
    ✅ Inner radius: rounded-[var(--radius-md,12px)] for header/footer corners
    ✅ Colors: uses semantic tokens (card, card-foreground, foreground)
-   ✅ Border: ring-1 ring-foreground/10 — consistent across themes
+   ✅ Edge: ring-1 ring-border — one edge for every card, in both themes
    ✅ data-slot: present on all sub-components
    
    The card is the most composed primitive in the system.
@@ -34,7 +34,7 @@ function Card({
         data-portal="https://mzizi.dev/components/card"
         data-loading
         className={cn(
-          "group/card flex animate-pulse flex-col gap-4 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm ring-1 ring-foreground/10",
+          "group/card flex animate-pulse flex-col gap-4 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm ring-1 ring-border",
           size === "sm" && "gap-3 p-4",
           className
         )}
@@ -51,7 +51,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-6 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card py-6 text-sm text-card-foreground ring-1 ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-[var(--radius-md,12px)] *:[img:last-child]:rounded-b-[var(--radius-md,12px)]",
+        "group/card flex flex-col gap-6 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card py-6 text-sm text-card-foreground ring-1 ring-border has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-[var(--radius-md,12px)] *:[img:last-child]:rounded-b-[var(--radius-md,12px)]",
         className
       )}
       {...props}

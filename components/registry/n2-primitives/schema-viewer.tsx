@@ -73,7 +73,7 @@ function SchemaNode({
         type="button"
         onClick={() => hasChildren && setExpanded((e) => !e)}
         className={cn(
-          "flex items-center gap-2 rounded-[var(--radius-md,12px)] px-2 py-1 text-sm transition-colors hover:bg-muted",
+          "flex items-center gap-2 rounded-[var(--radius-md,12px)] px-2 py-1 text-sm transition-colors hover:bg-foreground/6",
           hasChildren ? "cursor-pointer" : "cursor-default"
         )}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}

@@ -47,7 +47,7 @@ function EndpointCard({
         data-slot="endpoint-card"
         data-portal="https://mzizi.dev/components/endpoint-card"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -59,7 +59,7 @@ function EndpointCard({
     <div
       data-slot="endpoint-card"
       className={cn(
-        "flex items-start gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 text-sm ring-1 ring-foreground/10 transition-colors",
+        "flex items-start gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 text-sm ring-1 ring-border transition-colors",
         deprecated && "opacity-60",
         className
       )}

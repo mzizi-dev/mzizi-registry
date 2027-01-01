@@ -447,13 +447,27 @@ export const LEADING = [
 export const SHADOW = [
   ["none", "none"],
   ["xs", "0 1px 2px rgba(20, 20, 19, 0.04)"],
-  ["sm", "0 1px 2px rgba(0, 0, 0, 0.15)"],
-  ["md", "0 5px 12px rgba(0, 0, 0, 0.2)"],
-  ["lg", "0 9px 24px rgba(0, 0, 0, 0.25)"],
-  ["xl", "0 21px 60px rgba(0, 0, 0, 0.4)"],
-  ["2xl", "0 27px 51px -12px rgba(0, 0, 0, 0.25)"], // Tailwind's shadow-2xl (25 / 50) on the Bundu Order
+  ["sm", "0 1px 2px rgba(20, 20, 19, 0.06)"],
+  ["md", "0 3px 9px rgba(20, 20, 19, 0.08)"],
+  ["lg", "0 5px 21px rgba(20, 20, 19, 0.1)"],
+  ["xl", "0 9px 35px rgba(20, 20, 19, 0.12)"],
+  ["2xl", "0 21px 49px -12px rgba(20, 20, 19, 0.18)"],
   ["inner", "inset 0 2px 5px rgba(20, 20, 19, 0.06)"],
   ["focus-ring", "0 0 0 2px var(--background), 0 0 0 5px var(--ring)"],
+] as const;
+
+/**
+ * Elevation in dark. A soft ink shadow does not show on a dark page, so these are black and deeper.
+ * Never make one from `--foreground`: in dark that is a light colour, and the shadow becomes a glow.
+ */
+export const SHADOW_DARK = [
+  ["xs", "0 1px 2px rgba(0, 0, 0, 0.2)"],
+  ["sm", "0 1px 2px rgba(0, 0, 0, 0.3)"],
+  ["md", "0 3px 9px rgba(0, 0, 0, 0.35)"],
+  ["lg", "0 5px 21px rgba(0, 0, 0, 0.45)"],
+  ["xl", "0 9px 35px rgba(0, 0, 0, 0.5)"],
+  ["2xl", "0 21px 49px -12px rgba(0, 0, 0, 0.6)"],
+  ["inner", "inset 0 2px 5px rgba(0, 0, 0, 0.3)"],
 ] as const;
 
 /** Motion — four durations, four easings, three staggers. Dual-named. */
@@ -2535,6 +2549,9 @@ function darkBlock(body: string, defaultPrimary: string): string {
 .dark,
 [data-theme="dark"] {
 ${body}
+
+${box("ELEVATION — black and deeper, so a layer that floats still shows on a dark page")}
+${SHADOW_DARK.map(([n, v]) => `  --elevation-${n}: ${v};`).join("\n")}
 ${disputed("dark", defaultPrimary)}
 }`;
 }
