@@ -374,6 +374,8 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-copy-button": "n6",
   "mzizi-core": "n2",
   "mzizi-core-events-server": "n2",
+  "mzizi-core-feedback-server": "n2",
+  "mzizi-core-forms-server": "n2",
   "mzizi-cover-header": "n3",
   "mzizi-cover-wash-header": "n3",
   "mzizi-create-listing": "n3",

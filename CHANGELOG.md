@@ -10,6 +10,16 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the rules under the calendars, the rating, toasts and notifications, in Rust (2027-01-01, #983)
+
+Refs #983, #978, #973. Two more families in `mzizi-core`. No component draws from them yet; their Astro and Rust builds follow.
+
+- **`forms`**: `calendar` (one set of date rules for both calendars: which month, which days can be chosen, what each day is called and what is on it) and `rating` (how full each star is, in tenths, so what is drawn is what is said).
+- **`feedback`**: `toasts` (how many are shown, which wait and when each goes; an error, or one with a button, stays until it is closed, and none goes in under four seconds) and `notification` (the picture, the tone and the two letters for a person with no picture).
+- `mzizi_core::date`: a day and a month with no clock and no time zone. The app says what today is.
+- Every word is passed in, so each part reads in any language.
+- `pnpm core:build` marks each family with the digest of its own source, so a change to one family no longer makes the others out of date.
+
 ### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
 
 Refs #978, #973. The rules under a component are now written once, in Rust, and every build draws from them. `mzizi-registration-card` is the first.

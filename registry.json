@@ -12928,6 +12928,68 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "The rules under what an app tells a person: toasts and notifications, as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
+      "docs": "Use it for: Drawing a notification on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-feedback-server",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-core-feedback-server.ts",
+          "target": "lib/mzizi-core-feedback-server.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
+          "Runs on a server that refuses to compile WebAssembly",
+          "Never sent to a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Drawing a notification on the server"]
+      },
+      "name": "mzizi-core-feedback-server",
+      "registryDependencies": [],
+      "title": "Mzizi Core Feedback Server",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "The rules under the forms: the calendars and the rating, as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
+      "docs": "Use it for: Drawing a calendar or a rating on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-forms-server",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-core-forms-server.ts",
+          "target": "lib/mzizi-core-forms-server.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
+          "Runs on a server that refuses to compile WebAssembly",
+          "Never sent to a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Drawing a calendar or a rating on the server"]
+      },
+      "name": "mzizi-core-forms-server",
+      "registryDependencies": [],
+      "title": "Mzizi Core Forms Server",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Cover image header with overlapping avatar or logo. Used by individual and org profile pages. Branded with mineral accents and verification badge slot. Extracted from individual-profile-page and org-profile-page. The cover is a real <img> (lazy and async by default; priority loads it eagerly with fetchpriority=\"high\" for LCP; coverAlt sets its alt, empty by default), the avatar box is drawn only when an avatar is given, and role=\"banner\" is opt-in (banner), because the header usually sits inside <main>, where a second banner landmark duplicates the page's own.",

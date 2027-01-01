@@ -1,0 +1,564 @@
+{
+  "$comment": "What the Rust core answers for toasts (mzizi-rs/crates/mzizi-core/src/feedback/toasts.rs). Rust and Node are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "nothing to say",
+      "input": { "props": {} },
+      "output": {
+        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "state": { "toasts": [], "last": 0 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one is shown",
+      "input": {
+        "props": {},
+        "state": null,
+        "action": { "do": "show", "value": "Saved", "kind": "success" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "success",
+              "text": "Saved",
+              "action": null,
+              "left": 5000
+            }
+          ],
+          "waiting": 0,
+          "next": 5000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "success",
+              "text": "Saved",
+              "action": null,
+              "left": 5000
+            }
+          ],
+          "last": 1
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "an error has no time",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "success",
+              "text": "Saved",
+              "action": null,
+              "left": 3000
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "show", "value": "Not sent", "kind": "error" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "success",
+              "text": "Saved",
+              "action": null,
+              "left": 3000
+            },
+            {
+              "id": 2,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "waiting": 0,
+          "next": 3000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "success",
+              "text": "Saved",
+              "action": null,
+              "left": 3000
+            },
+            {
+              "id": 2,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "last": 2
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one with a button has no time",
+      "input": {
+        "props": {},
+        "action": { "do": "show", "value": "Removed", "action": "Undo" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Removed",
+              "action": "Undo",
+              "left": null
+            }
+          ],
+          "waiting": 0,
+          "next": null,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Removed",
+              "action": "Undo",
+              "left": null
+            }
+          ],
+          "last": 1
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a fourth waits",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "1",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 3000
+            }
+          ],
+          "last": 3
+        },
+        "action": { "do": "show", "value": "4" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "1",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 3000
+            }
+          ],
+          "waiting": 1,
+          "next": 1000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "1",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 3000
+            },
+            {
+              "id": 4,
+              "kind": "info",
+              "text": "4",
+              "action": null,
+              "left": 5000
+            }
+          ],
+          "last": 4
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "time passes for those that are shown",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "1",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 3000
+            },
+            {
+              "id": 4,
+              "kind": "info",
+              "text": "4",
+              "action": null,
+              "left": 4000
+            }
+          ],
+          "last": 4
+        },
+        "action": { "do": "pass", "value": 1000 }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 4,
+              "kind": "info",
+              "text": "4",
+              "action": null,
+              "left": 4000
+            }
+          ],
+          "waiting": 0,
+          "next": 1000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 2,
+              "kind": "info",
+              "text": "2",
+              "action": null,
+              "left": 1000
+            },
+            {
+              "id": 3,
+              "kind": "info",
+              "text": "3",
+              "action": null,
+              "left": 2000
+            },
+            {
+              "id": 4,
+              "kind": "info",
+              "text": "4",
+              "action": null,
+              "left": 4000
+            }
+          ],
+          "last": 4
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one is closed",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "error",
+              "text": "Not sent",
+              "action": null,
+              "left": null
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "close", "value": "1" }
+      },
+      "output": {
+        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "state": { "toasts": [], "last": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a button is pressed",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Removed",
+              "action": "Undo",
+              "left": null
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "press", "value": "1" }
+      },
+      "output": {
+        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": 1 },
+        "state": { "toasts": [], "last": 1 },
+        "event": "press",
+        "say": null
+      }
+    },
+    {
+      "say": "one without a button is not",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 900
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "press", "value": "1" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 900
+            }
+          ],
+          "waiting": 0,
+          "next": 900,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 900
+            }
+          ],
+          "last": 1
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the same words start again",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 900
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "show", "value": "Saved" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 5000
+            }
+          ],
+          "waiting": 0,
+          "next": 5000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 5000
+            }
+          ],
+          "last": 1
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "they are all taken away",
+      "input": {
+        "props": {},
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Saved",
+              "action": null,
+              "left": 900
+            }
+          ],
+          "last": 1
+        },
+        "action": { "do": "clear" }
+      },
+      "output": {
+        "view": { "toasts": [], "waiting": 0, "next": null, "pressed": null },
+        "state": { "toasts": [], "last": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a kind nobody knows is something to know",
+      "input": {
+        "props": { "duration": 1, "limit": 1 },
+        "action": { "do": "show", "value": "Hello", "kind": "party" }
+      },
+      "output": {
+        "view": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Hello",
+              "action": null,
+              "left": 4000
+            }
+          ],
+          "waiting": 0,
+          "next": 4000,
+          "pressed": null
+        },
+        "state": {
+          "toasts": [
+            {
+              "id": 1,
+              "kind": "info",
+              "text": "Hello",
+              "action": null,
+              "left": 4000
+            }
+          ],
+          "last": 1
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "which one is missing",
+      "input": { "props": {}, "action": { "do": "close" } },
+      "output": { "error": "which toast is missing" }
+    }
+  ]
+}
