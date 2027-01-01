@@ -10,6 +10,8 @@
  */
 import type { ComponentProps } from "astro/types";
 
+import SectionErrorBoundary from "./section-error-boundary.astro";
+import { PAGE_ERROR } from "./section-error";
 import Tabs from "./mzizi-profile-tabs.astro";
 
 interface Props {
@@ -28,8 +30,8 @@ const { tabs, label, current, columns, section } = Astro.props;
 ---
 
 <div data-slot="mzizi-profile-page-layout" data-look="profile">
-  <slot name="card" />
+  <SectionErrorBoundary section="Profile"><slot name="card" /></SectionErrorBoundary>
   <Tabs tabs={tabs} label={label} current={current} columns={columns} section={section}>
-    <slot />
+    <SectionErrorBoundary {...PAGE_ERROR}><slot /></SectionErrorBoundary>
   </Tabs>
 </div>

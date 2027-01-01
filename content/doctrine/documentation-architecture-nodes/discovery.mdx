@@ -1,8 +1,8 @@
 ---
 _schemaVersion: "v1"
 covenant: "If the machine can't see it, it doesn't exist."
-currentVersion: 2
-description: "Search-engine and AI/agent optimisation — the machine-facing surface of every site. Owns social/preview images, structured data (schema.org JSON-LD), llms.txt, robots + sitemap, canonical and meta tags, and agent-readiness (MCP server-card, .well-known). N11 holds small logic-only components and no UI: mzizi-seo builds page metadata and Schema.org JSON-LD, in TypeScript and in Rust (the mzizi-discovery crate). Beyond that it rides whatever the shell renders, and it holds a constraint on the Rust direction — a client-rendered WASM target must prerender or server-render, or crawlers receive an empty document. A missing preview image or absent structured data is the biggest discoverability no-go: if crawlers, social scrapers and AI agents cannot parse a surface, it may as well not exist."
+currentVersion: 3
+description: "Search-engine and AI/agent optimisation — the machine-facing surface of every site. Owns social/preview images, structured data (schema.org JSON-LD), llms.txt, robots + sitemap, canonical and meta tags, and agent-readiness (MCP server-card, .well-known). N11 has no UI and holds no components of its own: mzizi-seo, in N3, builds page metadata and Schema.org JSON-LD, in TypeScript and in Rust (the mzizi-discovery crate). Beyond that it rides whatever the shell renders, and it holds a constraint on the Rust direction — a client-rendered WASM target must prerender or server-render, or crawlers receive an empty document. A missing preview image or absent structured data is the biggest discoverability no-go: if crawlers, social scrapers and AI agents cannot parse a surface, it may as well not exist."
 dnaRole: "documentation"
 doctrineVersion: "4.2.0"
 helix_model: "double-helix"

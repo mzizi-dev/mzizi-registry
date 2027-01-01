@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 // L8 ASSURANCE — wired into the root layout
 // import { initRum } from "@/lib/assurance/mzizi-rum"
 // import { getErrorTracker } from "@/lib/assurance/mzizi-error-tracker"
@@ -78,7 +79,10 @@ export function MziziRootLayout({
         {/*     <LiveRegionPortal /> */}
         {/*     <MziziConnectivityBar /> */}
         {/*     <MziziToastProvider> */}
-        {children}
+        {/* The last one: what no shell or page held. */}
+        <SectionErrorBoundary section="This page" message="Try again, or go back to the last page.">
+          {children}
+        </SectionErrorBoundary>
         {/*     </MziziToastProvider> */}
         {/*   </SidebarProvider> */}
         {/* </MziziThemeProvider> */}

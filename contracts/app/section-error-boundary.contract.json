@@ -1,0 +1,301 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/section-error-boundary",
+  "title": "SectionErrorBoundary",
+  "version": "1.0.0",
+  "node": 5,
+  "kind": "pattern",
+  "summary": "Holds one part of a page, so that the page stays up when the part fails. The failed part draws its own calm version in the room it had, with a way to try again, and the failure is reported to whoever runs the app.",
+  "implementations": {
+    "astro": {
+      "registry": "section-error-boundary",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/SectionErrorBoundary.astro",
+      "since": "3.0.0"
+    },
+    "tsx": {
+      "registry": "section-error-boundary",
+      "identity": "slot+role",
+      "divergences": [
+        "It is a class component with \"use client\", because only one of those can catch what React draws. Its failed and not found versions keep every clause and check here (`__tests__/components/section-error-boundary.test.tsx`).",
+        "Trying again draws the part again, with a button, in place of loading the page again with a link.",
+        "`fallback` is a prop, also a function that gets the error and `retry`. It adds `pending`, `resetKey`, `onRetry` and `onError`."
+      ]
+    },
+    "rs": null,
+    "related": [
+      "error-boundary",
+      "mzizi-section",
+      "app-state-message",
+      "mzizi-error-page"
+    ]
+  },
+  "props": [
+    {
+      "name": "section",
+      "type": "string",
+      "required": true,
+      "description": "The part's name as a reader knows it, such as \"Search\" or \"Latest events\". It starts the title, and it names the part in the report."
+    },
+    {
+      "name": "size",
+      "type": "\"section\" | \"inline\"",
+      "required": false,
+      "default": "section",
+      "values": ["section", "inline"],
+      "description": "`inline` is one small button, for a part that stands in a bar."
+    },
+    {
+      "name": "look",
+      "type": "\"card\" | \"plain\"",
+      "required": false,
+      "default": "card",
+      "values": ["card", "plain"],
+      "description": "`plain` draws no edge or fill, for standing inside a card."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "values": [2, 3, 4],
+      "description": "Heading level of the title."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "Draws the failed or the not found version at once, for a request that the page knows went wrong."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "The title, in place of \"<section> couldn't load\"."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "What to do next, in place of the usual words."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "required": false,
+      "default": "Try again",
+      "description": "The words of the button."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. The page's own address when left out."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The part. Drawn as it is while it works, with no element around it."
+    },
+    {
+      "name": "fallback",
+      "description": "The part's own error version, in place of this one."
+    }
+  ],
+  "behaviour": [
+    "While the part works, it adds nothing to the page.",
+    "When the part throws, only the part is replaced. What is around it is drawn as usual.",
+    "Every failure is written to the log with the part's name, and given to every listener that `onSectionError` added. The reader is never shown the error's own words.",
+    "An error that carries `status: 404` draws the not found version, which has nothing to try again.",
+    "What a framework throws on purpose, such as Next.js's `redirect()` and `notFound()`, passes through.",
+    "Astro: on a page built ahead of time a failure stops the build, so the last good page stays up.",
+    "Astro: the slot is sent when all of it is ready. Wrap a slow part by itself.",
+    "Astro: a part that fails waits for the boundaries drawn after it, and sends again the scripts of any that were lost with it.",
+    "React: trying again draws the part again, keeps the keyboard where it was, and says so when it fails again. Going to another page, or a new `resetKey`, clears the failure.",
+    "React: `onSectionRetry` runs when the reader tries again. Ask for the page's data again there, such as with Next.js's `router.refresh()`: what a server component threw stays thrown until the server is asked again."
+  ],
+  "states": {
+    "default": {
+      "description": "The part failed.",
+      "props": {
+        "section": "Latest events",
+        "state": "failed"
+      }
+    },
+    "missing": {
+      "description": "What the part shows isn't there.",
+      "props": {
+        "section": "Ticket",
+        "state": "missing"
+      }
+    },
+    "inline": {
+      "props": {
+        "section": "Search",
+        "state": "failed",
+        "size": "inline"
+      }
+    },
+    "inline-missing": {
+      "props": {
+        "section": "Search",
+        "state": "missing",
+        "size": "inline"
+      }
+    },
+    "plain": {
+      "props": {
+        "section": "Latest events",
+        "state": "failed",
+        "look": "plain",
+        "level": 3
+      }
+    },
+    "words": {
+      "description": "The app's own words.",
+      "props": {
+        "section": "Ratidzo",
+        "state": "failed",
+        "title": "Hatina kukwanisa kuratidza zviitiko",
+        "message": "Edza zvakare mushure menguva pfupi.",
+        "retryLabel": "Edza zvakare",
+        "retryHref": "/events"
+      }
+    },
+    "working": {
+      "description": "Nothing failed: the part, and nothing else.",
+      "props": {
+        "section": "Latest events"
+      },
+      "slots": {
+        "default": "<p id=\"part\">Three events this week</p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["alert (section)", "status (inline)"],
+    "keyboard": [
+      "Tab reaches the button, or the link in Astro.",
+      "React: after trying again, focus goes to the part, or to the new button when it failed again."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The inline button's name says which part failed, because its words don't.",
+      "The title is a heading, so the failed part is still in the page's outline."
+    ],
+    "wcag": ["1.3.1", "2.4.3", "2.4.6", "2.5.3", "2.5.8", "3.3.1", "4.1.3"]
+  },
+  "density": [
+    {
+      "part": "try again",
+      "select": "[data-slot=\"button\"]",
+      "fine": 33,
+      "coarse": 42
+    },
+    {
+      "part": "try again, inline",
+      "state": "inline",
+      "select": "[data-slot=\"button\"]",
+      "fine": 33,
+      "coarse": 42
+    }
+  ],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--foreground",
+      "--border",
+      "--card",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "None. A failed part is calm: it takes the card's look, never a red one, and its words say what happened.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything in the Astro build: trying again is a link to the page's own address."
+  },
+  "responsive": ["Fills the room the part had, from 320px up."],
+  "contract": "contract\n  slot is \"section-error-boundary\"\n  role is \"alert\"\n  when inline role is \"status\"\n  when default shows h2 \"Latest events couldn't load\"\n  when missing shows h2 \"Ticket can't be found\"\n  uses empty-state\nend",
+  "checks": [
+    {
+      "say": "The title says which part failed.",
+      "select": "[data-slot=\"empty-state-title\"]",
+      "count": 1,
+      "text": "Latest events couldn't load"
+    },
+    {
+      "say": "The rest still works, and it says so.",
+      "select": "[data-slot=\"empty-state-message\"]",
+      "count": 1,
+      "text": "The rest of the page still works."
+    },
+    {
+      "say": "There is one way to try again.",
+      "select": "[data-slot=\"button\"]",
+      "count": 1,
+      "text": "Try again"
+    },
+    {
+      "say": "Nothing to try again for a thing that isn't there.",
+      "state": "missing",
+      "select": "[data-slot=\"button\"]",
+      "absent": true
+    },
+    {
+      "say": "The inline button's name says which part failed.",
+      "state": "inline",
+      "select": "[data-slot=\"button\"]",
+      "count": 1,
+      "attr": {
+        "aria-label": "Search couldn't load. Try again"
+      }
+    },
+    {
+      "say": "An inline part that isn't there is only words.",
+      "state": "inline-missing",
+      "select": "[data-slot=\"section-error-boundary\"][role=\"status\"]",
+      "count": 1,
+      "text": "Search can't be found"
+    },
+    {
+      "say": "Plain is passed on.",
+      "state": "plain",
+      "select": "[data-slot=\"empty-state\"][data-look=\"plain\"]",
+      "count": 1
+    },
+    {
+      "say": "The title takes its level.",
+      "state": "plain",
+      "select": "h3",
+      "count": 1
+    },
+    {
+      "say": "The app's own words win.",
+      "state": "words",
+      "select": "h2",
+      "count": 1,
+      "text": "Hatina kukwanisa kuratidza zviitiko"
+    },
+    {
+      "say": "A working part stands by itself.",
+      "state": "working",
+      "select": "#part",
+      "count": 1,
+      "text": "Three events this week"
+    },
+    {
+      "say": "A working part has nothing around it.",
+      "state": "working",
+      "select": "[data-slot=\"section-error-boundary\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "Astro has sent the page's status by the time a part fails, so a page with a failed part still answers 200.",
+    "React has no boundary on the server. A part that fails there is drawn again in the browser, and `pending` keeps the rest of the server's page."
+  ]
+}

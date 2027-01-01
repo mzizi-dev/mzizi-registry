@@ -1,0 +1,106 @@
+---
+/**
+ * SectionErrorBoundary — one part of a page can fail, and the page around it
+ * stays up. The failed part draws its own calm version in the room it had, with
+ * a way to try again, and whoever runs the app hears about it: every failure is
+ * logged, and `onSectionError` (`./section-error`) hands it to the app's
+ * monitoring.
+ *
+ * Astro has no error boundary of its own: a component that throws ends the page
+ * where it stands. This one draws its slot to the end before it writes any of
+ * it, so a part that fails is replaced whole.
+ *
+ * - On a page built ahead of time a failure stops the build, so a page with a
+ *   hole in it is never published and the last good one stays up.
+ * - Only what is inside the slot is held. Data read in the page's own
+ *   frontmatter is not: catch it there and pass `state`.
+ * - The slot is sent when it is ready, all at once. Wrap a slow part by itself.
+ *
+ * The React build is `section-error-boundary.tsx`. It carries no class.
+ */
+import Button from "./app-button.astro";
+import EmptyState from "./app-empty-state.astro";
+import Icon from "./site-icon.astro";
+import {
+  isControlFlow,
+  reportSectionError,
+  retryAddress,
+  sectionErrorState,
+  sectionErrorWords,
+  startDrawing,
+} from "./section-error";
+
+interface Props {
+  /** The part's name as a reader knows it, such as "Search" or "Latest events". */
+  section: string;
+  /** "inline" is one small button, for a part that stands in a bar. */
+  size?: "section" | "inline";
+  /** "plain" draws no edge or fill, for standing inside a card. */
+  look?: "card" | "plain";
+  /** Heading level of the title (default 2). */
+  level?: 2 | 3 | 4;
+  /** Draws the failed or the not found version at once, for a request that the page knows went wrong. */
+  state?: "failed" | "missing";
+  /** The title, in place of "<section> couldn't load". */
+  title?: string;
+  /** What to do next, in place of the usual words. */
+  message?: string;
+  retryLabel?: string;
+  /** Where trying again leads. The page's own address when left out. */
+  retryHref?: string;
+}
+const { section, size = "section", look, level, state, title, message, retryLabel = "Try again", retryHref } = Astro.props;
+
+let kind = state;
+let part = "";
+let scripts = "";
+if (!kind) {
+  const drawing = startDrawing(Astro.request);
+  try {
+    part = (await Astro.slots.render("default")) ?? "";
+    drawing.end(part);
+  } catch (error) {
+    drawing.end("");
+    if (Astro.isPrerendered || isControlFlow(error)) throw error;
+    reportSectionError({ section, error, where: "server" });
+    kind = sectionErrorState(error);
+    scripts = await drawing.lost();
+  }
+}
+
+const words = kind && sectionErrorWords(section, kind);
+const heading = title ?? words?.title ?? "";
+// The address of the page that asked is only there where the page is drawn for a request.
+const referer = Astro.isPrerendered ? null : Astro.request.headers.get("referer");
+const again = retryHref ?? retryAddress(Astro.url, referer);
+---
+
+{scripts && <Fragment set:html={scripts} />}
+{
+  !words ? (
+    <Fragment set:html={part} />
+  ) : Astro.slots.has("fallback") ? (
+    <slot name="fallback" />
+  ) : (
+    <div data-slot="section-error-boundary" data-portal="https://mzizi.dev/components/section-error-boundary" data-state={kind} data-size={size} role={size === "inline" ? "status" : "alert"}>
+      {size === "inline" ? (
+        kind === "failed" ? (
+          <Button variant="ghost" size="sm" href={again} label={`${heading}. ${retryLabel}`}>
+            <Icon name="refresh" />
+            {retryLabel}
+          </Button>
+        ) : (
+          heading
+        )
+      ) : kind === "failed" ? (
+        <EmptyState title={heading} message={message ?? words.message} icon={words.icon} level={level} look={look}>
+          <Button variant="outline" size="sm" href={again}>
+            {retryLabel}
+          </Button>
+        </EmptyState>
+      ) : (
+        <EmptyState title={heading} message={message ?? words.message} icon={words.icon} level={level} look={look} />
+      )}
+    </div>
+  )
+}
