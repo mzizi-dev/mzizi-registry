@@ -25,6 +25,8 @@ mod events;
 mod map;
 #[path = "common/payment.rs"]
 mod payment;
+#[path = "common/site.rs"]
+mod site;
 
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
@@ -644,6 +646,58 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the site parts declare, and one more with the probe in every text.
+/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
+fn site_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/discover");
+    let contracts: Vec<Value> = fs::read_dir(dir)
+        .unwrap()
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let chip = json!({
+        "href": PROBE, "label": PROBE, "count": PROBE, "countLabel": PROBE, "current": PROBE,
+    });
+    let mut out = Vec::new();
+    for registry in site::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let escaped = match *registry {
+            "discover-category-chip" => chip.clone(),
+            "discover-category-chips" => json!({
+                "label": PROBE, "allHref": PROBE, "allLabel": PROBE, "items": [chip],
+            }),
+            "discover-hero" => json!({
+                "title": PROBE, "eyebrow": PROBE, "lead": PROBE, "count": PROBE,
+                "crumbs": [{ "label": PROBE, "href": PROBE }, { "label": PROBE }],
+            }),
+            other => panic!("write the probe for {other}"),
+        };
+        states.insert("escaped-text".to_owned(), json!({ "props": escaped }));
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                site::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// A row of categories with no category is no landmark.
+#[test]
+fn a_row_of_no_chips_renders_nothing() {
+    let body = json!({ "props": { "label": "Categories", "items": [] } });
+    assert_eq!(
+        site::render("discover-category-chips", &body).as_deref(),
+        Some("")
+    );
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -654,6 +708,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
+    all.extend(site_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());

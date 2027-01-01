@@ -7826,8 +7826,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "brand"],
       "dependencies": [],
-      "description": "One category link in a CategoryChips row: a 45px-on-touch pill with the name and an optional count. A link, never a button. linkComponent (React build) renders the link with the app's router link, as on mzizi-place-card.",
-      "docs": "Use it for: One category link in a CategoryChips row: a 45px-on-touch pill with the name and an optional count (Mzizi Discover Standard).\nIncludes: Renders its own <li>, so it can be repeated as a fragment., The current chip is filled (foreground on background) and has aria-current., linkComponent renders the link with the app's router link (React build)..\nAccessibility: aria-current=\"page\" on the current category; the state is never colour alone..\nInstall: npx @nyuchi/mzizi-cli add discover-category-chip",
+      "description": "One category link in a CategoryChips row: a 45px-on-touch pill with the name, an optional icon and an optional count. The chosen one wears the app's colour. A link, never a button. linkComponent (React build) renders the link with the app's router link, as on mzizi-place-card.",
+      "docs": "Use it for: One category link in a CategoryChips row: a 45px-on-touch pill with the name and an optional count (Mzizi Discover Standard).\nIncludes: Renders its own <li>, so it can be repeated as a fragment., The current chip is filled with the app's colour (--primary) and has aria-current., An icon from Mzizi's own set before the name., countLabel reads \"12 events\" aloud where the eye sees 12., linkComponent renders the link with the app's router link (React build)., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: aria-current=\"page\" on the current category; the state is never colour alone., 45px on touch, and an outline in forced colours..\nInstall: npx @nyuchi/mzizi-cli add discover-category-chip",
       "files": [
         {
           "path": "components/registry/n3-brand/discover-category-chip.tsx",
@@ -7837,24 +7837,32 @@
       ],
       "meta": {
         "a11y": [
-          "aria-current=\"page\" on the current category; the state is never colour alone."
+          "aria-current=\"page\" on the current category; the state is never colour alone.",
+          "45px on touch, and an outline in forced colours."
         ],
         "collection": "discover",
         "contract": "discover/category-chip",
         "features": [
           "Renders its own <li>, so it can be repeated as a fragment.",
-          "The current chip is filled (foreground on background) and has aria-current.",
-          "linkComponent renders the link with the app's router link (React build)."
+          "The current chip is filled with the app's colour (--primary) and has aria-current.",
+          "An icon from Mzizi's own set before the name.",
+          "countLabel reads \"12 events\" aloud where the eye sees 12.",
+          "linkComponent renders the link with the app's router link (React build).",
+          "The same component in Rust (mzizi-roots), Astro and React.",
+          "No styling class: the look is in styles/pattern/mzizi-discover.css."
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "One category link in a CategoryChips row: a 45px-on-touch pill with the name and an optional count (Mzizi Discover Standard)"
         ]
       },
       "name": "discover-category-chip",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons"
+      ],
       "title": "Discover Category Chip",
       "type": "registry:ui"
     },
@@ -7863,7 +7871,7 @@
       "categories": ["discover", "brand"],
       "dependencies": [],
       "description": "The row of category links on a Discover page, as a named navigation landmark. Chips wrap; the page never scrolls sideways.",
-      "docs": "Use it for: The row of category links on a Discover page, as a named navigation landmark (Mzizi Discover Standard).\nIncludes: A <nav> named by `label`, holding one <ul> of CategoryChip., Filtering by category is navigation to that category's URL; it never filters in the browser..\nAccessibility: The nav is named; the current chip has aria-current=\"page\"..\nInstall: npx @nyuchi/mzizi-cli add discover-category-chips",
+      "docs": "Use it for: The row of category links on a Discover page, as a named navigation landmark (Mzizi Discover Standard).\nIncludes: A <nav> named by `label`, holding one <ul> of CategoryChip., Filtering by category is navigation to that category's URL; it never filters in the browser., With no chip it renders nothing, so there is never an empty landmark., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: The nav is named; the current chip has aria-current=\"page\"..\nInstall: npx @nyuchi/mzizi-cli add discover-category-chips",
       "files": [
         {
           "path": "components/registry/n3-brand/discover-category-chips.tsx",
@@ -7879,11 +7887,14 @@
         "contract": "discover/category-chips",
         "features": [
           "A <nav> named by `label`, holding one <ul> of CategoryChip.",
-          "Filtering by category is navigation to that category's URL; it never filters in the browser."
+          "Filtering by category is navigation to that category's URL; it never filters in the browser.",
+          "With no chip it renders nothing, so there is never an empty landmark.",
+          "The same component in Rust (mzizi-roots), Astro and React.",
+          "No styling class: the look is in styles/pattern/mzizi-discover.css."
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The row of category links on a Discover page, as a named navigation landmark (Mzizi Discover Standard)"
         ]
@@ -7980,8 +7991,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "brand"],
       "dependencies": [],
-      "description": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions. Larger on the home page.",
-      "docs": "Use it for: The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>., Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\"., The background is the brand wash (`gradient-showcase`)., Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself (`empty:hidden`), so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)..\nAccessibility: Breadcrumb nav is labelled \"Breadcrumb\"; the current crumb has aria-current=\"page\"; the separators are aria-hidden..\nInstall: npx @nyuchi/mzizi-cli add discover-hero",
+      "description": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions, with one thing to look at beside them. Larger on the home page.",
+      "docs": "Use it for: The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>, and can hold a menu (titleEnd)., A side (aside) for a card or a card deck: beside the words on a laptop, under them on a phone., Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\"., The background is a wash of the app's colour, and goes where the reader asks for more contrast., Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: Breadcrumb nav is labelled \"Breadcrumb\"; the current crumb has aria-current=\"page\"; the separators are aria-hidden..\nInstall: npx @nyuchi/mzizi-cli add discover-hero",
       "files": [
         {
           "path": "components/registry/n3-brand/discover-hero.tsx",
@@ -7996,20 +8007,23 @@
         "collection": "discover",
         "contract": "discover/discover-hero",
         "features": [
-          "The title is the page's only <h1>.",
+          "The title is the page's only <h1>, and can hold a menu (titleEnd).",
+          "A side (aside) for a card or a card deck: beside the words on a laptop, under them on a phone.",
           "Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\".",
-          "The background is the brand wash (`gradient-showcase`).",
-          "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself (`empty:hidden`), so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)."
+          "The background is a wash of the app's colour, and goes where the reader asks for more contrast.",
+          "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker).",
+          "The same component in Rust (mzizi-roots), Astro and React.",
+          "No styling class: the look is in styles/pattern/mzizi-discover.css."
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions (Mzizi Discover Standard)"
         ]
       },
       "name": "discover-hero",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/ui-utils"],
+      "registryDependencies": [],
       "title": "Discover Hero",
       "type": "registry:ui"
     },

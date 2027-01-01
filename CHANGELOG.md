@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — category chips take an icon and the app's colour, and the Discover hero takes a side (2027-01-01, #978)
+
+Refs #978, #973. BushTrade and Mukoko Events had built what these two lacked. It is back in Mzizi, and both parts have a Rust build now.
+
+- **`discover-category-chip` and `discover-category-chips`** (contracts 2.0.0): `icon`, a glyph before the name; `countLabel`, which reads "12 events" aloud where the eye sees 12; and the chosen chip is filled with the app's own colour, `--primary`. A row with no chip renders nothing, so there is never an empty landmark.
+- **`discover-hero`** (contract 2.0.0): `aside`, one thing to look at beside the words on a laptop and under them on a phone; `title-end`, a menu inside the heading; `after-title`, what that menu opens.
+- **Rust:** `mzizi_roots::components::{discover_category_chip, discover_category_chips, discover_hero}`, held to the Astro build in every state.
+- **`styles/pattern/mzizi-discover.css`** draws all three builds.
+
+**Breaking:** these parts carry no class any more. An app that installs one again loads `mzizi-discover.css` once, in its global stylesheet. A `linkComponent` must pass on every attribute it is given, because the look is keyed on `data-slot`.
+
 ### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
 
 Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.

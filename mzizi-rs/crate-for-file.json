@@ -32,5 +32,8 @@
   "n3-brand/safe-area-frame.rs": "mzizi-roots",
   "n1-tokens/site-icon.rs": "mzizi-roots",
   "n1-tokens/site-icons.rs": "mzizi-roots",
-  "n3-brand/mzizi-registration-card.rs": "mzizi-roots"
+  "n3-brand/mzizi-registration-card.rs": "mzizi-roots",
+  "n3-brand/discover-category-chip.rs": "mzizi-roots",
+  "n3-brand/discover-category-chips.rs": "mzizi-roots",
+  "n3-brand/discover-hero.rs": "mzizi-roots"
 }

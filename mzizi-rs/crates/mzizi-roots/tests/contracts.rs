@@ -30,6 +30,8 @@ mod events;
 mod map;
 #[path = "common/payment.rs"]
 mod payment;
+#[path = "common/site.rs"]
+mod site;
 
 #[path = "../../../contract-eval/contract_eval.rs"]
 mod contract_eval;
@@ -202,6 +204,7 @@ fn render_state(registry: &str) -> String {
                 payment::render(other, &s.borrow())
                     .or_else(|| map::render(other, &s.borrow()))
                     .or_else(|| events::render(other, &s.borrow()))
+                    .or_else(|| site::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
@@ -372,7 +375,8 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
             RENDERED.contains(&registry)
                 || payment::RENDERED.contains(&registry)
                 || map::RENDERED.contains(&registry)
-                || events::RENDERED.contains(&registry),
+                || events::RENDERED.contains(&registry)
+                || site::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

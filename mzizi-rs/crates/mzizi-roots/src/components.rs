@@ -23,6 +23,15 @@ pub mod chart;
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
 
+#[path = "generated/discover-category-chip.rs"]
+pub mod discover_category_chip;
+
+#[path = "generated/discover-category-chips.rs"]
+pub mod discover_category_chips;
+
+#[path = "generated/discover-hero.rs"]
+pub mod discover_hero;
+
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
@@ -76,6 +85,9 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
+    ("discover-category-chip", discover_category_chip::CONTRACT),
+    ("discover-category-chips", discover_category_chips::CONTRACT),
+    ("discover-hero", discover_hero::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),

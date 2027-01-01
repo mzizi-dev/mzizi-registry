@@ -302,6 +302,11 @@ describe.each([
     "n3-brand/mzizi-registration-card.astro",
     ["registration-tier"],
   ],
+  [
+    "mzizi-discover.css",
+    "n3-brand/discover-hero.tsx n3-brand/discover-category-chip.tsx n3-brand/discover-category-chips.tsx",
+    ["category-chip-link"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components

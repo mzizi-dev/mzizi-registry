@@ -4395,8 +4395,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
       "name": "count",
       "type": "string | number",
+      "required": false
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
       "required": false
     },
     {
@@ -4434,6 +4444,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "allCurrent",
       "type": "boolean | string",
+      "required": false
+    },
+    {
+      "name": "linkComponent",
+      "type": "CategoryChipProps[\"linkComponent\"]",
       "required": false
     }
   ],
@@ -4568,12 +4583,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "titleEnd",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "afterTitle",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
       "name": "search",
       "type": "ReactNode",
       "required": false
     },
     {
       "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "aside",
       "type": "ReactNode",
       "required": false
     }

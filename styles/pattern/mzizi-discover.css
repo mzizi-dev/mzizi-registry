@@ -1,0 +1,184 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-discover.css: the Mzizi look of a Discover page: the top of the page and
+ * the row of categories.
+ *
+ * It targets the attributes that discover-hero and discover-category-chips emit,
+ * in Rust, Astro and React alike, and reads values only from tokens.css. Load it
+ * once in the app's global stylesheet, beside mzizi-theme.css, which draws the
+ * buttons. Those components carry no class of their own, so without this sheet
+ * they are plain, and still work. Nothing is loaded.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --card --elevation-soft --font-family-serif --foreground
+ *   --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-small --fw-h1 --lh-h1
+ *   --muted-foreground --primary --primary-foreground --r-full --ring
+ *   --space-control-between --space-control-gap --space-control-x --space-page-x
+ *   --space-page-x-lg --space-page-x-wide --space-page-x-xl --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The top of the page ──────────────────────────────────────────────────── */
+
+[data-slot="discover-hero"] {
+  border-block-end: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 70%),
+    var(--background);
+  color: var(--foreground);
+  @media (prefers-contrast: more) { background: var(--background); }
+}
+[data-slot="discover-hero-body"] {
+  box-sizing: border-box;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3.0625rem var(--space-page-x);
+  /* The side is under the words on a phone, so the hero closes up and both fit on one screen. */
+  &:has(> [data-slot="discover-hero-aside"]) { display: grid; gap: 1.3125rem; padding-block: 1.3125rem; }
+  @media (min-width: 40rem) { padding-inline: var(--space-page-x-wide); }
+  @media (min-width: 48rem) { &:not(:has(> [data-slot="discover-hero-aside"])) { padding-block: 4.375rem; } }
+  @media (min-width: 64rem) {
+    padding-inline: var(--space-page-x-lg);
+    &:has(> [data-slot="discover-hero-aside"]) {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: center;
+      gap: 3.0625rem;
+      padding-block: 4.375rem;
+    }
+  }
+  @media (min-width: 80rem) { padding-inline: var(--space-page-x-xl); }
+}
+@media (min-width: 48rem) {
+  [data-slot="discover-hero"][data-size="home"] > [data-slot="discover-hero-body"]:not(:has(> [data-slot="discover-hero-aside"])) { padding-block: 6.125rem; }
+}
+[data-slot="discover-hero-words"],
+[data-slot="discover-hero-aside"] { min-width: 0; }
+
+[data-slot="discover-hero-crumbs"] {
+  margin-block-end: 0.5625rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  & > ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5625rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
+    list-style: none;
+  }
+  & li { display: inline-flex; align-items: center; gap: 0.5625rem; min-height: var(--target-floor); }
+  & [aria-hidden] { color: var(--muted-foreground); }
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-floor);
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+    @media (hover: hover) { &:hover { text-decoration-color: currentColor; } }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+}
+[data-slot="discover-hero-eyebrow"] {
+  margin: 0;
+  margin-block-end: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-slot="discover-hero-title"] {
+  max-width: 56rem;
+  margin: 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-h1);
+  line-height: var(--lh-h1);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+@media (min-width: 48rem) {
+  [data-slot="discover-hero"][data-size="home"] [data-slot="discover-hero-title"] { font-size: var(--fs-display); }
+  [data-slot="discover-hero"][data-size="home"]:has([data-slot="discover-hero-aside"]) [data-slot="discover-hero-title"] { font-size: var(--fs-display-sm); }
+}
+[data-slot="discover-hero-lead"] {
+  max-width: 42rem;
+  margin: 0;
+  margin-block-start: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-body-lg);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+[data-slot="discover-hero-search"] { margin-block-start: 1.3125rem; }
+[data-slot="discover-hero-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-between) 0.875rem;
+  margin-block-start: 1.3125rem;
+}
+[data-slot="discover-hero-count"] { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); line-height: 1.5; }
+/* A server that fills the page may fill a text with nothing. */
+[data-slot="discover-hero-eyebrow"]:empty,
+[data-slot="discover-hero-lead"]:empty,
+[data-slot="discover-hero-count"]:empty { display: none; }
+
+/* ── The categories ───────────────────────────────────────────────────────── */
+
+[data-slot="category-chips-list"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-between);
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers; each chip carries its own inset */
+  list-style: none;
+}
+[data-slot="category-chip"] { min-width: 0; max-width: 100%; }
+[data-slot="category-chip-link"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control-gap);
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  max-width: 100%;
+  padding: 0.3125rem var(--space-control-x);
+  border-radius: var(--r-full);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  & > svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; color: var(--muted-foreground); }
+  @media (hover: hover) { &:hover { box-shadow: 0 0 0 1px var(--border), var(--elevation-soft); } }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* The chosen one is filled, so it is told by light and dark and not only by its hue. */
+  &[aria-current="page"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    & > svg, & > [data-slot="category-chip-count"] { color: inherit; }
+    @media (forced-colors: active) { outline: 2px solid Highlight; }
+  }
+}
+[data-slot="category-chip-label"] { min-width: 0; overflow-wrap: anywhere; }
+[data-slot="category-chip-count"] {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  &:empty { display: none; }
+}
+/* The count in words, for a person who hears the page. */
+[data-slot="category-chip-said"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
+  [data-slot="category-chip-link"] { min-height: 2.0625rem; }
+}

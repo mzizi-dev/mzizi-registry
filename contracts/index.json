@@ -500,11 +500,11 @@
     {
       "name": "discover/discover-hero",
       "title": "DiscoverHero",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "file": "discover/discover-hero.contract.json",
       "astro": "discover-hero",
       "tsx": "discover-hero",
-      "rs": null
+      "rs": "discover-hero"
     },
     {
       "name": "discover/discover-search",
@@ -518,20 +518,20 @@
     {
       "name": "discover/category-chips",
       "title": "CategoryChips",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "file": "discover/category-chips.contract.json",
       "astro": "discover-category-chips",
       "tsx": "discover-category-chips",
-      "rs": null
+      "rs": "discover-category-chips"
     },
     {
       "name": "discover/category-chip",
       "title": "CategoryChip",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "file": "discover/category-chip.contract.json",
       "astro": "discover-category-chip",
       "tsx": "discover-category-chip",
-      "rs": null
+      "rs": "discover-category-chip"
     },
     {
       "name": "discover/discover-section",
