@@ -15,7 +15,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
 
 - **The failed part says so in its own place**, on the soft card, in plain words: "Latest events couldn't load. The rest of the page still works." It has a button to try again. A thing that isn't there (an error with `status: 404`) has a not found version, and a part in a bar a small one. The error's own words are never shown.
-- **Whoever runs the app hears about it.** Every failure is logged, and `onSectionError`, new in the `section-error` module, hands each one to the app's monitoring, the ones inside the shells included.
+- **Whoever runs the app hears about it.** Every failure is logged, and `onSectionError`, new in the `section-error` module, hands each one to the app's monitoring, the ones inside the shells included. `onSectionRetry` asks for the page's data again when a reader tries a part again: Next.js's `router.refresh()` goes there.
 - **Astro has the boundary too** (`section-error-boundary.astro`, contract `app/section-error-boundary` 1.0.0, in Astro and React). On a page built ahead of time a failure stops the build, so the last good page stays up.
 - **Held in 18 places:** `app-shell`, `discover-shell`, `mzizi-root-layout`, `mzizi-dashboard-layout`, `mzizi-header`, `mzizi-sidebar`, `mzizi-auth-layout`, `mzizi-detail-layout`, `mzizi-detail-page`, `mzizi-feed-page` (row by row), `mzizi-page`, `mzizi-create-page`, `mzizi-reading-page`, `mzizi-settings-page`, `mzizi-profile-page-layout`, `mzizi-tv-nav`, `mzizi-tv-settings` and `mzizi-mini-app-runtime`. Where a header or a menu fails there is still a way on: the top bar takes the place of the app's header, and the dashboard lists its places as plain links.
 - **Trying again** keeps the keyboard where it was and says so when it fails again. Going to another page or another tab clears the failure. Next.js's `redirect()` and `notFound()` pass through.
@@ -24,6 +24,14 @@ Refs #472. A part that failed took its whole page with it: no shell, layout or p
 `__tests__/components/one-part-fails.test.tsx` and `__tests__/astro/one-part-fails.test.ts` make one part fail in each place of each of them, and check that the rest is still there.
 
 **Breaking:** `section-error-boundary` installs to `components/ui/`, like every other part (it was `components/`), and takes `EmptyState`'s look with no `className` of its own. An app that has it should install it again and delete the old file.
+
+### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
+
+Closes #970. Refs mzizi-dev/agent-tools#523.
+
+- **Each component's `docs` text** ends with `npx @nyuchi/mzizi-cli add <name>`, which writes the Astro or React build that fits the project, or names the crate in a Rust one. It was the shadcn line, which writes the React build only. The base layer and the theme keep the shadcn line, because `mz` has no installer for them.
+- **The bundled agent skills** are `@nyuchi/mzizi-skills` 0.40.0. They were 0.33.0, so `/v1/skills` was seven releases behind npm.
+- No component's code changes.
 
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 

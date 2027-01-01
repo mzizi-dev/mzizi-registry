@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/events" }))
 
+import { SidebarProvider } from "@/components/registry/n2-primitives/sidebar"
 import { MziziProfilePageLayout } from "@/components/registry/n13-identity/mzizi-profile-page-layout"
 import { MziziSettingsPage } from "@/components/registry/n13-identity/mzizi-settings-page"
 import { MziziTvSettings } from "@/components/registry/n13-identity/mzizi-tv-settings"
@@ -26,7 +27,9 @@ import { MziziPage } from "@/components/registry/n6-pages/mzizi-page"
 import { MziziReadingPage } from "@/components/registry/n6-pages/mzizi-reading-page"
 import { AppShell } from "@/components/registry/n7-shell/app-shell"
 import { DiscoverShell } from "@/components/registry/n7-shell/discover-shell"
+import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header"
 import { MziziMiniAppRuntime } from "@/components/registry/n7-shell/mzizi-mini-app-runtime"
+import { MziziSidebar } from "@/components/registry/n7-shell/mzizi-sidebar"
 import { MziziTvNav } from "@/components/registry/n7-shell/mzizi-tv-nav"
 import { House } from "@/lib/icons"
 import { log } from "@/lib/observability"
@@ -84,6 +87,31 @@ const LAYOUTS: Record<string, { places: string[]; stays?: string[]; draw: (part:
       </DashboardLayout>
     ),
   },
+  "mzizi-sidebar": {
+    places: ["header", "footer"],
+    stays: ['a[href="/"]'],
+    draw: (part) => (
+      <SidebarProvider>
+        <MziziSidebar sections={sections} header={part.header} footer={part.footer} />
+      </SidebarProvider>
+    ),
+  },
+  "mzizi-sidebar with the app's mark": {
+    places: ["logo"],
+    stays: ['a[href="/"]'],
+    draw: (part) => (
+      <SidebarProvider>
+        <MziziSidebar sections={sections} appName="Events" logo={part.logo} />
+      </SidebarProvider>
+    ),
+  },
+  "mzizi-header": {
+    places: ["logo", "actions"],
+    stays: ['a[href="/"]'],
+    draw: (part) => (
+      <MziziHeader appName="Events" sidebarTrigger="never" logo={part.logo} actions={part.actions} />
+    ),
+  },
   "mzizi-detail-layout": {
     places: ["metadata", "actions", "aside", "bottomCta", "page"],
     stays: ["beside it", "h1"],
@@ -117,10 +145,10 @@ const LAYOUTS: Record<string, { places: string[]; stays?: string[]; draw: (part:
     draw: (part) => <MziziPage heading="Events">{page(part)}</MziziPage>,
   },
   "mzizi-create-page": {
-    places: ["page"],
+    places: ["coverSlot", "page"],
     stays: ["beside it", "button"],
     draw: (part) => (
-      <MziziCreatePage title="New event" onSubmit={() => {}}>
+      <MziziCreatePage title="New event" onSubmit={() => {}} coverSlot={part.coverSlot}>
         {page(part)}
       </MziziCreatePage>
     ),
@@ -300,6 +328,41 @@ describe("one row in a feed", () => {
     expect(find(box, "a")).not.toBeNull()
     expect(find(box, "c")).not.toBeNull()
     expect(reports).toEqual(["This item"])
+  })
+})
+
+describe("a list whose rows have no id", () => {
+  const Row = ({ slug }: { slug: string }) => {
+    if (slug === "bad") throw new Error("no date")
+    return <input data-part={slug} />
+  }
+  const feed = (slugs: string[]) => (
+    <MziziFeedPage title="Events" items={slugs} renderItem={(slug) => <Row key={slug} slug={slug} />} />
+  )
+  it("keeps each row, and what was typed in it, when one is added above", () => {
+    const { box, rerender } = render(feed(["a", "b"]))
+    const a = find(box, "a")
+    rerender(feed(["new", "a", "b"]))
+    expect(find(box, "a")).toBe(a)
+  })
+  it("doesn't leave one row's failure on the row that takes its place", () => {
+    const { box, rerender } = render(feed(["a", "bad"]))
+    rerender(feed(["a", "good"]))
+    expect(find(box, "good")).not.toBeNull()
+    expect(box.querySelector('[data-slot="section-error-boundary"]')).toBeNull()
+  })
+})
+
+describe("what failed in one step is not the next step's", () => {
+  it("clears with the step of a form", () => {
+    const at = (step: number) => (
+      <MziziCreatePage title="New event" currentStep={step} totalSteps={2}>
+        {step === 2 ? <Broken /> : <Ok name="first" />}
+      </MziziCreatePage>
+    )
+    const { box, rerender } = render(at(2))
+    rerender(at(1))
+    expect(find(box, "first")).not.toBeNull()
   })
 })
 

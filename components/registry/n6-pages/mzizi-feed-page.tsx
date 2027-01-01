@@ -153,11 +153,19 @@ export function MziziFeedPage<T>({
         ) : items.length > 0 ? (
           <div className="space-y-3">
             {items.map((item, i) => {
-              // Drawn inside the boundary, so a row that fails leaves the other rows.
-              const key = (item as { id?: React.Key } | null | undefined)?.id ?? i
+              let row: React.ReactNode | (() => React.ReactNode)
+              try {
+                row = renderItem(item, i)
+              } catch {
+                // Drawn again inside its boundary, which catches it. The other rows stay.
+                row = () => renderItem(item, i)
+              }
+              // The row's own key keeps its place in the list, as it does without a boundary.
+              const own = React.isValidElement(row) ? row.key : null
+              const key = own ?? (item as { id?: React.Key } | null | undefined)?.id ?? i
               return (
-                <SectionErrorBoundary key={key} section="This item" size="inline">
-                  {() => renderItem(item, i)}
+                <SectionErrorBoundary key={key} section="This item" size="inline" resetKey={item}>
+                  {row}
                 </SectionErrorBoundary>
               )
             })}

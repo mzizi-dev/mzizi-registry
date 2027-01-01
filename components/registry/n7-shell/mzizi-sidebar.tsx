@@ -289,7 +289,9 @@ export function MziziSidebar({
 
       {/* The strip lies 6px over the left edge, so an open sidebar starts its rows after it. */}
       <SidebarHeader onClick={closeOnLink} className="pl-[15px] group-data-[collapsible=icon]:pl-2">
-        {header ?? (
+        {header != null ? (
+          <SectionErrorBoundary section="Sidebar header" size="inline">{header}</SectionErrorBoundary>
+        ) : (
           <AppLink
             href="/"
             className={cn(
@@ -305,7 +307,9 @@ export function MziziSidebar({
             aria-label={appName || shortName ? `${appName ?? shortName} home` : "Home"}
           >
             <span data-slot="mzizi-sidebar-logo" className="flex shrink-0 items-center">
-              {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              <SectionErrorBoundary section="Mark" fallback={null}>
+                {logo ?? <BrandMark brand={brand} loading="eager" decorative={!!name} />}
+              </SectionErrorBoundary>
             </span>
             {name && (
               <span className="truncate font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden">

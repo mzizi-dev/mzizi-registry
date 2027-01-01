@@ -112,7 +112,9 @@
     "What a framework throws on purpose, such as Next.js's `redirect()` and `notFound()`, passes through.",
     "Astro: on a page built ahead of time a failure stops the build, so the last good page stays up.",
     "Astro: the slot is sent when all of it is ready. Wrap a slow part by itself.",
-    "React: trying again draws the part again, keeps the keyboard where it was, and says so when it fails again. Going to another page, or a new `resetKey`, clears the failure."
+    "Astro: a part that fails waits for the boundaries drawn after it, and sends again the scripts of any that were lost with it.",
+    "React: trying again draws the part again, keeps the keyboard where it was, and says so when it fails again. Going to another page, or a new `resetKey`, clears the failure.",
+    "React: `onSectionRetry` runs when the reader tries again. Ask for the page's data again there, such as with Next.js's `router.refresh()`: what a server component threw stays thrown until the server is asked again."
   ],
   "states": {
     "default": {

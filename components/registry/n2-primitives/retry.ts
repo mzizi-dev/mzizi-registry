@@ -4,7 +4,7 @@
  * Wraps async operations with configurable retry logic, exponential delays,
  * and jitter to prevent thundering herd problems.
  *
- * Install via: npx shadcn@latest add https://api.mzizi.dev/v1/ui/retry
+ * Install via: npx @nyuchi/mzizi-cli add retry
  */
 
 import { createLogger } from "@/lib/observability"

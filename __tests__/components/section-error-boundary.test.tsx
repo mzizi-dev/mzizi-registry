@@ -12,8 +12,9 @@ import {
   PageErrorBoundary,
   SectionErrorBoundary,
 } from "@/components/ui/section-error-boundary"
+import { moveFocus } from "@/hooks/use-remote-navigation"
 import { log } from "@/lib/observability"
-import { onSectionError, type SectionErrorReport } from "@/lib/section-error"
+import { onSectionError, onSectionRetry, type SectionErrorReport } from "@/lib/section-error"
 import {
   type Rendered,
   evaluateChecks,
@@ -217,25 +218,106 @@ describe("SectionErrorBoundary", () => {
     expect(failed(box)).toHaveLength(0)
   })
 
-  it("clears when the reader goes to another page", async () => {
+  describe.each([
+    ["a browser that says when a link changes the page", true],
+    ["an older browser, which doesn't", false],
+  ])("in %s", (_browser, says) => {
+    /** What a router does for a link: `pushState`, and the browser's own event where it has one. */
+    const navigation = new EventTarget()
+    const go = (to: string) =>
+      act(async () => {
+        window.history.pushState(null, "", to)
+        if (says) navigation.dispatchEvent(new Event("currententrychange"))
+        await new Promise((done) => setTimeout(done, says ? 5 : 300))
+      })
+    beforeEach(() => vi.stubGlobal("navigation", says ? navigation : undefined))
+    afterEach(() => vi.unstubAllGlobals())
+
+    it("clears when the reader follows a link to another page, and not to a place on this one", async () => {
+      const { box } = render(
+        <React.StrictMode>
+          <SectionErrorBoundary section="This page">
+            <Part />
+          </SectionErrorBoundary>
+        </React.StrictMode>
+      )
+      broken = false
+      await go("/#part")
+      expect(failed(box), "the same page, another place on it").toHaveLength(1)
+      await go("/another")
+      expect(failed(box)).toHaveLength(0)
+    })
+
+    it("clears for an app whose pages are in the hash", async () => {
+      const { box } = render(
+        <SectionErrorBoundary section="This page">
+          <Part />
+        </SectionErrorBoundary>
+      )
+      broken = false
+      await go("/#/events")
+      expect(failed(box)).toHaveLength(0)
+    })
+
+    it("shows the new page where the address changed before it was ready", async () => {
+      const at = (page: React.ReactNode) => <SectionErrorBoundary section="This page">{page}</SectionErrorBoundary>
+      const { box, rerender } = render(at(<Part />))
+      await go("/slow")
+      expect(failed(box), "the old page is still there, and fails again").toHaveLength(1)
+      rerender(at(<p id="slow" />))
+      expect(box.querySelector("#slow")).not.toBeNull()
+      expect(failed(box)).toHaveLength(0)
+    })
+  })
+
+  it("shows what the server sends after the reader tried again", () => {
+    const refresh = vi.fn()
+    const stop = onSectionRetry(refresh)
+    const at = (page: React.ReactNode) => <SectionErrorBoundary section="Events">{page}</SectionErrorBoundary>
+    const { box, rerender } = render(at(<Part />))
+    rerender(at(<p id="early" />))
+    expect(failed(box), "nothing was asked for yet").toHaveLength(1)
+    rerender(at(<Part />))
+    press(box.querySelector("button"))
+    stop()
+    expect(refresh).toHaveBeenCalledWith("Events")
+    rerender(at(<p id="fresh" />))
+    expect(box.querySelector("#fresh")).not.toBeNull()
+  })
+
+  it("stops clearing where each failure draws the page again, so the page can't freeze", () => {
+    let drawn = 0
+    function Page() {
+      const [, again] = React.useState(0)
+      drawn++
+      return (
+        <SectionErrorBoundary section="Events" resetKey={{}} onError={() => again((n) => n + 1)}>
+          <Part />
+        </SectionErrorBoundary>
+      )
+    }
+    const { box } = render(<Page />)
+    expect(failed(box)).toHaveLength(1)
+    expect(drawn).toBeLessThan(20)
+  })
+
+  it("is one step for a television's remote, so the button can be reached and left", () => {
     const { box } = render(
-      <SectionErrorBoundary section="This page">
-        <Part />
-      </SectionErrorBoundary>
+      <div>
+        <button id="above" data-remote-row="" />
+        <SectionErrorBoundary section="Events">
+          <Part />
+        </SectionErrorBoundary>
+        <button id="below" data-remote-row="" />
+      </div>
     )
-    broken = false
-    await act(async () => {
-      window.history.replaceState(null, "", "/#part")
-      window.dispatchEvent(new PopStateEvent("popstate"))
-      await new Promise((done) => setTimeout(done, 5))
-    })
-    expect(failed(box), "the same page, another place on it").toHaveLength(1)
-    await act(async () => {
-      window.history.pushState(null, "", "/another")
-      window.dispatchEvent(new PopStateEvent("popstate"))
-      await new Promise((done) => setTimeout(done, 5))
-    })
-    expect(failed(box)).toHaveLength(0)
+    for (const control of box.querySelectorAll("button")) control.checkVisibility = () => true
+    const panel = box.firstElementChild as HTMLElement
+    panel.querySelector<HTMLElement>("#above")?.focus()
+    moveFocus(panel, "ArrowDown")
+    expect(document.activeElement?.textContent).toBe("Try again")
+    moveFocus(panel, "ArrowDown")
+    expect(document.activeElement?.id).toBe("below")
   })
 })
 

@@ -8,6 +8,7 @@ import {
   PAGE_ERROR,
   isControlFlow,
   reportSectionError,
+  retrySection,
   sectionErrorState,
   sectionErrorWords,
   toError,
@@ -36,6 +37,9 @@ import {
      tries the part again.
    - Going to another page clears a failure by itself, and so does a
      new `resetKey`.
+   - What a server component threw stays thrown until the server is asked
+     again. Call Next.js's `router.refresh()` in `onSectionRetry`
+     (`@/lib/section-error`), once for the whole app.
 
    `PageErrorBoundary` is the one for a shell or a layout: it holds each
    thing on the page by itself.
@@ -94,13 +98,28 @@ function Drawn({ draw }: { draw: () => React.ReactNode }) {
 const pageChanges = (): EventTarget | undefined =>
   (window as unknown as { navigation?: EventTarget }).navigation
 
-const address = () => window.location.pathname + window.location.search
+/** The page's address. A hash counts where it names a page (`#/events`), and not a place on one. */
+const address = () => {
+  const { pathname, search, hash } = window.location
+  return pathname + search + (/^#!?\//.test(hash) ? hash : "")
+}
+
+/** How often the address is read where the browser doesn't say that it changed. */
+const LOOK_EVERY = 250
+
+/** More than this many failures cleared in a row, each within a second, is a page drawing in circles. */
+const MOST_CLEARS = 5
 
 export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryProps, State> {
   state: State = { ...CLEAR, tries: 0 }
 
   private root = React.createRef<HTMLDivElement>()
   private stopWatching?: () => void
+  private failedAt?: string
+  /** What the part shows is on its way: the page changed, or the reader asked for it again. */
+  private expecting = false
+  private clears = 0
+  private clearedAt = 0
 
   static getDerivedStateFromError(error: unknown): Partial<State> {
     // Thrown for the framework to act on: let it through.
@@ -117,26 +136,45 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
       componentStack: info.componentStack ?? undefined,
     })
     onError?.(toError(error), section)
+    this.failedAt = address()
     this.watchAddress()
   }
 
+  componentDidMount() {
+    // React takes a part that stands still off and on again: in development, and where it was hidden.
+    if (this.state.failed && this.failedAt !== undefined) this.watchAddress()
+  }
+
   componentDidUpdate(before: SectionErrorBoundaryProps) {
-    if (this.state.failed && before.resetKey !== this.props.resetKey) this.clear()
-    if (!this.state.failed) this.stopWatching?.()
+    if (!this.state.failed) {
+      this.stopWatching?.()
+      this.expecting = false
+      return
+    }
+    const { resetKey, children } = this.props
+    // A router can change the address first and the page after it.
+    const arrived = this.expecting && before.children !== children
+    if (!Object.is(before.resetKey, resetKey) || arrived) this.clear()
   }
 
   componentWillUnmount() {
     this.stopWatching?.()
   }
 
-  private clear = () => this.setState({ ...CLEAR, tries: 0 })
+  private clear = () => {
+    const now = Date.now()
+    this.clears = now - this.clearedAt < 1000 ? this.clears + 1 : 1
+    this.clearedAt = now
+    if (this.clears <= MOST_CLEARS) this.setState({ ...CLEAR, tries: 0 })
+  }
 
   /** A shell outlives its pages, so a page that failed must not stay failed on the next one. */
   private watchAddress() {
     this.stopWatching?.()
-    const failedAt = address()
     const check = () => {
-      if (address() === failedAt) return
+      if (address() === this.failedAt) return
+      this.failedAt = address()
+      this.expecting = true
       // After the router has asked for the new page, and in the same pass as it.
       setTimeout(() => {
         if (this.stopWatching) React.startTransition(this.clear)
@@ -145,7 +183,10 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     const pages = pageChanges()
     pages?.addEventListener("currententrychange", check)
     window.addEventListener("popstate", check)
+    // Older browsers say nothing when a link changes the page without a full load.
+    const looking = pages ? undefined : setInterval(check, LOOK_EVERY)
     this.stopWatching = () => {
+      clearInterval(looking)
       pages?.removeEventListener("currententrychange", check)
       window.removeEventListener("popstate", check)
       this.stopWatching = undefined
@@ -159,6 +200,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     const parent = box?.parentNode
     const before = box?.previousSibling
     this.props.onRetry?.()
+    if (retrySection(this.props.section) || this.props.onRetry) this.expecting = true
     this.setState(
       ({ tries }) => ({ ...CLEAR, tries: tries + 1 }),
       () => {
@@ -205,6 +247,8 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
         data-portal="https://mzizi.dev/components/section-error-boundary"
         data-state={kind}
         data-size={size}
+        // One step for a television's remote, so that it reaches the button and leaves it again.
+        data-remote-row=""
         role={size === "inline" ? "status" : "alert"}
       >
         {size === "inline" ? (

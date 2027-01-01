@@ -297,7 +297,9 @@ export function MziziHeader({
                 data-slot="mzizi-header-logo"
                 className="flex shrink-0 items-center [&>img]:h-[33px] [&>img]:w-auto [&>svg]:h-[33px] [&>svg]:w-auto"
               >
-                {logo ?? <BrandMark brand={brand} size={33} loading="eager" decorative={!!name} />}
+                <SectionErrorBoundary section="Mark" fallback={null}>
+                  {logo ?? <BrandMark brand={brand} size={33} loading="eager" decorative={!!name} />}
+                </SectionErrorBoundary>
               </span>
               {name && (
                 <span

@@ -84,7 +84,7 @@ describe("the failed part", () => {
 
   it("keeps the home link's words where the mark failed", async () => {
     const html = await draw(DiscoverShell, { fails: "brand" })
-    expect(html).toMatch(/data-slot="discover-home"[^>]*>\s*Mukoko Circles, home/)
+    expect(html).toMatch(/data-slot="discover-home"[^>]*>(?:<script[^>]*><\/script>|\s)*Mukoko Circles, home/)
   })
 
   it("says that the menu still works, and tries the same address again", async () => {
@@ -98,6 +98,29 @@ describe("the failed part", () => {
     const html = await draw(DiscoverShell, { fails: "page" }, "https://example.com//evil.example/events")
     expect(html).toContain('href="/evil.example/events"')
     expect(html).not.toContain('href="//evil.example')
+  })
+
+  it("sends the scripts of the working parts that went with the page", async () => {
+    // "gone" works inside its own boundary, and the page around it fails: the overlay after it has the same script.
+    const html = await draw(AppShell, { fails: "page" })
+    expect(html).not.toContain('data-part="gone"')
+    expect(html).toContain('data-part="overlay"')
+    expect(html).toMatch(/<script[^>]*part\.astro/)
+    const alone = await draw(fixture("nested"), {})
+    expect(alone.match(/<script[^>]*part\.astro/g)).toHaveLength(1)
+    expect(alone).toContain('data-part="after"')
+    expect(alone).not.toContain('data-part="inside"')
+  })
+
+  it("leads back to the page, and not to the piece, where a server island failed", async () => {
+    const url = "https://example.com/_server-islands/Feed?p=secret"
+    const island = (referer?: string) =>
+      container.renderToString(DiscoverShell, {
+        props: { fails: "page" },
+        request: new Request(url, { headers: referer ? { referer } : {} }),
+      })
+    expect(await island("https://example.com/events?when=today")).toContain('href="/events?when=today"')
+    expect(await island("https://evil.example/events")).toMatch(/href="\/"[^>]*>\s*Try again/)
   })
 
   it("says that a thing isn't there for an error with status 404", async () => {

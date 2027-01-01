@@ -21,7 +21,14 @@
 import Button from "./app-button.astro";
 import EmptyState from "./app-empty-state.astro";
 import Icon from "./site-icon.astro";
-import { isControlFlow, reportSectionError, sectionErrorState, sectionErrorWords } from "./section-error";
+import {
+  isControlFlow,
+  reportSectionError,
+  retryAddress,
+  sectionErrorState,
+  sectionErrorWords,
+  startDrawing,
+} from "./section-error";
 
 interface Props {
   /** The part's name as a reader knows it, such as "Search" or "Latest events". */
@@ -46,22 +53,29 @@ const { section, size = "section", look, level, state, title, message, retryLabe
 
 let kind = state;
 let part = "";
+let scripts = "";
 if (!kind) {
+  const drawing = startDrawing(Astro.request);
   try {
     part = (await Astro.slots.render("default")) ?? "";
+    drawing.end(part);
   } catch (error) {
+    drawing.end("");
     if (Astro.isPrerendered || isControlFlow(error)) throw error;
     reportSectionError({ section, error, where: "server" });
     kind = sectionErrorState(error);
+    scripts = await drawing.lost();
   }
 }
 
 const words = kind && sectionErrorWords(section, kind);
 const heading = title ?? words?.title ?? "";
-// One slash at the start: two would make it the address of another site.
-const again = retryHref ?? Astro.url.pathname.replace(/^\/+/, "/") + Astro.url.search;
+// The address of the page that asked is only there where the page is drawn for a request.
+const referer = Astro.isPrerendered ? null : Astro.request.headers.get("referer");
+const again = retryHref ?? retryAddress(Astro.url, referer);
 ---
 
+{scripts && <Fragment set:html={scripts} />}
 {
   !words ? (
     <Fragment set:html={part} />
