@@ -21,7 +21,7 @@
 //!
 //! `registry #223`: 31 dependents.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
 use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};

@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a list of the Rust parts still to write in Mzizi (2027-01-01)
+
+Refs #973. `pnpm mzizi:next` lists every Rust part that ends its opening comment with `//! Mzizi next, once the language has: …`, and what each waits for. `lib/mzizi-next.json` has the names a note may use, the row of the language's tracker for each, and the release of the language that brought it. A test holds every note to the one form. Nothing an app installs changes but that comment.
+
 ### Added — a Rust app gets the same styles as a React or Astro one (2027-01-01)
 
 Refs #976, #708. `mzizi_roots::styles` carries the stylesheets that draw the crate's components, from the one source and the one Lightning CSS build: `styles::for_set("payments")` is the sheet for the whole set, `styles::for_parts(&["payment-status"])` for some parts, and `styles::sheet("tokens")` for the values alone. Until now a Rust app had to copy the files out of this repository. `styles::BARE` names the parts that no sheet draws yet. `pnpm rust:generate` writes them, and CI checks that they match. A component that writes Tailwind classes gets a plain rule for each of them, so it has its look in a Rust app with no Tailwind too.

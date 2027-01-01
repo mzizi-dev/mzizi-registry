@@ -7,7 +7,7 @@
 //! Written against the contract, NOT machine-translated from the `.tsx` (registry issue #222,
 //! rule 1).
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
 use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};

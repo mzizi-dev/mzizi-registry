@@ -20,7 +20,7 @@
 //!
 //! `registry #223`: 43 dependents — the second-heaviest primitive in wave 1.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
 use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};

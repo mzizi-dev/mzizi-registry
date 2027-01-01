@@ -14,7 +14,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
 
 use super::toggle::{ToggleSize, ToggleVariant, face};
 use crate::draw::Given;

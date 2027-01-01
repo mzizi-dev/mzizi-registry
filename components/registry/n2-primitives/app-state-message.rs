@@ -10,7 +10,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-page.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
 
 use mzizi_core::Error;
 

@@ -14,7 +14,7 @@
 //! What a press means is the host's to name: pass `data-on-click` in `attributes` (see
 //! [`crate::event`]), or `type="submit"` in a form.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
 use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};

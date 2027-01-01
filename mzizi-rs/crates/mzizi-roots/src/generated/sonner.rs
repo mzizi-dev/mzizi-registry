@@ -18,7 +18,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; a clock.
 
 use mzizi_core::Error;
 use mzizi_core::feedback::toasts::{self, Kind, Props, Toast};

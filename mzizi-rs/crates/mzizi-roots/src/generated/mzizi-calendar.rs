@@ -15,7 +15,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-forms.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
 
 use mzizi_core::Error;
 use mzizi_core::date::{Date, Month};

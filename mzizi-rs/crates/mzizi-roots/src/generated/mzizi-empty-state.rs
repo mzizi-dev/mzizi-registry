@@ -15,7 +15,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
 
 use super::empty::{self, EmptyLook, EmptySize};
 use crate::draw::Given;

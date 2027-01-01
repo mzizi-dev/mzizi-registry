@@ -1,0 +1,27 @@
+{
+  "note": "What the line `//! Mzizi next, once the language has: …` may name (AGENTS.md). `row` is the row of LANGUAGE-TRACKER.md in mzizi-dev/mzizi that says whether the language has it. `since` is the first release of the language that does, and is null until then.",
+  "names": {
+    "option types": { "row": "K3", "since": "0.38.0" },
+    "calls from Rust": { "row": "P6", "since": "0.38.0" },
+    "drawing": { "row": "P3", "since": "0.38.0" },
+    "lists in a view": { "row": "U8", "since": "0.38.0" },
+    "record props": { "row": "U9", "since": "0.38.0" },
+    "content from the app": { "row": "U2", "since": "0.38.0" },
+    "safe links": { "row": "U1", "since": "0.38.0" },
+    "parts inside parts": { "row": "U2", "since": null },
+    "extra attributes": { "row": "U3", "since": null },
+    "handlers": { "row": "U4", "since": null },
+    "state": { "row": "U6", "since": null },
+    "raw css": { "row": "U5", "since": null },
+    "browser calls": { "row": "U12", "since": null },
+    "dialogs": { "row": "U14", "since": null },
+    "enum fields": { "row": "K2", "since": null },
+    "text to bytes": { "row": "K4", "since": null },
+    "inline functions": { "row": "K5", "since": null },
+    "a clock": { "row": "K6", "since": null },
+    "tasks": { "row": "P9", "since": null },
+    "json": { "row": "P2", "since": null },
+    "local numbers": { "row": "P2", "since": null },
+    "Rust crates": { "row": "P6", "since": null }
+  }
+}
