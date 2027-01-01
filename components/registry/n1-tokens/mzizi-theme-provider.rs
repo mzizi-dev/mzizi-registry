@@ -1,4 +1,4 @@
-//! NYUCHI THEME PROVIDER — N7 shell, Dioxus.
+//! NYUCHI THEME PROVIDER — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-theme-provider.tsx`'s decision logic: which theme wins at
 //! startup, and how system preferences resolve to a mode.
@@ -8,11 +8,11 @@
 //! pure logic behind them — the host owns that part and passes in the already-resolved values,
 //! the same way this node's other components take a host-controlled `visible` /
 //! `prefers_reduced_motion` prop instead of re-implementing browser-only mechanisms in Rust.
-//! [`MziziThemeProvider`] is accordingly a thin wrapper: it injects the host-generated CSS
+//! [`node`] is accordingly a thin wrapper: it injects the host-generated CSS
 //! variables and renders children; [`resolve_initial_theme`] and [`system_preference`] are the
 //! parts worth testing.
 
-use dioxus::prelude::*;
+use crate::node::{Node, render_to_string};
 
 /// The resolved theme mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,8 +57,8 @@ pub fn resolve_initial_theme(
     }
 }
 
-/// Props for [`MziziThemeProvider`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziThemeProviderProps {
     /// The resolved theme mode, already decided by the host.
     pub theme: ThemeMode,
@@ -67,16 +67,35 @@ pub struct MziziThemeProviderProps {
     /// Host-generated CSS custom properties, injected verbatim as a `<style>` tag.
     pub css_vars: String,
     /// The subtree this provider wraps.
-    pub children: Element,
+    pub children: Vec<Node>,
+}
+
+impl MziziThemeProviderProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(theme: ThemeMode, brand: impl Into<String>, css_vars: impl Into<String>) -> Self {
+        Self {
+            theme,
+            brand: brand.into(),
+            css_vars: css_vars.into(),
+            children: Vec::new(),
+        }
+    }
 }
 
 /// Injects the host-resolved theme's CSS variables and renders children.
-#[component]
-pub fn MziziThemeProvider(props: MziziThemeProviderProps) -> Element {
-    rsx! {
-        style { dangerous_inner_html: "{props.css_vars}" }
-        {props.children.clone()}
-    }
+#[must_use]
+pub fn node(props: &MziziThemeProviderProps) -> Node {
+    Node::fragment(vec![
+        Node::Style(props.css_vars.clone()),
+        Node::from(&props.children),
+    ])
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziThemeProviderProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

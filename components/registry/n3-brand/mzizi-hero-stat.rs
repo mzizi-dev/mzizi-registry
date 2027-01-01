@@ -1,4 +1,4 @@
-//! MZIZI HERO STAT — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI HERO STAT — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-hero-stat.tsx`: one large primary value with a unit, a
 //! condition, a subtitle and a row of secondary stats — the pattern from mukoko weather's
@@ -12,7 +12,7 @@
 //!
 //! # The icon is an element
 //!
-//! `icon` is already a `ReactNode` in the `.tsx`, so it maps straight to an [`Element`].
+//! `icon` is already a `ReactNode` in the `.tsx`, so it maps straight to a [`Node`].
 //!
 //! # The skeleton keeps the region's name
 //!
@@ -20,10 +20,11 @@
 //! reader announces an anonymous region. This port labels it with `title` in both branches.
 //! **The `.tsx` sibling still has the unnamed skeleton.**
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -59,132 +60,187 @@ pub struct SecondaryStat {
     pub value: String,
 }
 
-/// Join a base class string with a consumer's extra classes, without a trailing space.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
+const SHARE: &str = "flex min-h-[48px] min-w-[48px] items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+/// What a person can do on the stat. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// "Share" was pressed.
+    Share,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "share" => Self::Share,
+            _ => return None,
+        })
     }
 }
 
-const SHARE: &str = "flex min-h-[48px] min-w-[48px] items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-
-/// Props for [`MziziHeroStat`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziHeroStatProps {
     /// Renders the skeleton instead of the value.
-    #[props(default)]
     pub loading: bool,
     /// What the value is, e.g. "Harare now". Also the region's accessible name.
-    #[props(into)]
     pub title: String,
     /// The primary value.
-    #[props(into)]
     pub value: String,
     /// Unit after the value.
-    #[props(default)]
     pub unit: Option<String>,
     /// Condition line, in the serif face.
-    #[props(default)]
     pub condition: Option<String>,
     /// Muted subtitle.
-    #[props(default)]
     pub subtitle: Option<String>,
     /// Secondary stats.
-    #[props(default)]
     pub secondary_stats: Vec<SecondaryStat>,
     /// Icon, tinted with the brand accent.
-    #[props(default)]
-    pub icon: Option<Element>,
-    /// Shows a Share button when set.
-    #[props(default)]
-    pub on_share: Option<EventHandler<()>>,
+    pub icon: Option<Node>,
+    /// Shows a Share button, which sends [`Action::Share`].
+    pub shareable: bool,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziHeroStatProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(title: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            title: title.into(),
+            value: value.into(),
+            loading: false,
+            unit: None,
+            condition: None,
+            subtitle: None,
+            secondary_stats: Vec::new(),
+            icon: None,
+            shareable: false,
+            prefers_reduced_motion: false,
+            class: String::new(),
+        }
+    }
+}
+
 /// A large primary value with context and secondary stats.
-#[component]
-pub fn MziziHeroStat(props: MziziHeroStatProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziHeroStatProps) -> Node {
     if props.loading {
-        return rsx! {
-            div {
-                "data-slot": "mzizi-hero-stat",
-                "data-portal": "https://mzizi.dev/components/mzizi-hero-stat",
-                "data-loading": "",
-                role: "region",
-                "aria-label": "{props.title}",
-                class: "animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft",
-                div { class: "h-3 w-24 rounded bg-muted" }
-                div { class: "h-16 w-32 rounded bg-muted" }
-                div { class: "h-4 w-20 rounded bg-muted" }
-                div { class: "h-3 w-40 rounded bg-muted" }
-            }
-        };
+        return Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-hero-stat")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-hero-stat",
+                )
+                .attr("data-loading", "")
+                .attr("role", "region")
+                .attr("aria-label", &props.title)
+                .class(
+                    "animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] \
+                    bg-card p-5 shadow-soft",
+                )
+                .child(el("div").class("h-3 w-24 rounded bg-muted"))
+                .child(el("div").class("h-16 w-32 rounded bg-muted"))
+                .child(el("div").class("h-4 w-20 rounded bg-muted"))
+                .child(el("div").class("h-3 w-40 rounded bg-muted")),
+        );
     }
     let label = value_label(&props.value, props.unit.as_deref());
     let share_label = format!("Share {}", props.title);
-    rsx! {
-        section {
-            "data-slot": "mzizi-hero-stat",
-            role: "region",
-            "aria-label": "{props.title}",
-            style: entrance_style(props.prefers_reduced_motion),
-            class: join("rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft sm:p-6", &props.class),
-            div { class: "flex items-start justify-between gap-2",
-                div { class: "min-w-0",
-                    p { class: "text-sm font-medium text-muted-foreground", "{props.title}" }
-                    div { class: "mt-1 flex items-baseline gap-2",
-                        span {
-                            class: "font-mono text-6xl font-bold tracking-tighter text-foreground sm:text-7xl",
-                            "aria-label": "{label}",
-                            "{props.value}"
-                        }
-                        if let Some(unit) = &props.unit {
-                            span { class: "text-2xl font-light text-muted-foreground", "aria-hidden": "true", "{unit}" }
-                        }
-                    }
-                    if let Some(condition) = &props.condition {
-                        p { class: "mt-1 text-base font-semibold text-foreground", style: "font-family: var(--font-serif);",
-                            "{condition}"
-                        }
-                    }
-                    if let Some(subtitle) = &props.subtitle {
-                        p { class: "mt-1 text-sm text-muted-foreground", "{subtitle}" }
-                    }
-                    if !props.secondary_stats.is_empty() {
-                        div { class: "mt-2 flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted-foreground",
-                            for (i, s) in props.secondary_stats.iter().enumerate() {
-                                span { key: "{i}",
-                                    "{s.label} "
-                                    strong { class: "text-foreground", "{s.value}" }
-                                }
-                            }
-                        }
-                    }
-                }
-                div { class: "flex shrink-0 flex-col items-end gap-2",
-                    if let Some(icon) = &props.icon {
-                        div { class: "text-primary", {icon} }
-                    }
-                    if let Some(on_share) = props.on_share {
-                        button {
-                            r#type: "button",
-                            "aria-label": "{share_label}",
-                            class: SHARE,
-                            onclick: move |_| on_share.call(()),
-                            "Share"
-                        }
-                    }
-                }
-            }
-        }
-    }
+    Node::from(
+        el("section")
+            .attr("data-slot", "mzizi-hero-stat")
+            .attr("role", "region")
+            .attr("aria-label", &props.title)
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class("rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft sm:p-6")
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class("flex items-start justify-between gap-2")
+                    .child(
+                        el("div")
+                            .class("min-w-0")
+                            .child(
+                                el("p")
+                                    .class("text-sm font-medium text-muted-foreground")
+                                    .text(&props.title),
+                            )
+                            .child(
+                                el("div")
+                                    .class("mt-1 flex items-baseline gap-2")
+                                    .child(
+                                        el("span")
+                                            .class(
+                                                "font-mono text-6xl font-bold tracking-tighter \
+                                                text-foreground sm:text-7xl",
+                                            )
+                                            .attr("aria-label", label)
+                                            .text(&props.value),
+                                    )
+                                    .child(props.unit.as_ref().map(|unit| {
+                                        el("span")
+                                            .class("text-2xl font-light text-muted-foreground")
+                                            .attr("aria-hidden", "true")
+                                            .text(unit)
+                                    })),
+                            )
+                            .child(props.condition.as_ref().map(|condition| {
+                                el("p")
+                                    .class("mt-1 text-base font-semibold text-foreground")
+                                    .attr("style", "font-family: var(--font-serif);")
+                                    .text(condition)
+                            }))
+                            .child(props.subtitle.as_ref().map(|subtitle| {
+                                el("p")
+                                    .class("mt-1 text-sm text-muted-foreground")
+                                    .text(subtitle)
+                            }))
+                            .child((!props.secondary_stats.is_empty()).then(|| {
+                                el("div")
+                                    .class(
+                                        "mt-2 flex flex-wrap gap-x-3 gap-y-2 text-sm \
+                                        text-muted-foreground",
+                                    )
+                                    .child(Node::each(&props.secondary_stats, |s| {
+                                        el("span").text(format_args!("{} ", s.label)).child(
+                                            el("strong").class("text-foreground").text(&s.value),
+                                        )
+                                    }))
+                            })),
+                    )
+                    .child(
+                        el("div")
+                            .class("flex shrink-0 flex-col items-end gap-2")
+                            .child(
+                                props
+                                    .icon
+                                    .as_ref()
+                                    .map(|icon| el("div").class("text-primary").child(icon)),
+                            )
+                            .child(props.shareable.then(|| {
+                                el("button")
+                                    .attr("type", "button")
+                                    .attr("aria-label", share_label)
+                                    .class(SHARE)
+                                    .on("click", "share")
+                                    .text("Share")
+                            })),
+                    ),
+            ),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziHeroStatProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

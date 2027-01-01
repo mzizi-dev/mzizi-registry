@@ -1,4 +1,4 @@
-//! NYUCHI CONNECTIVITY BAR — N7 shell, Dioxus.
+//! NYUCHI CONNECTIVITY BAR — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-connectivity-bar.tsx`: a status strip announcing the app's
 //! network state, sharing its contract — same `data-slot`, same four states, same colours.
@@ -18,8 +18,9 @@
 //! The `.tsx` calls `useMziziHarness("connectivity-bar")` for `log.warn`. That hook is
 //! itself an N3 component (`mzizi-harness.tsx`) with no Rust port yet, and this component
 //! should not block on one existing — nor should porting the harness later require touching
-//! every N7 component that logs through it. [`ConnectivityBarProps::on_state_change`] is a
-//! plain callback the host wires to whatever logger it has.
+//! every N7 component that logs through it. The host sets
+//! [`ConnectivityBarProps::state`], so it already knows when the connection changes and logs it
+//! where it logs everything else.
 //!
 //! # Auto-hide is host-owned, not timer-owned
 //!
@@ -30,7 +31,8 @@
 //! decides when the bar shows, exactly as it already decides `state`. `auto_hide_delay_ms`
 //! is kept as data the host can act on, not a timer this component runs itself.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// Network state this bar reports.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -88,96 +90,100 @@ const SPINNER: &str =
 /// The `.tsx` says `pointer-coarse:min-h-touch-min`. See the module docs.
 const RETRY: &str = "ml-2 min-h-[48px] underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
-/// Join a base class string with a consumer's extra classes.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
+/// What a person can do on the bar. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// "Retry" was pressed.
+    Retry,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "retry" => Self::Retry,
+            _ => return None,
+        })
     }
 }
 
-/// Props for [`ConnectivityBar`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct ConnectivityBarProps {
     /// Current connection state.
-    #[props(default)]
     pub state: ConnectionState,
     /// Overrides the state's default label.
-    #[props(default)]
     pub message: Option<String>,
     /// Whether the bar is shown right now. The host owns the auto-hide timer — see the
     /// module docs — and flips this after `auto_hide_delay_ms` when it wants the `.tsx`'s
     /// behaviour.
-    #[props(default = true)]
     pub visible: bool,
     /// Suggested auto-hide delay in milliseconds, for a host that wants to reproduce the
     /// `.tsx` timing. Not enforced by this component.
-    #[props(default = 2000)]
     pub auto_hide_delay_ms: u32,
-    /// Called on every non-online state, in place of the `.tsx`'s harness `log.warn`.
-    #[props(default)]
-    pub on_state_change: Option<EventHandler<ConnectionState>>,
-    /// Called when the retry control is pressed. Retry renders only when this is set AND
-    /// the state is [`ConnectionState::Offline`], matching the `.tsx`.
-    #[props(default)]
-    pub on_retry: Option<EventHandler<()>>,
+    /// Shows the retry control while offline, which sends [`Action::Retry`].
+    pub retryable: bool,
     /// Extra classes, merged onto the root.
-    #[props(default)]
     pub class: String,
     /// Any other root attributes.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
+    pub attributes: Vec<(String, String)>,
+}
+
+impl Default for ConnectivityBarProps {
+    fn default() -> Self {
+        Self {
+            state: ConnectionState::default(),
+            message: None,
+            visible: true,
+            auto_hide_delay_ms: 2000,
+            retryable: false,
+            class: String::new(),
+            attributes: Vec::new(),
+        }
+    }
 }
 
 /// A status strip announcing the app's network state.
-#[component]
-pub fn ConnectivityBar(props: ConnectivityBarProps) -> Element {
+#[must_use]
+pub fn node(props: &ConnectivityBarProps) -> Node {
     let state = props.state;
 
-    use_effect(move || {
-        if state != ConnectionState::Online {
-            if let Some(handler) = props.on_state_change {
-                handler.call(state);
-            }
-        }
-    });
-
     if !props.visible {
-        return rsx! {};
+        return Node::empty();
     }
 
     let label = props
         .message
         .clone()
         .unwrap_or_else(|| state.default_label().to_owned());
-    let extra = join(state.tone(), &props.class);
 
-    rsx! {
-        div {
-            "data-slot": "mzizi-connectivity-bar",
-            "data-portal": "https://mzizi.dev/components/mzizi-connectivity-bar",
-            "data-state": state.as_str(),
-            role: "status",
-            "aria-live": "polite",
-            class: join(ROOT, &extra),
-            ..props.attributes,
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-connectivity-bar")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-connectivity-bar",
+            )
+            .attr("data-state", state.as_str())
+            .attr("role", "status")
+            .attr("aria-live", "polite")
+            .class(format_args!("{ROOT} {}", state.tone()))
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child((state == ConnectionState::Syncing).then(|| el("div").class(SPINNER)))
+            .child(el("span").text(label))
+            .child(
+                (state == ConnectionState::Offline && props.retryable)
+                    .then(|| el("button").class(RETRY).on("click", "retry").text("Retry")),
+            ),
+    )
+}
 
-            if state == ConnectionState::Syncing {
-                div { class: SPINNER }
-            }
-            span { "{label}" }
-            if state == ConnectionState::Offline {
-                if let Some(on_retry) = props.on_retry {
-                    button {
-                        class: RETRY,
-                        onclick: move |_| on_retry.call(()),
-                        "Retry"
-                    }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &ConnectivityBarProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

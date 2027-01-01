@@ -3,7 +3,7 @@
 //! `cargo check` proves `mzizi-otel.rs` compiles. It cannot prove the thing that
 //! matters: that `mzizi-otel.rs` and `mzizi-otel.ts` produce the SAME OTLP.
 //!
-//! That failure mode is worse here than in N2. A Dioxus button that disagrees
+//! That failure mode is worse here than in N2. A Rust button that disagrees
 //! with its React sibling renders visibly wrong. A malformed or drifted OTLP body
 //! fails **silently** — the collector returns 200 and drops the span, or accepts
 //! it under a different attribute name, and the first anyone knows is a dashboard

@@ -10,6 +10,31 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
+
+Refs #710. Refs #702.
+
+The components of `mzizi-ui`, `mzizi-brand`, `mzizi-shell` and `mzizi-docs` were Dioxus components. They are now functions in `mzizi-roots`, which has no UI framework underneath, and they draw what they drew before: 109 states of the 31 components that moved are held to the markup Dioxus wrote for them, with the colours and edges `main` has given them since (#969, #979). Nothing changes for an app on React or Astro, or for one that already takes `mzizi-roots` without its default features.
+
+What a Rust caller changes, for the crates after 0.29.0:
+
+- **Drawing:** `mzizi_footer::render(&props)` gives the HTML and `mzizi_footer::node(&props)` an element to put inside another. There is no `rsx!`. A prop that took an `Element` takes a `mzizi_roots::Node`.
+- **Events:** a handler prop is gone. A control names its action in the markup (`data-on-click`, `data-arg`) and the module's `Action::read` says what was meant. Where a control showed only when its handler was passed, a flag shows it, such as `dismissible: true`.
+- **Crates:** `mzizi-ui`, `mzizi-brand` and `mzizi-shell` re-export `mzizi_roots::components`, `::brand` and `::shell`, so their module paths hold. New work can depend on `mzizi-roots` alone.
+
+The README of `mzizi-roots` has the table of what to write instead. CI fails when any crate depends on Dioxus.
+
+### Added — a Rust component answers in the browser (2027-01-01, #957)
+
+Refs #710. With the `client` feature of `mzizi-roots`, an app is its state, how that state is drawn and what an event does to it. `mzizi_roots::client::mount` takes over the markup the server wrote, listens at its root, and after an event changes only what is drawn differently, so a field keeps its focus and what was typed. It uses `web-sys` and no framework, and `tests/browser.rs` runs it with the real components in Chrome.
+
+### Added — Rust components without Tailwind, and a contract any build can be held to (2027-01-01, #957)
+
+Refs #702.
+
+- **No classes:** without the new `tailwind` feature of `mzizi-roots` (on by default) a component writes its attributes and no class, for a project that styles it from `tokens.css`. The README says which components write classes.
+- **Contracts:** the checker the crates' own suites use is `mzizi_roots::contract`, behind the `contract` feature. Give it a component's `CONTRACT` and the HTML of any renderer, and `Case::failures` lists what that HTML breaks.
+
 ### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
 
 Refs #978, #973. The ticket card, `mzizi-registration-card`, is the first part with one build: Rust, Astro and React apps draw it with the same code, and a browser, Swift and Kotlin use the same rules.

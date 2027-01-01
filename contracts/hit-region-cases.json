@@ -1,5 +1,5 @@
 {
-  "$comment": "The Bundu floor's hit-region rules, as cases both evaluators must answer identically: contracts/runner.ts (hitViolations) and mzizi-rs/contract-eval (hit_violations). The floor has two pointer tiers (owner rulings 2026-11-12, #660, and 2026-11-19): 24px on a desktop (a fine pointer with hover), 45px on touch (a coarse pointer). `fine` and `coarse` are the drawn heights in px (null: the runner could not read one); `violations` is how many sentences each returns. Pinned by __tests__/density.test.ts and mzizi-ui's tests/contracts_json.rs.",
+  "$comment": "The Bundu floor's hit-region rules, as cases both evaluators must answer identically: contracts/runner.ts (hitViolations) and mzizi-roots' contract module (hit_violations). The floor has two pointer tiers (owner rulings 2026-11-12, #660, and 2026-11-19): 24px on a desktop (a fine pointer with hover), 45px on touch (a coarse pointer). `fine` and `coarse` are the drawn heights in px (null: the runner could not read one); `violations` is how many sentences each returns. Pinned by __tests__/density.test.ts and mzizi-roots' tests/contracts_styled.rs.",
   "cases": [
     {
       "name": "a button drawn at 36px keeps its hit region through the pseudo-element",

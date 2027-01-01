@@ -9,9 +9,9 @@ build of the shell, header, skip link and copy control (the sections below), and
 
 standards.bundu.org and vocab.bundu.org (repository `bundu-labs/bundu-standards`, PR #151)
 render every page through one Rust crate, `bundu-site`, so the two sites look and behave the
-same. Mzizi's Rust crates have no shell for a public site (`mzizi-ui` has 14 primitives;
-`mzizi-shell` has the app-side components; `discover-shell` exists as `.astro` and `.tsx`
-only), so the pieces below were written there, as Dioxus components with their contracts in the
+same. Mzizi's Rust crates have no shell for a public site (`mzizi-roots` has the primitives and
+the app-side components; `discover-shell` exists as `.astro` and `.tsx`
+only), so the pieces below were written there, with their contracts in the
 module docs. Per the upstream-first rule they belong here.
 
 Source: `site/src/components/` and `site/src/css_audit.rs` in `bundu-labs/bundu-standards`
