@@ -22,7 +22,7 @@ import { wcag } from "../scripts/render-globals-css"
 const ROOT = process.cwd()
 const REGISTRY = join(ROOT, "components/registry")
 const PATTERN = join(ROOT, "styles/pattern")
-const PARTS = (readdirSync(REGISTRY, { recursive: true }) as string[]).filter((f) => /\.(tsx|astro|rs)$/.test(f))
+const PARTS = (readdirSync(REGISTRY, { recursive: true }) as string[]).filter((f) => /\.(tsx?|astro|rs)$/.test(f))
 const SHEETS = readdirSync(PATTERN).filter((f) => f.endsWith(".css"))
 
 /** The lines of code that match, as `file:line`. Comments do not count. */
@@ -53,8 +53,8 @@ describe("calm surfaces", () => {
       expect(card.match(/\[--card-tone:var\(--[\w-]+\)\]/g)).toHaveLength(21)
     }
   })
-  it("nothing is --muted under a pointer", () => {
-    expect(parts((l) => /hover:bg-muted/.test(l))).toEqual([])
+  it("nothing is --muted under a pointer, on focus or when chosen", () => {
+    expect(parts((l) => /(?:hover|focus|focus-visible|selected(?:=true)?\]?|highlighted):bg-muted(?![\w/-])/.test(l))).toEqual([])
     expect(sheets((l) => /hover[^{]*\{[^}]*background-color: var\(--muted\)/.test(l))).toEqual([])
   })
   it("a button is not a hole in a dark card", () => {
@@ -120,6 +120,10 @@ describe("every part is on its own layer", () => {
     const chrome = parts((l) => /(?<![\w:-])bg-card(?![\w/-])/.test(l) && floats.test(l)).filter((h) => !/bottom-nav/.test(h))
     expect(chrome).toEqual([])
   })
+  it("a card's own shadow class replaces the soft lift, in every copy of cn", async () => {
+    for (const cn of [(await import("@/lib/utils")).cn, (await import("../components/registry/n2-primitives/utils")).cn, (await import("../components/registry/n2-primitives/ui-utils")).cn])
+      expect(cn("shadow-soft", "shadow-none")).toBe("shadow-none")
+  })
   it("a surface is a token: bg-background, bg-card, bg-popover, bg-secondary or bg-muted, never a colour of its own", () => {
     /** Not surfaces: what a camera or a video shows, a QR plate, a thumb, and a picture of another theme. */
     const NOT_A_SURFACE = /camera-viewfinder|recording-controls|video-|telemedicine|device-code|slider|font-settings|email-preview/
@@ -139,6 +143,8 @@ describe("every part answers the device's settings", () => {
   })
   it("forced colours keep an edge, and nothing but a spinner moves when motion is reduced", () => {
     expect(asked(css, "(forced-colors: active)")).toContain("outline: 1px solid CanvasText")
+    // outside every layer, or a dialog's own outline-none would win
+    expect(css).toMatch(/\n@media \(forced-colors: active\) \{\n {2}:where/)
     expect(asked(css, "(prefers-reduced-motion: reduce)")).toContain("transition-duration: 0.01ms !important")
   })
   it("a shared stylesheet that moves stops for reduced motion, and a soft card keeps its edge in forced colours", () => {

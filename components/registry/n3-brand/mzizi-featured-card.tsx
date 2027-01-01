@@ -67,7 +67,12 @@ function FeaturedCard({
             {badge}
           </Badge>
         )}
-        <h3 className="font-serif text-lg font-medium">{title}</h3>
+        <h3 className="font-serif text-lg font-medium">
+          {!badge && mineral && (
+            <span aria-hidden="true" className={cn("me-2 inline-block size-2 rounded-full align-middle", mineralDots[mineral])} />
+          )}
+          {title}
+        </h3>
         {description && (
           <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
             {description}

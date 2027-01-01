@@ -2690,8 +2690,8 @@ export const roles = {
   secondary: {
     kind: "fill",
     cssVar: "--secondary",
-    light: "#E5E4E1",
-    dark: "#2E2C29",
+    light: "#DBDAD7",
+    dark: "#373532",
   },
   "secondary-foreground": {
     kind: "text",

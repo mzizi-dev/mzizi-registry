@@ -142,7 +142,7 @@ export function MziziCommandPalette({
                     onOpenChange(false)
                   }}
                   role="option"
-                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-muted focus-visible:outline-none"
+                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
                 >
                   {item.icon}
                   <span>{item.label}</span>
@@ -161,7 +161,7 @@ export function MziziCommandPalette({
                     onOpenChange(false)
                   }}
                   role="option"
-                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-muted focus-visible:outline-none"
+                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {item.icon}

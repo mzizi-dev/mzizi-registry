@@ -724,7 +724,7 @@
   --card-foreground: var(--text-primary);
   --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: #e5e4e1;
+  --secondary: #dbdad7;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e; /* var(--error), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
   --destructive-foreground: #ffffff;
@@ -1285,7 +1285,7 @@
   --card-foreground: var(--text-primary);
   --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: #2e2c29;
+  --secondary: #373532;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba; /* derived: destructive-foreground measures Lc 72.9 on #F2B8B5; fill walked toward #FFFFFF to Lc 75 and 4.5:1 */
   --destructive-foreground: #0e0d0c;
@@ -1744,23 +1744,78 @@
  * Use the part and say nothing. Name a layer only to override it.
  * ════════════════════════════════════════════════════════════════════════════ */
 @layer base {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --card-1: color-mix(in oklab, var(--foreground) 7%, var(--card));
+    --card-2: color-mix(in oklab, var(--foreground) 14%, var(--card));
+    --popover-1: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+    --popover-2: color-mix(in oklab, var(--foreground) 14%, var(--popover));
+    --overlay-1: color-mix(in oklab, var(--foreground) 7%, var(--overlay));
+    --overlay-2: color-mix(in oklab, var(--foreground) 14%, var(--overlay));
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
   }
   :where(
-    .bg-card .shadow-soft,
-    .bg-popover .shadow-soft,
-    :is(.dark, [data-theme="dark"]) [data-slot="dialog-content"] .shadow-soft,
-    :is(.dark, [data-theme="dark"])
-      [data-slot="alert-dialog-content"]
-      .shadow-soft,
-    :is(.dark, [data-theme="dark"]) [data-slot="sheet-content"] .shadow-soft,
-    :is(.dark, [data-theme="dark"]) [data-slot="drawer-content"] .shadow-soft,
-    :is(.dark, [data-theme="dark"]) [data-slot="bottom-sheet"] .shadow-soft
+    :is(.bg-card, [data-slot="card"]) :is([data-slot="card"], .shadow-soft)
   ) {
-    --card: color-mix(in oklab, var(--foreground) 7%, transparent);
-    --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
+    --card: var(--card-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    :is(.bg-card, [data-slot="card"])
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--card-2);
+  }
+  :where(.bg-popover) {
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+    --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--popover)
+    );
+  }
+  :where(.bg-popover :is([data-slot="card"], .shadow-soft)) {
+    --card: var(--popover-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    .bg-popover
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--popover-2);
+  }
+  :where(:is(.dark, [data-theme="dark"]) [class*="bg-overlay"]) {
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--overlay));
+    --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--overlay)
+    );
+  }
+  :where(
+    :is(.dark, [data-theme="dark"])
+      [class*="bg-overlay"]
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--overlay-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    :is(.dark, [data-theme="dark"])
+      [class*="bg-overlay"]
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--overlay-2);
   }
 }
 
@@ -1787,14 +1842,19 @@
     --text-tertiary: var(--text-primary);
   }
 }
-@layer base {
-  /* Forced colours drop every shadow, and a ring is a shadow, so the edge is an outline there. */
-  @media (forced-colors: active) {
-    :where([class*="shadow-soft"], [class*="ring-1"]) {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
-    }
+/* Forced colours drop every shadow, and a ring is a shadow, so an edge and a focus mark are outlines there.
+   Outside the layers, so a part's own `outline-none` does not take them away. */
+@media (forced-colors: active) {
+  :where([class*="shadow-soft"], [class*="ring-1"]):not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
   }
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@layer base {
   /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
   @media (prefers-reduced-motion: reduce) {
     *:not(.animate-spin),
@@ -1812,6 +1872,12 @@
     }
     [class*="backdrop-blur"][class*="bg-background/"] {
       background-color: var(--background) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-card/"] {
+      background-color: var(--card) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-popover/"] {
+      background-color: var(--popover) !important;
     }
   }
 }

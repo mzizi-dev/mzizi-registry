@@ -156,7 +156,7 @@
   --card-foreground: var(--text-primary);
   --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: #e5e4e1;
+  --secondary: #dbdad7;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
@@ -615,7 +615,7 @@
   --card-foreground: var(--text-primary);
   --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: #2e2c29;
+  --secondary: #373532;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba;
   --destructive-foreground: #0e0d0c;
@@ -900,7 +900,7 @@
     --card-foreground: var(--text-primary);
     --popover: #2e2c29;
     --popover-foreground: var(--text-primary);
-    --secondary: #2e2c29;
+    --secondary: #373532;
     --secondary-foreground: var(--text-primary);
     --destructive: #f3bdba;
     --destructive-foreground: #0e0d0c;

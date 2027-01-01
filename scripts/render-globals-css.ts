@@ -2561,15 +2561,23 @@ ${disputed("dark", defaultPrimary)}
 }
 
 /**
- * Each part knows its layer, and a card in a card steps up by itself (owner, 2027-01-01). The nested
- * step is a tint of the text colour over whatever is under it, so it holds at any depth, in both themes.
+ * Each part knows its layer, and a card in a card steps up by itself (owner, 2027-01-01). A nested fill is
+ * opaque, so what a part draws in the card's colour (a ring round an avatar, a fade) still hides what is under it.
  */
 function layers(): string {
-  const dark = `:is(.dark, [data-theme="dark"])`;
-  const inCard = `.bg-card .shadow-soft, .bg-popover .shadow-soft`;
-  const inDialog = ["dialog-content", "alert-dialog-content", "sheet-content", "drawer-content", "bottom-sheet"]
-    .map((s) => `${dark} [data-slot="${s}"] .shadow-soft`)
-    .join(", ");
+  const card = `:is([data-slot="card"], .shadow-soft)`;
+  const dialog = `:is(.dark, [data-theme="dark"]) [class*="bg-overlay"]`;
+  const tint = (share: number, fill: string) => `color-mix(in oklab, var(--foreground) ${share}%, var(--${fill}))`;
+  const steps = (fill: string) => `    --${fill}-1: ${tint(7, fill)};\n    --${fill}-2: ${tint(14, fill)};`;
+  /* A quiet button and a control's edge are measured from the fill they lie on, 1.25:1 and 3:1. */
+  const controls = (fill: string) => `    --secondary: ${tint(16, fill)};\n    --border-control: ${tint(62, fill)};`;
+  const nest = (under: string, fill: string) => `${fill === "card" ? "" : `  :where(${under}) {\n${controls(fill)}\n  }\n`}  :where(${under} ${card}) {
+    --card: var(--${fill}-1);
+${controls("card")}
+  }
+  :where(${under} ${card} ${card}) {
+    --card: var(--${fill}-2);
+  }`;
   return `/* ════════════════════════════════════════════════════════════════════════════
  * LAYERS: which surface goes where
  *
@@ -2583,14 +2591,16 @@ function layers(): string {
  * Use the part and say nothing. Name a layer only to override it.
  * ════════════════════════════════════════════════════════════════════════════ */
 @layer base {
+  :root, .dark, [data-theme="dark"] {
+${["card", "popover", "overlay"].map(steps).join("\n")}
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
   }
-  :where(${inCard}, ${inDialog}) {
-    --card: color-mix(in oklab, var(--foreground) 7%, transparent);
-    --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
-  }
+${nest(":is(.bg-card, [data-slot=\"card\"])", "card")}
+${nest(".bg-popover", "popover")}
+${nest(dialog, "overlay")}
 }`;
 }
 
@@ -2619,14 +2629,19 @@ function deviceSettings(): string {
     --text-tertiary: var(--text-primary);
   }
 }
-@layer base {
-  /* Forced colours drop every shadow, and a ring is a shadow, so the edge is an outline there. */
-  @media (forced-colors: active) {
-    :where([class*="shadow-soft"], [class*="ring-1"]) {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
-    }
+/* Forced colours drop every shadow, and a ring is a shadow, so an edge and a focus mark are outlines there.
+   Outside the layers, so a part's own \`outline-none\` does not take them away. */
+@media (forced-colors: active) {
+  :where([class*="shadow-soft"], [class*="ring-1"]):not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
   }
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@layer base {
   /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
   @media (prefers-reduced-motion: reduce) {
     *:not(.animate-spin), *::before, *::after {
@@ -2640,9 +2655,9 @@ function deviceSettings(): string {
     [class*="backdrop-blur"] {
       backdrop-filter: none !important;
     }
-    [class*="backdrop-blur"][class*="bg-background/"] {
-      background-color: var(--background) !important;
-    }
+${["background", "card", "popover"]
+  .map((s) => `    [class*="backdrop-blur"][class*="bg-${s}/"] {\n      background-color: var(--${s}) !important;\n    }`)
+  .join("\n")}
   }
 }`;
 }

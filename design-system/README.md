@@ -1,5 +1,9 @@
 Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, Mukoko Events and every mini-app. It is warm paper, ink-dark type and the colours of the continent's minerals, with every control shaped as a pill. The philosophy is Ubuntu: _Ndiri nekuti tiri_ — I am because we are.
 
+## Accessibility wins
+
+**Accessibility wins every time** (owner, 2027-01-01). Where calm, a brand colour or a mini app's colour conflicts with a contrast figure or the Bundu floor, accessibility decides. Body text is 7:1, other text 4.5:1, a control's edge and a focus ring 3:1, and a quiet button's fill is 1.25:1 or more from whatever it lies on, in light and dark.
+
 ## Content fundamentals
 
 **Voice.** Speak like a knowledgeable friend, not a corporation. Use simple, clear language, active voice and direct address ("you"). Be warm and encouraging, never condescending. Write for technical and non-technical readers at once, and explain any jargon you use.
@@ -29,7 +33,7 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 
   In dark, each layer up is lighter. Never draw a card darker than its page. Example: an orders page is `background`, its list is a `Card`, and a delivery card inside the list is another `Card`, with no class on either: white then a light grey in light, and two steps lighter than the page in dark.
 
-- A quiet button is `secondary`, never `muted` and never the card's own colour.
+- A quiet button is `secondary` with a `border-control` edge, never `muted` and never the card's own colour. Both are measured from the layer under it, a card in a card included.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
 - Borders are hairlines: `border` is 6% ink. **A card is soft: no edge, a slight lift (`elevation-soft`).** When a device asks for more contrast or less transparency, or forces its own colours, the lift becomes a hairline all the way round by itself. Ask for the hairline (`edge="line"`) where a card needs it. Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
