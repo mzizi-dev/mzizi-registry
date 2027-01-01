@@ -16,7 +16,7 @@
  * with every earlier attempt's measurement. A test that runs a check sets its Vitest timeout to
  * `SCALING_TIMEOUT_MS`, which sits above the budget, so the check reports first.
  *
- * `components/registry/n2-primitives/markdown-renderer.rs` carries the same check in Rust
+ * `components/registry/n3-brand/markdown-renderer.rs` carries the same check in Rust
  * (`linear_violations`); the two report the same way.
  */
 

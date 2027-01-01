@@ -3,7 +3,7 @@
   "name": "app/state-message",
   "title": "StateMessage",
   "version": "1.1.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "The empty, error, not-configured, unavailable and loading states every section needs, so no page invents its own wording or colours.",
   "implementations": {

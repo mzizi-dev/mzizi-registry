@@ -48,7 +48,7 @@ describe("component families", () => {
 
   it("finds the parts of one job across nodes", () => {
     const commerce = componentCatalog({ family: "commerce" })
-    expect(new Set(commerce.map((row) => row.node))).toEqual(new Set([2, 3, 6]))
+    expect(new Set(commerce.map((row) => row.node))).toEqual(new Set([3, 6]))
     expect(commerce.map((row) => row.name)).toEqual(
       expect.arrayContaining(["split-bill", "mzizi-payment-summary", "checkout-page"])
     )

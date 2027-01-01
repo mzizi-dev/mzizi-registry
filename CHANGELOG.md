@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
+
+Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.
+
+- **N2 holds general parts only.** A part made for one job or one brand, such as `order-summary` or `cart-item`, is in N3.
+- **N6 holds whole pages only.** Parts that were kept there, such as `app-data-table` and `mzizi-search-field`, are in N2 or N3.
+- **Resilience and assurance parts are in N5 and N8**, icons and shared helpers in N1, and the shell's own parts in N7.
+- **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
+- `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
+- Tests in Rust and TypeScript find a part's file by its name.
+
 ### Added — one part can fail and the page stays up (2027-01-01, #980)
 
 Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.

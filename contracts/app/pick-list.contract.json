@@ -3,7 +3,7 @@
   "name": "app/pick-list",
   "title": "PickList",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "A list to pick from while typing: what \"/\" offers in a message box, or an app's commands under a search box. It narrows as a person types, and focus stays in the field.",
   "implementations": {

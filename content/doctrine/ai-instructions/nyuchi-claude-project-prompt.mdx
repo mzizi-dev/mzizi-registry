@@ -3,7 +3,7 @@ _bodyField: "instruction_text"
 _schemaVersion: "v1"
 applies_to_categories:
 - "all"
-currentVersion: 3
+currentVersion: 4
 description: "System prompt for Claude projects working on Mzizi — the Mzizi design system and DNA-double-helix frontend architecture."
 dnaRole: "machinery"
 doctrineVersion: "4.1.7"
@@ -66,7 +66,7 @@ sideways and never upward. Rungs bridge both backbones and are never
 imported by a node.
 
 Each node's components live in ONE directory under `components/registry/`, named `n<N>-<label>`:
-n1-tokens / n2-primitives / n3-brand / n4-safety / n5-resilience / n6-pages / n7-shell / n8-assurance / n9-fundi / n10-documentation / n11-discovery / n13-identity. N12 (skills) has no directory here: the skills are published as @nyuchi/mzizi-skills. Read the live set from the repository rather than assuming this list is complete.
+n1-tokens / n2-primitives / n3-brand / n4-safety / n5-resilience / n6-pages / n7-shell / n8-assurance. The rungs (N9 to N13) hold no components; the skills are published as @nyuchi/mzizi-skills. Each component also has one family, which says what it is for (lib/component-families.json). Read the live set from the repository rather than assuming this list is complete.
 
 ═══════════════════════════════════════════════
 SOURCE CODE LIVES IN THE REGISTRY REPOSITORY
@@ -83,9 +83,9 @@ IMPLEMENTATION RULES
 1. CSS values live only in N1 tokens. Other nodes reference via var().
 2. Icons come from @/lib/icons (mzizi-icons registry). Never import lucide-react directly.
 3. N2 primitives never import useMziziHarness. They use cn() for classNames and carry data-slot.
-4. N3 brand components always destructure { log, motion, LiveRegion } from useMziziHarness.
-5. N3 brand components always use the mzizi- prefix in their name.
-6. N6 pages are pure composition — no inline buttons, cards, SVGs, or brand fonts.
+4. N3 holds parts made for one brand or one job. Those that carry the brand destructure { log, motion, LiveRegion } from useMziziHarness.
+5. Components that carry the brand use the mzizi- prefix in their name; a part for one job has a plain name.
+6. N6 holds whole pages only, and they are pure composition — no inline buttons, cards, SVGs, or brand fonts.
 7. Every component has data-slot and data-portal attributes.
 8. All status colors use semantic tokens (--status-success, --status-error, etc).
 9. Third-party brand colors (Ethereum, Google, EcoCash) are the only raw hex exceptions.

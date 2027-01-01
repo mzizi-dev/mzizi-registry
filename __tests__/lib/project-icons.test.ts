@@ -5,7 +5,7 @@ import {
   PROJECT_TONES,
   projectIcon,
 } from "../../components/registry/n2-primitives/project-icons";
-import { ICON_PATHS } from "../../components/registry/n2-primitives/site-icons";
+import { ICON_PATHS } from "../../components/registry/n1-tokens/site-icons";
 
 describe("project icons", () => {
   it("has forty subjects, each with an id and a drawing of its own", () => {

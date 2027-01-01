@@ -3,7 +3,7 @@
   "name": "discover/discover-hero",
   "title": "DiscoverHero",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions. Larger on the home page.",
   "implementations": {

@@ -3,7 +3,7 @@
   "name": "ui/payment-status",
   "title": "PaymentStatus",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "How a payment is doing, in words and a picture: waiting for approval on the phone, paid, failed, cancelled, expired, or not confirmed yet, which is never shown as failed. Announced to screen readers.",
   "implementations": {

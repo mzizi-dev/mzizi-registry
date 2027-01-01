@@ -3,7 +3,7 @@
   "name": "app/chat-message",
   "title": "ChatMessage",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "One message in a chat, between people or with an assistant: who wrote it in words, what it says, when, how it is doing, and room for attachments and actions.",
   "implementations": {

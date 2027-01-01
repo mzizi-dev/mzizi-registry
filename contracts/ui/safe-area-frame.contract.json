@@ -3,7 +3,7 @@
   "name": "ui/safe-area-frame",
   "title": "SafeAreaFrame",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "A canvas shape at thumbnail size: its true aspect ratio fitted in a square, with the bands a platform covers with its own interface shaded (a story's top and reply bars, a reel's action rail). Decorative.",
   "implementations": {

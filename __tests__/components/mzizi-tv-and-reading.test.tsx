@@ -16,8 +16,8 @@ import {
   DeviceList,
   InterestPicker,
   ThemeChoice,
-} from "@/components/registry/n13-identity/mzizi-profile-parts";
-import { MziziTvSettings } from "@/components/registry/n13-identity/mzizi-tv-settings";
+} from "@/components/registry/n3-brand/mzizi-profile-parts";
+import { MziziTvSettings } from "@/components/registry/n6-pages/mzizi-tv-settings";
 import {
   MziziTvNav,
   type MziziTvNavProps,

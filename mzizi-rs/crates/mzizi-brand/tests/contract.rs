@@ -29,7 +29,6 @@
 //! appear in at least one.
 
 use std::fs;
-use std::path::PathBuf;
 
 use dioxus::prelude::*;
 use mzizi_brand::*;
@@ -38,11 +37,13 @@ use mzizi_brand::*;
 mod contract_eval;
 use contract_eval::*;
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 /// Read a registry component's TypeScript source.
 fn tsx(name: &str) -> String {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n3-brand")
-        .join(format!("{name}.tsx"));
+    let path = registry_file(&format!("{name}.tsx"));
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }

@@ -7,7 +7,7 @@ import {
   profileInitials,
   profileVisibility,
   withChoice,
-} from "@/components/registry/n13-identity/mzizi-identity";
+} from "@/components/registry/n3-brand/mzizi-identity";
 
 describe("names", () => {
   it("shows one name: the full name wins over its parts", () => {

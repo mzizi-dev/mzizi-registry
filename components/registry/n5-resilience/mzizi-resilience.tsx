@@ -308,7 +308,7 @@ class MziziSectionBoundary extends React.Component<MziziSectionProps, SectionSta
         >
           {fallback || (
             <div className="flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center shadow-soft">
-              <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-[var(--color-terracotta)]/10">
+              <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-terracotta/10">
                 <span className="text-lg text-terracotta-text">!</span>
               </div>
               <p className="text-sm font-medium text-foreground">{name} could not load</p>
@@ -317,7 +317,7 @@ class MziziSectionBoundary extends React.Component<MziziSectionProps, SectionSta
               </p>
               <button
                 onClick={this.handleRetry}
-                className="mt-4 flex h-9 items-center gap-2 rounded-full border border-[var(--color-border,#2A2A2A)] px-4 text-xs font-medium text-foreground transition-colors hover:bg-foreground/[0.05]"
+                className="mt-4 flex h-9 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground transition-colors hover:bg-foreground/[0.05]"
               >
                 Try Again{this.state.retryCount > 0 ? ` (${this.state.retryCount})` : ""}
               </button>
@@ -448,15 +448,19 @@ export function MziziHealthPanel({ className }: MziziHealthPanelProps) {
   const { reports, systemHealth } = useHealthMonitor()
   const entries = Array.from(reports.entries())
 
-  // Status tokens with a hex fallback, so the panel stays independently
-  // installable: an app that has not defined the tokens still renders, and one
-  // that has retunes with its theme. The bare hexes these replaced were
-  // Tailwind defaults, not the seven-mineral status set.
+  // The shared status roles, as every other part has them: an app that retunes its theme retunes
+  // the panel.
   const healthColors: Record<SectionHealth, string> = {
-    healthy: "var(--success,#4ADE80)",
-    degraded: "var(--warning,#FBBF24)",
-    error: "var(--destructive,#F87171)",
-    loading: "var(--info,#00B0FF)",
+    healthy: "var(--status-success)",
+    degraded: "var(--status-warning)",
+    error: "var(--destructive)",
+    loading: "var(--status-info)",
+  }
+  const healthText: Record<SectionHealth, string> = {
+    healthy: "var(--status-success-text)",
+    degraded: "var(--status-warning-text)",
+    error: "var(--destructive-text)",
+    loading: "var(--status-info-text)",
   }
 
   return (
@@ -474,7 +478,7 @@ export function MziziHealthPanel({ className }: MziziHealthPanelProps) {
           className="flex items-center gap-2 rounded-full px-2 py-0.5 text-sm font-semibold uppercase"
           style={{
             backgroundColor: `color-mix(in srgb, ${healthColors[systemHealth]} 15%, transparent)`,
-            color: healthColors[systemHealth],
+            color: healthText[systemHealth],
           }}
         >
           <span
@@ -490,9 +494,9 @@ export function MziziHealthPanel({ className }: MziziHealthPanelProps) {
         {entries.map(([name, report]) => (
           <div
             key={name}
-            className="flex items-center gap-2 rounded-[var(--radius-inner,7px)] px-3 py-2 text-xs"
+            className="flex items-center gap-2 rounded-sm px-3 py-2 text-xs"
             style={{
-              backgroundColor: report.status === "error" ? "rgba(248,113,113,0.05)" : "transparent",
+              backgroundColor: report.status === "error" ? "color-mix(in srgb, var(--destructive) 5%, transparent)" : "transparent",
             }}
           >
             <span
@@ -504,12 +508,12 @@ export function MziziHealthPanel({ className }: MziziHealthPanelProps) {
               {report.avgRenderMs > 0 ? `${report.avgRenderMs}ms` : "—"}
             </span>
             {report.errorCount > 0 && (
-              <span className="rounded bg-[var(--color-error,#F87171)]/10 px-1.5 py-0.5 text-sm font-medium text-[var(--color-error,#F87171)]">
+              <span className="rounded bg-destructive/10 px-1.5 py-0.5 text-sm font-medium text-destructive-text">
                 {report.errorCount} errors
               </span>
             )}
             {report.dataSource && report.dataSource !== "cloud" && (
-              <span className="rounded bg-[var(--color-warning,#FBBF24)]/10 px-1.5 py-0.5 text-sm font-medium text-[var(--color-warning,#FBBF24)]">
+              <span className="rounded bg-status-warning/10 px-1.5 py-0.5 text-sm font-medium text-status-warning-text">
                 {report.dataSource}
               </span>
             )}
