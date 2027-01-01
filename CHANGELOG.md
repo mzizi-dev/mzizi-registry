@@ -283,6 +283,14 @@ Refs #988.
 - **`app-account-panel`:** the app's own links are rows, each 45px high.
 - **`mzizi-profile-card`:** Sign in is the card's main button again in the Rust build.
 
+### Changed — chat messages are body size, and the message box is one row until you type (2027-01-01, #973)
+
+- **Messages:** `mzizi-message-bubble`, `chat-bubble` and `message-thread` draw their words at body size (17px on touch, 15px on a desktop; it was 14px). A long link wraps inside its message, and a message may take 85% of the width.
+- **The time under a message** is in the full muted colour. It was at half strength, under 4.5:1.
+- **A received `chat-bubble`** is a card with a soft lift, as `mzizi-message-bubble` is, so it shows on a light page.
+- **`mzizi-message-box`** is one row while nothing is typed. With a microphone in `end`, the send button shows once there is something to send, so the words keep their room on a 320px phone. Attachments and notes keep the two rows.
+- **`cn()` keeps Mzizi's own text sizes.** `text-body`, `text-body-sm`, `text-caption` and the heading sizes were removed when a text colour came after them in one call, so the words took the size around them. It touched `react-tabs`, `react-tooltip`, `app-data-table`, `app-tier-status` and `discover-card`, and any app that passes one of these sizes with a colour.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
