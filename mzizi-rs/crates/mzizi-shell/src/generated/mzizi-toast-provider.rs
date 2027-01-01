@@ -73,10 +73,10 @@ pub fn position_class(position: ToastPosition) -> &'static str {
 pub fn type_dot_class(kind: ToastKind) -> Option<&'static str> {
     match kind {
         ToastKind::Default => None,
-        ToastKind::Success => Some("bg-[var(--status-success,#64FFDA)]"),
-        ToastKind::Error => Some("bg-[var(--status-error,#FF5252)]"),
-        ToastKind::Warning => Some("bg-[var(--status-warning,#FFD740)]"),
-        ToastKind::Info => Some("bg-[var(--status-info,#00B0FF)]"),
+        ToastKind::Success => Some("bg-status-success"),
+        ToastKind::Error => Some("bg-destructive"),
+        ToastKind::Warning => Some("bg-status-warning"),
+        ToastKind::Info => Some("bg-status-info"),
     }
 }
 

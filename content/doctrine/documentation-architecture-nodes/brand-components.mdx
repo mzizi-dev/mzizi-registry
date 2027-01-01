@@ -1,13 +1,13 @@
 ---
 _schemaVersion: "v1"
-covenant: "A brand component is a primitive with Ubuntu in it."
-currentVersion: 3
-description: "Primitives wrapped in Ubuntu philosophy. Brand components consume the harness for observability, motion and accessibility, and N2 primitives never do. In the React build every one destructures { log, motion, LiveRegion } from useMziziHarness (lib/harness in mzizi-dev/mzizi-registry); the Rust build (in the mzizi-brand crate) and the Astro build take the facility they branch on, usually reduced motion, as a prop (docs/roots/RFC-roots.md). The component stays framework-specific: Astro by default, Mzizi Roots on the Rust path, React kept at parity, Swift / Kotlin / ArkTS / React Native idiomatic native."
+covenant: "A brand component is a primitive with Ubuntu in it, made for one brand or one job."
+currentVersion: 4
+description: "Parts made for one brand or for one job: a header with the mark in it, an order summary, a chat message, a ticket, a profile card. They are built from N2 primitives, which are general. A component that carries the brand consumes the harness for observability, motion and accessibility, and N2 primitives never do: its React build destructures { log, motion, LiveRegion } from useMziziHarness (lib/harness in mzizi-dev/mzizi-registry); a part for one job has a plain name and may do without it; the Rust build (in the mzizi-brand crate) and the Astro build take the facility they branch on, usually reduced motion, as a prop (docs/roots/RFC-roots.md). The component stays framework-specific: Astro by default, Mzizi Roots on the Rust path, React kept at parity, Swift / Kotlin / ArkTS / React Native idiomatic native."
 dnaRole: "documentation"
 doctrineVersion: "4.1.0"
 helix_model: "double-helix"
 implementation_rules:
-- "In the React build, always destructure { log, motion, LiveRegion } from useMziziHarness; the Astro and Rust builds take the facility they need as a prop."
+- "A component that carries the brand has the mzizi- prefix, and its React build destructures { log, motion, LiveRegion } from useMziziHarness; the Astro and Rust builds take the facility they need as a prop. A part for one job has a plain name and may do without the harness."
 - "N2 primitives never import useMziziHarness directly."
 - "Every brand component carries a data-slot attribute for stable targeting."
 - "Use mineral palette tokens, not raw colour values."
@@ -16,7 +16,7 @@ model: "mzizi-dna-helix"
 node: 0
 node_number: 3
 owner: "nyuchi"
-role: "N3 — primitives wrapped in Ubuntu"
+role: "N3 — parts for one brand or one job, primitives wrapped in Ubuntu"
 rust:
   kind: "ui-framework"
   note: "The N2/N3 boundary is unchanged by any of this: N3 takes the harness, N2 never does, whatever language the build is written in. In Rust and Astro the harness is props rather than a context, which keeps the boundary visible in every component signature."

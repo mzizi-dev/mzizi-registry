@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  growth: { label: "Growth %", color: "var(--color-cobalt, #00B0FF)" },
+  growth: { label: "Growth %", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartBarNegative({ loading = false }: { loading?: boolean } = {}) {
@@ -47,8 +47,8 @@ export function ChartBarNegative({ loading = false }: { loading?: boolean } = {}
                   key={`cell-${index}`}
                   fill={
                     entry.growth >= 0
-                      ? "var(--color-malachite, #64FFDA)"
-                      : "var(--color-cobalt, #00B0FF)"
+                      ? "var(--chart-3)"
+                      : "var(--chart-1)"
                   }
                 />
               ))}

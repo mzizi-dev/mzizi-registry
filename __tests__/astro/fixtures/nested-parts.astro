@@ -1,0 +1,13 @@
+---
+/** Fixture: a working part inside a boundary whose other part fails, and the same part after it. */
+import SectionErrorBoundary from "../../../components/registry/n5-resilience/section-error-boundary.astro";
+import Part from "./part.astro";
+---
+
+<SectionErrorBoundary section="Outer">
+  <SectionErrorBoundary section="Inner">
+    <Part name="inside" />
+  </SectionErrorBoundary>
+  <Part name="broken" fails="broken" />
+</SectionErrorBoundary>
+<Part name="after" />

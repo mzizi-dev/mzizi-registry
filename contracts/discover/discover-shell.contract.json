@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/discover-shell",
   "title": "DiscoverShell",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "The frame of every public Discover site in the Mukoko family: skip link, mineral strip, a header (brand, main navigation, one action), the page in <main id=\"main\">, and a footer with keyboard help. Only the brand changes between services.",
@@ -101,7 +101,9 @@
     "The header holds the brand (a link home with an accessible name), the \"Main\" navigation and one action; on phones the navigation wraps onto its own row.",
     "`aria-current=\"page\"` on the current section.",
     "It goes inside <body>; the app owns <head> (use DiscoverMeta) and its stylesheets.",
-    "The footer always carries keyboard help (the Bundu floor, `BUNDU_FLOOR.keyboardHelp`): it names Tab, Shift+Tab and Enter, each in a `<kbd>`, and links to the accessibility statement. It cannot be turned off, and the shell defines no shortcut and no `accesskey`."
+    "The footer always carries keyboard help (the Bundu floor, `BUNDU_FLOOR.keyboardHelp`): it names Tab, Shift+Tab and Enter, each in a `<kbd>`, and links to the accessibility statement. It cannot be turned off, and the shell defines no shortcut and no `accesskey`.",
+    "Each slot is held by a SectionErrorBoundary: one that fails draws its own error version in its place, the failure is reported, and the rest of the page stays. A failed `brand` leaves the home link's name.",
+    "React holds what the page puts side by side one by one. Astro holds the page's slot whole, so wrap the page's own parts there."
   ],
   "states": {
     "default": {

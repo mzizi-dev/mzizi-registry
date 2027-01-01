@@ -3,7 +3,7 @@
   "name": "app/toast",
   "title": "Toast",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "The result of the last action (saved, signed out), carried across Post/Redirect/Get as a flash, in a polite live region. It stays until dismissed; dismissing needs no script.",
   "implementations": {

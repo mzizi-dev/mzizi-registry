@@ -107,7 +107,7 @@ pub fn MziziCommandPalette(props: MziziCommandPaletteProps) -> Element {
 
     rsx! {
         div {
-            class: "fixed inset-0 z-50 bg-black/50",
+            class: "fixed inset-0 z-50 bg-scrim",
             "aria-hidden": "true",
             onclick: move |_| props.on_open_change.call(false),
         }

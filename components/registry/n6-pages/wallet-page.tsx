@@ -61,7 +61,7 @@ export function WalletPage({
       {balance && (
         <section
           aria-label="Balance"
-          className="rounded-[var(--radius-xl,17px)] bg-gradient-to-br from-primary to-primary/60 p-6 text-white"
+          className="rounded-[var(--radius-xl,17px)] bg-primary p-6 text-primary-foreground"
         >
           <p className="text-sm opacity-80">Total Balance</p>
           <p className="mt-1 text-3xl font-bold">
@@ -72,10 +72,8 @@ export function WalletPage({
           </p>
           {balance.change != null && (
             <p
-              className={cn(
-                "mt-1 text-sm",
-                balance.change >= 0 ? "text-[var(--status-success,#64FFDA)]" : "text-red-300"
-              )}
+              /* The sign says which way it went: a status colour can't be read on every brand's fill. */
+              className="mt-1 text-sm"
             >
               {balance.change >= 0 ? "+" : ""}
               {balance.change.toFixed(2)}%
@@ -90,7 +88,7 @@ export function WalletPage({
             <button
               key={i}
               onClick={a.onClick}
-              className="flex min-h-[48px] min-w-[72px] flex-1 flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-3.5 text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[48px] min-w-[72px] flex-1 flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-3.5 text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {a.icon}
               <span>{a.label}</span>

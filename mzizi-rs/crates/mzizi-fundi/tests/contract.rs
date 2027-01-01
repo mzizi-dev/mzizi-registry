@@ -22,7 +22,7 @@ use mzizi_fundi::mzizi_fundi_reporter::{
 
 fn ts_sibling() -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n9-fundi/mzizi-fundi-reporter.ts");
+        .join("../../../components/registry/n8-assurance/mzizi-fundi-reporter.ts");
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }
@@ -553,7 +553,7 @@ fn empty_stats_are_zero_not_nan() {
 fn learning_keeps_its_typescript_spellings_and_limits() {
     let ts = fs::read_to_string(
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../components/registry/n9-fundi/mzizi-fundi-learning.ts"),
+            .join("../../../components/registry/n8-assurance/mzizi-fundi-learning.ts"),
     )
     .expect("the fundi-learning TypeScript sibling");
     for r in [ResolvedBy::Fundi, ResolvedBy::Human, ResolvedBy::Both] {
@@ -598,7 +598,7 @@ use mzizi_fundi::mzizi_fundi::{
 
 fn fundi_ts() -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n9-fundi/mzizi-fundi.tsx");
+        .join("../../../components/registry/n8-assurance/mzizi-fundi.tsx");
     std::fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }

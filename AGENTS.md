@@ -18,7 +18,7 @@ operates it. It is **not** Mzizi-the-language (`mzizi-dev/mzizi`) — that's a d
 research project that happens to share the org and a name fragment.
 
 `contracts/` holds a versioned, machine-readable contract for each `@bundu/ui` app
-component of the Mzizi Dashboard Standard: 59 in `contracts/app/`, in the format
+component of the Mzizi Dashboard Standard: 60 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`,
 with the coverage table in [`contracts/README.md`](./contracts/README.md) and the reference
 at [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts). Change a
@@ -48,7 +48,7 @@ files or `mz`-language directories here**: they are being built elsewhere and la
 own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
 `scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source that the shadcn CLI
 installs: the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
-`.tsx` beside it is server code (`n8-assurance` to `n11-discovery`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
+`.tsx` beside it is server code (such as `n8-assurance`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
 built in React yet (`docs-shell`).
 
 **No third-party Rust UI framework (Dioxus, Leptos, Yew) and no Svelte, anywhere** (owner, 2026-10-20 and 2026-11-04:
@@ -114,10 +114,10 @@ If an instruction says "mzizi-ui" without a path, ask which one before touching 
 each Worker below configures it for a different subdomain and a different subset of the
 DNA-helix's 8 nodes / 5 rungs:
 
-| Worker        | Subdomain        | Nodes served                                                                                       |
-| ------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
-| `mzizi-ui/`   | `ui.mzizi.dev`   | N1 tokens, N2 primitives, N3 brand, N6 pages, N7 shell — the viewable strand — and N13 identity    |
-| `mzizi-plus/` | `plus.mzizi.dev` | N4 safety, N5 resilience, N8 assurance, N9 fundi, N10 documentation, N11 discovery — the toolchain |
+| Worker        | Subdomain        | Nodes served                                                                 |
+| ------------- | ---------------- | ---------------------------------------------------------------------------- |
+| `mzizi-ui/`   | `ui.mzizi.dev`   | N1 tokens, N2 primitives, N3 brand, N6 pages, N7 shell — the viewable strand |
+| `mzizi-plus/` | `plus.mzizi.dev` | N4 safety, N5 resilience, N8 assurance — the toolchain                       |
 
 `api.mzizi.dev` is not one of them: the `mzizi-api/` Worker that was generated from the
 removed `app/api/` routes was replaced by `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`)

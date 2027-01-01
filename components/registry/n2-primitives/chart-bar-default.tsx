@@ -57,7 +57,7 @@ export function ChartBarDefault({
   xAxisKey = "month",
   dataKey = "value",
   label = "Value",
-  color = "var(--color-cobalt, #00B0FF)",
+  color = "var(--chart-1)",
   loading = false,
   ariaLabel = "Bar chart",
   className,

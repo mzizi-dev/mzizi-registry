@@ -34,8 +34,8 @@ interface MziziGroupCardProps {
 
 const activityDot = {
   quiet: "bg-muted-foreground/40",
-  active: "bg-[var(--color-malachite,#64FFDA)]",
-  buzzing: "bg-[var(--color-gold,#FFD740)]",
+  active: "bg-status-success",
+  buzzing: "bg-status-warning",
 } as const
 
 export function MziziGroupCard({
@@ -90,13 +90,13 @@ export function MziziGroupCard({
       onClick={onClick}
       style={animStyle}
       className={cn(
-        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-card-foreground transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-card-foreground transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div
-        className="relative h-20 bg-gradient-to-br from-[var(--brand-accent,var(--color-terracotta))]/20 to-[var(--brand-accent,var(--color-terracotta))]/5"
+        className="relative h-20 bg-gradient-to-br from-primary/20 to-primary/5"
         style={
           coverUrl
             ? {
@@ -161,7 +161,7 @@ export function MziziGroupCard({
             {topics.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-[var(--brand-accent,var(--color-terracotta))]/10 px-2 py-0.5 text-sm font-medium text-[var(--brand-accent,var(--color-terracotta))]"
+                className="rounded-full bg-primary/10 px-2 py-0.5 text-sm font-medium text-foreground"
               >
                 {t}
               </span>
@@ -178,7 +178,7 @@ export function MziziGroupCard({
               "flex h-12 w-full items-center justify-center rounded-full text-sm font-medium transition-opacity hover:opacity-80",
               joined
                 ? "border border-border bg-secondary text-foreground"
-                : "bg-[var(--brand-accent,var(--color-terracotta))] text-[var(--brand-accent-foreground,#0A0A0A)]"
+                : "bg-primary text-primary-foreground"
             )}
           >
             {joined ? "Joined" : "Join Circle"}

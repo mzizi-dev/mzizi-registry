@@ -23,11 +23,11 @@ const featuredCardVariants = cva(
 
 /* The mineral shows as a dot in the badge. Complete literal class strings, so Tailwind generates every one. */
 const mineralDots = {
-  cobalt: "bg-[var(--color-cobalt)]",
-  tanzanite: "bg-[var(--color-tanzanite)]",
-  malachite: "bg-[var(--color-malachite)]",
-  gold: "bg-[var(--color-gold)]",
-  terracotta: "bg-[var(--color-terracotta)]",
+  cobalt: "bg-cobalt",
+  tanzanite: "bg-tanzanite",
+  malachite: "bg-malachite",
+  gold: "bg-gold",
+  terracotta: "bg-terracotta",
 } as const
 
 interface FeaturedCardProps extends VariantProps<typeof featuredCardVariants> {

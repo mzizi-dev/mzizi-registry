@@ -34,13 +34,9 @@ import { cn } from "@/lib/utils"
    `--event-gradient`) that mzizi-cover-wash-header and Mukoko Events'
    event pages already read, so existing call sites keep working.
 
-   WHERE THE COLOURS COME FROM. Every value is a `var(--color-<family>,
-   #canon)` reference: the token when the app ships mzizi's palette —
-   which is already light/dark switched, so the accent follows the
-   mode for free — and the canonical hex when it does not. No hex is
-   ever pasted bare (CLAUDE.md §7.4), and nothing is fetched: the
-   repo is the source of truth and no route may depend on a network
-   call.
+   WHERE THE COLOURS COME FROM. Every value is a `var(--color-<family>)`
+   from the Mzizi stylesheet, which is already light/dark switched, so
+   the accent follows the mode for free. The part needs that stylesheet.
 
    MODE-DEPENDENT STRENGTH. The mix percentages are read from
    `--wash-surface` / `--wash-on-*` with light-mode defaults, so an
@@ -63,50 +59,19 @@ type MineralTheme =
 type WashedThemeName = HeritageTheme | MineralTheme
 
 /**
- * Accent per family, as a token reference with the canonical fallback.
- *
- * Two entries per family because the fallback — and only the fallback —
- * is mode-specific. When the app ships the palette, `--color-<family>`
- * is already switched by `:root` / `.dark` and both forms resolve to the
- * same, correct value; the pair only matters for a consumer installing
- * this component into a project that has no mzizi tokens yet.
- */
-const ACCENT: Record<WashedThemeName, { light: string; dark: string }> = {
-  // Heritage — lightHex / darkHex straight from palette.source.ts.
-  indigo: { light: "var(--color-indigo, #4527A0)", dark: "var(--color-indigo, #7986CB)" },
-  savanna: { light: "var(--color-savanna, #8D6E1A)", dark: "var(--color-savanna, #E5C158)" },
-  baobab: { light: "var(--color-baobab, #4E342E)", dark: "var(--color-baobab, #A1887F)" },
-  sunset: { light: "var(--color-sunset, #D84315)", dark: "var(--color-sunset, #FF7043)" },
-  river: { light: "var(--color-river, #006064)", dark: "var(--color-river, #4DD0E1)" },
-  hematite: { light: "var(--color-hematite, #546E7A)", dark: "var(--color-hematite, #90A4AE)" },
-  kalahari: { light: "var(--color-kalahari, #C9B589)", dark: "var(--color-kalahari, #E8D9B5)" },
-  // Minerals.
-  cobalt: { light: "var(--color-cobalt, #0047AB)", dark: "var(--color-cobalt, #00B0FF)" },
-  tanzanite: { light: "var(--color-tanzanite, #4B0082)", dark: "var(--color-tanzanite, #B388FF)" },
-  malachite: { light: "var(--color-malachite, #004D40)", dark: "var(--color-malachite, #64FFDA)" },
-  sodalite: { light: "var(--color-sodalite, #283593)", dark: "var(--color-sodalite, #3D5AFE)" },
-  gold: { light: "var(--color-gold, #5D4037)", dark: "var(--color-gold, #FFD740)" },
-  terracotta: {
-    light: "var(--color-terracotta, #A0522D)",
-    dark: "var(--color-terracotta, #E1B07E)",
-  },
-  copper: { light: "var(--color-copper, #BF5A36)", dark: "var(--color-copper, #FF8A65)" },
-}
-
-/**
  * Minerals ship a solved on-container; heritage tones do not.
  *
  * Where canon has the value, use it — a solved pair beats anything
  * derived. Heritage falls through to the mix below.
  */
 const ON_CONTAINER: Partial<Record<WashedThemeName, string>> = {
-  cobalt: "var(--on-container-cobalt, #002966)",
-  tanzanite: "var(--on-container-tanzanite, #2E004D)",
-  malachite: "var(--on-container-malachite, #00332B)",
-  sodalite: "var(--on-container-sodalite, #141A5C)",
-  gold: "var(--on-container-gold, #3E2723)",
-  terracotta: "var(--on-container-terracotta, #5D2906)",
-  copper: "var(--on-container-copper, #5C2410)",
+  cobalt: "var(--color-cobalt-on-container)",
+  tanzanite: "var(--color-tanzanite-on-container)",
+  malachite: "var(--color-malachite-on-container)",
+  sodalite: "var(--color-sodalite-on-container)",
+  gold: "var(--color-gold-on-container)",
+  terracotta: "var(--color-terracotta-on-container)",
+  copper: "var(--color-copper-on-container)",
 }
 
 /** The fully-solved washed theme for one mode. */
@@ -137,7 +102,7 @@ function resolveWashedTheme(
   mode: "light" | "dark" = "light",
   accent?: string
 ): WashedThemeColors {
-  const ink = accent ?? (theme ? ACCENT[theme][mode] : "var(--brand-accent)")
+  const ink = accent ?? (theme ? `var(--color-${theme})` : "var(--primary)")
 
   // Surface-first, oklab — the same form and space as the `--wash`
   // in app/globals.css, so a page using both stays consistent.
@@ -171,8 +136,8 @@ interface MziziWashedThemeProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   accent?: string
   /**
-   * Which mode's fallbacks and mix strengths to emit. Only affects a
-   * project without mzizi tokens; with them the accent switches itself.
+   * Which mode's mix strengths to emit. The accent itself follows the
+   * theme through the stylesheet.
    */
   mode?: "light" | "dark"
   /** Paint `--wash` as this element's background. Default true. */

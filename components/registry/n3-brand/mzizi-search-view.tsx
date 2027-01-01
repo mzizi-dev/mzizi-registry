@@ -52,14 +52,14 @@ interface MziziSearchViewProps {
 }
 
 const categoryMinerals: Record<ResultCategory, string> = {
-  all: "var(--brand-accent,var(--color-malachite,#64FFDA))",
-  people: "var(--color-tanzanite,#B388FF)",
-  places: "var(--color-gold,#FFD740)",
-  events: "var(--color-malachite,#64FFDA)",
-  products: "var(--color-gold,#FFD740)",
-  articles: "var(--color-cobalt,#00B0FF)",
+  all: "var(--primary)",
+  people: "var(--color-tanzanite)",
+  places: "var(--color-gold)",
+  events: "var(--color-malachite)",
+  products: "var(--color-gold)",
+  articles: "var(--color-cobalt)",
   groups: "var(--color-terracotta)",
-  jobs: "var(--color-gold,#FFD740)",
+  jobs: "var(--color-gold)",
 }
 
 const categories: { key: ResultCategory; label: string }[] = [
@@ -118,7 +118,7 @@ export function MziziSearchView({
           }}
           aria-label="Search the ecosystem"
           placeholder="Search everything\u2026"
-          className="h-12 w-full rounded-full border border-border bg-muted pr-4 pl-11 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-[var(--brand-accent,var(--color-malachite,#64FFDA))]"
+          className="h-12 w-full rounded-full border border-border bg-muted pr-4 pl-11 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-primary"
         />
       </div>
 
@@ -131,7 +131,7 @@ export function MziziSearchView({
             className={cn(
               "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
               activeCategory === cat.key
-                ? "text-[var(--brand-accent-foreground,#0A0A0A)]"
+                ? "text-primary-foreground"
                 : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
             style={
@@ -158,7 +158,7 @@ export function MziziSearchView({
             <button
               key={r.id}
               onClick={() => onResultClick?.(r)}
-              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5 text-left transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5 text-left transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm,7px)] bg-muted">
                 {r.imageUrl ? (
@@ -171,7 +171,7 @@ export function MziziSearchView({
                 <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                   <span className="truncate">{r.title}</span>
                   {r.verified && (
-                    <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+                    <span className="shrink-0 text-status-warning-text">
                       <BadgeCheck className="size-4" aria-hidden="true" />
                       <span className="sr-only">Verified</span>
                     </span>

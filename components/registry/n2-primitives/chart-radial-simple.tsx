@@ -17,9 +17,9 @@ const DEFAULT_DATA = [
 
 const config = {
   visitors: { label: "Visitors" },
-  harare: { label: "Harare", color: "var(--color-cobalt, #00B0FF)" },
-  nairobi: { label: "Nairobi", color: "var(--color-tanzanite, #B388FF)" },
-  lagos: { label: "Lagos", color: "var(--color-malachite, #64FFDA)" },
+  harare: { label: "Harare", color: "var(--chart-1)" },
+  nairobi: { label: "Nairobi", color: "var(--chart-2)" },
+  lagos: { label: "Lagos", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 export function ChartRadialSimple({ loading = false }: { loading?: boolean } = {}) {

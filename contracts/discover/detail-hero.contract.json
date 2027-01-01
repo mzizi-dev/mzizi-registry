@@ -3,7 +3,7 @@
   "name": "discover/detail-hero",
   "title": "DetailHero",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media.",
   "implementations": {

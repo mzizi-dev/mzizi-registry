@@ -2,11 +2,10 @@
  * Shared handler behind `ui.mzizi.dev` and `plus.mzizi.dev`.
  *
  * WHAT THIS IS FOR. `mzizi.dev` renders every node together — primitives next
- * to safety gates next to doctrine. The split puts the seven viewable nodes
- * (tokens, primitives, brand, pages, shell) on `ui.mzizi.dev` and the five
- * non-visual rungs/logic nodes (safety, resilience, assurance, fundi,
- * discovery — documentation for now, until `n12`'s directory exists) on
- * `plus.mzizi.dev` as a toolchain, matching the doctrine's own node/rung split
+ * to safety gates next to doctrine. The split puts the five viewable nodes
+ * (tokens, primitives, brand, pages, shell) on `ui.mzizi.dev` and the three
+ * logic-only nodes (safety, resilience, assurance) on `plus.mzizi.dev` as a
+ * toolchain, matching the doctrine's own model
  * (`content/doctrine/documentation/dna-helix-overview.mdx`).
  *
  * WHAT IT IS NOT. Like `mzizi-api`, this does not reimplement `mzizi.dev`'s

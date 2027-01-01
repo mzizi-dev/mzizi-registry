@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CREATE PAGE — Layer 6 Page Orchestrator
@@ -68,7 +69,7 @@ export function MziziCreatePage({
               "min-h-[48px] rounded-full px-4 py-1.5 text-sm font-semibold",
               submitting
                 ? "text-muted-foreground"
-                : "text-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]"
+                : "text-primary"
             )}
           >
             {submitting ? "Saving..." : submitLabel}
@@ -85,7 +86,7 @@ export function MziziCreatePage({
               className={cn(
                 "h-1 flex-1 rounded-full transition-colors",
                 i <= (currentStep ?? 0)
-                  ? "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]"
+                  ? "bg-primary"
                   : "bg-muted"
               )}
             />
@@ -94,10 +95,12 @@ export function MziziCreatePage({
       )}
 
       {/* Cover/theme picker slot */}
-      {coverSlot}
+      <SectionErrorBoundary section="Cover" size="inline">{coverSlot}</SectionErrorBoundary>
 
       {/* Form sections */}
-      <div className="mx-auto max-w-2xl space-y-4 px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">{children}</div>
+      <div className="mx-auto max-w-2xl space-y-4 px-[min(var(--space-page-x,1.3125rem),21px)] py-6 sm:px-6">
+        <PageErrorBoundary resetKey={currentStep}>{children}</PageErrorBoundary>
+      </div>
 
       {/* Sticky bottom submit (mobile) */}
       {onSubmit && (
@@ -109,7 +112,7 @@ export function MziziCreatePage({
               "flex h-14 w-full items-center justify-center rounded-full text-[15px] font-semibold transition-opacity",
               submitting
                 ? "bg-secondary text-muted-foreground"
-                : "bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+                : "bg-primary text-primary-foreground hover:opacity-80"
             )}
           >
             {submitting ? "Saving..." : submitLabel}

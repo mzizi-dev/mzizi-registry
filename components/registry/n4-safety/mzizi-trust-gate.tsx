@@ -29,17 +29,17 @@ const IMPROVEMENT_ACTIONS: TrustAction[] = [
   {
     label: "Complete your profile",
     description: "Add a photo, bio, and verify your phone number",
-    mineral: "var(--tier-otp)",
+    mineral: "var(--assurance-otp)",
   },
   {
     label: "Verify your identity",
     description: "Upload a government ID for higher trust",
-    mineral: "var(--tier-government)",
+    mineral: "var(--assurance-government)",
   },
   {
     label: "Engage with the community",
     description: "Post, comment, and help others to build trust",
-    mineral: "var(--tier-community)",
+    mineral: "var(--attestation-community)",
   },
 ]
 
@@ -109,7 +109,7 @@ export function MziziTrustGate({
     >
       <div className="flex items-center gap-3">
         <div className="flex size-12 items-center justify-center rounded-full bg-tier-government/15">
-          <ShieldCheck size={24} color="var(--tier-government)" />
+          <ShieldCheck size={24} color="var(--assurance-government)" />
         </div>
         <div>
           <p

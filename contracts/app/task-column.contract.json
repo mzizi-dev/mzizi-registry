@@ -3,7 +3,7 @@
   "name": "app/task-column",
   "title": "TaskColumn",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "One column of a board: its name, how many tasks are in it, and the tasks. Columns stand side by side where there is room and under each other on a phone.",
   "implementations": {

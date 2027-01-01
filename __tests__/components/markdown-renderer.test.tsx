@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { linearViolations, SCALING_TIMEOUT_MS } from "../helpers/linear-scaling"
-import { MarkdownRenderer } from "@/components/registry/n2-primitives/markdown-renderer"
+import { MarkdownRenderer } from "@/components/registry/n3-brand/markdown-renderer"
 import {
   atxHeading,
   decodeEntities,
@@ -22,7 +22,7 @@ import {
   richTextBlocks,
   safeHref,
   safeLink,
-} from "@/components/registry/n2-primitives/markdown-parse"
+} from "@/components/registry/n3-brand/markdown-parse"
 
 const fixture = JSON.parse(
   readFileSync(path.resolve(__dirname, "../fixtures/markdown-renderer.cases.json"), "utf8")

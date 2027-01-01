@@ -7,7 +7,6 @@
 //! sides below.
 
 use std::fs;
-use std::path::PathBuf;
 
 use mzizi_shell::mzizi_connectivity_bar::ConnectionState;
 use mzizi_shell::mzizi_update_prompt::{UpdatePromptSize, body_text, entrance_style, prompt_text};
@@ -20,11 +19,13 @@ use mzizi_shell::mzizi_persistent_player::clamp_progress;
 use mzizi_shell::mzizi_route_guard::{AuthRequirement, RouteGuardConfig, UserState, evaluate};
 use mzizi_shell::mzizi_toast_provider::{ToastItem, ToastKind, push_toast};
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 /// Read a registry component's TypeScript source.
 fn tsx(name: &str) -> String {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../components/registry/n7-shell")
-        .join(format!("{name}.tsx"));
+    let path = registry_file(&format!("{name}.tsx"));
     fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("cannot read the TypeScript sibling at {path:?}: {e}"))
 }
@@ -48,7 +49,7 @@ fn connectivity_bar_colours_match_the_typescript_exactly() {
         ConnectionState::Offline,
     ] {
         assert!(
-            ts.contains(state.colour()),
+            ts.contains(state.tone()),
             "the .tsx no longer contains the colour expression for {state:?}"
         );
         assert!(

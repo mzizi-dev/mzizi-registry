@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  score: { label: "Score", color: "var(--color-tanzanite, #B388FF)" },
+  score: { label: "Score", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartRadarGridNone({ loading = false }: { loading?: boolean } = {}) {

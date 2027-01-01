@@ -12,16 +12,16 @@ import { Label } from "@/components/ui/label"
 import { ArrowLeft, ArrowRight, Check, Sparkles, Upload } from "@/lib/icons"
 
 const interests = [
-  { label: "Farming", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
-  { label: "Mining", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
-  { label: "Travel", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
-  { label: "Tourism", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
-  { label: "Sports", color: "bg-gold/15 text-gold-text border-gold/30" },
-  { label: "Technology", color: "bg-cobalt/15 text-cobalt-text border-cobalt/30" },
-  { label: "Music", color: "bg-tanzanite/15 text-tanzanite-text border-tanzanite/30" },
-  { label: "Food", color: "bg-malachite/15 text-malachite-text border-malachite/30" },
-  { label: "Business", color: "bg-terracotta/15 text-terracotta-text border-terracotta/30" },
-  { label: "Education", color: "bg-gold/15 text-gold-text border-gold/30" },
+  { label: "Farming", color: "bg-malachite-container text-malachite-on-container border-malachite/30" },
+  { label: "Mining", color: "bg-terracotta-container text-terracotta-on-container border-terracotta/30" },
+  { label: "Travel", color: "bg-cobalt-container text-cobalt-on-container border-cobalt/30" },
+  { label: "Tourism", color: "bg-tanzanite-container text-tanzanite-on-container border-tanzanite/30" },
+  { label: "Sports", color: "bg-gold-container text-gold-on-container border-gold/30" },
+  { label: "Technology", color: "bg-cobalt-container text-cobalt-on-container border-cobalt/30" },
+  { label: "Music", color: "bg-tanzanite-container text-tanzanite-on-container border-tanzanite/30" },
+  { label: "Food", color: "bg-malachite-container text-malachite-on-container border-malachite/30" },
+  { label: "Business", color: "bg-terracotta-container text-terracotta-on-container border-terracotta/30" },
+  { label: "Education", color: "bg-gold-container text-gold-on-container border-gold/30" },
 ]
 
 const steps = ["Welcome", "Profile", "Interests", "Complete"]
@@ -64,9 +64,9 @@ function OnboardingFlow() {
                 <div
                   className={`flex size-8 items-center justify-center rounded-full text-xs font-medium transition-colors ${
                     i < step
-                      ? "bg-malachite text-foreground"
+                      ? "bg-status-success-container text-status-success-on-container"
                       : i === step
-                        ? "bg-cobalt text-white"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -82,7 +82,7 @@ function OnboardingFlow() {
               <div
                 key={i}
                 className={`flex-1 rounded-full transition-colors ${
-                  i <= step ? "bg-cobalt" : "bg-muted"
+                  i <= step ? "bg-primary" : "bg-muted"
                 }`}
               />
             ))}
@@ -148,7 +148,7 @@ function OnboardingFlow() {
                     className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all ${
                       selected.includes(interest.label)
                         ? interest.color
-                        : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                        : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     }`}
                   >
                     {selected.includes(interest.label) && <Check className="mr-1 inline size-3" />}
@@ -171,8 +171,8 @@ function OnboardingFlow() {
           {/* Step 4: Complete */}
           {step === 3 && (
             <div className="space-y-4 text-center">
-              <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold/15">
-                <Sparkles className="size-8 text-gold-text" />
+              <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/15">
+                <Sparkles className="size-8 text-primary" />
               </div>
               <CardTitle className="font-serif text-2xl">You are all set!</CardTitle>
               <p className="text-sm text-muted-foreground">

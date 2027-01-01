@@ -3,7 +3,7 @@
   "name": "site/section-header",
   "title": "SectionHeader",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The eyebrow, serif heading and lead cluster at the top of a marketing section, with the heading level and its visual size set separately.",
   "implementations": {

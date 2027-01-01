@@ -66,7 +66,7 @@ function Rating({
               key={i}
               aria-hidden="true"
               className={cn(
-                isFilled ? "text-[var(--status-warning,var(--color-gold,#FFD740))]" : "text-muted-foreground/30"
+                isFilled ? "text-gold-text" : "text-muted-foreground/30"
               )}
             >
               <Star className={cn(SIZE_MAP[size])} fill={isFilled ? "currentColor" : "none"} />
@@ -106,7 +106,7 @@ function Rating({
             className={cn(
               "cursor-pointer transition-colors",
               isFilled
-                ? "text-[var(--status-warning,var(--color-gold,#FFD740))]"
+                ? "text-gold-text"
                 : "text-muted-foreground/30"
             )}
           >

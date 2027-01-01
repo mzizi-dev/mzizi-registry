@@ -32,11 +32,11 @@ const TIER_LABELS: Record<VerificationTier, string> = {
 }
 
 const TIER_MINERALS: Record<VerificationTier, string> = {
-  unverified: "var(--tier-unverified, var(--status-neutral))",
-  community: "var(--tier-community, var(--color-terracotta))",
-  otp: "var(--tier-otp, var(--color-cobalt))",
-  government: "var(--tier-government, var(--color-gold))",
-  licensed: "var(--tier-licensed, var(--color-tanzanite))",
+  unverified: "var(--assurance-none)",
+  community: "var(--attestation-community)",
+  otp: "var(--assurance-otp)",
+  government: "var(--assurance-government)",
+  licensed: "var(--assurance-licensed)",
 }
 
 interface MziziPermissionGateProps {

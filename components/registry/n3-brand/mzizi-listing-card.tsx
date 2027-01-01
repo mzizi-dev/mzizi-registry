@@ -22,15 +22,15 @@ import { useMziziHarness } from "@/lib/harness"
    ═══════════════════════════════════════════════════════════════ */
 
 const mineralBadgeBg = {
-  cobalt: "bg-[var(--color-cobalt)]/15 text-cobalt-text",
-  tanzanite: "bg-[var(--color-tanzanite)]/15 text-tanzanite-text",
-  malachite: "bg-[var(--color-malachite)]/15 text-malachite-text",
-  gold: "bg-[var(--color-gold)]/15 text-gold-text",
-  terracotta: "bg-[var(--color-terracotta)]/15 text-terracotta-text",
+  cobalt: "bg-cobalt-container text-cobalt-on-container",
+  tanzanite: "bg-tanzanite-container text-tanzanite-on-container",
+  malachite: "bg-malachite-container text-malachite-on-container",
+  gold: "bg-gold-container text-gold-on-container",
+  terracotta: "bg-terracotta-container text-terracotta-on-container",
 } as const
 
 const listingCardVariants = cva(
-  "group/listing bg-card text-card-foreground shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
+  "group/listing bg-card text-card-foreground shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-ring focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
   {
     variants: {
       variant: {
@@ -173,7 +173,7 @@ function MziziListingCard({
           style={{
             background: heroGradient
               ? `linear-gradient(135deg, ${heroGradient[0]}, ${heroGradient[1]})`
-              : "linear-gradient(135deg, var(--color-malachite-light,#004D40), color-mix(in oklab, var(--color-malachite-light,#004D40) 88%, white))",
+              : "linear-gradient(135deg, var(--color-malachite-light), color-mix(in oklab, var(--color-malachite-light) 88%, white))",
           }}
         >
           <div
@@ -194,7 +194,7 @@ function MziziListingCard({
       )}
 
       {isRow && image && (
-        <div className="size-12 shrink-0 overflow-hidden rounded-[var(--radius-inner,7px)] bg-muted">
+        <div className="size-12 shrink-0 overflow-hidden rounded-sm bg-muted">
           <img src={image} alt="" className="size-full object-cover" />
         </div>
       )}
@@ -259,7 +259,7 @@ function MziziListingCard({
               className={cn(
                 "text-sm font-semibold",
                 formattedPrice === "Free" || price === 0
-                  ? "text-malachite-text"
+                  ? "text-status-success-text"
                   : "text-foreground"
               )}
             >

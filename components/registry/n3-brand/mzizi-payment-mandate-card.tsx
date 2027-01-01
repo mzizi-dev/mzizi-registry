@@ -72,18 +72,18 @@ export function MziziPaymentMandateCard({
       aria-modal="true"
       style={animStyle}
       className={cn(
-        "w-full max-w-sm rounded-[var(--radius-xl,17px)] border border-border",
-        "bg-[var(--card)] p-6 text-[var(--card-foreground)] shadow-[var(--shadow-lg)]",
+        "w-full max-w-sm rounded-[var(--radius-xl,17px)]",
+        "bg-card p-6 text-card-foreground shadow-soft",
         className
       )}
     >
       <header className="mb-4 space-y-2">
         <h2 className="text-lg font-semibold tracking-tight">Confirm payment</h2>
-        <p className="text-sm text-[var(--muted-foreground)]">{summary}</p>
+        <p className="text-sm text-muted-foreground">{summary}</p>
       </header>
 
-      <div className="mb-4 flex items-baseline justify-between rounded-[var(--radius,10px)] border border-border bg-[var(--background)] px-4 py-3">
-        <span className="text-sm text-[var(--muted-foreground)]">Total</span>
+      <div className="mb-4 flex items-baseline justify-between rounded-[var(--radius,10px)] border border-border bg-background px-4 py-3">
+        <span className="text-sm text-muted-foreground">Total</span>
         <span className="text-xl font-semibold">{fmt}</span>
       </div>
 
@@ -97,8 +97,8 @@ export function MziziPaymentMandateCard({
               className={cn(
                 "flex min-h-[48px] cursor-pointer items-center justify-between rounded-[var(--radius,10px)] border px-4 text-sm",
                 active
-                  ? "border-[var(--brand-accent,var(--primary))] bg-[var(--muted)]"
-                  : "border-border bg-[var(--background)] hover:bg-[var(--muted)]"
+                  ? "border-primary bg-foreground/6"
+                  : "border-border bg-background hover:bg-foreground/6"
               )}
             >
               <span className="font-medium">{h.label}</span>
@@ -108,7 +108,7 @@ export function MziziPaymentMandateCard({
                 value={h.id}
                 checked={active}
                 onChange={() => setHandler(h.id)}
-                className="size-7 pointer-coarse:size-touch-min accent-[var(--brand-accent,var(--primary))] focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none"
+                className="size-7 pointer-coarse:size-touch-min accent-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               />
             </label>
           )
@@ -116,14 +116,14 @@ export function MziziPaymentMandateCard({
       </fieldset>
 
       {(intentMandateId || cartMandateId) && (
-        <p className="mb-3 text-xs text-[var(--muted-foreground)]">
+        <p className="mb-3 text-xs text-muted-foreground">
           AP2 mandate chain{intentMandateId ? ` · intent ${intentMandateId.slice(0, 8)}` : ""}
           {cartMandateId ? ` · cart ${cartMandateId.slice(0, 8)}` : ""}
         </p>
       )}
 
       {error && (
-        <p role="alert" className="mb-3 text-sm text-[var(--destructive)]">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {error}
         </p>
       )}
@@ -134,15 +134,15 @@ export function MziziPaymentMandateCard({
         disabled={pending || !handler}
         className={cn(
           "inline-flex min-h-[48px] w-full items-center justify-center rounded-[var(--radius,10px)]",
-          "bg-[var(--brand-accent,var(--primary))] px-4 text-sm font-semibold text-[var(--primary-foreground)]",
+          "bg-primary px-4 text-sm font-semibold text-primary-foreground",
           "transition-opacity hover:opacity-90 disabled:opacity-60",
-          "focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,var(--ring))] focus-visible:outline-none"
+          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         )}
       >
         {pending ? "Authorizing…" : `Authorize ${fmt}`}
       </button>
 
-      <p className="mt-3 text-center text-xs text-[var(--muted-foreground)]">
+      <p className="mt-3 text-center text-xs text-muted-foreground">
         Signed as an AP2 Payment Mandate. No card details leave your wallet.
       </p>
     </div>

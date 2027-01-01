@@ -1,0 +1,39 @@
+---
+/** Fixture: every place in AppShell filled, with one part that `fails`. `header` swaps the top bar for the app's own header. */
+import AppShell from "../../../components/registry/n7-shell/app-shell.astro";
+import SectionErrorBoundary from "../../../components/registry/n5-resilience/section-error-boundary.astro";
+import Part from "./part.astro";
+
+interface Props {
+  fails?: string;
+  header?: boolean;
+}
+const { fails, header } = Astro.props;
+---
+
+{
+  header ? (
+    <AppShell>
+      <Part slot="header" name="header" {fails} />
+      <Part slot="nav" name="nav" {fails} />
+      <Part name="page" {fails} />
+    </AppShell>
+  ) : (
+    <AppShell>
+      <Part slot="workspace" name="workspace" {fails} />
+      <Part slot="sidebar-actions" name="sidebar-actions" {fails} />
+      <Part slot="search" name="search" {fails} />
+      <Part slot="nav" name="nav" {fails} />
+      <Part slot="sidebar-footer" name="sidebar-footer" {fails} />
+      <Part slot="brand" name="brand" {fails} />
+      <Part slot="actions" name="actions" {fails} />
+      <Part slot="account" name="account" {fails} />
+      <Part slot="footer" name="footer" {fails} />
+      <Part slot="overlay" name="overlay" {fails} />
+      <Part name="page" {fails} />
+      <SectionErrorBoundary section="Ticket">
+        <Part name="gone" {fails} />
+      </SectionErrorBoundary>
+    </AppShell>
+  )
+}

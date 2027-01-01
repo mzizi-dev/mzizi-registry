@@ -133,7 +133,7 @@ export function MziziRoutePlanner({
         className
       )}
     >
-      <div className="flex items-center gap-3 border-b border-border bg-[var(--color-gold,#FFD740)]/5 px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-border bg-primary/5 px-4 py-3">
         <ModeIcon className="size-5 shrink-0" aria-hidden="true" />
         <span className="sr-only">{mode}</span>
         <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export function MziziRoutePlanner({
         </div>
         {fare && (
           <div className="text-right">
-            <p className="text-sm font-bold text-[var(--color-gold-text,#FFD740)]">
+            <p className="text-sm font-bold text-primary">
               {new Intl.NumberFormat(undefined, {
                 style: "currency",
                 currency: currency || "USD",
@@ -169,9 +169,9 @@ export function MziziRoutePlanner({
                   className={cn(
                     "mt-1 size-2.5 rounded-full",
                     stop.type === "origin" || stop.type === "destination"
-                      ? "bg-[var(--color-gold,#FFD740)]"
+                      ? "bg-primary"
                       : stop.type === "transfer"
-                        ? "bg-[var(--color-cobalt,#00B0FF)]"
+                        ? "bg-status-info"
                         : "bg-muted-foreground/30"
                   )}
                 />
@@ -208,7 +208,7 @@ export function MziziRoutePlanner({
                 e.stopPropagation()
                 onBook()
               }}
-              className="h-12 flex-1 rounded-full bg-[var(--color-gold,#FFD740)] text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 flex-1 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Book Ride
             </button>
@@ -219,7 +219,7 @@ export function MziziRoutePlanner({
                 e.stopPropagation()
                 onSave()
               }}
-              className="h-12 rounded-full border border-border bg-secondary px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full border border-border bg-secondary px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Save
             </button>

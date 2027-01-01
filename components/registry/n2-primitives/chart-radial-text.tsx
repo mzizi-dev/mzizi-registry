@@ -7,7 +7,7 @@ import { ChartConfig, ChartContainer } from "@/components/ui/chart"
 const DEFAULT_DATA = [{ value: 75, fill: "var(--color-score)" }]
 
 const config = {
-  score: { label: "Score", color: "var(--color-tanzanite, #B388FF)" },
+  score: { label: "Score", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartRadialText({ loading = false }: { loading?: boolean } = {}) {

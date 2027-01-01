@@ -25,22 +25,24 @@ interface MziziWeatherAlertProps {
   className?: string
 }
 
+/* The tint and the label come from one status role each. The label reads its text tier, so it is readable at
+   caption size in both themes. */
 const severityConfig = {
   watch: {
-    mineral: "var(--severity-cold, #3B82F6)",
-    bg: "var(--color-cobalt,#00B0FF)",
+    text: "text-status-info-text",
+    tint: "var(--status-info)",
     icon: Eye,
     label: "Watch",
   },
   moderate: {
-    mineral: "var(--severity-high,var(--color-terracotta))",
-    bg: "var(--color-terracotta)",
+    text: "text-status-warning-text",
+    tint: "var(--status-warning)",
     icon: AlertTriangle,
     label: "Moderate",
   },
   severe: {
-    mineral: "var(--severity-severe, #EF4444)",
-    bg: "var(--color-gold,#FFD740)",
+    text: "text-destructive-text",
+    tint: "var(--destructive)",
     icon: AlertCircle,
     label: "Severe",
   },
@@ -68,19 +70,17 @@ export function MziziWeatherAlert({
       role="alert"
       className={cn("space-y-2 rounded-[var(--radius-lg,14px)] border border-border p-4", className)}
       style={{
-        backgroundColor: `color-mix(in srgb, ${config.bg} 8%, var(--card))`,
+        backgroundColor: `color-mix(in srgb, ${config.tint} 8%, var(--card))`,
       }}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
           <SeverityIcon
-            className="size-4 shrink-0"
-            style={{ color: config.mineral }}
+            className={cn("size-4 shrink-0", config.text)}
             aria-hidden="true"
           />
           <span
-            className="text-xs font-bold tracking-wider uppercase"
-            style={{ color: config.mineral }}
+            className={cn("text-xs font-bold tracking-wider uppercase", config.text)}
           >
             {config.label} — {type}
           </span>
@@ -88,7 +88,7 @@ export function MziziWeatherAlert({
         {onDismiss && (
           <button
             onClick={onDismiss}
-            className="min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label="Dismiss"
           >
             <X className="size-4" aria-hidden="true" />
@@ -123,8 +123,7 @@ export function MziziWeatherAlert({
       {onDetails && (
         <button
           onClick={onDetails}
-          className="h-control pointer-coarse:h-touch-min rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80"
-          style={{ backgroundColor: config.mineral, color: "var(--foreground, #0A0A0A)" }}
+          className="h-control pointer-coarse:h-touch-min rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
         >
           View Details
         </button>
