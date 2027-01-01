@@ -57,10 +57,12 @@ function Items({ items, emptyTitle, emptyMessage }) {
 
 Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDependencies` in `registry.json`, or `mz add` won't bring them.
 
-## How to write it in Astro and Rust
+## How to write it in Rust and Astro
 
-- **Astro**: `section-error-boundary.astro` takes the same props and holds its slot. Trying again is a link, so there is no `onRetry`. Only what is inside the slot is held, so read data in a component inside it, or catch it in the frontmatter and pass `state`.
+Write the Rust one first. Where it works by itself, the part needs no Astro copy (owner, 2027-01-01).
+
 - **Rust**: `section_error_boundary` in `mzizi-roots`. Rust has nothing to catch, so a part that can fail gives a `Result` to `hold(&props, part, report)`, and `report` gets the error and says whether it broke (`State::Failed`) or isn't there (`State::Missing`). `hold_panic` holds a part that may panic, on a native server. A part with a request that it knows went wrong returns `node(&props, State::Failed)`. Trying again is a link, so pass the page's own path as `retry_href`.
+- **Astro**: `section-error-boundary.astro` takes the same props and holds its slot. Trying again is a link, so there is no `onRetry`. Only what is inside the slot is held, so read data in a component inside it, or catch it in the frontmatter and pass `state`.
 
 ## The words
 
