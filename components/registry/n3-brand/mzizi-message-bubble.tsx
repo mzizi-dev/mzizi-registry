@@ -114,7 +114,7 @@ function MziziMessageBubble({
             "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
             isSent
               ? "rounded-br-md bg-[var(--color-malachite)] text-background"
-              : "rounded-bl-md bg-card text-foreground ring-1 ring-foreground/10"
+              : "rounded-bl-md bg-card text-foreground shadow-soft"
           )}
         >
           {content}
@@ -135,7 +135,7 @@ function MziziMessageBubble({
             {reactions.map((r, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-2 rounded-full bg-card px-1.5 py-0.5 text-xs ring-1 ring-foreground/10"
+                className="inline-flex items-center gap-2 rounded-full bg-card px-1.5 py-0.5 text-xs ring-1 ring-border"
               >
                 {r.emoji}
                 {r.count > 1 && (

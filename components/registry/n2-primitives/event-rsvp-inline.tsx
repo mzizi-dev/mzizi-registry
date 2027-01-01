@@ -33,7 +33,7 @@ function EventRsvpInline({
       role="group"
       aria-label="RSVP"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
       {...props}
@@ -63,8 +63,8 @@ function EventRsvpInline({
                       ? "bg-[var(--color-malachite,#64FFDA)]/15 text-[var(--color-malachite-text,#64FFDA)]"
                       : status === "maybe"
                         ? "bg-[var(--color-gold,#FFD740)]/15 text-[var(--color-gold-text,#FFD740)]"
-                        : "bg-muted text-muted-foreground"
-                    : "border border-border hover:bg-muted/30"
+                        : "bg-secondary text-muted-foreground"
+                    : "border border-border hover:bg-foreground/6"
                 )}
               >
                 {status === "going" ? "Going" : status === "maybe" ? "Maybe" : "Decline"}

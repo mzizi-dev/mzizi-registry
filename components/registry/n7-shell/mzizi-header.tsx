@@ -266,7 +266,7 @@ export function MziziHeader({
                 aria-label="Go back"
                 className={cn(
                   // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
-                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
+                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
                   FOCUS
                 )}
               >
@@ -331,7 +331,7 @@ export function MziziHeader({
                       "inline-flex min-h-[45px] items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors md:pointer-fine:min-h-[33px]",
                       active
                         ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
                       FOCUS
                     )}
                   >

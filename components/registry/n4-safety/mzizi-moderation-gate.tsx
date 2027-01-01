@@ -86,7 +86,7 @@ export function MziziModerationGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-5 text-center ring-1 ring-foreground/10",
+        "flex flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-5 text-center shadow-soft",
         className
       )}
     >
@@ -120,7 +120,7 @@ export function MziziModerationGate({
       {onAppeal && status === "rejected" && (
         <button
           onClick={onAppeal}
-          className="min-h-[48px] rounded-full bg-muted px-5 text-xs font-medium text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+          className="min-h-[48px] rounded-full bg-secondary px-5 text-xs font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
         >
           Appeal Decision
         </button>

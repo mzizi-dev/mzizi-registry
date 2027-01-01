@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowRight, Laugh, Pencil, SlidersHorizontal, Type, X } from "@/lib/icons"
 
 type StoryTool = "text" | "draw" | "sticker" | "filter"
 
@@ -18,11 +19,11 @@ interface StoryCreatorProps extends React.ComponentProps<"div"> {
   onDiscard?: () => void
 }
 
-const tools: { key: StoryTool; label: string; icon: string }[] = [
-  { key: "text", label: "Text", icon: "Aa" },
-  { key: "draw", label: "Draw", icon: "✎" },
-  { key: "sticker", label: "Sticker", icon: "☺" },
-  { key: "filter", label: "Filter", icon: "◐" },
+const tools: { key: StoryTool; label: string; icon: typeof Type }[] = [
+  { key: "text", label: "Text", icon: Type },
+  { key: "draw", label: "Draw", icon: Pencil },
+  { key: "sticker", label: "Sticker", icon: Laugh },
+  { key: "filter", label: "Filter", icon: SlidersHorizontal },
 ]
 
 function StoryCreator({
@@ -65,7 +66,7 @@ function StoryCreator({
             className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm"
             aria-label="Discard"
           >
-            ×
+            <X className="size-5" aria-hidden="true" />
           </button>
         )}
         <div className="flex gap-2">
@@ -80,7 +81,7 @@ function StoryCreator({
                 activeTool === tool.key ? "bg-white/30" : "bg-white/10 hover:bg-white/20"
               )}
             >
-              {tool.icon}
+              <tool.icon className="size-5" aria-hidden="true" />
             </button>
           ))}
         </div>
@@ -95,9 +96,10 @@ function StoryCreator({
         {onPost && (
           <button
             onClick={onPost}
-            className="h-12 rounded-full bg-[var(--color-malachite,#64FFDA)] px-6 text-sm font-bold text-[var(--primary-foreground,#0A0A0A)] shadow-lg"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)] px-6 text-sm font-bold text-[var(--primary-foreground,#0A0A0A)] shadow-lg"
           >
-            Post Story →
+            Post Story
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>

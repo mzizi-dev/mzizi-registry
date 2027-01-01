@@ -605,7 +605,8 @@
       "name": "analytics-dashboard-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/chart"
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Analytics Dashboard Card",
       "type": "registry:ui"
@@ -2483,7 +2484,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/combobox",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Assignee Picker",
       "type": "registry:ui"
@@ -2608,7 +2610,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Author Bio Card",
       "type": "registry:ui"
@@ -2925,7 +2928,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Booking Confirmation",
       "type": "registry:ui"
@@ -3322,7 +3326,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "camera-viewfinder",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Camera Viewfinder",
       "type": "registry:ui"
     },
@@ -3662,7 +3669,10 @@
         "variants": ["default"]
       },
       "name": "chapter-list",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/accordion"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/accordion",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Chapter List",
       "type": "registry:ui"
     },
@@ -3689,7 +3699,10 @@
         "variants": ["default"]
       },
       "name": "chapter-reader",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/scroll-area"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/scroll-area",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Chapter Reader",
       "type": "registry:ui"
     },
@@ -6916,7 +6929,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/popover",
         "https://api.mzizi.dev/v1/ui/textarea",
-        "https://api.mzizi.dev/v1/ui/avatar"
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Comment On Paragraph",
       "type": "registry:ui"
@@ -7117,7 +7131,8 @@
       "name": "contrast-mode-toggle",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/toggle-group",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Contrast Mode Toggle",
       "type": "registry:ui"
@@ -7499,7 +7514,7 @@
         "variants": ["default"]
       },
       "name": "dependency-graph",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
       "title": "Dependency Graph",
       "type": "registry:ui"
     },
@@ -8456,7 +8471,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/rating",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Driver Profile Card",
       "type": "registry:ui"
@@ -9263,7 +9279,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/accordion",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Health Record Summary",
       "type": "registry:ui"
@@ -10202,7 +10219,8 @@
       "name": "language-switcher",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/select",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Language Switcher",
       "type": "registry:ui"
@@ -10691,7 +10709,8 @@
       "name": "map-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/map-view",
-        "https://api.mzizi.dev/v1/ui/card"
+        "https://api.mzizi.dev/v1/ui/card",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Map Card",
       "type": "registry:ui"
@@ -10749,7 +10768,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "map-marker",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/map-view"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/map-view",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Map Marker",
       "type": "registry:ui"
     },
@@ -11161,7 +11183,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/progress"
+        "https://api.mzizi.dev/v1/ui/progress",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Medication Reminder",
       "type": "registry:ui"
@@ -11520,7 +11543,8 @@
       "name": "music-selector",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/search-bar",
-        "https://api.mzizi.dev/v1/ui/audio-waveform"
+        "https://api.mzizi.dev/v1/ui/audio-waveform",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Music Selector",
       "type": "registry:ui"
@@ -11776,7 +11800,8 @@
       "name": "mzizi-alert-banner",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/alert",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Alert Banner",
       "type": "registry:ui"
@@ -11878,7 +11903,8 @@
       "name": "mzizi-application-tracker",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Application Tracker",
       "type": "registry:ui"
@@ -12557,7 +12583,8 @@
       "name": "mzizi-commute-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Commute Card",
       "type": "registry:ui"
@@ -12707,7 +12734,8 @@
         "https://api.mzizi.dev/v1/ui/textarea",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Content Composer",
       "type": "registry:ui"
@@ -13373,7 +13401,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-detail-layout",
         "https://api.mzizi.dev/v1/ui/mzizi-share-card",
-        "https://api.mzizi.dev/v1/ui/mzizi-action-sheet"
+        "https://api.mzizi.dev/v1/ui/mzizi-action-sheet",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Detail Page",
       "type": "registry:ui"
@@ -14012,7 +14041,8 @@
         "https://api.mzizi.dev/v1/ui/filter-bar",
         "https://api.mzizi.dev/v1/ui/infinite-scroll",
         "https://api.mzizi.dev/v1/ui/pull-to-refresh",
-        "https://api.mzizi.dev/v1/ui/mzizi-skeleton-set"
+        "https://api.mzizi.dev/v1/ui/mzizi-skeleton-set",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Feed Page",
       "type": "registry:ui"
@@ -14099,7 +14129,8 @@
       "name": "mzizi-forecast-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Forecast Card",
       "type": "registry:ui"
@@ -14362,7 +14393,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Group Card",
       "type": "registry:ui"
@@ -14536,7 +14568,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/vitals-display",
         "https://api.mzizi.dev/v1/ui/appointment-card",
-        "https://api.mzizi.dev/v1/ui/medication-reminder"
+        "https://api.mzizi.dev/v1/ui/medication-reminder",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Health Dashboard",
       "type": "registry:ui"
@@ -14768,7 +14801,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Job Card",
       "type": "registry:ui"
@@ -14889,7 +14923,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/progress",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Lesson Card",
       "type": "registry:ui"
@@ -15843,7 +15878,8 @@
       "name": "mzizi-payment-summary",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Payment Summary",
       "type": "registry:ui"
@@ -15997,7 +16033,8 @@
       "name": "mzizi-phrase-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Phrase Card",
       "type": "registry:ui"
@@ -16890,7 +16927,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Provider Card",
       "type": "registry:ui"
@@ -17111,7 +17149,8 @@
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/rating",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Review Card",
       "type": "registry:ui"
@@ -17232,7 +17271,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/route-card",
         "https://api.mzizi.dev/v1/ui/stop-card",
-        "https://api.mzizi.dev/v1/ui/itinerary-timeline"
+        "https://api.mzizi.dev/v1/ui/itinerary-timeline",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Route Planner",
       "type": "registry:ui"
@@ -17380,7 +17420,8 @@
         "https://api.mzizi.dev/v1/ui/search-bar",
         "https://api.mzizi.dev/v1/ui/search-results",
         "https://api.mzizi.dev/v1/ui/filter-bar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Search View",
       "type": "registry:ui"
@@ -17618,7 +17659,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/sheet",
         "https://api.mzizi.dev/v1/ui/share-dialog",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Mzizi Share Card",
       "type": "registry:ui"
@@ -19633,7 +19675,8 @@
       "name": "nearby-list",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/map-view",
-        "https://api.mzizi.dev/v1/ui/mzizi-listing-card"
+        "https://api.mzizi.dev/v1/ui/mzizi-listing-card",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Nearby List",
       "type": "registry:ui"
@@ -19664,7 +19707,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Nft Card",
       "type": "registry:ui"
@@ -19760,7 +19804,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/rich-text-editor",
         "https://api.mzizi.dev/v1/ui/tag-input",
-        "https://api.mzizi.dev/v1/ui/input"
+        "https://api.mzizi.dev/v1/ui/input",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Note Editor",
       "type": "registry:ui"
@@ -19957,7 +20002,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/rating"
+        "https://api.mzizi.dev/v1/ui/rating",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Novel Cover",
       "type": "registry:ui"
@@ -20527,7 +20573,8 @@
       "name": "payment-pin-pad",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/dialog"
+        "https://api.mzizi.dev/v1/ui/dialog",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Payment Pin Pad",
       "type": "registry:ui"
@@ -20712,7 +20759,8 @@
       "name": "pinned-message",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Pinned Message",
       "type": "registry:ui"
@@ -22007,7 +22055,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "recording-controls",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/button-group"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/button-group",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+      ],
       "title": "Recording Controls",
       "type": "registry:ui"
     },
@@ -22069,7 +22120,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Reminder Card",
       "type": "registry:ui"
@@ -22778,6 +22830,7 @@
         "https://api.mzizi.dev/v1/ui/currency-input",
         "https://api.mzizi.dev/v1/ui/stepper",
         "https://api.mzizi.dev/v1/ui/transaction-receipt",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
         "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Send Money Flow",
@@ -25237,7 +25290,8 @@
       "name": "story-creator",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/camera-viewfinder",
-        "https://api.mzizi.dev/v1/ui/caption-editor"
+        "https://api.mzizi.dev/v1/ui/caption-editor",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Story Creator",
       "type": "registry:ui"
@@ -25343,7 +25397,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Subscription Gate",
       "type": "registry:ui"
@@ -25445,7 +25500,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/checkbox",
         "https://api.mzizi.dev/v1/ui/slider",
-        "https://api.mzizi.dev/v1/ui/stepper"
+        "https://api.mzizi.dev/v1/ui/stepper",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Symptom Checker",
       "type": "registry:ui"
@@ -25652,7 +25708,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/avatar"
+        "https://api.mzizi.dev/v1/ui/avatar",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Telemedicine Widget",
       "type": "registry:ui"
@@ -26330,7 +26387,8 @@
       "name": "transaction-receipt",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Transaction Receipt",
       "type": "registry:ui"
@@ -26719,7 +26777,8 @@
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/dropdown-menu",
-        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge"
+        "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "User Management Row",
       "type": "registry:ui"
@@ -26783,7 +26842,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/rating",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Vehicle Card",
       "type": "registry:ui"
@@ -27008,7 +27068,8 @@
       "name": "voice-note-player",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/audio-waveform",
-        "https://api.mzizi.dev/v1/ui/button"
+        "https://api.mzizi.dev/v1/ui/button",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Voice Note Player",
       "type": "registry:ui"

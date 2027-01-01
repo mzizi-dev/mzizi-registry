@@ -165,7 +165,7 @@ function MziziCoverWashHeader({
           <div className="min-w-0">
             {kicker && (
               <div
-                className="mb-1 text-sm leading-none font-semibold tracking-wide uppercase"
+                className="mb-1 text-sm leading-normal font-semibold tracking-wide uppercase"
                 style={{ color: "color-mix(in srgb, var(--event-primary) 65%, white)" }}
               >
                 {kicker}
@@ -178,7 +178,7 @@ function MziziCoverWashHeader({
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-1 max-w-prose text-[15px] leading-snug text-white/85">{subtitle}</p>
+              <p className="mt-1 max-w-prose text-[15px] leading-normal text-white/85">{subtitle}</p>
             )}
           </div>
 

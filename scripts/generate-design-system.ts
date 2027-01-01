@@ -214,6 +214,7 @@ const DRAWN_HEIGHTS: [string, string][] = [
 const ELEVATION: [string, string][] = [
   ["xs", "Resting controls."],
   ["sm", "Raised chips and thumbs."],
+  ["soft", "A card at rest: no edge, this slight lift. It becomes a hairline when a device asks for more contrast."],
   ["md", "Popovers and menus."],
   ["lg", "Sheets and toasts."],
   ["xl", "Dialogs over a scrim."],
@@ -394,7 +395,7 @@ export function buildTokens(css: string, shippedCss: string) {
       ],
     },
     shadow: {
-      note: "Borders separate surfaces first. Use elevation only for things that float above the page.",
+      note: "A card lies on the page with soft and no border. Everything stronger is for things that float above the page.",
       tokens: ELEVATION.map(([name, usage]) => ({
         name: `elevation-${name}`,
         value: shipped.raw(`elevation-${name}`),

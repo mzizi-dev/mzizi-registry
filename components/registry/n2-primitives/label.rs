@@ -17,7 +17,7 @@ use dioxus::prelude::*;
 /// The classes every label carries. No variants — `label.tsx` has none either, only the
 /// `htmlFor` association (native `for`/`html_for` in Dioxus) and these two external-state
 /// selectors.
-const BASE: &str = "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
+const BASE: &str = "flex items-center gap-2 text-sm leading-normal font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
 
 /// Compose the full class string for a label.
 pub fn label_variants(extra: &str) -> String {

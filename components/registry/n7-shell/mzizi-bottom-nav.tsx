@@ -119,11 +119,11 @@ const LARGE_TEXT_FIVE =
 /** The pill: up to five places, a 5px inset round the current one; neither grows with text. */
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL =
-  "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
+  "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border border-border bg-card p-[min(0.3125rem,5px)] shadow-[var(--elevation-lg)]"
 /** An item set apart: a round button to the pill's right, as wide as the pill is tall, its icon only. */
 const ASIDE =
   // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
-  "w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]"
+  "w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] flex-none !p-0 border border-border bg-card shadow-[var(--elevation-lg)]"
 /** The solid strip in the page's own colour behind the floating bar, from 0.5rem above it to the foot of the screen. */
 const STRIP =
   "before:absolute before:-top-2 before:bottom-[calc(-1rem-env(safe-area-inset-bottom,0px))] before:left-[calc(50%-var(--strip-room,0px)/2)] before:-z-10 before:w-screen before:-translate-x-1/2 before:border-t before:border-border before:bg-background before:content-['']"
@@ -213,7 +213,7 @@ export function MziziBottomNav({
           // Before the current place's own colours, which replace the round button's.
           aside && ASIDE,
           // The current place fills its share, edge to edge and top to bottom.
-          floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]" : "bg-muted"),
+          floating && active && (aside ? "bg-muted shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),var(--elevation-lg)]" : "bg-muted"),
           active
             ? "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
             : "text-muted-foreground",

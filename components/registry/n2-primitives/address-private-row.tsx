@@ -37,7 +37,7 @@ export function AddressPrivateRow({
       data-portal="https://mzizi.dev/components/address-private-row"
       data-visibility={visibility}
       className={cn(
-        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-foreground",
+        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-lg shadow-soft bg-card px-4 py-3 text-foreground",
         className
       )}
     >
@@ -63,7 +63,7 @@ export function AddressPrivateRow({
           href={href}
           data-slot="address-private-row-link"
           aria-label={`${linkLabel} ${label}`}
-          className="inline-flex min-h-control-dense pointer-coarse:min-h-touch-min max-lg:min-h-touch-min shrink-0 items-center rounded-full px-3.5 text-body-sm font-medium text-primary no-underline outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="inline-flex min-h-control-dense pointer-coarse:min-h-touch-min max-lg:min-h-touch-min shrink-0 items-center rounded-full px-3.5 text-body-sm font-medium text-primary no-underline outline-none hover:bg-foreground/6 focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {linkLabel}
         </a>

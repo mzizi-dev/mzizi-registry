@@ -447,13 +447,29 @@ export const LEADING = [
 export const SHADOW = [
   ["none", "none"],
   ["xs", "0 1px 2px rgba(20, 20, 19, 0.04)"],
-  ["sm", "0 1px 2px rgba(0, 0, 0, 0.15)"],
-  ["md", "0 5px 12px rgba(0, 0, 0, 0.2)"],
-  ["lg", "0 9px 24px rgba(0, 0, 0, 0.25)"],
-  ["xl", "0 21px 60px rgba(0, 0, 0, 0.4)"],
-  ["2xl", "0 27px 51px -12px rgba(0, 0, 0, 0.25)"], // Tailwind's shadow-2xl (25 / 50) on the Bundu Order
+  ["sm", "0 1px 2px rgba(20, 20, 19, 0.06)"],
+  ["soft", "0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05)"],
+  ["md", "0 3px 9px rgba(20, 20, 19, 0.08)"],
+  ["lg", "0 5px 21px rgba(20, 20, 19, 0.1)"],
+  ["xl", "0 9px 35px rgba(20, 20, 19, 0.12)"],
+  ["2xl", "0 21px 49px -12px rgba(20, 20, 19, 0.18)"],
   ["inner", "inset 0 2px 5px rgba(20, 20, 19, 0.06)"],
   ["focus-ring", "0 0 0 2px var(--background), 0 0 0 5px var(--ring)"],
+] as const;
+
+/**
+ * Elevation in dark. A soft ink shadow does not show on a dark page, so these are black and deeper.
+ * Never make one from `--foreground`: in dark that is a light colour, and the shadow becomes a glow.
+ */
+export const SHADOW_DARK = [
+  ["xs", "0 1px 2px rgba(0, 0, 0, 0.2)"],
+  ["sm", "0 1px 2px rgba(0, 0, 0, 0.3)"],
+  ["soft", "0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3)"],
+  ["md", "0 3px 9px rgba(0, 0, 0, 0.35)"],
+  ["lg", "0 5px 21px rgba(0, 0, 0, 0.45)"],
+  ["xl", "0 9px 35px rgba(0, 0, 0, 0.5)"],
+  ["2xl", "0 21px 49px -12px rgba(0, 0, 0, 0.6)"],
+  ["inner", "inset 0 2px 5px rgba(0, 0, 0, 0.3)"],
 ] as const;
 
 /** Motion — four durations, four easings, three staggers. Dual-named. */
@@ -1847,6 +1863,8 @@ export function renderGlobalsCss(
     darkBlock(vars("dark"), defaultPrimary),
     containerUtilities(),
     densityLayer(),
+    layers(),
+    deviceSettings(),
     brandSection(heritage, experimental),
   ].join("\n\n");
 }
@@ -2535,7 +2553,112 @@ function darkBlock(body: string, defaultPrimary: string): string {
 .dark,
 [data-theme="dark"] {
 ${body}
+
+${box("ELEVATION — black and deeper, so a layer that floats still shows on a dark page")}
+${SHADOW_DARK.map(([n, v]) => `  --elevation-${n}: ${v};`).join("\n")}
 ${disputed("dark", defaultPrimary)}
+}`;
+}
+
+/**
+ * Each part knows its layer, and a card in a card steps up by itself (owner, 2027-01-01). A nested fill is
+ * opaque, so what a part draws in the card's colour (a ring round an avatar, a fade) still hides what is under it.
+ */
+function layers(): string {
+  const card = `:is([data-slot="card"], .shadow-soft)`;
+  const dialog = `:is(.dark, [data-theme="dark"]) [class*="bg-overlay"]`;
+  const tint = (share: number, fill: string) => `color-mix(in oklab, var(--foreground) ${share}%, var(--${fill}))`;
+  const steps = (fill: string) => `    --${fill}-1: ${tint(7, fill)};\n    --${fill}-2: ${tint(14, fill)};`;
+  /* A quiet button and a control's edge are measured from the fill they lie on, 1.25:1 and 3:1. */
+  const controls = (fill: string) => `    --secondary: ${tint(16, fill)};\n    --border-control: ${tint(62, fill)};`;
+  const nest = (under: string, fill: string) => `${fill === "card" ? "" : `  :where(${under}) {\n${controls(fill)}\n  }\n`}  :where(${under} ${card}) {
+    --card: var(--${fill}-1);
+${controls("card")}
+  }
+  :where(${under} ${card} ${card}) {
+    --card: var(--${fill}-2);
+  }`;
+  return `/* ════════════════════════════════════════════════════════════════════════════
+ * LAYERS: which surface goes where
+ *
+ *   page     background   the body, set below
+ *   card     card         a card, a list, a table on the page
+ *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
+ *   menu     popover      menus, toasts, palettes: what opens over a card
+ *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
+ *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *
+ * Use the part and say nothing. Name a layer only to override it.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  :root, .dark, [data-theme="dark"] {
+${["card", "popover", "overlay"].map(steps).join("\n")}
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+${nest(":is(.bg-card, [data-slot=\"card\"])", "card")}
+${nest(".bg-popover", "popover")}
+${nest(dialog, "overlay")}
+}`;
+}
+
+/**
+ * What a person asks of their device, answered once for every part (owner, 2027-01-01). Only what a
+ * browser reports: there is no setting for bold text, and Safari does not report reduced transparency.
+ */
+function deviceSettings(): string {
+  const themes = `:root, .dark, [data-theme="dark"]`;
+  return `/* ════════════════════════════════════════════════════════════════════════════
+ * DEVICE SETTINGS
+ *
+ * A card is soft by default: no edge, a slight lift (\`--elevation-soft\`). When a device asks for
+ * more contrast or less transparency, that lift becomes a hairline all the way round, at 3:1.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  ${themes} {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+/* More contrast: every hairline is a control's edge, and the quieter text is body text. */
+@media (prefers-contrast: more) {
+  ${themes} {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+  }
+}
+/* Forced colours drop every shadow, and a ring is a shadow, so an edge and a focus mark are outlines there.
+   Outside the layers, so a part's own \`outline-none\` does not take them away. */
+@media (forced-colors: active) {
+  :where([class*="shadow-soft"], [class*="ring-1"]):not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@layer base {
+  /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin), *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+    }
+${["background", "card", "popover"]
+  .map((s) => `    [class*="backdrop-blur"][class*="bg-${s}/"] {\n      background-color: var(--${s}) !important;\n    }`)
+  .join("\n")}
+  }
 }`;
 }
 

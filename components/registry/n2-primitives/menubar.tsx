@@ -44,7 +44,7 @@ function MenubarTrigger({
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex items-center rounded-[var(--radius-xl,17px)] px-2.5 py-1 text-sm font-medium outline-hidden transition-colors select-none hover:bg-muted aria-expanded:bg-muted",
+        "flex items-center rounded-[var(--radius-xl,17px)] px-2.5 py-1 text-sm font-medium outline-hidden transition-colors select-none hover:bg-foreground/6 aria-expanded:bg-muted",
         className
       )}
       {...props}

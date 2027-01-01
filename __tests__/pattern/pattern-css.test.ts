@@ -84,6 +84,11 @@ describe("tokens.css is values only", () => {
       }
       expect(sel, `unexpected rule ${sel}`).toMatch(/^@media \(/);
       const inner = rules(r.body);
+      // what a device asks for holds in both themes, so it is set on each theme's own rule
+      if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
+        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        continue;
+      }
       expect(
         inner.map((x) => x.prelude),
         `inside ${sel}`,

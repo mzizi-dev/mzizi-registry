@@ -32,7 +32,7 @@ function PodStorageMeter({
       aria-valuemin={0}
       aria-valuemax={totalGB}
       aria-label={`Pod storage: ${usedGB.toFixed(1)} of ${totalGB} GB used`}
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-center justify-between">

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Clock, ImageIcon, Search } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -105,7 +106,9 @@ export function MziziSearchView({
     >
       {/* Search input */}
       <div className="relative">
-        <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">🔍</span>
+        <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">
+          <Search className="size-4" aria-hidden="true" />
+        </span>
         <input
           type="text"
           value={localQuery}
@@ -129,7 +132,7 @@ export function MziziSearchView({
               "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
               activeCategory === cat.key
                 ? "text-[var(--brand-accent-foreground,#0A0A0A)]"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
             style={
               activeCategory === cat.key
@@ -155,19 +158,24 @@ export function MziziSearchView({
             <button
               key={r.id}
               onClick={() => onResultClick?.(r)}
-              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[56px] w-full items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5 text-left transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm,7px)] bg-muted">
                 {r.imageUrl ? (
                   <img src={r.imageUrl} alt="" className="size-full object-cover" />
                 ) : (
-                  <span className="text-sm">🔹</span>
+                  <ImageIcon className="size-5 text-muted-foreground" aria-hidden="true" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-foreground">
-                  {r.title}
-                  {r.verified && <span className="ml-1 text-[var(--color-gold-text,#FFD740)]">✓</span>}
+                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <span className="truncate">{r.title}</span>
+                  {r.verified && (
+                    <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+                      <BadgeCheck className="size-4" aria-hidden="true" />
+                      <span className="sr-only">Verified</span>
+                    </span>
+                  )}
                 </p>
                 {r.subtitle && (
                   <p className="truncate text-sm text-muted-foreground">{r.subtitle}</p>
@@ -202,9 +210,10 @@ export function MziziSearchView({
                       setLocalQuery(s)
                       onSearch?.(s)
                     }}
-                    className="flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
                   >
-                    🕐 {s}
+                    <Clock className="size-4 shrink-0" aria-hidden="true" />
+                    {s}
                   </button>
                 ))}
               </div>
@@ -221,7 +230,7 @@ export function MziziSearchView({
                       setLocalQuery(t)
                       onSearch?.(t)
                     }}
-                    className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    className="rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {t}
                   </button>

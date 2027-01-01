@@ -176,7 +176,7 @@ const stateOf = (rank: number) =>
   data-assurance={level}
   data-tier={legacyTier(level, chips)}
   aria-labelledby={`${id}-title`}
-  class={cn("rounded-md border border-border bg-card p-5 text-card-foreground", className)}
+  class={cn("rounded-md shadow-soft bg-card p-5 text-card-foreground", className)}
 >
   <div class="flex items-start gap-3">
     <span aria-hidden="true" class={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[21px]", data.classes.container, data.classes.onContainer)}>

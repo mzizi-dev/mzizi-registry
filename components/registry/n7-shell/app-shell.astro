@@ -93,7 +93,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
           {!hasHeader && (
             <Fragment>
               <input type="checkbox" id={collapseId} data-shell-collapse checked={collapsed} class="peer sr-only max-lg:hidden" />
-              <label data-slot="sidebar-collapse" for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+              <label data-slot="sidebar-collapse" for={collapseId} title={`Collapse ${navLabel.toLowerCase()}`} class="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
                 <Icon name="panel-left" class="h-4 w-4" />
                 <span class="sr-only">Collapse {navLabel.toLowerCase()}</span>
               </label>
@@ -106,7 +106,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
     {
       !slide && (
         <div data-slot="sidebar-mobile-foot">
-          <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Close ${navLabel.toLowerCase()}`}>
+          <button type="button" popovertarget={drawerId} popovertargetaction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Close ${navLabel.toLowerCase()}`}>
             <Icon name="close" class="h-5 w-5" />
           </button>
         </div>
@@ -120,7 +120,7 @@ const hasFooter = footerLinks.length > 0 || Astro.slots.has("footer");
         <slot name="header" />
       ) : (
         <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar">
-          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-muted lg:hidden" data-slot="topbar-menu" aria-label={openLabel}>
+          <button type="button" popovertarget={drawerId} class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-foreground/6 lg:hidden" data-slot="topbar-menu" aria-label={openLabel}>
             <Icon name="menu" class="h-5 w-5" />
           </button>
           <div class="min-w-0 lg:hidden" data-slot="topbar-brand"><slot name="brand" /></div>

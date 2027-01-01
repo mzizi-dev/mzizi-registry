@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ChevronDown } from "@/lib/icons"
 
 interface Language {
   code: string
@@ -62,7 +63,7 @@ function LanguageSwitcher({
               "h-8 rounded-full px-3 text-xs font-medium transition-colors",
               current === lang.code
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
           >
             {lang.nativeName}
@@ -87,7 +88,7 @@ function LanguageSwitcher({
         ))}
       </select>
       <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground">
-        ▾
+        <ChevronDown className="size-4" aria-hidden="true" />
       </div>
     </div>
   )

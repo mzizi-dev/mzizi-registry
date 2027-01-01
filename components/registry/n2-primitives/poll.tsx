@@ -38,7 +38,7 @@ function Poll({
     <div
       data-slot="poll"
       data-portal="https://mzizi.dev/components/poll"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       role="group"
       aria-label={`Poll: ${question}`}
       {...props}
@@ -63,7 +63,7 @@ function Poll({
                 "relative flex w-full items-center justify-between overflow-hidden rounded-[var(--radius-md,12px)] border px-3 py-2.5 text-left text-sm transition-colors",
                 isSelected
                   ? "border-[var(--color-malachite,#64FFDA)] bg-[var(--color-malachite,#64FFDA)]/5"
-                  : "border-border hover:bg-muted/30",
+                  : "border-border hover:bg-foreground/6",
                 (closed || (hasVoted && !multiSelect)) && "cursor-default"
               )}
             >

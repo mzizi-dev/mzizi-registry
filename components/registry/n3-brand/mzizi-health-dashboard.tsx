@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight, ArrowUp, Building2, Check } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -41,6 +42,8 @@ interface MziziHealthDashboardProps {
   className?: string
 }
 
+const trendIcons = { up: ArrowUp, down: ArrowDown, stable: ArrowRight } as const
+
 export function MziziHealthDashboard({
   loading = false,
   vitals = [],
@@ -68,14 +71,14 @@ export function MziziHealthDashboard({
         data-loading
         role="region"
         aria-label="Health overview"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="border-b border-border px-4 py-3">
           <div className="h-4 w-1/3 rounded bg-muted" />
         </div>
         <div className="grid grid-cols-2 gap-px bg-border">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="space-y-2 bg-card p-3">
+            <div key={i} className="space-y-2 bg-card p-3.5">
               <div className="h-2.5 w-1/2 rounded bg-muted" />
               <div className="h-5 w-2/3 rounded bg-muted" />
             </div>
@@ -83,7 +86,6 @@ export function MziziHealthDashboard({
         </div>
       </div>
     )
-  const trendIcon = { up: "↑", down: "↓", stable: "→" }
   return (
     <div
       data-slot="mzizi-health-dashboard"
@@ -91,14 +93,13 @@ export function MziziHealthDashboard({
       role="region"
       aria-label="Health overview"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <h3
           className="text-sm font-semibold text-foreground"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           Health Overview
         </h3>
@@ -107,7 +108,7 @@ export function MziziHealthDashboard({
       {vitals.length > 0 && (
         <div className="grid grid-cols-2 gap-px bg-border">
           {vitals.slice(0, 4).map((v, i) => (
-            <div key={i} className="space-y-2 bg-card p-3">
+            <div key={i} className="space-y-2 bg-card p-3.5">
               <p className="text-sm text-muted-foreground">{v.label}</p>
               <p className="text-lg font-bold text-foreground">
                 {v.value}
@@ -116,7 +117,7 @@ export function MziziHealthDashboard({
               {v.trend && (
                 <span
                   className={cn(
-                    "text-sm font-medium",
+                    "inline-flex items-center gap-2 text-sm font-medium",
                     v.trend === "up"
                       ? "text-[var(--status-success,#22C55E)]"
                       : v.trend === "down"
@@ -124,7 +125,8 @@ export function MziziHealthDashboard({
                         : "text-muted-foreground"
                   )}
                 >
-                  {trendIcon[v.trend]} {v.trend}
+                  {React.createElement(trendIcons[v.trend], { className: "size-4", "aria-hidden": true })}
+                  {v.trend}
                 </span>
               )}
             </div>
@@ -137,7 +139,7 @@ export function MziziHealthDashboard({
           {appointments.slice(0, 2).map((a, i) => (
             <div key={i} className="flex items-center gap-3">
               <div className="flex size-8 items-center justify-center rounded-full bg-[var(--status-success,#22C55E)]/10 text-sm">
-                🏥
+                <Building2 className="size-4" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-medium text-foreground">{a.provider}</p>
@@ -156,13 +158,14 @@ export function MziziHealthDashboard({
             <div key={i} className="flex items-center gap-3">
               <div
                 className={cn(
-                  "flex h-6 min-w-6 px-1 items-center justify-center rounded-full border-2 text-sm leading-none",
+                  "flex h-6 min-w-6 items-center justify-center rounded-full border-2 text-sm leading-none",
                   m.taken
                     ? "border-[var(--status-success,#22C55E)] bg-[var(--status-success,#22C55E)]/20 text-[var(--status-success,#22C55E)]"
                     : "border-border text-transparent"
                 )}
               >
-                ✓
+                <Check className="size-4" aria-hidden="true" />
+                {m.taken && <span className="sr-only">Taken</span>}
               </div>
               <div className="flex-1">
                 <p className="text-xs text-foreground">

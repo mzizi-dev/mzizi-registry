@@ -150,7 +150,7 @@ function SettingsNavItem({
     "aria-current": active ? ("page" as const) : undefined,
     className: cn(
       "inline-flex min-h-[45px] shrink-0 cursor-pointer items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-1 text-left text-sm font-medium whitespace-nowrap transition-colors group-data-[phone-layout=list]/settings-nav:w-full md:w-full md:pointer-fine:min-h-[33px] [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[21px]",
-      "text-muted-foreground hover:bg-muted hover:text-foreground",
+      "text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
       focusRing,
       active && "bg-muted text-foreground",
       className
@@ -212,7 +212,7 @@ function SettingsSection({
       <div
         data-slot="settings-section-card"
         className={cn(
-          "rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10",
+          "rounded-[var(--radius-lg,14px)] bg-card shadow-soft",
           rows ? "divide-y divide-border overflow-hidden" : "p-5"
         )}
       >
@@ -236,7 +236,7 @@ interface SettingsRowText {
 function RowText({ id, label, description, note }: SettingsRowText & { id: string }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-[7px]">
-      <span id={`${id}-label`} className="text-base leading-snug font-medium text-foreground">
+      <span id={`${id}-label`} className="text-base leading-normal font-medium text-foreground">
         {label}
       </span>
       {description && (
@@ -344,7 +344,7 @@ function SettingsLinkRow({
     "data-slot": "settings-link-row",
     "data-tone": tone,
     className: cn(
-      "flex min-h-[63px] w-full items-center gap-3 px-3.5 py-2 text-left transition-colors hover:bg-muted disabled:opacity-50",
+      "flex min-h-[63px] w-full items-center gap-3 px-3.5 py-2 text-left transition-colors hover:bg-foreground/6 disabled:opacity-50",
       "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
       tone === "danger" ? "text-destructive" : "text-foreground",
       className
@@ -358,12 +358,12 @@ function SettingsLinkRow({
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <span className="text-base leading-snug break-words">{label}</span>
+        <span className="text-base leading-normal break-words">{label}</span>
         {value != null && value !== "" && (
           <span
             data-slot="settings-link-row-value"
             className={cn(
-              "text-sm leading-snug break-words",
+              "text-sm leading-normal break-words",
               highlight ? "font-semibold text-primary" : "text-muted-foreground"
             )}
           >
@@ -429,7 +429,7 @@ function SettingsChoice({
           key={option.value}
           className={cn(
             "flex min-h-[56px] items-center gap-3 px-3.5 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring",
-            disabled ? "cursor-default opacity-50" : "cursor-pointer hover:bg-muted"
+            disabled ? "cursor-default opacity-50" : "cursor-pointer hover:bg-foreground/6"
           )}
         >
           <input
@@ -442,9 +442,9 @@ function SettingsChoice({
             className="peer sr-only"
           />
           <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-            <span className="text-base leading-snug">{option.label}</span>
+            <span className="text-base leading-normal">{option.label}</span>
             {option.description && (
-              <span className="text-sm leading-snug text-muted-foreground">
+              <span className="text-sm leading-normal text-muted-foreground">
                 {option.description}
               </span>
             )}

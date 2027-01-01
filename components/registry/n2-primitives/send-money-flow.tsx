@@ -3,6 +3,7 @@
 import * as React from "react"
 import { amountText, readAmount } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 
 type FlowStep = "recipient" | "amount" | "confirm" | "receipt"
 
@@ -51,7 +52,7 @@ function SendMoneyFlow({
       data-portal="https://mzizi.dev/components/send-money-flow"
       role="form"
       aria-label="Send money"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card", className)}
       {...props}
     >
       {/* Step indicator */}
@@ -175,7 +176,7 @@ function SendMoneyFlow({
             <div className="flex gap-2">
               <button
                 onClick={onCancel}
-                className="h-12 flex-1 rounded-full border border-border text-sm font-medium transition-colors hover:bg-muted"
+                className="h-12 flex-1 rounded-full border border-border text-sm font-medium transition-colors hover:bg-foreground/6"
               >
                 Cancel
               </button>
@@ -196,7 +197,7 @@ function SendMoneyFlow({
         {step === "receipt" && (
           <div className="flex flex-col items-center gap-3 py-4">
             <div className="flex size-14 items-center justify-center rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xl">
-              ✓
+              <Check className="size-5" aria-hidden="true" />
             </div>
             <div
               className="text-base font-semibold"

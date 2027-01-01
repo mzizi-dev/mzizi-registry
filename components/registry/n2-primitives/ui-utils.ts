@@ -11,6 +11,8 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
+      // `shadow-soft`, a card's lift: without this, merge reads "soft" as a shadow colour
+      shadow: [{ shadow: ["soft"] }],
       "font-size": [
         {
           text: [

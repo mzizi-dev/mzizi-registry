@@ -33,7 +33,7 @@ function MapCluster({
       className={cn(
         "flex items-center justify-center rounded-full font-bold shadow-lg",
         sizeClasses[size],
-        onClick && "cursor-pointer transition-transform hover:scale-110",
+        onClick && "cursor-pointer",
         className
       )}
       style={{ backgroundColor: `${color}30`, color, border: `2px solid ${color}` }}

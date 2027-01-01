@@ -206,10 +206,12 @@ export const primitives = {
 
   // ─── SHADOWS / ELEVATION ──────────────────────────────────
   shadow: {
-    sm: { value: "0 1px 2px rgba(0,0,0,0.15)" },
-    md: { value: "0 4px 12px rgba(0,0,0,0.2)" },
-    lg: { value: "0 8px 24px rgba(0,0,0,0.25)" },
-    xl: { value: "0 20px 60px rgba(0,0,0,0.4)" },
+    sm: { value: "0 1px 2px rgba(20, 20, 19, 0.06)" },
+    /** A card at rest. */
+    soft: { value: "0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05)" },
+    md: { value: "0 3px 9px rgba(20, 20, 19, 0.08)" },
+    lg: { value: "0 5px 21px rgba(20, 20, 19, 0.1)" },
+    xl: { value: "0 9px 35px rgba(20, 20, 19, 0.12)" },
     glow: { value: "0 4px 20px rgba(100,255,218,0.3)", description: "Malachite glow for FABs" },
   },
 

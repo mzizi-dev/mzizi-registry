@@ -78,8 +78,8 @@ export function VerificationPage({
                 t.key === currentTier
                   ? "bg-card ring-2"
                   : t.completed
-                    ? "bg-card/50 ring-foreground/10"
-                    : "bg-muted/50 ring-foreground/5"
+                    ? "bg-card/50 ring-border"
+                    : "bg-muted/50 ring-border"
               )}
               style={t.key === currentTier ? { borderColor: t.color } : undefined}
             >

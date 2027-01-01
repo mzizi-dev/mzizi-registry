@@ -70,7 +70,7 @@ function CalendarWeekView({
       role="grid"
       aria-label="Week schedule"
       className={cn(
-        "overflow-auto rounded-[var(--radius-xl,17px)] border border-border bg-card",
+        "overflow-auto rounded-[var(--radius-xl,17px)] shadow-soft bg-card",
         className
       )}
       {...props}
@@ -106,7 +106,7 @@ function CalendarWeekView({
                   key={eventIndex}
                   type="button"
                   onClick={() => onEventClick?.(event)}
-                  className="absolute inset-x-1 overflow-hidden rounded-[var(--radius-md,12px)] px-1.5 py-0.5 text-left text-sm leading-tight font-medium transition-opacity hover:opacity-80"
+                  className="absolute inset-x-1 overflow-hidden rounded-[var(--radius-md,12px)] px-1.5 py-0.5 text-left text-sm leading-normal font-medium transition-opacity hover:opacity-80"
                   style={{
                     top: pos.top,
                     height: pos.height,

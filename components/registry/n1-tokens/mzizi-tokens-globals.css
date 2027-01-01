@@ -506,6 +506,7 @@
   --shadow-none: var(--elevation-none);
   --shadow-xs: var(--elevation-xs);
   --shadow-sm: var(--elevation-sm);
+  --shadow-soft: var(--elevation-soft);
   --shadow-md: var(--elevation-md);
   --shadow-lg: var(--elevation-lg);
   --shadow-xl: var(--elevation-xl);
@@ -723,7 +724,7 @@
   --card-foreground: var(--text-primary);
   --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: #e5e4e1;
+  --secondary: #dbdad7;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e; /* var(--error), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
   --destructive-foreground: #ffffff;
@@ -998,11 +999,13 @@
   /* ── ELEVATION — 8 rungs ─────────────────────────────────────────────────── */
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
-  --elevation-md: 0 5px 12px rgba(0, 0, 0, 0.2);
-  --elevation-lg: 0 9px 24px rgba(0, 0, 0, 0.25);
-  --elevation-xl: 0 21px 60px rgba(0, 0, 0, 0.4);
-  --elevation-2xl: 0 27px 51px -12px rgba(0, 0, 0, 0.25);
+  --elevation-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --elevation-soft:
+    0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05);
+  --elevation-md: 0 3px 9px rgba(20, 20, 19, 0.08);
+  --elevation-lg: 0 5px 21px rgba(20, 20, 19, 0.1);
+  --elevation-xl: 0 9px 35px rgba(20, 20, 19, 0.12);
+  --elevation-2xl: 0 21px 49px -12px rgba(20, 20, 19, 0.18);
   --elevation-inner: inset 0 2px 5px rgba(20, 20, 19, 0.06);
   --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
 
@@ -1282,7 +1285,7 @@
   --card-foreground: var(--text-primary);
   --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: #2e2c29;
+  --secondary: #373532;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba; /* derived: destructive-foreground measures Lc 72.9 on #F2B8B5; fill walked toward #FFFFFF to Lc 75 and 4.5:1 */
   --destructive-foreground: #0e0d0c;
@@ -1404,6 +1407,16 @@
   --destructive-text: #f4c2bf; /* derived: #F2B8B5 measures Lc 70.5 against base / surface / card; walked toward #FFFFFF to Lc 75 and 7:1 */
   --status-error: var(--destructive);
   --border-control: #807f7d; /* derived: #393734 measures Lc 0.0 against pitch / void / base / surface / container / overlay / raised / muted / wash / background / card / popover / sidebar; walked toward #FFFFFF to Lc 30 and 3:1 */
+
+  /* ── ELEVATION — black and deeper, so a layer that floats still shows on a dark page ── */
+  --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elevation-soft: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3);
+  --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
+  --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
+  --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
+  --elevation-2xl: 0 21px 49px -12px rgba(0, 0, 0, 0.6);
+  --elevation-inner: inset 0 2px 5px rgba(0, 0, 0, 0.3);
 
   /* ── UNRESOLVED — the registry and /v1/brand disagree; this is NOT a ruling ── */
   /* --border  registry: rgba(10,10,10,0.06) | /v1/brand: #393734
@@ -1716,6 +1729,157 @@
   --fs-body: 1rem; /* 16px */
   --fs-small: 0.875rem; /* 14px */
   --fs-caption: 0.75rem; /* 12px */
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * LAYERS: which surface goes where
+ *
+ *   page     background   the body, set below
+ *   card     card         a card, a list, a table on the page
+ *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
+ *   menu     popover      menus, toasts, palettes: what opens over a card
+ *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
+ *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *
+ * Use the part and say nothing. Name a layer only to override it.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --card-1: color-mix(in oklab, var(--foreground) 7%, var(--card));
+    --card-2: color-mix(in oklab, var(--foreground) 14%, var(--card));
+    --popover-1: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+    --popover-2: color-mix(in oklab, var(--foreground) 14%, var(--popover));
+    --overlay-1: color-mix(in oklab, var(--foreground) 7%, var(--overlay));
+    --overlay-2: color-mix(in oklab, var(--foreground) 14%, var(--overlay));
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  :where(
+    :is(.bg-card, [data-slot="card"]) :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--card-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    :is(.bg-card, [data-slot="card"])
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--card-2);
+  }
+  :where(.bg-popover) {
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+    --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--popover)
+    );
+  }
+  :where(.bg-popover :is([data-slot="card"], .shadow-soft)) {
+    --card: var(--popover-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    .bg-popover
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--popover-2);
+  }
+  :where(:is(.dark, [data-theme="dark"]) [class*="bg-overlay"]) {
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--overlay));
+    --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--overlay)
+    );
+  }
+  :where(
+    :is(.dark, [data-theme="dark"])
+      [class*="bg-overlay"]
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--overlay-1);
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  }
+  :where(
+    :is(.dark, [data-theme="dark"])
+      [class*="bg-overlay"]
+      :is([data-slot="card"], .shadow-soft)
+      :is([data-slot="card"], .shadow-soft)
+  ) {
+    --card: var(--overlay-2);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * DEVICE SETTINGS
+ *
+ * A card is soft by default: no edge, a slight lift (`--elevation-soft`). When a device asks for
+ * more contrast or less transparency, that lift becomes a hairline all the way round, at 3:1.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+/* More contrast: every hairline is a control's edge, and the quieter text is body text. */
+@media (prefers-contrast: more) {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+  }
+}
+/* Forced colours drop every shadow, and a ring is a shadow, so an edge and a focus mark are outlines there.
+   Outside the layers, so a part's own `outline-none` does not take them away. */
+@media (forced-colors: active) {
+  :where([class*="shadow-soft"], [class*="ring-1"]):not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@layer base {
+  /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin),
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+    }
+    [class*="backdrop-blur"][class*="bg-background/"] {
+      background-color: var(--background) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-card/"] {
+      background-color: var(--card) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-popover/"] {
+      background-color: var(--popover) !important;
+    }
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════

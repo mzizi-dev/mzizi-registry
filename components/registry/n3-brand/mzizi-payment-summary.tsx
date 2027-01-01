@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { CreditCard, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -79,7 +80,7 @@ export function MziziPaymentSummary({
         data-loading
         role="region"
         aria-label="Payment summary"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="space-y-2 border-b border-border px-4 py-3">
           <div className="h-3.5 w-1/3 rounded bg-muted" />
@@ -110,7 +111,7 @@ export function MziziPaymentSummary({
       role="region"
       aria-label="Payment summary"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
     >
@@ -118,7 +119,6 @@ export function MziziPaymentSummary({
       <div className="border-b border-border px-4 py-3">
         <h3
           className="text-sm font-semibold text-foreground"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           {title}
         </h3>
@@ -169,10 +169,16 @@ export function MziziPaymentSummary({
       {/* Payment method + escrow */}
       {(paymentMethod || escrow) && (
         <div className="flex items-center justify-between border-t border-border px-4 py-2.5 text-sm text-muted-foreground">
-          {paymentMethod && <span>💳 {paymentMethod}</span>}
+          {paymentMethod && (
+            <span className="inline-flex items-center gap-2">
+              <CreditCard className="size-4 shrink-0" aria-hidden="true" />
+              {paymentMethod}
+            </span>
+          )}
           {escrow && (
-            <span className="rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 font-medium text-[var(--color-malachite-text,#64FFDA)]">
-              🔒 Escrow protected
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 font-medium text-[var(--color-malachite-text,#64FFDA)]">
+              <Lock className="size-4" aria-hidden="true" />
+              Escrow protected
             </span>
           )}
         </div>
@@ -198,7 +204,7 @@ export function MziziPaymentSummary({
           {onCancel && (
             <button
               onClick={onCancel}
-              className="flex h-12 w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               Cancel
             </button>

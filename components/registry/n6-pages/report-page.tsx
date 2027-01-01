@@ -87,7 +87,7 @@ export function ReportPage({
             {onPrint && (
               <button
                 onClick={onPrint}
-                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
               >
                 Print
               </button>
@@ -95,7 +95,7 @@ export function ReportPage({
             {onExport && (
               <button
                 onClick={onExport}
-                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-3 text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
               >
                 Export
               </button>

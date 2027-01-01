@@ -38,7 +38,7 @@ function WalletConnectButton({
         "inline-flex items-center gap-2 rounded-full font-medium transition-colors",
         variant === "compact" ? "h-8 px-3 text-xs" : "h-12 px-5 text-sm",
         connected
-          ? "border border-border bg-card hover:bg-muted"
+          ? "border border-border bg-card hover:bg-secondary"
           : "bg-primary text-primary-foreground hover:bg-primary/80",
         className
       )}

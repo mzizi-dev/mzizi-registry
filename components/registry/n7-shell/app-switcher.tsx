@@ -99,7 +99,7 @@ function AppSwitcher({ apps = DEFAULT_APPS, currentApp, className }: AppSwitcher
                   "flex flex-col items-center gap-2 p-2.5 text-xs transition-colors",
                   /* L1: TOKENS — Radius + hover using brand tokens */
                   "rounded-[var(--radius-inner,7px)]",
-                  "hover:bg-muted",
+                  "hover:bg-foreground/6",
                   isCurrent &&
                     "bg-[var(--brand-accent,var(--color-primary,#00B0FF))]/10 font-medium",
                   /* L3: A11Y — Min touch target + focus ring */
