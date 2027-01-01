@@ -212,6 +212,44 @@ fn number(props: &RenderProps, view: &View, still: bool) -> Node {
     )
 }
 
+/// The tickets, how many and what it comes to.
+fn choice(props: &RenderProps, view: &View, still: bool) -> Vec<Node> {
+    let mut group = vec![("data-slot", "registration-tiers")];
+    if still {
+        group.push(("disabled", ""));
+    }
+    let mut tiers = vec![words(
+        "legend",
+        "registration-legend",
+        &props.labels.tickets,
+    )];
+    tiers.extend(view.tiers.iter().enumerate().map(|(i, t)| tier(i, t)));
+    let total = Node::element(
+        "div",
+        &[
+            ("data-slot", "registration-total"),
+            ("data-live", ""),
+            ("hidden", ""),
+        ],
+        vec![
+            words("span", "registration-total-label", &props.labels.total),
+            Node::element(
+                "span",
+                &[
+                    ("data-slot", "registration-total-amount"),
+                    ("data-bind", "text:total.text"),
+                ],
+                vec![],
+            ),
+        ],
+    );
+    vec![
+        Node::element("fieldset", &group, tiers),
+        number(props, view, still),
+        total,
+    ]
+}
+
 /// What the page carries to the script: what the app passed, and what was chosen already.
 fn core_props(props: &RenderProps) -> String {
     let mut json = registration::props_json(&props.props);
@@ -293,37 +331,11 @@ pub fn node(props: &RenderProps) -> Node {
             vec![Node::text(error)],
         ));
     }
-    let mut group = vec![("data-slot", "registration-tiers")];
-    if still {
-        group.push(("disabled", ""));
+    if let Some(none) = &view.none {
+        children.push(words("p", "registration-none", none));
+    } else {
+        children.extend(choice(props, &view, still));
     }
-    let mut tiers = vec![words(
-        "legend",
-        "registration-legend",
-        &props.labels.tickets,
-    )];
-    tiers.extend(view.tiers.iter().enumerate().map(|(i, t)| tier(i, t)));
-    children.push(Node::element("fieldset", &group, tiers));
-    children.push(number(props, &view, still));
-    children.push(Node::element(
-        "div",
-        &[
-            ("data-slot", "registration-total"),
-            ("data-live", ""),
-            ("hidden", ""),
-        ],
-        vec![
-            words("span", "registration-total-label", &props.labels.total),
-            Node::element(
-                "span",
-                &[
-                    ("data-slot", "registration-total-amount"),
-                    ("data-bind", "text:total.text"),
-                ],
-                vec![],
-            ),
-        ],
-    ));
     let mut send = vec![
         ("type", "submit"),
         ("data-slot", "button"),
@@ -370,5 +382,6 @@ pub const CONTRACT: &str = r#"contract
   when default shows button "Register"
   when chosen shows h3 "Registration"
   when sending shows button "Sending"
+  when empty shows p "No tickets yet"
   when localised shows button "Nyoresa"
 end"#;

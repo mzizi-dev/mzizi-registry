@@ -71,6 +71,8 @@ pub struct Words {
     pub sold_out: String,
     /// How many are left.
     pub left: String,
+    /// There are no tickets at all.
+    pub none: String,
     /// The button.
     pub send: String,
     /// The button while it is being sent.
@@ -89,6 +91,7 @@ impl Default for Words {
             free: "Free".into(),
             sold_out: "Sold out".into(),
             left: "{n} left".into(),
+            none: "No tickets yet".into(),
             send: "Register".into(),
             sending: "Sending".into(),
             chosen: "{name} chosen".into(),
@@ -313,6 +316,8 @@ pub struct Total {
 pub struct View {
     /// The tickets.
     pub tiers: Vec<TierView>,
+    /// What to say in place of them, where there are none.
+    pub none: Option<String>,
     /// How many.
     pub quantity: u32,
     /// The fewest.
@@ -378,6 +383,7 @@ pub fn view(props: &Props, state: &State) -> View {
                 closed: t.closed(),
             })
             .collect(),
+        none: props.tiers.is_empty().then(|| words.none.clone()),
         quantity: state.quantity,
         min: props.min,
         max,
@@ -508,6 +514,7 @@ pub fn props(value: &Json) -> Result<Props, Error> {
             free: word("free", words.free),
             sold_out: word("soldOut", words.sold_out),
             left: word("left", words.left),
+            none: word("none", words.none),
             send: word("send", words.send),
             sending: word("sending", words.sending),
             chosen: word("chosen", words.chosen),
@@ -575,6 +582,7 @@ pub fn props_json(props: &Props) -> Json {
         ("free", &given.free, own.free),
         ("soldOut", &given.sold_out, own.sold_out),
         ("left", &given.left, own.left),
+        ("none", &given.none, own.none),
         ("send", &given.send, own.send),
         ("sending", &given.sending, own.sending),
         ("chosen", &given.chosen, own.chosen),
@@ -632,6 +640,7 @@ fn show(view: View) -> Json {
                     .collect(),
             ),
         ),
+        ("none", view.none.into()),
         ("quantity", view.quantity.into()),
         ("min", view.min.into()),
         ("max", view.max.into()),

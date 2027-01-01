@@ -28,6 +28,8 @@ export interface RegistrationWords {
   soldOut: string;
   /** "{n} left" */
   left: string;
+  /** "No tickets yet" */
+  none: string;
   /** "Register" */
   send: string;
   /** "Sending" */
@@ -64,6 +66,8 @@ export interface RegistrationView {
     chosen: boolean;
     closed: boolean;
   }[];
+  /** What to say in place of the tickets, where there are none. */
+  none: string | null;
   quantity: number;
   min: number;
   max: number;
