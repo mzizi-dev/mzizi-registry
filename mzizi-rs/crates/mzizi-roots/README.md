@@ -85,6 +85,16 @@ The other primitives never write a class. Their look is a plain stylesheet built
 in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map
 in `mzizi-map.css` and `docs-shell` in `docs-shell.css`.
 
+What opens over a page (`dialog`, `sheet`, `drawer`, `action_sheet`, `popover`, `dropdown_menu`) is the
+browser's own dialog or popover and needs no script; `styles/pattern/mzizi-overlays.css` draws them and
+`tooltip`. Any button opens a dialog: give it the attributes of `dialog::opens(id)`.
+`styles/pattern/mzizi-layout.css` draws `card`, `separator`, `lazy_section`, `cover_wash_header`,
+`site_mineral_strip` and `app_brand_mark`, `mzizi-discover.css` the Discover parts, and `card-deck.css`
+the `card_deck`, whose rules are `mzizi-core-layout.wasm`.
+
+A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup
+(`draw::draw`). The registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
+
 A `class` you pass in is always written, last and as given.
 
 ## What a press means

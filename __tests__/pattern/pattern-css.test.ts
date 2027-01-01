@@ -87,7 +87,9 @@ describe("tokens.css is values only", () => {
       const inner = rules(r.body);
       // what a device asks for holds in both themes, so it is set on each theme's own rule
       if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
-        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        expect(inner.map((x) => x.prelude)).toEqual([
+          ':root, [data-theme="dark"], :root:not([data-theme])',
+        ]);
         continue;
       }
       expect(
@@ -110,6 +112,10 @@ describe("tokens.css is values only", () => {
 });
 
 /** The custom properties a stylesheet defines, by name. */
+/** Whether the property is the sheet's own: it has the value from the sheet and not from tokens.css. */
+const sets = (css: string, name: string) =>
+  !defined(tokens).has(name) && defined(css).has(name);
+
 function defined(css: string): Set<string> {
   const names = new Set<string>();
   for (const r of rules(css)) {
@@ -210,9 +216,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     "mzizi-settings-group.tsx",
     "mzizi-settings-row.tsx",
   ]
-    .map((file) =>
-      readFileSync(registryFile(file), "utf8"),
-    )
+    .map((file) => readFileSync(registryFile(file), "utf8"))
     .join("\n");
 
   test("every slot it targets is one that the components emit", () => {
@@ -267,7 +271,11 @@ describe.each([
     "n6-pages/mzizi-reading-page.tsx",
     ["page-body-back"],
   ],
-  ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
+  [
+    "card-deck.css",
+    "n2-primitives/card-deck.tsx n2-primitives/card-deck.rs",
+    ["card-deck-turn"],
+  ],
   [
     "mzizi-workspace.css",
     "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
@@ -291,7 +299,7 @@ describe.each([
   ],
   [
     "mzizi-page.css",
-    "n2-primitives/app-page-header.tsx n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
+    "n2-primitives/app-page-header.tsx n2-primitives/app-page-header.rs n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
     ["docs-pill"],
   ],
   [
@@ -319,6 +327,34 @@ describe.each([
     "n3-brand/mzizi-registration-card.rs",
     ["registration-tier"],
   ],
+  [
+    "mzizi-discover.css",
+    "n3-brand/discover-hero.rs n3-brand/discover-category-chip.rs n3-brand/discover-category-chips.rs n3-brand/discover-card.rs n3-brand/discover-search.rs n3-brand/discover-section.rs n3-brand/discover-result-grid.rs n3-brand/discover-meta-list.rs n3-brand/discover-detail-hero.rs n3-brand/discover-detail-actions.rs",
+    [
+      "category-chip-link",
+      "discover-card-app",
+      "discover-search-submit",
+      "discover-section-all",
+      "detail-actions-link",
+      "detail-actions-share-link",
+    ],
+  ],
+  [
+    "mzizi-layout.css",
+    "n2-primitives/card.rs n2-primitives/separator.rs n2-primitives/lazy-section.rs n3-brand/mzizi-cover-wash-header.rs n3-brand/site-mineral-strip.rs n3-brand/app-brand-mark.rs n7-shell/docs-shell.rs",
+    [],
+  ],
+  [
+    "mzizi-overlays.css",
+    "n2-primitives/dialog.rs n2-primitives/sheet.rs n2-primitives/drawer.rs n3-brand/mzizi-action-sheet.rs n2-primitives/popover.rs n2-primitives/dropdown-menu.rs n2-primitives/tooltip.rs n7-shell/app-quick-search.rs",
+    [
+      "dialog-close",
+      "sheet-close",
+      "drawer-close",
+      "action-sheet-item",
+      "quick-search",
+    ],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -343,8 +379,8 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
+        // Set by the mineral strip where a page has one, or by the sheet itself, not by the app.
+        .filter((v) => !TOKENS.has(v) && v !== "--strip-room" && !sets(css, v)),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -352,7 +388,8 @@ describe.each([
   test("its own controls are 45px or more", () => {
     for (const slot of controls) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        // A part that shares its name with a build that has classes is drawn inside a layer.
+        `(?:^|\\n) *\\[data-slot="${slot}"\\],?(?: \\{|\\n)([^}]*)`,
       ).exec(css)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -520,9 +557,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       "mzizi-bottom-nav.tsx",
       "mzizi-update-prompt.tsx",
     ])
-      expect(
-        readFileSync(registryFile(f), "utf8"),
-      ).not.toContain("data-look");
+      expect(readFileSync(registryFile(f), "utf8")).not.toContain("data-look");
   });
 });
 
@@ -627,6 +662,9 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-payment",
     "mzizi-map",
     "mzizi-events",
+    "mzizi-discover",
+    "mzizi-layout",
+    "mzizi-overlays",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
@@ -635,8 +673,8 @@ describe("the tokens a page's stylesheet needs", () => {
       const used = [
         ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1])),
       ]
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => v !== "--strip-room")
+        // Set by the mineral strip where a page has one, or by the sheet itself, not by the app.
+        .filter((v) => v !== "--strip-room" && !sets(css, v!))
         .sort();
       const list = css.slice(
         css.indexOf("Tokens an app must define"),

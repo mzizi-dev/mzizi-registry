@@ -6042,10 +6042,6 @@
    ":is(:where(.group\\/accordion-trigger)[aria-expanded=true] .group-aria-expanded\\/accordion-trigger\\:inline){display:inline}"
   ],
   [
-   "group-aria-[current=page]/chip:text-background",
-   ":is(:where(.group\\/chip)[aria-current=page] .group-aria-\\[current\\=page\\]\\/chip\\:text-background){color:var(--background)}"
-  ],
-  [
    "group-data-empty/combobox-content:flex",
    ":is(:where(.group\\/combobox-content)[data-empty] .group-data-empty\\/combobox-content\\:flex){display:flex}"
   ],
@@ -6920,10 +6916,6 @@
   [
    "hover:border-border-control",
    "@media (hover:hover){.hover\\:border-border-control:hover{border-color:var(--border-control)}}"
-  ],
-  [
-   "hover:border-foreground",
-   "@media (hover:hover){.hover\\:border-foreground:hover{border-color:var(--foreground)}}"
   ],
   [
    "hover:border-foreground/20",
@@ -7870,24 +7862,12 @@
    ".aria-\\[current\\]\\:text-foreground[aria-current]{color:var(--foreground)}"
   ],
   [
-   "aria-[current=page]:border-foreground",
-   ".aria-\\[current\\=page\\]\\:border-foreground[aria-current=page]{border-color:var(--foreground)}"
-  ],
-  [
-   "aria-[current=page]:bg-foreground",
-   ".aria-\\[current\\=page\\]\\:bg-foreground[aria-current=page]{background-color:var(--foreground)}"
-  ],
-  [
    "aria-[current=page]:bg-muted",
    ".aria-\\[current\\=page\\]\\:bg-muted[aria-current=page]{background-color:var(--muted)}"
   ],
   [
    "aria-[current=page]:font-semibold",
    ".aria-\\[current\\=page\\]\\:font-semibold[aria-current=page]{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}"
-  ],
-  [
-   "aria-[current=page]:text-background",
-   ".aria-\\[current\\=page\\]\\:text-background[aria-current=page]{color:var(--background)}"
   ],
   [
    "aria-[current=page]:decoration-foreground",
@@ -9388,10 +9368,6 @@
   [
    "md:text-xl",
    "@media (min-width:48rem){.md\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}}"
-  ],
-  [
-   "md:text-display",
-   "@media (min-width:48rem){.md\\:text-display{font-size:var(--fs-display)}}"
   ],
   [
    "md:text-pretty",

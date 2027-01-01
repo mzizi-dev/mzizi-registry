@@ -4,6 +4,7 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function Drawer({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return (
@@ -46,8 +47,12 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
+  label = "This drawer",
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
   return (
     <DrawerPortal data-slot="drawer-portal">
       <DrawerOverlay />
@@ -60,7 +65,7 @@ function DrawerContent({
         {...props}
       >
         <div className="mx-auto mt-4 hidden h-1.5 w-[101px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
-        {children}
+        <SectionErrorBoundary section={label} look="plain">{children}</SectionErrorBoundary>
       </DrawerPrimitive.Content>
     </DrawerPortal>
   )

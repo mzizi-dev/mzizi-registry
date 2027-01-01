@@ -59,11 +59,11 @@
     {
       "name": "app/quick-search",
       "title": "QuickSearch",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/quick-search.contract.json",
       "astro": "app-quick-search",
       "tsx": "app-quick-search",
-      "rs": null
+      "rs": "app-quick-search"
     },
     {
       "name": "app/command-palette",
@@ -86,11 +86,11 @@
     {
       "name": "app/page-header",
       "title": "PageHeader",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/page-header.contract.json",
       "astro": "app-page-header",
       "tsx": "app-page-header",
-      "rs": null
+      "rs": "app-page-header"
     },
     {
       "name": "app/toolbar",
@@ -149,11 +149,11 @@
     {
       "name": "app/brand-mark",
       "title": "BrandMark",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "file": "app/brand-mark.contract.json",
       "astro": "app-brand-mark",
       "tsx": "app-brand-mark",
-      "rs": null
+      "rs": "app-brand-mark"
     },
     {
       "name": "app/data-table",
@@ -500,65 +500,65 @@
     {
       "name": "discover/discover-hero",
       "title": "DiscoverHero",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "file": "discover/discover-hero.contract.json",
       "astro": "discover-hero",
       "tsx": "discover-hero",
-      "rs": null
+      "rs": "discover-hero"
     },
     {
       "name": "discover/discover-search",
       "title": "DiscoverSearch",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "discover/discover-search.contract.json",
       "astro": "discover-search",
       "tsx": "discover-search",
-      "rs": null
+      "rs": "discover-search"
     },
     {
       "name": "discover/category-chips",
       "title": "CategoryChips",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "file": "discover/category-chips.contract.json",
       "astro": "discover-category-chips",
       "tsx": "discover-category-chips",
-      "rs": null
+      "rs": "discover-category-chips"
     },
     {
       "name": "discover/category-chip",
       "title": "CategoryChip",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "file": "discover/category-chip.contract.json",
       "astro": "discover-category-chip",
       "tsx": "discover-category-chip",
-      "rs": null
+      "rs": "discover-category-chip"
     },
     {
       "name": "discover/discover-section",
       "title": "DiscoverSection",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "discover/discover-section.contract.json",
       "astro": "discover-section",
       "tsx": "discover-section",
-      "rs": null
+      "rs": "discover-section"
     },
     {
       "name": "discover/result-grid",
       "title": "ResultGrid",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/result-grid.contract.json",
       "astro": "discover-result-grid",
       "tsx": "discover-result-grid",
-      "rs": null
+      "rs": "discover-result-grid"
     },
     {
       "name": "discover/discover-card",
       "title": "DiscoverCard",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "file": "discover/discover-card.contract.json",
       "astro": "discover-card",
       "tsx": "discover-card",
-      "rs": null
+      "rs": "discover-card"
     },
     {
       "name": "discover/load-more",
@@ -590,29 +590,29 @@
     {
       "name": "discover/detail-actions",
       "title": "DetailActions",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/detail-actions.contract.json",
       "astro": "discover-detail-actions",
       "tsx": "discover-detail-actions",
-      "rs": null
+      "rs": "discover-detail-actions"
     },
     {
       "name": "discover/detail-hero",
       "title": "DetailHero",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "discover/detail-hero.contract.json",
       "astro": "discover-detail-hero",
       "tsx": "discover-detail-hero",
-      "rs": null
+      "rs": "discover-detail-hero"
     },
     {
       "name": "discover/meta-list",
       "title": "MetaList",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/meta-list.contract.json",
       "astro": "discover-meta-list",
       "tsx": "discover-meta-list",
-      "rs": null
+      "rs": "discover-meta-list"
     },
     {
       "name": "discover/related-rail",
@@ -671,11 +671,11 @@
     {
       "name": "site/mineral-strip",
       "title": "MineralStrip",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "site/mineral-strip.contract.json",
       "astro": "site-mineral-strip",
       "tsx": "site-mineral-strip",
-      "rs": null
+      "rs": "site-mineral-strip"
     },
     {
       "name": "site/section",
@@ -1009,6 +1009,105 @@
       "astro": "mzizi-map-sheet",
       "tsx": "mzizi-map-sheet",
       "rs": "mzizi-map-sheet"
+    },
+    {
+      "name": "ui/dialog",
+      "title": "Dialog",
+      "version": "1.0.0",
+      "file": "ui/dialog.contract.json",
+      "astro": "dialog",
+      "tsx": null,
+      "rs": "dialog"
+    },
+    {
+      "name": "ui/sheet",
+      "title": "Sheet",
+      "version": "1.0.0",
+      "file": "ui/sheet.contract.json",
+      "astro": "sheet",
+      "tsx": null,
+      "rs": "sheet"
+    },
+    {
+      "name": "ui/drawer",
+      "title": "Drawer",
+      "version": "1.0.0",
+      "file": "ui/drawer.contract.json",
+      "astro": "drawer",
+      "tsx": null,
+      "rs": "drawer"
+    },
+    {
+      "name": "ui/dropdown-menu",
+      "title": "DropdownMenu",
+      "version": "1.0.0",
+      "file": "ui/dropdown-menu.contract.json",
+      "astro": "dropdown-menu",
+      "tsx": null,
+      "rs": "dropdown-menu"
+    },
+    {
+      "name": "ui/action-sheet",
+      "title": "ActionSheet",
+      "version": "1.0.0",
+      "file": "ui/action-sheet.contract.json",
+      "astro": "mzizi-action-sheet",
+      "tsx": null,
+      "rs": "mzizi-action-sheet"
+    },
+    {
+      "name": "ui/popover",
+      "title": "Popover",
+      "version": "1.0.0",
+      "file": "ui/popover.contract.json",
+      "astro": "popover",
+      "tsx": null,
+      "rs": "popover"
+    },
+    {
+      "name": "ui/tooltip",
+      "title": "Tooltip",
+      "version": "1.0.0",
+      "file": "ui/tooltip.contract.json",
+      "astro": "tooltip",
+      "tsx": null,
+      "rs": "tooltip"
+    },
+    {
+      "name": "ui/separator",
+      "title": "Separator",
+      "version": "1.0.0",
+      "file": "ui/separator.contract.json",
+      "astro": "separator",
+      "tsx": null,
+      "rs": "separator"
+    },
+    {
+      "name": "ui/lazy-section",
+      "title": "LazySection",
+      "version": "1.0.0",
+      "file": "ui/lazy-section.contract.json",
+      "astro": "lazy-section",
+      "tsx": null,
+      "rs": "lazy-section"
+    },
+    {
+      "name": "ui/cover-wash-header",
+      "title": "CoverWashHeader",
+      "version": "1.0.0",
+      "file": "ui/cover-wash-header.contract.json",
+      "astro": "mzizi-cover-wash-header",
+      "tsx": null,
+      "rs": "mzizi-cover-wash-header"
+    },
+    {
+      "name": "ui/card-deck",
+      "title": "CardDeck",
+      "version": "1.0.0",
+      "file": "ui/card-deck.contract.json",
+      "astro": "card-deck",
+      "tsx": null,
+      "rs": "card-deck"
     }
   ]
 }

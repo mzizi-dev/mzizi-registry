@@ -11,7 +11,13 @@
 use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
-use crate::components::{card, registration_card};
+use crate::components::{
+    action_sheet, app_brand_mark, app_page_header, app_quick_search, card, card_deck,
+    cover_wash_header, dialog, discover_card, discover_category_chip, discover_category_chips,
+    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
+    discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, lazy_section,
+    popover, registration_card, separator, sheet, site_mineral_strip, tooltip,
+};
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
@@ -36,6 +42,37 @@ impl Given<'_> {
         self.props.get(name).text().map(str::to_owned)
     }
 
+    /// The same place, as the content of a part: one node, or none.
+    #[must_use]
+    pub fn content(&self, slot: &'static str) -> Vec<Node> {
+        self.slot(slot).into_iter().collect()
+    }
+
+    /// A text prop that the part can't be drawn without.
+    ///
+    /// # Errors
+    ///
+    /// It is not given.
+    pub fn need(&self, name: &str) -> Result<String, Error> {
+        need(self.props, name)
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn flag(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A small count, such as a number of columns or the level of a heading. 0 where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count, or it is more than 255.
+    pub fn small(&self, name: &str) -> Result<u8, Error> {
+        let n = json::count(self.props.get(name), name)?.unwrap_or_default();
+        u8::try_from(n).map_err(|_| Error::new(format!("{name} is too many: {n}")))
+    }
+
     /// A prop with a closed list of values.
     ///
     /// # Errors
@@ -58,15 +95,94 @@ impl Given<'_> {
     }
 }
 
+/// A text in `of` that a part can't be drawn without.
+///
+/// # Errors
+///
+/// It is not given.
+pub fn need(of: &Json, name: &str) -> Result<String, Error> {
+    of.get(name)
+        .text()
+        .map(str::to_owned)
+        .ok_or_else(|| Error::new(format!("{name} is missing")))
+}
+
 /// How a part reads its props and draws itself.
 type Part = fn(Given<'_>) -> Result<Node, Error>;
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
+    ("app-brand-mark", |g| {
+        Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-page-header", |g| {
+        Ok(app_page_header::node(&app_page_header::read(g)?))
+    }),
+    ("app-quick-search", |g| {
+        Ok(app_quick_search::node(&app_quick_search::read(g)?))
+    }),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
+    ("dialog", |g| Ok(dialog::node(&dialog::read(g)?))),
+    ("discover-card", |g| {
+        Ok(discover_card::node(&discover_card::read(g)?))
+    }),
+    ("discover-category-chip", |g| {
+        Ok(discover_category_chip::node(&discover_category_chip::read(
+            g,
+        )?))
+    }),
+    ("discover-category-chips", |g| {
+        Ok(discover_category_chips::node(
+            &discover_category_chips::read(g)?,
+        ))
+    }),
+    ("discover-detail-actions", |g| {
+        Ok(discover_detail_actions::node(
+            &discover_detail_actions::read(g)?,
+        ))
+    }),
+    ("discover-detail-hero", |g| {
+        Ok(discover_detail_hero::node(&discover_detail_hero::read(g)?))
+    }),
+    ("discover-hero", |g| {
+        Ok(discover_hero::node(&discover_hero::read(g)?))
+    }),
+    ("discover-meta-list", |g| {
+        Ok(discover_meta_list::node(&discover_meta_list::read(g)?))
+    }),
+    ("discover-result-grid", |g| {
+        Ok(discover_result_grid::node(&discover_result_grid::read(g)?))
+    }),
+    ("discover-search", |g| {
+        Ok(discover_search::node(&discover_search::read(g)?))
+    }),
+    ("discover-section", |g| {
+        Ok(discover_section::node(&discover_section::read(g)?))
+    }),
+    ("drawer", |g| Ok(drawer::node(&drawer::read(g)?))),
+    ("dropdown-menu", |g| {
+        Ok(dropdown_menu::node(&dropdown_menu::read(g)?))
+    }),
+    ("lazy-section", |g| {
+        Ok(lazy_section::node(&lazy_section::read(g)?))
+    }),
+    ("mzizi-action-sheet", |g| {
+        Ok(action_sheet::node(&action_sheet::read(g)?))
+    }),
+    ("mzizi-cover-wash-header", |g| {
+        Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
+    }),
     ("mzizi-registration-card", |g| {
         Ok(registration_card::node(&registration_card::read(g)?))
     }),
+    ("popover", |g| Ok(popover::node(&popover::read(g)?))),
+    ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
+    ("site-mineral-strip", |g| {
+        Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
+    }),
+    ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
 ];
 
 /// One part, drawn. See the module.
