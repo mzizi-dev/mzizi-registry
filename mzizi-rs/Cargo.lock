@@ -745,6 +745,7 @@ version = "0.29.0"
 dependencies = [
  "js-sys",
  "mzizi-core",
+ "mzizi-resilience",
  "mzizi-roots",
  "mzizi-tokens",
  "qrcode",

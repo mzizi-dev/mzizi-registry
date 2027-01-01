@@ -9,6 +9,7 @@
   "n3-brand/mzizi-docs-engine.rs": "mzizi-docs",
   "n3-brand/mzizi-seo.rs": "mzizi-discovery",
   "n5-resilience/mzizi-connectivity-bar.rs": "mzizi-roots",
+  "n5-resilience/section-error-boundary.rs": "mzizi-roots",
   "n6-pages/mzizi-success-screen.rs": "mzizi-roots",
   "n8-assurance/mzizi-fundi-learning.rs": "mzizi-fundi",
   "n8-assurance/mzizi-fundi-reporter.rs": "mzizi-fundi",
