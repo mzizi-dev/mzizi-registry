@@ -24,7 +24,7 @@ workspace = true
 # registry source).
 url = "2.5.4"
 # What sits under the parts and is not drawing: money, and the rules of each family.
-mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false, features = ["events", "feedback", "forms"] }
+mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false, features = ["events", "feedback", "forms", "layout"] }
 # The rules for a failed part (`section_error`): logic only, with no dependency of its own.
 mzizi-resilience = { path = "../mzizi-resilience", version = "0.29.0" }
 mzizi-tokens = { path = "../mzizi-tokens", version = "0.29.0" }

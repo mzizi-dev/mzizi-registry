@@ -2514,6 +2514,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "card-deck": [
@@ -4242,6 +4257,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "dialog": [
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "showCloseButton",
       "type": "boolean",
       "required": false
@@ -4425,8 +4445,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
       "name": "count",
       "type": "string | number",
+      "required": false
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
       "required": false
     },
     {
@@ -4464,6 +4494,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "allCurrent",
       "type": "boolean | string",
+      "required": false
+    },
+    {
+      "name": "linkComponent",
+      "type": "CategoryChipProps[\"linkComponent\"]",
       "required": false
     }
   ],
@@ -4598,12 +4633,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "titleEnd",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "afterTitle",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
       "name": "search",
       "type": "ReactNode",
       "required": false
     },
     {
       "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "aside",
       "type": "ReactNode",
       "required": false
     }
@@ -4963,6 +5013,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "footer",
       "type": "ReactNode",
+      "required": false
+    }
+  ],
+  "drawer": [
+    {
+      "name": "label",
+      "type": "string",
       "required": false
     }
   ],
@@ -5970,6 +6027,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "learning-page": [
@@ -6901,6 +6968,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "actions",
       "type": "ActionItem[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-alert-banner": [
@@ -7820,6 +7897,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -13707,6 +13799,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "popover": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    }
+  ],
   "preset-picker": [
     {
       "name": "groups",
@@ -14836,6 +14935,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     }
   ],
   "sheet": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
     {
       "name": "side",
       "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",

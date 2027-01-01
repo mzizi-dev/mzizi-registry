@@ -14,6 +14,7 @@ and what the app should hear, comes out.
 | `events`   | `events::registration`: the ticket card (`mzizi-registration-card`)                 |
 | `feedback` | `feedback::toasts` (`sonner`), `feedback::notification` (`mzizi-notification-item`) |
 | `forms`    | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)        |
+| `layout`   | `layout::deck`: a deck of cards to swipe through (`card-deck`)                      |
 
 `money` and `json` are always in.
 

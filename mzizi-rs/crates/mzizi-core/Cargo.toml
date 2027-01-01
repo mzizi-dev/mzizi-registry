@@ -17,13 +17,15 @@ workspace = true
 [features]
 # One feature for each family (lib/component-families.json), so an app carries the rules of the
 # families it uses and no others.
-default = ["events", "feedback", "forms"]
+default = ["events", "feedback", "forms", "layout"]
 # Calendars, tickets and replies to an invitation: the registration card.
 events = []
 # What an app tells a person: toasts and notifications.
 feedback = []
 # Fields and pickers: the calendars and the rating.
 forms = []
+# What holds other parts: the deck of cards.
+layout = []
 
 [dev-dependencies]
 # Holds the JSON here to one everybody uses.

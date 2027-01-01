@@ -1,0 +1,31 @@
+---
+/**
+ * DropdownMenu — a button that opens a short list of things to do, in groups where it
+ * helps: under the button on a wide screen, at the bottom of a phone.
+ *
+ * The markup is the Rust build's own (`dropdown-menu.rs`): this file only puts it in the page,
+ * and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/dropdown-menu.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-overlays.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { MenuItem } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page, with no space. Make it from a record's own id, never its title. */
+  id: string;
+  /** Names the list, and the button too where that shows no words. */
+  label: string;
+  /** What the button says. Without it, a round button with an icon. */
+  trigger?: string;
+  /** An icon for the button. Three dots where there are no words. */
+  icon?: string;
+  /** The items, in groups. */
+  groups: { label?: string; items: MenuItem[] }[];
+  /** What the list says when there is nothing in it. */
+  empty?: string;
+}
+const html = draw("dropdown-menu", Astro.props);
+---
+
+<Fragment set:html={html} />

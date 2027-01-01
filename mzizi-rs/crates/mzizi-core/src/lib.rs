@@ -60,6 +60,9 @@ pub mod feedback;
 #[cfg(feature = "forms")]
 pub mod forms;
 
+#[cfg(feature = "layout")]
+pub mod layout;
+
 use alloc::string::String;
 use alloc::vec;
 
@@ -86,6 +89,8 @@ impl core::error::Error for Error {}
 
 /// The parts this build holds, by the name [`step`] takes.
 pub const PARTS: &[&str] = &[
+    #[cfg(feature = "layout")]
+    "deck",
     #[cfg(feature = "events")]
     "registration",
     #[cfg(feature = "forms")]
@@ -108,6 +113,8 @@ pub fn step(part: &str, input: &str) -> String {
     let answer = json::parse(input)
         .map_err(|e| Error::new(["the input is not JSON: ", &e].concat()))
         .and_then(|input| match part {
+            #[cfg(feature = "layout")]
+            "deck" => layout::deck::step(&input),
             #[cfg(feature = "events")]
             "registration" => events::registration::step(&input),
             #[cfg(feature = "forms")]

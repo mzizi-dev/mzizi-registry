@@ -24,11 +24,12 @@ all = { level = "warn", priority = -1 }
 undocumented_unsafe_blocks = "warn"
 
 [features]
-default = ["events", "feedback", "forms"]
+default = ["events", "feedback", "forms", "layout"]
 # The families this build carries. Each is a module of its own in a page.
 events = ["mzizi-core/events"]
 feedback = ["mzizi-core/feedback"]
 forms = ["mzizi-core/forms"]
+layout = ["mzizi-core/layout"]
 # Every part, drawn, for the server of an Astro or a React app. Built by itself, without a family.
 parts = ["dep:mzizi-roots"]
 

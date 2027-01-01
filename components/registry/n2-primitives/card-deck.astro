@@ -1,0 +1,43 @@
+---
+/**
+ * CardDeck — a stack of cards to go through with a swipe, two buttons or the arrow keys.
+ *
+ * The markup is the Rust build's own (`card-deck.rs`): this file only puts it in the page,
+ * and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/card-deck.contract.json`. It carries no class: the look is in
+ * `styles/pattern/card-deck.css`, which an app loads once.
+ *
+ * Each card goes in a slot of its own, the front one first: `slot="card-1"`,
+ * `slot="card-2"` and so on, 24 at most.
+ */
+import coreSrc from "./assets/mzizi-core-layout.wasm?url";
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** Names the deck for a screen reader, such as "Cities to explore". */
+  label: string;
+  /** What the button back is called. */
+  previousLabel?: string;
+  /** What the button on is called. */
+  nextLabel?: string;
+  /** Where the reader is, with `{at}` and `{of}` in it. */
+  words?: string;
+  /** What it says where there are no cards. Nothing is drawn where this is not given. */
+  empty?: string;
+  /** The address of the family's rules, `mzizi-core-layout.wasm`. An Astro app leaves it out. Empty, the deck stays a row. */
+  coreSrc?: string;
+}
+// One more than a deck holds, so that the part can say so.
+const after = Array.from({ length: 24 }, (_, i) => `card-${i + 2}`);
+const slots = await filled(Astro.slots, ["card-1", ...after]);
+const html = draw("card-deck", { coreSrc, ...Astro.props }, slots);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupCore } from "./mzizi-core";
+
+  setupCore();
+  document.addEventListener("astro:page-load", setupCore);
+</script>

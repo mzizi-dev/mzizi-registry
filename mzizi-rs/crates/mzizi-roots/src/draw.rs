@@ -12,10 +12,14 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{
-    alert_banner, app_notice, badge, button, calendar, card, checkbox, create_listing, empty,
-    empty_state, filter_bar, input, label, mzizi_calendar, notification_item, progress,
-    radio_group, rating, registration_card, select, skeleton, sonner, spinner, state_message,
-    switch, textarea, theme_toggle, toggle, toggle_group, update_prompt,
+    action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header, app_quick_search,
+    badge, button, calendar, card, card_deck, checkbox, cover_wash_header, create_listing, dialog,
+    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
+    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
+    discover_section, drawer, dropdown_menu, empty, empty_state, filter_bar, input, label,
+    lazy_section, mzizi_calendar, notification_item, popover, progress, radio_group, rating,
+    registration_card, select, separator, sheet, site_mineral_strip, skeleton, sonner, spinner,
+    state_message, switch, textarea, theme_toggle, toggle, toggle_group, tooltip, update_prompt,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -39,6 +43,37 @@ impl Given<'_> {
     #[must_use]
     pub fn text(&self, name: &str) -> Option<String> {
         self.props.get(name).text().map(str::to_owned)
+    }
+
+    /// The same place, as the content of a part: one node, or none.
+    #[must_use]
+    pub fn content(&self, slot: &'static str) -> Vec<Node> {
+        self.slot(slot).into_iter().collect()
+    }
+
+    /// A text prop that the part can't be drawn without.
+    ///
+    /// # Errors
+    ///
+    /// It is not given.
+    pub fn need(&self, name: &str) -> Result<String, Error> {
+        need(self.props, name)
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn flag(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A small count, such as a number of columns or the level of a heading. 0 where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count, or it is more than 255.
+    pub fn small(&self, name: &str) -> Result<u8, Error> {
+        let n = json::count(self.props.get(name), name)?.unwrap_or_default();
+        u8::try_from(n).map_err(|_| Error::new(format!("{name} is too many: {n}")))
     }
 
     /// A prop with a closed list of values.
@@ -168,13 +203,34 @@ impl Given<'_> {
     }
 }
 
+/// A text in `of` that a part can't be drawn without.
+///
+/// # Errors
+///
+/// It is not given.
+pub fn need(of: &Json, name: &str) -> Result<String, Error> {
+    of.get(name)
+        .text()
+        .map(str::to_owned)
+        .ok_or_else(|| Error::new(format!("{name} is missing")))
+}
+
 /// How a part reads its props and draws itself.
 type Part = fn(Given<'_>) -> Result<Node, Error>;
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
+    ("app-brand-mark", |g| {
+        Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
     ("app-notice", |g| {
         Ok(app_notice::node(&app_notice::read(g)?))
+    }),
+    ("app-page-header", |g| {
+        Ok(app_page_header::node(&app_page_header::read(g)?))
+    }),
+    ("app-quick-search", |g| {
+        Ok(app_quick_search::node(&app_quick_search::read(g)?))
     }),
     ("app-state-message", |g| {
         Ok(state_message::node(&state_message::read(g)?))
@@ -183,18 +239,69 @@ pub const PARTS: &[(&str, Part)] = &[
     ("button", |g| Ok(button::node(&button::read(g)?))),
     ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
     ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
+    ("dialog", |g| Ok(dialog::node(&dialog::read(g)?))),
+    ("discover-card", |g| {
+        Ok(discover_card::node(&discover_card::read(g)?))
+    }),
+    ("discover-category-chip", |g| {
+        Ok(discover_category_chip::node(&discover_category_chip::read(
+            g,
+        )?))
+    }),
+    ("discover-category-chips", |g| {
+        Ok(discover_category_chips::node(
+            &discover_category_chips::read(g)?,
+        ))
+    }),
+    ("discover-detail-actions", |g| {
+        Ok(discover_detail_actions::node(
+            &discover_detail_actions::read(g)?,
+        ))
+    }),
+    ("discover-detail-hero", |g| {
+        Ok(discover_detail_hero::node(&discover_detail_hero::read(g)?))
+    }),
+    ("discover-hero", |g| {
+        Ok(discover_hero::node(&discover_hero::read(g)?))
+    }),
+    ("discover-meta-list", |g| {
+        Ok(discover_meta_list::node(&discover_meta_list::read(g)?))
+    }),
+    ("discover-result-grid", |g| {
+        Ok(discover_result_grid::node(&discover_result_grid::read(g)?))
+    }),
+    ("discover-search", |g| {
+        Ok(discover_search::node(&discover_search::read(g)?))
+    }),
+    ("discover-section", |g| {
+        Ok(discover_section::node(&discover_section::read(g)?))
+    }),
+    ("drawer", |g| Ok(drawer::node(&drawer::read(g)?))),
+    ("dropdown-menu", |g| {
+        Ok(dropdown_menu::node(&dropdown_menu::read(g)?))
+    }),
     ("empty", |g| Ok(empty::node(&empty::read(g)?))),
     ("filter-bar", |g| {
         Ok(filter_bar::node(&filter_bar::read(g)?))
     }),
     ("input", |g| Ok(input::node(&input::read(g)?))),
     ("label", |g| Ok(label::node(&label::read(g)?))),
+    ("lazy-section", |g| {
+        Ok(lazy_section::node(&lazy_section::read(g)?))
+    }),
+    ("mzizi-action-sheet", |g| {
+        Ok(action_sheet::node(&action_sheet::read(g)?))
+    }),
     ("mzizi-alert-banner", |g| {
         Ok(alert_banner::node(&alert_banner::read(g)?))
     }),
     ("mzizi-calendar", |g| {
         Ok(mzizi_calendar::node(&mzizi_calendar::read(g)?))
+    }),
+    ("mzizi-cover-wash-header", |g| {
+        Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
     }),
     ("mzizi-create-listing", |g| {
         Ok(create_listing::node(&create_listing::read(g)?))
@@ -211,12 +318,18 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-update-prompt", |g| {
         Ok(update_prompt::node(&update_prompt::read(g)?))
     }),
+    ("popover", |g| Ok(popover::node(&popover::read(g)?))),
     ("progress", |g| Ok(progress::node(&progress::read(g)?))),
     ("radio-group", |g| {
         Ok(radio_group::node(&radio_group::read(g)?))
     }),
     ("rating", |g| Ok(rating::node(&rating::read(g)?))),
     ("select", |g| Ok(select::node(&select::read(g)?))),
+    ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
+    ("site-mineral-strip", |g| {
+        Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
+    }),
     ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
     ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
     ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
@@ -229,6 +342,7 @@ pub const PARTS: &[(&str, Part)] = &[
     ("toggle-group", |g| {
         Ok(toggle_group::node(&toggle_group::read(g)?))
     }),
+    ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
 ];
 
 /// One part, drawn. See the module.

@@ -57,17 +57,17 @@ Every format that exists is tested against the contract, here:
 | `app/update-prompt`          | UpdatePrompt         | N7   | 1.2.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (contract)    |
 | `app/side-nav`               | SideNav              | N7   | 1.2.0   | `app-side-nav`              | `app-side-nav` (contract)            | —                                   |
 | `app/workspace-switcher`     | WorkspaceSwitcher    | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                                   |
-| `app/quick-search`           | QuickSearch          | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)        | —                                   |
+| `app/quick-search`           | QuickSearch          | N7   | 1.2.0   | `app-quick-search`          | `app-quick-search` (contract)        | `app-quick-search` (contract)       |
 | `app/command-palette`        | CommandPalette       | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)     | —                                   |
 | `app/top-bar-action`         | TopBarAction         | N7   | 1.0.0   | `app-top-bar-action`        | `app-top-bar-action` (contract)      | —                                   |
-| `app/page-header`            | PageHeader           | N2   | 1.1.0   | `app-page-header`           | `app-page-header` (contract)         | —                                   |
+| `app/page-header`            | PageHeader           | N2   | 1.2.0   | `app-page-header`           | `app-page-header` (contract)         | `app-page-header` (contract)        |
 | `app/toolbar`                | Toolbar              | N2   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)             | —                                   |
 | `app/toolbar-menu`           | ToolbarMenu          | N2   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)        | —                                   |
 | `app/stat-tiles`             | StatTiles            | N2   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)          | —                                   |
 | `app/stat-tile`              | StatTile             | N2   | 1.0.1   | `app-stat-tile`             | `app-stat-tile` (contract)           | —                                   |
 | `app/info-tip`               | InfoTip              | N2   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)            | —                                   |
 | `app/empty-state`            | EmptyState           | N2   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                                   |
-| `app/brand-mark`             | BrandMark            | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | —                                   |
+| `app/brand-mark`             | BrandMark            | N3   | 1.6.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | `app-brand-mark` (contract)         |
 | `app/data-table`             | DataTable            | N2   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                                   |
 | `app/plan-summary`           | PlanSummary          | N3   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                                   |
 | `app/tier-status`            | TierStatus           | N3   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                                   |
@@ -116,24 +116,24 @@ Every format that exists is tested against the contract, here:
 
 One design for every public discover and browse page in the Mukoko family (circles, news, events, weather, and the super-app on the web), and for the page of one item reached from them (the detail pattern: DetailHero, DiscoverBreadcrumb, MetaList, DetailActions and RelatedRail). Tracking: [#413](https://github.com/mzizi-dev/mzizi-registry/issues/413). Published at [docs.mzizi.dev/patterns/discover-standard](https://docs.mzizi.dev/patterns/discover-standard) and [docs.mzizi.dev/patterns/discover-detail](https://docs.mzizi.dev/patterns/discover-detail).
 
-| Contract                    | Component          | Node | Version | Astro `.astro`            | React `.tsx`                         | Rust `.rs` |
-| --------------------------- | ------------------ | ---- | ------- | ------------------------- | ------------------------------------ | ---------- |
-| `discover/discover-shell`   | DiscoverShell      | N7   | 1.2.0   | `discover-shell`          | `discover-shell` (contract)          | —          |
-| `discover/discover-meta`    | DiscoverMeta       | N3   | 1.0.0   | `discover-meta`           | `discover-meta` (contract)           | —          |
-| `discover/discover-hero`    | DiscoverHero       | N3   | 1.0.0   | `discover-hero`           | `discover-hero` (contract)           | —          |
-| `discover/discover-search`  | DiscoverSearch     | N3   | 1.0.0   | `discover-search`         | `discover-search` (contract)         | —          |
-| `discover/category-chips`   | CategoryChips      | N3   | 1.0.0   | `discover-category-chips` | `discover-category-chips` (contract) | —          |
-| `discover/category-chip`    | CategoryChip       | N3   | 1.0.1   | `discover-category-chip`  | `discover-category-chip` (contract)  | —          |
-| `discover/discover-section` | DiscoverSection    | N3   | 1.0.0   | `discover-section`        | `discover-section` (contract)        | —          |
-| `discover/result-grid`      | ResultGrid         | N3   | 1.1.0   | `discover-result-grid`    | `discover-result-grid` (contract)    | —          |
-| `discover/discover-card`    | DiscoverCard       | N3   | 1.2.0   | `discover-card`           | `discover-card` (contract)           | —          |
-| `discover/load-more`        | LoadMore           | N3   | 1.0.0   | `discover-load-more`      | `discover-load-more` (contract)      | —          |
-| `discover/open-in-app`      | OpenInApp          | N3   | 1.2.0   | `discover-open-in-app`    | `discover-open-in-app` (contract)    | —          |
-| `discover/breadcrumb`       | DiscoverBreadcrumb | N3   | 1.0.0   | `discover-breadcrumb`     | `discover-breadcrumb` (contract)     | —          |
-| `discover/detail-actions`   | DetailActions      | N3   | 1.1.0   | `discover-detail-actions` | `discover-detail-actions` (contract) | —          |
-| `discover/detail-hero`      | DetailHero         | N3   | 1.0.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | —          |
-| `discover/meta-list`        | MetaList           | N3   | 1.1.0   | `discover-meta-list`      | `discover-meta-list` (contract)      | —          |
-| `discover/related-rail`     | RelatedRail        | N3   | 1.0.0   | `discover-related-rail`   | `discover-related-rail` (contract)   | —          |
+| Contract                    | Component          | Node | Version | Astro `.astro`            | React `.tsx`                         | Rust `.rs`                           |
+| --------------------------- | ------------------ | ---- | ------- | ------------------------- | ------------------------------------ | ------------------------------------ |
+| `discover/discover-shell`   | DiscoverShell      | N7   | 1.2.0   | `discover-shell`          | `discover-shell` (contract)          | —                                    |
+| `discover/discover-meta`    | DiscoverMeta       | N3   | 1.0.0   | `discover-meta`           | `discover-meta` (contract)           | —                                    |
+| `discover/discover-hero`    | DiscoverHero       | N3   | 2.0.0   | `discover-hero`           | `discover-hero` (contract)           | `discover-hero` (contract)           |
+| `discover/discover-search`  | DiscoverSearch     | N3   | 1.1.0   | `discover-search`         | `discover-search` (contract)         | `discover-search` (contract)         |
+| `discover/category-chips`   | CategoryChips      | N3   | 2.0.0   | `discover-category-chips` | `discover-category-chips` (contract) | `discover-category-chips` (contract) |
+| `discover/category-chip`    | CategoryChip       | N3   | 2.0.0   | `discover-category-chip`  | `discover-category-chip` (contract)  | `discover-category-chip` (contract)  |
+| `discover/discover-section` | DiscoverSection    | N3   | 1.1.0   | `discover-section`        | `discover-section` (contract)        | `discover-section` (contract)        |
+| `discover/result-grid`      | ResultGrid         | N3   | 1.2.0   | `discover-result-grid`    | `discover-result-grid` (contract)    | `discover-result-grid` (contract)    |
+| `discover/discover-card`    | DiscoverCard       | N3   | 1.3.0   | `discover-card`           | `discover-card` (contract)           | `discover-card` (contract)           |
+| `discover/load-more`        | LoadMore           | N3   | 1.0.0   | `discover-load-more`      | `discover-load-more` (contract)      | —                                    |
+| `discover/open-in-app`      | OpenInApp          | N3   | 1.2.0   | `discover-open-in-app`    | `discover-open-in-app` (contract)    | —                                    |
+| `discover/breadcrumb`       | DiscoverBreadcrumb | N3   | 1.0.0   | `discover-breadcrumb`     | `discover-breadcrumb` (contract)     | —                                    |
+| `discover/detail-actions`   | DetailActions      | N3   | 1.2.0   | `discover-detail-actions` | `discover-detail-actions` (contract) | `discover-detail-actions` (contract) |
+| `discover/detail-hero`      | DetailHero         | N3   | 1.1.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | `discover-detail-hero` (contract)    |
+| `discover/meta-list`        | MetaList           | N3   | 1.2.0   | `discover-meta-list`      | `discover-meta-list` (contract)      | `discover-meta-list` (contract)      |
+| `discover/related-rail`     | RelatedRail        | N3   | 1.0.0   | `discover-related-rail`   | `discover-related-rail` (contract)   | —                                    |
 
 Every Discover component also works in a server-filled shell (an Astro page built once with `{{placeholders}}` and filled by a server, as circles.mukoko.com's Rust Worker does): text props are plain strings, empty text hides itself, and state switches are attributes styled by classes. Each contract has a `template` state where that matters.
 
@@ -141,17 +141,17 @@ Every Discover component also works in a server-filled shell (an Astro page buil
 
 ### The marketing-site family (`site/`)
 
-| Contract              | Component     | Node | Version | Astro `.astro`        | React `.tsx`                     | Rust `.rs`             |
-| --------------------- | ------------- | ---- | ------- | --------------------- | -------------------------------- | ---------------------- |
-| `site/breadcrumb`     | Breadcrumb    | N3   | 1.0.0   | `site-breadcrumb`     | `site-breadcrumb` (contract)     | —                      |
-| `site/container`      | Container     | N3   | 1.0.1   | `site-container`      | `site-container` (contract)      | —                      |
-| `site/head-meta`      | HeadMeta      | N3   | 1.0.0   | `site-head-meta`      | `site-head-meta` (contract)      | —                      |
-| `site/hero`           | Hero          | N3   | 1.0.1   | `site-hero`           | `site-hero` (contract)           | —                      |
-| `site/icon`           | Icon          | N1   | 1.1.0   | `site-icon`           | `site-icon` (contract)           | `site-icon` (contract) |
-| `site/mineral-strip`  | MineralStrip  | N3   | 1.1.0   | `site-mineral-strip`  | `site-mineral-strip` (contract)  | —                      |
-| `site/section`        | Section       | N3   | 1.0.1   | `site-section`        | `site-section` (contract)        | —                      |
-| `site/section-header` | SectionHeader | N3   | 1.0.0   | `site-section-header` | `site-section-header` (contract) | —                      |
-| `site/social-icon`    | SocialIcon    | N3   | 1.0.0   | `site-social-icon`    | `site-social-icon` (contract)    | —                      |
+| Contract              | Component     | Node | Version | Astro `.astro`        | React `.tsx`                     | Rust `.rs`                      |
+| --------------------- | ------------- | ---- | ------- | --------------------- | -------------------------------- | ------------------------------- |
+| `site/breadcrumb`     | Breadcrumb    | N3   | 1.0.0   | `site-breadcrumb`     | `site-breadcrumb` (contract)     | —                               |
+| `site/container`      | Container     | N3   | 1.0.1   | `site-container`      | `site-container` (contract)      | —                               |
+| `site/head-meta`      | HeadMeta      | N3   | 1.0.0   | `site-head-meta`      | `site-head-meta` (contract)      | —                               |
+| `site/hero`           | Hero          | N3   | 1.0.1   | `site-hero`           | `site-hero` (contract)           | —                               |
+| `site/icon`           | Icon          | N1   | 1.1.0   | `site-icon`           | `site-icon` (contract)           | `site-icon` (contract)          |
+| `site/mineral-strip`  | MineralStrip  | N3   | 1.2.0   | `site-mineral-strip`  | `site-mineral-strip` (contract)  | `site-mineral-strip` (contract) |
+| `site/section`        | Section       | N3   | 1.0.1   | `site-section`        | `site-section` (contract)        | —                               |
+| `site/section-header` | SectionHeader | N3   | 1.0.0   | `site-section-header` | `site-section-header` (contract) | —                               |
+| `site/social-icon`    | SocialIcon    | N3   | 1.0.0   | `site-social-icon`    | `site-social-icon` (contract)    | —                               |
 
 ### Registry primitives (`ui/`)
 
@@ -206,6 +206,17 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/alert-banner`          | MziziAlertBanner      | N3   | 1.0.0   | `mzizi-alert-banner`      | —                                    | `mzizi-alert-banner` (contract)      |
 | `ui/notification-item`     | MziziNotificationItem | N3   | 1.0.0   | `mzizi-notification-item` | —                                    | `mzizi-notification-item` (contract) |
 | `ui/sonner`                | Sonner                | N2   | 1.0.0   | `sonner`                  | —                                    | `sonner` (contract)                  |
+| `ui/dialog`                | Dialog                | N2   | 1.0.0   | `dialog`                  | —                                    | `dialog` (contract)                  |
+| `ui/sheet`                 | Sheet                 | N2   | 1.0.0   | `sheet`                   | —                                    | `sheet` (contract)                   |
+| `ui/drawer`                | Drawer                | N2   | 1.0.0   | `drawer`                  | —                                    | `drawer` (contract)                  |
+| `ui/dropdown-menu`         | DropdownMenu          | N2   | 1.0.0   | `dropdown-menu`           | —                                    | `dropdown-menu` (contract)           |
+| `ui/action-sheet`          | ActionSheet           | N3   | 1.0.0   | `mzizi-action-sheet`      | —                                    | `mzizi-action-sheet` (contract)      |
+| `ui/popover`               | Popover               | N2   | 1.0.0   | `popover`                 | —                                    | `popover` (contract)                 |
+| `ui/tooltip`               | Tooltip               | N2   | 1.0.0   | `tooltip`                 | —                                    | `tooltip` (contract)                 |
+| `ui/separator`             | Separator             | N2   | 1.0.0   | `separator`               | —                                    | `separator` (contract)               |
+| `ui/lazy-section`          | LazySection           | N2   | 1.0.0   | `lazy-section`            | —                                    | `lazy-section` (contract)            |
+| `ui/cover-wash-header`     | CoverWashHeader       | N3   | 1.0.0   | `mzizi-cover-wash-header` | —                                    | `mzizi-cover-wash-header` (contract) |
+| `ui/card-deck`             | CardDeck              | N2   | 1.0.0   | `card-deck`               | —                                    | `card-deck` (contract)               |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

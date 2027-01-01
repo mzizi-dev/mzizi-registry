@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    CARD — Layer 2 Primitive
@@ -66,6 +67,9 @@ function Card({
   edge = "lift",
   tone,
   loading = false,
+  label = "This card",
+  state,
+  onRetry,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
@@ -73,6 +77,12 @@ function Card({
   edge?: CardEdge
   tone?: CardTone
   loading?: boolean
+  /** What it is called where it couldn't be drawn: "<label> couldn't load" (default "This card"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for what is in it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
 }) {
   // Built-in loading state — every component from L2 up renders its own skeleton
   if (loading) {
@@ -108,7 +118,9 @@ function Card({
       )}
       {...props}
     >
-      {children}
+      <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+        {children}
+      </SectionErrorBoundary>
     </div>
   )
 }

@@ -19,6 +19,8 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/asked.rs"]
+mod asked;
 #[path = "common/events.rs"]
 mod events;
 #[path = "common/families.rs"]
@@ -792,6 +794,86 @@ fn family_cases() -> Vec<Case> {
     out
 }
 
+/// The same props with the probe in every text, except what names one of a closed set.
+fn probed(v: &Value) -> Value {
+    const CLOSED: &[&str] = &[
+        "side",
+        "align",
+        "icon",
+        "variant",
+        "size",
+        "layout",
+        "tone",
+        "space",
+        "level",
+        "as",
+        "mediaPosition",
+        "orientation",
+        "service",
+        "mineral",
+    ];
+    match v {
+        Value::String(_) => json!(PROBE),
+        Value::Array(all) => all.iter().map(probed).collect(),
+        Value::Object(all) => all
+            .iter()
+            .map(|(name, v)| {
+                let closed = CLOSED.contains(&name.as_str());
+                (name.clone(), if closed { v.clone() } else { probed(v) })
+            })
+            .collect(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of these parts declare, and one more with the probe in every text. A part
+/// with no text of its own has no such state.
+fn asked_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
+        .iter()
+        .flat_map(|family| {
+            let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts");
+            fs::read_dir(dir.join(family)).unwrap()
+        })
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let mut out = Vec::new();
+    for registry in asked::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let default = states["default"].clone();
+        let probe = probed(&default["props"]);
+        if probe.to_string().contains("ünï") {
+            states.insert(
+                "escaped-text".to_owned(),
+                json!({ "props": probe, "slots": default["slots"] }),
+            );
+        }
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                asked::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// A row of categories with no category is no landmark.
+#[test]
+fn a_row_of_no_chips_renders_nothing() {
+    let body = json!({ "props": { "label": "Categories", "items": [] } });
+    assert_eq!(
+        asked::render("discover-category-chips", &body).as_deref(),
+        Some("")
+    );
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -802,6 +884,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
+    all.extend(asked_cases());
     all.extend(family_cases());
     all.extend(safe_area_cases());
     all.extend(section_error_cases());

@@ -40,7 +40,7 @@ const REGISTRY = join(ROOT, "components", "registry");
  * The families a page can load, and the most each may weigh over the wire, in bytes after brotli. A
  * family that reaches its limit is split or trimmed; the limit is not raised to fit it.
  */
-const FAMILIES = { events: 16_384, feedback: 16_384, forms: 16_384 };
+const FAMILIES = { events: 16_384, feedback: 16_384, forms: 16_384, layout: 16_384 };
 
 /** What the built files are made from, in these crates, each text as `read` gives it. */
 function digestOf(crates, read = (path) => readFileSync(path)) {

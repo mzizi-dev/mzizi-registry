@@ -5,6 +5,7 @@ import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { XIcon } from "@/lib/icons"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -50,8 +51,11 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  label = "This sheet",
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
@@ -67,7 +71,10 @@ function SheetContent({
         )}
         {...props}
       >
-        {children}
+        {/* What is in it can fail. The way out is beside it, so a reader can always leave. */}
+        <SectionErrorBoundary section={label} look="plain">
+          {children}
+        </SectionErrorBoundary>
         {showCloseButton && (
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button variant="ghost" className="absolute top-4 right-4" size="icon-sm">
