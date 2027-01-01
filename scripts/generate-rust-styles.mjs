@@ -7,7 +7,7 @@
  * app gets the same files from the crate. A crate can only ship what is under it, so they are copied to
  * `src/styles/`, as the components are (scripts/generate-rust-components.mjs).
  *
- * Which part needs which sheet is read from the part: its source names it. The sets are lib/sets.json.
+ * Which part needs which sheet is read from the part: its source names it, or a sheet has rules for it. The sets are lib/sets.json.
  *
  *   node scripts/generate-rust-styles.mjs [--check]
  */
@@ -21,12 +21,17 @@ const json = (p) => JSON.parse(readFileSync(p, "utf8"))
 /** What every part needs, in the order they have to load. */
 const BASE = ["tokens", "floor", "mzizi-theme"]
 
+/** The sheets that have rules for a part, for one that doesn't name its own. */
+const SHEETS = readdirSync("styles/pattern").filter((f) => f.endsWith(".css")).map((f) => [f.slice(0, -4), readFileSync(`styles/pattern/${f}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")])
+const drawing = (name) => SHEETS.filter(([s, css]) => !BASE.includes(s) && css.includes(`[data-slot="${name}"]`)).map(([s]) => s)
+
 const parts = Object.entries(json("mzizi-rs/crate-for-file.json"))
   .filter(([, crate]) => crate === "mzizi-roots")
   .map(([file]) => {
     const source = readFileSync(join("components/registry", file), "utf8")
     const sheets = [...source.matchAll(/styles\/pattern\/([\w-]+)\.css/g)].map((m) => m[1]).filter((s) => !BASE.includes(s))
-    return [file.split("/")[1].replace(/\.rs$/, ""), [...new Set(sheets)].sort()]
+    const name = file.split("/")[1].replace(/\.rs$/, "")
+    return [name, [...new Set(sheets.length ? sheets : drawing(name))].sort()]
   })
   .sort(([a], [b]) => (a < b ? -1 : 1))
 // A part that draws something, and that no sheet draws yet: it has `data-slot` and no class, so it shows

@@ -8,12 +8,13 @@ pub const SHEETS: &[(&str, &str)] = &[
     ("docs-shell", include_str!("docs-shell.min.css")),
     ("mzizi-chat", include_str!("mzizi-chat.min.css")),
     ("mzizi-map", include_str!("mzizi-map.min.css")),
+    ("mzizi-page", include_str!("mzizi-page.min.css")),
     ("mzizi-payment", include_str!("mzizi-payment.min.css")),
 ];
 
 /// Each part, and the sheets it needs besides `tokens`, `floor` and `mzizi-theme`.
 pub const PARTS: &[(&str, &[&str])] = &[
-    ("alert", &[]),
+    ("alert", &["mzizi-page"]),
     ("app-money", &[]),
     ("badge", &[]),
     ("card", &[]),
@@ -37,7 +38,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
 ];
 
 /// The parts that no sheet draws yet. They show with the browser's own look until they have one.
-pub const BARE: &[&str] = &["alert", "badge", "card", "chart", "markdown-renderer", "progress", "safe-area-frame", "separator"];
+pub const BARE: &[&str] = &["badge", "card", "chart", "markdown-renderer", "progress", "safe-area-frame", "separator"];
 
 /// Each set (`mz add payments`), and its parts that this crate has.
 pub const SETS: &[(&str, &[&str])] = &[

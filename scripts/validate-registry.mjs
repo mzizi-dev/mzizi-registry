@@ -556,7 +556,8 @@ function main() {
       //
       // This is an error, not a warning: the failure mode is invisible, so a
       // warning would be read past exactly like the original was.
-      for (const line of src.split("\n")) {
+      // A `.json` item is data with patterns in it, and nothing draws it.
+      for (const line of onDisk.rel.endsWith(".json") ? [] : src.split("\n")) {
         for (const tok of line.split(/\s+/)) {
           const opened = (tok.match(/\[/g) ?? []).length
           const closed = (tok.match(/\]/g) ?? []).length
