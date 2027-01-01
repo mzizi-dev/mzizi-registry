@@ -247,6 +247,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "discover-search": "n6",
   "discover-section": "n6",
   "discover-shell": "n7",
+  "docs-shell": "n7",
   "docs-shell-styles": "n1",
   "drag-handle": "n2",
   drawer: "n2",

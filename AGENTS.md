@@ -46,8 +46,8 @@ One component has one name and one contract; each format is a
 sibling file `components/registry/n<N>-*/<name>.<ext>`. **Do not create, edit or move `.mz`
 files or `mz`-language directories here**: they are being built elsewhere and land as their
 own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
-`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source that the shadcn CLI
-installs: the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
+`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source (the Rust one
+where a part is only in Rust, as `docs-shell` is): the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
 `.tsx` beside it is server code (`n8-assurance` to `n11-discovery`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
 built in React yet (`docs-shell`).
 

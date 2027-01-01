@@ -8448,6 +8448,48 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["shell"],
+      "dependencies": [],
+      "description": "The frame of a technical site in Rust: a skip link, the mineral strip, a header with section links, a sidebar of labelled groups, the page and a footer. Its stylesheet is docs-shell-styles.",
+      "docs": "Use it for: Documentation sites, Standards and vocabulary sites, Any Rust site with a sidebar of pages.\nVariants: default.\nIncludes: The brand and the accent mineral are the only things that change between sites, The sidebar opens from a menu button on a small screen, with no script, Sub-groups open when they hold the current page, Every address is checked; a refused one is plain text, data-slot and data-state attributes, no class names.\nAccessibility: Skip link to the page, Each navigation is a labelled landmark, The current page is marked with aria-current, The small-screen menu is a native popover, so Escape closes it.\nInstall: npx shadcn@latest add https://api.mzizi.dev/v1/ui/docs-shell",
+      "files": [
+        {
+          "path": "components/registry/n7-shell/docs-shell.rs",
+          "target": "components/mzizi/docs_shell.rs",
+          "type": "registry:block"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Skip link to the page",
+          "Each navigation is a labelled landmark",
+          "The current page is marked with aria-current",
+          "The small-screen menu is a native popover, so Escape closes it"
+        ],
+        "collection": "shell",
+        "features": [
+          "The brand and the accent mineral are the only things that change between sites",
+          "The sidebar opens from a menu button on a small screen, with no script",
+          "Sub-groups open when they hold the current page",
+          "Every address is checked; a refused one is plain text",
+          "data-slot and data-state attributes, no class names"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Documentation sites",
+          "Standards and vocabulary sites",
+          "Any Rust site with a sidebar of pages"
+        ],
+        "variants": ["default"]
+      },
+      "name": "docs-shell",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/docs-shell-styles"],
+      "title": "Docs Shell",
+      "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
       "description": "The Mzizi look of the docs shell (n7-shell/docs-shell.rs).",
