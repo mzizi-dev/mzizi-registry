@@ -35,8 +35,8 @@ pub mod map_zoom;
 #[path = "generated/markdown-renderer.rs"]
 pub mod markdown_renderer;
 
-#[path = "generated/money.rs"]
-pub mod money;
+/// Money, from the core the parts share with every other host (`mzizi-core`).
+pub use mzizi_core::money;
 
 #[path = "generated/order-summary.rs"]
 pub mod order_summary;
@@ -52,6 +52,9 @@ pub mod payment_status;
 
 #[path = "generated/progress.rs"]
 pub mod progress;
+
+#[path = "generated/mzizi-registration-card.rs"]
+pub mod registration_card;
 
 #[path = "generated/safe-area-frame.rs"]
 pub mod safe_area_frame;

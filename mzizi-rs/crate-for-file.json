@@ -13,7 +13,7 @@
   "n3-brand/device-code.rs": "mzizi-ui",
   "n3-brand/map-zoom.rs": "mzizi-roots",
   "n3-brand/markdown-renderer.rs": "mzizi-roots",
-  "n3-brand/money.rs": "mzizi-roots",
+  "n3-brand/money.rs": "mzizi-core",
   "n3-brand/mzizi-ai-context.rs": "mzizi-docs",
   "n3-brand/mzizi-changelog-renderer.rs": "mzizi-docs",
   "n3-brand/mzizi-chat-message.rs": "mzizi-roots",
@@ -32,5 +32,6 @@
   "n3-brand/payment-status.rs": "mzizi-roots",
   "n3-brand/safe-area-frame.rs": "mzizi-roots",
   "n1-tokens/site-icon.rs": "mzizi-roots",
-  "n1-tokens/site-icons.rs": "mzizi-roots"
+  "n1-tokens/site-icons.rs": "mzizi-roots",
+  "n3-brand/mzizi-registration-card.rs": "mzizi-roots"
 }

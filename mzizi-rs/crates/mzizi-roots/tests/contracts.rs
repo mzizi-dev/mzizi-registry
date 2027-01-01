@@ -25,6 +25,8 @@ use mzizi_roots::components::{
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
+#[path = "common/events.rs"]
+mod events;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -229,7 +231,9 @@ fn render_state(registry: &str) -> String {
         }),
         other => STATE
             .with(|s| {
-                payment::render(other, &s.borrow()).or_else(|| map::render(other, &s.borrow()))
+                payment::render(other, &s.borrow())
+                    .or_else(|| map::render(other, &s.borrow()))
+                    .or_else(|| events::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
@@ -399,7 +403,8 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
         assert!(
             RENDERED.contains(&registry)
                 || payment::RENDERED.contains(&registry)
-                || map::RENDERED.contains(&registry),
+                || map::RENDERED.contains(&registry)
+                || events::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(
