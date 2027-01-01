@@ -287,7 +287,10 @@ function main() {
     // not cssVars — `mzizi-base` deliberately has none, pulling N1 through
     // registryDependencies so the tokens are defined in exactly one place.
     const isConfigItem = item.type === "registry:base" || item.type === "registry:style"
-    const isDataItem = Boolean(item.cssVars || item.css || isConfigItem)
+    // A set (lib/sets.json) installs its parts and nothing of its own.
+    const isSet = item.meta?.collection === "sets"
+    if (isSet && !item.registryDependencies?.length) err(n, "is a set with no parts — it installs nothing")
+    const isDataItem = Boolean(item.cssVars || item.css || isConfigItem || isSet)
     const hasFiles = Array.isArray(item.files) && item.files.length > 0
 
     // A base that carries no config writes a DEFAULT components.json — the project ends up

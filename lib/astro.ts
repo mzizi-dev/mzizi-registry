@@ -14,7 +14,8 @@
  * So the document for a name is derived from its source, never restated in
  * `registry.json`: its flat imports are its `registryDependencies` (absolute
  * `/v1/astro/` URLs, never bare names), its bare imports its npm `dependencies`, and its
- * `./assets/` imports ship as base64 files beside it.
+ * `./assets/` imports ship as base64 files beside it, and the stylesheet it names in its
+ * comment (`styles/pattern/<sheet>.css`) is a dependency that installs into `src/styles/mzizi/`.
  *
  * mzizi-dev/mzizi-api-gateway bundles this module at its pinned registry commit.
  */
@@ -30,7 +31,7 @@ export const ASTRO_ROUTE = "https://api.mzizi.dev/v1/astro"
 export interface AstroFile {
   /** Where the file lives in this registry. */
   path: string
-  type: "registry:astro" | "registry:lib" | "registry:asset"
+  type: "registry:astro" | "registry:lib" | "registry:asset" | "registry:file"
   /** Where it installs, relative to the project root. */
   target: string
   content: string
@@ -41,11 +42,44 @@ export interface AstroFile {
 export interface AstroDocument {
   $schema: string
   name: string
-  type: "registry:astro" | "registry:lib"
+  type: "registry:astro" | "registry:lib" | "registry:file"
   target: "astro"
   dependencies: string[]
   registryDependencies: string[]
   files: AstroFile[]
+}
+
+/** Where a stylesheet installs in an Astro project, relative to the project root. */
+export const ASTRO_STYLES_DIR = "src/styles/mzizi"
+
+/** A part with no class of its own names the stylesheet that draws it in its comment. */
+const SHEET = /styles\/pattern\/([a-z0-9-]+)\.css/g
+
+/** The registry item that installs `styles/pattern/<sheet>.css` (scripts/generate-sets.mjs). */
+const sheetItem = (sheet: string) =>
+  `${sheet === "tokens" || sheet === "floor" ? `mzizi-${sheet}` : sheet}-styles`
+
+/** The document for a stylesheet item, or null when `name` is not one. */
+function sheetDocument(name: string): AstroDocument | null {
+  const content = name.endsWith("-styles") ? readComponentSourceFor(name, "css") : null
+  if (content === null) return null
+  const sheet = name.replace(/-styles$/, "").replace(/^mzizi-(tokens|floor)$/, "$1")
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name,
+    type: "registry:file",
+    target: "astro",
+    dependencies: [],
+    registryDependencies: sheet === "tokens" ? [] : [`${ASTRO_ROUTE}/mzizi-tokens-styles`],
+    files: [
+      {
+        path: `components/registry/${componentTargets(name).css}`,
+        type: "registry:file",
+        target: `${ASTRO_STYLES_DIR}/${sheet}.css`,
+        content,
+      },
+    ],
+  }
 }
 
 const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
@@ -102,7 +136,7 @@ export function astroSource(
 
 /** True when `/v1/astro/{name}` answers 200. */
 export function hasAstro(name: string): boolean {
-  return astroSource(name) !== null
+  return astroSource(name) !== null || sheetDocument(name) !== null
 }
 
 /**
@@ -113,7 +147,7 @@ export function hasAstro(name: string): boolean {
  */
 export function astroDocument(name: string): AstroDocument | null {
   const found = astroSource(name)
-  if (!found) return null
+  if (!found) return sheetDocument(name)
   const targets = componentTargets(name)
   const path = `components/registry/${targets[found.ext]}`
   const files: AstroFile[] = [
@@ -154,6 +188,10 @@ export function astroDocument(name: string): AstroDocument | null {
     }
     const pkg = packageOf(spec)
     if (pkg !== "astro") deps.add(pkg)
+  }
+  for (const [, sheet] of found.source.matchAll(SHEET)) {
+    const url = `${ASTRO_ROUTE}/${sheetItem(sheet ?? "")}`
+    if (!registryDeps.includes(url)) registryDeps.push(url)
   }
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
