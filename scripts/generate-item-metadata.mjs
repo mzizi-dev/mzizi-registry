@@ -113,7 +113,14 @@ function docsFor(item) {
   section("Includes", m.features)
   section("Accessibility", m.a11y)
   if (!parts.length) return undefined
-  parts.push(`Install: npx shadcn@latest add https://api.mzizi.dev/v1/ui/${item.name}`)
+  // `mz add` picks the build that fits the project. It has no installer for the base layer and the
+  // theme, which are a project's setup and not a component, so those two keep the shadcn line.
+  const setup = item.type === "registry:base" || item.type === "registry:theme"
+  parts.push(
+    setup
+      ? `Install: npx shadcn@latest add https://api.mzizi.dev/v1/ui/${item.name}`
+      : `Install: npx @nyuchi/mzizi-cli add ${item.name}`
+  )
   return parts.join("\n")
 }
 

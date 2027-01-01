@@ -69,7 +69,7 @@ ground (APCA reverse polarity):
 Do **not** use dim greys like `#B2AFA8` (only Lc 50, though it measures 7.95:1 and passes WCAG 7:1, so
 the ratio alone is not enough) for OG text: it looks fine on a monitor and vanishes in a
 messaging thumbnail. Re-run both checks when changing any pair
-(`mzizi_execute check_accessibility` gives the WCAG ratio; APCA needs its own tool).
+(`mzizi_execute check_accessibility` gives the WCAG ratio, and with `role: "non-body"` the 4.5:1 verdict; APCA needs its own tool).
 
 The Bundu spacing floor (inset, gaps and leading minimums; the `mzizi-design` skill has the
 numbers) applies to the pages you build around these tags, not to the image.
