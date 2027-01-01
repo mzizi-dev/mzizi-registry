@@ -1889,12 +1889,40 @@ components:
             The product name people read, where it is not the wordmark `name`
             (e.g. "Mukoko Events" for `events`). Present only on the rows that
             have one.
-        accent:
+        parent:
           type: string
+          description: The brand this app sits under (e.g. `mukoko`). Present on apps, not on brands.
+        colourFrom:
+          type: string
+          enum: [own, parent]
           description: |
-            A second palette family for `--brand-accent`, where the brand pairs
-            one with its `mineral` (e.g. `circles`: tanzanite with a terracotta
-            accent). Present only on the rows that have one.
+            `own`: the app wears a shade of its app family's colour. `parent`: a
+            supportive app, which wears the brand above it. Present with `parent`.
+        appFamily:
+          type: string
+          enum:
+            [
+              communications,
+              business-and-places,
+              productivity,
+              media-and-learning,
+              gatherings-and-wellbeing,
+            ]
+          description: The app family, whose apps share one colour. Present on rows with a colour of their own.
+        shade:
+          type: object
+          required: [towards, share]
+          properties:
+            towards:
+              type: string
+              description: The second palette family.
+            share:
+              type: integer
+              description: The percent of `mineral` in the mix.
+          description: |
+            A shade between two palette families, mixed from their readable values.
+            The stylesheet serves it as `--shade-<name>`. Present only on the rows
+            that have one.
         aliases:
           type: array
           items:

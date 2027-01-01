@@ -176,7 +176,7 @@ jobs:
           position() { printf '%s\n' "${order[@]}" | grep -nx "$1" | cut -d: -f1; }
           for crate in "${order[@]}"; do
             for dep in $(jq -r --arg n "$crate" \
-              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null) | .name' <<<"$metadata"); do
+              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null and .name != $n) | .name' <<<"$metadata"); do
               if [ "$(position "$dep")" -ge "$(position "$crate")" ]; then
                 echo "::error::$crate depends on $dep, which the publish order puts after it."
                 exit 1
