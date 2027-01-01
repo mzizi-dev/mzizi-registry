@@ -60,7 +60,7 @@ export function MziziHeroStat({
         data-portal="https://mzizi.dev/components/mzizi-hero-stat"
         data-loading
         role="region"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft"
       >
         <div className="h-3 w-24 rounded bg-muted" />
         <div className="h-16 w-32 rounded bg-muted" />
@@ -77,7 +77,7 @@ export function MziziHeroStat({
       aria-label={title}
       style={animStyle}
       className={cn(
-        "rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1 ring-border sm:p-6",
+        "rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft sm:p-6",
         className
       )}
     >

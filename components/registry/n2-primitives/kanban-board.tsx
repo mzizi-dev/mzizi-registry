@@ -83,7 +83,7 @@ function KanbanItemCard({
   return (
     <div
       data-slot="kanban-item"
-      className="group flex items-start gap-2 rounded-[var(--radius-lg,14px)] bg-card p-3.5 text-sm ring-1 ring-border transition-shadow hover:ring-border-control"
+      className="group flex items-start gap-2 rounded-[var(--radius-lg,14px)] bg-card p-3.5 text-sm shadow-soft transition-shadow hover:ring-1 hover:ring-border"
     >
       <button
         type="button"

@@ -34,7 +34,7 @@ function BookingConfirmation({
       role="status"
       aria-live="polite"
       className={cn(
-        "rounded-[var(--radius-xl,17px)] border border-border bg-card p-5 text-center",
+        "rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5 text-center",
         className
       )}
       {...props}

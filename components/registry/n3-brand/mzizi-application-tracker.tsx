@@ -63,7 +63,7 @@ export function MziziApplicationTracker({
         data-loading
         role="list"
         aria-label="Application stages"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-4 w-1/2 rounded bg-muted" />
         {Array.from({ length: 4 }).map((_, i) => (
@@ -84,7 +84,7 @@ export function MziziApplicationTracker({
       onClick={onClick}
       className={cn(
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         onClick && "cursor-pointer",
         className
       )}

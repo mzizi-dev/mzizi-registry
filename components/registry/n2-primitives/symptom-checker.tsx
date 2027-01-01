@@ -61,7 +61,7 @@ function SymptomChecker({
       data-slot="symptom-checker"
       data-portal="https://mzizi.dev/components/symptom-checker"
       className={cn(
-        "space-y-4 rounded-[var(--radius-xl,17px)] border border-border bg-card p-5",
+        "space-y-4 rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5",
         className
       )}
       {...props}

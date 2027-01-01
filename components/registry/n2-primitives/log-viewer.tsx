@@ -64,7 +64,7 @@ function LogViewer({ className, entries, maxHeight = "400px", ...props }: LogVie
       aria-label="Logs"
       aria-live="polite"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] bg-card ring-1 ring-border",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] bg-card shadow-soft",
         className
       )}
       {...props}

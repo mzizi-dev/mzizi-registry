@@ -58,7 +58,7 @@ function PricingCard({
         data-portal="https://mzizi.dev/components/pricing-card"
         role="article"
         data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
@@ -70,7 +70,7 @@ function PricingCard({
     <Card
       data-slot="pricing-card"
       role="article"
-      className={cn("relative flex flex-col", highlighted && "border-primary shadow-lg", className)}
+      className={cn("relative flex flex-col", highlighted && "ring-2 ring-primary", className)}
     >
       {badge && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">

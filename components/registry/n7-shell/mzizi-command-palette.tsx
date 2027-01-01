@@ -109,7 +109,7 @@ export function MziziCommandPalette({
         aria-label="Command palette"
         aria-modal="true"
         className={cn(
-          "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl",
+          "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-popover shadow-2xl",
           className
         )}
       >

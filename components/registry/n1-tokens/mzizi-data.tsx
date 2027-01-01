@@ -256,7 +256,7 @@ export function MziziListView<T>({
             <div
               key={i}
               className={cn(
-                "animate-pulse rounded-[var(--radius-card,14px)] bg-card ring-1 ring-border",
+                "animate-pulse rounded-[var(--radius-card,14px)] bg-card shadow-soft",
                 skeletonVariant === "row"
                   ? "flex items-center gap-3 p-3.5"
                   : "aspect-video"
@@ -278,7 +278,7 @@ export function MziziListView<T>({
 
       {/* Error state */}
       {error && (
-        <div className="flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 ring-1 ring-border">
+        <div className="flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft">
           <div className="min-w-0 flex-1">
             <div className="text-sm font-medium text-foreground">Something went wrong</div>
             <div className="mt-0.5 text-xs text-muted-foreground">

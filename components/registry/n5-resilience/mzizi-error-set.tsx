@@ -66,7 +66,7 @@ function ErrorCard({
       data-portal="https://mzizi.dev/components/mzizi-error-card"
       role="alert"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 ring-1 ring-border",
+        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft",
         className
       )}
     >
@@ -261,7 +261,7 @@ function PermissionGate({
     <div
       data-slot="mzizi-permission-gate"
       className={cn(
-        "flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-8 text-center ring-1 ring-border",
+        "flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-8 text-center shadow-soft",
         className
       )}
     >
@@ -314,7 +314,7 @@ function SectionFallback({
     <div
       data-slot="mzizi-section-fallback"
       className={cn(
-        "flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center ring-1 ring-border",
+        "flex flex-col items-center rounded-[var(--radius-card,14px)] bg-card px-6 py-6 text-center shadow-soft",
         className
       )}
     >

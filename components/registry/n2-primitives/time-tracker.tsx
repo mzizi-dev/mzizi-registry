@@ -66,7 +66,7 @@ function TimeTracker({
       className={cn(
         compact
           ? "inline-flex items-center gap-2"
-          : "flex items-center gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card px-4 py-3",
+          : "flex items-center gap-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card px-4 py-3",
         className
       )}
       {...props}

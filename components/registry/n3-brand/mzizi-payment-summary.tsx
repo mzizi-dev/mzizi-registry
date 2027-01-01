@@ -80,7 +80,7 @@ export function MziziPaymentSummary({
         data-loading
         role="region"
         aria-label="Payment summary"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="space-y-2 border-b border-border px-4 py-3">
           <div className="h-3.5 w-1/3 rounded bg-muted" />
@@ -111,7 +111,7 @@ export function MziziPaymentSummary({
       role="region"
       aria-label="Payment summary"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
     >

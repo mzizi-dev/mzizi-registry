@@ -40,7 +40,7 @@ function DriverProfileCard({
       data-portal="https://mzizi.dev/components/driver-profile-card"
       role="article"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         className
       )}
       {...props}

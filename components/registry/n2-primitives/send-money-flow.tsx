@@ -52,7 +52,7 @@ function SendMoneyFlow({
       data-portal="https://mzizi.dev/components/send-money-flow"
       role="form"
       aria-label="Send money"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card", className)}
       {...props}
     >
       {/* Step indicator */}

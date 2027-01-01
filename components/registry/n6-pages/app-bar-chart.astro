@@ -80,7 +80,7 @@ const labelClass = (i: number) =>
 const phoneLabelClass = "absolute top-0 left-1/2 -translate-x-1/2 whitespace-nowrap sm:hidden";
 ---
 
-<figure class="grid min-w-0 gap-4 rounded-lg border border-border bg-card p-5" aria-labelledby={`${id}-title`} data-slot="bar-chart">
+<figure class="grid min-w-0 gap-4 rounded-lg shadow-soft bg-card p-5" aria-labelledby={`${id}-title`} data-slot="bar-chart">
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h3 id={`${id}-title`} class="text-h4 font-semibold">{title}</h3>
     <p class="text-body-sm text-muted-foreground">{caption}</p>

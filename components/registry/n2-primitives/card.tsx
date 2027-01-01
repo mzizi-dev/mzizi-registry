@@ -20,10 +20,10 @@ import { cn } from "@/lib/utils"
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * A card's edge. `line`: a hairline all the way round. `line-lift`: the hairline with a hint of lift.
- * `lift`: no line, a slight lift.
+ * A card's edge. `lift` (the default): no line, a slight lift, which becomes a hairline
+ * when a device asks for more contrast. `line`: a hairline all the way round. `line-lift`: both.
  */
-type CardEdge = "line" | "line-lift" | "lift"
+type CardEdge = "lift" | "line" | "line-lift"
 /** A palette colour for the whole hairline. Only where a card has to be told apart; most cards have none. */
 type CardTone = keyof typeof cardTones
 
@@ -52,10 +52,9 @@ const cardTones = {
   protea: "[--card-tone:var(--exp-protea-ui)]",
 } as const
 const cardEdges = {
+  lift: "shadow-soft",
   line: "ring-1 ring-border",
-  "line-lift": "ring-1 ring-border shadow-xs",
-  /* A shadow hardly shows in dark, so there the card lifts by a lighter surface. */
-  lift: "shadow-md dark:bg-overlay",
+  "line-lift": "ring-1 ring-border shadow-soft",
 } as const
 /** The palette colour is mixed into the edge, so it stays as quiet as the plain one. */
 const toned = "ring-1 ring-[color-mix(in_oklab,var(--card-tone)_60%,var(--border))]"
@@ -64,7 +63,7 @@ const edgeOf = (edge: CardEdge, tone?: CardTone) => cn(cardEdges[edge], tone && 
 function Card({
   className,
   size = "default",
-  edge = "line",
+  edge = "lift",
   tone,
   loading = false,
   children,

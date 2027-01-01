@@ -58,7 +58,7 @@ function BottomSheet({ open, onClose, title, children, className }: BottomSheetP
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className={cn(
-          "absolute inset-x-0 bottom-0 flex max-h-[85vh] animate-in flex-col rounded-t-[var(--radius-lg,14px)] bg-card shadow-2xl ring-1 ring-foreground/5 duration-300 slide-in-from-bottom",
+          "absolute inset-x-0 bottom-0 flex max-h-[85vh] animate-in flex-col rounded-t-[var(--radius-lg,14px)] bg-background dark:bg-overlay shadow-2xl ring-1 ring-foreground/5 duration-300 slide-in-from-bottom",
           className
         )}
       >

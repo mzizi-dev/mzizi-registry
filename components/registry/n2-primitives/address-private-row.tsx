@@ -37,7 +37,7 @@ export function AddressPrivateRow({
       data-portal="https://mzizi.dev/components/address-private-row"
       data-visibility={visibility}
       className={cn(
-        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-foreground",
+        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-lg shadow-soft bg-card px-4 py-3 text-foreground",
         className
       )}
     >

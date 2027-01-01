@@ -85,7 +85,7 @@ const H = headingLevel === 3 ? "h3" : "h2";
 const none = status === "none";
 ---
 
-<section data-slot="plan-summary" data-status={status} aria-labelledby={`${id}-title`} class={cn("rounded-md border border-border bg-card p-5 text-card-foreground", className)}>
+<section data-slot="plan-summary" data-status={status} aria-labelledby={`${id}-title`} class={cn("rounded-md shadow-soft bg-card p-5 text-card-foreground", className)}>
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div class="min-w-0">
       <H id={`${id}-title`} class="text-body font-semibold text-foreground">{name}</H>

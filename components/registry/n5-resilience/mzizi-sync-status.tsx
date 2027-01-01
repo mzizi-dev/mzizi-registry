@@ -84,7 +84,7 @@ export function MziziSyncStatus({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3.5 ring-1 ring-border",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3.5 shadow-soft",
         className
       )}
     >

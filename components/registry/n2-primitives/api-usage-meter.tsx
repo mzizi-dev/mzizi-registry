@@ -38,7 +38,7 @@ function ApiUsageMeter({
       aria-valuemin={0}
       aria-valuemax={limit}
       aria-label={`${label}: ${current} of ${limit} ${unit} ${period}`}
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-center justify-between">

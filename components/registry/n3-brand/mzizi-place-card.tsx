@@ -178,7 +178,7 @@ function MziziPlaceCard({
         data-portal={PORTAL}
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -274,8 +274,8 @@ function MziziPlaceCard({
     return render(
       cn(
         focusRing,
-        "block overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-border",
-        interactive && "cursor-pointer transition-shadow hover:ring-border-control"
+        "block overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
+        interactive && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border"
       ),
       animStyle,
       <>
@@ -319,8 +319,8 @@ function MziziPlaceCard({
   return render(
     cn(
       focusRing,
-      "block rounded-[var(--radius-card,14px)] bg-card px-3.5 py-3 ring-1 ring-border",
-      interactive && "cursor-pointer transition-shadow hover:ring-border-control"
+      "block rounded-[var(--radius-card,14px)] bg-card px-3.5 py-3 shadow-soft",
+      interactive && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border"
     ),
     undefined,
     <>

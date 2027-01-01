@@ -69,7 +69,7 @@ export function MziziPlatformHealth({
       aria-label={title}
       style={animStyle}
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft",
         className
       )}
     >

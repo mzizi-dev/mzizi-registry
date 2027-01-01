@@ -37,7 +37,7 @@ function AnalyticsDashboardCard({
       data-slot="analytics-dashboard-card"
       data-portal="https://mzizi.dev/components/analytics-dashboard-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-center justify-between">

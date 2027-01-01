@@ -46,7 +46,7 @@ function PromptInput({
       data-slot="prompt-input"
       data-portal="https://mzizi.dev/components/prompt-input"
       className={cn(
-        "flex items-end gap-2 rounded-[var(--radius-lg,14px)] border border-border bg-card p-2",
+        "flex items-end gap-2 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-2",
         className
       )}
       {...props}

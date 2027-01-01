@@ -130,7 +130,7 @@ function SchemaViewer({
     <div
       data-slot="schema-viewer"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] shadow-soft bg-card",
         className
       )}
       {...props}

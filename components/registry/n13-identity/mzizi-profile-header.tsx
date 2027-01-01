@@ -56,7 +56,7 @@ function ProfileHeader({
         data-portal="https://mzizi.dev/components/profile-header"
         data-loading
         role="banner"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="h-32 bg-muted" />
         <div className="-mt-8 px-4 pb-4">
@@ -74,7 +74,7 @@ function ProfileHeader({
       data-slot="profile-header"
       style={animStyle}
       role="banner"
-      className={cn("overflow-hidden rounded-2xl bg-card ring-1 ring-border", className)}
+      className={cn("overflow-hidden rounded-2xl bg-card shadow-soft", className)}
       {...props}
     >
       {/* Cover image */}

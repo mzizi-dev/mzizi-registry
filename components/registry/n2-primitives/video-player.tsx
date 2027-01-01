@@ -33,7 +33,7 @@ function VideoPlayer({
       data-slot="video-player"
       data-portal="https://mzizi.dev/components/video-player"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft",
         className
       )}
       {...props}

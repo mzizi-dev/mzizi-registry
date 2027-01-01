@@ -57,7 +57,7 @@ function FilterBar({
     <form
       method="get"
       role="search"
-      className="flex flex-wrap items-end gap-3 rounded-md border border-border bg-card p-3.5"
+      className="flex flex-wrap items-end gap-3 rounded-md shadow-soft bg-card p-3.5"
       data-slot="filter-bar"
     >
       {Object.entries(keep).map(([k, v]) => (

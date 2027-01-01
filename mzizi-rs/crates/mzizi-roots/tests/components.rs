@@ -187,9 +187,9 @@ fn card_cases() -> Vec<Case> {
         ),
         case(
             "card",
-            "lift",
+            "line",
             card::render(&card::RenderProps {
-                edge: card::CardEdge::Lift,
+                edge: card::CardEdge::Line,
                 children: text("Body"),
                 ..card::RenderProps::default()
             }),

@@ -2,7 +2,7 @@
 /**
  * Card — the registry primitive (`contracts/ui/card`), pure Astro: the card surface
  * with the classes of `card.tsx` and `card.rs`, `size` default or sm, and a built-in
- * `loading` skeleton. `edge` is the hairline (default), the hairline with a hint of lift, or a lift with no line, and `tone`
+ * `loading` skeleton. `edge` is a slight lift with no line (default), a hairline, or both, and `tone`
  * gives the whole hairline a palette colour. The parts (header, title, description, action, content, footer)
  * are the React and Rust builds' sub-components; here they are markup in the slot. The
  * Dashboard Standard card is `./app-card.astro`.
@@ -11,9 +11,9 @@ import { cn } from "./ui-utils";
 
 interface Props {
   size?: "default" | "sm";
-  /** `line`: a hairline all the way round. `line-lift`: the hairline with a hint of lift.
-   * `lift`: no line, a slight lift. */
-  edge?: "line" | "line-lift" | "lift";
+  /** `lift` (the default): no line, a slight lift, which becomes a hairline
+   * when a device asks for more contrast. `line`: a hairline all the way round. `line-lift`: both. */
+  edge?: "lift" | "line" | "line-lift";
   /** A palette colour for the whole hairline. Only where a card has to be told apart. */
   tone?: keyof typeof cardTones;
   loading?: boolean;
@@ -43,12 +43,11 @@ const cardTones = {
   dusk: "[--card-tone:var(--exp-dusk-ui)]",
   protea: "[--card-tone:var(--exp-protea-ui)]",
 } as const;
-const { size = "default", edge = "line", tone, loading = false, class: extra } = Astro.props;
-/* A shadow hardly shows in dark, so there `lift` lifts the card by a lighter surface. */
+const { size = "default", edge = "lift", tone, loading = false, class: extra } = Astro.props;
 const cardEdges = {
+  lift: "shadow-soft",
   line: "ring-1 ring-border",
-  "line-lift": "ring-1 ring-border shadow-xs",
-  lift: "shadow-md dark:bg-overlay",
+  "line-lift": "ring-1 ring-border shadow-soft",
 } as const;
 /** The palette colour is mixed into the edge, so it stays as quiet as the plain one. */
 const toned = "ring-1 ring-[color-mix(in_oklab,var(--card-tone)_60%,var(--border))]";

@@ -60,6 +60,23 @@ describe("neighbouring layers can be told apart", () => {
     })
   }
 
+  it.each(["light", "dark"] as const)("%s: a card in a card steps up by itself, two deep, and a quiet button shows on it", (mode) => {
+    const rule = CSS.slice(CSS.indexOf("LAYERS: which surface"), CSS.indexOf("* DEVICE SETTINGS"))
+    const share = (name: string) => Number(new RegExp(`--${name}: color-mix\\(\\s*in oklab,\\s*var\\(--foreground\\) (\\d+)%`).exec(rule)![1]) / 100
+    const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
+    const over = (a: number, under: string) =>
+      "#" + hex(paint("foreground", mode)).map((c, i) => Math.round(c * a + hex(under)[i]! * (1 - a)).toString(16).padStart(2, "0")).join("")
+    for (const from of mode === "dark" ? ["card", "popover", "overlay"] : ["card", "popover"]) {
+      const first = over(share("card"), paint(from, mode))
+      const second = over(share("card"), first)
+      expect(wcag(first, paint(from, mode)), from).toBeGreaterThanOrEqual(LAYER_STEP)
+      expect(wcag(second, first), from).toBeGreaterThanOrEqual(LAYER_STEP)
+      expect(wcag(over(share("secondary"), first), first), from).toBeGreaterThanOrEqual(LAYER_STEP)
+      expect(wcag(paint("text-primary", mode), second), from).toBeGreaterThanOrEqual(WCAG_BODY)
+      expect(wcag(paint("text-tertiary", mode), first), from).toBeGreaterThanOrEqual(mode === "light" && from === "popover" ? WCAG_UI : WCAG_NON_BODY)
+    }
+  })
+
   it.each(["light", "dark"] as const)("%s: text holds its floor on every layer it stands on", (mode) => {
     for (const on of mode === "dark" ? ["background", "card", "overlay", "popover", "muted"] : ["background", "card", "popover", "muted"]) {
       for (const text of ["text-primary", "text-secondary"]) {

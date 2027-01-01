@@ -45,7 +45,7 @@ const shown = url.replace(/^https?:\/\//, "");
 <article
   data-slot="address-share-card"
   data-portal="https://mzizi.dev/components/address-share-card"
-  class={cn("flex w-full max-w-sm flex-col items-center gap-4 rounded-lg border border-border bg-card p-6 text-center text-card-foreground", className)}
+  class={cn("flex w-full max-w-sm flex-col items-center gap-4 rounded-lg shadow-soft bg-card p-6 text-center text-card-foreground", className)}
 >
   {title && <h3 data-slot="address-share-card-title" class="font-serif text-h5 font-semibold text-foreground">{title}</h3>}
   <span data-slot="address-qr-plate" class="block rounded-md bg-surface-qr p-3 text-on-surface-qr">

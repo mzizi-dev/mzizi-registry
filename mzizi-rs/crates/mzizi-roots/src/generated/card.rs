@@ -43,13 +43,13 @@ impl CardSize {
 /// A card's edge, written as `data-edge`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum CardEdge {
-    /// A hairline all the way round.
+    /// No line, a slight lift. It becomes a hairline when a device asks for more contrast.
     #[default]
-    Line,
-    /// The hairline with a hint of lift.
-    LineLift,
-    /// No line, a slight lift.
     Lift,
+    /// A hairline all the way round.
+    Line,
+    /// The hairline with the slight lift.
+    LineLift,
 }
 
 impl CardEdge {
@@ -69,7 +69,7 @@ impl CardEdge {
 pub struct RenderProps {
     /// Density.
     pub size: CardSize,
-    /// The edge: a hairline, with or without a hint of lift, or a lift with no line.
+    /// The edge: a slight lift with no line, a hairline, or both.
     pub edge: CardEdge,
     /// A palette family (`cobalt`, `baobab`, `ember`…) for the whole hairline, as `data-tone`.
     /// Empty, as it should be on most cards, writes none.

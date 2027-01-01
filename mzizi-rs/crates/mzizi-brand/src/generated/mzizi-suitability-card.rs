@@ -119,7 +119,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str = "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border transition-shadow hover:ring-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+const ROOT: &str = "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
 
 /// Props for [`MziziSuitabilityCard`].
 #[derive(Props, Clone, PartialEq)]
@@ -159,7 +159,7 @@ pub fn MziziSuitabilityCard(props: MziziSuitabilityCardProps) -> Element {
                 "data-portal": "https://mzizi.dev/components/mzizi-suitability-card",
                 "data-loading": "",
                 role: "article",
-                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border",
+                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
                 div { class: "size-10 rounded-[var(--radius-sm,7px)] bg-muted" }
                 div { class: "flex-1 space-y-2",
                     div { class: "h-3.5 w-1/2 rounded bg-muted" }

@@ -17,11 +17,23 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 ### Surfaces
 
 - The page is `background`, a warm grey (`#f3f2ee` / `#1b1a17`) covered in the **engineering dot grid**: 1px dots in `dot-color` at the 24px `dot-pitch`, fixed to the viewport. The grid only shows between opaque surfaces.
-- Content sits on `card` (white in light; darker than the page in dark). A menu uses `popover`, a step above the card it opens over, and modals and sheets use `overlay` over a `scrim`. A quiet button is `secondary` with a `border-control` edge, never the card's own colour.
+- **Layers: use the part and say nothing. Each part knows its own layer, and a card in a card steps up by itself.** Name a layer only to override it.
+
+  | Layer  | Fill                                | Light     | Dark      | What goes there                           |
+  | ------ | ----------------------------------- | --------- | --------- | ----------------------------------------- |
+  | Page   | `background`                        | `#f3f3f1` | `#0e0d0c` | The body, set by the stylesheet           |
+  | Card   | `card`                              | `#ffffff` | `#1e1d1a` | A card, a list or a table on the page     |
+  | Nested | automatic, a 7% tint of the text    | one step  | one step  | A card in a card, a menu or a dark dialog |
+  | Menu   | `popover`                           | `#eeeeec` | `#2e2c29` | Menus, toasts and palettes                |
+  | Dialog | `background`, and `overlay` in dark | `#f3f3f1` | `#23221f` | Dialogs and sheets, over a `scrim`        |
+
+  In dark, each layer up is lighter. Never draw a card darker than its page. Example: an orders page is `background`, its list is a `Card`, and a delivery card inside the list is another `Card`, with no class on either: white then a light grey in light, and two steps lighter than the page in dark.
+
+- A quiet button is `secondary`, never `muted` and never the card's own colour.
 - Inset areas (tab lists, metadata rows) use `muted`.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
-- Borders are hairlines: `border` is 6% ink. **A card has one thin edge, `border`, all the way round**, sometimes with a hint of lift (`elevation-xs`). Or it has no edge and a slight lift (`elevation-md`; in dark, the lighter `overlay` surface, because a shadow hardly shows there). Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
-- The `elevation-*` tokens are only for things that float above the page (menus, sheets, the phone bar). Never make a shadow from `foreground`: in dark it glows.
+- Borders are hairlines: `border` is 6% ink. **A card is soft: no edge, a slight lift (`elevation-soft`).** When a device asks for more contrast or less transparency, or forces its own colours, the lift becomes a hairline all the way round by itself. Ask for the hairline (`edge="line"`) where a card needs it. Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
+- Every `elevation-*` token above `elevation-soft` is only for things that float above the page (menus, sheets, the phone bar). Never make a shadow from `foreground`: in dark it glows.
 - Under a pointer, a row or a quiet button takes a 6% tint of `foreground`, a part with its own fill takes `secondary`, and a card's edge goes to `border-control`. Nothing lifts or zooms. Never use `muted` for a hover: in dark it is under the page.
 - **A side edge is banned**: no card, alert, quote, row or menu item has a line on one side, coloured or not. Show the colour as a dot, an icon or a tint, with words.
 - Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.

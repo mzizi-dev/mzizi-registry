@@ -2,8 +2,8 @@
  * The calm rules (#968): every part draws its edge, its hover and its shadow the same way, so two
  * screens from the same registry feel like one. In both themes:
  *
- *   - a card at rest has one thin edge all round, `--border`, with at most a hint of lift; or no edge
- *     and a slight lift; or, asked for by name, a palette colour on the whole edge;
+ *   - a card at rest is soft: no line, one slight lift (`shadow-soft`), which the token layer turns into a
+ *     hairline when a device asks for more contrast. A line, or a colour on it, is asked for by name;
  *   - a row or a quiet button under a pointer takes a tint of the text colour, never `--muted`,
  *     which in dark is under the page (a part with a fill of its own takes `--secondary`);
  *   - a card under a pointer gets a stronger edge. Nothing lifts or zooms;
@@ -37,17 +37,19 @@ const parts = (bad: (line: string) => boolean) => hits(REGISTRY, PARTS, bad)
 const sheets = (bad: (line: string) => boolean) => hits(PATTERN, SHEETS, bad)
 
 /** A menu or a panel that floats keeps the stronger edge: its fill can be a step from nothing. */
-const FLOATS = /bg-popover|(?<![\w:-])shadow-(?:md|lg|xl|2xl|\[)/
+const FLOATS = /bg-popover|(?<![\w:-])shadow-(?:md|lg|xl|2xl|\[)|POSITION/
 
 describe("calm surfaces", () => {
-  it("a card at rest has the one edge, --border", () => {
-    expect(parts((l) => /(?<![\w:-])ring-foreground\/(?:5|10)(?!\d)/.test(l) && !FLOATS.test(l))).toEqual([])
+  it("a card at rest is soft: the one lift, and no line of its own", () => {
+    const line = /(?<![\w:/-])(?:ring-1 ring-(?:border|foreground\/(?:5|10))|border border-border)(?![\w/-])/
+    const control = /rounded-full|min-h-(?:14|touch)|hover:bg-secondary/
+    expect(parts((l) => /(?<![\w:-])bg-card(?![\w/-])/.test(l) && line.test(l) && !control.test(l) && !FLOATS.test(l))).toEqual([])
   })
-  it("the card offers its three edges by name, the same in React and Astro", () => {
+  it("the card offers its edges by name, the same in React and Astro", () => {
     for (const ext of ["tsx", "astro"]) {
       const card = readFileSync(join(REGISTRY, `n2-primitives/card.${ext}`), "utf8")
-      expect(card).toContain("ring-1 ring-border shadow-xs")
-      expect(card).toContain("shadow-md dark:bg-overlay")
+      for (const edge of ['lift: "shadow-soft"', 'line: "ring-1 ring-border"', '"line-lift": "ring-1 ring-border shadow-soft"', 'edge = "lift"'])
+        expect(card).toContain(edge)
       expect(card.match(/\[--card-tone:var\(--[\w-]+\)\]/g)).toHaveLength(21)
     }
   })
@@ -105,4 +107,45 @@ describe("the hover tint shows on every layer", () => {
       const bg = paint(layer, themes[mode])
       expect(wcag(over(paint("foreground", themes[mode]), bg, 0.06), bg)).toBeGreaterThanOrEqual(LAYER_STEP)
     })
+})
+
+/**
+ * Layers (owner, 2027-01-01): each part sits on its own layer, and a card in a card steps up by itself.
+ * The fills and their steps are held by `tokens-surface-layers.test.ts`; this holds who uses which.
+ */
+describe("every part is on its own layer", () => {
+  it("what floats is not a card: a menu, a toast or a palette is bg-popover, a dialog or a sheet bg-background dark:bg-overlay", () => {
+    const floats = /(?<![\w:-])shadow-(?:lg|xl|2xl|\[var\(--elevation-lg\)\])/
+    // the bottom bar is the page's own chrome, a card that stays put
+    const chrome = parts((l) => /(?<![\w:-])bg-card(?![\w/-])/.test(l) && floats.test(l)).filter((h) => !/bottom-nav/.test(h))
+    expect(chrome).toEqual([])
+  })
+  it("a surface is a token: bg-background, bg-card, bg-popover, bg-secondary or bg-muted, never a colour of its own", () => {
+    /** Not surfaces: what a camera or a video shows, a QR plate, a thumb, and a picture of another theme. */
+    const NOT_A_SURFACE = /camera-viewfinder|recording-controls|video-|telemedicine|device-code|slider|font-settings|email-preview/
+    const own = /(?<![\w-])bg-(?:white|black|(?:zinc|gray|neutral|slate|stone)-\d+|\[#[0-9a-fA-F]{3,8}\])(?![\w/])/
+    expect(parts((l) => own.test(l)).filter((h) => !NOT_A_SURFACE.test(h))).toEqual([])
+  })
+})
+
+describe("every part answers the device's settings", () => {
+  const css = readFileSync(join(REGISTRY, "n1-tokens/mzizi-tokens-globals.css"), "utf8")
+  const pattern = readFileSync(join(PATTERN, "tokens.css"), "utf8")
+  const asked = (sheet: string, query: string) => sheet.split(`@media ${query}`)[1]?.split(/\n\}/)[0] ?? ""
+  it.each([["globals", css], ["the shared stylesheets", pattern]])("%s: more contrast, or less transparency, gives a card its hairline", (_, sheet) => {
+    expect(asked(sheet, "(prefers-contrast: more), (prefers-reduced-transparency: reduce)")).toContain("--elevation-soft: 0 0 0 1px var(--border-control)")
+    const more = asked(sheet, "(prefers-contrast: more) {")
+    for (const d of ["--border: var(--border-control)", "--text-secondary: var(--text-primary)", "--text-tertiary: var(--text-primary)"]) expect(more).toContain(d)
+  })
+  it("forced colours keep an edge, and nothing but a spinner moves when motion is reduced", () => {
+    expect(asked(css, "(forced-colors: active)")).toContain("outline: 1px solid CanvasText")
+    expect(asked(css, "(prefers-reduced-motion: reduce)")).toContain("transition-duration: 0.01ms !important")
+  })
+  it("a shared stylesheet that moves stops for reduced motion, and a soft card keeps its edge in forced colours", () => {
+    for (const f of SHEETS.filter((s) => s !== "tokens.css")) {
+      const s = readFileSync(join(PATTERN, f), "utf8")
+      if (/^\s*(?:transition|animation):/m.test(s)) expect(s, f).toContain("prefers-reduced-motion")
+      for (const m of s.matchAll(/box-shadow: var\(--elevation-soft\);\n(.*)/g)) expect(m[1], f).toContain("forced-colors: active")
+    }
+  })
 })

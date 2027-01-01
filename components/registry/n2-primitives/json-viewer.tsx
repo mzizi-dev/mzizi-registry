@@ -18,7 +18,7 @@ function JsonViewer({ className, data, initialExpanded = 2, ...props }: JsonView
       role="tree"
       aria-label="JSON data"
       className={cn(
-        "overflow-auto rounded-[var(--radius-xl,17px)] bg-card p-4 font-mono text-xs ring-1 ring-border",
+        "overflow-auto rounded-[var(--radius-xl,17px)] bg-card p-4 font-mono text-xs shadow-soft",
         className
       )}
       {...props}

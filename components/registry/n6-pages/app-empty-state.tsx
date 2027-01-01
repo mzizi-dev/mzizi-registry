@@ -34,7 +34,7 @@ function EmptyState({
     children !== undefined && children !== null && children !== false;
   return (
     <div
-      className={`flex flex-col items-center gap-2 text-center ${look === "plain" ? "px-4 py-7" : "rounded-md border border-border bg-card px-6 py-12"}`}
+      className={`flex flex-col items-center gap-2 text-center ${look === "plain" ? "px-4 py-7" : "rounded-md shadow-soft bg-card px-6 py-12"}`}
       data-look={look === "plain" ? "plain" : undefined}
       data-slot="empty-state"
     >

@@ -36,7 +36,7 @@ function NftCard({
       data-slot="nft-card"
       data-portal="https://mzizi.dev/components/nft-card"
       className={cn(
-        "group overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "group overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onClick && "cursor-pointer",
         className
       )}

@@ -506,6 +506,7 @@
   --shadow-none: var(--elevation-none);
   --shadow-xs: var(--elevation-xs);
   --shadow-sm: var(--elevation-sm);
+  --shadow-soft: var(--elevation-soft);
   --shadow-md: var(--elevation-md);
   --shadow-lg: var(--elevation-lg);
   --shadow-xl: var(--elevation-xl);
@@ -999,6 +1000,8 @@
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
   --elevation-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --elevation-soft:
+    0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05);
   --elevation-md: 0 3px 9px rgba(20, 20, 19, 0.08);
   --elevation-lg: 0 5px 21px rgba(20, 20, 19, 0.1);
   --elevation-xl: 0 9px 35px rgba(20, 20, 19, 0.12);
@@ -1408,6 +1411,7 @@
   /* ── ELEVATION — black and deeper, so a layer that floats still shows on a dark page ── */
   --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elevation-soft: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3);
   --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
   --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
   --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
@@ -1725,6 +1729,91 @@
   --fs-body: 1rem; /* 16px */
   --fs-small: 0.875rem; /* 14px */
   --fs-caption: 0.75rem; /* 12px */
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * LAYERS: which surface goes where
+ *
+ *   page     background   the body, set below
+ *   card     card         a card, a list, a table on the page
+ *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
+ *   menu     popover      menus, toasts, palettes: what opens over a card
+ *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
+ *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *
+ * Use the part and say nothing. Name a layer only to override it.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  :where(
+    .bg-card .shadow-soft,
+    .bg-popover .shadow-soft,
+    :is(.dark, [data-theme="dark"]) [data-slot="dialog-content"] .shadow-soft,
+    :is(.dark, [data-theme="dark"])
+      [data-slot="alert-dialog-content"]
+      .shadow-soft,
+    :is(.dark, [data-theme="dark"]) [data-slot="sheet-content"] .shadow-soft,
+    :is(.dark, [data-theme="dark"]) [data-slot="drawer-content"] .shadow-soft,
+    :is(.dark, [data-theme="dark"]) [data-slot="bottom-sheet"] .shadow-soft
+  ) {
+    --card: color-mix(in oklab, var(--foreground) 7%, transparent);
+    --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * DEVICE SETTINGS
+ *
+ * A card is soft by default: no edge, a slight lift (`--elevation-soft`). When a device asks for
+ * more contrast or less transparency, that lift becomes a hairline all the way round, at 3:1.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+/* More contrast: every hairline is a control's edge, and the quieter text is body text. */
+@media (prefers-contrast: more) {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+  }
+}
+@layer base {
+  /* Forced colours drop every shadow, and a ring is a shadow, so the edge is an outline there. */
+  @media (forced-colors: active) {
+    :where([class*="shadow-soft"], [class*="ring-1"]) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+  /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin),
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+    }
+    [class*="backdrop-blur"][class*="bg-background/"] {
+      background-color: var(--background) !important;
+    }
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════

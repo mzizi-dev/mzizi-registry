@@ -85,7 +85,7 @@ export function MziziAuthLayout({
 
       {/* Auth card container */}
       <div className="w-full max-w-md" style={animStyle}>
-        <div className="rounded-[var(--radius-xl,17px)] border border-border bg-card p-6 shadow-lg sm:p-8">
+        <div className="rounded-[var(--radius-xl,17px)] bg-card p-6 shadow-soft sm:p-8">
           {loading ? (
             <div className="animate-pulse space-y-4" role="status" aria-label="Loading">
               <div className="h-8 w-2/3 rounded bg-muted" />

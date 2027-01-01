@@ -77,7 +77,7 @@ export function MziziContentComposer({
       style={animStyle}
       data-portal="https://mzizi.dev/components/mzizi-content-composer"
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         compact ? "p-3" : "p-4",
         className
       )}

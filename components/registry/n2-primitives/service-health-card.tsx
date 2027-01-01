@@ -36,7 +36,7 @@ export function ServiceHealthCard({
       data-portal="https://mzizi.dev/components/service-health-card"
       onClick={onClick}
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border border-border bg-card p-3.5 text-left",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-3.5 text-left",
         onClick && "cursor-pointer transition-colors hover:bg-foreground/6",
         className
       )}

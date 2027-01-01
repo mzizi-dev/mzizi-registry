@@ -448,6 +448,7 @@ export const SHADOW = [
   ["none", "none"],
   ["xs", "0 1px 2px rgba(20, 20, 19, 0.04)"],
   ["sm", "0 1px 2px rgba(20, 20, 19, 0.06)"],
+  ["soft", "0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05)"],
   ["md", "0 3px 9px rgba(20, 20, 19, 0.08)"],
   ["lg", "0 5px 21px rgba(20, 20, 19, 0.1)"],
   ["xl", "0 9px 35px rgba(20, 20, 19, 0.12)"],
@@ -463,6 +464,7 @@ export const SHADOW = [
 export const SHADOW_DARK = [
   ["xs", "0 1px 2px rgba(0, 0, 0, 0.2)"],
   ["sm", "0 1px 2px rgba(0, 0, 0, 0.3)"],
+  ["soft", "0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3)"],
   ["md", "0 3px 9px rgba(0, 0, 0, 0.35)"],
   ["lg", "0 5px 21px rgba(0, 0, 0, 0.45)"],
   ["xl", "0 9px 35px rgba(0, 0, 0, 0.5)"],
@@ -1861,6 +1863,8 @@ export function renderGlobalsCss(
     darkBlock(vars("dark"), defaultPrimary),
     containerUtilities(),
     densityLayer(),
+    layers(),
+    deviceSettings(),
     brandSection(heritage, experimental),
   ].join("\n\n");
 }
@@ -2553,6 +2557,93 @@ ${body}
 ${box("ELEVATION — black and deeper, so a layer that floats still shows on a dark page")}
 ${SHADOW_DARK.map(([n, v]) => `  --elevation-${n}: ${v};`).join("\n")}
 ${disputed("dark", defaultPrimary)}
+}`;
+}
+
+/**
+ * Each part knows its layer, and a card in a card steps up by itself (owner, 2027-01-01). The nested
+ * step is a tint of the text colour over whatever is under it, so it holds at any depth, in both themes.
+ */
+function layers(): string {
+  const dark = `:is(.dark, [data-theme="dark"])`;
+  const inCard = `.bg-card .shadow-soft, .bg-popover .shadow-soft`;
+  const inDialog = ["dialog-content", "alert-dialog-content", "sheet-content", "drawer-content", "bottom-sheet"]
+    .map((s) => `${dark} [data-slot="${s}"] .shadow-soft`)
+    .join(", ");
+  return `/* ════════════════════════════════════════════════════════════════════════════
+ * LAYERS: which surface goes where
+ *
+ *   page     background   the body, set below
+ *   card     card         a card, a list, a table on the page
+ *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
+ *   menu     popover      menus, toasts, palettes: what opens over a card
+ *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
+ *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *
+ * Use the part and say nothing. Name a layer only to override it.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  :where(${inCard}, ${inDialog}) {
+    --card: color-mix(in oklab, var(--foreground) 7%, transparent);
+    --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+}`;
+}
+
+/**
+ * What a person asks of their device, answered once for every part (owner, 2027-01-01). Only what a
+ * browser reports: there is no setting for bold text, and Safari does not report reduced transparency.
+ */
+function deviceSettings(): string {
+  const themes = `:root, .dark, [data-theme="dark"]`;
+  return `/* ════════════════════════════════════════════════════════════════════════════
+ * DEVICE SETTINGS
+ *
+ * A card is soft by default: no edge, a slight lift (\`--elevation-soft\`). When a device asks for
+ * more contrast or less transparency, that lift becomes a hairline all the way round, at 3:1.
+ * ════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  ${themes} {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+/* More contrast: every hairline is a control's edge, and the quieter text is body text. */
+@media (prefers-contrast: more) {
+  ${themes} {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+  }
+}
+@layer base {
+  /* Forced colours drop every shadow, and a ring is a shadow, so the edge is an outline there. */
+  @media (forced-colors: active) {
+    :where([class*="shadow-soft"], [class*="ring-1"]) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+  /* Nothing moves. A spinner still turns: it is the only sign that work is going on. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin), *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+    }
+    [class*="backdrop-blur"][class*="bg-background/"] {
+      background-color: var(--background) !important;
+    }
+  }
 }`;
 }
 

@@ -37,7 +37,7 @@ function VehicleCard({
       data-portal="https://mzizi.dev/components/vehicle-card"
       role="article"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
       {...props}

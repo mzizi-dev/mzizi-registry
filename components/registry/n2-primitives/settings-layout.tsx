@@ -212,7 +212,7 @@ function SettingsSection({
       <div
         data-slot="settings-section-card"
         className={cn(
-          "rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border",
+          "rounded-[var(--radius-lg,14px)] bg-card shadow-soft",
           rows ? "divide-y divide-border overflow-hidden" : "p-5"
         )}
       >

@@ -33,7 +33,7 @@ function EventRsvpInline({
       role="group"
       aria-label="RSVP"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         className
       )}
       {...props}

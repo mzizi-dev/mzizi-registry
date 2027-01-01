@@ -45,7 +45,7 @@ function TransactionReceipt({
       data-slot="transaction-receipt"
       data-portal="https://mzizi.dev/components/transaction-receipt"
       role="article"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       <div className="flex flex-col items-center border-b border-dashed border-border pb-4">

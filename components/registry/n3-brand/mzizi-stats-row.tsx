@@ -31,7 +31,7 @@ const layoutVariants = cva("", {
   variants: {
     layout: {
       inline:
-        "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3.5 ring-1 ring-border",
+        "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft",
       grid: "grid gap-3",
     },
   },
@@ -124,7 +124,7 @@ function MziziStatsRow({
           return (
             <div
               key={i}
-              className="flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-border"
+              className="flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft"
             >
               <div className="flex items-start justify-between">
                 <div

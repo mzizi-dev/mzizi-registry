@@ -280,7 +280,7 @@ function DataTable({
   const hasActions = Object.values(actions).some((list) => list.length > 0);
   return (
     <div
-      className="overflow-hidden rounded-md border border-border bg-card"
+      className="overflow-hidden rounded-md shadow-soft bg-card"
       data-slot="data-table"
     >
       <table className="w-full border-collapse text-body-sm">

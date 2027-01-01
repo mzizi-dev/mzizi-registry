@@ -25,7 +25,7 @@ function ProductCard({
     <div
       data-slot="product-card"
       className={cn(
-        "group/product flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground ring-1 ring-border transition-shadow hover:ring-border-control",
+        "group/product flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-shadow hover:ring-1 hover:ring-border",
         className
       )}
       {...props}

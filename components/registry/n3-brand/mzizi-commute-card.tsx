@@ -78,7 +78,7 @@ export function MziziCommuteCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}

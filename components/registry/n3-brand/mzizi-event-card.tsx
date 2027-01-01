@@ -70,7 +70,7 @@ function EventCard({
       data-slot="event-card"
       data-mineral={mineral}
       className={cn(
-        "flex flex-col gap-2 rounded-lg bg-card p-3.5 ring-1 ring-border",
+        "flex flex-col gap-2 rounded-lg bg-card p-3.5 shadow-soft",
         className
       )}
       {...props}

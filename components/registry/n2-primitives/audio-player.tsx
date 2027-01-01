@@ -57,7 +57,7 @@ function AudioPlayer({
       data-slot="audio-player"
       data-portal="https://mzizi.dev/components/audio-player"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 ring-1 ring-border",
+        "flex items-center gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 shadow-soft",
         className
       )}
       {...props}

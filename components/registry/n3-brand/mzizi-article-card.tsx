@@ -73,7 +73,7 @@ function MziziArticleCard({
         data-portal="https://mzizi.dev/components/mzizi-article-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -134,8 +134,8 @@ function MziziArticleCard({
         role="article"
         onClick={onClick}
         className={cn(
-          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-border",
-          onClick && "cursor-pointer transition-shadow hover:ring-border-control",
+          "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
+          onClick && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border",
           className
         )}
       >
@@ -173,8 +173,8 @@ function MziziArticleCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card px-4 py-3 ring-1 ring-border",
-        onClick && "cursor-pointer transition-shadow hover:ring-border-control",
+        "flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card px-4 py-3 shadow-soft",
+        onClick && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border",
         className
       )}
     >

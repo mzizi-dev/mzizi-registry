@@ -70,7 +70,7 @@ function CalendarWeekView({
       role="grid"
       aria-label="Week schedule"
       className={cn(
-        "overflow-auto rounded-[var(--radius-xl,17px)] border border-border bg-card",
+        "overflow-auto rounded-[var(--radius-xl,17px)] shadow-soft bg-card",
         className
       )}
       {...props}

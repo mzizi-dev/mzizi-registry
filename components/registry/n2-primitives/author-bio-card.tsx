@@ -34,7 +34,7 @@ function AuthorBioCard({
       data-slot="author-bio-card"
       data-portal="https://mzizi.dev/components/author-bio-card"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-start gap-3">

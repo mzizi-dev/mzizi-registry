@@ -38,7 +38,7 @@ function Poll({
     <div
       data-slot="poll"
       data-portal="https://mzizi.dev/components/poll"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       role="group"
       aria-label={`Poll: ${question}`}
       {...props}

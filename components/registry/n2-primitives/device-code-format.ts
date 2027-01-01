@@ -86,7 +86,7 @@ export function statusMessage(status: DeviceCodeStatus, remainingMs: number): st
 
 /** Classes, shared by every build (the Rust build carries the same strings). */
 export const DEVICE_CODE_CLASSES = {
-  root: "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] border border-border bg-card text-center text-card-foreground",
+  root: "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-center text-card-foreground",
   rootSize: {
     phone: "max-w-sm gap-6 p-6",
     tv: "gap-10 p-10",

@@ -207,6 +207,8 @@ export const primitives = {
   // ─── SHADOWS / ELEVATION ──────────────────────────────────
   shadow: {
     sm: { value: "0 1px 2px rgba(20, 20, 19, 0.06)" },
+    /** A card at rest. */
+    soft: { value: "0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05)" },
     md: { value: "0 3px 9px rgba(20, 20, 19, 0.08)" },
     lg: { value: "0 5px 21px rgba(20, 20, 19, 0.1)" },
     xl: { value: "0 9px 35px rgba(20, 20, 19, 0.12)" },

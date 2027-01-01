@@ -84,7 +84,7 @@ export function MziziReviewCard({
         data-portal="https://mzizi.dev/components/mzizi-review-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex items-center gap-2.5">
           <div className="size-9 rounded-full bg-muted" />
@@ -109,7 +109,7 @@ export function MziziReviewCard({
       style={animStyle}
       role="article"
       className={cn(
-        "space-y-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         className
       )}
     >

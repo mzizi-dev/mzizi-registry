@@ -34,11 +34,11 @@
     },
     {
       "name": "edge",
-      "type": "\"line\" | \"line-lift\" | \"lift\"",
+      "type": "\"lift\" | \"line\" | \"line-lift\"",
       "required": false,
-      "default": "line",
-      "values": ["line", "line-lift", "lift"],
-      "description": "line: a hairline all the way round. line-lift: the hairline with a hint of lift. lift: no line, a slight lift (in dark, a lighter surface). Never an edge on one side."
+      "default": "lift",
+      "values": ["lift", "line", "line-lift"],
+      "description": "lift: no line, a slight lift. line: a hairline all the way round. line-lift: both. Never an edge on one side."
     },
     {
       "name": "tone",
@@ -68,7 +68,8 @@
   "behaviour": [
     "While loading, the content is not rendered: three muted bars pulse in its place.",
     "data-size carries the size so the parts can tighten with it.",
-    "The edge goes all the way round. A card never has an edge on one side only, coloured or not (owner, 2027-01-01)."
+    "The edge goes all the way round. A card never has an edge on one side only, coloured or not (owner, 2027-01-01).",
+    "When a device asks for more contrast or less transparency, or forces its own colours, the lift becomes a hairline all the way round, without a prop."
   ],
   "states": {
     "default": {
@@ -107,10 +108,8 @@
       "--border",
       "--card",
       "--card-foreground",
-      "--elevation-md",
-      "--elevation-xs",
+      "--elevation-soft",
       "--muted",
-      "--overlay",
       "--radius-lg",
       "--radius-md"
     ],
@@ -130,8 +129,8 @@
       "count": 1
     },
     {
-      "say": "The default edge is the hairline.",
-      "select": "[data-slot=\"card\"][data-edge=\"line\"]",
+      "say": "The default edge is the slight lift.",
+      "select": "[data-slot=\"card\"][data-edge=\"lift\"]",
       "count": 1
     },
     {

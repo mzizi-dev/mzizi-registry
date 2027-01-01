@@ -26,7 +26,7 @@ function AncestryMemorial({
       data-portal="https://mzizi.dev/components/ancestry-memorial"
       role="article"
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         "bg-gradient-to-b from-card to-muted/30",
         className
       )}

@@ -39,7 +39,7 @@ function Toolbar({
     filters !== undefined && filters !== null && filters !== false;
   return (
     <div
-      className="flex flex-col gap-2 rounded-md border border-border bg-card p-1 sm:flex-row sm:items-stretch sm:gap-0"
+      className="flex flex-col gap-2 rounded-md shadow-soft bg-card p-1 sm:flex-row sm:items-stretch sm:gap-0"
       data-slot="toolbar"
     >
       <form

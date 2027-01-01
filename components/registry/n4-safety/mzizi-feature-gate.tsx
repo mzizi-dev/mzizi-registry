@@ -69,7 +69,7 @@ export function MziziFeatureGate({
       role="status"
       style={animStyle}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 opacity-60 ring-1 ring-border",
+        "flex items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 opacity-60 shadow-soft",
         className
       )}
     >

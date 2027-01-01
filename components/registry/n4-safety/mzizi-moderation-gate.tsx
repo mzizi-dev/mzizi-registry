@@ -86,7 +86,7 @@ export function MziziModerationGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-5 text-center ring-1 ring-border",
+        "flex flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-5 text-center shadow-soft",
         className
       )}
     >

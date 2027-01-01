@@ -61,7 +61,7 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-const ROOT: &str = "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm ring-1 ring-border";
+const ROOT: &str = "flex items-center gap-4 rounded-2xl bg-card p-4 text-sm shadow-soft";
 
 /// Props for [`MziziUserCard`].
 #[derive(Props, Clone, PartialEq)]
@@ -102,7 +102,7 @@ pub fn MziziUserCard(props: MziziUserCardProps) -> Element {
                 "data-portal": "https://mzizi.dev/components/user-card",
                 "data-loading": "",
                 role: "article",
-                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3 ring-1 ring-border",
+                class: "flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3 shadow-soft",
                 div { class: "size-10 shrink-0 rounded-full bg-muted" }
                 div { class: "flex-1 space-y-2",
                     div { class: "h-3.5 w-1/3 rounded bg-muted" }

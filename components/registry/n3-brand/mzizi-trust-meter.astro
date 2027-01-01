@@ -182,7 +182,7 @@ const name = title === "Trust Score" ? "Trust score" : title;
       data-loading
       role="meter"
       aria-label="Trust score"
-      class="animate-pulse space-y-3 rounded-lg bg-card p-4 ring-1 ring-border"
+      class="animate-pulse space-y-3 rounded-lg bg-card p-4 shadow-soft"
     >
       <div class="h-3 w-20 rounded bg-muted" />
       <div class="h-2 rounded-full bg-muted" />
@@ -206,7 +206,7 @@ const name = title === "Trust Score" ? "Trust score" : title;
       aria-valuemax="1"
       aria-valuenow={String(trustScore)}
       aria-valuetext={showScore ? undefined : levelLabel}
-      class={cn("rounded-lg bg-card p-4 text-card-foreground ring-1 ring-border", className)}
+      class={cn("rounded-lg bg-card p-4 text-card-foreground shadow-soft", className)}
     >
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">

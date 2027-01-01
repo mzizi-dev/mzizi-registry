@@ -26,7 +26,7 @@ function AiResponseCard({
       data-slot="ai-response-card"
       data-portal="https://mzizi.dev/components/ai-response-card"
       className={cn(
-        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm ring-1 ring-border",
+        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm shadow-soft",
         className
       )}
       {...props}

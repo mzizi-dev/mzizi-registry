@@ -36,7 +36,7 @@ function GroupInfoCard({
       data-portal="https://mzizi.dev/components/group-info-card"
       role="article"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-xl,17px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-xl,17px)] shadow-soft bg-card",
         className
       )}
       {...props}

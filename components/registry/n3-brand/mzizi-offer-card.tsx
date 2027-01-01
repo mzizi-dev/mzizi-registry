@@ -60,7 +60,7 @@ function MziziOfferCard({
         data-portal="https://mzizi.dev/components/mzizi-offer-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -95,8 +95,8 @@ function MziziOfferCard({
       onClick={onClick}
       className={cn(
         "min-h-[48px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-border",
-        onClick && "cursor-pointer transition-shadow hover:ring-border-control",
+        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
+        onClick && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border",
         className
       )}
     >

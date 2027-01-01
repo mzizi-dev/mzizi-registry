@@ -119,7 +119,7 @@ pub fn MziziHeroStat(props: MziziHeroStatProps) -> Element {
                 "data-loading": "",
                 role: "region",
                 "aria-label": "{props.title}",
-                class: "animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1 ring-border",
+                class: "animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft",
                 div { class: "h-3 w-24 rounded bg-muted" }
                 div { class: "h-16 w-32 rounded bg-muted" }
                 div { class: "h-4 w-20 rounded bg-muted" }
@@ -135,7 +135,7 @@ pub fn MziziHeroStat(props: MziziHeroStatProps) -> Element {
             role: "region",
             "aria-label": "{props.title}",
             style: entrance_style(props.prefers_reduced_motion),
-            class: join("rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1 ring-border sm:p-6", &props.class),
+            class: join("rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft sm:p-6", &props.class),
             div { class: "flex items-start justify-between gap-2",
                 div { class: "min-w-0",
                     p { class: "text-sm font-medium text-muted-foreground", "{props.title}" }

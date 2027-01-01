@@ -52,9 +52,9 @@ function TaskBoard({
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border border-border bg-card p-3.5 transition-colors",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-3.5 transition-colors",
         onDragStart && "cursor-grab active:cursor-grabbing",
-        onClick && "cursor-pointer hover:border-border-control",
+        onClick && "cursor-pointer hover:ring-1 hover:ring-border",
         className
       )}
       {...props}

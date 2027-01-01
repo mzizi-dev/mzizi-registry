@@ -62,7 +62,7 @@ function CommentOnParagraph({
     <div
       data-slot="comment-on-paragraph"
       className={cn(
-        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-card p-3.5 shadow-lg",
+        "w-72 rounded-[var(--radius-lg,14px)] border border-border bg-popover p-3.5 shadow-lg",
         className
       )}
       {...props}

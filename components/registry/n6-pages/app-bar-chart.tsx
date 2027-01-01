@@ -89,7 +89,7 @@ function BarChart({
 
   return (
     <figure
-      className="grid min-w-0 gap-4 rounded-lg border border-border bg-card p-5"
+      className="grid min-w-0 gap-4 rounded-lg shadow-soft bg-card p-5"
       aria-labelledby={`${id}-title`}
       data-slot="bar-chart"
     >

@@ -48,7 +48,7 @@ function NoteEditor({
       data-slot="note-editor"
       data-portal="https://mzizi.dev/components/note-editor"
       className={cn(
-        "flex flex-col rounded-[var(--radius-xl,17px)] border border-border bg-card",
+        "flex flex-col rounded-[var(--radius-xl,17px)] shadow-soft bg-card",
         className
       )}
       {...props}

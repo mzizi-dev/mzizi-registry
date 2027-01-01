@@ -110,8 +110,8 @@ fn render_state(registry: &str) -> String {
             },
             edge: match prop("edge").as_deref() {
                 Some("line-lift") => card::CardEdge::LineLift,
-                Some("lift") => card::CardEdge::Lift,
-                _ => card::CardEdge::Line,
+                Some("line") => card::CardEdge::Line,
+                _ => card::CardEdge::Lift,
             },
             tone: prop("tone").unwrap_or_default(),
             loading: flag("loading"),

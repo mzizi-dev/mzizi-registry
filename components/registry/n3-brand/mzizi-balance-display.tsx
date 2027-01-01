@@ -49,7 +49,7 @@ function MziziBalanceDisplay({
         data-loading
         role="status"
         aria-label="Balance"
-        className="animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-border"
+        className="animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-2.5 w-16 rounded bg-muted" />
         <div className="h-7 w-1/3 rounded bg-muted" />
@@ -83,7 +83,7 @@ function MziziBalanceDisplay({
       role="status"
       aria-label="Balance"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-5 ring-1 ring-border",
+        "rounded-[var(--radius-card,14px)] bg-card p-5 shadow-soft",
         className
       )}
     >

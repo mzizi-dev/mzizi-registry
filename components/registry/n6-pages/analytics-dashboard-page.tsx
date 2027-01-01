@@ -85,7 +85,7 @@ export function AnalyticsDashboardPage({
           {kpis.map((kpi, i) => (
             <div
               key={i}
-              className="rounded-[var(--radius-lg,14px)] border border-border bg-card p-4"
+              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
             >
               <p className="text-xs text-muted-foreground">{kpi.label}</p>
               <p className="mt-1 text-2xl font-bold">

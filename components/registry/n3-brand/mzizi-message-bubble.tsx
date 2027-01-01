@@ -114,7 +114,7 @@ function MziziMessageBubble({
             "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
             isSent
               ? "rounded-br-md bg-[var(--color-malachite)] text-background"
-              : "rounded-bl-md bg-card text-foreground ring-1 ring-border"
+              : "rounded-bl-md bg-card text-foreground shadow-soft"
           )}
         >
           {content}

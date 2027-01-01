@@ -62,7 +62,7 @@ impl StatsLayout {
     pub const fn classes(self) -> &'static str {
         match self {
             Self::Inline => {
-                "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 ring-1 ring-border"
+                "flex flex-wrap items-center gap-4 rounded-[var(--radius-card,14px)] bg-card p-3 shadow-soft"
             }
             Self::Grid => "grid gap-3",
         }
@@ -255,7 +255,7 @@ pub fn MziziStatsRow(props: MziziStatsRowProps) -> Element {
                     let direction = stat.trend.as_deref().map(TrendDirection::of);
                     if grid {
                         rsx! {
-                            div { key: "{i}", class: "flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-border",
+                            div { key: "{i}", class: "flex flex-col gap-2 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
                                 div { class: "flex items-start justify-between",
                                     div { class: "flex size-8 items-center justify-center rounded-[var(--radius-inner,7px)]", style: "{square}",
                                         span { class: "size-4", style: "{tint}", {stat.icon.clone()} }

@@ -36,7 +36,7 @@ function TransferPanel({
   const filtered = items.filter((item) => item.label.toLowerCase().includes(search.toLowerCase()))
 
   return (
-    <div className="flex flex-1 flex-col rounded-[var(--radius-xl,17px)] border border-border bg-card">
+    <div className="flex flex-1 flex-col rounded-[var(--radius-xl,17px)] shadow-soft bg-card">
       <div className="border-b border-border px-3 py-2">
         <span className="text-xs font-medium text-muted-foreground">
           {title} ({items.length})

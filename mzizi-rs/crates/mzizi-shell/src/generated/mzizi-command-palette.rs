@@ -126,7 +126,7 @@ pub fn MziziCommandPalette(props: MziziCommandPaletteProps) -> Element {
             role: "dialog",
             "aria-label": "Command palette",
             "aria-modal": "true",
-            class: "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl",
+            class: "fixed inset-x-4 top-[15%] z-50 mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-popover shadow-2xl",
 
             div { class: "flex items-center border-b border-border px-4",
                 input {

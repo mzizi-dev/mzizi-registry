@@ -30,7 +30,7 @@ const mineralBadgeBg = {
 } as const
 
 const listingCardVariants = cva(
-  "group/listing bg-card text-card-foreground ring-1 ring-border transition-shadow hover:ring-border-control focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
+  "group/listing bg-card text-card-foreground shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
   {
     variants: {
       variant: {

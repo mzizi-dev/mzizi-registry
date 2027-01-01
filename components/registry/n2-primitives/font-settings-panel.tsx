@@ -29,7 +29,7 @@ function FontSettingsPanel({ settings, onChange, className, ...props }: FontSett
       data-slot="font-settings-panel"
       data-portal="https://mzizi.dev/components/font-settings-panel"
       className={cn(
-        "space-y-4 rounded-[var(--radius-xl,17px)] border border-border bg-card p-5",
+        "space-y-4 rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5",
         className
       )}
       {...props}

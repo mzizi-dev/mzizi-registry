@@ -107,7 +107,7 @@ pub fn MziziNotificationCenter(props: MziziNotificationCenterProps) -> Element {
             role: "dialog",
             "aria-label": "Notifications",
             "aria-modal": "true",
-            class: "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
+            class: "fixed top-0 right-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background dark:bg-overlay shadow-2xl sm:top-16 sm:right-4 sm:h-auto sm:max-h-[80vh] sm:rounded-[var(--radius-xl,17px)] sm:border",
 
             header { class: "flex items-center justify-between border-b border-border px-4 py-3",
                 div { class: "flex items-center gap-2",

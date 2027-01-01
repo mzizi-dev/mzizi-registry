@@ -70,7 +70,7 @@ export function MziziForecastCard({
         data-portal="https://mzizi.dev/components/mzizi-forecast-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-border"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="space-y-3 p-4">
           <div className="flex justify-between">
@@ -101,7 +101,7 @@ export function MziziForecastCard({
       onClick={onClick}
       className={cn(
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onClick && "cursor-pointer",
         className
       )}
