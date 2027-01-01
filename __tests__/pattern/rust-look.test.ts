@@ -1,0 +1,97 @@
+/**
+ * EVERY CLASS-FREE RUST PART HAS A LOOK (Refs #708, #973).
+ *
+ * A Mzizi Roots component that writes no class is drawn only by `styles/pattern/`, which finds it by its
+ * `data-slot`. One that no sheet names shows as plain browser text and boxes, and nothing else says so:
+ * beta.mzizi.dev found it by looking. This list does it here, before a release, and may only shrink.
+ *
+ * A component still listed in contracts/unstyled-baseline.json carries classes of its own, so it is left out.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+
+const ROOT = path.resolve(__dirname, "../..");
+const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
+
+/** No sheet names these yet. Give one its rules in its family's sheet, then take it off. Never add one. */
+const WAITING = [
+  "card",
+  "chart",
+  "markdown-renderer",
+  "safe-area-frame",
+  "separator",
+];
+
+/** These look right with no rule of their own. */
+const NEEDS_NONE: Record<string, string> = {
+  "app-money": "an amount in a run of text, which takes the text's own style",
+  "site-icon": "an SVG that carries its size and stroke as attributes",
+};
+
+/** What the crate compiles: a committed copy of each component's registry file, held by `rust:generate:check`. */
+const GENERATED = "mzizi-rs/crates/mzizi-roots/src/generated";
+const styled = new Set(
+  (
+    JSON.parse(read("contracts/unstyled-baseline.json")) as { files: string[] }
+  ).files.map((f) => path.basename(f)),
+);
+
+/** The slots every pattern sheet names, comments removed. */
+const named = new Set(
+  readdirSync(path.join(ROOT, "styles/pattern"))
+    .filter((f) => f.endsWith(".css"))
+    .flatMap((f) => [
+      ...read(`styles/pattern/${f}`)
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .matchAll(/\[data-slot="([\w-]+)"/g),
+    ])
+    .map((m) => m[1]!),
+);
+
+/** Class-free Roots components that write at least one `data-slot`, with the slots they write. */
+const parts = readdirSync(path.join(ROOT, GENERATED))
+  .filter((file) => file.endsWith(".rs") && !styled.has(file))
+  .map((file) => {
+    const code = read(`${GENERATED}/${file}`).split("#[cfg(test)]")[0]!;
+    const slots = new Set(
+      [...code.matchAll(/"data-slot",\s*"([\w-]+)"/g)].map((m) => m[1]!),
+    );
+    // `slot("card", …)`: a component's own helper for an element with a slot.
+    for (const m of code.matchAll(/\bslot\(\s*"([\w-]+)"/g)) slots.add(m[1]!);
+    return { name: path.basename(file, ".rs"), slots: [...slots] };
+  })
+  .filter((p) => p.slots.length > 0);
+
+describe("every class-free Rust part has a look", () => {
+  test("the scan reads the components", () => {
+    expect(parts.length).toBeGreaterThan(10);
+    expect(parts.find((p) => p.name === "payment-status")?.slots).toContain(
+      "payment-status",
+    );
+  });
+
+  test("the parts no sheet names are the ones listed here", () => {
+    const bare = parts
+      .filter(
+        (p) => !(p.name in NEEDS_NONE) && !p.slots.some((s) => named.has(s)),
+      )
+      .map((p) => p.name)
+      .sort();
+    expect(
+      bare,
+      "a part with no look gets rules in its family's sheet; one that has them leaves WAITING",
+    ).toEqual(WAITING);
+  });
+
+  test("no exception is out of date", () => {
+    for (const name of Object.keys(NEEDS_NONE)) {
+      const part = parts.find((p) => p.name === name);
+      expect(part, `${name} is gone: remove its exception`).toBeDefined();
+      expect(
+        part!.slots.some((s) => named.has(s)),
+        `${name} has a look now: remove its exception`,
+      ).toBe(false);
+    }
+  });
+});
