@@ -19,9 +19,7 @@ const WAITING = [
   "badge",
   "card",
   "chart",
-  "markdown-renderer",
   "progress",
-  "safe-area-frame",
   "separator",
 ];
 

@@ -12604,6 +12604,8 @@
       "type": "registry:ui"
     },
     {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
       "dependencies": [],
       "description": "The Mzizi look of the cards of a list or a grid (a place, a listing, a group, a review) and of the box a post is written in.",
       "files": [
@@ -12621,10 +12623,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
       ],
-      "type": "registry:file",
       "title": "Mzizi Cards Styles",
-      "categories": ["styling-libs", "tokens"],
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev"
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -13679,6 +13679,8 @@
       "type": "registry:lib"
     },
     {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
       "dependencies": [],
       "description": "The Mzizi look of what is counted and what is in order: a table, a bar chart, one figure, a place on a leaderboard, the days of a timeline, and when or where something is.",
       "files": [
@@ -13696,10 +13698,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
       ],
-      "type": "registry:file",
       "title": "Mzizi Data Styles",
-      "categories": ["styling-libs", "tokens"],
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev"
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -13860,6 +13860,29 @@
       ],
       "title": "Mzizi Detail Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the card that links a television or another screen to a phone: an address to type, a code to read from a sofa, a QR code, and how long is left.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-device-code-styles.css",
+          "target": "styles/mzizi/mzizi-device-code.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-device-code-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Device Code Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -15699,6 +15722,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of text that somebody wrote: a post, a description, an answer from an assistant.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-markdown-styles.css",
+          "target": "styles/mzizi/mzizi-markdown.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-markdown-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Markdown Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": ["dompurify"],
       "description": "Brand media components for the Nyuchi ecosystem. Exports MukokoMediaViewer (full-screen image/video viewer with swipe navigation, pinch-to-zoom, share), MukokoImageGallery (multi-image grid with lightbox expansion and count badge), MukokoReaderMode (long-form content reader with adjustable font size, line height, theme, and estimated reading time for articles and novel chapters), MukokoMediaMessage (standardized format for image/video/audio/document/location messages in Campfire chat), and MukokoStoryRing (ephemeral content avatar ring with gradient border and unseen indicator). Maps to bytes.video_object, novels.chapter, news.news_article, campfire.message, and content.creative_work.",
@@ -16457,8 +16503,10 @@
       "type": "registry:lib"
     },
     {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "What the cards and rows of several families share: a face, a fact, a pill, a rating, a move up or down, lines that are still loading, and the name that makes a whole card a link.",
+      "description": "What the cards and rows of several families share: a face, a fact, a pill, a rating, a move up or down, where a piece of work stands, lines that are still loading, and the name that makes a whole card a link.",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-parts-styles.css",
@@ -16474,10 +16522,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
       ],
-      "type": "registry:file",
       "title": "Mzizi Parts Styles",
-      "categories": ["styling-libs", "tokens"],
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev"
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

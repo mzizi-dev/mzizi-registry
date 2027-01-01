@@ -1,25 +1,32 @@
 /* GENERATED from styles/pattern/mzizi-parts.css by `pnpm sets:generate`. Edit that file. */
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-parts.css: what the cards and rows of several families share: a face, a
- * fact, a pill, a rating, a move up or down, lines that are still loading, and the
- * name that makes a whole card a link.
+ * fact, a pill, a rating, a move up or down, where a piece of work stands, lines that
+ * are still loading, and the name that makes a whole card a link. Two small drawings
+ * are here too: a QR code, and the frame of a picture's safe area.
  *
- * It targets what `mzizi-rs/crates/mzizi-roots/src/kit.rs` and `qr-code.rs` emit,
+ * It targets what `mzizi-rs/crates/mzizi-roots/src/kit.rs`, `qr-code.rs`, `status-badge.rs`
+ * and `safe-area-frame.rs` emit,
  * and reads values only from tokens.css. Load it once, before mzizi-cards.css,
  * mzizi-data.css and mzizi-events.css. Nothing in it moves but the loading lines,
  * and those only for a person who has not asked for less motion.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --card --destructive-text --foreground --fs-h4 --fs-small --mineral-gold-text
- *   --muted-foreground --on-surface-qr --primary --r-full --radius-unit --ring
- *   --space-control-between --space-pill-gap --space-pill-x --status-danger-container
- *   --status-danger-on-container --status-success-container
- *   --status-success-on-container --status-success-text --surface-qr
+ *   --card --destructive-text --font-family-mono --foreground --fs-h4 --fs-small
+ *   --mineral-gold-text --muted-foreground --on-surface-qr --primary --r-full
+ *   --radius-unit --ring --space-control-between --space-pill-gap --space-pill-x
+ *   --status-alpha-container --status-alpha-on-container --status-beta-container
+ *   --status-beta-on-container --status-danger-container --status-danger-on-container
+ *   --status-deprecated-container --status-deprecated-on-container
+ *   --status-stable-container --status-stable-on-container --status-success
+ *   --status-success-container --status-success-on-container --status-success-text
+ *   --surface-qr
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* What a screen reader says and the eye does not need. */
-[data-slot="said"] {
+[data-slot="said"],
+[data-slot="device-code-spoken"] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -77,7 +84,8 @@
   &[data-good="true"], &[data-trend="up"]:not([data-good]) { color: var(--status-success-text); }
   &[data-good="false"], &[data-trend="down"]:not([data-good]) { color: var(--destructive-text); }
 }
-[data-slot="pill"] {
+[data-slot="pill"],
+[data-slot="status-badge"] {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -93,6 +101,21 @@
   &[data-tone="valid"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
   &[data-tone="cancelled"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
   @media (forced-colors: active) { outline: 1px solid; }
+}
+/* Where a piece of work stands. Its word is always there, so the colour only repeats it. */
+[data-slot="status-badge"] {
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  &[data-status="stable"] { background-color: var(--status-stable-container); color: var(--status-stable-on-container); }
+  &[data-status="beta"] { background-color: var(--status-beta-container); color: var(--status-beta-on-container); }
+  &[data-status="alpha"] { background-color: var(--status-alpha-container); color: var(--status-alpha-on-container); }
+  &[data-status="deprecated"] {
+    background-color: var(--status-deprecated-container);
+    color: var(--status-deprecated-on-container);
+    text-decoration: line-through;
+  }
 }
 [data-slot="part-error"] { margin: 0; color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
 
@@ -117,7 +140,8 @@
   @media (forced-colors: active) { outline: 1px solid; }
 }
 /* Its size is a least and a most, and not a width and a height: a browser draws its broken picture sign
-   over the letters in a picture that has those. */
+   over the letters, or the icon, in a picture that has those. */
+[data-slot="picture"],
 [data-slot="avatar-image"] {
   display: block;
   min-width: 100%;
@@ -129,13 +153,15 @@
 }
 [data-slot="avatar-fallback"],
 [data-slot="avatar-group-count"] { font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
+/* In a frame that holds an icon too, which is seen while the picture loads and where it does not. */
+[data-slot="picture"] { position: absolute; inset: 0; }
 /* A dot, for somebody who is here now. What it means is in the name of the avatar. */
 [data-slot="avatar-badge"] {
   place-self: end;
   width: 0.6875rem;
   height: 0.6875rem;
   border-radius: var(--r-full);
-  background-color: var(--primary);
+  background-color: var(--status-success);
   box-shadow: 0 0 0 2px var(--card);
   @media (forced-colors: active) { background-color: Highlight; forced-color-adjust: none; }
 }
@@ -177,7 +203,8 @@
 /* ── A QR code ────────────────────────────────────────────────────────────── */
 
 /* Dark on white in either theme, so any camera reads it. */
-[data-slot="qr-code"] {
+[data-slot="qr-code"],
+[data-slot="device-code-qr"] {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -189,3 +216,16 @@
   color: var(--on-surface-qr);
   forced-color-adjust: none;
 }
+
+/* ── A picture's safe area ────────────────────────────────────────────────── */
+
+/* The shape of a story, a reel or a cover at the size of a thumbnail, with the bands that the app it goes
+   to covers with its own buttons. It is for the eye: the size is written beside it. */
+[data-slot="safe-area-frame"] { display: block; flex-shrink: 0; }
+[data-slot="safe-area-frame-canvas"] { overflow: hidden; }
+[data-slot="safe-area-frame-canvas-fill"] { fill: color-mix(in oklab, var(--foreground) 7%, transparent); }
+[data-slot="safe-area-frame-band"] {
+  fill: color-mix(in oklab, var(--primary) 30%, transparent);
+  &:is([data-band="left"], [data-band="right"]) { fill: color-mix(in oklab, var(--primary) 20%, transparent); }
+}
+[data-slot="safe-area-frame-outline"] { stroke: color-mix(in oklab, var(--foreground) 50%, transparent); }

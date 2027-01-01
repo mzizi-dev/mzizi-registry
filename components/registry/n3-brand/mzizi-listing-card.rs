@@ -169,7 +169,7 @@ pub fn node(props: &RenderProps) -> Node {
     let mut children: Vec<Node> = props
         .image
         .as_deref()
-        .and_then(|src| picture("listing-picture", src, props.priority))
+        .and_then(|src| picture("listing-picture", "image", src, props.priority))
         .into_iter()
         .collect();
     children.push(part("div", "listing-body", body));

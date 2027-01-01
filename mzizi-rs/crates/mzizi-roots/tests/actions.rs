@@ -221,10 +221,7 @@ fn shell_components() {
 fn device_code_asks_for_a_new_code() {
     acts!(
         device_code,
-        device_code::RenderProps {
-            now: Some(2),
-            ..device_code::RenderProps::new("a", "b", "c", 1)
-        },
+        device_code::RenderProps::new("a", "b", "c", 1, 2),
         [Refresh]
     );
 }

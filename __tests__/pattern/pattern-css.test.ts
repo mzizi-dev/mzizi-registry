@@ -320,8 +320,18 @@ describe.each([
     ["registration-tier"],
   ],
   [
+    "mzizi-device-code.css",
+    "n3-brand/device-code.rs",
+    [],
+  ],
+  [
+    "mzizi-markdown.css",
+    "n3-brand/markdown-renderer.rs",
+    [],
+  ],
+  [
     "mzizi-parts.css",
-    "n1-tokens/qr-code.rs n2-primitives/avatar.rs n3-brand/mzizi-avatar-stack.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n1-tokens/qr-code.rs n2-primitives/status-badge.rs n3-brand/device-code.rs n3-brand/safe-area-frame.rs n2-primitives/avatar.rs n3-brand/mzizi-avatar-stack.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     [],
   ],
   [
@@ -647,6 +657,8 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-cards",
     "mzizi-data",
     "mzizi-events",
+    "mzizi-device-code",
+    "mzizi-markdown",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

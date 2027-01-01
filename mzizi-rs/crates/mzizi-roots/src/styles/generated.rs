@@ -9,8 +9,10 @@ pub const SHEETS: &[(&str, &str)] = &[
     ("mzizi-cards", include_str!("mzizi-cards.min.css")),
     ("mzizi-chat", include_str!("mzizi-chat.min.css")),
     ("mzizi-data", include_str!("mzizi-data.min.css")),
+    ("mzizi-device-code", include_str!("mzizi-device-code.min.css")),
     ("mzizi-events", include_str!("mzizi-events.min.css")),
     ("mzizi-map", include_str!("mzizi-map.min.css")),
+    ("mzizi-markdown", include_str!("mzizi-markdown.min.css")),
     ("mzizi-page", include_str!("mzizi-page.min.css")),
     ("mzizi-parts", include_str!("mzizi-parts.min.css")),
     ("mzizi-payment", include_str!("mzizi-payment.min.css")),
@@ -29,12 +31,12 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("button", &[]),
     ("card", &[]),
     ("chart", &[]),
-    ("device-code", &["classes"]),
+    ("device-code", &["mzizi-device-code"]),
     ("docs-shell", &["docs-shell"]),
     ("input", &["classes"]),
     ("label", &["classes"]),
     ("map-zoom", &["mzizi-map"]),
-    ("markdown-renderer", &[]),
+    ("markdown-renderer", &["mzizi-markdown"]),
     ("mzizi-alert-banner", &["classes"]),
     ("mzizi-avatar-stack", &["mzizi-parts"]),
     ("mzizi-bottom-nav", &["mzizi-shell", "mzizi-status", "classes"]),
@@ -79,19 +81,19 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("payment-status", &["mzizi-payment"]),
     ("progress", &[]),
     ("qr-code", &["mzizi-parts"]),
-    ("safe-area-frame", &[]),
+    ("safe-area-frame", &["mzizi-parts"]),
     ("section-error-boundary", &["mzizi-page"]),
     ("separator", &[]),
     ("site-icon", &[]),
     ("site-icons", &[]),
     ("skeleton", &["mzizi-page", "mzizi-parts", "classes"]),
     ("stats-card", &["mzizi-data"]),
-    ("status-badge", &["classes"]),
+    ("status-badge", &["mzizi-parts"]),
     ("table", &["mzizi-data"]),
 ];
 
 /// The parts that no sheet draws yet. They show with the browser's own look until they have one.
-pub const BARE: &[&str] = &["badge", "card", "chart", "markdown-renderer", "mzizi-deep-link-handler", "progress", "safe-area-frame", "separator"];
+pub const BARE: &[&str] = &["badge", "card", "chart", "mzizi-deep-link-handler", "progress", "separator"];
 
 /// Each set (`mz add payments`), and its parts that this crate has.
 pub const SETS: &[(&str, &[&str])] = &[

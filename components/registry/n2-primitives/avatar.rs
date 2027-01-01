@@ -100,7 +100,11 @@ pub fn node(props: &RenderProps) -> Node {
         attrs.extend([("role", "img"), ("aria-label", said.as_str())]);
     }
     let mut inside = Vec::new();
-    let letters = initials(&props.name);
+    // Two letters are too small to read in a small one.
+    let letters = initials(match props.size {
+        AvatarSize::Sm => props.name.split_whitespace().next().unwrap_or_default(),
+        _ => &props.name,
+    });
     if !letters.is_empty() {
         inside.push(words("span", "avatar-fallback", &letters));
     }
@@ -167,5 +171,5 @@ pub const CONTRACT: &str = r#"contract
   label is "Tendai Moyo"
   when default shows span "TM"
   when picture shows span "RN"
-  when beside shows span "ÉZ"
+  when beside shows span "É"
 end"#;

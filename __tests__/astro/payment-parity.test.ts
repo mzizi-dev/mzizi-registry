@@ -20,6 +20,10 @@ const GOLDENS = path.resolve(
 );
 const PARTS = [
   "app-money",
+  "device-code",
+  "markdown-renderer",
+  "safe-area-frame",
+  "status-badge",
   "order-summary",
   "payment-method-picker",
   "payment-receipt",

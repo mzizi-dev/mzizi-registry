@@ -237,7 +237,7 @@ pub fn node(props: &RenderProps) -> Node {
     let mut children: Vec<Node> = props
         .cover_url
         .as_deref()
-        .and_then(|src| picture("group-picture", src, false))
+        .and_then(|src| picture("group-picture", "users", src, false))
         .into_iter()
         .collect();
     children.push(name(

@@ -5,9 +5,9 @@
 //!
 //! A module has the props its render takes, `node` for the element tree and `render` for the HTML.
 //! Most are unstyled: they carry `data-slot`, `data-variant`, `data-size`, `data-state` and ARIA, and
-//! no `class` attribute unless the caller passes one. `device_code`, `input`, `label`, `skeleton`
-//! and `status_badge` write their own Tailwind classes with the `tailwind` feature, which is
-//! on by default; without it they are unstyled too.
+//! no `class` attribute unless the caller passes one. `input`,
+//! `label` and `skeleton` write their own Tailwind classes with the `tailwind` feature, which is on by
+//! default; without it they are unstyled too.
 
 #[path = "generated/alert.rs"]
 pub mod alert;
@@ -42,7 +42,6 @@ pub mod chat_message;
 #[path = "generated/mzizi-content-composer.rs"]
 pub mod content_composer;
 
-#[cfg(feature = "ui")]
 #[path = "generated/device-code.rs"]
 pub mod device_code;
 
@@ -156,7 +155,6 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("avatar", avatar::CONTRACT),
     ("button", button::CONTRACT),
     ("card", card::CONTRACT),
-    #[cfg(feature = "ui")]
     ("device-code", device_code::CONTRACT),
     ("input", input::CONTRACT),
     ("label", label::CONTRACT),

@@ -61,7 +61,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "The letters are those of the first and the last word of the name, and never half of one.",
+    "The letters are those of the first and the last word of the name, and never half of one. A small one has only the first, because two would be too small to read.",
     "The letters are in the markup under the picture, so they are there while it loads and where it does not.",
     "A dot always has words: they are said after the name.",
     "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
@@ -131,10 +131,10 @@
       "--fs-h4",
       "--fs-small",
       "--muted-foreground",
-      "--primary",
-      "--r-full"
+      "--r-full",
+      "--status-success"
     ],
-    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "brandOverlay": "Nothing changes by brand.",
     "statusColours": []
   },
   "noJs": {
@@ -142,7 +142,7 @@
     "without": "Everything: it ships no script."
   },
   "responsive": ["It keeps its size."],
-  "contract": "contract\n  slot is \"avatar\"\n  role is \"img\"\n  label is \"Tendai Moyo\"\n  when default shows span \"TM\"\n  when picture shows span \"RN\"\n  when beside shows span \"ÉZ\"\nend",
+  "contract": "contract\n  slot is \"avatar\"\n  role is \"img\"\n  label is \"Tendai Moyo\"\n  when default shows span \"TM\"\n  when picture shows span \"RN\"\n  when beside shows span \"É\"\nend",
   "checks": [
     {
       "say": "The letters are there under a picture.",

@@ -1,17 +1,17 @@
 ---
 /**
- * PaymentReceipt — what a person keeps after paying: its reference, when it was
- * paid, what else they may want to see, what it was for and the total. It
- * prints: black on white, without its buttons.
+ * PaymentReceipt: what a person keeps after paying: its reference, when it was paid,
+ * what else they may want to see, what it was for and the total. It prints: black on
+ * white, without its buttons.
  *
- * The date is two texts, one for machines and one for the reader, because only
- * the app knows the reader's time zone.
+ * The date is two texts, one for machines and one for the reader, because only the app
+ * knows the reader's time zone.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
- * an app loads once. Server-rendered, no script.
+ * The markup is the Rust build's own (`payment-receipt.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
  */
-import OrderSummary from "./order-summary.astro";
-import { headingTag, type OrderLine } from "./payment-parts";
+import { draw } from "./mzizi-part";
+import type { OrderLine } from "./payment-parts";
 
 interface Props {
   /** The heading. */
@@ -40,33 +40,10 @@ interface Props {
   id?: string;
   headingLevel?: 2 | 3;
 }
-const {
-  title,
-  reference,
-  date,
-  dateText,
-  lines,
-  totalMinor,
-  currency,
-  locale,
-  details = [],
-  linesTitle,
-  referenceLabel = "Reference",
-  dateLabel = "Date",
-  totalLabel,
-  id = "payment-receipt",
-  headingLevel = 2,
-} = Astro.props;
-const H = headingTag(headingLevel);
+const slots: Record<string, string> = {};
+if (Astro.slots.has("actions"))
+  slots.actions = await Astro.slots.render("actions");
+const html = draw("payment-receipt", Astro.props, slots);
 ---
 
-<section data-slot="payment-receipt" aria-labelledby={`${id}-title`}>
-  <H data-slot="payment-receipt-title" id={`${id}-title`}>{title}</H>
-  <dl data-slot="payment-receipt-facts">
-    <div data-slot="payment-receipt-fact"><dt>{referenceLabel}</dt><dd><span data-slot="payment-receipt-reference">{reference}</span></dd></div>
-    <div data-slot="payment-receipt-fact"><dt>{dateLabel}</dt><dd><time datetime={date}>{dateText}</time></dd></div>
-    {details.map((d) => <div data-slot="payment-receipt-fact"><dt>{d.label}</dt><dd>{d.value}</dd></div>)}
-  </dl>
-  <OrderSummary title={linesTitle} lines={lines} totalMinor={totalMinor} currency={currency} locale={locale} totalLabel={totalLabel} id={`${id}-lines`} headingLevel={headingLevel === 3 ? 4 : 3} />
-  {Astro.slots.has("actions") && <div data-slot="payment-receipt-actions"><slot name="actions" /></div>}
-</section>
+<Fragment set:html={html} />

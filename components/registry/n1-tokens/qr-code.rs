@@ -128,16 +128,25 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
 /// The code as a node tree, or nothing where the text is too long for one.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let Some(m) = matrix(&props.value, props.ecc) else {
-        return Node::fragment(vec![]);
-    };
+    picture(
+        ("data-slot", "qr-code"),
+        &props.value,
+        &props.label,
+        props.ecc,
+    )
+    .unwrap_or(Node::fragment(vec![]))
+}
+
+/// A text as a code, for a part that holds one and has a `data-slot` of its own for it.
+pub(super) fn picture(slot: (&str, &str), value: &str, label: &str, ecc: QrEcc) -> Option<Node> {
+    let m = matrix(value, ecc)?;
     let side = m.size + 2 * QUIET;
-    Node::element(
+    Some(Node::element(
         "svg",
         &[
-            ("data-slot", "qr-code"),
+            slot,
             ("role", "img"),
-            ("aria-label", props.label.as_str()),
+            ("aria-label", label),
             ("viewBox", &format!("0 0 {side} {side}")),
             ("shape-rendering", "crispEdges"),
         ],
@@ -146,7 +155,7 @@ pub fn node(props: &RenderProps) -> Node {
             &[("fill", "currentColor"), ("d", &path(&m, QUIET))],
             vec![],
         )],
-    )
+    ))
 }
 
 /// Render a code to an HTML string.

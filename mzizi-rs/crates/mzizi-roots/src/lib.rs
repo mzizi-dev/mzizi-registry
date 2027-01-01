@@ -33,7 +33,7 @@
 //!
 //! | Feature | What it adds | Default |
 //! | --- | --- | --- |
-//! | `ui` | `components::device_code`, which reads the clock | yes |
+//! | `ui` | the primitives under their older name, `mzizi_roots::ui` | yes |
 //! | `brand` | the N3 brand components | yes |
 //! | `shell` | the N7 app shell, which brings `regex` | yes |
 //! | `tailwind` | the components' own Tailwind classes | yes |

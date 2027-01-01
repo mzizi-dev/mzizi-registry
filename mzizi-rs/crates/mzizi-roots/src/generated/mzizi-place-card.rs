@@ -137,7 +137,7 @@ pub fn node(props: &RenderProps) -> Node {
     let image = props
         .image
         .as_deref()
-        .and_then(|src| picture("place-picture", src, props.priority));
+        .and_then(|src| picture("place-picture", "map-pin", src, props.priority));
     // A tile with no picture starts with its name. A line keeps its place in the column.
     let image = image.or_else(|| {
         (props.variant == PlaceVariant::Row)

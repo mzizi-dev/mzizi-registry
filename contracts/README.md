@@ -162,15 +162,15 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/alert`                 | Alert               | N2   | 1.0.0   | `alert`                   | `alert` (contract)                   | `alert` (contract)                   |
 | `ui/button`                | Button              | N2   | 1.0.0   | `button`                  | `button` (contract)                  | `button` (contract)                  |
 | `ui/card`                  | Card                | N2   | 1.1.0   | `card`                    | `card` (contract)                    | `card` (contract)                    |
-| `ui/device-code`           | DeviceCode          | N3   | 1.0.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
+| `ui/device-code`           | DeviceCode          | N3   | 1.1.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
 | `ui/input`                 | Input               | N2   | 1.0.0   | `input`                   | `input` (contract)                   | `input` (contract)                   |
 | `ui/label`                 | Label               | N2   | 1.0.0   | `label`                   | `label` (contract)                   | `label` (contract)                   |
-| `ui/markdown-renderer`     | MarkdownRenderer    | N3   | 1.3.0   | `markdown-renderer`       | `markdown-renderer` (contract)       | `markdown-renderer` (contract)       |
+| `ui/markdown-renderer`     | MarkdownRenderer    | N3   | 1.3.1   | `markdown-renderer`       | `markdown-renderer` (contract)       | `markdown-renderer` (contract)       |
 | `ui/native-select`         | NativeSelect        | N2   | 2.0.0   | `native-select`           | `native-select` (contract)           | —                                    |
-| `ui/safe-area-frame`       | SafeAreaFrame       | N3   | 1.0.0   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
+| `ui/safe-area-frame`       | SafeAreaFrame       | N3   | 1.0.1   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
 | `ui/segmented-control`     | SegmentedControl    | N2   | 1.1.0   | `segmented-control`       | `segmented-control` (contract)       | —                                    |
 | `ui/skeleton`              | Skeleton            | N2   | 1.0.0   | `skeleton`                | `skeleton` (contract)                | `skeleton` (contract)                |
-| `ui/status-badge`          | StatusBadge         | N2   | 1.1.0   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
+| `ui/status-badge`          | StatusBadge         | N2   | 1.1.1   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
 | `ui/toaster`               | Toaster             | N2   | 1.1.0   | `toaster`                 | `toaster` (contract)                 | —                                    |
 | `ui/address-code`          | AddressCode         | N3   | 1.0.0   | `address-code`            | `address-code` (contract)            | —                                    |
 | `ui/address-private-row`   | AddressPrivateRow   | N3   | 1.0.0   | `address-private-row`     | `address-private-row` (contract)     | —                                    |
@@ -178,13 +178,13 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/address-share-card`    | AddressShareCard    | N3   | 1.1.0   | `address-share-card`      | `address-share-card` (contract)      | —                                    |
 | `ui/mzizi-trust-meter`     | MziziTrustMeter     | N3   | 2.2.0   | `mzizi-trust-meter`       | `mzizi-trust-meter` (contract)       | —                                    |
 | `ui/mzizi-verified-badge`  | MziziVerifiedBadge  | N3   | 1.2.0   | `mzizi-verified-badge`    | `mzizi-verified-badge` (contract)    | —                                    |
-| `ui/order-summary`         | OrderSummary        | N3   | 1.0.0   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
+| `ui/order-summary`         | OrderSummary        | N3   | 1.0.1   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
 | `ui/payment-method-picker` | PaymentMethodPicker | N3   | 1.0.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
 | `ui/map-zoom`              | MapZoomControls     | N3   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
 | `ui/timeline-scrubber`     | TimelineScrubber    | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
 | `ui/map-sheet`             | MapSheet            | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
 | `ui/payment-status`        | PaymentStatus       | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
-| `ui/payment-receipt`       | PaymentReceipt      | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
+| `ui/payment-receipt`       | PaymentReceipt      | N3   | 1.0.1   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard    | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
 | `ui/rsvp-button`           | RsvpButton          | N3   | 1.0.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
 | `ui/ticket-card`           | TicketCard          | N3   | 1.0.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |

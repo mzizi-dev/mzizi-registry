@@ -174,7 +174,7 @@ fn row(item: &Item, level: u8) -> Node {
         ));
     }
     if let Some(src) = &item.thumbnail {
-        children.extend(picture("timeline-picture", src, false));
+        children.extend(picture("timeline-picture", "calendar", src, false));
     }
     part("li", "timeline-row", children)
 }

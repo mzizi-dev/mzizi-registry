@@ -14,7 +14,7 @@
 #![cfg(all(feature = "ui", feature = "brand", feature = "shell"))]
 
 use mzizi_roots::brand::*;
-use mzizi_roots::components::{button, device_code, input, label, skeleton, status_badge};
+use mzizi_roots::components::{button, input, label, skeleton};
 use mzizi_roots::node::{Node, el};
 use mzizi_roots::shell::*;
 
@@ -105,98 +105,7 @@ fn primitives() {
             attributes: attr("id", "s"),
         }),
     );
-    use status_badge::StatusBadgeStatus::{Alpha, Beta, Deprecated, Stable};
-    let badge = |status, class: &str, label: Option<&str>| status_badge::RenderProps {
-        status,
-        class: s(class),
-        label: label.map(s),
-        ..status_badge::RenderProps::default()
-    };
-    for (state, props) in [
-        ("default", badge(Stable, "", None)),
-        ("beta", badge(Beta, "", None)),
-        ("alpha", badge(Alpha, "", None)),
-        ("deprecated", badge(Deprecated, "", None)),
-        (
-            "deprecated-labelled",
-            badge(Deprecated, "mt-2", Some(PROBE)),
-        ),
-        ("empty-label", badge(Stable, "", Some(""))),
-        ("escaped-label", badge(Beta, "", Some(PROBE))),
-        ("escaped-class", badge(Stable, PROBE, None)),
-    ] {
-        d.is(
-            &format!("status-badge/{state}"),
-            &status_badge::render(&props),
-        );
-    }
-
-    use device_code::{DeviceCodeSize::Tv, DeviceCodeStatus as Status, RenderProps};
-    let at = |now| RenderProps {
-        now: Some(now),
-        ..RenderProps::new(
-            "ktqb4rmx",
-            "https://mukoko.com/link/",
-            "https://mukoko.com/link?code=KTQB4RMX",
-            700_000,
-        )
-    };
-    for (state, props) in [
-        ("default", at(118_000)),
-        (
-            "tv",
-            RenderProps {
-                size: Tv,
-                class: s("mt-2"),
-                ..at(118_000)
-            },
-        ),
-        ("last-minute", at(650_000)),
-        ("lapsed", at(700_001)),
-        (
-            "refresh-link",
-            RenderProps {
-                refresh_href: some("/new"),
-                ..at(700_001)
-            },
-        ),
-        (
-            "approved",
-            RenderProps {
-                status: Status::Approved,
-                ..at(118_000)
-            },
-        ),
-        (
-            "denied",
-            RenderProps {
-                status: Status::Denied,
-                size: Tv,
-                ..at(118_000)
-            },
-        ),
-        (
-            "error",
-            RenderProps {
-                status: Status::Error,
-                ..at(118_000)
-            },
-        ),
-    ] {
-        d.is(
-            &format!("device-code/{state}"),
-            &device_code::render(&props),
-        );
-    }
-
-    d.finish(&[
-        "button",
-        "input",
-        "label",
-        "skeleton",
-        "status-badge",
-        "device-code",
-    ]);
+    d.finish(&["button", "input", "label", "skeleton"]);
 }
 
 #[test]

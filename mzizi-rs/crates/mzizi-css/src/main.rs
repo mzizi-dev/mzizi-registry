@@ -6,7 +6,7 @@
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
 //! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
 //! update prompt and sidebar) `card-deck.css` (the swipeable cards),
-//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-parts.css` (what the cards and rows share), `mzizi-cards.css` (the cards of a list and the box a post is written in), `mzizi-data.css` (tables, charts and timelines), `mzizi-events.css` (the parts of an event), `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
+//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-parts.css` (what the cards and rows share), `mzizi-cards.css` (the cards of a list and the box a post is written in), `mzizi-data.css` (tables, charts and timelines), `mzizi-events.css` (the parts of an event), `mzizi-device-code.css` (the card that links a television to a phone), `mzizi-markdown.css` (what somebody wrote), `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
 //! without Tailwind). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 21] = [
+const SHEETS: [(&str, &str); 23] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -44,6 +44,8 @@ const SHEETS: [(&str, &str); 21] = [
     ("mzizi-cards.css", "mzizi-cards.min.css"),
     ("mzizi-data.css", "mzizi-data.min.css"),
     ("mzizi-events.css", "mzizi-events.min.css"),
+    ("mzizi-device-code.css", "mzizi-device-code.min.css"),
+    ("mzizi-markdown.css", "mzizi-markdown.min.css"),
     ("mzizi-status.css", "mzizi-status.min.css"),
 ];
 

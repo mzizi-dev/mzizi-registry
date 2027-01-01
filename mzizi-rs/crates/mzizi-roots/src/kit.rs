@@ -40,11 +40,12 @@ pub fn address(to: &str) -> Option<String> {
 }
 
 /// A picture that says nothing the text beside it does not. It loads when it is near the screen, or
-/// at once where it is the `first` thing a person sees.
+/// at once where it is the `first` thing a person sees. The `glyph` lies under it, for while it loads and
+/// for where it does not.
 #[must_use]
-pub fn picture(slot: &str, src: &str, first: bool) -> Option<Node> {
+pub fn picture(slot: &str, glyph: &str, src: &str, first: bool) -> Option<Node> {
     let src = address(src)?;
-    let mut attrs = vec![("src", src.as_str()), ("alt", "")];
+    let mut attrs = vec![("data-slot", "picture"), ("src", src.as_str()), ("alt", "")];
     attrs.extend(if first {
         [("loading", "eager"), ("fetchpriority", "high")]
     } else {
@@ -53,7 +54,7 @@ pub fn picture(slot: &str, src: &str, first: bool) -> Option<Node> {
     Some(part(
         "span",
         slot,
-        vec![Node::element("img", &attrs, vec![])],
+        vec![icon(glyph), Node::element("img", &attrs, vec![])],
     ))
 }
 

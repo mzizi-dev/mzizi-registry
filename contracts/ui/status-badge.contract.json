@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/status-badge",
   "title": "StatusBadge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "node": 2,
   "kind": "primitive",
   "summary": "A pill-shaped lifecycle label (stable, beta, alpha or deprecated), each status tinted with one of the Seven Minerals at 10% behind the mineral itself. One contract for the Astro, React and Mzizi Roots builds.",
@@ -47,9 +47,10 @@
   ],
   "behaviour": [
     "data-status always names the status, the default included.",
-    "stable is malachite, beta is cobalt, alpha is gold and deprecated is terracotta, struck through: each status's mineral at 10% as the fill and the full mineral as the text.",
+    "stable is malachite, beta is cobalt, alpha is gold and deprecated is terracotta, struck through: each status's own container color, and the text color that goes on it.",
     "The label is the status itself unless a label is given, so the status is always written out.",
-    "Text never wraps (whitespace-nowrap)."
+    "Text never wraps (whitespace-nowrap).",
+    "The Rust build, which an Astro page draws too, carries no class of its own: `styles/pattern/mzizi-parts.css` draws it. The React build still writes its own classes, so the clauses and heights that name a class are held against React alone."
   ],
   "states": {
     "default": {
@@ -89,7 +90,26 @@
     }
   ],
   "theming": {
-    "tokens": ["--input", "--border"],
+    "tokens": [
+      "--font-family-mono",
+      "--foreground",
+      "--fs-small",
+      "--r-full",
+      "--space-pill-gap",
+      "--space-pill-x",
+      "--status-alpha-container",
+      "--status-alpha-on-container",
+      "--status-beta-container",
+      "--status-beta-on-container",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-deprecated-container",
+      "--status-deprecated-on-container",
+      "--status-stable-container",
+      "--status-stable-on-container",
+      "--status-success-container",
+      "--status-success-on-container"
+    ],
     "brandOverlay": "None: the colour is the status's mineral, never the brand accent.",
     "statusColours": ["malachite", "cobalt", "gold", "terracotta"]
   },

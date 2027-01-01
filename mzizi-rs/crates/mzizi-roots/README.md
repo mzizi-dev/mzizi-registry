@@ -38,7 +38,7 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
 | Feature    | What it adds                                                                            | Default |
 | ---------- | --------------------------------------------------------------------------------------- | ------- |
 | (none)     | `node`, `event` and `components`: the element tree and the primitives                   | always  |
-| `ui`       | `components::device_code`, which reads the clock                                        | yes     |
+| `ui`       | the primitives under their older name, `mzizi_roots::ui`                                | yes     |
 | `brand`    | the brand components, `mzizi_roots::brand`                                              | yes     |
 | `shell`    | the app shell, `mzizi_roots::shell`, which brings `regex`                               | yes     |
 | `tailwind` | the components' own Tailwind classes                                                    | yes     |
@@ -80,7 +80,7 @@ Every component carries the hooks a stylesheet keys off: `data-slot`, `data-vari
 it**.
 
 These also write Tailwind classes over Mzizi's CSS custom properties, the same classes as their React
-builds, while the `tailwind` feature is on: device-code, input, label, skeleton, status-badge,
+builds, while the `tailwind` feature is on: input, label, skeleton,
 every brand component and every shell component. An app with no Tailwind gets a plain rule for each of
 those classes from `styles`. Turn the feature off and they write no class at all, so you can style them
 from `tokens.css` with your own rules.

@@ -716,7 +716,7 @@
     {
       "name": "ui/safe-area-frame",
       "title": "SafeAreaFrame",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "ui/safe-area-frame.contract.json",
       "astro": "safe-area-frame",
       "tsx": "safe-area-frame",
@@ -743,7 +743,7 @@
     {
       "name": "ui/status-badge",
       "title": "StatusBadge",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "file": "ui/status-badge.contract.json",
       "astro": "status-badge",
       "tsx": "status-badge",
@@ -806,7 +806,7 @@
     {
       "name": "ui/markdown-renderer",
       "title": "MarkdownRenderer",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "file": "ui/markdown-renderer.contract.json",
       "astro": "markdown-renderer",
       "tsx": "markdown-renderer",
@@ -869,7 +869,7 @@
     {
       "name": "ui/device-code",
       "title": "DeviceCode",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/device-code.contract.json",
       "astro": "device-code",
       "tsx": "device-code",
@@ -887,7 +887,7 @@
     {
       "name": "ui/order-summary",
       "title": "OrderSummary",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "ui/order-summary.contract.json",
       "astro": "order-summary",
       "tsx": "order-summary",
@@ -914,7 +914,7 @@
     {
       "name": "ui/payment-receipt",
       "title": "PaymentReceipt",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "ui/payment-receipt.contract.json",
       "astro": "payment-receipt",
       "tsx": "payment-receipt",

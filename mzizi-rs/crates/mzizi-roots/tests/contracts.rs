@@ -21,18 +21,13 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, section_error_boundary,
-    site_icon,
+    alert, app_money, badge, card, chat_message, money, section_error_boundary, site_icon,
 };
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
 #[path = "common/events.rs"]
 mod events;
-#[path = "common/map.rs"]
-mod map;
-#[path = "common/payment.rs"]
-mod payment;
 
 #[path = "common/unstyled.rs"]
 mod unstyled_builds;
@@ -79,10 +74,9 @@ fn slot_children() -> Vec<Node> {
 const RENDERED: &[&str] = &[
     "alert",
     "badge",
+    "app-money",
     "card",
     "mzizi-chat-message",
-    "markdown-renderer",
-    "safe-area-frame",
     "section-error-boundary",
     "site-icon",
 ];
@@ -98,6 +92,19 @@ fn render_state(registry: &str) -> String {
             class: class(),
             children: slot_children(),
         }),
+        "app-money" => {
+            let currency = money::Currency::parse(&prop("currency").unwrap()).unwrap();
+            let amount = STATE.with(|s| s.borrow()["props"]["amountMinor"].as_i64().unwrap());
+            app_money::render(&app_money::RenderProps {
+                money: money::Money::new(amount, currency),
+                locale: prop("locale").unwrap(),
+                display: match prop("display").as_deref() {
+                    Some("code") => money::CurrencyDisplay::Code,
+                    _ => money::CurrencyDisplay::Symbol,
+                },
+                class: class(),
+            })
+        }
         "badge" => badge::render(&badge::RenderProps {
             variant: match prop("variant").as_deref() {
                 Some("destructive") => badge::BadgeVariant::Destructive,
@@ -160,44 +167,6 @@ fn render_state(registry: &str) -> String {
             }
             chat_message::render(&props)
         }
-        "markdown-renderer" => {
-            let heading_base = STATE.with(|s| s.borrow()["props"]["headingBase"].as_u64());
-            markdown_renderer::render(&markdown_renderer::RenderProps {
-                content: prop("content").expect("markdown-renderer: content"),
-                links: match prop("links").as_deref() {
-                    Some("https") => markdown_renderer::MarkdownLinks::Https,
-                    _ => markdown_renderer::MarkdownLinks::Safe,
-                },
-                from: match prop("from").as_deref() {
-                    Some("html") => markdown_renderer::MarkdownSource::Html,
-                    Some("auto") => markdown_renderer::MarkdownSource::Auto,
-                    _ => markdown_renderer::MarkdownSource::Markdown,
-                },
-                heading_base: heading_base
-                    .map_or(1, |n| u8::try_from(n).expect("headingBase fits u8")),
-                class: class(),
-            })
-        }
-        "safe-area-frame" => {
-            let num = |name: &str| {
-                STATE
-                    .with(|s| s.borrow()["props"][name].as_u64())
-                    .map(|n| u32::try_from(n).unwrap())
-            };
-            let safe = STATE.with(|s| {
-                s.borrow()["props"]["safe"].as_array().map_or([0; 4], |a| {
-                    let n = |i: usize| u32::try_from(a[i].as_u64().unwrap()).unwrap();
-                    [n(0), n(1), n(2), n(3)]
-                })
-            });
-            safe_area_frame::render(&safe_area_frame::RenderProps {
-                width: num("width").expect("safe-area-frame: width"),
-                height: num("height").expect("safe-area-frame: height"),
-                safe,
-                box_px: num("box").unwrap_or(56),
-                class: class(),
-            })
-        }
         "section-error-boundary" => {
             use section_error_boundary::{RenderProps, Size, State, hold};
             let mut props = RenderProps::new(prop("section").unwrap());
@@ -234,11 +203,7 @@ fn render_state(registry: &str) -> String {
             class: class(),
         }),
         other => STATE
-            .with(|s| {
-                payment::render(other, &s.borrow())
-                    .or_else(|| map::render(other, &s.borrow()))
-                    .or_else(|| events::render(other, &s.borrow()))
-            })
+            .with(|s| events::render(other, &s.borrow()))
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
 }
@@ -252,7 +217,16 @@ fn leak(s: &str) -> &'static str {
 fn unstyled(contract: &str) -> String {
     contract
         .lines()
-        .filter(|line| !line.contains("class contains") && !line.contains(" min_height "))
+        .filter(|line| {
+            ![
+                " class has ",
+                "class contains",
+                "class not contains",
+                " min_height ",
+            ]
+            .iter()
+            .any(|styled| line.contains(styled))
+        })
         .collect::<Vec<_>>()
         .join("\n")
 }
@@ -387,8 +361,6 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
         // A declared build with no renderer here would be skipped silently, so it must be listed.
         assert!(
             RENDERED.contains(&registry)
-                || payment::RENDERED.contains(&registry)
-                || map::RENDERED.contains(&registry)
                 || events::CONTRACTS.iter().any(|(name, _)| *name == registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );

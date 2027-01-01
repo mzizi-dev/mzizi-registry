@@ -9,6 +9,7 @@ pub const UNSTYLED: &[&str] = &[
     "avatar",
     "badge",
     "card",
+    "device-code",
     "map-zoom",
     "markdown-renderer",
     "mzizi-avatar-stack",
@@ -36,5 +37,6 @@ pub const UNSTYLED: &[&str] = &[
     "section-error-boundary",
     "site-icon",
     "stats-card",
+    "status-badge",
     "table",
 ];

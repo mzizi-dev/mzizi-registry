@@ -39,8 +39,8 @@ regex = { version = "1", optional = true }
 # The whole design system, looking as Mzizi draws it. `default-features = false` keeps the element
 # tree and the N2 primitives; add the parts you need.
 default = ["ui", "brand", "shell", "tailwind"]
-# The device pairing code, the one N2 primitive that reads a clock (`js-sys`, in a browser).
-ui = ["dep:js-sys"]
+# The primitives under the name `mzizi_roots::ui`.
+ui = []
 # N3 brand components.
 brand = []
 # N7 app shell (`regex`, for deep links).
@@ -54,10 +54,7 @@ client = ["dep:wasm-bindgen", "dep:web-sys"]
 # Holds any renderer's HTML to a component's `CONTRACT`. For tests.
 contract = []
 
-# `device-code` reads the clock when the app passes no `now`. `std::time::SystemTime::now()`
-# panics on wasm32-unknown-unknown, so there it reads the browser's clock instead.
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
-js-sys = { version = "0.3", optional = true }
 wasm-bindgen = { version = "0.2", optional = true }
 web-sys = { version = "0.3", optional = true, features = [
   "Document",

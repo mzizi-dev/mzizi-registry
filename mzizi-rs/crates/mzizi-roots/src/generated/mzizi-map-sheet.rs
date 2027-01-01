@@ -18,8 +18,15 @@
 //! runs. With no script it stays open.
 //!
 //! Unstyled: `styles/pattern/mzizi-map.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+use mzizi_core::number::Decimal;
 
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// One thing the map can show.
@@ -107,7 +114,59 @@ impl RenderProps {
 }
 
 /// A text that is there and not empty.
-fn given(text: &Option<String>) -> Option<&str> {
+/// The props, as a host that is not Rust gives them. Its `default` slot is the app's own rows, and its
+/// `credit` slot the map's credit.
+///
+/// # Errors
+///
+/// The title is missing, or a layer, a colour or the legend has no words.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let layers = given.props.get("layers").list().iter();
+    let layers = layers.map(|l| {
+        let l = given.of(l);
+        Ok(MapLayer {
+            id: l.need("id")?,
+            label: l.need("label")?,
+            icon: l.some("icon"),
+        })
+    });
+    let legend = match given.props.get("legend") {
+        Json::Null => None,
+        scale => Some(read_legend(given.of(scale))?),
+    };
+    Ok(RenderProps {
+        unit: given.some("unit"),
+        icon: given.some("icon"),
+        legend,
+        layers: layers.collect::<Result<_, Error>>()?,
+        layer: given.some("layer"),
+        layers_label: given.or("layersLabel", "Layers"),
+        name: given.or("name", "layer"),
+        open: given.maybe("open").unwrap_or(true),
+        toggle_label: given.or("toggleLabel", "Map controls"),
+        id: given.or("id", "map-sheet"),
+        children: given.slot("default").into_iter().collect(),
+        credit: given.slot("credit").into_iter().collect(),
+        ..RenderProps::new(given.need("title")?)
+    })
+}
+
+fn read_legend(given: Given<'_>) -> Result<MapLegend, Error> {
+    let stops = given.props.get("stops").list().iter();
+    let stops = stops.map(|s| {
+        Ok(LegendStop {
+            color: given.of(s).need("color")?,
+            at: s.get("at").decimal().map(Decimal::near),
+        })
+    });
+    Ok(MapLegend {
+        stops: stops.collect::<Result<_, Error>>()?,
+        ticks: given.texts("ticks"),
+        text: given.need("text")?,
+    })
+}
+
+fn set(text: &Option<String>) -> Option<&str> {
     text.as_deref().filter(|t| !t.is_empty())
 }
 
@@ -120,11 +179,11 @@ fn icon(name: &str) -> Node {
 
 fn head(props: &RenderProps, title_id: &str, body_id: &str) -> Node {
     let mut children = Vec::new();
-    if let Some(name) = given(&props.icon) {
+    if let Some(name) = set(&props.icon) {
         children.push(icon(name));
     }
     let mut title = vec![Node::text(props.title.as_str())];
-    if let Some(unit) = given(&props.unit) {
+    if let Some(unit) = set(&props.unit) {
         title.push(Node::text(" "));
         title.push(Node::element(
             "span",
@@ -246,7 +305,7 @@ fn layers(props: &RenderProps) -> Node {
                 input.push(("checked", ""));
             }
             let mut children = vec![Node::element("input", &input, vec![])];
-            if let Some(name) = given(&layer.icon) {
+            if let Some(name) = set(&layer.icon) {
                 children.push(icon(name));
             }
             children.push(Node::element(

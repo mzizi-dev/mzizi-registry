@@ -21,7 +21,13 @@
 //!
 //! Purely presentational: no state, no hooks. It renders the same under server-side rendering and
 //! in a browser.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+use mzizi_core::json;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// Thumbnail geometry: the shape's size in CSS pixels and each band as a percentage.
@@ -75,6 +81,30 @@ pub struct RenderProps {
     pub box_px: u32,
     /// Extra classes, passed through as the `class` attribute when not empty.
     pub class: String,
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// There is no width or height, or a number is not a count.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let size = |name| {
+        given
+            .count(name)?
+            .ok_or_else(|| Error::new(format!("{name} is missing")))
+    };
+    let mut safe = [0; 4];
+    for (edge, inset) in safe.iter_mut().zip(given.props.get("safe").list()) {
+        *edge = json::count(inset, "safe")?.unwrap_or_default();
+    }
+    Ok(RenderProps {
+        width: size("width")?,
+        height: size("height")?,
+        safe,
+        box_px: given.count("box")?.unwrap_or(56),
+        class: given.or("class", ""),
+    })
 }
 
 /// An SVG element with the given tag, attributes and children.

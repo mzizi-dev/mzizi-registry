@@ -10,12 +10,15 @@
 
 use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
+use mzizi_core::money::Currency;
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    avatar, avatar_stack, bar_chart, card, content_composer, group_card, leaderboard_row,
-    listing_card, meta_tile, place_card, programme_item, qr_code, registration_card, review_card,
-    rsvp_button, stats_card, table, ticket_card, timeline,
+    avatar, avatar_stack, bar_chart, card, content_composer, device_code, group_card,
+    leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
+    order_summary, payment_method_picker, payment_receipt, payment_status, place_card,
+    programme_item, qr_code, registration_card, review_card, rsvp_button, safe_area_frame,
+    stats_card, status_badge, table, ticket_card, timeline, timeline_scrubber,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -39,6 +42,12 @@ impl Given<'_> {
     #[must_use]
     pub fn text(&self, name: &str) -> Option<String> {
         self.props.get(name).text().map(str::to_owned)
+    }
+
+    /// A text prop, or the part's own where it is not given.
+    #[must_use]
+    pub fn or(&self, name: &str, own: &str) -> String {
+        self.text(name).unwrap_or_else(|| own.to_owned())
     }
 
     /// A text prop that has something in it.
@@ -117,6 +126,29 @@ impl Given<'_> {
         json::count(self.props.get(name), name)
     }
 
+    /// An amount in the currency's smallest unit. What is taken off is under 0.
+    ///
+    /// # Errors
+    ///
+    /// It is missing, or not a whole number.
+    pub fn minor(&self, name: &str) -> Result<i64, Error> {
+        self.props.get(name).int().ok_or_else(|| {
+            Error::new(format!(
+                "{name} is not a whole number: it counts the currency's smallest unit"
+            ))
+        })
+    }
+
+    /// The currency of every amount in the part.
+    ///
+    /// # Errors
+    ///
+    /// It is missing, or not an ISO 4217 code.
+    pub fn currency(&self) -> Result<Currency, Error> {
+        price::currency(self.props)?
+            .ok_or_else(|| Error::new("currency is missing. There is no default."))
+    }
+
     /// The level of the part's heading, or `own` where it is not given.
     ///
     /// # Errors
@@ -182,6 +214,13 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("avatar", |g| Ok(avatar::node(&avatar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("device-code", |g| {
+        Ok(device_code::node(&device_code::read(g)?))
+    }),
+    ("map-zoom", |g| Ok(map_zoom::node(&map_zoom::read(g)?))),
+    ("markdown-renderer", |g| {
+        Ok(markdown_renderer::node(&markdown_renderer::read(g)?))
+    }),
     ("mzizi-avatar-stack", |g| {
         Ok(avatar_stack::node(&avatar_stack::read(g)?))
     }),
@@ -196,6 +235,9 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("mzizi-listing-card", |g| {
         Ok(listing_card::node(&listing_card::read(g)?))
+    }),
+    ("mzizi-map-sheet", |g| {
+        Ok(map_sheet::node(&map_sheet::read(g)?))
     }),
     ("mzizi-meta-tile", |g| {
         Ok(meta_tile::node(&meta_tile::read(g)?))
@@ -221,9 +263,32 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-timeline", |g| {
         Ok(timeline::node(&timeline::read(g)?))
     }),
+    ("mzizi-timeline-scrubber", |g| {
+        Ok(timeline_scrubber::node(&timeline_scrubber::read(g)?))
+    }),
+    ("order-summary", |g| {
+        Ok(order_summary::node(&order_summary::read(g)?))
+    }),
+    ("payment-method-picker", |g| {
+        Ok(payment_method_picker::node(&payment_method_picker::read(
+            g,
+        )?))
+    }),
+    ("payment-receipt", |g| {
+        Ok(payment_receipt::node(&payment_receipt::read(g)?))
+    }),
+    ("payment-status", |g| {
+        Ok(payment_status::node(&payment_status::read(g)?))
+    }),
     ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
+    ("safe-area-frame", |g| {
+        Ok(safe_area_frame::node(&safe_area_frame::read(g)?))
+    }),
     ("stats-card", |g| {
         Ok(stats_card::node(&stats_card::read(g)?))
+    }),
+    ("status-badge", |g| {
+        Ok(status_badge::node(&status_badge::read(g)?))
     }),
     ("table", |g| Ok(table::node(&table::read(g)?))),
 ];
