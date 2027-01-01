@@ -23,7 +23,8 @@
 //! `hold` takes the function that reports the failure, so one can't be dropped by mistake. For a
 //! part that may panic, [`hold_panic`] does the same on a host that unwinds.
 //!
-//! This build is unstyled: it carries the `data-slot` names a stylesheet keys off, and no class.
+//! It carries no class: `styles/pattern/mzizi-page.css` draws the card and `mzizi-theme.css` the
+//! button.
 //!
 //! Mzizi next, once the language has: option types; calls from Rust.
 
@@ -163,7 +164,13 @@ fn retry(props: &RenderProps, title: Option<&str>) -> Node {
         attrs.push(("aria-label", label));
         children.push(icon("refresh"));
     }
+    // The same quiet button as the other builds: an edge on the card, none in a bar.
     attrs.push(("data-slot", "button"));
+    attrs.push((
+        "data-variant",
+        if label.is_some() { "ghost" } else { "outline" },
+    ));
+    attrs.push(("data-size", "sm"));
     children.push(Node::text(props.retry_label.as_str()));
     Node::element("a", &attrs, children)
 }
