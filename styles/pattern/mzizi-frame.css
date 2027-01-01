@@ -13,32 +13,32 @@
 /* The accent: a mineral's brand fill, set by data-accent rather than an
    inline style, so a CSP needs no style-src-attr 'unsafe-inline'. */
 [data-slot="app-shell"][data-accent="cobalt"] {
-  --app-accent: var(--color-cobalt-brand);
-  --app-accent-foreground: var(--color-cobalt-on-brand);
+  --app-accent: var(--color-cobalt-brand, var(--mineral-cobalt));
+  --app-accent-foreground: var(--color-cobalt-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="tanzanite"] {
-  --app-accent: var(--color-tanzanite-brand);
-  --app-accent-foreground: var(--color-tanzanite-on-brand);
+  --app-accent: var(--color-tanzanite-brand, var(--mineral-tanzanite));
+  --app-accent-foreground: var(--color-tanzanite-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="malachite"] {
-  --app-accent: var(--color-malachite-brand);
-  --app-accent-foreground: var(--color-malachite-on-brand);
+  --app-accent: var(--color-malachite-brand, var(--mineral-malachite));
+  --app-accent-foreground: var(--color-malachite-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="gold"] {
-  --app-accent: var(--color-gold-brand);
-  --app-accent-foreground: var(--color-gold-on-brand);
+  --app-accent: var(--color-gold-brand, var(--mineral-gold));
+  --app-accent-foreground: var(--color-gold-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="terracotta"] {
-  --app-accent: var(--color-terracotta-brand);
-  --app-accent-foreground: var(--color-terracotta-on-brand);
+  --app-accent: var(--color-terracotta-brand, var(--mineral-terracotta));
+  --app-accent-foreground: var(--color-terracotta-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="sodalite"] {
-  --app-accent: var(--color-sodalite-brand);
-  --app-accent-foreground: var(--color-sodalite-on-brand);
+  --app-accent: var(--color-sodalite-brand, var(--mineral-sodalite));
+  --app-accent-foreground: var(--color-sodalite-on-brand, var(--background));
 }
 [data-slot="app-shell"][data-accent="copper"] {
-  --app-accent: var(--color-copper-brand);
-  --app-accent-foreground: var(--color-copper-on-brand);
+  --app-accent: var(--color-copper-brand, var(--mineral-copper));
+  --app-accent-foreground: var(--color-copper-on-brand, var(--background));
 }
 /* A console reads in one face: headings in the body sans, not the
    marketing serif. (The wordmark keeps its serif; it is the logo.) */
@@ -54,7 +54,7 @@
   height: 100dvh;
   max-height: none;
   margin: 0;
-  padding: 0;
+  padding: 0; /* mzizi-spacing-exempt: the frame of the menu; its head, list and foot carry the inset */
   border: 0;
   border-right: 1px solid var(--border);
   background: var(--background);
@@ -195,7 +195,7 @@
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row], [data-slot="quick-search"], [data-slot="workspace-switcher"] > summary, a[data-slot="workspace-switcher"]) {
     justify-content: center;
-    padding-inline: 0;
+    padding-inline: 0; /* mzizi-spacing-exempt: the icon rail, one icon in the middle of its row */
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-group"] + [data-slot="nav-group"] {
     border-top: 1px solid var(--border);
@@ -210,7 +210,7 @@
     display: block;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-head"] {
-    padding-inline: 0.25rem;
+    padding-inline: 0.25rem; /* mzizi-spacing-exempt: the icon rail, one mark in the middle */
   }
   /* What an app marks with `data-rail` at the foot stays in the rail, under the toggle. The rest has no room. */
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] {

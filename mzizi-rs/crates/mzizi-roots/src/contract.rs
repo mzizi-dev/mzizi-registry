@@ -5,7 +5,7 @@
 //! clause, so a port in another template language can prove it is the same component:
 //!
 //! ```
-//! use mzizi_roots::brand::mzizi_empty_state::CONTRACT;
+//! use mzizi_roots::components::empty_state::CONTRACT;
 //! use mzizi_roots::contract::{Case, Rendered};
 //!
 //! // The page your own templates write, in each state the contract names.
@@ -1293,11 +1293,14 @@ impl<'a> Case<'a> {
         let group = slot.map(|slot| format!("{slot}-group"));
         let mut used: Vec<&str> = Vec::new();
         for (state, rendered) in &self.states {
-            let own = rendered.attr("data-slot");
             // Several of the part stand in its own named group, and a state that draws nothing is an
-            // empty `<template>`: the same two that the TypeScript suites take.
-            let several = own.is_some() && own == group.as_deref();
-            if own != slot && !several && rendered.tag() != "template" {
+            // empty `<template>`: the same two that the TypeScript suites take. A contract that gives a
+            // state a slot of its own says which, and that clause is held below.
+            let drawn = rendered.attr("data-slot");
+            let several = drawn.is_some() && drawn == group.as_deref();
+            let own = format!("when {state} slot is ");
+            let has_own = self.contract.lines().any(|l| l.trim().starts_with(&own));
+            if !has_own && !several && rendered.tag() != "template" && drawn != slot {
                 out.push(format!("the `{state}` state renders a different data-slot"));
             }
             for e in rendered.elements() {
@@ -1374,253 +1377,276 @@ pub fn rows<T: Copy>(
 
 // ─── A CSS selector subset, for a contract's `checks` and `density` ────────────────────────
 
-/// One compound selector: an optional tag, `.class`es, `#id`, `[attr]` / `[attr="value"]` /
-/// `[attr*="value"]`s, `:first-child`, `:last-child`, `:empty` and `:not(…)` of one compound. Compounds are joined by
-/// `>`, `+`, `~` or a space. A selector outside this subset is an `Err`, which the caller turns
-/// into a failure (FM-12).
+/// One compound selector: an optional tag (or `*`), `.class`es, attributes (`[a]`, `[a="v"]`,
+/// `[a^="v"]`, `[a*="v"]`, `[a$="v"]`) and the pseudo-classes a contract uses: `:is(…)`,
+/// `:not(…)`, `:empty`, `:first-child`, `:last-child` and `:nth-child(n)`. A selector outside this subset
+/// is an `Err`, which the caller turns into a failure (FM-12).
 #[derive(Debug, Default)]
 struct Compound {
     tag: Option<String>,
     classes: Vec<String>,
-    attrs: Vec<(String, Option<String>)>,
-    /// `[attr*="value"]`: the value is somewhere in it.
-    holding: Vec<(String, String)>,
-    first: bool,
+    attrs: Vec<(String, Option<(char, String)>)>,
+    is: Vec<Vec<Complex>>,
+    not: Vec<Vec<Complex>>,
+    /// 1-based, from the front.
+    nth: Option<usize>,
     last: bool,
     empty: bool,
-    not: Vec<Compound>,
 }
 
-/// An element and where it stands among the elements beside it.
-struct Placed<'a> {
-    node: &'a Node,
-    /// Its parent's place in the list, or `None` at the top.
-    parent: Option<usize>,
-    /// How many elements stand before it.
-    before: usize,
-    last: bool,
+/// Compounds from left to right, each with what joins it to the one before: a space, `>`, `+`
+/// or `~`. The first has a space.
+type Complex = Vec<(char, Compound)>;
+
+fn outside(s: &str) -> String {
+    format!("selector `{s}` is outside the evaluated subset")
 }
 
-/// Every element under (and including) `root`, in document order.
-fn placed(root: &Node) -> Vec<Placed<'_>> {
-    fn walk<'a>(
-        node: &'a Node,
-        parent: Option<usize>,
-        before: usize,
-        last: bool,
-        out: &mut Vec<Placed<'a>>,
-    ) {
-        let Node::Element { children, .. } = node else {
-            return;
-        };
-        let at = out.len();
-        out.push(Placed {
-            node,
-            parent,
-            before,
-            last,
-        });
-        let inside: Vec<&Node> = children
-            .iter()
-            .filter(|n| matches!(n, Node::Element { .. }))
-            .collect();
-        for (n, child) in inside.iter().enumerate() {
-            walk(child, Some(at), n, n + 1 == inside.len(), out);
-        }
-    }
-    let mut out = Vec::new();
-    walk(root, None, 0, true, &mut out);
-    out
-}
-
-fn compound(selector: &str) -> Result<Compound, String> {
-    let s = selector.trim();
-    let outside = || format!("selector `{s}` is outside the evaluated subset");
-    let mut out = Compound::default();
-    let mut i = 0;
-    let b = s.as_bytes();
-    let ident = |i: &mut usize| {
-        let start = *i;
-        while *i < b.len() && (b[*i].is_ascii_alphanumeric() || b[*i] == b'-' || b[*i] == b'_') {
-            *i += 1;
-        }
-        s[start..*i].to_owned()
-    };
-    if i < b.len() && b[i].is_ascii_alphabetic() {
-        out.tag = Some(ident(&mut i));
-    }
-    while i < b.len() {
-        match b[i] {
-            b'.' => {
-                i += 1;
-                out.classes.push(ident(&mut i));
-            }
-            b'#' => {
-                i += 1;
-                out.attrs.push(("id".to_owned(), Some(ident(&mut i))));
-            }
-            b'[' => {
-                let end = s[i..]
-                    .find(']')
-                    .ok_or_else(|| format!("unclosed `[` in `{s}`"))?
-                    + i;
-                let inner = &s[i + 1..end];
-                match inner.split_once('=') {
-                    Some((k, v)) if k.ends_with('*') => out.holding.push((
-                        k.trim_end_matches('*').to_owned(),
-                        unquote(v.trim()).to_owned(),
-                    )),
-                    // `^=`, `$=`, `~=` and `|=` are not read.
-                    Some((k, _)) if k.ends_with(['^', '$', '~', '|']) => {
-                        return Err(outside());
-                    }
-                    Some((k, v)) => out
-                        .attrs
-                        .push((k.trim().to_owned(), Some(unquote(v.trim()).to_owned()))),
-                    None => out.attrs.push((inner.trim().to_owned(), None)),
+/// Where the bracket that `s` starts with closes, past any inside it and any quoted text.
+fn closing(s: &str) -> Result<usize, String> {
+    let (mut depth, mut quote) = (0_usize, None);
+    for (i, c) in s.char_indices() {
+        match (quote, c) {
+            (Some(q), _) if q == c => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '(' | '[') => depth += 1,
+            (None, ')' | ']') => {
+                depth -= 1;
+                if depth == 0 {
+                    return Ok(i);
                 }
-                i = end + 1;
             }
-            b':' => {
-                i += 1;
-                match ident(&mut i).as_str() {
-                    "first-child" => out.first = true,
+            _ => {}
+        }
+    }
+    Err(format!("an unclosed bracket in `{s}`"))
+}
+
+/// A name at the start of `s`, with `\:`-style escapes read, and how long it is there.
+fn ident(s: &str) -> (String, usize) {
+    let mut out = String::new();
+    let mut chars = s.char_indices();
+    while let Some((i, c)) = chars.next() {
+        match c {
+            '\\' => out.extend(chars.next().map(|(_, c)| c)),
+            c if c.is_ascii_alphanumeric() || matches!(c, '-' | '_') => out.push(c),
+            _ => return (out, i),
+        }
+    }
+    (out, s.len())
+}
+
+fn compound(s: &str) -> Result<Compound, String> {
+    let mut out = Compound::default();
+    let mut rest = s;
+    if let Some(after) = rest.strip_prefix('*') {
+        rest = after;
+    } else if rest.starts_with(|c: char| c.is_ascii_alphabetic()) {
+        let (tag, n) = ident(rest);
+        out.tag = Some(tag);
+        rest = &rest[n..];
+    }
+    while let Some(c) = rest.chars().next() {
+        match c {
+            '.' | '#' => {
+                let (name, n) = ident(&rest[1..]);
+                if c == '.' {
+                    out.classes.push(name);
+                } else {
+                    out.attrs.push(("id".to_owned(), Some(('=', name))));
+                }
+                rest = &rest[1 + n..];
+            }
+            '[' => {
+                let end = closing(rest)?;
+                let inner = &rest[1..end];
+                out.attrs.push(match inner.split_once('=') {
+                    None => (inner.trim().to_owned(), None),
+                    Some((k, v)) => {
+                        let op = k.chars().last().filter(|c| "^*$".contains(*c));
+                        let k = k.trim_end_matches(['^', '*', '$']).trim();
+                        let v = unquote(v.trim()).to_owned();
+                        (k.to_owned(), Some((op.unwrap_or('='), v)))
+                    }
+                });
+                rest = &rest[end + 1..];
+            }
+            ':' => {
+                let (name, n) = ident(&rest[1..]);
+                rest = &rest[1 + n..];
+                let inner = if rest.starts_with('(') {
+                    let end = closing(rest)?;
+                    let inner = &rest[1..end];
+                    rest = &rest[end + 1..];
+                    inner
+                } else {
+                    ""
+                };
+                match name.as_str() {
+                    "is" => out.is.push(selectors(inner)?),
+                    "not" => out.not.push(selectors(inner)?),
+                    "first-child" => out.nth = Some(1),
                     "last-child" => out.last = true,
                     "empty" => out.empty = true,
-                    "not" if s[i..].starts_with('(') => {
-                        let end = s[i..].find(')').ok_or_else(outside)? + i;
-                        out.not.push(compound(&s[i + 1..end])?);
-                        i = end + 1;
-                    }
-                    _ => return Err(outside()),
+                    "nth-child" => out.nth = Some(inner.trim().parse().map_err(|_| outside(s))?),
+                    _ => return Err(outside(s)),
                 }
             }
-            _ => return Err(outside()),
+            _ => return Err(outside(s)),
         }
     }
     Ok(out)
 }
 
-impl Compound {
-    fn matches(&self, at: &Placed) -> bool {
-        let e = at.node;
-        let Node::Element { children, .. } = e else {
-            return false;
+/// Read a selector list. Whitespace and commas inside `[…]` and `(…)` belong to that part.
+fn selectors(list: &str) -> Result<Vec<Complex>, String> {
+    let mut out: Vec<Complex> = vec![Vec::new()];
+    let mut joined = ' ';
+    let mut rest = list.trim();
+    while let Some(c) = rest.chars().next() {
+        match c {
+            ',' | '>' | '+' | '~' => {
+                let begun = out.last().is_some_and(|one| !one.is_empty());
+                if !begun || joined != ' ' {
+                    return Err(outside(list));
+                }
+                if c == ',' {
+                    out.push(Vec::new());
+                } else {
+                    joined = c;
+                }
+                rest = rest[1..].trim_start();
+            }
+            _ => {
+                let mut end = 0;
+                while let Some(c) = rest[end..].chars().next() {
+                    match c {
+                        '[' | '(' => end += closing(&rest[end..])? + 1,
+                        '\\' => end += 2,
+                        c if c.is_whitespace() || ",>+~".contains(c) => break,
+                        c => end += c.len_utf8(),
+                    }
+                }
+                let one = (joined, compound(&rest[..end])?);
+                out.last_mut().expect("a list has a first").push(one);
+                joined = ' ';
+                rest = rest[end..].trim_start();
+            }
+        }
+    }
+    if joined != ' ' || out.iter().any(Vec::is_empty) {
+        return Err(outside(list));
+    }
+    Ok(out)
+}
+
+/// An element, and where it is: its parent, and its place among the elements beside it.
+struct Placed<'a> {
+    node: &'a Node,
+    parent: Option<usize>,
+    /// The element before it, if there is one.
+    before: Option<usize>,
+    /// 1-based.
+    place: usize,
+    last: bool,
+}
+
+/// Every element under `root`, itself first, depth first.
+fn placed(root: &Node) -> Vec<Placed<'_>> {
+    fn add<'a>(out: &mut Vec<Placed<'a>>, parent: usize) {
+        let Node::Element { children, .. } = out[parent].node else {
+            return;
         };
+        let inside = children
+            .iter()
+            .filter(|n| matches!(n, Node::Element { .. }));
+        let count = inside.clone().count();
+        let mut before = None;
+        for (i, node) in inside.enumerate() {
+            let at = out.len();
+            out.push(Placed {
+                node,
+                parent: Some(parent),
+                before,
+                place: i + 1,
+                last: i + 1 == count,
+            });
+            before = Some(at);
+            add(out, at);
+        }
+    }
+    let mut out = vec![Placed {
+        node: root,
+        parent: None,
+        before: None,
+        place: 1,
+        last: true,
+    }];
+    add(&mut out, 0);
+    out
+}
+
+impl Compound {
+    fn matches(&self, all: &[Placed<'_>], at: usize) -> bool {
+        let e = all[at].node;
         self.tag.as_deref().is_none_or(|t| e.tag() == t)
+            && self.nth.is_none_or(|n| all[at].place == n)
+            && (!self.last || all[at].last)
+            && (!self.empty || matches!(e, Node::Element { children, .. } if children.is_empty()))
             && self.classes.iter().all(|k| {
                 e.attr("class")
                     .is_some_and(|v| v.split_whitespace().any(|w| w == k))
             })
-            && self.attrs.iter().all(|(k, v)| match v {
-                Some(v) => e.attr(k) == Some(v.as_str()),
-                None => e.attr(k).is_some(),
+            && self.attrs.iter().all(|(k, test)| {
+                let Some((op, v)) = test else {
+                    return e.attr(k).is_some();
+                };
+                e.attr(k).is_some_and(|is| match op {
+                    '^' => !v.is_empty() && is.starts_with(v),
+                    '*' => !v.is_empty() && is.contains(v),
+                    '$' => !v.is_empty() && is.ends_with(v),
+                    _ => is == v,
+                })
             })
-            && self
-                .holding
-                .iter()
-                .all(|(k, v)| e.attr(k).is_some_and(|has| has.contains(v.as_str())))
-            && (!self.first || at.before == 0)
-            && (!self.last || at.last)
-            && (!self.empty || children.is_empty())
-            && !self.not.iter().any(|c| c.matches(at))
+            && self.is.iter().all(|l| l.iter().any(|c| fits(c, all, at)))
+            && !self.not.iter().flatten().any(|c| fits(c, all, at))
     }
 }
 
-/// Split a selector into compounds, each with what joins it to the one before: `>` (child), `+`
-/// (next), `~` (after) or a space (inside). What is in `[…]`, `(…)` or quotes joins nothing.
-fn chain(selector: &str) -> Result<Vec<(char, Compound)>, String> {
-    let mut out = Vec::new();
-    let (mut cur, mut join, mut depth, mut quoted) = (String::new(), ' ', 0, false);
-    for ch in selector.trim().chars().chain([' ']) {
-        quoted ^= ch == '"';
-        if depth == 0 && !quoted && (ch.is_whitespace() || matches!(ch, '>' | '+' | '~')) {
-            if !cur.is_empty() {
-                out.push((join, compound(&cur)?));
-                cur.clear();
-                join = ' ';
-            }
-            if !ch.is_whitespace() {
-                if join != ' ' || out.is_empty() {
-                    return Err(format!(
-                        "selector `{selector}` is outside the evaluated subset"
-                    ));
-                }
-                join = ch;
-            }
-            continue;
-        }
-        match ch {
-            '[' | '(' => depth += 1,
-            ']' | ')' => depth -= 1,
-            _ => {}
-        }
-        cur.push(ch);
+/// Whether the element at `at` is what `complex` selects, read from its right end.
+fn fits(complex: &[(char, Compound)], all: &[Placed<'_>], at: usize) -> bool {
+    let Some(((joined, own), left)) = complex.split_last() else {
+        return true;
+    };
+    if !own.matches(all, at) {
+        return false;
     }
-    if join != ' ' || out.is_empty() {
-        return Err(format!(
-            "selector `{selector}` is outside the evaluated subset"
-        ));
+    if left.is_empty() {
+        return true;
     }
-    Ok(out)
+    let step = |i: usize| match joined {
+        ' ' | '>' => all[i].parent,
+        _ => all[i].before,
+    };
+    let once = matches!(joined, '>' | '+');
+    let mut next = step(at);
+    while let Some(i) = next {
+        if fits(left, all, i) {
+            return true;
+        }
+        next = if once { None } else { step(i) };
+    }
+    false
 }
 
-/// Every element under (and including) `root` that matches `selector`, in document order: a chain
-/// of compounds, or a list of chains with commas between.
+/// Every element under (and including) `root` that `selector` selects, in document order.
 pub fn select<'a>(root: &'a Node, selector: &str) -> Result<Vec<&'a Node>, String> {
+    let list = selectors(selector)?;
     let all = placed(root);
-    let mut hit = vec![false; all.len()];
-    let mut quoted = false;
-    for one in selector.split(|c| {
-        quoted ^= c == '"';
-        c == ',' && !quoted
-    }) {
-        let mut set: Vec<bool> = vec![true; all.len()];
-        for (n, (join, c)) in chain(one)?.into_iter().enumerate() {
-            let inside = |e: &Placed| {
-                let mut up = e.parent;
-                while let Some(at) = up {
-                    if set[at] {
-                        return true;
-                    }
-                    up = all[at].parent;
-                }
-                false
-            };
-            let beside = |e: &Placed, near: bool| {
-                all.iter().zip(&set).any(|(o, on)| {
-                    *on && o.parent == e.parent
-                        && e.parent.is_some()
-                        && if near {
-                            o.before + 1 == e.before
-                        } else {
-                            o.before < e.before
-                        }
-                })
-            };
-            set = all
-                .iter()
-                .map(|e| {
-                    c.matches(e)
-                        && (n == 0
-                            || match join {
-                                '>' => e.parent.is_some_and(|p| set[p]),
-                                '+' => beside(e, true),
-                                '~' => beside(e, false),
-                                _ => inside(e),
-                            })
-                })
-                .collect();
-        }
-        for (hit, on) in hit.iter_mut().zip(set) {
-            *hit |= on;
-        }
-    }
-    Ok(all
-        .iter()
-        .zip(hit)
-        .filter(|(_, on)| *on)
-        .map(|(e, _)| e.node)
+    Ok((0..all.len())
+        .filter(|&at| list.iter().any(|one| fits(one, &all, at)))
+        .map(|at| all[at].node)
         .collect())
 }
 

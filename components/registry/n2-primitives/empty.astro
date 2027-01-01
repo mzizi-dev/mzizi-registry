@@ -1,0 +1,31 @@
+---
+/**
+ * Empty. Nothing here yet: what belongs here, and how to add it.
+ *
+ * The markup is the Rust build's own (`empty.rs`): this file only puts it in the page. It carries
+ * no class: the look is in `styles/pattern/mzizi-feedback.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** What is not here yet. */
+  title: string;
+  /** What belongs here, and how to add it. */
+  message?: string;
+  /** Its picture. */
+  icon?: IconName;
+  /** The level of the heading. */
+  level?: 2 | 3 | 4;
+  /** `plain` has no fill, for standing inside a card. */
+  look?: "card" | "plain";
+  /** `compact` is for a small place, such as a list in a card. */
+  size?: "default" | "compact";
+}
+const slots = Astro.slots.has("default")
+  ? { default: await Astro.slots.render("default") }
+  : undefined;
+const html = draw("empty", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

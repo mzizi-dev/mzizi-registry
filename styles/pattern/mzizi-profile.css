@@ -19,7 +19,7 @@
  *   --attestation-business-container --attestation-business-on-container
  *   --attestation-community-container --attestation-community-on-container
  *   --attestation-domain-container --attestation-domain-on-container
- *   --background --border --border-control --card --destructive --elevation-md
+ *   --background --border --border-control --card --destructive --destructive-text --elevation-md
  *   --elevation-soft --exp-storm --font-family-serif --foreground --fs-body --fs-small
  *   --heritage-baobab --heritage-river --input --mineral-cobalt-light --mineral-copper-light
  *   --mineral-gold-light --mineral-malachite-light --mineral-sodalite-light
@@ -98,13 +98,16 @@
 }
 
 [data-slot="profile-loading"],
+/* One failed version, the same as the search view's: what went wrong, and the way to try again. */
 [data-slot="profile-failed"] {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: var(--space-card-dense);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem;
   font-size: var(--fs-body);
+  & > p { flex: 1 1 14rem; margin: 0; color: var(--destructive-text); font-weight: 500; }
+  [data-slot="settings-group-card"]:not([data-rows]) & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
 }
 [data-slot="profile-bone"] {
   width: 11rem;
@@ -160,7 +163,7 @@
     overflow-wrap: anywhere;
   }
   & [data-slot="profile-loading"],
-  & [data-slot="profile-failed"] { align-items: center; padding: 0; } /* mzizi-spacing-exempt: the card's body carries the inset */
+  & [data-slot="profile-failed"] { flex-direction: column; flex-wrap: nowrap; align-items: center; padding: 0; & > p { flex: none; } } /* mzizi-spacing-exempt: the card's body carries the inset */
 }
 
 [data-slot="profile-band"] {
@@ -353,14 +356,46 @@
 [data-slot="profile-tab-list"] {
   display: flex;
   gap: 0; /* mzizi-spacing-exempt: the tabs share the bar's line, and each carries its own inset */
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 -1px var(--border);
+}
+/* One row where the names don't fit: it scrolls sideways in its own box, never the page, and only the side that holds
+   more fades. `setupTabRows` allows it with `data-row="scroll"`, and keeps the chosen tab and the one with the focus
+   clear of the fade. Without it the row wraps, so nothing is out of sight. It also wraps where the device asks for
+   more contrast, forced colours or less motion, where the text is at 175% or more (the sum is under zero until a rem
+   is 28px), and where a browser can't tell which side has more. */
+@property --row-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --row-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tab-row {
+  0%, 2% { --row-start: 0px; --row-end: 1.75rem; } /* 2%: a browser may stop a pixel short of an end */
+  10% { --row-start: 1.75rem; }
+  90% { --row-end: 1.75rem; }
+  98%, 100% { --row-start: 1.75rem; --row-end: 0px; }
+}
+[data-slot="profile-tab-list"] {
+  --tab-row: wrap;
+  --tab-room: 0px;
+  flex-wrap: var(--tab-row);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+  &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+    @supports (animation-timeline: scroll()) {
+      &[data-row="scroll"] {
+        --tab-row: nowrap;
+        animation: tab-row auto linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+  }
 }
 
 [data-slot="profile-tab"] {
   flex: 1 1 auto;
   min-height: 3.0625rem;
-  padding-inline: 0.3125rem; /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar, so four show on a small phone */
+  padding-inline: max(0.5625rem, 0.5625rem + var(--tab-room)); /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar */
   border: 0;
   border-bottom: 3px solid transparent;
   background-color: transparent;
@@ -368,6 +403,7 @@
   font-family: inherit;
   font-size: var(--fs-small);
   overflow-wrap: anywhere;
+  white-space: var(--tab-row);
   cursor: pointer;
   &[data-state="active"] {
     border-bottom-color: var(--primary);
@@ -527,7 +563,7 @@ a[data-slot="mzizi-settings-row"] {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-[data-slot="settings-row-label"] { font-weight: 500; }
+[data-slot="settings-row-label"] { font-weight: 600; }
 [data-slot="settings-row-description"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="settings-row-note"] { color: var(--foreground); font-size: var(--fs-small); font-weight: 500; }
 [data-slot="settings-row-control"] {
@@ -581,6 +617,7 @@ a[data-slot="mzizi-settings-row"] {
   overflow-wrap: anywhere;
 }
 
+[data-slot="profile-row-text"] > span:first-child { font-weight: 600; }
 /* Two lines of a name, and the place it leads to has the rest. */
 a[data-slot="profile-row"] > [data-slot="profile-row-text"] > span:first-child {
   display: -webkit-box;
@@ -1006,7 +1043,6 @@ a[data-slot="profile-row"] > [data-slot="profile-row-text"] > span:first-child {
 }
 [data-slot="settings-layout"]:not([data-portal]) [data-slot="settings-nav"] {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5625rem;
   & ul { display: flex; flex-wrap: wrap; gap: 0.1875rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: a row of links, each with its own inset */
   & [data-slot="settings-nav-group-label"] { margin: 0; padding: 0.4375rem 0.875rem; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 600; }
@@ -1029,17 +1065,50 @@ a[data-slot="profile-row"] > [data-slot="profile-row-text"] > span:first-child {
     &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   }
   @media (max-width: 47.999rem) {
-    /* On a phone the items are one row that wraps, and the groups are named for a screen reader only. */
+    /* On a phone the items are one row of tabs, and the groups are named for a screen reader only. */
+    gap: 0; /* mzizi-spacing-exempt: the items share the row's line, and each carries its own inset */
+    box-shadow: inset 0 -1px var(--border);
     & > div,
     & ul { display: contents; }
     & [data-slot="settings-nav-group-label"] { position: absolute; width: 1px; height: 1px; overflow: hidden; padding: 0; clip-path: inset(50%); white-space: nowrap; } /* mzizi-spacing-exempt: not shown */
-    & [data-slot="settings-nav-item"] { background-color: var(--card); box-shadow: var(--elevation-soft); }
-    & [data-slot="settings-nav-item"][aria-current="page"] { background-color: var(--primary); color: var(--primary-foreground); }
+    & li { display: flex; }
+    & [data-slot="settings-nav-item"] {
+      min-height: 3.0625rem;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      padding-inline: max(0.5625rem, 0.875rem + var(--tab-room));
+      font-size: var(--fs-small);
+      white-space: var(--tab-row);
+      & > svg { display: none; } /* the words alone, so that more of the row shows */
+      &[aria-current="page"] { border-bottom-color: var(--primary); background-color: transparent; color: color-mix(in oklab, var(--primary) 85%, var(--foreground)); }
+    }
   }
   @media (min-width: 48rem) {
     flex-direction: column;
     gap: 0.875rem;
     & ul { flex-direction: column; }
+  }
+}
+@media (max-width: 47.999rem) {
+  [data-slot="settings-layout"]:not([data-portal]) [data-slot="settings-nav"] {
+    --tab-row: wrap;
+    --tab-room: 0px;
+    flex-wrap: var(--tab-row);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1.75rem;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+    &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+      @supports (animation-timeline: scroll()) {
+        &[data-row="scroll"] {
+          --tab-row: nowrap;
+          animation: tab-row auto linear both;
+          animation-timeline: scroll(self inline);
+        }
+      }
+    }
   }
 }
 [data-slot="settings-nav-empty"] { margin: 0; padding: 0.4375rem 0.875rem; color: var(--muted-foreground); }

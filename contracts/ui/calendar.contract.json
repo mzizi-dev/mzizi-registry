@@ -1,0 +1,339 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/calendar",
+  "title": "Calendar",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "pattern",
+  "summary": "A month to choose a day from, in a form. Each day is a radio button, so the form sends it with no script.",
+  "implementations": {
+    "astro": {
+      "registry": "calendar",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Calendar.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "calendar",
+      "identity": "contract"
+    },
+    "related": ["mzizi-calendar", "date-picker", "date-range-picker"]
+  },
+  "props": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": false,
+      "default": "Date",
+      "description": "What the day is for."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "date",
+      "description": "Its name in the form."
+    },
+    {
+      "name": "chosen",
+      "type": "string",
+      "required": false,
+      "description": "The day chosen already."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "required": false,
+      "description": "Today where the person is: \"2027-01-31\". The calendar has no clock."
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "required": false,
+      "description": "The month shown: \"2027-01\". The chosen day's, or today's, unless it is given."
+    },
+    {
+      "name": "first",
+      "type": "string",
+      "required": false,
+      "description": "The first day that can be chosen."
+    },
+    {
+      "name": "last",
+      "type": "string",
+      "required": false,
+      "description": "The last day that can be chosen."
+    },
+    {
+      "name": "closed",
+      "type": "string[]",
+      "required": false,
+      "description": "Days that cannot be chosen."
+    },
+    {
+      "name": "weekStart",
+      "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 0,
+      "values": [0, 1, 2, 3, 4, 5, 6],
+      "description": "The day a week starts on. Sunday is 0."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "A line under it that says what it is for, or how to answer."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the answer, in words."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The form is not sent without a day."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Nothing can be changed."
+    },
+    {
+      "name": "words",
+      "type": "{ months?: string[]; weekdays?: string[]; weekdaysShort?: string[]; title?: string; day?: string; today?: string; mark?: string; marks?: string }",
+      "required": false,
+      "description": "The names of the months and days and what is said of a day, for another language. `calendarWords(locale)` makes them on a server."
+    },
+    {
+      "name": "labels",
+      "type": "{ previous?: string; next?: string }",
+      "required": false,
+      "description": "The names of the buttons that turn the month, for another language."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "The id the parts' are built from. The name, unless it is given."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Which days can be chosen, what each is called and which months can be reached are in `mzizi_core::forms::calendar`, in Rust, for both calendars. The cases it is held to are in `__tests__/fixtures/core/calendar.cases.json`.",
+    "It is always six weeks, so a month never moves what is under it.",
+    "With no script, the buttons that turn the month send the form with `month`, without checking it, and the app gives the page back on that month. With the script the month turns in place, and is said.",
+    "A day outside the month is shown, and cannot be chosen there.",
+    "The day chosen is kept when the month turns, and the form still sends it.",
+    "Enter in a field of the form sends the form. It never turns the month.",
+    "The app hears `mzizi:changed` and `mzizi:month` from it, each with { month, chosen }.",
+    "The hint and what is wrong are tied to the group.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "today": "2027-01-01",
+        "chosen": "2027-01-15",
+        "legend": "Event date"
+      }
+    },
+    "limits": {
+      "props": {
+        "today": "2027-01-01",
+        "first": "2027-01-10",
+        "last": "2027-02-05",
+        "closed": ["2027-01-15"],
+        "weekStart": 1,
+        "required": true
+      }
+    },
+    "error": {
+      "props": {
+        "today": "2027-01-01",
+        "hint": "Within six months.",
+        "error": "Choose a day after today."
+      }
+    },
+    "localised": {
+      "props": {
+        "today": "2027-01-01",
+        "words": {
+          "months": [
+            "Ndira",
+            "Kukadzi",
+            "Kurume",
+            "Kubvumbi",
+            "Chivabvu",
+            "Chikumi",
+            "Chikunguru",
+            "Nyamavhuvhu",
+            "Gunyana",
+            "Gumiguru",
+            "Mbudzi",
+            "Zvita"
+          ],
+          "weekdays": [
+            "Svondo",
+            "Muvhuro",
+            "Chipiri",
+            "Chitatu",
+            "China",
+            "Chishanu",
+            "Mugovera"
+          ],
+          "weekdaysShort": ["Svo", "Muv", "Chp", "Cht", "Chn", "Chs", "Mug"],
+          "today": "nhasi"
+        },
+        "labels": {
+          "previous": "Mwedzi wapfuura",
+          "next": "Mwedzi unotevera"
+        },
+        "legend": "Zuva",
+        "weekStart": 1
+      }
+    },
+    "turned": {
+      "props": {
+        "today": "2027-01-01",
+        "chosen": "2027-01-15",
+        "month": "2027-02",
+        "required": true
+      }
+    },
+    "disabled": {
+      "props": {
+        "today": "2027-01-01",
+        "chosen": "2027-01-15",
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "group (fieldset), named by what the day is for",
+      "table, named by the month",
+      "radio, one for each day",
+      "status (the month, when it turns)"
+    ],
+    "keyboard": [
+      "Tab reaches the day chosen, or the first; the arrow keys move between days.",
+      "Tab reaches the buttons that turn the month."
+    ],
+    "focus": ["`--ring` focus ring round the day."],
+    "aria": [
+      "Each day is named in full: \"Friday 1 January 2027, today\".",
+      "Each column is named with the whole name of its day."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.8",
+      "3.3.1",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--foreground",
+      "--muted-foreground",
+      "--card",
+      "--ring",
+      "--destructive-text"
+    ],
+    "brandOverlay": "The day chosen and today are `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Choosing a day and sending it. Turning the month goes to the server.",
+    "with": "The month turns in place, with the rules in the page."
+  },
+  "responsive": [
+    "Seven equal columns. On a 320px screen each day still holds 24px, and 45px from 360px."
+  ],
+  "contract": "contract\n  slot is \"calendar\"\n  when default shows legend \"Event date\"\n  when default shows caption \"January 2027\"\n  when localised shows caption \"Ndira 2027\"\nend",
+  "checks": [
+    {
+      "say": "Six weeks of seven days.",
+      "state": "*",
+      "select": "tbody > tr > td",
+      "count": 42
+    },
+    {
+      "say": "Each day is a radio button with its whole name.",
+      "select": "input[type=\"radio\"][name=\"date\"][aria-label=\"Friday 1 January 2027, today\"]",
+      "count": 1,
+      "attr": {
+        "value": "2027-01-01"
+      }
+    },
+    {
+      "say": "The day chosen is checked.",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "value": "2027-01-15"
+      }
+    },
+    {
+      "say": "A day outside the limits cannot be chosen.",
+      "state": "limits",
+      "select": "input[value=\"2027-01-09\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "Nor a day that is closed.",
+      "state": "limits",
+      "select": "input[value=\"2027-01-15\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "A month that cannot be reached is not offered.",
+      "state": "limits",
+      "select": "button[name=\"month\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "The month after is one press away, with no script.",
+      "select": "button[type=\"submit\"][name=\"month\"][value=\"2027-02\"][formnovalidate]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong is tied to the group.",
+      "state": "error",
+      "select": "fieldset[aria-describedby=\"date-hint date-error\"]",
+      "count": 1
+    },
+    {
+      "say": "Each column has the whole name of its day.",
+      "state": "localised",
+      "select": "th[scope=\"col\"][abbr=\"Muvhuro\"]",
+      "count": 1
+    },
+    {
+      "say": "A day in another month than the one shown is still sent.",
+      "state": "turned",
+      "select": "input[type=\"hidden\"][name=\"date\"][value=\"2027-01-15\"]",
+      "count": 1
+    },
+    {
+      "say": "And then no other is asked for.",
+      "state": "turned",
+      "select": "input[required]",
+      "absent": true
+    }
+  ]
+}

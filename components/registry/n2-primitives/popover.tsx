@@ -4,6 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return (
@@ -23,8 +24,13 @@ function PopoverContent({
   className,
   align = "center",
   sideOffset = 4,
+  label = "This part",
+  children,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -36,7 +42,9 @@ function PopoverContent({
           className
         )}
         {...props}
-      />
+      >
+        <SectionErrorBoundary section={label} look="plain">{children}</SectionErrorBoundary>
+      </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )
 }

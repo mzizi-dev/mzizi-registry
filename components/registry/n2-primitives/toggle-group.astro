@@ -1,0 +1,35 @@
+---
+/**
+ * ToggleGroup. A few toggles that belong together: one of them, or any of them. One of them is a
+ * set of radio buttons; any of them is a set of checkboxes.
+ *
+ * The markup is the Rust build's own (`toggle-group.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-actions.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** What is chosen here. */
+  legend: string;
+  /** The name they share in the form. */
+  name: string;
+  /** The toggles, in order. */
+  options: { value: string; label: string; icon?: IconName; disabled?: boolean }[];
+  /** What is on. One of them where `type` is `single`. */
+  value?: string | string[];
+  /** One of them, or any of them. */
+  type?: "single" | "multiple";
+  /** Draw the legend above them. A screen reader always has it. */
+  showLegend?: boolean;
+  /** Side by side, or one under another. */
+  orientation?: "horizontal" | "vertical";
+  /** How tall it is drawn. What a finger can press is never under the Bundu floor. */
+  size?: "default" | "sm";
+  /** None can be pressed. */
+  disabled?: boolean;
+}
+const html = draw("toggle-group", Astro.props);
+---
+
+<Fragment set:html={html} />

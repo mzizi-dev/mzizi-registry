@@ -17,7 +17,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-shell.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::json::{Json, count, need, said};
@@ -57,6 +57,9 @@ pub struct Action {
     pub label: Option<String>,
     /// It is the button of the page being shown.
     pub active: bool,
+    /// Left out under 48rem: a phone has it as the round button beside its menu, and the name keeps
+    /// its line.
+    pub wide: bool,
 }
 
 impl Action {
@@ -67,6 +70,7 @@ impl Action {
             leads,
             label: None,
             active: false,
+            wide: false,
         }
     }
 }
@@ -353,6 +357,7 @@ fn button(
             ("title", Some(label)),
             ("aria-current", action.active.then_some("page")),
             ("data-slot", Some("header-icon")),
+            ("data-wide", action.wide.then_some("")),
         ],
         children,
     )
@@ -394,6 +399,7 @@ fn action(value: &Json) -> Result<Option<Action>, Error> {
         },
         label: said(value, "label"),
         active: value.get("active").is_true(),
+        wide: value.get("wide").is_true(),
     }))
 }
 

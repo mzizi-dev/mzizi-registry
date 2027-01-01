@@ -1,0 +1,263 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/notification-item",
+  "title": "MziziNotificationItem",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "One thing that happened, in a list of them: who, what, when, and whether it was read.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-notification-item",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziNotificationItem.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-notification-item",
+      "identity": "contract"
+    },
+    "related": ["mzizi-notification-center", "notification-list"]
+  },
+  "props": [
+    {
+      "name": "kind",
+      "type": "\"like\" | \"comment\" | \"follow\" | \"event\" | \"verification\" | \"trust\" | \"achievement\" | \"alert\" | \"commerce\" | \"news\" | \"place\" | \"system\"",
+      "required": false,
+      "default": "system",
+      "values": [
+        "like",
+        "comment",
+        "follow",
+        "event",
+        "verification",
+        "trust",
+        "achievement",
+        "alert",
+        "commerce",
+        "news",
+        "place",
+        "system"
+      ],
+      "description": "What it is about. It picks the picture and the tone."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "What happened."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "More about it, two lines at most."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "description": "When, in words: \"2 hours ago\"."
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false,
+      "description": "The same for a machine."
+    },
+    {
+      "name": "read",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It was read."
+    },
+    {
+      "name": "unreadLabel",
+      "type": "string",
+      "required": false,
+      "default": "Unread",
+      "description": "Said before one that was not."
+    },
+    {
+      "name": "actor",
+      "type": "string",
+      "required": false,
+      "description": "Who did it. Two letters stand for a person with no picture."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "Their picture."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Where it goes."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is not here yet."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It could not be fetched, or it is gone."
+    },
+    {
+      "name": "stateText",
+      "type": "string",
+      "required": false,
+      "default": "This notification couldn't load.",
+      "description": "What is said then."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The whole row goes where its title goes, and a screen reader hears one link.",
+    "One that was not read has a dot, and says so before its title.",
+    "The picture, the tone and the two letters are in `mzizi_core::feedback::notification`. Nothing is downloaded for them.",
+    "While it loads, the row has the room it will have.",
+    "One that cannot load takes its own row and no more.",
+    "It carries no class of its own: `styles/pattern/mzizi-feedback.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "kind": "comment",
+        "title": "Tariro answered you",
+        "message": "See you at the gate at six.",
+        "time": "2 hours ago",
+        "datetime": "2027-01-01T08:00:00+02:00",
+        "actor": "Tariro Moyo",
+        "href": "/c/12"
+      }
+    },
+    "read": {
+      "props": {
+        "kind": "event",
+        "title": "Mbira night is tomorrow",
+        "time": "Yesterday",
+        "read": true
+      }
+    },
+    "picture": {
+      "props": {
+        "kind": "follow",
+        "title": "Rudo anokutevera",
+        "time": "Nhasi",
+        "actor": "Rudo",
+        "image": "/rudo.jpg",
+        "unreadLabel": "Hazvisati zvaverengwa"
+      }
+    },
+    "loading": {
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "props": {
+        "state": "failed"
+      }
+    },
+    "unsafe": {
+      "props": {
+        "title": "Look",
+        "time": "Today",
+        "href": "javascript:alert(1)",
+        "image": "javascript:alert(1)"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["listitem's content: an article with one link"],
+    "keyboard": ["Tab reaches the link."],
+    "focus": ["`--ring` focus ring round the whole row."],
+    "aria": ["The pictures are decorative: the title says who and what."],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "1.4.3", "2.4.4", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--primary",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "The dot is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "The words wrap beside the picture; the time goes under them."
+  ],
+  "contract": "contract\n  slot is \"mzizi-notification-item\"\n  when default shows a \"Tariro answered you\"\n  when default shows time \"2 hours ago\"\n  when failed shows p \"This notification couldn't load.\"\nend",
+  "checks": [
+    {
+      "say": "It is one link.",
+      "select": "a[href=\"/c/12\"]",
+      "count": 1
+    },
+    {
+      "say": "Unread is said.",
+      "select": "[data-slot=\"notification-unread\"]",
+      "count": 1,
+      "text": "Unread"
+    },
+    {
+      "say": "Read is not.",
+      "state": "read",
+      "select": "[data-slot=\"notification-unread\"]",
+      "absent": true
+    },
+    {
+      "say": "Two letters stand for a person.",
+      "select": "[data-slot=\"notification-initials\"]",
+      "count": 1,
+      "text": "TM"
+    },
+    {
+      "say": "A picture stands in their place.",
+      "state": "picture",
+      "select": "img[src=\"/rudo.jpg\"][alt=\"\"]",
+      "count": 1
+    },
+    {
+      "say": "The time is for a machine too.",
+      "select": "time[datetime=\"2027-01-01T08:00:00+02:00\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads it says so.",
+      "state": "loading",
+      "select": "[aria-busy=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "unsafe",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "A picture that runs one too.",
+      "state": "unsafe",
+      "select": "img",
+      "absent": true
+    }
+  ]
+}

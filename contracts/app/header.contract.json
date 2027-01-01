@@ -78,7 +78,7 @@
       "name": "icons",
       "type": "HeaderIcons",
       "required": false,
-      "description": "The icon group: `search`, `action` and `profile`, always drawn in that order. Leave out what the product does not have: a site with no sign-in has no `profile`. `profile` takes `avatarUrl` and `unread`."
+      "description": "The icon group: `search`, `action` and `profile`, always drawn in that order. Leave out what the product does not have: a site with no sign-in has no `profile`. `profile` takes `avatarUrl` and `unread`. An icon with `wide` is left out under 48rem: a phone has that action as the round button beside its menu, so the name keeps its line."
     },
     {
       "name": "strip",

@@ -39,15 +39,30 @@ interface Props {
   isCritical?: boolean;
   /** `compact` is the one-row badge. */
   size?: "default" | "compact";
+  /** Every word on it, for another language. `{version}` and `{currentVersion}` are filled in. */
+  labels?: Partial<typeof words>;
 }
-const { id = "update-prompt", visible = false, version, currentVersion, isCritical = false, size = "default" } = Astro.props;
+const words = {
+  title: "Update available",
+  critical: "Critical update required",
+  ready: "Version {version} is ready.",
+  both: "Version {version} is ready. You have {currentVersion}.",
+  unknown: "A new version is ready.",
+  refresh: "Refresh to get the latest improvements.",
+  required: "This update is required to continue.",
+  short: "Version {version}",
+  update: "Update",
+  later: "Later",
+};
+const { id = "update-prompt", visible = false, version, currentVersion, isCritical = false, size = "default", labels } = Astro.props;
+const say = { ...words, ...labels };
 const compact = size === "compact" && !isCritical;
-const title = isCritical ? "Critical update required" : "Update available";
-const next = isCritical ? "This update is required to continue." : "Refresh to get the latest improvements.";
+const title = isCritical ? say.critical : say.title;
+const next = isCritical ? say.required : say.refresh;
 // The line under the title, with a version and without one. {version} is filled in here or by the script.
-const known = compact ? "Version {version}" : `Version {version} is ready. ${next}`;
-const unknown = compact ? "" : `A new version is ready. ${next}`;
-const both = `Version {version} is ready. You have {currentVersion}.${isCritical ? ` ${next}` : ""}`;
+const known = compact ? say.short : `${say.ready} ${next}`;
+const unknown = compact ? "" : `${say.unknown} ${next}`;
+const both = `${say.both}${isCritical ? ` ${next}` : ""}`;
 // Replace once so text inside a version can never become a second placeholder.
 const body = !version ? unknown : (currentVersion ? both : known).replace(
   /\{(version|currentVersion)\}/g, (_, key) => key === "version" ? version : currentVersion ?? "",
@@ -78,8 +93,8 @@ const body = !version ? unknown : (currentVersion ? both : known).replace(
     {visible && body && <p id={`${id}-body`} data-slot="update-prompt-body">{body}</p>}
   </div>
   <div data-slot="update-prompt-actions" hidden={!visible}>
-    <button type="button" data-slot="update-prompt-update">Update</button>
-    {!isCritical && <button type="button" data-slot="update-prompt-later">Later</button>}
+    <button type="button" data-slot="update-prompt-update">{say.update}</button>
+    {!isCritical && <button type="button" data-slot="update-prompt-later">{say.later}</button>}
   </div>
 </div>
 

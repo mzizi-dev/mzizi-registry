@@ -1,0 +1,40 @@
+---
+/**
+ * MziziAlertBanner. Something that matters where a person is: the weather, their account, a
+ * service. How serious it is stands in words, with an icon, on a soft fill.
+ *
+ * The markup is the Rust build's own (`mzizi-alert-banner.rs`): this file only puts it in the page.
+ * It carries no class: the look is in `styles/pattern/mzizi-feedback.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** How serious it is. */
+  severity: "watch" | "moderate" | "severe";
+  /** What kind it is: "Flood". */
+  type: string;
+  /** What is happening. */
+  headline: string;
+  /** More about it. */
+  description?: string;
+  /** Where. */
+  areas?: string[];
+  /** When, in words: "Until 18:00 on Saturday". */
+  valid?: string;
+  /** What to do. */
+  instructions?: string;
+  /** Where to read more. */
+  href?: string;
+  /** The words on that link. */
+  details?: string;
+  /** Where closing it goes. Left out, it cannot be closed. It is sent with post. */
+  dismiss?: string;
+  /** What closing it is called. */
+  dismissLabel?: string;
+  /** How serious it is, in words, for another language. */
+  labels?: { watch?: string; moderate?: string; severe?: string; areas?: string };
+}
+const html = draw("mzizi-alert-banner", Astro.props);
+---
+
+<Fragment set:html={html} />

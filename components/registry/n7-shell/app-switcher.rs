@@ -8,7 +8,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-navigation.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::json::{Json, need, said};

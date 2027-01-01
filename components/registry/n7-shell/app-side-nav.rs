@@ -17,7 +17,7 @@
 //! Unstyled: `styles/pattern/mzizi-sidebar.css` draws it, and `styles/pattern/mzizi-frame.css` makes
 //! the rail and the tooltips work.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::navigation::places::{Group, Place, count_text, current, groups};

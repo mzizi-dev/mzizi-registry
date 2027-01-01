@@ -98,7 +98,7 @@
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
 [data-slot="app-switcher-words"] { display: grid; min-width: 0; overflow-wrap: anywhere; }
-[data-slot="app-switcher-name"] { font-weight: 500; }
+[data-slot="app-switcher-name"] { font-weight: 600; }
 [data-slot="app-switcher-here"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="app-switcher-empty"] { margin: 0; padding: 0.4375rem 0.875rem 0.875rem; color: var(--muted-foreground); }
 
@@ -192,7 +192,6 @@
   /* A track, and the chosen tab stands on it. */
   & > [data-slot="tabs-list"] {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.1875rem; /* mzizi-spacing-exempt: the tabs share one track, and each carries its own inset */
     align-self: flex-start;
     box-sizing: border-box;
@@ -205,9 +204,42 @@
     align-self: stretch;
     gap: 0; /* mzizi-spacing-exempt: the tabs share the bar's line, and each carries its own inset */
     padding: 0; /* mzizi-spacing-exempt: as above */
-    border-bottom: 1px solid var(--border);
     border-radius: 0;
     background-color: transparent;
+    box-shadow: inset 0 -1px var(--border);
+  }
+}
+/* One row where the names don't fit: it scrolls sideways in its own box, never the page, and only the side that holds
+   more fades. `setupTabRows` allows it with `data-row="scroll"`, and keeps the chosen tab and the one with the focus
+   clear of the fade. Without it the row wraps, so nothing is out of sight. It also wraps where the device asks for
+   more contrast, forced colours or less motion, where the text is at 175% or more (the sum is under zero until a rem
+   is 28px), and where a browser can't tell which side has more. */
+@property --row-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --row-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tab-row {
+  0%, 2% { --row-start: 0px; --row-end: 1.75rem; } /* 2%: a browser may stop a pixel short of an end */
+  10% { --row-start: 1.75rem; }
+  90% { --row-end: 1.75rem; }
+  98%, 100% { --row-start: 1.75rem; --row-end: 0px; }
+}
+[data-slot="tabs"][data-link] > [data-slot="tabs-list"] {
+  --tab-row: wrap;
+  --tab-room: 0px;
+  flex-wrap: var(--tab-row);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+  &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+    @supports (animation-timeline: scroll()) {
+      &[data-row="scroll"] {
+        --tab-row: nowrap;
+        animation: tab-row auto linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
   }
 }
 [data-slot="tabs"][data-link] [data-slot="tabs-trigger"] {
@@ -217,11 +249,13 @@
   gap: 0.4375rem;
   box-sizing: border-box;
   min-height: 2.8125rem;
-  padding-inline: 0.875rem;
+  padding-inline: max(0.5625rem, 0.875rem + var(--tab-room));
   border-radius: 9999px;
   color: var(--foreground);
   font-size: var(--fs-small);
   font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: var(--tab-row);
   text-decoration: none;
   cursor: pointer;
   @media (hover: hover) { &[href]:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
@@ -232,7 +266,6 @@
   @media (forced-colors: active) { &[data-state="active"] { outline: 2px solid Highlight; outline-offset: -2px; } }
 }
 [data-slot="tabs"][data-link] [data-variant="line"] > [data-slot="tabs-trigger"] {
-  margin-bottom: -1px; /* mzizi-spacing-exempt: the line under the chosen tab lies on the bar's own */
   border-bottom: 3px solid transparent;
   border-radius: 0;
   &[data-state="active"] { border-bottom-color: var(--primary); background-color: transparent; box-shadow: none; }
@@ -248,12 +281,11 @@
   [data-slot="tabs"][data-link][data-orientation="vertical"] {
     flex-direction: row;
     align-items: flex-start;
-    & > [data-slot="tabs-list"] { flex: 0 0 14rem; flex-direction: column; align-items: stretch; border-radius: calc(var(--radius-unit) * 3); }
+    & > [data-slot="tabs-list"] { flex: 0 0 14rem; flex-direction: column; align-items: stretch; overflow: visible; border-radius: calc(var(--radius-unit) * 3); animation: none; }
     & > [data-slot="tabs-content"] { flex: 1; }
-    & [data-slot="tabs-trigger"] { justify-content: flex-start; border-radius: calc(var(--radius-unit) * 2); }
-    & > [data-variant="line"] { border-bottom: 0; }
+    & [data-slot="tabs-trigger"] { justify-content: flex-start; border-radius: calc(var(--radius-unit) * 2); white-space: normal; }
+    & > [data-variant="line"] { box-shadow: none; }
     & [data-variant="line"] > [data-slot="tabs-trigger"] {
-      margin-bottom: 0;
       border-bottom: 0;
       &[data-state="active"] { background-color: color-mix(in oklab, var(--primary) 10%, transparent); }
     }
@@ -385,7 +417,7 @@
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
 [data-slot="search-view-text"] { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-[data-slot="search-view-heading"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4375rem; }
+[data-slot="search-view-heading"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4375rem; } /* mzizi-spacing-exempt: a name and its marks, wrapped as the lines of one text */
 /* Two lines of a name, and the place it leads to has the rest. */
 [data-slot="search-view-title"] {
   display: -webkit-box;
@@ -393,7 +425,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   min-width: 0;
-  font-weight: 500;
+  font-weight: 600;
 }
 [data-slot="search-view-subtitle"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="search-view-tag"] { flex-shrink: 0; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 600; }

@@ -2,14 +2,15 @@
 //!
 //! The Rust build of `contracts/app/tab-nav.contract.json`: the views of one page as links, so each
 //! view has its own address, the Back button works, and nothing needs a script. It draws the same
-//! bar as the tabs of Profile and Settings. The bar wraps on a narrow screen, so no view is hidden
-//! off the side.
+//! bar as the tabs of Profile and Settings. Where the names don't
+//! fit, `setupTabRows` of `shell-parts.ts` lets the bar scroll in its own box, with the view shown in
+//! sight; without it the bar wraps.
 //!
 //! Which view is shown is `mzizi_core::navigation::places::current_view`.
 //!
 //! Unstyled: `styles/pattern/mzizi-shell.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; json.
 
 use mzizi_core::Error;
 use mzizi_core::json::{count, need};

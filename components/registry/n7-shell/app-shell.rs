@@ -19,7 +19,7 @@
 //! Unstyled: `styles/pattern/mzizi-frame.css` makes the drawer and the rail work, and
 //! `styles/pattern/mzizi-sidebar.css` (with `mzizi-shell.css` under a header) draws them.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::json::{Json, need};

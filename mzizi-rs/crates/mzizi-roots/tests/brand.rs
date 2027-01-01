@@ -127,46 +127,6 @@ fn avatar_stack() -> Case<'static> {
     }
 }
 
-fn alert_banner() -> Case<'static> {
-    Case {
-        name: "mzizi-alert-banner",
-        contract: mzizi_alert_banner::CONTRACT,
-        states: vec![(
-            "default",
-            Rendered::from_html(&mzizi_alert_banner::render(&MziziAlertBannerProps {
-                areas: vec!["Harare".into(), "Chitungwiza".into()],
-                dismissible: true,
-                details: true,
-                ..MziziAlertBannerProps::new(
-                    "Thunderstorm",
-                    AlertSeverity::Severe,
-                    "Severe storms this afternoon",
-                )
-            })),
-        )],
-        defaults: vec![],
-        columns: vec![
-            (
-                "alert_severity",
-                "label",
-                rows(&AlertSeverity::ALL, AlertSeverity::slug, |s| {
-                    s.label().to_owned()
-                }),
-            ),
-            (
-                "alert_severity",
-                "mineral",
-                rows(&AlertSeverity::ALL, AlertSeverity::slug, |s| {
-                    s.mineral().to_owned()
-                }),
-            ),
-        ],
-        // A recorded CSP gap (#481): only these inline style properties.
-        // No `border-left-color`: the banner draws no coloured side stripe (2026-12-22).
-        allowed_styles: &["background-color", "font-family"],
-    }
-}
-
 fn hero_stat() -> Case<'static> {
     Case {
         name: "mzizi-hero-stat",
@@ -192,51 +152,6 @@ fn hero_stat() -> Case<'static> {
         columns: vec![],
         // A recorded CSP gap (#481): only these inline style properties.
         allowed_styles: &["animation"],
-    }
-}
-
-fn empty_action(label: &str) -> EmptyStateAction {
-    EmptyStateAction {
-        label: label.into(),
-    }
-}
-
-fn empty_state() -> Case<'static> {
-    Case {
-        name: "mzizi-empty-state",
-        contract: mzizi_empty_state::CONTRACT,
-        states: vec![
-            (
-                "default",
-                Rendered::from_html(&mzizi_empty_state::render(&MziziEmptyStateProps {
-                    action: Some(empty_action("Create")),
-                    secondary: Some(empty_action("Learn more")),
-                    ..MziziEmptyStateProps::new("No events yet")
-                })),
-            ),
-            (
-                "compact",
-                Rendered::from_html(&mzizi_empty_state::render(&MziziEmptyStateProps {
-                    density: EmptyStateDensity::Compact,
-                    ..MziziEmptyStateProps::new("Nothing here")
-                })),
-            ),
-        ],
-        defaults: vec![],
-        columns: vec![(
-            "empty_state_density",
-            "padding",
-            rows(
-                &EmptyStateDensity::ALL,
-                |d| match d {
-                    EmptyStateDensity::Full => "full",
-                    EmptyStateDensity::Compact => "compact",
-                },
-                |d| d.padding().to_owned(),
-            ),
-        )],
-        // A recorded CSP gap (#481): only these inline style properties.
-        allowed_styles: &["animation", "font-family"],
     }
 }
 
@@ -518,10 +433,8 @@ fn user_card() -> Case<'static> {
 
 fn cases() -> Vec<Case<'static>> {
     vec![
-        alert_banner(),
         avatar_stack(),
         cover_header(),
-        empty_state(),
         escalation_card(),
         gauge_card(),
         hero_stat(),
@@ -648,50 +561,6 @@ fn every_variant_value_appears_in_the_typescript() {
 }
 
 // ─── Deliberate divergences, asserted from both sides ───────────────────────────────────────
-
-#[test]
-fn alert_banner_details_button_is_raised_to_the_touch_floor() {
-    let ts = tsx("mzizi-alert-banner");
-    assert!(
-        ts.contains("h-control pointer-coarse:h-touch-min rounded-full bg-primary px-4"),
-        "the .tsx no longer ships the 45px touch details button — remove this divergence"
-    );
-}
-
-#[test]
-fn alert_banner_draws_a_full_border_and_no_side_stripe() {
-    // Owner, 2026-12-22: a thick coloured side stripe is not Mzizi styling. Both builds draw
-    // a full 1px border in the border colour, and the mineral stays in the label and button.
-    let ts = tsx("mzizi-alert-banner");
-    assert!(
-        !ts.contains("border-l-"),
-        "the .tsx draws a side stripe again"
-    );
-    assert!(
-        !ts.contains("borderLeftColor"),
-        "the .tsx colours the left border again"
-    );
-    let root = Rendered::from_html(&mzizi_alert_banner::render(&MziziAlertBannerProps::new(
-        "Thunderstorm",
-        AlertSeverity::Watch,
-        "Storms",
-    )));
-    let banner = root.root();
-    let class = banner.attr("class").unwrap_or_default();
-    assert!(
-        class.split_whitespace().any(|c| c == "border"),
-        "no full border: {class}"
-    );
-    assert!(
-        !class.contains("border-l-"),
-        "side stripe in the class: {class}"
-    );
-    let style = banner.attr("style").unwrap_or_default();
-    assert!(
-        !style.contains("border-left"),
-        "side stripe in the style: {style}"
-    );
-}
 
 #[test]
 fn gauge_card_announces_a_clamped_value() {

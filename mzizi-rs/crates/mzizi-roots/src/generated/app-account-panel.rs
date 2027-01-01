@@ -17,7 +17,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-shell.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 

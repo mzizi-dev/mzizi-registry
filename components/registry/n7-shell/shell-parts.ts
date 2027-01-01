@@ -11,7 +11,9 @@ const ready = new WeakSet<Element>();
 
 /** The parts of a kind that are not at work yet. */
 function fresh(selector: string): HTMLElement[] {
-  const found = [...document.querySelectorAll<HTMLElement>(selector)].filter((part) => !ready.has(part));
+  const found = [...document.querySelectorAll<HTMLElement>(selector)].filter(
+    (part) => !ready.has(part),
+  );
   for (const part of found) ready.add(part);
   return found;
 }
@@ -21,7 +23,9 @@ let scrolling = false;
 /** Marks every header as `data-scrolled` once the page has moved under it. */
 export function setupHeaders(): void {
   const read = () => {
-    for (const header of document.querySelectorAll('[data-slot="mzizi-header"][data-look]')) {
+    for (const header of document.querySelectorAll(
+      '[data-slot="mzizi-header"][data-look]',
+    )) {
       header.toggleAttribute("data-scrolled", window.scrollY > 7);
     }
   };
@@ -39,7 +43,9 @@ let escaping = false;
  */
 export function setupShells(): void {
   for (const shell of fresh('[data-slot="app-shell"]')) {
-    const toggle = shell.querySelector<HTMLInputElement>("[data-shell-collapse]");
+    const toggle = shell.querySelector<HTMLInputElement>(
+      "[data-shell-collapse]",
+    );
     const cookie = shell.dataset.persist;
     if (toggle && cookie && /^[\w-]+$/.test(cookie)) {
       toggle.addEventListener("change", () => {
@@ -50,7 +56,14 @@ export function setupShells(): void {
     // A place chosen in the drawer closes it, also where the app changes the page itself.
     const side = shell.querySelector<HTMLElement>('[data-slot="app-sidebar"]');
     side?.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(e.target as Element).closest('a[href]:not([target="_blank"])')) return;
+      if (
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        !(e.target as Element).closest('a[href]:not([target="_blank"])')
+      )
+        return;
       if (side.matches(":popover-open")) side.hidePopover();
     });
     if (side && shell.dataset.drawer === "slide") closeOnSwipe(shell, side);
@@ -60,7 +73,8 @@ export function setupShells(): void {
   // WCAG 1.4.13: a tooltip can be dismissed without moving the pointer or focus. Escape hides
   // tooltips until the pointer or focus moves.
   const tips = (hidden: boolean) => {
-    for (const shell of document.querySelectorAll('[data-slot="app-shell"]')) shell.toggleAttribute("data-tips-hidden", hidden);
+    for (const shell of document.querySelectorAll('[data-slot="app-shell"]'))
+      shell.toggleAttribute("data-tips-hidden", hidden);
   };
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") tips(true);
@@ -72,9 +86,15 @@ export function setupShells(): void {
 /** Says when the device loses its connection and when it is back, where the notice has words for it. */
 export function setupConnectionNotices(): void {
   for (const root of fresh('[data-slot="connection-notice"]')) {
-    const line = root.querySelector<HTMLElement>('[data-slot="connection-notice-line"]');
-    const text = root.querySelector<HTMLElement>('[data-slot="connection-notice-text"]');
-    const close = root.querySelector<HTMLElement>('[data-slot="connection-notice-close"]');
+    const line = root.querySelector<HTMLElement>(
+      '[data-slot="connection-notice-line"]',
+    );
+    const text = root.querySelector<HTMLElement>(
+      '[data-slot="connection-notice-text"]',
+    );
+    const close = root.querySelector<HTMLElement>(
+      '[data-slot="connection-notice-close"]',
+    );
     if (!line || !text || !close) continue;
     close.hidden = false;
     close.addEventListener("click", () => (line.hidden = true));
@@ -86,8 +106,11 @@ export function setupConnectionNotices(): void {
       clearTimeout(clear);
       root.dataset.state = state;
       text.textContent = words;
-      for (const picture of root.querySelectorAll<HTMLElement>('[data-slot="connection-notice-picture"]'))
-        picture.hidden = (picture.dataset.online === "true") !== (state === "online");
+      for (const picture of root.querySelectorAll<HTMLElement>(
+        '[data-slot="connection-notice-picture"]',
+      ))
+        picture.hidden =
+          (picture.dataset.online === "true") !== (state === "online");
       line.hidden = false;
     };
     const drop = () => say("offline", offline);
@@ -123,6 +146,144 @@ export function nextTab(
   return undefined;
 }
 
+const TAB_ROWS =
+  ':is([data-slot="tab-nav"], [data-slot="profile-tab-list"], [data-slot="settings-nav"], [data-slot="tabs-list"])';
+const TAB =
+  '[data-slot="tab-nav-item"], [data-slot="profile-tab"], [data-slot="settings-nav-item"], [data-slot="tabs-trigger"]';
+const CHOSEN = '[aria-current="page"], [aria-selected="true"]';
+
+/** The size of a rem, in pixels: 16, and 32 where the text is at 200%. */
+const rem = () =>
+  Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+/**
+ * How far to scroll a row for one of its tabs to stand whole and clear of the fade (1.75rem), as near
+ * the middle as leaves a name partly in view at each side that holds more, so that one can see there is
+ * more. `missed` counts the sides where no name does.
+ */
+function place(
+  row: Element,
+  tab: Element | null,
+): { by: number; missed: number } {
+  const box = row.getBoundingClientRect();
+  const pad = getComputedStyle(row);
+  const all = [...row.querySelectorAll(TAB)].map((one) =>
+    one.getBoundingClientRect(),
+  );
+  const first =
+    Math.min(...all.map((one) => one.left)) -
+    (Number.parseFloat(pad.paddingLeft) || 0) -
+    box.left;
+  const last =
+    Math.max(...all.map((one) => one.right)) +
+    (Number.parseFloat(pad.paddingRight) || 0) -
+    box.right;
+  if (last - first < 0.5) return { by: 0, missed: 0 };
+  const inset = tab
+    ? Number.parseFloat(getComputedStyle(tab).paddingLeft) || 0
+    : 0;
+  const fade = 1.75 * rem();
+  const at = tab?.getBoundingClientRect();
+  // Never a few pixels short of an end: they would hold nothing worth a fade.
+  const near = Math.min(Math.max(8, (last - first) * 0.03), (last - first) / 2);
+  const keep = (by: number) =>
+    by > last - near ? last : by < first + near ? first : by;
+  const middle = keep(
+    at ? at.left + at.width / 2 - (box.left + box.width / 2) : first,
+  );
+  // All but fits: a little less room in each tab, or a little more, is better than a fade over nothing.
+  if (last - first < 4) return { by: middle, missed: 1 };
+  let best = { by: middle, missed: 3 };
+  for (let step = 0; step <= box.width / 2; step += 4) {
+    for (const by of at
+      ? [keep(middle - step), keep(middle + step)]
+      : [middle]) {
+      const left = box.left + by;
+      const right = box.right + by;
+      const more = { left: by > first + 1, right: by < last - 1 };
+      if (
+        at &&
+        step > 0 &&
+        (at.left < left + (more.left ? fade : 0) ||
+          at.right > right - (more.right ? fade : 0))
+      )
+        continue;
+      // A name shows that it goes on when three quarters of the fade lie over it and it ends under the fade or past it.
+      const cut = (edge: number, side: 1 | -1) =>
+        all.some((one) => {
+          const [near, far] =
+            side === 1
+              ? [one.left + inset, one.right - inset]
+              : [-one.right + inset, -one.left - inset];
+          return (
+            near < edge * side - fade * 0.75 && far > edge * side - fade * 0.25
+          );
+        });
+      const missed =
+        Number(more.left && !cut(left, -1)) +
+        Number(more.right && !cut(right, 1));
+      if (missed < best.missed) best = { by, missed };
+      if (missed === 0) return best;
+    }
+  }
+  return best;
+}
+
+/** Brings one tab into view in its row. Only the row moves, never the page. */
+function bring(row: Element, tab: Element | null): void {
+  row.scrollLeft += place(row, tab).by;
+}
+
+/** The width and the text size a row was last made ready for. */
+const fitted = new WeakMap<Element, string>();
+
+function fit(row: HTMLElement, again = false): void {
+  const now = `${row.clientWidth} ${rem()}`;
+  if (!again && fitted.get(row) === now) return;
+  fitted.set(row, now);
+  // The page's own text size counts too: the stylesheet can only ask for the device's.
+  row.dataset.row = rem() < 28 ? "scroll" : "wrap";
+  const chosen = row.querySelector(CHOSEN);
+  // A row may end between two names. A little more or less room in each tab then puts a name there, or makes them all fit.
+  let best = { room: 0, missed: 3 };
+  for (const room of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, 7, 8]) {
+    if (best.missed === 0) break;
+    row.style.setProperty("--tab-room", `${room}px`);
+    const { missed } = place(row, chosen);
+    if (missed < best.missed) best = { room, missed };
+  }
+  if (best.room) row.style.setProperty("--tab-room", `${best.room}px`);
+  else row.style.removeProperty("--tab-room");
+  bring(row, chosen);
+}
+
+let lettering = false;
+
+/**
+ * Lets a row of tabs that is longer than its place scroll, with the chosen one in view: the views of a
+ * page, the tabs of Profile and Settings, and the sections of Settings on a phone. A tab that gets the
+ * focus from the keyboard moves whole into view. Where the text is at 175% or more, the row wraps.
+ */
+export function setupTabRows(): void {
+  for (const row of fresh(TAB_ROWS)) {
+    fit(row);
+    if (typeof ResizeObserver !== "undefined")
+      new ResizeObserver(() => fit(row)).observe(row);
+    row.addEventListener("focusin", (e) => {
+      const tab = (e.target as Element).closest(TAB);
+      // Not on a press: the tab would move from under the finger.
+      if (tab?.matches(":focus-visible")) bring(row, tab);
+    });
+  }
+  if (lettering) return;
+  lettering = true;
+  // The letters may be wider or narrower once their own font is here.
+  document.fonts?.addEventListener("loadingdone", () => {
+    for (const row of document.querySelectorAll<HTMLElement>(TAB_ROWS))
+      fit(row, true);
+  });
+}
+
 const off = (tab: Element) => tab.getAttribute("aria-disabled") === "true";
 
 /**
@@ -130,11 +291,13 @@ const off = (tab: Element) => tab.getAttribute("aria-disabled") === "true";
  * arrows, Home and End. The address follows, so a reload and a shared link show the same tab.
  */
 export function setupTabs(): void {
+  setupTabRows();
   for (const root of fresh('[data-slot="tabs"][data-link]')) {
     const list = root.querySelector<HTMLElement>('[role="tablist"]');
     if (!list) continue;
     const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
-    const panel = (tab: HTMLElement) => document.getElementById(tab.getAttribute("aria-controls") ?? "");
+    const panel = (tab: HTMLElement) =>
+      document.getElementById(tab.getAttribute("aria-controls") ?? "");
     // A panel the server left out is the server's to send, so that link stays a link.
     const here = (tab: HTMLElement) => panel(tab) !== null;
     const show = (chosen: HTMLElement) => {
@@ -146,6 +309,7 @@ export function setupTabs(): void {
         const its = panel(tab);
         if (its) its.hidden = !on;
       }
+      bring(list, chosen);
       // Only this row's part of the address: the rest may have changed since the page was drawn.
       const href = (chosen as HTMLAnchorElement).href;
       const param = root.dataset.link;
@@ -156,10 +320,20 @@ export function setupTabs(): void {
       to.hash = from.hash;
       history.replaceState(history.state, "", to);
     };
-    for (const tab of tabs) tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+    for (const tab of tabs)
+      tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
     list.addEventListener("click", (e) => {
       const tab = (e.target as Element).closest<HTMLElement>('[role="tab"]');
-      if (!tab || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || off(tab) || !here(tab)) return;
+      if (
+        !tab ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        off(tab) ||
+        !here(tab)
+      )
+        return;
       e.preventDefault();
       show(tab);
     });
@@ -176,7 +350,10 @@ export function setupTabs(): void {
         tabs.map((tab) => off(tab)),
         at,
         e.key,
-        { vertical: list.getAttribute("aria-orientation") === "vertical", rtl: getComputedStyle(list).direction === "rtl" },
+        {
+          vertical: list.getAttribute("aria-orientation") === "vertical",
+          rtl: getComputedStyle(list).direction === "rtl",
+        },
       );
       if (to === undefined) return;
       e.preventDefault();

@@ -19,7 +19,7 @@
 //! Unstyled: `styles/pattern/mzizi-profile.css` draws it, by `data-tier`, `data-assurance`,
 //! `data-attestation`, `data-status` and `data-size`.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::account::trust::{self, Mark, Props, View, iso};

@@ -1,47 +1,41 @@
-//! The questions every host is held to, for the navigation, the account and the
-//! resilience families. The TypeScript
-//! that has the same rules for the web is held to the same files, in `__tests__/core/`.
+//! The questions and answers every host is held to, one file for each part: Rust here, and Node in
+//! `__tests__/core/`. `UPDATE_CASES=1` writes the answers again; read the change before keeping it.
 
 use mzizi_core::json::{self, Json};
 use mzizi_core::step;
 
-/// `UPDATE_CASES=1` writes the answers again; read the change before keeping it.
-fn hold(part: &str) {
+fn held(part: &str, at_least: usize) {
     let path = format!(
         "{}/../../../__tests__/fixtures/core/{part}.cases.json",
         env!("CARGO_MANIFEST_DIR")
     );
     let file = json::parse(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let cases = file.get("cases").list();
-    assert!(cases.len() >= 10, "{part}");
-    let answers: Vec<Json> = cases
-        .iter()
-        .map(|case| json::parse(&step(part, &case.get("input").to_string())).unwrap())
-        .collect();
+    assert!(cases.len() >= at_least, "{part} has {} cases", cases.len());
+    let answer = |case: &Json| json::parse(&step(part, &case.get("input").to_string())).unwrap();
     if std::env::var_os("UPDATE_CASES").is_some() {
         let cases: Vec<String> = cases
             .iter()
-            .zip(answers)
-            .map(|(case, answer)| {
+            .map(|case| {
                 format!(
-                    "    {{\n      \"say\": {},\n      \"input\": {},\n      \"output\": {answer}\n    }}",
+                    "{{\"say\":{},\"input\":{},\"output\":{}}}",
                     case.get("say"),
-                    case.get("input")
+                    case.get("input"),
+                    answer(case)
                 )
             })
             .collect();
         let text = format!(
-            "{{\n  \"$comment\": {},\n  \"cases\": [\n{}\n  ]\n}}\n",
+            "{{\"$comment\":{},\"cases\":[{}]}}\n",
             file.get("$comment"),
-            cases.join(",\n")
+            cases.join(",")
         );
-        std::fs::write(path, text).unwrap();
-        return;
+        return std::fs::write(path, text).unwrap();
     }
-    for (case, answer) in cases.iter().zip(answers) {
+    for case in cases {
         assert_eq!(
-            answer.to_string(),
-            case.get("output").to_string(),
+            &answer(case),
+            case.get("output"),
             "{part}: {}",
             case.get("say")
         );
@@ -49,56 +43,76 @@ fn hold(part: &str) {
 }
 
 #[test]
+fn the_calendar() {
+    held("calendar", 14);
+}
+
+#[test]
+fn the_rating() {
+    held("rating", 6);
+}
+
+#[test]
+fn the_toasts() {
+    held("toasts", 12);
+}
+
+#[test]
+fn the_notification() {
+    held("notification", 4);
+}
+
+#[test]
 fn places() {
-    hold("places");
+    held("places", 10);
 }
 
 #[test]
 fn pagination() {
-    hold("pagination");
+    held("pagination", 10);
 }
 
 #[test]
 fn tabs() {
-    hold("tabs");
+    held("tabs", 10);
 }
 
 #[test]
 fn person() {
-    hold("person");
+    held("person", 10);
 }
 
 #[test]
 fn theme() {
-    hold("theme");
+    held("theme", 10);
 }
 
 #[test]
 fn trust() {
-    hold("trust");
+    held("trust", 10);
 }
 
 #[test]
 fn connection() {
-    hold("connection");
+    held("connection", 10);
 }
 
 #[test]
 fn fault() {
-    hold("fault");
+    held("fault", 10);
 }
 
 #[test]
 fn address() {
-    hold("address");
+    held("address", 10);
 }
 
 #[test]
 fn apps() {
-    hold("apps");
+    held("apps", 10);
 }
 
 #[test]
 fn words() {
-    hold("words");
+    held("words", 10);
 }

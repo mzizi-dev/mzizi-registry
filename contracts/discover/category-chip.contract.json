@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/category-chip",
   "title": "CategoryChip",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "node": 3,
   "kind": "pattern",
-  "summary": "One category link in a CategoryChips row: a 33px pill (45px on touch) with the name and an optional count. A link, never a button.",
+  "summary": "One category link in a CategoryChips row: a 33px pill (45px on touch) with the name, an optional icon and an optional count. The chosen one wears the app's colour. A link, never a button.",
   "implementations": {
     "astro": {
       "registry": "discover-category-chip",
@@ -17,7 +17,10 @@
       "registry": "discover-category-chip",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-category-chip",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [
@@ -34,10 +37,22 @@
       "description": "The category's name."
     },
     {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "A glyph from the design system's set, before the name; decorative."
+    },
+    {
       "name": "count",
       "type": "string | number",
       "required": false,
       "description": "How many items; empty text hides itself."
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
+      "required": false,
+      "description": "The count as it is read aloud, e.g. \"12 events\". Without it, `count` is read."
     },
     {
       "name": "current",
@@ -49,7 +64,10 @@
   "slots": [],
   "behaviour": [
     "Renders its own <li>, so it can be repeated as a fragment.",
-    "The current chip is filled (foreground on background) and has aria-current."
+    "The current chip is filled with the app's colour (`--primary`) and has aria-current.",
+    "The icon is decorative: the name says what the chip is.",
+    "With `countLabel` the number is for the eye and the words are for the ear, so a person hears \"12 events\" and not \"12\".",
+    "It carries no class of its own: `styles/pattern/mzizi-discover.css` draws every build."
   ],
   "states": {
     "default": {
@@ -74,6 +92,16 @@
         "count": "{{count}}",
         "current": "{{current}}"
       }
+    },
+    "icon": {
+      "description": "An icon before the name, and a count that is read aloud in words.",
+      "props": {
+        "href": "/events/music",
+        "label": "Music",
+        "icon": "ticket",
+        "count": 12,
+        "countLabel": "12 events"
+      }
     }
   },
   "accessibility": {
@@ -81,28 +109,29 @@
     "keyboard": ["Tab to the link; Enter follows it."],
     "focus": ["The `--ring` focus outline."],
     "aria": [
-      "aria-current=\"page\" on the current category; the state is never colour alone."
+      "aria-current=\"page\" on the current category. Its fill is darker or lighter than the others, not only another hue, and it has an outline in forced colours.",
+      "The icon is aria-hidden; with `countLabel` the number is too, and the words stand in for it."
     ],
     "wcag": ["1.4.1", "2.4.4", "2.5.8"]
   },
-  "density": [
-    {
-      "part": "chip",
-      "select": "a",
-      "fine": 33,
-      "coarse": 45
-    }
-  ],
+  "density": [],
   "theming": {
     "tokens": [
       "--card",
+      "--elevation-soft",
       "--border",
       "--foreground",
-      "--background",
       "--muted-foreground",
-      "--ring"
+      "--primary",
+      "--primary-foreground",
+      "--ring",
+      "--fs-small",
+      "--r-full",
+      "--space-control-x",
+      "--space-control-gap",
+      "--space-control-between"
     ],
-    "brandOverlay": "None: chips are neutral in every brand.",
+    "brandOverlay": "The current chip takes `--primary`. The others are neutral in every brand.",
     "statusColours": []
   },
   "noJs": {
@@ -112,7 +141,7 @@
   "responsive": [
     "Chips never shrink their text; the row wraps (CategoryChips)."
   ],
-  "contract": "contract\n  slot is \"category-chip\"\n  a \"Running\" min_height 45\n  when template shows a \"{{name}}\"\n  when current shows span \"12\"\nend",
+  "contract": "contract\n  slot is \"category-chip\"\n  when default shows a \"Running\"\n  when template shows a \"{{name}}\"\n  when current shows span \"12\"\n  when icon shows a \"Music\"\n  when icon shows span \"12 events\"\nend",
   "checks": [
     {
       "say": "One link in the item.",
@@ -139,9 +168,32 @@
     },
     {
       "say": "The count is in the link.",
-      "select": "a[href=\"/categories/running\"] span",
+      "select": "a[href=\"/categories/running\"] [data-slot=\"category-chip-count\"]",
       "count": 1,
       "text": "12"
+    },
+    {
+      "say": "The icon is decorative.",
+      "state": "icon",
+      "select": "a > svg[aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "No icon unless it is asked for.",
+      "select": "svg",
+      "absent": true
+    },
+    {
+      "say": "The number is for the eye where the words are given.",
+      "state": "icon",
+      "select": "[data-slot=\"category-chip-count\"][aria-hidden=\"true\"]",
+      "count": 1,
+      "text": "12"
+    },
+    {
+      "say": "Without the words the number is read.",
+      "select": "[data-slot=\"category-chip-count\"][aria-hidden]",
+      "absent": true
     }
   ],
   "gaps": [

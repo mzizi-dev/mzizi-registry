@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { ChevronLeft, ChevronRight } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    CARD DECK: a stack of cards to swipe through.
@@ -179,7 +180,10 @@ export function CardDeck({ label, labels, children, onKeyDown, ...props }: CardD
               data-slot="card-deck-card"
               data-place={placeOf(depth, count)}
             >
-              {card}
+              {/* A card that fails leaves the others, and the way on. */}
+              <SectionErrorBoundary section={label} look="plain">
+                {card}
+              </SectionErrorBoundary>
             </div>
           )
         })}

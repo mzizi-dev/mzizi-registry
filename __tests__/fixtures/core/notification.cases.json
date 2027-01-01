@@ -1,0 +1,65 @@
+{
+  "$comment": "What the Rust core answers for notification (mzizi-rs/crates/mzizi-core/src/feedback/notification.rs). Rust and Node are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "a follower",
+      "input": { "props": { "kind": "follow", "actor": "Rudo Chikafu" } },
+      "output": {
+        "view": {
+          "kind": "follow",
+          "icon": "user-plus",
+          "tone": "success",
+          "initials": "RC"
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "from the app",
+      "input": { "props": { "kind": "system" } },
+      "output": {
+        "view": {
+          "kind": "system",
+          "icon": "bell",
+          "tone": "neutral",
+          "initials": null
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a kind nobody knows is from the app",
+      "input": { "props": { "kind": "party" } },
+      "output": {
+        "view": {
+          "kind": "system",
+          "icon": "bell",
+          "tone": "neutral",
+          "initials": null
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a name of marks has no letters",
+      "input": { "props": { "kind": "comment", "actor": "***" } },
+      "output": {
+        "view": {
+          "kind": "comment",
+          "icon": "message-circle",
+          "tone": "info",
+          "initials": null
+        },
+        "state": null,
+        "event": null,
+        "say": null
+      }
+    }
+  ]
+}

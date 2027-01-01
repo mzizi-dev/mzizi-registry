@@ -11,7 +11,7 @@
 //!
 //! The Rust build of `contracts/app/settings-layout.contract.json`: a menu of sections beside the
 //! section shown. Each item is a link, and the one shown is marked, never by colour alone. On a phone
-//! the menu stands over the section and wraps, so no section is hidden off the side.
+//! the menu stands over the section as a row of tabs, with the one shown in sight.
 //!
 //! What goes in a section is `mzizi-settings-group` with `mzizi-settings-row`, and a row's control
 //! goes in the row.
@@ -20,7 +20,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-profile.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts; json.
 
 use mzizi_core::Error;
 use mzizi_core::json::Json;
