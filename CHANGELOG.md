@@ -10,10 +10,6 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-## [4.88.0] - 2027-01-01
-
-Releases the changes merged since 4.87.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.30.0.
-
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 
 Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
@@ -35,10 +31,6 @@ Refs #968. Two screens built from the registry did not feel like one: a card had
 - **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
 
 `__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
-
-### Changed — Mzizi Roots crates 0.30.0
-
-Every `mzizi-rs` crate goes from 0.29.0 to 0.30.0. `card::RenderProps` gains `edge` and `tone`, and the components take the soft cards, the dots and the new layers above.
 
 ## [4.87.0] - 2027-01-01
 

@@ -16,37 +16,6 @@ import type { ChangelogRow } from "@/lib/db/types";
 
 export const CHANGELOG_RELEASES: readonly ChangelogRow[] = [
   {
-    version: "4.88.0",
-    title: "v4.88.0 — Soft cards, automatic layers and no side edges",
-    description:
-      "Releases changes merged since v4.87.0 as the next minor (nyuchi/.github#80). A card is soft by default: no edge, a slight lift, in React, Astro and Rust. It gets a hairline by itself when a device asks for more contrast or less transparency, and by name with edge and tone. A card in a card steps up to the next layer by itself. A quiet button is told from every layer it lies on. No part has a side edge. Hovers show in dark, shadows are soft with their own dark set, and Mzizi icons replace emoji. Apps take the new stylesheet and install a part again to get its new look. Includes Mzizi Roots 0.30.0. See CHANGELOG.md for the full list.",
-    line: "public",
-    line_rank: 1,
-    major: 4,
-    minor: 88,
-    patch: 0,
-    release_kind: "minor",
-    breaking: false,
-    released_at: "2027-01-01T00:00:00.000+00:00",
-    created_at: "2027-01-01T00:00:00.000+00:00",
-    nodes_affected: null,
-    components_added: null,
-    components_modified: null,
-    components_deprecated: null,
-    components_removed: null,
-    components_touched: null,
-    tools_added: null,
-    tools_modified: null,
-    tools_deprecated: null,
-    tools_removed: null,
-    linked_issues: null,
-    total_stable: null,
-    total_deprecated: null,
-    total_alpha: null,
-    changed_by: "claude",
-    entry_order: 0,
-  },
-  {
     version: "4.87.0",
     title: "v4.87.0 — An amount can be typed with cents",
     description:
