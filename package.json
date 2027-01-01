@@ -27,6 +27,7 @@
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\"",
     "lint:yaml": "yamllint .",
     "mz:check": "node scripts/check-mz.mjs",
+    "mzizi:next": "node scripts/mzizi-next.mjs",
     "node-map:generate": "node scripts/generate-node-map.mjs",
     "node-map:generate:check": "node scripts/generate-node-map.mjs --check",
     "icons:sync": "tsx scripts/sync-icons.ts",
