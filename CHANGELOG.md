@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Removed — the older copy of the beta site (2027-01-01)
+
+Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
+
 ### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
 
 Refs #710. Refs #702.
@@ -68,6 +72,20 @@ Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families:
 - **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
 - `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
 - Tests in Rust and TypeScript find a part's file by its name.
+
+### Added — the rules for a failed part are in Rust, and Rust has the boundary too (2027-01-01, #994)
+
+Refs #472, #973, #978. What a failed part says, where trying again leads and when it may be drawn again was written in TypeScript only, and a Rust page had no way to hold a part that fails.
+
+- **One set of rules.** `section_error` in the crate `mzizi-resilience` holds them, with the contract `lib/section-error` 1.0.0. The TypeScript `section-error` module follows the same test cases, `__tests__/fixtures/resilience/section-error.json`, so every build says the same and never loops.
+- **`section-error-boundary` on Mzizi Roots** (contract 1.1.0): give `hold` the part's `Result` and the function that reports the error, and the rest of the page stays up. `hold_panic` holds a part that may panic, on a native server.
+- **`breaker-set`, `deadline` and `last-good`** are in the component list, so `mz add` finds them. They were in the crate only. Nothing changes for an app that uses the crate.
+
+### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)
+
+Refs #472. A part that waits for data, draws a list or holds something of the app's needs its own version for when that goes wrong. `pnpm versions:list <family>` says which parts lack one, by family, and a new part that lacks one fails the tests, so the list only gets shorter. `docs/error-versions.md` shows how to write each version.
+
+- **`activity-feed`** and **`chart`** are the two finished examples: both take `label`, `state` and `onRetry`, and hold what is drawn in them. The feed also has an empty version. Every chart that hands `loading` to `ChartContainer` has its failed version now.
 
 ### Added — one part can fail and the page stays up (2027-01-01, #980)
 

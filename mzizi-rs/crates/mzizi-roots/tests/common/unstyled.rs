@@ -33,6 +33,7 @@ pub const UNSTYLED: &[&str] = &[
     "radio-group",
     "rating",
     "safe-area-frame",
+    "section-error-boundary",
     "select",
     "site-icon",
     "sonner",

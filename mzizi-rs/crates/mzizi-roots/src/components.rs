@@ -115,6 +115,9 @@ pub mod registration_card;
 #[path = "generated/safe-area-frame.rs"]
 pub mod safe_area_frame;
 
+#[path = "generated/section-error-boundary.rs"]
+pub mod section_error_boundary;
+
 #[path = "generated/select.rs"]
 pub mod select;
 
@@ -199,6 +202,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("radio-group", radio_group::CONTRACT),
     ("rating", rating::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("section-error-boundary", section_error_boundary::CONTRACT),
     ("select", select::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
     ("skeleton", skeleton::CONTRACT),
