@@ -1015,7 +1015,7 @@
       "title": "Dialog",
       "version": "1.0.0",
       "file": "ui/dialog.contract.json",
-      "astro": null,
+      "astro": "dialog",
       "tsx": null,
       "rs": "dialog"
     },
@@ -1024,7 +1024,7 @@
       "title": "Sheet",
       "version": "1.0.0",
       "file": "ui/sheet.contract.json",
-      "astro": null,
+      "astro": "sheet",
       "tsx": null,
       "rs": "sheet"
     },
@@ -1033,7 +1033,7 @@
       "title": "Drawer",
       "version": "1.0.0",
       "file": "ui/drawer.contract.json",
-      "astro": null,
+      "astro": "drawer",
       "tsx": null,
       "rs": "drawer"
     },
@@ -1042,7 +1042,7 @@
       "title": "DropdownMenu",
       "version": "1.0.0",
       "file": "ui/dropdown-menu.contract.json",
-      "astro": null,
+      "astro": "dropdown-menu",
       "tsx": null,
       "rs": "dropdown-menu"
     },
@@ -1051,7 +1051,7 @@
       "title": "ActionSheet",
       "version": "1.0.0",
       "file": "ui/action-sheet.contract.json",
-      "astro": null,
+      "astro": "mzizi-action-sheet",
       "tsx": null,
       "rs": "mzizi-action-sheet"
     },
@@ -1060,7 +1060,7 @@
       "title": "Popover",
       "version": "1.0.0",
       "file": "ui/popover.contract.json",
-      "astro": null,
+      "astro": "popover",
       "tsx": null,
       "rs": "popover"
     },
@@ -1069,7 +1069,7 @@
       "title": "Tooltip",
       "version": "1.0.0",
       "file": "ui/tooltip.contract.json",
-      "astro": null,
+      "astro": "tooltip",
       "tsx": null,
       "rs": "tooltip"
     },
@@ -1078,7 +1078,7 @@
       "title": "Separator",
       "version": "1.0.0",
       "file": "ui/separator.contract.json",
-      "astro": null,
+      "astro": "separator",
       "tsx": null,
       "rs": "separator"
     },
@@ -1087,7 +1087,7 @@
       "title": "LazySection",
       "version": "1.0.0",
       "file": "ui/lazy-section.contract.json",
-      "astro": null,
+      "astro": "lazy-section",
       "tsx": null,
       "rs": "lazy-section"
     },
@@ -1096,7 +1096,7 @@
       "title": "CoverWashHeader",
       "version": "1.0.0",
       "file": "ui/cover-wash-header.contract.json",
-      "astro": null,
+      "astro": "mzizi-cover-wash-header",
       "tsx": null,
       "rs": "mzizi-cover-wash-header"
     },
@@ -1105,7 +1105,7 @@
       "title": "CardDeck",
       "version": "1.0.0",
       "file": "ui/card-deck.contract.json",
-      "astro": null,
+      "astro": "card-deck",
       "tsx": null,
       "rs": "card-deck"
     }

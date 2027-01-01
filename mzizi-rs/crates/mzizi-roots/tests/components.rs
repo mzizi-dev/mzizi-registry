@@ -909,3 +909,20 @@ fn a_payment_nobody_could_confirm_is_never_failed() {
     let html = render(&RenderProps::new(PaymentState::Unconfirmed));
     assert!(!html.to_lowercase().contains("fail"), "{html}");
 }
+
+/// The words of a tooltip reach a screen reader through the control, so a control that an app passes
+/// has to point at them, whatever it points at already.
+#[test]
+fn a_tooltips_control_is_told_where_its_words_are() {
+    use mzizi_roots::components::tooltip::{RenderProps, render};
+    use mzizi_roots::node::Node;
+    let html = render(&RenderProps::new(
+        "why",
+        "Sent to everybody",
+        Node::element("button", &[("type", "button")], vec![Node::text("Send")]),
+    ));
+    assert!(
+        html.contains(r#"<button type="button" aria-describedby="why""#),
+        "{html}"
+    );
+}

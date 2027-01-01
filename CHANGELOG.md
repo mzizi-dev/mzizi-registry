@@ -10,6 +10,24 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — dialogs, menus, the card deck and the rest of Layout, Overlays and Site have a Rust build (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it. Each of these is drawn by the same code in a Rust, an Astro and a React app.
+
+- **Over the page:** `dialog`, `sheet`, `drawer`, `mzizi-action-sheet`, `popover` and `dropdown-menu` are the browser's own dialog and popover, and need no script. Escape closes them, the focus comes back, and a browser that can't open a real modal opens the same box as a popover. `tooltip` is shown by the stylesheet, and Escape puts it away where the page runs `setupCore`.
+- **On the page:** `card-deck` takes a swipe, two buttons and the arrow keys. Until its rules are there it is a row that scrolls, and nothing moves when they come. The rules are in `mzizi-core` (feature `layout`, 7 KB over the wire). `lazy-section` leaves the work to the browser. `mzizi-cover-wash-header` puts its words on their own dark ground, so they can be read on any picture, and on none. `site-mineral-strip` and `app-brand-mark` stand beside their Astro and React builds.
+- **Two stylesheets:** `styles/pattern/mzizi-overlays.css`, and `styles/pattern/mzizi-layout.css`, which gives the Rust `card` and `separator` their look too. A card is soft and has no line. One goes all the way round where it is asked for by name, or where the device asks for more contrast.
+- **Every Discover part, and all of these, can be asked for by name** with `mzizi_roots::draw`. An Astro page uses a file of a few lines with no markup of its own.
+- **`mzizi-core.ts`** reads two more attributes, for any part: `data-key`, a key that presses a button, and `data-on-swipe`. Somebody on the keyboard stays with the part when what they were on goes out of reach.
+
+### Changed — what is in a dialog, a card or a deck can fail, and the rest stays (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: "components can fail but the app, or layer underneath ... can't fail because of one small thing". In the React builds:
+
+- **`dialog`, `sheet`, `drawer` and `popover`** hold what is in them, and can still be closed. `label` says what it is called: "Your invite couldn't load".
+- **`card`, `lazy-section` and `mzizi-cover-wash-header`** take `label`, `state` (`"failed"` or `"missing"`) and `onRetry`.
+- **`card-deck`** holds each card by itself. **`mzizi-action-sheet`** says so where there is nothing to do.
+
 ### Added — the rest of Discover has a Rust build (2027-01-01, #978)
 
 Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it.

@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "One thing to settle before the page goes on: a box in the middle of the screen, with the page behind it out of reach. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "dialog",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Dialog.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "dialog",

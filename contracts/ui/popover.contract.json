@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A little more about one thing, beside the button that opens it, with the page still in reach. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "popover",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Popover.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "popover",

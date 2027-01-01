@@ -1,0 +1,32 @@
+---
+/**
+ * Tooltip — a few words about a control, shown when a mouse rests on it or the keyboard
+ * reaches it, such as what an icon button does.
+ *
+ * The markup is the Rust build's own (`tooltip.rs`): this file only puts it in the page,
+ * and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/tooltip.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-overlays.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page, with no space. */
+  id: string;
+  /** The words. */
+  text: string;
+  /** The side of the control they stand on, where there is room. */
+  side?: "top" | "bottom" | "right" | "left";
+}
+const slots = await filled(Astro.slots, ["control"]);
+const html = draw("tooltip", Astro.props, slots);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupCore } from "./mzizi-core";
+
+  setupCore();
+  document.addEventListener("astro:page-load", setupCore);
+</script>

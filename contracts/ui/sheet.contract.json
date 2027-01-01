@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "Something beside the page that belongs to it, such as filters or the details of one row. It comes in from an edge of the screen and needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "sheet",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Sheet.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "sheet",

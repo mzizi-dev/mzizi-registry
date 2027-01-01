@@ -40,7 +40,7 @@ pub struct RenderProps {
     /// The address of the picture.
     pub cover_image: Option<String>,
     /// The mineral it takes its colour from. The app's own colour, where there is none.
-    pub mineral: Option<Accent>,
+    pub tone: Option<Accent>,
     /// When, as people write it.
     pub date: Option<String>,
     /// Where.
@@ -62,14 +62,14 @@ pub struct RenderProps {
 /// The title is missing while it is not loading, or no mineral has that name.
 pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     let loading = given.flag("loading");
-    let mineral = given
-        .text("mineral")
+    let tone = given
+        .text("tone")
         .map(|name| {
             Accent::ALL
                 .iter()
                 .copied()
                 .find(|m| m.slug() == name)
-                .ok_or_else(|| Error::new(format!("mineral can't be \"{name}\"")))
+                .ok_or_else(|| Error::new(format!("tone can't be \"{name}\"")))
         })
         .transpose()?;
     Ok(RenderProps {
@@ -81,7 +81,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         subtitle: given.text("subtitle"),
         kicker: given.text("kicker"),
         cover_image: given.text("coverImage"),
-        mineral,
+        tone,
         date: given.text("date"),
         location: given.text("location"),
         host: given.text("host"),
@@ -141,8 +141,8 @@ pub fn node(props: &RenderProps) -> Node {
         "data-variant",
         if image.is_some() { "image" } else { "wash" },
     ));
-    if let Some(mineral) = props.mineral {
-        attrs.push(("data-mineral", mineral.slug()));
+    if let Some(tone) = props.tone {
+        attrs.push(("data-mineral", tone.slug()));
     }
 
     let mut words = Vec::new();

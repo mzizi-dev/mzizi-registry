@@ -7,7 +7,12 @@
   "kind": "pattern",
   "summary": "What can be done with one thing, such as a listing, a post or a person: share it, save it, report it. At the bottom of a phone, in the middle of a wider screen, with a way out. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-action-sheet",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ActionSheet.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-action-sheet",

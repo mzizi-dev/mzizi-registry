@@ -1,0 +1,10 @@
+---
+/** A page that fills a deck from a list, as an app does: each card's slot is worked out. */
+import CardDeck from "../../../components/registry/n2-primitives/card-deck.astro";
+
+const places = ["Harare", "Mutare", "Gweru"];
+---
+
+<CardDeck label="Cities">
+  {places.map((place, i) => <p slot={`card-${i + 1}`}>{place}</p>)}
+</CardDeck>

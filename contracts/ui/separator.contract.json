@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A thin line between two things. It is for the eye, unless it is told that it parts two sections.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "separator",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Separator.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "separator",

@@ -186,17 +186,17 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/payment-status`        | PaymentStatus       | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
 | `ui/payment-receipt`       | PaymentReceipt      | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard    | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
-| `ui/dialog`                | Dialog              | N2   | 1.0.0   | —                         | —                                    | `dialog` (contract)                  |
-| `ui/sheet`                 | Sheet               | N2   | 1.0.0   | —                         | —                                    | `sheet` (contract)                   |
-| `ui/drawer`                | Drawer              | N2   | 1.0.0   | —                         | —                                    | `drawer` (contract)                  |
-| `ui/dropdown-menu`         | DropdownMenu        | N2   | 1.0.0   | —                         | —                                    | `dropdown-menu` (contract)           |
-| `ui/action-sheet`          | ActionSheet         | N3   | 1.0.0   | —                         | —                                    | `mzizi-action-sheet` (contract)      |
-| `ui/popover`               | Popover             | N2   | 1.0.0   | —                         | —                                    | `popover` (contract)                 |
-| `ui/tooltip`               | Tooltip             | N2   | 1.0.0   | —                         | —                                    | `tooltip` (contract)                 |
-| `ui/separator`             | Separator           | N2   | 1.0.0   | —                         | —                                    | `separator` (contract)               |
-| `ui/lazy-section`          | LazySection         | N2   | 1.0.0   | —                         | —                                    | `lazy-section` (contract)            |
-| `ui/cover-wash-header`     | CoverWashHeader     | N3   | 1.0.0   | —                         | —                                    | `mzizi-cover-wash-header` (contract) |
-| `ui/card-deck`             | CardDeck            | N2   | 1.0.0   | —                         | —                                    | `card-deck` (contract)               |
+| `ui/dialog`                | Dialog              | N2   | 1.0.0   | `dialog`                  | —                                    | `dialog` (contract)                  |
+| `ui/sheet`                 | Sheet               | N2   | 1.0.0   | `sheet`                   | —                                    | `sheet` (contract)                   |
+| `ui/drawer`                | Drawer              | N2   | 1.0.0   | `drawer`                  | —                                    | `drawer` (contract)                  |
+| `ui/dropdown-menu`         | DropdownMenu        | N2   | 1.0.0   | `dropdown-menu`           | —                                    | `dropdown-menu` (contract)           |
+| `ui/action-sheet`          | ActionSheet         | N3   | 1.0.0   | `mzizi-action-sheet`      | —                                    | `mzizi-action-sheet` (contract)      |
+| `ui/popover`               | Popover             | N2   | 1.0.0   | `popover`                 | —                                    | `popover` (contract)                 |
+| `ui/tooltip`               | Tooltip             | N2   | 1.0.0   | `tooltip`                 | —                                    | `tooltip` (contract)                 |
+| `ui/separator`             | Separator           | N2   | 1.0.0   | `separator`               | —                                    | `separator` (contract)               |
+| `ui/lazy-section`          | LazySection         | N2   | 1.0.0   | `lazy-section`            | —                                    | `lazy-section` (contract)            |
+| `ui/cover-wash-header`     | CoverWashHeader     | N3   | 1.0.0   | `mzizi-cover-wash-header` | —                                    | `mzizi-cover-wash-header` (contract) |
+| `ui/card-deck`             | CardDeck            | N2   | 1.0.0   | `card-deck`               | —                                    | `card-deck` (contract)               |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

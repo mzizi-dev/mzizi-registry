@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A short task at the bottom of a phone, where a thumb reaches it. On a wider screen it keeps to the middle. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "drawer",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Drawer.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "drawer",

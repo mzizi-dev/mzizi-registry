@@ -43,6 +43,12 @@ chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too
 address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
 
+What opens over a page (`dialog`, `sheet`, `drawer`, `action_sheet`, `popover`, `dropdown_menu`) is the browser's own
+dialog or popover and needs no script; `styles/pattern/mzizi-overlays.css` draws them and `tooltip`. Any button opens a
+dialog: give it the attributes of `dialog::opens(id)`. `styles/pattern/mzizi-layout.css` draws `card`, `separator`,
+`lazy_section`, `cover_wash_header`, `site_mineral_strip` and `app_brand_mark`, and `card-deck.css` the `card_deck`, whose
+rules are `mzizi-core-layout.wasm`.
+
 A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The
 registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
 

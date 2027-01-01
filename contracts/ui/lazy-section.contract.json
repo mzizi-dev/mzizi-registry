@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A part of a long page that a phone does no work for until it is nearly on show. What is in it is in the page from the start, so a search and a screen reader find it. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "lazy-section",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/LazySection.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "lazy-section",

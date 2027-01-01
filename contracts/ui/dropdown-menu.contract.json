@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A button that opens a short list of things to do, in groups where it helps: under the button on a wide screen, at the bottom of a phone. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "dropdown-menu",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/DropdownMenu.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "dropdown-menu",

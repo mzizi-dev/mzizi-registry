@@ -12,7 +12,7 @@ and what the app should hear, comes out.
 | Feature  | What is in it                                                       |
 | -------- | ------------------------------------------------------------------- |
 | `events` | `events::registration`: the ticket card (`mzizi-registration-card`) |
-| `layout` | `layout::deck`: a deck of cards to swipe through (`card-deck`)     |
+| `layout` | `layout::deck`: a deck of cards to swipe through (`card-deck`)      |
 
 `money` and `json` are always in.
 

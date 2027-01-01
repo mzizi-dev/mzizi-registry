@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "The top of the page for one thing, such as an event or a place, in that thing's own colour. Its picture fills the top with the words on it; without one, the colour washes the background. It needs no script.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "mzizi-cover-wash-header",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CoverWashHeader.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "mzizi-cover-wash-header",
@@ -41,7 +46,7 @@
       "description": "The address of its picture."
     },
     {
-      "name": "mineral",
+      "name": "tone",
       "type": "\"cobalt\" | \"tanzanite\" | \"malachite\" | \"gold\" | \"terracotta\" | \"sodalite\" | \"copper\"",
       "required": false,
       "values": [
@@ -107,7 +112,7 @@
         "kicker": "Music",
         "subtitle": "Two days under the trees.",
         "coverImage": "/jacaranda.jpg",
-        "mineral": "malachite",
+        "tone": "malachite",
         "date": "Sat 24 Oct, 18:00",
         "location": "Harare Gardens",
         "host": "The Garden Club"
@@ -120,7 +125,7 @@
       "description": "No picture.",
       "props": {
         "title": "Seed swap",
-        "mineral": "gold",
+        "tone": "gold",
         "location": "Mutare"
       }
     },

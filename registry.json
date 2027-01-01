@@ -958,7 +958,7 @@
       "categories": ["app", "brand"],
       "dependencies": [],
       "description": "An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked. Both the light-surface and dark-surface marks are in the page; CSS shows the one that fits the theme. Both images load lazily (loading, default \"lazy\"; \"eager\" for an LCP mark) and decode asynchronously.",
-      "docs": "Use it for: An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked (Mzizi Dashboard Standard).\nIncludes: The marks are the registry's canonical icon pair, never redrawn., Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script., The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\"., loading: lazy by default, eager on request; decoding=async.\nAccessibility: alt is the brand name, or empty when text names it..\nInstall: npx @nyuchi/mzizi-cli add app-brand-mark",
+      "docs": "Use it for: An ecosystem brand's official mark (the bundu-ecosystem-icons pair, never redrawn), with its serif wordmark in an initial capital when asked (Mzizi Dashboard Standard).\nIncludes: The marks are the registry's canonical icon pair, never redrawn., Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script., The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\"., loading: lazy by default, eager on request; decoding=async, In Rust (mzizi-roots) an app gives the brand's name and the addresses of its two marks.\nAccessibility: alt is the brand name, or empty when text names it..\nInstall: npx @nyuchi/mzizi-cli add app-brand-mark",
       "files": [
         {
           "path": "components/registry/n3-brand/app-brand-mark.tsx",
@@ -974,7 +974,8 @@
           "The marks are the registry's canonical icon pair, never redrawn.",
           "Theme switching is CSS ([data-theme], .dark, prefers-color-scheme), no script.",
           "The mark alone carries the brand name as alt text; with the wordmark, or `decorative`, the images are alt=\"\".",
-          "loading: lazy by default, eager on request; decoding=async"
+          "loading: lazy by default, eager on request; decoding=async",
+          "In Rust (mzizi-roots) an app gives the brand's name and the addresses of its two marks"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -3399,7 +3400,7 @@
       "categories": ["components", "primitives"],
       "dependencies": [],
       "description": "Displays a card with header, content, and footer.",
-      "docs": "Use it for: Content container for listings, profiles, data display, Dashboard widget container, Form section grouping, Notification/alert container.\nVariants: default, with header, with footer, with header and footer.\nIncludes: Semantic surface (bg-card), Border with --border token, Radius from --radius-xl token, data-slot on all sub-components.\nAccessibility: Landmark-compatible, Focus management for interactive cards.\nInstall: npx @nyuchi/mzizi-cli add card",
+      "docs": "Use it for: Content container for listings, profiles, data display, Dashboard widget container, Form section grouping, Notification/alert container.\nVariants: default, with header, with footer, with header and footer.\nIncludes: Semantic surface (bg-card), Border with --border token, Radius from --radius-xl token, data-slot on all sub-components, What is in it can fail, and the rest of the page stays up.\nAccessibility: Landmark-compatible, Focus management for interactive cards.\nInstall: npx @nyuchi/mzizi-cli add card",
       "files": [
         {
           "path": "components/registry/n2-primitives/card.tsx",
@@ -3417,7 +3418,8 @@
           "Semantic surface (bg-card)",
           "Border with --border token",
           "Radius from --radius-xl token",
-          "data-slot on all sub-components"
+          "data-slot on all sub-components",
+          "What is in it can fail, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "framework",
@@ -3435,7 +3437,9 @@
         ]
       },
       "name": "card",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Card",
       "type": "registry:ui"
     },
@@ -3444,7 +3448,7 @@
       "categories": ["components", "primitives"],
       "dependencies": [],
       "description": "A stack of cards to swipe through, with any card inside it: cities, events, stories. A finger, a mouse, two buttons or the arrow keys turn it. It goes round and never moves by itself.",
-      "docs": "Use it for: Cities or events beside a page's heading, A few picks to flick through on a phone, Any set of cards that deserves more than a row.\nIncludes: A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page, A swipe never opens the card, and a tap does, Every card comes with the page, so the front one shows before any script runs, No styling class: the look is in styles/pattern/card-deck.css.\nAccessibility: Named by its label, and says which card is in front, Two 48px buttons and the arrow keys do what a swipe does, Only the front card can be reached, and the keyboard's focus follows it, No movement with reduced motion.\nInstall: npx @nyuchi/mzizi-cli add card-deck",
+      "docs": "Use it for: Cities or events beside a page's heading, A few picks to flick through on a phone, Any set of cards that deserves more than a row.\nIncludes: A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page, A swipe never opens the card, and a tap does, Every card comes with the page, so the front one shows before any script runs, No styling class: the look is in styles/pattern/card-deck.css, In Rust and Astro it is a row that scrolls until its rules are in the page, and those are 7 KB over the wire, What is in it can fail, and the rest of the page stays up.\nAccessibility: Named by its label, and says which card is in front, Two 48px buttons and the arrow keys do what a swipe does, Only the front card can be reached, and the keyboard's focus follows it, No movement with reduced motion.\nInstall: npx @nyuchi/mzizi-cli add card-deck",
       "files": [
         {
           "path": "components/registry/n2-primitives/card-deck.tsx",
@@ -3460,24 +3464,29 @@
           "No movement with reduced motion"
         ],
         "collection": "components",
+        "contract": "ui/card-deck",
         "features": [
           "A finger's swipe turns it on an iPhone too, and one that goes up or down scrolls the page",
           "A swipe never opens the card, and a tap does",
           "Every card comes with the page, so the front one shows before any script runs",
-          "No styling class: the look is in styles/pattern/card-deck.css"
+          "No styling class: the look is in styles/pattern/card-deck.css",
+          "In Rust and Astro it is a row that scrolls until its rules are in the page, and those are 7 KB over the wire",
+          "What is in it can fail, and the rest of the page stays up"
         ],
         "hasDemo": false,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Cities or events beside a page's heading",
           "A few picks to flick through on a phone",
           "Any set of cards that deserves more than a row"
-        ],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/card-deck"
+        ]
       },
       "name": "card-deck",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Card Deck",
       "type": "registry:ui"
     },
@@ -7674,7 +7683,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "A window overlaid on the primary window, rendering content underneath inert.",
-      "docs": "Use it for: Forms that block the underlying page, Confirmation and detail modals, Media viewer overlays, Login and signup modal flows, Settings and preferences modal editors.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add dialog",
+      "docs": "Use it for: Forms that block the underlying page, Confirmation and detail modals, Media viewer overlays, Login and signup modal flows, Settings and preferences modal editors.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro it is the browser's own dialog and needs no script, What is in it can fail, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add dialog",
       "files": [
         {
           "path": "components/registry/n2-primitives/dialog.tsx",
@@ -7685,13 +7694,17 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/dialog",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro it is the browser's own dialog and needs no script",
+          "What is in it can fail, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Forms that block the underlying page",
           "Confirmation and detail modals",
@@ -7699,14 +7712,13 @@
           "Login and signup modal flows",
           "Settings and preferences modal editors"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/dialog"
+        "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "dialog",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Dialog",
       "type": "registry:ui"
@@ -8436,7 +8448,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["vaul"],
       "description": "A drawer component for React built on top of Vaul.",
-      "docs": "Use it for: Mobile navigation drawer, Details panel sliding from edges, Cart drawer in e-commerce, Notification panel, Filter panel in mobile search.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add drawer",
+      "docs": "Use it for: Mobile navigation drawer, Details panel sliding from edges, Cart drawer in e-commerce, Notification panel, Filter panel in mobile search.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is the browser's own dialog, at the bottom of a phone, and needs no script, What is in it can fail, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add drawer",
       "files": [
         {
           "path": "components/registry/n2-primitives/drawer.tsx",
@@ -8447,9 +8459,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/drawer",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is the browser's own dialog, at the bottom of a phone, and needs no script",
+          "What is in it can fail, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Mobile navigation drawer",
           "Details panel sliding from edges",
@@ -8457,12 +8476,12 @@
           "Notification panel",
           "Filter panel in mobile search"
         ],
-        "variants": ["default"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/drawer"
+        "variants": ["default"]
       },
       "name": "drawer",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Drawer",
       "type": "registry:ui"
     },
@@ -8504,7 +8523,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Displays a menu to the user triggered by a button.",
-      "docs": "Use it for: Contextual action menus triggered by button, User profile menu in headers, Actions menu on list items, Sort and filter menus, Settings quick menus.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add dropdown-menu",
+      "docs": "Use it for: Contextual action menus triggered by button, User profile menu in headers, Actions menu on list items, Sort and filter menus, Settings quick menus.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro it is the browser's own popover of links and buttons, and needs no script.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add dropdown-menu",
       "files": [
         {
           "path": "components/registry/n2-primitives/dropdown-menu.tsx",
@@ -8515,13 +8534,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/dropdown-menu",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro it is the browser's own popover of links and buttons, and needs no script"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Contextual action menus triggered by button",
           "User profile menu in headers",
@@ -8529,9 +8551,7 @@
           "Sort and filter menus",
           "Settings quick menus"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/dropdown-menu"
+        "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "dropdown-menu",
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
@@ -10254,7 +10274,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "TikTok-style progressive lazy section with sequential mount queue and bidirectional visibility. Only ONE section mounts at a time via a global FIFO queue, preventing DOM/Canvas surges that OOM mobile browsers. Sections unmount when scrolled far off-screen (1500px margin) to cap peak memory. Adaptive timing: 150ms settle on mobile, 50ms on desktop. Production-proven in mukoko-weather with 7 Chart.js sections. The registry's most critical performance primitive.",
-      "docs": "Use it for: Chart-heavy dashboards on mobile (mukoko-weather pattern), Feed pages with multiple heavy sections, Long-form content with embedded media, Image-heavy galleries with staggered loading, Any mobile surface with multiple Canvas/WebGL contexts.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add lazy-section",
+      "docs": "Use it for: Chart-heavy dashboards on mobile (mukoko-weather pattern), Feed pages with multiple heavy sections, Long-form content with embedded media, Image-heavy galleries with staggered loading, Any mobile surface with multiple Canvas/WebGL contexts.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro the browser itself leaves it alone until it is near, and it needs no script, What is in it can fail, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add lazy-section",
       "files": [
         {
           "path": "components/registry/n2-primitives/lazy-section.tsx",
@@ -10265,9 +10285,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/lazy-section",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro the browser itself leaves it alone until it is near, and it needs no script",
+          "What is in it can fail, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Chart-heavy dashboards on mobile (mukoko-weather pattern)",
           "Feed pages with multiple heavy sections",
@@ -10275,14 +10302,13 @@
           "Image-heavy galleries with staggered loading",
           "Any mobile surface with multiple Canvas/WebGL contexts"
         ],
-        "variants": ["default"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/lazy-section"
+        "variants": ["default"]
       },
       "name": "lazy-section",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/use-mobile",
-        "https://api.mzizi.dev/v1/ui/observability"
+        "https://api.mzizi.dev/v1/ui/observability",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Lazy Section",
       "type": "registry:ui"
@@ -11720,7 +11746,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded bottom action sheet for contextual actions on any content across the ecosystem. Share, save, report, copy link, block, follow — the standard set of actions available on listings, posts, profiles, and messages. Renders as a bottom sheet on mobile with mineral accent on destructive/primary actions. Composes sheet and share-dialog primitives.",
-      "docs": "Use it for: pulse, campfire, bytes, circles, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-action-sheet",
+      "docs": "Use it for: pulse, campfire, bytes, circles, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, In Rust and Astro it is the browser's own dialog, and needs no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-action-sheet",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-action-sheet.tsx",
@@ -11736,23 +11762,25 @@
           "aria-label for screen readers"
         ],
         "collection": "brand",
+        "contract": "ui/action-sheet",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "In Rust and Astro it is the browser's own dialog, and needs no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["pulse", "campfire", "bytes", "circles", "novels"],
-        "variants": ["default"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/action-sheet"
+        "variants": ["default"]
       },
       "name": "mzizi-action-sheet",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/sheet",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "Mzizi Action Sheet",
       "type": "registry:ui"
@@ -13000,7 +13028,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Event/detail header composite that derives the whole page tint and CTA colour from its cover — the 4.2.0 cover-wash signature. A full-bleed image or gradient cover with a legibility scrim carries an overlaid title, optional kicker/subtitle, a small inline meta row (date · location · host) and a CTA slot (children). From an accent (or mineral) prop it emits --event-primary and --wash as inline custom properties on the root, seeding the wash context that every descendant — and the rest of the detail page — inherits. Accent defaults to --brand-accent so each app swaps its own mineral; harness-wired for reduced-motion entry and observability.",
-      "docs": "Use it for: Event detail page header (Mukoko Events), Any detail page that tints itself from a cover mineral, Campaign / landing hero that seeds a wash context.\nVariants: image, gradient.\nIncludes: 4.2.0 cover-wash signature — seeds --event-primary + --wash on the root, Full-bleed image or gradient cover with legibility scrim, Accent from prop or mineral, --brand-accent neutral default, Inline meta row (date / location / host) + CTA slot via children, Harness-wired reduced-motion entry + observability.\nAccessibility: Decorative cover image + scrim marked aria-hidden, CTA slot keeps its own focus semantics, Reduced-motion respected via harness, Serif title over a legibility scrim for contrast.\nInstall: npx @nyuchi/mzizi-cli add mzizi-cover-wash-header",
+      "docs": "Use it for: Event detail page header (Mukoko Events), Any detail page that tints itself from a cover mineral, Campaign / landing hero that seeds a wash context.\nVariants: image, gradient.\nIncludes: 4.2.0 cover-wash signature — seeds --event-primary + --wash on the root, Full-bleed image or gradient cover with legibility scrim, Accent from prop or mineral, --brand-accent neutral default, Inline meta row (date / location / host) + CTA slot via children, Harness-wired reduced-motion entry + observability, In Rust and Astro the words stand on their own dark ground, so they can be read on any picture.\nAccessibility: Decorative cover image + scrim marked aria-hidden, CTA slot keeps its own focus semantics, Reduced-motion respected via harness, Serif title over a legibility scrim for contrast.\nInstall: npx @nyuchi/mzizi-cli add mzizi-cover-wash-header",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-cover-wash-header.tsx",
@@ -13016,27 +13044,29 @@
           "Serif title over a legibility scrim for contrast"
         ],
         "collection": "brand",
+        "contract": "ui/cover-wash-header",
         "features": [
           "4.2.0 cover-wash signature — seeds --event-primary + --wash on the root",
           "Full-bleed image or gradient cover with legibility scrim",
           "Accent from prop or mineral, --brand-accent neutral default",
           "Inline meta row (date / location / host) + CTA slot via children",
-          "Harness-wired reduced-motion entry + observability"
+          "Harness-wired reduced-motion entry + observability",
+          "In Rust and Astro the words stand on their own dark ground, so they can be read on any picture"
         ],
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Event detail page header (Mukoko Events)",
           "Any detail page that tints itself from a cover mineral",
           "Campaign / landing hero that seeds a wash context"
         ],
-        "variants": ["image", "gradient"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/cover-wash-header"
+        "variants": ["image", "gradient"]
       },
       "name": "mzizi-cover-wash-header",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Cover Wash Header",
       "type": "registry:ui"
@@ -21050,7 +21080,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Displays rich content in a portal, triggered by a button.",
-      "docs": "Use it for: Contextual help and info popovers, Form field assistance and examples, Quick-edit fields in tables, Mini-detail views without full navigation, Inline-action confirmations.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add popover",
+      "docs": "Use it for: Contextual help and info popovers, Form field assistance and examples, Quick-edit fields in tables, Mini-detail views without full navigation, Inline-action confirmations.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro it is the browser's own popover, and needs no script, What is in it can fail, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add popover",
       "files": [
         {
           "path": "components/registry/n2-primitives/popover.tsx",
@@ -21061,13 +21091,17 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/popover",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro it is the browser's own popover, and needs no script",
+          "What is in it can fail, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Contextual help and info popovers",
           "Form field assistance and examples",
@@ -21075,12 +21109,12 @@
           "Mini-detail views without full navigation",
           "Inline-action confirmations"
         ],
-        "variants": ["default"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/popover"
+        "variants": ["default"]
       },
       "name": "popover",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Popover",
       "type": "registry:ui"
     },
@@ -23135,7 +23169,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Visually or semantically separates content.",
-      "docs": "Use it for: Section dividers in long content, Visual breaks in lists, Settings page section dividers, Sidebar navigation group separation, Card content dividers.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add separator",
+      "docs": "Use it for: Section dividers in long content, Visual breaks in lists, Settings page section dividers, Sidebar navigation group separation, Card content dividers.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro it is one element with no class.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add separator",
       "files": [
         {
           "path": "components/registry/n2-primitives/separator.tsx",
@@ -23146,13 +23180,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/separator",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro it is one element with no class"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Section dividers in long content",
           "Visual breaks in lists",
@@ -23160,9 +23197,7 @@
           "Sidebar navigation group separation",
           "Card content dividers"
         ],
-        "variants": ["default"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/separator"
+        "variants": ["default"]
       },
       "name": "separator",
       "registryDependencies": [],
@@ -23660,7 +23695,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Extends the Dialog component to display content that complements the main content of the screen.",
-      "docs": "Use it for: Side panels for extended forms, Filter panels in desktop search, Detail drawers from list rows, Settings panels on desktop layouts, Secondary content overlays.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add sheet",
+      "docs": "Use it for: Side panels for extended forms, Filter panels in desktop search, Detail drawers from list rows, Settings panels on desktop layouts, Secondary content overlays.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro it is the browser's own dialog, from an edge of the screen, and needs no script, What is in it can fail, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add sheet",
       "files": [
         {
           "path": "components/registry/n2-primitives/sheet.tsx",
@@ -23671,13 +23706,17 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/sheet",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro it is the browser's own dialog, from an edge of the screen, and needs no script",
+          "What is in it can fail, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Side panels for extended forms",
           "Filter panels in desktop search",
@@ -23685,14 +23724,13 @@
           "Settings panels on desktop layouts",
           "Secondary content overlays"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/sheet"
+        "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "sheet",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Sheet",
       "type": "registry:ui"
@@ -24862,7 +24900,7 @@
       "categories": ["site", "brand"],
       "dependencies": [],
       "description": "The decorative seven-mineral accent bar: a full-height ~6px strip fixed to the left edge of the page, in seven equal segments coloured cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper, top to bottom.",
-      "docs": "Use it for: The decorative seven-mineral accent bar: a full-height ~6px strip fixed to the left edge of the page, in seven equal segments coloured cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper, top to bottom (marketing-site family).\nIncludes: Renders one <div class=\"mineral-strip\" data-slot=\"mineral-strip\" aria-hidden=\"true\"> holding seven empty <span data-mineral=\"<mineral>\">, in the order cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper., Its own stylesheet fixes it to the left edge (6px wide, 100dvh tall, z-index 50, pointer-events none) and colours each segment by its data-mineral from the `--color-<mineral>` custom property., No inline style attribute: the segments are coloured by attribute selector, so a page's CSP can keep `style-src 'self'`..\nAccessibility: aria-hidden=\"true\": it never reaches the accessibility tree..\nInstall: npx @nyuchi/mzizi-cli add site-mineral-strip",
+      "docs": "Use it for: The decorative seven-mineral accent bar: a full-height ~6px strip fixed to the left edge of the page, in seven equal segments coloured cobalt, tanzanite, malachite, gold, terracotta, sodalite and copper, top to bottom (marketing-site family).\nIncludes: Renders one <div class=\"mineral-strip\" data-slot=\"mineral-strip\" aria-hidden=\"true\"> holding seven empty <span data-mineral=\"<mineral>\">, in the order cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper., Its own stylesheet fixes it to the left edge (6px wide, 100dvh tall, z-index 50, pointer-events none) and colours each segment by its data-mineral from the `--color-<mineral>` custom property., No inline style attribute: the segments are coloured by attribute selector, so a page's CSP can keep `style-src 'self'`., The same strip in Rust (mzizi-roots), Astro and React.\nAccessibility: aria-hidden=\"true\": it never reaches the accessibility tree..\nInstall: npx @nyuchi/mzizi-cli add site-mineral-strip",
       "files": [
         {
           "path": "components/registry/n3-brand/site-mineral-strip.tsx",
@@ -24879,7 +24917,8 @@
         "features": [
           "Renders one <div class=\"mineral-strip\" data-slot=\"mineral-strip\" aria-hidden=\"true\"> holding seven empty <span data-mineral=\"<mineral>\">, in the order cobalt, tanzanite, malachite, gold, terracotta, sodalite, copper.",
           "Its own stylesheet fixes it to the left edge (6px wide, 100dvh tall, z-index 50, pointer-events none) and colours each segment by its data-mineral from the `--color-<mineral>` custom property.",
-          "No inline style attribute: the segments are coloured by attribute selector, so a page's CSP can keep `style-src 'self'`."
+          "No inline style attribute: the segments are coloured by attribute selector, so a page's CSP can keep `style-src 'self'`.",
+          "The same strip in Rust (mzizi-roots), Astro and React"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -26591,7 +26630,7 @@
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "A popup that displays information related to an element when it receives keyboard focus or the mouse hovers over it.",
-      "docs": "Use it for: Icon button labels, Keyboard shortcut hints, Truncated text full value display, Explanatory hints on form fields, Help text on dashboard elements.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add tooltip",
+      "docs": "Use it for: Icon button labels, Keyboard shortcut hints, Truncated text full value display, Explanatory hints on form fields, Help text on dashboard elements.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Radix UI primitive, In Rust and Astro the stylesheet shows it, and a small script lets Escape put it away.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add tooltip",
       "files": [
         {
           "path": "components/registry/n2-primitives/tooltip.tsx",
@@ -26602,13 +26641,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "components",
+        "contract": "ui/tooltip",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Radix UI primitive"
+          "Radix UI primitive",
+          "In Rust and Astro the stylesheet shows it, and a small script lets Escape put it away"
         ],
         "hasDemo": true,
         "owner": "framework",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Icon button labels",
           "Keyboard shortcut hints",
@@ -26616,9 +26658,7 @@
           "Explanatory hints on form fields",
           "Help text on dashboard elements"
         ],
-        "variants": ["default", "sm", "lg"],
-        "targets": ["rs", "tsx"],
-        "contract": "ui/tooltip"
+        "variants": ["default", "sm", "lg"]
       },
       "name": "tooltip",
       "registryDependencies": [],

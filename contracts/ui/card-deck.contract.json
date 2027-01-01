@@ -7,7 +7,12 @@
   "kind": "primitive",
   "summary": "A stack of cards to go through with a swipe, two buttons or the arrow keys. The front one is in reach and the next two show behind it. Before any script it is a row that scrolls.",
   "implementations": {
-    "astro": null,
+    "astro": {
+      "registry": "card-deck",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CardDeck.astro",
+      "since": "5.0.0"
+    },
     "tsx": null,
     "rs": {
       "registry": "card-deck",
@@ -21,12 +26,6 @@
       "type": "string",
       "required": true,
       "description": "Names the deck for a screen reader, such as \"Cities to explore\"."
-    },
-    {
-      "name": "count",
-      "type": "number",
-      "required": true,
-      "description": "How many cards there are, 24 at most. A longer one is a list."
     },
     {
       "name": "previousLabel",
@@ -59,13 +58,13 @@
       "name": "coreSrc",
       "type": "string",
       "required": false,
-      "description": "The address of the family's rules, `mzizi-core-layout.wasm`. Without it the deck stays a row."
+      "description": "The address of the family's rules, `mzizi-core-layout.wasm`. An Astro app leaves it out. Empty, the deck stays a row."
     }
   ],
   "slots": [
     {
       "name": "card-1",
-      "description": "The front card. The ones after it are in `card-2`, `card-3` and so on, and each can be reached with one press."
+      "description": "The front card. The ones after it are in `card-2`, `card-3` and so on, 24 at most."
     }
   ],
   "behaviour": [
@@ -82,7 +81,6 @@
     "default": {
       "props": {
         "label": "Cities to explore",
-        "count": 3,
         "coreSrc": "/mzizi-core-layout.wasm"
       },
       "slots": {
@@ -95,7 +93,7 @@
       "description": "No rules: a row that scrolls.",
       "props": {
         "label": "Cities to explore",
-        "count": 3
+        "coreSrc": ""
       },
       "slots": {
         "card-1": "<a href='/harare'>Harare</a>",
@@ -107,7 +105,6 @@
       "description": "One card, and nothing to turn.",
       "props": {
         "label": "Near you",
-        "count": 1,
         "coreSrc": "/mzizi-core-layout.wasm"
       },
       "slots": {
@@ -118,7 +115,6 @@
       "description": "No cards.",
       "props": {
         "label": "Near you",
-        "count": 0,
         "empty": "Nothing near you yet"
       }
     },
@@ -126,7 +122,6 @@
       "description": "Another language.",
       "props": {
         "label": "Maguta",
-        "count": 2,
         "words": "{at} pa {of}",
         "previousLabel": "Dzokera",
         "nextLabel": "Mberi",
@@ -173,7 +168,7 @@
     "statusColours": []
   },
   "noJs": {
-    "script": "progressive",
+    "script": "enhancement",
     "without": "A row of the same cards that scrolls sideways and stops at each. Nothing is missing from it."
   },
   "responsive": [

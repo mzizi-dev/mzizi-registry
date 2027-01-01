@@ -12,7 +12,6 @@
 //! Mzizi next, once the language has: option types; calls from Rust.
 
 use mzizi_core::Error;
-use mzizi_core::json::count;
 use mzizi_core::layout::deck;
 
 use super::site_icon;
@@ -61,26 +60,19 @@ const PLACES: [&str; 24] = [
     "card-18", "card-19", "card-20", "card-21", "card-22", "card-23", "card-24",
 ];
 
-/// The props, as a host that is not Rust gives them. It gives the number of cards as `count`, and the
-/// cards themselves in the slots `card-1`, `card-2` and so on.
+/// The props, as a host that is not Rust gives them. The cards are in the slots `card-1`, `card-2` and
+/// so on, up to the first that is not there.
 ///
 /// # Errors
 ///
-/// The label or the count is missing, a card is missing, or there are more than 24.
+/// The label is missing, or there are more than 24 cards.
 pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
-    let of = count(given.props.get("count"), "count")?
-        .ok_or_else(|| Error::new("count is missing"))? as usize;
-    let places = PLACES
-        .get(..of)
-        .ok_or_else(|| Error::new(format!("a deck holds 24 cards at most, and not {of}")))?;
-    let cards = places
-        .iter()
-        .map(|place| {
-            given
-                .slot(place)
-                .ok_or_else(|| Error::new(format!("nothing is in the slot {place}")))
-        })
-        .collect::<Result<_, _>>()?;
+    if given.slot("card-25").is_some() {
+        return Err(Error::new(
+            "a deck holds 24 cards at most: show more as a list",
+        ));
+    }
+    let cards = PLACES.iter().map_while(|place| given.slot(place)).collect();
     let own = RenderProps::new(given.need("label")?, cards);
     Ok(RenderProps {
         previous: given.text("previousLabel").unwrap_or(own.previous),
