@@ -33,7 +33,7 @@
   font-size: var(--fs-body);
   line-height: 1.5;
   text-align: center;
-  & :is(p, figure) { margin: 0; }
+  & :where(p, figure) { margin: 0; }
 }
 [data-slot="device-code-pending"] {
   display: flex;
@@ -70,19 +70,16 @@
 [data-slot="device-code-timer"] { color: var(--foreground); font-weight: 600; font-variant-numeric: tabular-nums; }
 [data-slot="device-code-qr"] { width: 12.25rem; }
 [data-slot="device-code-status"] {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.5625rem;
   font-weight: 500;
+  text-wrap: balance;
   [data-status="denied"] > &, [data-status="error"] > & { color: var(--destructive-text); }
   /* A dot while it waits. The words beside it say the same. */
   & > [aria-hidden] { display: none; }
   [data-status="pending"] > & > [aria-hidden] {
-    display: block;
-    flex-shrink: 0;
+    display: inline-block;
     width: 0.5625rem;
     height: 0.5625rem;
+    margin-inline-end: 0.5625rem;
     border-radius: var(--r-full);
     background-color: var(--primary);
     @media (prefers-reduced-motion: no-preference) { animation: mzizi-device-code-wait 1.4s ease-in-out infinite alternate; }
