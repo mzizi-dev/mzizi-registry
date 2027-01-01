@@ -26,6 +26,7 @@ import {
   WCAG_UI,
 } from "../lib/tokens/roles.source";
 import { TYPE, TYPE_STEPS } from "../scripts/render-globals-css";
+import { registryFile } from "./helpers/registry-file";
 
 const ROOT = join(__dirname, "..");
 const CSS = readFileSync(
@@ -379,10 +380,7 @@ describe("the hit-area rule steps aside where it would collide", () => {
   });
   it("the components that draw their own after: still do, so the rule must not apply to them", () => {
     for (const f of ["checkbox", "switch", "radio-group", "tabs"]) {
-      const src = readFileSync(
-        join(ROOT, `components/registry/n2-primitives/${f}.tsx`),
-        "utf8",
-      );
+      const src = readFileSync(registryFile(`${f}.tsx`), "utf8");
       expect(src, f).toMatch(/after:/);
     }
   });
