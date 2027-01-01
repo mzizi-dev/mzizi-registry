@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a list of the Rust parts still to write in Mzizi (2027-01-01)
+
+Refs #973. `pnpm mzizi:next` lists every Rust part that ends its opening comment with `//! Mzizi next, once the language has: …`, and what each waits for. `lib/mzizi-next.json` has the names a note may use, the row of the language's tracker for each, and the release of the language that brought it. A test holds every note to the one form. Nothing an app installs changes but that comment.
+
 ### Removed — the older copy of the beta site (2027-01-01)
 
 Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.
