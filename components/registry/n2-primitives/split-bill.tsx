@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { amountText, readAmount } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface Participant {
@@ -36,6 +37,8 @@ function SplitBill({
   className,
   ...props
 }: SplitBillProps) {
+  const [typedTip, setTypedTip] = React.useState<string>()
+  const [typed, setTyped] = React.useState<Record<string, string>>({})
   const subtotal = totalAmount + tip
   const equalShare = participants.length > 0 ? subtotal / participants.length : 0
   const paidCount = participants.filter((p) => p.paid).length
@@ -82,10 +85,11 @@ function SplitBill({
             <input
               type="text"
               inputMode="decimal"
-              value={tip || ""}
+              value={amountText(typedTip, tip)}
               onChange={(e) => {
-                const v = parseFloat(e.target.value.replace(/[^0-9.]/g, ""))
-                onTipChange(isNaN(v) ? 0 : v)
+                const next = readAmount(e.target.value)
+                setTypedTip(next.text)
+                onTipChange(next.amount)
               }}
               className="h-8 pointer-coarse:h-touch-min w-20 rounded-full border border-border-control bg-input/30 px-3 text-right font-mono text-xs outline-none"
             />
@@ -116,10 +120,11 @@ function SplitBill({
               <input
                 type="text"
                 inputMode="decimal"
-                value={p.amount || ""}
+                value={amountText(typed[p.id], p.amount)}
                 onChange={(e) => {
-                  const v = parseFloat(e.target.value.replace(/[^0-9.]/g, ""))
-                  onAmountChange(p.id, isNaN(v) ? 0 : v)
+                  const next = readAmount(e.target.value)
+                  setTyped((was) => ({ ...was, [p.id]: next.text }))
+                  onAmountChange(p.id, next.amount)
                 }}
                 className="h-8 pointer-coarse:h-touch-min w-20 rounded-full border border-border-control bg-input/30 px-3 text-right font-mono text-xs outline-none"
               />
