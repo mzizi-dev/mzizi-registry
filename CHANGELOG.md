@@ -10,6 +10,28 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a Rust app gets the same styles as a React or Astro one (2027-01-01)
+
+Refs #976, #708. `mzizi_roots::styles` carries the stylesheets that draw the crate's components, from the one source and the one Lightning CSS build: `styles::for_set("payments")` is the sheet for the whole set, `styles::for_parts(&["payment-status"])` for some parts, and `styles::sheet("tokens")` for the values alone. Until now a Rust app had to copy the files out of this repository. `styles::BARE` names the parts that no sheet draws yet. `pnpm rust:generate` writes them, and CI checks that they match. A component that writes Tailwind classes gets a plain rule for each of them, so it has its look in a Rust app with no Tailwind too.
+
+### Added — whole sets by name, and every part brings its stylesheet (2027-01-01)
+
+Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `payments` or `events`. The sets are one file, `lib/sets.json`, and each is a registry item that lists its parts. They use the parts the registry already had.
+
+- **A part now arrives with its look.** A part that carries no class names the stylesheet that draws it, and nothing installed it: `mz add mzizi-profile-card` gave a card with no style. Each of the 17 stylesheets in `styles/pattern/` is now an item (`mzizi-profile-styles` and so on), and the parts that name one depend on it, in React and in Astro. They install into `styles/mzizi/` and `src/styles/mzizi/`.
+- **`mzizi-tailwind-styles`** is the same values with the utilities Tailwind needs, for a project that still uses it. `mz add` picks it, and only then.
+- **An import in a comment is not a dependency.** `/v1/astro/ui-variants` asked for `@bundu/ui` because a comment showed how to import from it.
+- **`docs-shell` is in the list.** It was on `main` in Rust with no entry, so `mz add docs-shell` could not find it (Refs #802).
+- **`mzizi-updates`** is the registry's record of its own past, for `mz update`: a fingerprint of every version of every part since 4.0.1, each token's past values, the styles that are not allowed and the parts with a new name. `pnpm updates:generate` writes it from the release tags when a release is prepared, and CI checks that it knows the version in `package.json`.
+- **No Tailwind needed in an app.** `mzizi-classes` is the style of every utility class a part uses, each a plain rule built with Lightning CSS. `mz add` writes the ones the installed parts use to `styles/mzizi/classes.css` when the app has no Tailwind. 26 of the 51 parts in the sets still carry classes, and arrived unstyled there. `lightningcss` is a development dependency now; it was already installed through Vite.
+- **The shell's strip and accents draw without Tailwind.** `mzizi-shell.css` read the minerals by their Tailwind names, which `tokens.css` does not have. It reads `--mineral-*` now, and the old names where an app has only those. A test holds every sheet to names that exist.
+- **`pnpm generate` needs one run after a token change.** It writes `styles/pattern/` first, and keeps `mzizi-updates` in step.
+- **Tests hold the rule, not the look.** Fourteen checks named the exact class or colour a part had, so a change of look failed them. Each now checks what the look has to do: a lift or a thin edge, 14px or more, words in the colour made for their fill. No contrast, size or hit-area minimum changed.
+- **The crates publish in an order that works.** `mzizi-roots` depends on `mzizi-resilience` now, and the list in `publish-crates.yml` had them the other way round, so that job stopped on `main`. A test holds the list to the Cargo.toml files on every pull request.
+- **`pnpm registry:serve`** serves a checkout the way api.mzizi.dev does, so the CLI can be tested against a branch.
+
+An app that installs one of these parts again gets one or more stylesheets with it.
+
 ### Removed — the older copy of the beta site (2027-01-01)
 
 Refs #985. `mzizi-rs/crates/mzizi-beta` is gone. beta.mzizi.dev is built from `beta/` in mzizi-site and never used this copy after it moved there. The crate was never published, so nothing an app installs changes.

@@ -12,7 +12,8 @@
 //! A row of chips that narrows a list. It is a form that gets a page, so a filtered list has an address
 //! and it needs no script. An app that filters in place listens for `change`.
 //!
-//! Unstyled: `styles/pattern/mzizi-actions.css` draws its chips and `mzizi-forms.css` the rest.
+//! Unstyled: `styles/pattern/mzizi-actions.css` draws its chips and `styles/pattern/mzizi-forms.css`
+//! the rest.
 //!
 //! Mzizi next, once the language has: option types; calls from Rust.
 

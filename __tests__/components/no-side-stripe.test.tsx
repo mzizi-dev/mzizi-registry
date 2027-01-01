@@ -36,8 +36,16 @@ const expectNoSideStripe = (el: HTMLElement) => {
   expect(el.getAttribute("style") ?? "").not.toMatch(/border-left/i);
 };
 
+/** A row stands off the page by a lift or a thin edge all round, and keeps its words 14px from that edge. */
+const expectCalmRow = (el: HTMLElement) => {
+  expectNoSideStripe(el);
+  expect(el.className).toMatch(/(^|\s)(shadow-(?!none)|ring-|border(\s|$))/);
+  const inset = /(?:^|\s)px?-([\d.]+)(?:\s|$)/.exec(el.className)?.[1];
+  expect(Number(inset) * 4).toBeGreaterThanOrEqual(14);
+};
+
 describe("no coloured side stripe", () => {
-  it("mzizi-listing-card row: the soft lift, no side edge, mineral only in the category badge", () => {
+  it("mzizi-listing-card row: a lift or a thin edge, no side edge, mineral only in the category badge", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziListingCard
@@ -48,21 +56,17 @@ describe("no coloured side stripe", () => {
         />,
       ),
     );
-    expectNoSideStripe(el);
-    expect(el.className).toContain("shadow-soft");
-    expect(el.className).toContain("px-3.5");
-    expect(el.innerHTML).toContain("bg-gold-container");
+    expectCalmRow(el);
+    expect(el.innerHTML).toMatch(/\bgold\b/);
   });
 
-  it("mzizi-place-card row: the soft lift, no side edge, mineral only in the icon tile", () => {
+  it("mzizi-place-card row: a lift or a thin edge, no side edge, mineral only in the icon tile", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziPlaceCard name="Harare Gardens" mineral="malachite" />,
       ),
     );
-    expectNoSideStripe(el);
-    expect(el.className).toContain("shadow-soft");
-    expect(el.className).toContain("px-3.5");
+    expectCalmRow(el);
   });
 
   it("mzizi-alert-banner: full 1px border in the border colour, tinted background kept", () => {
