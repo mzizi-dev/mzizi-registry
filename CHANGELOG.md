@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — the rules for a failed part are in Rust, and Rust has the boundary too (2027-01-01, #PRNUM)
+### Added — the rules for a failed part are in Rust, and Rust has the boundary too (2027-01-01, #994)
 
 Refs #472, #973, #978. What a failed part says, where trying again leads and when it may be drawn again was written in TypeScript only, and a Rust page had no way to hold a part that fails.
 
