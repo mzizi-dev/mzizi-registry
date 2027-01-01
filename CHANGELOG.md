@@ -10,6 +10,10 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a Rust app gets the same styles as a React or Astro one (2027-01-01)
+
+Refs #976, #708. `mzizi_roots::styles` carries the stylesheets that draw the crate's components, from the one source and the one Lightning CSS build: `styles::for_set("payments")` is the sheet for the whole set, `styles::for_parts(&["payment-status"])` for some parts, and `styles::sheet("tokens")` for the values alone. Until now a Rust app had to copy the files out of this repository. `pnpm rust:generate` writes them, and CI checks that they match.
+
 ### Added — whole sets by name, and every part brings its stylesheet (2027-01-01)
 
 Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `payments` or `events`. The sets are one file, `lib/sets.json`, and each is a registry item that lists its parts. They use the parts the registry already had.

@@ -10,6 +10,7 @@
 //!   a component written in `.mz` and one written in Rust produce the same tree.
 //! - [`components`]: the components that already render without Dioxus, each unstyled: they carry
 //!   `data-slot`, `data-variant`, `data-size`, `data-state` and ARIA, and no class names.
+//! - [`styles`]: the stylesheets that draw those hooks, the same ones a React or Astro app gets.
 //!
 //! The other components still live in the node crates, behind features, until they move onto the
 //! core. Take only what you use with `default-features = false`:
@@ -30,6 +31,7 @@
 
 pub mod components;
 pub mod node;
+pub mod styles;
 
 pub use node::{Node, escape, render_to_string};
 

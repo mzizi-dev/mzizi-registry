@@ -3,7 +3,7 @@
 **Mzizi Roots**, the Dioxus-free runtime core of the [Mzizi](https://mzizi.dev) component
 registry, and one dependency for the Dioxus components that have not moved onto it yet.
 
-The core has no dependency and no renderer. It has two parts:
+The core has no dependency and no renderer. It has three parts:
 
 - **`node`**: the element tree. A `Node` is an element (a tag, its attributes in order, and its
   children), a text run, or a fragment. `render_to_string` writes a list of nodes as markup, and
@@ -19,6 +19,10 @@ The core has no dependency and no renderer. It has two parts:
   markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
+
+- **`styles`**: the stylesheets that draw those hooks, the same files a React or Astro app gets, built with
+  Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, `styles::for_parts(&["card"])`
+  for what you use. Serve it as `text/css`, or leave it out and bring your own look.
 
 ```rust
 use mzizi_roots::components::badge::{self, BadgeVariant, RenderProps};
