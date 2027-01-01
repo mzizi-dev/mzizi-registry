@@ -11,6 +11,9 @@
  *   data-on-click="add"           a press does this (click, input, change, submit)
  *   data-bind="text:total.text"   this shows that, whenever it changes
  *   data-live                     hidden until the rules are here
+ *   data-key="ArrowRight"         this key does what a press of this button does
+ *   data-on-swipe="swipe"         so does a swipe across the part, by how far it went
+ *   data-swipe                    what moves under the finger: the one of them in reach
  *
  * `setupCore` reads them. It is the only script a page needs for all of these parts,
  * however many it has, and it knows nothing about any of them.
@@ -34,7 +37,10 @@ export interface Core {
 }
 
 /** What a step answers. */
-export interface Answer<View = Record<string, unknown>, State = Record<string, unknown>> {
+export interface Answer<
+  View = Record<string, unknown>,
+  State = Record<string, unknown>,
+> {
   view: View;
   state: State;
   /** What the app should hear: "changed", "send". */
@@ -46,7 +52,7 @@ export interface Answer<View = Record<string, unknown>, State = Record<string, u
 /** What a person did: the action's name, and what the control holds. */
 export interface Action {
   do: string;
-  value?: string;
+  value?: string | number;
 }
 
 /**
@@ -59,6 +65,11 @@ export function step<View, State = Record<string, unknown>>(
   part: string,
   input: { props: unknown; state?: unknown; action?: Action },
 ): Answer<View, State> {
+  return call(core, part, input);
+}
+
+/** Gives a module the name of a part and its input, and reads what it answers. */
+export function call<Out>(core: Core, part: string, input: object): Out {
   const name = new TextEncoder().encode(part);
   const text = new TextEncoder().encode(JSON.stringify(input));
   const len = name.length + text.length;
@@ -82,7 +93,10 @@ function read(view: unknown, path: string): unknown {
   if (path[0] === "!") return !read(view, path.slice(1));
   return path
     .split(".")
-    .reduce<unknown>((at, key) => (at as Record<string, unknown> | null)?.[key], view);
+    .reduce<unknown>(
+      (at, key) => (at as Record<string, unknown> | null)?.[key],
+      view,
+    );
 }
 
 /** Shows a view in the elements of a part that are bound to it. */
@@ -97,7 +111,11 @@ function show(root: HTMLElement, view: unknown): void {
         if (element.textContent !== text) element.textContent = text;
       } else if (typeof value === "boolean" && name in element)
         (element as unknown as Record<string, boolean>)[name] = value;
-      else if (name === "value") (element as HTMLInputElement).value = String(value ?? "");
+      // An attribute that is there or not. One with a hyphen says "true" or "false".
+      else if (typeof value === "boolean" && !name.includes("-"))
+        element.toggleAttribute(name, value);
+      else if (name === "value")
+        (element as HTMLInputElement).value = String(value ?? "");
       else if (value == null) element.removeAttribute(name);
       else element.setAttribute(name, String(value));
     }
@@ -136,6 +154,24 @@ function run(root: HTMLElement, core: Core): void {
     show(root, { ...answer.view, say: answer.say });
     return answer;
   };
+  /** Does it, and tells the app. Whether the part has sent something and the app let it go. */
+  const perform = (action: Action): boolean => {
+    const held = document.activeElement;
+    const answer = act(action);
+    stay(root, held);
+    // The app hears it from the part, with what the person has now. Where it takes what was
+    // sent into its own hands with preventDefault, the form stays where it is.
+    return (
+      !!answer.event &&
+      root.dispatchEvent(
+        new CustomEvent(`mzizi:${answer.event}`, {
+          bubbles: true,
+          cancelable: true,
+          detail: answer.state,
+        }),
+      )
+    );
+  };
   act();
   for (const element of root.querySelectorAll<HTMLElement>("[data-live]")) {
     element.hidden = false;
@@ -143,22 +179,125 @@ function run(root: HTMLElement, core: Core): void {
   }
   for (const type of EVENTS)
     root.addEventListener(type, (event) => {
-      const from = (event.target as Element).closest<HTMLInputElement>(`[data-on-${type}]`);
+      const from = (event.target as Element).closest<HTMLInputElement>(
+        `[data-on-${type}]`,
+      );
       if (!from) return;
-      const answer = act({ do: from.getAttribute(`data-on-${type}`)!, value: from.value });
-      // The app hears it from the part, with what the person has now. Where it takes what was
-      // sent into its own hands with preventDefault, the form stays where it is.
-      const go =
-        !answer.event ||
-        root.dispatchEvent(
-          new CustomEvent(`mzizi:${answer.event}`, {
-            bubbles: true,
-            cancelable: true,
-            detail: answer.state,
-          }),
-        );
-      if (type === "submit" && !(answer.event && go)) event.preventDefault();
+      const go = perform({
+        do: from.getAttribute(`data-on-${type}`)!,
+        value: from.value,
+      });
+      if (type === "submit" && !go) event.preventDefault();
     });
+  root.addEventListener("keydown", (event) => {
+    const { target, key } = event;
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    // In a field the key is the field's.
+    if (
+      (target as Element).closest("input, select, textarea, [contenteditable]")
+    )
+      return;
+    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-key]"))
+      if (button.dataset.key === key && !button.disabled) {
+        event.preventDefault();
+        perform({ do: button.dataset.onClick! });
+        return;
+      }
+  });
+  const swipe = root.dataset.onSwipe;
+  if (swipe) setupSwipe(root, (by) => perform({ do: swipe, value: by }));
+}
+
+/** Keeps somebody on the keyboard with the part: what they were on can be out of reach now. */
+function stay(root: HTMLElement, held: Element | null): void {
+  const away = held && root.contains(held) && held.closest("[inert]");
+  if (!away) return;
+  for (const beside of away.parentElement!.children)
+    if (!beside.hasAttribute("inert"))
+      return beside
+        .querySelector<HTMLElement>("a[href], button, input, [tabindex]")
+        ?.focus();
+}
+
+/** Sideways travel, in pixels, that is a swipe and no longer a tap. */
+const DRAG_FROM = 8;
+
+/**
+ * A swipe with a finger or a mouse. A finger that goes up or down scrolls the page: the stylesheet
+ * says so, with `touch-action`. The press that ends a swipe never opens what is under it.
+ */
+function setupSwipe(root: HTMLElement, done: (by: number) => void): void {
+  let drag:
+    | {
+        card: HTMLElement;
+        from: number;
+        by: number;
+        moving: boolean;
+        onCard: boolean;
+      }
+    | undefined;
+  let skipClick = false;
+  const end = (counts: boolean) => {
+    const now = drag;
+    drag = undefined;
+    if (!now?.moving) return;
+    delete root.dataset.dragging;
+    now.card.style.removeProperty("transform");
+    if (!counts) return;
+    const before = now.card.hasAttribute("inert");
+    done(Math.round(now.by));
+    // A tap on a button that slipped a little is still a tap.
+    skipClick = now.onCard || now.card.hasAttribute("inert") !== before;
+  };
+  root.addEventListener("pointerdown", (event) => {
+    skipClick = false;
+    const onCard = !!(event.target as Element).closest("[data-swipe]");
+    // A mouse on a button only presses it.
+    if (
+      !event.isPrimary ||
+      event.button !== 0 ||
+      (!onCard && event.pointerType === "mouse")
+    )
+      return;
+    const card = root.querySelector<HTMLElement>("[data-swipe]:not([inert])");
+    if (card)
+      drag = { card, from: event.clientX, by: 0, moving: false, onCard };
+  });
+  root.addEventListener("pointermove", (event) => {
+    if (!drag || !event.isPrimary) return;
+    // A mouse that let go outside the window. A finger is always down until it is lifted, whatever
+    // `buttons` reads on an iPhone.
+    if (event.pointerType === "mouse" && event.buttons === 0) return end(false);
+    drag.by = event.clientX - drag.from;
+    if (!drag.moving) {
+      if (Math.abs(drag.by) < DRAG_FROM) return;
+      drag.moving = true;
+      root.dataset.dragging = "";
+      // A finger that came down on a button stays the button's until it lifts.
+      if (drag.onCard) root.setPointerCapture?.(event.pointerId);
+    }
+    drag.card.style.transform = `translateX(${drag.by}px)`;
+  });
+  root.addEventListener("pointerup", () => end(true));
+  root.addEventListener("pointercancel", () => end(false));
+  root.addEventListener("dragstart", (event) => event.preventDefault());
+  root.addEventListener(
+    "click",
+    (event) => {
+      if (!skipClick) return;
+      skipClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
 }
 
 const ready = new WeakSet<Element>();
@@ -174,12 +313,17 @@ function setupTooltips(): void {
   quiet = true;
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    for (const tip of document.querySelectorAll<HTMLElement>('[data-slot="tooltip"]'))
+    for (const tip of document.querySelectorAll<HTMLElement>(
+      '[data-slot="tooltip"]',
+    ))
       if (tip.matches(":hover, :focus-within")) tip.dataset.quiet = "";
   });
   const back = (event: Event) => {
-    const tip = (event.target as Element).closest?.<HTMLElement>("[data-quiet]");
-    const to = (event as FocusEvent | PointerEvent).relatedTarget as Node | null;
+    const tip = (event.target as Element).closest?.<HTMLElement>(
+      "[data-quiet]",
+    );
+    const to = (event as FocusEvent | PointerEvent)
+      .relatedTarget as Node | null;
     if (tip && !tip.contains(to)) delete tip.dataset.quiet;
   };
   document.addEventListener("pointerout", back);
@@ -193,14 +337,18 @@ function setupTooltips(): void {
  */
 export function setupCore(): void {
   setupTooltips();
-  for (const root of document.querySelectorAll<HTMLElement>("[data-core][data-core-src]")) {
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-core][data-core-src]",
+  )) {
     if (ready.has(root)) continue;
     ready.add(root);
     let started = false;
     // What the person did before the rules came, in the order they did it.
     const waiting = new Set<HTMLInputElement>();
     const note = (event: Event) => {
-      const field = (event.target as Element).closest<HTMLInputElement>("[data-on-change]");
+      const field = (event.target as Element).closest<HTMLInputElement>(
+        "[data-on-change]",
+      );
       if (field) waiting.add(field);
     };
     const start = () => {
@@ -210,10 +358,18 @@ export function setupCore(): void {
         (core) => {
           root.removeEventListener("change", note);
           // A browser that comes back to a page fills its form again without saying so.
-          for (const field of root.querySelectorAll<HTMLInputElement>("[data-on-change]"))
-            if (field.type === "radio" ? field.checked && !field.defaultChecked : field.value !== field.defaultValue)
+          for (const field of root.querySelectorAll<HTMLInputElement>(
+            "[data-on-change]",
+          ))
+            if (
+              field.type === "radio"
+                ? field.checked && !field.defaultChecked
+                : field.value !== field.defaultValue
+            )
               waiting.add(field);
-          const held = [...waiting].map((field) => [field, field.value] as const);
+          const held = [...waiting].map(
+            (field) => [field, field.value] as const,
+          );
           run(root, core);
           for (const [field, value] of held) {
             if (field.type === "radio") field.checked = true;
@@ -225,8 +381,10 @@ export function setupCore(): void {
       );
     };
     root.addEventListener("change", note);
-    for (const type of ["pointerdown", "focusin"]) root.addEventListener(type, start, { passive: true });
-    const { saveData } = (navigator as { connection?: { saveData?: boolean } }).connection ?? {};
+    for (const type of ["pointerdown", "focusin"])
+      root.addEventListener(type, start, { passive: true });
+    const { saveData } =
+      (navigator as { connection?: { saveData?: boolean } }).connection ?? {};
     if (!saveData) {
       const quiet = () => (window.requestIdleCallback ?? setTimeout)(start);
       if (document.readyState === "complete") quiet();

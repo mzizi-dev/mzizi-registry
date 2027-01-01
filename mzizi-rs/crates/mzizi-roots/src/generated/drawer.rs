@@ -18,9 +18,12 @@
 //! It only draws, so it has no rules in `mzizi-core`. It carries no class:
 //! `styles/pattern/mzizi-overlays.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::dialog::{Panel, Parts, panel, with_opener};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -70,6 +73,25 @@ const PARTS: Parts = Parts {
     footer: "drawer-footer",
     close: "drawer-close",
 };
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id or the title is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(given.need("id")?, given.need("title")?);
+    Ok(RenderProps {
+        hide_title: given.flag("hideTitle"),
+        description: given.text("description"),
+        trigger: given.text("trigger"),
+        children: given.content("default"),
+        footer: given.content("footer"),
+        close_label: given.text("closeLabel").unwrap_or(own.close_label),
+        id: own.id,
+        title: own.title,
+    })
+}
 
 /// The drawer as a node tree.
 #[must_use]

@@ -2,7 +2,7 @@
 
 Owner decision, 2026-10-04: "the components should also be updated, same as the mzizi language — every component should have a contract." This directory holds those contracts, one machine-readable file per component. Tracking: [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404).
 
-Four families, all in one format. **Which build leads** (owner, 2027-01-01): a component with rules of its own, such as a limit, a total or a choice that changes what else can be done, starts in Rust. Its rules are in `mzizi-rs/crates/mzizi-core`, once, and its Astro build is paired with it and draws from the same rules. A component that only draws starts in Astro, and its Rust build matches it. React follows both. Every contract has an Astro build in this registry, and where builds disagree on the look, the Astro design is the contract unless the owner decides otherwise. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
+Four families, all in one format. **One build for each new part** (owner, 2027-01-01): it is written once, in Rust, and an Astro or a React page asks for it by its contract's name and props, with no second copy of the markup. Its rules, where it has any, are in `mzizi-rs/crates/mzizi-core`. `AGENTS.md` says how. The Astro and React builds that were here before stay until the owner says which go. Every contract has an Astro build in this registry, and where builds disagree on the look, the Astro design is the contract unless the owner decides otherwise. Each contract's Astro build sits beside its React build (`components/registry/n<N>-*/<name>.astro` and `.tsx`), and some have a Rust build too:
 
 - `app/`: the 60 server-rendered app components. Together they are the **Mzizi Dashboard Standard**, the one dashboard design for every product in the Bundu ecosystem, with each brand's mineral as an overlay ([docs.mzizi.dev/patterns/dashboard-standard](https://docs.mzizi.dev/patterns/dashboard-standard)).
 - `discover/`: the **Mzizi Discover Standard** ([below](#the-discover-standard-discover)), with its detail pattern.
@@ -67,7 +67,7 @@ Every format that exists is tested against the contract, here:
 | `app/stat-tile`              | StatTile             | N2   | 1.0.1   | `app-stat-tile`             | `app-stat-tile` (contract)           | —                               |
 | `app/info-tip`               | InfoTip              | N2   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)            | —                               |
 | `app/empty-state`            | EmptyState           | N2   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                               |
-| `app/brand-mark`             | BrandMark            | N3   | 1.5.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | —                               |
+| `app/brand-mark`             | BrandMark            | N3   | 1.6.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | `app-brand-mark` (contract)     |
 | `app/data-table`             | DataTable            | N2   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                               |
 | `app/plan-summary`           | PlanSummary          | N3   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                               |
 | `app/tier-status`            | TierStatus           | N3   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                               |
@@ -141,17 +141,17 @@ Every Discover component also works in a server-filled shell (an Astro page buil
 
 ### The marketing-site family (`site/`)
 
-| Contract              | Component     | Node | Version | Astro `.astro`        | React `.tsx`                     | Rust `.rs`             |
-| --------------------- | ------------- | ---- | ------- | --------------------- | -------------------------------- | ---------------------- |
-| `site/breadcrumb`     | Breadcrumb    | N3   | 1.0.0   | `site-breadcrumb`     | `site-breadcrumb` (contract)     | —                      |
-| `site/container`      | Container     | N3   | 1.0.1   | `site-container`      | `site-container` (contract)      | —                      |
-| `site/head-meta`      | HeadMeta      | N3   | 1.0.0   | `site-head-meta`      | `site-head-meta` (contract)      | —                      |
-| `site/hero`           | Hero          | N3   | 1.0.1   | `site-hero`           | `site-hero` (contract)           | —                      |
-| `site/icon`           | Icon          | N1   | 1.1.0   | `site-icon`           | `site-icon` (contract)           | `site-icon` (contract) |
-| `site/mineral-strip`  | MineralStrip  | N3   | 1.1.0   | `site-mineral-strip`  | `site-mineral-strip` (contract)  | —                      |
-| `site/section`        | Section       | N3   | 1.0.1   | `site-section`        | `site-section` (contract)        | —                      |
-| `site/section-header` | SectionHeader | N3   | 1.0.0   | `site-section-header` | `site-section-header` (contract) | —                      |
-| `site/social-icon`    | SocialIcon    | N3   | 1.0.0   | `site-social-icon`    | `site-social-icon` (contract)    | —                      |
+| Contract              | Component     | Node | Version | Astro `.astro`        | React `.tsx`                     | Rust `.rs`                      |
+| --------------------- | ------------- | ---- | ------- | --------------------- | -------------------------------- | ------------------------------- |
+| `site/breadcrumb`     | Breadcrumb    | N3   | 1.0.0   | `site-breadcrumb`     | `site-breadcrumb` (contract)     | —                               |
+| `site/container`      | Container     | N3   | 1.0.1   | `site-container`      | `site-container` (contract)      | —                               |
+| `site/head-meta`      | HeadMeta      | N3   | 1.0.0   | `site-head-meta`      | `site-head-meta` (contract)      | —                               |
+| `site/hero`           | Hero          | N3   | 1.0.1   | `site-hero`           | `site-hero` (contract)           | —                               |
+| `site/icon`           | Icon          | N1   | 1.1.0   | `site-icon`           | `site-icon` (contract)           | `site-icon` (contract)          |
+| `site/mineral-strip`  | MineralStrip  | N3   | 1.2.0   | `site-mineral-strip`  | `site-mineral-strip` (contract)  | `site-mineral-strip` (contract) |
+| `site/section`        | Section       | N3   | 1.0.1   | `site-section`        | `site-section` (contract)        | —                               |
+| `site/section-header` | SectionHeader | N3   | 1.0.0   | `site-section-header` | `site-section-header` (contract) | —                               |
+| `site/social-icon`    | SocialIcon    | N3   | 1.0.0   | `site-social-icon`    | `site-social-icon` (contract)    | —                               |
 
 ### Registry primitives (`ui/`)
 
@@ -193,6 +193,10 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/action-sheet`          | ActionSheet         | N3   | 1.0.0   | —                         | —                                    | `mzizi-action-sheet` (contract)      |
 | `ui/popover`               | Popover             | N2   | 1.0.0   | —                         | —                                    | `popover` (contract)                 |
 | `ui/tooltip`               | Tooltip             | N2   | 1.0.0   | —                         | —                                    | `tooltip` (contract)                 |
+| `ui/separator`             | Separator           | N2   | 1.0.0   | —                         | —                                    | `separator` (contract)               |
+| `ui/lazy-section`          | LazySection         | N2   | 1.0.0   | —                         | —                                    | `lazy-section` (contract)            |
+| `ui/cover-wash-header`     | CoverWashHeader     | N3   | 1.0.0   | —                         | —                                    | `mzizi-cover-wash-header` (contract) |
+| `ui/card-deck`             | CardDeck            | N2   | 1.0.0   | —                         | —                                    | `card-deck` (contract)               |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

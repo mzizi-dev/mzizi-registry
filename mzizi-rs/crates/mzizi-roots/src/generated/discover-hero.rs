@@ -16,8 +16,11 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it, as it draws the Astro build.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+
+use crate::draw::{Given, need};
 use crate::node::{Node, render_to_string};
 
 /// One step of the trail.
@@ -40,6 +43,9 @@ pub enum HeroSize {
 }
 
 impl HeroSize {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Page, Self::Home];
+
     /// The `data-size` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -103,6 +109,33 @@ fn crumb(i: usize, crumb: &Crumb) -> Node {
         None => Node::element("span", &[("aria-current", "page")], label),
     });
     Node::element("li", &[], children)
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The title is missing, or a step of the trail has no words.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let crumbs = given.props.get("crumbs").list().iter().map(|of| {
+        Ok(Crumb {
+            label: need(of, "label")?,
+            href: of.get("href").text().map(str::to_owned),
+        })
+    });
+    Ok(RenderProps {
+        title: given.need("title")?,
+        eyebrow: given.text("eyebrow"),
+        lead: given.text("lead"),
+        count: given.text("count"),
+        crumbs: crumbs.collect::<Result<_, Error>>()?,
+        size: given.one_of("size", HeroSize::ALL, HeroSize::slug)?,
+        title_end: given.content("title-end"),
+        after_title: given.content("after-title"),
+        search: given.content("search"),
+        actions: given.content("actions"),
+        aside: given.content("aside"),
+    })
 }
 
 /// The top as a node tree.

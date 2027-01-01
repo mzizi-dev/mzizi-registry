@@ -8,8 +8,11 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// How the results lie.
@@ -25,6 +28,9 @@ pub enum Layout {
 }
 
 impl Layout {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Grid, Self::List, Self::Rail];
+
     /// The `data-layout` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -62,6 +68,25 @@ pub struct RenderProps {
 /// A block that shows in one state only, where the app gave it.
 fn when(state: &str, children: &[Node]) -> Option<Node> {
     (!children.is_empty()).then(|| Node::element("div", &[("data-when", state)], children.to_vec()))
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The name is missing, or the layout is not one a grid has.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        label: given.need("label")?,
+        layout: given.one_of("layout", Layout::ALL, Layout::slug)?,
+        columns: given.small("columns")?,
+        state: given.text("state"),
+        summary: given.text("summary"),
+        children: given.content("default"),
+        empty: given.content("empty"),
+        error: given.content("error"),
+        more: given.content("more"),
+    })
 }
 
 /// The results as a node tree.

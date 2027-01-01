@@ -17,8 +17,12 @@
 //! It only draws, so it has no rules in `mzizi-core`. Unstyled: `styles/pattern/mzizi-discover.css`
 //! draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+
+use crate::draw::{Given, need};
 use crate::node::{Node, render_to_string};
 
 /// The Mukoko service an item lives in.
@@ -137,6 +141,44 @@ fn link(action: &Action, slot: &str) -> Node {
         attrs.push(("rel", "external noopener"));
     }
     Node::element("a", &attrs, vec![Node::text(action.label.as_str())])
+}
+
+fn actions(list: &Json) -> Result<Vec<Action>, Error> {
+    let action = |of: &Json| {
+        Ok(Action {
+            label: need(of, "label")?,
+            href: need(of, "href")?,
+            external: of.get("external").is_true(),
+        })
+    };
+    list.list().iter().map(action).collect()
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The first action has no words or no address, or an item of `links` or `share` lacks one.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let href = match (given.text("href"), given.text("service"), given.text("id")) {
+        (Some(href), _, _) => href,
+        (None, Some(service), Some(id)) => {
+            let service = Service::from_slug(&service)
+                .ok_or_else(|| Error::new(format!("service can't be \"{service}\"")))?;
+            open_in_app(&given.need("openAt")?, service, &id)
+        }
+        _ => return Err(Error::new("href is missing, or service and id")),
+    };
+    let own = RenderProps::new(given.need("label")?, href);
+    Ok(RenderProps {
+        hint: given.text("hint").unwrap_or_default(),
+        links: actions(given.props.get("links"))?,
+        share: actions(given.props.get("share"))?,
+        share_label: given.text("shareLabel").unwrap_or(own.share_label),
+        children: given.content("default"),
+        label: own.label,
+        href: own.href,
+    })
 }
 
 /// The actions as a node tree.

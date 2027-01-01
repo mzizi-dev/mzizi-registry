@@ -149,11 +149,11 @@
     {
       "name": "app/brand-mark",
       "title": "BrandMark",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "file": "app/brand-mark.contract.json",
       "astro": "app-brand-mark",
       "tsx": "app-brand-mark",
-      "rs": null
+      "rs": "app-brand-mark"
     },
     {
       "name": "app/data-table",
@@ -671,11 +671,11 @@
     {
       "name": "site/mineral-strip",
       "title": "MineralStrip",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "site/mineral-strip.contract.json",
       "astro": "site-mineral-strip",
       "tsx": "site-mineral-strip",
-      "rs": null
+      "rs": "site-mineral-strip"
     },
     {
       "name": "site/section",
@@ -1072,6 +1072,42 @@
       "astro": null,
       "tsx": null,
       "rs": "tooltip"
+    },
+    {
+      "name": "ui/separator",
+      "title": "Separator",
+      "version": "1.0.0",
+      "file": "ui/separator.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "separator"
+    },
+    {
+      "name": "ui/lazy-section",
+      "title": "LazySection",
+      "version": "1.0.0",
+      "file": "ui/lazy-section.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "lazy-section"
+    },
+    {
+      "name": "ui/cover-wash-header",
+      "title": "CoverWashHeader",
+      "version": "1.0.0",
+      "file": "ui/cover-wash-header.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "mzizi-cover-wash-header"
+    },
+    {
+      "name": "ui/card-deck",
+      "title": "CardDeck",
+      "version": "1.0.0",
+      "file": "ui/card-deck.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "card-deck"
     }
   ]
 }

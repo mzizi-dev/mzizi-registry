@@ -11,6 +11,9 @@ pub mod action_sheet;
 #[path = "generated/alert.rs"]
 pub mod alert;
 
+#[path = "generated/app-brand-mark.rs"]
+pub mod app_brand_mark;
+
 #[path = "generated/app-money.rs"]
 pub mod app_money;
 
@@ -20,11 +23,17 @@ pub mod badge;
 #[path = "generated/card.rs"]
 pub mod card;
 
+#[path = "generated/card-deck.rs"]
+pub mod card_deck;
+
 #[path = "generated/chart.rs"]
 pub mod chart;
 
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
+
+#[path = "generated/mzizi-cover-wash-header.rs"]
+pub mod cover_wash_header;
 
 #[path = "generated/dialog.rs"]
 pub mod dialog;
@@ -67,6 +76,9 @@ pub mod drawer;
 
 #[path = "generated/dropdown-menu.rs"]
 pub mod dropdown_menu;
+
+#[path = "generated/lazy-section.rs"]
+pub mod lazy_section;
 
 #[path = "generated/mzizi-map-sheet.rs"]
 pub mod map_sheet;
@@ -116,6 +128,9 @@ pub mod site_icon;
 #[path = "generated/site-icons.rs"]
 pub mod site_icons;
 
+#[path = "generated/site-mineral-strip.rs"]
+pub mod site_mineral_strip;
+
 #[path = "generated/mzizi-timeline-scrubber.rs"]
 pub mod timeline_scrubber;
 
@@ -125,8 +140,10 @@ pub mod tooltip;
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
+    ("app-brand-mark", app_brand_mark::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
+    ("card-deck", card_deck::CONTRACT),
     ("dialog", dialog::CONTRACT),
     ("discover-card", discover_card::CONTRACT),
     ("discover-category-chip", discover_category_chip::CONTRACT),
@@ -140,10 +157,12 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("discover-section", discover_section::CONTRACT),
     ("drawer", drawer::CONTRACT),
     ("dropdown-menu", dropdown_menu::CONTRACT),
+    ("lazy-section", lazy_section::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-action-sheet", action_sheet::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
+    ("mzizi-cover-wash-header", cover_wash_header::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
     ("mzizi-timeline-scrubber", timeline_scrubber::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
@@ -154,5 +173,6 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("safe-area-frame", safe_area_frame::CONTRACT),
     ("sheet", sheet::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("site-mineral-strip", site_mineral_strip::CONTRACT),
     ("tooltip", tooltip::CONTRACT),
 ];

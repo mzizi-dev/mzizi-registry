@@ -10,8 +10,11 @@
 //! It only draws, so it has no rules in `mzizi-core`. It carries no class:
 //! `styles/pattern/mzizi-overlays.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The side of its button that it opens on, where there is room.
@@ -29,6 +32,9 @@ pub enum Side {
 }
 
 impl Side {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Bottom, Self::Top, Self::Right, Self::Left];
+
     /// Its name in `data-side`.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -54,6 +60,9 @@ pub enum Align {
 }
 
 impl Align {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Center, Self::Start, Self::End];
+
     /// Its name in `data-align`.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -105,6 +114,27 @@ impl RenderProps {
             children: Vec::new(),
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id, the title or the words of the button are missing, or a popover has no such side or edge.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(
+        given.need("id")?,
+        given.need("trigger")?,
+        given.need("title")?,
+    );
+    Ok(RenderProps {
+        hide_title: given.flag("hideTitle"),
+        description: given.text("description"),
+        side: given.one_of("side", Side::ALL, Side::slug)?,
+        align: given.one_of("align", Align::ALL, Align::slug)?,
+        children: given.content("default"),
+        ..own
+    })
 }
 
 /// The popover as a node tree.

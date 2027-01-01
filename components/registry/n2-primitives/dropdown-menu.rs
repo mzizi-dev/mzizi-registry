@@ -11,10 +11,14 @@
 //! It only draws, so it has no rules in `mzizi-core`. It carries no class:
 //! `styles/pattern/mzizi-overlays.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
+use mzizi_core::json::Json;
 
 use super::markdown_renderer::{MarkdownLinks, safe_link};
 use super::site_icon;
+use crate::draw::{Given, need};
 use crate::node::{Node, render_to_string};
 
 /// What an item does.
@@ -189,6 +193,59 @@ const PARTS: ItemParts = ItemParts {
     note: "dropdown-menu-note",
     shortcut: "dropdown-menu-shortcut",
 };
+
+/// The items of a list, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// An item says nothing, or says nothing of what it does.
+pub(super) fn items(list: &Json) -> Result<Vec<Item>, Error> {
+    let item = |of: &Json| {
+        let text = |name: &str| of.get(name).text().map(str::to_owned);
+        let does = match (text("href"), text("form"), text("action")) {
+            (Some(href), _, _) => Does::Link(href),
+            (None, Some(form), _) => Does::Send(form),
+            (None, None, Some(action)) => Does::Press(action),
+            _ => return Err(Error::new("an item needs an href, a form or an action")),
+        };
+        Ok(Item {
+            note: text("note"),
+            icon: text("icon"),
+            shortcut: text("shortcut"),
+            checked: match of.get("checked") {
+                Json::Bool(on) => Some(*on),
+                _ => None,
+            },
+            disabled: of.get("disabled").is_true(),
+            destructive: of.get("destructive").is_true(),
+            ..Item::new(need(of, "label")?, does)
+        })
+    };
+    list.list().iter().map(item).collect()
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id or the label is missing, or an item says nothing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(given.need("id")?, given.need("label")?, Vec::new());
+    let groups = given.props.get("groups").list().iter().map(|of| {
+        Ok(Group {
+            label: of.get("label").text().map(str::to_owned),
+            items: items(of.get("items"))?,
+        })
+    });
+    Ok(RenderProps {
+        trigger: given.text("trigger"),
+        icon: given.text("icon"),
+        groups: groups.collect::<Result<_, Error>>()?,
+        empty: given.text("empty").unwrap_or(own.empty),
+        id: own.id,
+        label: own.label,
+    })
+}
 
 /// The menu as a node tree.
 #[must_use]

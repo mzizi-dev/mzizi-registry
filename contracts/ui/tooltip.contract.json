@@ -40,7 +40,7 @@
   "slots": [
     {
       "name": "control",
-      "description": "The control they are about: one link, button or field."
+      "description": "The control they are about: one link, button or field, with the words' id in its aria-describedby. A Rust app's control gets it by itself."
     }
   ],
   "behaviour": [
@@ -57,7 +57,7 @@
         "text": "Save for later"
       },
       "slots": {
-        "control": "<button type='button' aria-label='Save'>☆</button>"
+        "control": "<button type='button' aria-label='Save' aria-describedby='tip-save'>☆</button>"
       }
     },
     "described": {
@@ -68,7 +68,7 @@
         "side": "right"
       },
       "slots": {
-        "control": "<input name='code' aria-describedby='code-help'>"
+        "control": "<input name='code' aria-describedby='code-help tip-code'>"
       }
     },
     "language": {
@@ -79,7 +79,7 @@
         "side": "bottom"
       },
       "slots": {
-        "control": "<a href='/saved'>☆</a>"
+        "control": "<a href='/saved' aria-describedby='tip-shona'>☆</a>"
       }
     }
   },

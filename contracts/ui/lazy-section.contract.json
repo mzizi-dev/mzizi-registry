@@ -1,0 +1,165 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/lazy-section",
+  "title": "LazySection",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A part of a long page that a phone does no work for until it is nearly on show. What is in it is in the page from the start, so a search and a screen reader find it. It needs no script.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": {
+      "registry": "lazy-section",
+      "identity": "contract"
+    },
+    "related": ["lazy-section"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Names the section for a screen reader. Leave it out where a heading in it does."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is not here yet."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "default": "Loading section",
+      "description": "What is said while it is not."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What is in it. Not drawn while it is loading."
+    },
+    {
+      "name": "fallback",
+      "description": "What stands in its place while it is loading. A grey block where there is none."
+    }
+  ],
+  "behaviour": [
+    "The browser lays it out and paints it only when it comes near the screen, and lets go of it far away.",
+    "It keeps its height once it has been on show, so the page doesn't jump.",
+    "What goes wrong inside it stays inside it: give it a failed part, and the page goes on.",
+    "It carries no class: `styles/pattern/mzizi-layout.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {},
+      "slots": {
+        "default": "<h2>Nearby</h2><p>Three places within a walk.</p>"
+      }
+    },
+    "named": {
+      "description": "It has no heading of its own.",
+      "props": {
+        "label": "Rainfall"
+      },
+      "slots": {
+        "default": "<p>12 mm this week.</p>"
+      }
+    },
+    "loading": {
+      "description": "The server does not have it yet.",
+      "props": {
+        "loading": true
+      },
+      "slots": {
+        "default": "<p>Not yet.</p>"
+      }
+    },
+    "own-fallback": {
+      "description": "The app draws what stands in its place.",
+      "props": {
+        "loading": true,
+        "loadingLabel": "Kumirira"
+      },
+      "slots": {
+        "fallback": "<p aria-hidden='true'>Three grey lines</p>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region where it has a label", "status while it is loading"],
+    "keyboard": [
+      "None: it is not a control. Tab reaches what is in it, on show or not."
+    ],
+    "focus": ["None of its own."],
+    "aria": [
+      "aria-busy while it is loading, and a status that says so.",
+      "It is a named region only where a label names it."
+    ],
+    "wcag": ["1.3.1", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": ["--muted", "--r-card"],
+    "brandOverlay": "Nothing: it is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["It is as wide as what it is in."],
+  "contract": "contract\n  slot is \"lazy-section\"\n  when default shows h2 \"Nearby\"\n  when named role is \"region\"\n  when loading shows span \"Loading section\"\n  when own-fallback shows span \"Kumirira\"\nend",
+  "checks": [
+    {
+      "say": "It is no region without a name.",
+      "select": "[data-slot=\"lazy-section\"][role]",
+      "absent": true
+    },
+    {
+      "say": "It has the name it is given.",
+      "state": "named",
+      "select": "[data-slot=\"lazy-section\"][role=\"region\"]",
+      "attr": {
+        "aria-label": "Rainfall"
+      }
+    },
+    {
+      "say": "It says that it is on its way.",
+      "state": "loading",
+      "select": "[data-slot=\"lazy-section\"][aria-busy=\"true\"] > [role=\"status\"]",
+      "count": 1,
+      "text": "Loading section"
+    },
+    {
+      "say": "A grey block stands in its place.",
+      "state": "loading",
+      "select": "[data-slot=\"lazy-section-fallback\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not here yet is not drawn.",
+      "state": "loading",
+      "select": "[data-slot=\"lazy-section\"] > p",
+      "absent": true
+    },
+    {
+      "say": "The app's own goes before the grey block.",
+      "state": "own-fallback",
+      "select": "[data-slot=\"lazy-section-fallback\"]",
+      "absent": true
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name has its own props, so it is listed under `related` and not as a build of this contract. It takes what is in it out of the page when it is far away, which a chart on a canvas needs; this one leaves it there."
+  ]
+}

@@ -250,7 +250,7 @@ describe.each([
     "n6-pages/mzizi-reading-page.tsx",
     ["page-body-back"],
   ],
-  ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
+  ["card-deck.css", "n2-primitives/card-deck.tsx n2-primitives/card-deck.rs", ["card-deck-turn"]],
   [
     "mzizi-workspace.css",
     "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
@@ -299,7 +299,7 @@ describe.each([
   ],
   [
     "mzizi-events.css",
-    "n3-brand/mzizi-registration-card.astro",
+    "n3-brand/mzizi-registration-card.rs",
     ["registration-tier"],
   ],
   [
@@ -313,6 +313,11 @@ describe.each([
       "detail-actions-link",
       "detail-actions-share-link",
     ],
+  ],
+  [
+    "mzizi-layout.css",
+    "n2-primitives/card.rs n2-primitives/separator.rs n2-primitives/lazy-section.rs n3-brand/mzizi-cover-wash-header.rs n3-brand/site-mineral-strip.rs n3-brand/app-brand-mark.rs n7-shell/docs-shell.rs",
+    [],
   ],
   [
     "mzizi-overlays.css",
@@ -628,6 +633,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-map",
     "mzizi-events",
     "mzizi-discover",
+    "mzizi-layout",
     "mzizi-overlays",
     "mzizi-status",
   ])(

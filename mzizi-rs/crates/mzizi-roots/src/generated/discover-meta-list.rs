@@ -16,9 +16,13 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
+use mzizi_core::json::Json;
 
 use super::site_icon;
+use crate::draw::{Given, need};
 use crate::node::{Node, render_to_string};
 
 /// One fact.
@@ -69,6 +73,28 @@ fn item(item: &Item) -> Node {
             Node::element("dd", &[], value),
         ],
     )
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// A fact has no name or no value.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let text = |of: &Json, name: &str| of.get(name).text().map(str::to_owned);
+    let items = given.props.get("items").list().iter().map(|of| {
+        Ok(Item {
+            label: need(of, "label")?,
+            value: need(of, "value")?,
+            icon: text(of, "icon"),
+            href: text(of, "href"),
+            datetime: text(of, "datetime"),
+        })
+    });
+    Ok(RenderProps {
+        items: items.collect::<Result<_, Error>>()?,
+        columns: given.small("columns")?,
+    })
 }
 
 /// The facts as a node tree, which is empty where there are none.

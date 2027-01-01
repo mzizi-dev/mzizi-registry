@@ -11,10 +11,13 @@
 //! It only draws, so it has no rules in `mzizi-core`. It carries no class:
 //! `styles/pattern/mzizi-overlays.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::dialog::{closer, closes, opener};
-use super::dropdown_menu::{Item, ItemParts, item};
+use super::dropdown_menu::{Item, ItemParts, item, items};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -58,6 +61,28 @@ const PARTS: ItemParts = ItemParts {
     note: "action-sheet-note",
     shortcut: "action-sheet-shortcut",
 };
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id or the title is missing, or an action says nothing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(
+        given.need("id")?,
+        given.need("title")?,
+        items(given.props.get("actions"))?,
+    );
+    Ok(RenderProps {
+        hide_title: given.flag("hideTitle"),
+        trigger: given.text("trigger"),
+        cancel_label: given.text("cancelLabel").unwrap_or(own.cancel_label),
+        empty: given.text("empty").unwrap_or(own.empty),
+        id: own.id,
+        title: own.title,
+        actions: own.actions,
+    })
+}
 
 /// The sheet as a node tree.
 #[must_use]

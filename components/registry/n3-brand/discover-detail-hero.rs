@@ -7,9 +7,12 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -55,6 +58,27 @@ fn fact(icon: &str, words: Node) -> Node {
         ..site_icon::RenderProps::default()
     });
     Node::element("li", &[], vec![icon, words])
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The title is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        title: given.need("title")?,
+        eyebrow: given.text("eyebrow"),
+        lead: given.text("lead"),
+        image: given.text("image"),
+        image_alt: given.text("imageAlt").unwrap_or_default(),
+        datetime: given.text("datetime"),
+        date_label: given.text("dateLabel"),
+        place: given.text("place"),
+        breadcrumb: given.content("breadcrumb"),
+        actions: given.content("actions"),
+        media: given.content("media"),
+    })
 }
 
 /// The top as a node tree.

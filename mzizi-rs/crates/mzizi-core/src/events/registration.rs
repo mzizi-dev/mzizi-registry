@@ -7,6 +7,8 @@
 //! - The total is the price in minor units times the number. It is never a fraction, and where it
 //!   would be too large to hold, none is shown and nothing can be sent.
 //! - A price that is words ("Tickets separate") has no total.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use alloc::borrow::ToOwned;
 use alloc::string::String;
@@ -14,7 +16,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use crate::Error;
-use crate::json::{Json, digits, fill};
+use crate::json::{Json, count, digits, fill};
 use crate::money::{Currency, CurrencyDisplay, Money};
 
 /// What one costs.
@@ -401,17 +403,6 @@ pub fn view(props: &Props, state: &State) -> View {
 }
 
 // ── JSON ─────────────────────────────────────────────────────────────────────
-
-/// A count, which is a whole number from 0.
-fn count(value: &Json, name: &str) -> Result<Option<u32>, Error> {
-    match value {
-        Json::Null => Ok(None),
-        Json::Int(n) => u32::try_from(*n)
-            .map(Some)
-            .map_err(|_| Error::new([name, " is not a count: ", &digits(*n)].concat())),
-        _ => Err(Error::new([name, " is not a count"].concat())),
-    }
-}
 
 /// The number somebody typed. What is not a number, or nothing at all, asks for the fewest; one too
 /// long to hold asks for the most.

@@ -53,6 +53,9 @@ pub mod money;
 #[cfg(feature = "events")]
 pub mod events;
 
+#[cfg(feature = "layout")]
+pub mod layout;
+
 use alloc::string::String;
 use alloc::vec;
 
@@ -63,7 +66,8 @@ use json::Json;
 pub struct Error(pub String);
 
 impl Error {
-    pub(crate) fn new(text: impl Into<String>) -> Self {
+    /// An error that says this.
+    pub fn new(text: impl Into<String>) -> Self {
         Self(text.into())
     }
 }
@@ -78,6 +82,8 @@ impl core::error::Error for Error {}
 
 /// The parts this build holds, by the name [`step`] takes.
 pub const PARTS: &[&str] = &[
+    #[cfg(feature = "layout")]
+    "deck",
     #[cfg(feature = "events")]
     "registration",
 ];
@@ -92,6 +98,8 @@ pub fn step(part: &str, input: &str) -> String {
     let answer = json::parse(input)
         .map_err(|e| Error::new(["the input is not JSON: ", &e].concat()))
         .and_then(|input| match part {
+            #[cfg(feature = "layout")]
+            "deck" => layout::deck::step(&input),
             #[cfg(feature = "events")]
             "registration" => events::registration::step(&input),
             _ => Err(Error::new(["no part is called \"", part, "\""].concat())),

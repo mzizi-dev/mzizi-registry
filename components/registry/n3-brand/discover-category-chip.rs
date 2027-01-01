@@ -8,9 +8,13 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it, as it draws the Astro build.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
+use mzizi_core::json::Json;
 
 use super::site_icon;
+use crate::draw::{Given, need};
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -28,6 +32,44 @@ pub struct RenderProps {
     pub count_label: Option<String>,
     /// `aria-current`: `page` on the category the reader is in, or a server's own placeholder.
     pub current: Option<String>,
+}
+
+/// A text that the contract may also take as a number.
+fn words(value: &Json) -> Option<String> {
+    match value {
+        Json::Int(n) => Some(n.to_string()),
+        other => other.text().map(str::to_owned),
+    }
+}
+
+/// `aria-current`: `true` is the page the reader is on, and a text is the server's own.
+pub(super) fn current(value: &Json) -> Option<String> {
+    if value.is_true() {
+        Some("page".to_owned())
+    } else {
+        value.text().map(str::to_owned)
+    }
+}
+
+/// One category, from its props or from an item of a row.
+pub(super) fn chip(of: &Json) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        href: need(of, "href")?,
+        label: need(of, "label")?,
+        icon: of.get("icon").text().map(str::to_owned),
+        count: words(of.get("count")),
+        count_label: of.get("countLabel").text().map(str::to_owned),
+        current: current(of.get("current")),
+    })
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The address or the name is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    chip(given.props)
 }
 
 /// The chip as a node tree, an `<li>`.

@@ -16,8 +16,12 @@
 //! It only draws, so it has no rules in `mzizi-core`. Unstyled: `styles/pattern/mzizi-discover.css`
 //! draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+use mzizi_core::json::{Json, count};
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -59,6 +63,33 @@ impl RenderProps {
             maxlength: 100,
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The label is missing, or `maxlength` is not a count.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(given.need("label")?);
+    let keep = match given.props.get("keep") {
+        Json::Object(pairs) => pairs
+            .iter()
+            .filter_map(|(name, value)| Some((name.clone(), value.text()?.to_owned())))
+            .collect(),
+        _ => Vec::new(),
+    };
+    Ok(RenderProps {
+        action: given.text("action").unwrap_or(own.action),
+        q: given.text("q").unwrap_or_default(),
+        placeholder: given.text("placeholder"),
+        submit_label: given.text("submitLabel").unwrap_or(own.submit_label),
+        keep,
+        id: given.text("id").unwrap_or(own.id),
+        show_label: given.flag("showLabel"),
+        maxlength: count(given.props.get("maxlength"), "maxlength")?.unwrap_or(own.maxlength),
+        label: own.label,
+    })
 }
 
 /// The search as a node tree.

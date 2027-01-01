@@ -21,9 +21,12 @@
 //! `styles/pattern/mzizi-overlays.css` draws it, and its buttons are Mzizi's own, drawn by
 //! `mzizi-theme.css`.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The attributes that make a button open the dialog, sheet or drawer with this id.
@@ -215,6 +218,25 @@ const PARTS: Parts = Parts {
     footer: "dialog-footer",
     close: "dialog-close",
 };
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id or the title is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(given.need("id")?, given.need("title")?);
+    Ok(RenderProps {
+        hide_title: given.flag("hideTitle"),
+        description: given.text("description"),
+        trigger: given.text("trigger"),
+        children: given.content("default"),
+        footer: given.content("footer"),
+        close_label: given.text("closeLabel").unwrap_or(own.close_label),
+        id: own.id,
+        title: own.title,
+    })
+}
 
 /// The dialog as a node tree.
 #[must_use]

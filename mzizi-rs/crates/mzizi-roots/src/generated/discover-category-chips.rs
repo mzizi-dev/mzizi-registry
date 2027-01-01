@@ -17,9 +17,12 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it, as it draws the Astro build.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::discover_category_chip as chip;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The chip that leads to everything.
@@ -44,6 +47,25 @@ pub struct RenderProps {
     pub items: Vec<chip::RenderProps>,
     /// More chips, after `items`.
     pub children: Vec<Node>,
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The row's name is missing, or a category's address or name.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let items = given.props.get("items").list().iter().map(chip::chip);
+    Ok(RenderProps {
+        label: given.need("label")?,
+        all: given.text("allHref").map(|href| All {
+            href,
+            label: given.text("allLabel").unwrap_or_else(|| "All".to_owned()),
+            current: chip::current(given.props.get("allCurrent")),
+        }),
+        items: items.collect::<Result<_, _>>()?,
+        children: given.content("default"),
+    })
 }
 
 /// The row as a node tree.

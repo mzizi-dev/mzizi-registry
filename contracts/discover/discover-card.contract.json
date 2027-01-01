@@ -19,7 +19,10 @@
     },
     "rs": {
       "registry": "discover-card",
-      "identity": "contract"
+      "identity": "contract",
+      "divergences": [
+        "`appLabel` is the whole label of the link into an app and has no default: a Rust part names no app. The other builds say \"Open in Mukoko\"."
+      ]
     },
     "related": ["card", "nyuchi-article-card", "nyuchi-timeline"]
   },

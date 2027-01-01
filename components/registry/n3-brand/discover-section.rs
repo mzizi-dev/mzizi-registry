@@ -7,8 +7,11 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -41,6 +44,27 @@ pub struct RenderProps {
 fn line(slot: &str, text: &Option<String>) -> Option<Node> {
     text.as_deref()
         .map(|text| Node::element("p", &[("data-slot", slot)], vec![Node::text(text)]))
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The title or the id is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        id: given.need("id")?,
+        title: given.need("title")?,
+        eyebrow: given.text("eyebrow"),
+        description: given.text("description"),
+        see_all_href: given.text("seeAllHref"),
+        see_all_label: given.text("seeAllLabel"),
+        muted: given.text("tone").as_deref() == Some("muted"),
+        tight: given.text("space").as_deref() == Some("tight"),
+        small: given.small("level")? == 3,
+        state: given.text("state"),
+        children: given.content("default"),
+    })
 }
 
 /// The section as a node tree.

@@ -19,7 +19,11 @@
     },
     "rs": {
       "registry": "discover-detail-actions",
-      "identity": "contract"
+      "identity": "contract",
+      "divergences": [
+        "`label` and `openAt` have no default: a Rust part names no app. The other builds open Mukoko.",
+        "`hint` is empty unless it is given."
+      ]
     },
     "related": ["discover-open-in-app"]
   },

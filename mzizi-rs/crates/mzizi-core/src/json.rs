@@ -9,6 +9,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt;
 
+use crate::Error;
+
 /// A JSON value.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Json {
@@ -48,6 +50,21 @@ pub fn digits(n: i64) -> String {
         out.push(*digit as char);
     }
     out
+}
+
+/// A count, which is a whole number from 0. Nothing where it is not given.
+///
+/// # Errors
+///
+/// It is under 0, or not a number.
+pub fn count(value: &Json, name: &str) -> Result<Option<u32>, Error> {
+    match value {
+        Json::Null => Ok(None),
+        Json::Int(n) => u32::try_from(*n)
+            .map(Some)
+            .map_err(|_| Error::new([name, " is not a count: ", &digits(*n)].concat())),
+        _ => Err(Error::new([name, " is not a count"].concat())),
+    }
 }
 
 /// What `of[name]` gives where there is no such thing, so a path reads through.

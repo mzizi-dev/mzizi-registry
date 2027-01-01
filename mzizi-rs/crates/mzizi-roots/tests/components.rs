@@ -19,16 +19,14 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/drawn.rs"]
+mod drawn;
 #[path = "common/events.rs"]
 mod events;
 #[path = "common/map.rs"]
 mod map;
-#[path = "common/overlays.rs"]
-mod overlays;
 #[path = "common/payment.rs"]
 mod payment;
-#[path = "common/site.rs"]
-mod site;
 
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
@@ -648,87 +646,31 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
-/// Every state the contracts of the site parts declare, and one more with the probe in every text.
-/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
-fn site_cases() -> Vec<Case> {
-    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/discover");
-    let contracts: Vec<Value> = fs::read_dir(dir)
-        .unwrap()
-        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
-        .collect();
-    let chip = json!({
-        "href": PROBE, "label": PROBE, "count": PROBE, "countLabel": PROBE, "current": PROBE,
-    });
-    let mut out = Vec::new();
-    for registry in site::RENDERED {
-        let contract = contracts
-            .iter()
-            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
-            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
-        let mut states = contract["states"].as_object().unwrap().clone();
-        let escaped = match *registry {
-            "discover-category-chip" => chip.clone(),
-            "discover-category-chips" => json!({
-                "label": PROBE, "allHref": PROBE, "allLabel": PROBE, "items": [chip],
-            }),
-            "discover-hero" => json!({
-                "title": PROBE, "eyebrow": PROBE, "lead": PROBE, "count": PROBE,
-                "crumbs": [{ "label": PROBE, "href": PROBE }, { "label": PROBE }],
-            }),
-            "discover-card" => json!({
-                "variant": "event", "href": PROBE, "title": PROBE, "eyebrow": PROBE,
-                "summary": PROBE, "image": PROBE, "imageAlt": PROBE, "datetime": PROBE,
-                "dateLabel": PROBE, "place": PROBE, "figure": PROBE, "figureLabel": PROBE,
-                "meta": [PROBE], "badge": PROBE, "badgeTone": PROBE, "appHref": PROBE,
-                "appLabel": PROBE,
-            }),
-            "discover-detail-actions" => json!({
-                "href": PROBE, "label": PROBE, "hint": PROBE, "shareLabel": PROBE,
-                "links": [{ "label": PROBE, "href": PROBE }],
-                "share": [{ "label": PROBE, "href": PROBE }],
-            }),
-            "discover-detail-hero" => json!({
-                "title": PROBE, "eyebrow": PROBE, "lead": PROBE, "image": PROBE,
-                "imageAlt": PROBE, "datetime": PROBE, "dateLabel": PROBE, "place": PROBE,
-            }),
-            "discover-meta-list" => json!({
-                "items": [{ "label": PROBE, "value": PROBE, "href": PROBE, "datetime": PROBE }],
-            }),
-            "discover-result-grid" => json!({
-                "label": PROBE, "state": PROBE, "summary": PROBE,
-            }),
-            "discover-search" => json!({
-                "label": PROBE, "action": PROBE, "q": PROBE, "placeholder": PROBE,
-                "submitLabel": PROBE, "id": PROBE, "keep": { PROBE: PROBE },
-            }),
-            "discover-section" => json!({
-                "id": PROBE, "title": PROBE, "eyebrow": PROBE, "description": PROBE,
-                "seeAllHref": PROBE, "seeAllLabel": PROBE, "state": PROBE,
-            }),
-            other => panic!("write the probe for {other}"),
-        };
-        states.insert("escaped-text".to_owned(), json!({ "props": escaped }));
-        for (state, body) in &states {
-            out.push(case(
-                registry,
-                leak(state),
-                site::render(registry, body).unwrap(),
-            ));
-        }
-    }
-    out
-}
-
 /// The same props with the probe in every text, except what names one of a closed set.
 fn probed(v: &Value) -> Value {
+    const CLOSED: &[&str] = &[
+        "side",
+        "align",
+        "icon",
+        "variant",
+        "size",
+        "layout",
+        "tone",
+        "space",
+        "level",
+        "as",
+        "mediaPosition",
+        "orientation",
+        "service",
+        "mineral",
+    ];
     match v {
         Value::String(_) => json!(PROBE),
         Value::Array(all) => all.iter().map(probed).collect(),
         Value::Object(all) => all
             .iter()
             .map(|(name, v)| {
-                let closed = matches!(name.as_str(), "side" | "align" | "icon");
+                let closed = CLOSED.contains(&name.as_str());
                 (name.clone(), if closed { v.clone() } else { probed(v) })
             })
             .collect(),
@@ -736,32 +678,38 @@ fn probed(v: &Value) -> Value {
     }
 }
 
-/// Every state the contracts of what opens over a page declare, and one more with the probe in every
-/// text.
-fn overlay_cases() -> Vec<Case> {
+/// Every state the contracts of these parts declare, and one more with the probe in every text. A part
+/// with no text of its own has no such state.
+fn drawn_cases() -> Vec<Case> {
     let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/ui");
-    let contracts: Vec<Value> = fs::read_dir(dir)
-        .unwrap()
+    let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
+        .iter()
+        .flat_map(|family| {
+            let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts");
+            fs::read_dir(dir.join(family)).unwrap()
+        })
         .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
         .collect();
     let mut out = Vec::new();
-    for registry in overlays::RENDERED {
+    for registry in drawn::RENDERED {
         let contract = contracts
             .iter()
             .find(|c| c["implementations"]["rs"]["registry"] == *registry)
             .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
         let mut states = contract["states"].as_object().unwrap().clone();
         let default = states["default"].clone();
-        states.insert(
-            "escaped-text".to_owned(),
-            json!({ "props": probed(&default["props"]), "slots": default["slots"] }),
-        );
+        let probe = probed(&default["props"]);
+        if probe.to_string().contains("ünï") {
+            states.insert(
+                "escaped-text".to_owned(),
+                json!({ "props": probe, "slots": default["slots"] }),
+            );
+        }
         for (state, body) in &states {
             out.push(case(
                 registry,
                 leak(state),
-                overlays::render(registry, body).unwrap(),
+                drawn::render(registry, body).unwrap(),
             ));
         }
     }
@@ -773,7 +721,7 @@ fn overlay_cases() -> Vec<Case> {
 fn a_row_of_no_chips_renders_nothing() {
     let body = json!({ "props": { "label": "Categories", "items": [] } });
     assert_eq!(
-        site::render("discover-category-chips", &body).as_deref(),
+        drawn::render("discover-category-chips", &body).as_deref(),
         Some("")
     );
 }
@@ -788,8 +736,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
-    all.extend(site_cases());
-    all.extend(overlay_cases());
+    all.extend(drawn_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());

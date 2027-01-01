@@ -22,8 +22,11 @@
 //! It only draws, so it has no rules in `mzizi-core`. It carries no class:
 //! `styles/pattern/mzizi-overlays.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The side of its control that it stands on, where there is room.
@@ -41,6 +44,9 @@ pub enum Side {
 }
 
 impl Side {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Top, Self::Bottom, Self::Right, Self::Left];
+
     /// Its name in `data-side`.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -78,6 +84,21 @@ impl RenderProps {
             side: Side::default(),
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The id or the words are missing, there is no control, or a tooltip has no such side.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let control = given
+        .slot("control")
+        .ok_or_else(|| Error::new("a tooltip needs its control"))?;
+    Ok(RenderProps {
+        side: given.one_of("side", Side::ALL, Side::slug)?,
+        ..RenderProps::new(given.need("id")?, given.need("text")?, control)
+    })
 }
 
 /// The tooltip and its control as a node tree.

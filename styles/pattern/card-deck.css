@@ -5,13 +5,16 @@
  * tokens.css. Load it once in the app's global stylesheet. Without it the cards
  * are a plain column, all of them on show.
  *
+ * Before the Rust build's rules are in the page, and where they never come, no card
+ * has a `data-place` and the deck is a row that scrolls sideways.
+ *
  * The front card leans on nothing: the ones behind it show past its right edge,
  * so it is plain that there are more. The deck keeps room for them.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --easing-standard --elevation-md --foreground
- *   --fs-small --motion-standard --r-card --ring --secondary
+ *   --fs-body --fs-small --motion-standard --r-card --ring --secondary
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="card-deck-stack"] {
@@ -22,7 +25,30 @@
     touch-action: pan-y;
     user-select: none;
   }
+  /* A row, with the front card where it will lie in the deck. */
+  &[data-many]:not(:has(> [data-place])) {
+    display: flex;
+    gap: 0.875rem;
+    margin-block: -1.3125rem;
+    padding: 1.3125rem 0; /* mzizi-spacing-exempt: room for the cards' shadow in a box that scrolls */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    touch-action: auto;
+    user-select: auto;
+    & > [data-slot="card-deck-card"] { flex: none; width: 91%; scroll-snap-align: start; }
+  }
 }
+
+/* The buttons are on their way: their room is kept, so nothing moves when they come. */
+[data-slot="card-deck"][data-core]:has(> [data-slot="card-deck-nav"][hidden]) {
+  & > [data-slot="card-deck-nav"] { display: none; }
+  & > [data-slot="card-deck-stack"] { scrollbar-width: none; }
+  &::after { content: ""; display: block; height: 3rem; margin-top: 1.0625rem; }
+  @media (scripting: none) { &::after { display: none; } }
+}
+[data-slot="card-deck-empty"] { margin: 0; color: var(--foreground); font-size: var(--fs-body); line-height: 1.5; }
 
 /* Every card lies in the same cell. `data-place` says how far back it is. */
 [data-slot="card-deck-card"] {
@@ -41,13 +67,13 @@
 }
 
 /* The card is under the finger, so it doesn't lag behind it. */
-[data-slot="card-deck-stack"][data-dragging] > [data-slot="card-deck-card"] { transition: none; }
+:is([data-slot="card-deck-stack"][data-dragging], [data-slot="card-deck"][data-dragging] > [data-slot="card-deck-stack"]) > [data-slot="card-deck-card"] { transition: none; }
 
 [data-slot="card-deck-nav"] {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 1.0625rem;
 }
 
 [data-slot="card-deck-turn"] {
@@ -65,7 +91,7 @@
   /* A swipe can start here: on a phone the buttons are on the picture. */
   touch-action: pan-y;
   user-select: none;
-  & > svg { width: 1.25rem; height: 1.25rem; }
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
   &:hover { background-color: var(--secondary); }
   &:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 }
@@ -90,9 +116,9 @@
       z-index: 5;
       /* Halfway down a 16:9 picture as wide as the front card, 91% of the deck. */
       top: calc(25.6cqi - 1.5rem);
-      left: 0.5rem;
+      left: 0.5625rem;
     }
-    & [data-slot="card-deck-turn"]:last-of-type { right: calc(9% + 0.5rem); left: auto; }
+    & [data-slot="card-deck-turn"]:last-of-type { right: calc(9% + 0.5625rem); left: auto; }
   }
 }
 

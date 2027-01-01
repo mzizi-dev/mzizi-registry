@@ -7,8 +7,12 @@
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it.
 //!
-//! In Rust until the Mzizi language can build it.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// What the card is about.
@@ -26,6 +30,9 @@ pub enum Variant {
 }
 
 impl Variant {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Article, Self::Event, Self::Circle, Self::Place];
+
     /// The `data-variant` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -154,6 +161,63 @@ fn frame(props: &RenderProps, place: &str, mut children: Vec<Node>) -> Node {
         },
     );
     Node::element("div", &attrs, children)
+}
+
+fn texts(list: &Json) -> Vec<String> {
+    let texts = list.list().iter().filter_map(Json::text);
+    texts.map(str::to_owned).collect()
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The variant or the place of the picture is not one a card has; the title, or what the link to the
+/// app says, is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let app = given
+        .text("appHref")
+        .map(|href| {
+            Ok(AppLink {
+                label: given.need("appLabel")?,
+                href,
+            })
+        })
+        .transpose()?;
+    Ok(RenderProps {
+        variant: given.one_of("variant", Variant::ALL, Variant::slug)?,
+        href: given.need("href")?,
+        title: given.need("title")?,
+        eyebrow: given.text("eyebrow"),
+        summary: given.text("summary"),
+        image: given.text("image"),
+        image_alt: given.text("imageAlt").unwrap_or_default(),
+        initial: given.text("initial"),
+        datetime: given.text("datetime"),
+        date_label: given.text("dateLabel"),
+        place: given.text("place"),
+        figure: given.text("figure"),
+        figure_label: given.text("figureLabel"),
+        meta: texts(given.props.get("meta")),
+        badge: given.text("badge"),
+        badge_tone: given.text("badgeTone"),
+        app,
+        external: given.flag("external"),
+        level: given.small("level")?,
+        media_position: match given.text("mediaPosition").as_deref() {
+            None => None,
+            Some("top") => Some(MediaPosition::Top),
+            Some("end") => Some(MediaPosition::End),
+            Some(other) => {
+                return Err(Error::new(format!("mediaPosition can't be \"{other}\"")));
+            }
+        },
+        alone: given.text("as").as_deref() == Some("div"),
+        media: given.content("media"),
+        credit: given.content("credit"),
+        facts: given.content("facts"),
+        actions: given.content("actions"),
+    })
 }
 
 /// The card as a node tree.
