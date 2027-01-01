@@ -1,4 +1,4 @@
-//! MZIZI META TILE — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI META TILE — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-meta-tile.tsx`: the When / Where unit — a rounded-square chip
 //! (an icon tile or a month/day date chip) beside a bold primary line and a muted secondary
@@ -11,13 +11,13 @@
 //!
 //! The `.tsx` takes `icon` as a React component type and renders it at `size-5` with
 //! `strokeWidth={2.2}`. Rust has no Lucide dependency and should not grow one for a slot, so
-//! [`MziziMetaTileProps::icon`] is an [`Element`]: the host passes the icon it already has,
+//! [`MziziMetaTileProps::icon`] is a [`Node`]: the host passes the icon it already has,
 //! sized as it likes. The chip still tints it through `color`.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -31,15 +31,6 @@ pub const DEFAULT_TINT: &str = "var(--primary)";
 
 const CHIP_SURFACE: &str = "color-mix(in srgb, var(--primary) 12%, transparent)";
 const CHIP_BORDER: &str = "color-mix(in srgb, var(--primary) 18%, transparent)";
-
-/// Join a base class string with a consumer's extra classes, without a trailing space.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
-}
 
 /// A month-over-day date chip.
 #[derive(Clone, Debug, PartialEq)]
@@ -59,80 +50,133 @@ pub fn month_abbrev(month: &str) -> String {
     month.chars().take(3).collect()
 }
 
-/// Props for [`MziziMetaTile`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziMetaTileProps {
     /// Icon chip content. Ignored when `date` is set, as in the `.tsx`.
-    #[props(default)]
-    pub icon: Option<Element>,
+    pub icon: Option<Node>,
     /// Date chip — month abbreviation over the day numeral.
-    #[props(default)]
     pub date: Option<MetaDate>,
     /// Small caption above the primary line.
-    #[props(default)]
     pub caption: Option<String>,
     /// Bold primary line.
     pub primary: String,
     /// Muted secondary line.
-    #[props(default)]
     pub secondary: Option<String>,
     /// Accent tint for the chip glyph or date numeral.
-    #[props(default = DEFAULT_TINT.to_string())]
     pub tint: String,
     /// Trailing action, right-aligned.
-    #[props(default)]
-    pub trailing: Option<Element>,
+    pub trailing: Option<Node>,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziMetaTileProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(primary: impl Into<String>) -> Self {
+        Self {
+            primary: primary.into(),
+            icon: None,
+            date: None,
+            caption: None,
+            secondary: None,
+            tint: DEFAULT_TINT.to_string(),
+            trailing: None,
+            class: String::new(),
+        }
+    }
+}
+
 /// A date or icon chip paired with a primary and secondary line.
-#[component]
-pub fn MziziMetaTile(props: MziziMetaTileProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziMetaTileProps) -> Node {
     let chip_background = if props.date.is_some() {
         "transparent"
     } else {
         CHIP_SURFACE
     };
     let primary_class = if props.caption.is_some() {
-        "truncate text-[17px] leading-normal font-semibold text-foreground mt-1"
+        "truncate text-[17px] leading-normal font-semibold \
+        text-foreground mt-1"
     } else {
-        "truncate text-[17px] leading-normal font-semibold text-foreground"
+        "truncate text-[17px] leading-normal font-semibold \
+        text-foreground"
     };
-    rsx! {
-        div {
-            "data-slot": "mzizi-meta-tile",
-            class: join("flex items-center gap-3", &props.class),
-            div {
-                class: "flex size-12 shrink-0 flex-col items-center justify-center rounded-[var(--radius-md,12px)] border",
-                style: "border-color: {CHIP_BORDER}; background-color: {chip_background};",
-                "aria-hidden": "true",
-                if let Some(date) = &props.date {
-                    span { class: "text-sm leading-normal font-semibold tracking-wide text-muted-foreground uppercase",
-                        {month_abbrev(&date.month)}
-                    }
-                    span { class: "mt-0.5 text-xl leading-none font-bold", style: "color: {props.tint};",
-                        "{date.day}"
-                    }
-                } else if let Some(icon) = &props.icon {
-                    span { style: "color: {props.tint};", {icon} }
-                }
-            }
-            div { class: "min-w-0 flex-1",
-                if let Some(caption) = &props.caption {
-                    div { class: "text-sm leading-normal font-medium text-muted-foreground", "{caption}" }
-                }
-                div { class: "{primary_class}", "{props.primary}" }
-                if let Some(secondary) = &props.secondary {
-                    div { class: "mt-0.5 truncate text-sm text-muted-foreground", "{secondary}" }
-                }
-            }
-            if let Some(trailing) = &props.trailing {
-                div { class: "shrink-0", {trailing} }
-            }
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-meta-tile")
+            .class("flex items-center gap-3")
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class(
+                        "flex size-12 shrink-0 flex-col items-center \
+                        justify-center rounded-[var(--radius-md,12px)] border",
+                    )
+                    .attr(
+                        "style",
+                        format_args!(
+                            "border-color: {CHIP_BORDER}; background-color: \
+                            {chip_background};"
+                        ),
+                    )
+                    .attr("aria-hidden", "true")
+                    .child(if let Some(date) = &props.date {
+                        Node::fragment(vec![
+                            Node::from(
+                                el("span")
+                                    .class(
+                                        "text-sm leading-normal font-semibold tracking-wide \
+                                        text-muted-foreground uppercase",
+                                    )
+                                    .child(month_abbrev(&date.month)),
+                            ),
+                            Node::from(
+                                el("span")
+                                    .class("mt-0.5 text-xl leading-none font-bold")
+                                    .attr("style", format_args!("color: {};", props.tint))
+                                    .text(&date.day),
+                            ),
+                        ])
+                    } else if let Some(icon) = &props.icon {
+                        Node::from(
+                            el("span")
+                                .attr("style", format_args!("color: {};", props.tint))
+                                .child(icon),
+                        )
+                    } else {
+                        Node::empty()
+                    }),
+            )
+            .child(
+                el("div")
+                    .class("min-w-0 flex-1")
+                    .child(props.caption.as_ref().map(|caption| {
+                        el("div")
+                            .class("text-sm leading-normal font-medium text-muted-foreground")
+                            .text(caption)
+                    }))
+                    .child(el("div").class(primary_class).text(&props.primary))
+                    .child(props.secondary.as_ref().map(|secondary| {
+                        el("div")
+                            .class("mt-0.5 truncate text-sm text-muted-foreground")
+                            .text(secondary)
+                    })),
+            )
+            .child(
+                props
+                    .trailing
+                    .as_ref()
+                    .map(|trailing| el("div").class("shrink-0").child(trailing)),
+            ),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziMetaTileProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

@@ -87,7 +87,7 @@ pub fn node(props: &RenderProps) -> Node {
     )
 }
 
-/// Render the buttons to an HTML string, with no Dioxus and no WASM.
+/// Render the buttons to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

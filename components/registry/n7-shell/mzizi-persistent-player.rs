@@ -1,4 +1,4 @@
-//! NYUCHI PERSISTENT PLAYER — N7 shell, Dioxus.
+//! NYUCHI PERSISTENT PLAYER — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-persistent-player.tsx`: a mini-player pinned above the bottom
 //! nav, sharing its contract — same `data-slot`, same play/pause/close controls.
@@ -11,7 +11,8 @@
 //!
 //! **The `.tsx` sibling still has this.**
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// The kind of media a track represents.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -44,77 +45,136 @@ pub fn clamp_progress(progress: f64) -> f64 {
     progress.clamp(0.0, 100.0)
 }
 
-/// Props for [`MziziPersistentPlayer`].
-#[derive(Props, Clone, PartialEq)]
+const CONTROL: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const CLOSE: &str = "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6";
+
+/// What a person can do on the player. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The track's title was pressed: open the full player.
+    Expand,
+    /// Play was pressed.
+    Play,
+    /// Pause was pressed.
+    Pause,
+    /// The close button was pressed.
+    Close,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "expand" => Self::Expand,
+            "play" => Self::Play,
+            "pause" => Self::Pause,
+            "close" => Self::Close,
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziPersistentPlayerProps {
     /// The currently loaded track, or `None` to render nothing.
     pub track: Option<MediaTrack>,
     /// Whether playback is active.
-    #[props(default = false)]
     pub is_playing: bool,
     /// Playback progress as a percentage.
-    #[props(default = 0.0)]
     pub progress: f64,
-    /// Fired when play is requested.
-    #[props(default)]
-    pub on_play: EventHandler<()>,
-    /// Fired when pause is requested.
-    #[props(default)]
-    pub on_pause: EventHandler<()>,
-    /// Fired when the player should expand to full view.
-    #[props(default)]
-    pub on_expand: EventHandler<()>,
-    /// Fired when the player is closed.
-    #[props(default)]
-    pub on_close: EventHandler<()>,
+}
+
+impl Default for MziziPersistentPlayerProps {
+    fn default() -> Self {
+        Self {
+            track: None,
+            is_playing: false,
+            progress: 0.0,
+        }
+    }
 }
 
 /// Mini-player pinned above the bottom nav, with play/pause and progress.
-#[component]
-pub fn MziziPersistentPlayer(props: MziziPersistentPlayerProps) -> Element {
-    let Some(track) = props.track.clone() else {
-        return rsx! {};
+#[must_use]
+pub fn node(props: &MziziPersistentPlayerProps) -> Node {
+    let Some(track) = &props.track else {
+        return Node::empty();
     };
     let progress = clamp_progress(props.progress);
 
-    rsx! {
-        div {
-            "data-slot": "mzizi-persistent-player",
-            "data-portal": "https://mzizi.dev/components/mzizi-persistent-player",
-            role: "region",
-            "aria-label": "Now playing: {track.title}",
-            class: "safe-area-bottom fixed right-0 bottom-16 left-0 z-30 border-t border-border bg-card/95 backdrop-blur-sm",
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-persistent-player")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-persistent-player",
+            )
+            .attr("role", "region")
+            .attr("aria-label", format_args!("Now playing: {}", track.title))
+            .class(
+                "safe-area-bottom fixed right-0 bottom-16 left-0 z-30 \
+                border-t border-border bg-card/95 backdrop-blur-sm",
+            )
+            .child(
+                el("div").class("h-0.5 bg-muted").child(
+                    el("div")
+                        .class("h-full bg-primary transition-all")
+                        .attr("style", format_args!("width: {progress}%")),
+                ),
+            )
+            .child(
+                el("div")
+                    .class("flex items-center gap-3 px-4 py-2")
+                    .child(
+                        el("button")
+                            .class("min-w-0 flex-1 text-left")
+                            .on("click", "expand")
+                            .child(
+                                el("p")
+                                    .class("truncate text-sm font-medium")
+                                    .text(&track.title),
+                            )
+                            .child(track.artist.as_ref().map(|artist| {
+                                el("p")
+                                    .class("truncate text-xs text-muted-foreground")
+                                    .text(artist)
+                            })),
+                    )
+                    .child(
+                        el("div")
+                            .class("flex shrink-0 items-center gap-2")
+                            .child(
+                                el("button")
+                                    .attr(
+                                        "aria-label",
+                                        if props.is_playing { "Pause" } else { "Play" },
+                                    )
+                                    .class(CONTROL)
+                                    .on("click", if props.is_playing { "pause" } else { "play" })
+                                    .child(if props.is_playing {
+                                        Node::text("\u{23F8}")
+                                    } else {
+                                        Node::text("\u{25B6}")
+                                    }),
+                            )
+                            .child(
+                                el("button")
+                                    .attr("aria-label", "Close player")
+                                    .class(CLOSE)
+                                    .on("click", "close")
+                                    .text("\u{2715}"),
+                            ),
+                    ),
+            ),
+    )
+}
 
-            div { class: "h-0.5 bg-muted",
-                div { class: "h-full bg-primary transition-all", style: "width: {progress}%" }
-            }
-
-            div { class: "flex items-center gap-3 px-4 py-2",
-                button {
-                    class: "min-w-0 flex-1 text-left",
-                    onclick: move |_| props.on_expand.call(()),
-                    p { class: "truncate text-sm font-medium", "{track.title}" }
-                    if let Some(artist) = &track.artist {
-                        p { class: "truncate text-xs text-muted-foreground", "{artist}" }
-                    }
-                }
-                div { class: "flex shrink-0 items-center gap-2",
-                    button {
-                        "aria-label": if props.is_playing { "Pause" } else { "Play" },
-                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                        onclick: move |_| if props.is_playing { props.on_pause.call(()) } else { props.on_play.call(()) },
-                        if props.is_playing { "\u{23F8}" } else { "\u{25B6}" }
-                    }
-                    button {
-                        "aria-label": "Close player",
-                        class: "flex size-10 min-h-[48px] min-w-[48px] items-center justify-center rounded-full transition-colors hover:bg-foreground/6",
-                        onclick: move |_| props.on_close.call(()),
-                        "\u{2715}"
-                    }
-                }
-            }
-        }
-    }
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziPersistentPlayerProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

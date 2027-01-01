@@ -4,10 +4,9 @@ import crateForFile from "@/mzizi-rs/crate-for-file.json"
 /**
  * Which Rust crate compiles a registry component — the crate a consumer depends on.
  *
- * `/api/v1/rs/{name}` answered `crate.name: "mzizi-ui"` for every component. That was true
- * for the nine N2 primitives and wrong for the rest: `mzizi-footer` ships in `mzizi-shell`,
- * `mzizi-seo` in `mzizi-discovery`, and a consumer told the wrong crate adds a dependency
- * that does not contain the component.
+ * `/api/v1/rs/{name}` once answered one crate for every component. The components are in
+ * `mzizi-roots` and server code is in a crate per node (`mzizi-seo` ships in `mzizi-discovery`),
+ * and a consumer told the wrong crate adds a dependency that does not contain the component.
  *
  * The answer is read from `mzizi-rs/crate-for-file.json` (the components that moved out of their
  * node's crate, #710) and then `mzizi-rs/crate-for-node.json`: the same maps

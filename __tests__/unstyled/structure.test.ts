@@ -111,6 +111,13 @@ describe("brand names that carry the word mineral", () => {
     expect(stylingReasons("<span data-mineral={m} />")).toEqual([]);
   });
 
+  it("allows the Shona word for a beehive, and still flags the app of that name", () => {
+    expect(stylingReasons('const label = "Beekeeping (Mukoko)";')).toEqual([]);
+    expect(stylingReasons('const label = "Open Mukoko";')).toContain(
+      "brand reference",
+    );
+  });
+
   it("still flags the bare word and the mineral custom properties", () => {
     expect(stylingReasons('const tone = "mineral";')).toContain(
       "brand reference",

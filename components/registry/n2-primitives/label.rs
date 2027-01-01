@@ -1,4 +1,4 @@
-//! LABEL — N2 primitive, Dioxus.
+//! LABEL — N2 primitive, Mzizi Roots.
 //!
 //! The Rust sibling of `label.tsx`, which wraps Radix's `Label.Root`. The contract that
 //! matters here is two states that come from OUTSIDE this element, not from its own
@@ -12,11 +12,10 @@
 //!
 //! `registry #223`: 31 dependents.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The classes every label carries. No variants — `label.tsx` has none either, only the
-/// `htmlFor` association (native `for`/`html_for` in Dioxus) and these two external-state
-/// selectors.
+/// `for` association and these two external-state selectors.
 const BASE: &str = "flex items-center gap-2 text-sm leading-normal font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
 
 /// Compose the full class string for a label.
@@ -30,41 +29,52 @@ pub fn label_variants(extra: &str) -> String {
     out
 }
 
-/// Props for [`Label`].
-#[derive(Props, Clone, PartialEq)]
-pub struct LabelProps {
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RenderProps {
     /// Extra classes, appended last so a consumer can override.
-    #[props(default)]
     pub class: String,
-    /// Any other HTML attribute — `r#for`/`html_for` for the form-control association,
-    /// `onclick`, and the rest.
-    #[props(extends = GlobalAttributes, extends = label)]
-    pub attributes: Vec<Attribute>,
-    /// Label text or inline content.
-    pub children: Element,
+    /// Any other HTML attribute: `for`, the id of the control it names, and the rest.
+    pub attributes: Vec<(String, String)>,
+    /// The words, and the control they name when the label wraps it.
+    pub children: Vec<Node>,
 }
 
 /// A form-control label.
 ///
-/// ```ignore
-/// rsx! { Label { r#for: "email", "Email address" } }
 /// ```
-#[component]
-pub fn Label(props: LabelProps) -> Element {
-    rsx! {
-        label {
-            "data-slot": "label",
-            "data-portal": "https://mzizi.dev/components/label",
-            class: label_variants(&props.class),
-            ..props.attributes,
-            {props.children}
-        }
-    }
+/// use mzizi_roots::components::label::{RenderProps, render};
+/// use mzizi_roots::node::Node;
+///
+/// let html = render(&RenderProps {
+///     attributes: vec![("for".into(), "email".into())],
+///     children: vec![Node::text("Email address")],
+///     ..RenderProps::default()
+/// });
+/// assert!(html.ends_with(r#"for="email">Email address</label>"#));
+/// ```
+#[must_use]
+pub fn node(props: &RenderProps) -> Node {
+    Node::from(
+        el("label")
+            .attr("data-slot", "label")
+            .attr("data-portal", "https://mzizi.dev/components/label")
+            .class(BASE)
+            .extra_class(&props.class)
+            .attrs(&props.attributes)
+            .child(&props.children),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &RenderProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 /// The contract this build implements, copied by `pnpm contracts:sync` from
 /// `contracts/ui/label.contract.json`, the one contract the Astro, React and Rust builds
-/// share: edit the contract file, never this copy. `tests/contracts_json.rs` renders every
+/// share: edit the contract file, never this copy. `tests/contracts_styled.rs` renders every
 /// state the contract declares and evaluates every clause and check against the markup.
 pub const CONTRACT: &str = r#"contract
   slot is "label"

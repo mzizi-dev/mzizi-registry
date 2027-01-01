@@ -3,7 +3,7 @@
 //!
 //! The UI harness (`useMziziHarness`) gives a component three things: a scoped `log`, a
 //! `motion` configuration that honours reduced motion, and `announce` for a screen reader.
-//! This crate is that harness as a Rust trait, [`Harness`], so a Dioxus component, a Mzizi
+//! This crate is that harness as a Rust trait, [`Harness`], so a Roots component, a Mzizi
 //! language program and a Cloudflare Worker client all report to, and take their
 //! configuration from, the same thing. A component takes a [`Shared`] harness; the host
 //! decides what it is.
