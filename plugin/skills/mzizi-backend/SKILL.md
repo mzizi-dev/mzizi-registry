@@ -17,21 +17,21 @@ the end, to be built in the Mzizi language itself (`CHARTER.md` v0.4, §1). Neit
 state today, and a skill that implied otherwise would mislead you:
 
 - **Every Worker Mzizi runs is TypeScript.** `api.mzizi.dev` is `mzizi-dev/mzizi-api` (formerly
-  `mzizi-api-gateway`), a Hono Worker. `mzizi-dev/agent-tools` holds `mzizi-mcp` (mcp.mzizi.dev), `mzizi-fundi` and
-  `bushtrade-mcp`, all TypeScript, because the MCP SDK, `hono` and `agents` are TypeScript.
+  `mzizi-api-gateway`), a Hono Worker. `mzizi-dev/agent-tools` holds `mzizi-mcp` (mcp.mzizi.dev) and
+  `mzizi-fundi`, both TypeScript, because the MCP SDK, `hono` and `agents` are TypeScript.
 - **The Rust building blocks exist.** Mzizi Roots server components (the `mzizi-roots-server`
   crate: `mzizi-assurance`, `mzizi-fundi`, `mzizi-docs`, `mzizi-discovery`) are sans-IO cores
   meant to be mounted in a Worker. The `workers-rs` adapter crate (`mzizi-worker`) is planned
-  and has not landed, so today the Worker writes its own few lines of adapter.
+  and is not on crates.io (do not add a crate of that name), so today the Worker writes its own few lines of adapter.
 - **The Mzizi language has one backend slice, and it serves nothing live.** A `service` with
   HTTP routes and handlers (`when`, `header`, `respond`) exists on the language's `main`
-  (RFC-0011; `mzizi-dev/mzizi` `main` at `cf3a44e`, 2026-11-01). `mz check` checks it, `mz contract` runs it in
+  (RFC-0011; this skill describes `mzizi-dev/mzizi` `main` at `v0.37.0`, 2026-12-29). `mz check` checks it, `mz contract` runs it in
   process against its `example` and `ensure` clauses, and `mz build` lowers it to a local
-  Rust + axum Cargo package that serves `127.0.0.1:$PORT`. That is all: no Workers,
-  WebAssembly or Containers target, no deployment, no Workers bindings or storage, no request bodies,
-  no state, and no modules. The core language (functions, loops, collections, `result` with
-  `try`) exists in a `program` (RFC-0013, run by `mz run`), not yet inside a handler. No
-  component lowers.
+  Rust + axum Cargo package that serves `127.0.0.1:$PORT`, or the address in `HOST`. That is all: no
+  Workers or WebAssembly target, no container image, no deployment, no Workers bindings or storage,
+  no request bodies and no state, and a service cannot import a module. The core language
+  (functions, loops, collections, `result` with `try`, and modules since RFC-0014's first wave)
+  exists in a `program` (run by `mz run`), not yet inside a handler. No component lowers.
   Its first job is the Phase 0 backend measurement (task B1, the `mzizi-be` arm), and no
   backend episode has run. Check `LANGUAGE-TRACKER.md` in the language repo before claiming
   any capability. "A Mzizi service" below shows the slice.
@@ -52,7 +52,7 @@ The language's RFC-0016 (`mzizi-dev/mzizi#123`) designs the three targets; the o
 as design only on 2026-10-21, and every build wave waits for the Phase 0 gate.
 
 Built today: every Rust crate builds and tests natively, and `mz build` emits a native axum
-service (it binds `127.0.0.1` today) and a native program. There is no container image and no
+service (it binds `127.0.0.1` unless `HOST` names another address) and a native program. There is no container image and no
 Workers target in the language. `mzizi-data` and `mzizi-mongodb` have only a Workers socket
 transport today; a native transport is designed and waits for the Phase 0 gate.
 
@@ -78,7 +78,6 @@ Read this before inventing a hostname. Each MCP has its own host, and the old um
 | `mcp.mzizi.dev/mcp`        | `mzizi-mcp` (`mzizi-dev/agent-tools`)                      | The Mzizi registry, tokens, architecture, doctrine and skills (`mzizi_*`), plus the docs (`docs_*`) |
 | `mcp.mzizi.dev/mcp/signin` | the same Worker                                            | The same MCP, answering 401 until you sign in: the URL for the Fundi tools                          |
 | `docs.mzizi.dev/mcp`       | Mintlify (`mzizi-dev/mzizi-docs`)                          | The Mzizi docs; `mzizi-mcp` federates these as `docs_*`                                             |
-| (Worker, no public route)  | `bushtrade-mcp` (`mzizi-dev/agent-tools`)                  | Agentic commerce: task-driven UCP/AP2 verbs (Nyuchi)                                                |
 | `docs.nyuchi.com/mcp`      | `nyuchi-docs-mcp` (`nyuchi/nyuchi-docs`)                   | Nyuchi's own docs corpus, not Mzizi's                                                               |
 
 `design.nyuchi.com` is a 308 permanent redirect to `mzizi.dev`. Never reference it in new code
@@ -198,6 +197,8 @@ service to a Worker, so a Rust Worker keeps its contract in its tests.
 
 ### Project setup
 
+Ask the person before you run these: they install programs for the whole machine.
+
 ```bash
 npm install -g wrangler
 cargo install worker-build
@@ -231,16 +232,17 @@ Secrets are set out of band with `wrangler secret put <NAME>` and never committe
 
 ### Storage
 
-A Mzizi service holds **no database client**. Its data is files bundled at build time (the way
+Every live Mzizi service holds **no database client**. Its data is files bundled at build time (the way
 `api.mzizi.dev` and `mcp.mzizi.dev` serve the registry at a pinned commit) or Workers bindings:
 KV, R2, D1, Durable Objects. Put each behind a trait in the core so the core never imports
 `worker`. Only the Mzizi console (`app.mzizi.dev`, operated by Nyuchi) uses Supabase, and
 nothing else in the estate should talk to it. The console's rebuild is decided to move its store
 to Cloudflare D1, not Supabase (not built).
 
-**In review, not merged:** `mzizi-mongodb` and `mzizi-data` would give a service a MongoDB client
-and a data-layer client behind these same traits. Both are in review (open pull requests), so until
-they merge, the statement above that a Mzizi service holds no database client stands.
+**Published, for a product's own Worker:** `mzizi-mongodb` (a read-only MongoDB client, sans-IO)
+and `mzizi-data` (the transport and the data layer under it) are Mzizi Roots crates on crates.io.
+Their `workers` feature is the only socket transport they have. Use them where a product really
+keeps its data in MongoDB, behind a trait like the one above; no Mzizi service uses them.
 
 ### Queue consumers
 
@@ -307,8 +309,8 @@ end service items
 ```
 
 The runtime answers `HEAD`, `OPTIONS`, `405` and the trailing-slash `308` itself, so a
-service never writes them. The loop, with `mz` built from source (there is no release; see
-"Getting `mz`" in the `mzizi-language` skill):
+service never writes them. The loop, with a released `mz` (`npx @nyuchi/mzizi-cli`, or see
+"Getting `mz`" in the `mzizi-language` skill; `mz build` output needs a Rust toolchain):
 
 ```bash
 mz check --agent items.mz           # NDJSON; MZ08xx for routes and handlers

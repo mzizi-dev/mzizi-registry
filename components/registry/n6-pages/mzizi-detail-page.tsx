@@ -71,7 +71,7 @@ export function MziziDetailPage({
           backgroundPosition: "center",
           background: !coverUrl
             ? coverGradient ||
-              "linear-gradient(135deg, var(--primary)/20, var(--muted))"
+              "linear-gradient(135deg, color-mix(in oklab, var(--primary) 20%, var(--muted)), var(--muted))"
             : undefined,
         }}
       >

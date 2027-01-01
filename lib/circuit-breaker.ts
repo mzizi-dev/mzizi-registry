@@ -7,7 +7,7 @@
  *
  * State machine: CLOSED → OPEN → HALF_OPEN → CLOSED (success) or OPEN (failure)
  *
- * Install via: npx shadcn@latest add https://api.mzizi.dev/v1/ui/circuit-breaker
+ * Install via: npx @nyuchi/mzizi-cli add circuit-breaker
  */
 
 import { withTimeout } from "@/lib/timeout"

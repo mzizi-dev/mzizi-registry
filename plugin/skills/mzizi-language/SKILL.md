@@ -1,6 +1,6 @@
 ---
 name: mzizi-language
-description: "Use this skill when writing, checking or fixing Mzizi language source (.mz files): LANGUAGE-TRACKER.md as the one list of what Mzizi can and cannot do, the component syntax (enum tables, props, the view tree, when / for each, records, use motion), the backend service (routes, handlers with when / header / respond, example and ensure contracts; RFC-0011), the `mz check --agent` loop and its NDJSON diagnostics, `mz fix` for every exact fix, `mz contract`, `mz build` (a service to a local Rust + axum package), the diagnostic codes you will meet (MZ0101, MZ0106, MZ0312, MZ0313, MZ0406-MZ0409, MZ0602-MZ0613, MZ07xx, MZ08xx), programs (RFC-0013: fn main, let / var, functions, when / match, loops, int / float, text, list / map / set, records, enums, result with try) checked by `mz check` and run by `mz run`, the language harness, and exactly what is not built yet (modules, a standard library, component lowering, Rust interop, I/O, concurrency, generics, mz test, a release)."
+description: "Use this skill when writing, checking or fixing Mzizi language source (.mz files). Covers LANGUAGE-TRACKER.md as the one list of what Mzizi can and cannot do; components (enum tables, props, the view tree, contracts with render clauses); programs (RFC-0013: functions, let / var, when / match, loops, int / float, text, list / map / set, records, enums, result with try, function values) checked by `mz check` and run by `mz run`; modules (`module`, `import`, `public`, RFC-0014); the backend service (RFC-0011: routes, handlers, example and ensure contracts); installing `mz` from npm, crates.io or Homebrew; the `mz check --agent` loop and its NDJSON diagnostics, `mz fix`, `mz contract`, `mz build`, `mz harness`; the diagnostic codes you will meet (MZ01xx to MZ10xx); and exactly what is not built yet (a standard library, component lowering, Rust interop, I/O, concurrency, generics, option(T) written as a type, mz test, mz fmt, a language server, a package manager)."
 ---
 
 # Writing and checking Mzizi
@@ -9,8 +9,8 @@ description: "Use this skill when writing, checking or fixing Mzizi language sou
 TypeScript makes JavaScript better** (`CHARTER.md` v0.4, "Mzizi: a general-purpose
 programming language"). How: no borrows, lifetimes or ownership in the language you write
 (RFC-0001 §1.8), with the harness at the core, the layer an agent reads. "Makes Rust better"
-is the goal Phase 0 measures, not a result. Only a backend `service` lowers to Rust today; no
-component does.
+is the goal Phase 0 measures, not a result. A `program` and a backend `service` lower to Rust
+today; no component does.
 
 Rust is its platform, the way JavaScript is TypeScript's: Mzizi is designed to lower to Rust (RFC-0001 §5), and Mzizi
 Roots is its component model, the way React is JavaScript's. Its goal is to be the language
@@ -28,27 +28,30 @@ which thing is which when you describe it:
 - **The harness, the core of Mzizi:** the layer an agent reads and works through. It covers
   the language as an agent sees it (grammar, types, contracts, canonical form), the agent
   protocol (`mz check --agent`, its diagnostics and fixes; RFC-0001 §4), and the plugin
-  host that the toolchain, the CLI, the MCP server and plugins attach to natively. Part of
-  it exists today, in the toolchain: the `mz check --agent` output this skill teaches. The
-  harness as a whole is designed, not built: RFC-0012 (a draft) specifies it, and there is no
-  `mz harness` command and no plugin host, so never say it works. It lives in
-  `mzizi-dev/mzizi`, the language repository, and the `agent-tools`
-  packages (`@nyuchi/mzizi-cli`, `mzizi-mcp`, `fundi`) are its clients. It is not
-  `benchmarks/harness/`, which is the Phase 0 benchmark scorer.
-- **The toolchain, which implements and supports the language:** `mz` (the compiler, its
-  IR and its NDJSON diagnostics, `mz fix`, `mz contract`, `mz build`), `@nyuchi/mzizi-cli`, the MCP
-  server at `mcp.mzizi.dev`, these skills, and the Phase 0 benchmark harness. They are
+  host that the toolchain, the CLI, the MCP server and plugins are designed to attach to.
+  Two parts of it exist today: the `mz check --agent` output this skill teaches, and
+  `mz harness`, which prints every registered feature, operator, command and diagnostic code
+  with its grammar, its teaching text and tested examples. The plugin host, and skills
+  generated from the harness, are designed and not built (RFC-0012, a draft), so never say
+  they work. It lives in `mzizi-dev/mzizi`, the language repository; `mz`, `mzizi-mcp` and
+  `fundi` are its clients. It is not `benchmarks/harness/`, which is the Phase 0 benchmark
+  scorer.
+- **The toolchain, which implements and supports the language:** the compiler (a Rust library,
+  `mzizi-lang-compiler` on crates.io, with its IR and its NDJSON diagnostics), the `mz` command
+  that carries it (`mzizi-dev/mzizi-cli`, published as `@nyuchi/mzizi-cli` and `mzizi-cli`), the
+  MCP server at `mcp.mzizi.dev`, these skills, and the Phase 0 benchmark harness. They are
   meant to attach to the harness. Never call the compiler "the language".
 - **The components, which support the language:** Mzizi Roots and the registry
   (`mzizi-dev/mzizi-registry`), the language's UI layer. That is the companion
   `mzizi-roots` skill. Supplying the benchmark's UI tasks is one of their jobs, not what
   they are.
 
-This skill describes `main` at `cf3a44e` (2026-11-01): 765 tests in the workspace
-(`cargo test --workspace`, 634 of them in the compiler crate) and 33,540 lines in
-`compiler/src`. Where this skill and the code disagree, **the code is the fact** (RFC-0003
-§7.1). Every example below is copied from a file in the repository that passes `mz check`,
-`mz contract` and, for a program, `mz run` there.
+This skill describes `mzizi-dev/mzizi` `main` at `v0.37.0` (2026-12-29). The released `mz`
+0.19.1 carries the same compiler, 0.37.0, so it has every construct below. Where this skill and the
+code disagree, **the code is the fact** (RFC-0003 §7.1): run `mz harness version` and `mz harness entry <name>` to ask the
+`mz` you have. Every complete example below passes `mz check` and, for a component or a service,
+`mz contract` at that version, and every program prints the output shown, except the two marked
+wrong on purpose.
 
 ## Check the tracker before you claim anything
 
@@ -71,13 +74,20 @@ folds), records with methods, enums with columns, and errors (`result(T, E)`,
 `return error(e)`, prefix `try`, a `match` on a result, and `main` returning a result).
 `mz run` lowers a program to a dependency-free Rust package, builds it with Cargo and runs it.
 
-**Still missing (❌ or partial in the tracker):** modules and imports (P1; one top-level
-declaration per file), a standard library (P2), lowering of components (P3 is partial: a
-`service` and a `program` lower, no component does), Rust interop (P6), state and I/O (P8),
-concurrency (P9), generics and interfaces (P12), a formatter, a language server, `mz test`,
-package management and a published release (`mzizi-lang-compiler` 0.0.0, `publish = false`).
-Errors are not yet mapped back to `.mz` lines (P5, designed). Do not write Mzizi that needs
-any of these, and do not tell anyone it exists.
+**Also in a `program`:** function values (a parameter, `let` or `var` of type `fn(int): bool`, given
+a named `fn`; RFC-0018 wave 1), and **modules** (row P1, partial): a `module` file, `import` of a
+sibling file and `public` declarations. Both are shown under "Programs" and "Modules" below.
+
+**Still missing (❌ or partial in the tracker):** a standard library (P2), lowering of components
+(P3 is partial: a `service` and a `program` lower, no component does), Rust interop (P6), state and
+I/O (P8), concurrency (P9), generics and interfaces (P12), `option(T)` written as a type and `none`
+as a value in a program (K3), enum variants that carry fields (K2), text to bytes (K4), inline
+functions and captures (K5), a clock (K6), a formatter (T2), a language server (T3), `mz test` (T4)
+and package management (T5). Components and services are still one per file and cannot import
+(`import` there is an error). `mz fix` and `mz contract` do not take a program with modules.
+Errors map back to `.mz` lines only in part (P5): a trap names its `.mz` line, and in a program
+with modules so does lowered Rust that `rustc` rejects. Do not write Mzizi that needs any of
+these, and do not tell anyone it exists.
 
 Four pilots have run (two on 2026-09-27, two on 2026-10-29) and none showed an advantage for
 Mzizi. The run that tests the charter's kill criterion has not happened, so never write that
@@ -88,10 +98,12 @@ Mzizi is faster or better.
 **Built and tested, in the toolchain:** the lexer, the recovering parser, the name and type
 resolver, the agent diagnostic protocol (`mz check --agent`), `mz fix`, the content-addressed
 IR, `mz outline`, contract evaluation (`mz contract`), the language harness (`mz harness`,
-RFC-0012: one machine-readable definition of every feature, operator and diagnostic code),
-nine primitives written in Mzizi (`primitives/*.mz`), component, service and program examples
+RFC-0012: one machine-readable definition of every feature, operator and diagnostic code), the
+primitives written in Mzizi (`primitives/*.mz`), component, service and program examples
 (`examples/*.mz`, each program with the output `mz run` must print in `examples/<name>.expected`),
-and the Phase 0 benchmark harness and runner. All of it is gated in CI.
+a program with a module (`examples/modules/`), three server algorithms written as programs
+(`examples/components/`: a circuit breaker, base64url and a rate gate), and the Phase 0 benchmark
+harness and runner. All of it is gated in CI.
 
 **Programs (RFC-0013), built and tested.** A `program` file holds one program with `fn main`.
 `mz check` checks it, and `mz run` lowers it to Rust, builds it and runs it:
@@ -194,33 +206,105 @@ program errors
 end program errors
 ```
 
+A function can take another function by name. The value captures nothing, and there are no inline
+functions:
+
+```mz
+program passing
+
+  fn main
+    print(count_passing([1, 2, 3, 4], is_even))
+  end fn main
+
+  fn is_even(n: int): bool
+    return n % 2 is 0
+  end fn is_even
+
+  fn count_passing(xs: list(int), check: fn(int): bool): int
+    var passed = 0
+    for each x in xs
+      when check(x)
+        passed = passed + 1
+      end
+    end
+    return passed
+  end fn count_passing
+
+end program passing
+```
+
+`mz run` prints `2`. A function type is allowed on a parameter, a `let` or a `var`; in a record, a
+collection or a return type it is `MZ0977`. A `contract` block in a program is designed and not
+built (`MZ0919`).
+
+**Modules (RFC-0014, wave 1), built and tested.** A `module` file is a library: it has no
+`fn main`, and only what it marks `public` is visible to a file that imports it. An import names a
+sibling file, `<name>.mz` in the same directory, and its names are always written
+`<module>.<name>`. The example is `examples/modules/`. Save this one as `geometry.mz`:
+
+```mz
+module geometry
+  public record rectangle
+    field width: int
+    field height: int
+  end
+  public fn area(size: rectangle): int
+    return multiply(size.width, size.height)
+  end fn area
+  fn multiply(a: int, b: int): int
+    return a * b
+  end fn multiply
+end module geometry
+```
+
+and this one beside it as `main.mz`:
+
+```mz
+program main
+  import geometry
+  fn main
+    let size: geometry.rectangle = geometry.rectangle(width = 6, height = 7)
+    print(geometry.area(size))
+  end fn main
+end program main
+```
+
+`mz run main.mz` checks both files, lowers each to its own Rust file and prints `42`. Calling
+`geometry.multiply` from `main.mz` is `MZ1004`, because it is private. The file name must match the
+module's name (`MZ1001`), a cycle is `MZ1003`, a program cannot be imported (`MZ1007`), and another
+language's import form (`from geometry import area`) is `MZ1009`. There are no packages, no
+subdirectories and no import of a Rust crate.
+
 **The backend slice (RFC-0011), built and tested:** a `service` with HTTP routes and handlers
 (`when`, `header`, `respond`), checked by `mz check`. `mz contract` runs a service in process
 and evaluates its `example` and `ensure` clauses. `mz build` lowers a service to a local
-Rust + axum package, which CI compiles, tests and serves. That is **the whole of the lowering
-today:** no component lowers, and the package is a local server, with no Workers, WebAssembly
-or Containers target and no deployment. The `mzizi-be` benchmark arm, the probe crate
+Rust + axum package, which CI compiles, tests and serves. Together with a `program`, that is **the
+whole of the lowering today:** no component lowers, and the service package is a native server, with
+no Workers or WebAssembly target, no container image and no deployment. The `mzizi-be` benchmark arm, the probe crate
 `mzprobe` and backend task B1 exist; no backend episode has run.
 
-**Not built:** everything in the "still missing" list above, lowering of components,
-rendering, a release and a published binary. A component `.mz` file today is checked and its contract
-evaluated; **nothing runs it.** Do not tell anyone Mzizi "compiles to Rust" or is "production
-ready"; say it is designed to lower to Rust, and that only a service does so today.
+**Not built:** everything in the "still missing" list above, and any target for a component. The
+compiler library can evaluate a component's static view to escaped markup, and `render` contract
+clauses use it (see "Contracts"), but no `mz` command renders, and nothing serves or hydrates a
+component. A component `.mz` file today is checked and its contract evaluated; **nothing runs
+it.** Do not tell anyone Mzizi is "production ready", or that components "compile to Rust": a
+`program` and a `service` lower to Rust today, and components are designed to.
 
 **In progress, as design only:**
 
-- **The harness.** RFC-0012 (draft). Only the agent protocol exists (`mz check --agent`,
-  `mz fix`, `mz contract`).
+- **The rest of the harness.** RFC-0012 (draft). The agent protocol and the definition
+  (`mz harness`) exist; the plugin host and the generated skills and guides do not.
 - **Contracts everywhere.** RFC-0010 (draft) extends contracts to functions, handlers,
   services and records. Component contracts (RFC-0006) and service contracts (RFC-0011 §7) are
   evaluated. Of RFC-0010's codes, `MZ0606`, `MZ0611`, `MZ0612` and `MZ0613` exist, for
   services; `MZ0607`–`MZ0610` do not exist in the compiler.
 - **Request bodies** for a service (`body input: <record>` and `reject` blocks, RFC-0011 §4.3)
   are designed and not built. So is state (task B4).
-- **Modules.** There are no imports. Components are referenced by bare name
-  (`primitives/confirm_bar.mz` uses `button` and `alert` with no import line). A reference to
-  another component's enum (`button_variant.ghost`) is warning `MZ0502`, because it cannot be
-  checked until modules exist.
+- **The rest of Tier 2** (RFC-0014): the standard library and Rust interop.
+- **Component composition.** A component refers to another by bare name
+  (`primitives/confirm_bar.mz` uses `button` and `alert` with no import line), and nothing
+  resolves it. A reference to another component's enum (`button_variant.ghost`) is warning
+  `MZ0502`, because it cannot be checked. Children and slots are designed (RFC-0017), not built.
 
 **Results, as they fell.** The first two Phase 0 pilots ran on 2026-09-27 and neither showed an
 advantage for Mzizi (two more ran on 2026-10-29, also with no advantage). On the frontier model the Mzizi arm and the Rust UI-framework arm tied, with Mzizi about 8%
@@ -232,37 +316,51 @@ are accurate; "faster" or "better" is not.
 
 ## Getting `mz`
 
-There is no release. Build it from source; the compiler crate has zero dependencies:
+`mz` is one binary for the language, the registry (`mz add`) and the spacing floor (`mz floor`).
+It is built in [`mzizi-dev/mzizi-cli`](https://github.com/mzizi-dev/mzizi-cli) and released on npm,
+crates.io and Homebrew. Ask the person before you install anything on their machine:
+
+```bash
+npx --package @nyuchi/mzizi-cli mz check button.mz   # npm, nothing kept
+npm i -g @nyuchi/mzizi-cli                           # then: mz --help
+cargo install mzizi-cli --locked                     # crates.io, Rust 1.95 or later
+brew install mzizi-dev/tap/mz                        # Homebrew
+```
+
+`mz run` and `mz build` write a Rust package and call Cargo, so running a program or a service also
+needs a Rust toolchain. `mz check`, `mz fix` and `mz contract` do not. Use the name `mz`: under the
+old names `mzizi` and `fundi`, `check` still means `mz floor`.
+
+**Never `cargo install mz`.** The `mz` crate on crates.io is an unrelated project.
+`mzizi-lang-compiler` is the compiler as a library, and installing it gives you no command. To work
+on the compiler itself, use its test driver, which is the same code:
 
 ```bash
 git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi/compiler
-cargo build --bin mz            # ../target/debug/mz
-cargo run --bin mz -- check ../primitives/button.mz
+cargo run --features driver --bin mz-driver -- check ../primitives/button.mz
 ```
-
-**Never `cargo install mz`.** The `mz` crate on crates.io is an unrelated project, and the
-compiler crate (`mzizi-lang-compiler`) is `publish = false`.
 
 ## The commands
 
-`mz` takes exactly one file per call. `mz check ../primitives/*.mz` is a usage error (exit 2).
-Loop over files instead.
+`mz check` and `mz contract` take one file or one directory: a directory means every `.mz` file
+under it, with one summary line at the end. Every other command takes exactly one file, and more
+than one path (`mz check ../primitives/*.mz`) is a usage error (exit 2).
 
-| Command                             | Does                                                                             |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| `mz check <file>`                   | human-readable diagnostics                                                       |
-| `mz check --agent <file>`           | NDJSON: one diagnostic per line, then one summary line. **Target this.**         |
-| `mz fix <file>`                     | applies every `exact` fix in place, in one pass, then re-checks the file         |
-| `mz contract <file>`                | evaluates the file's `contract` block (only on a file that checks clean)         |
-| `mz contract --agent <file>`        | the same, as NDJSON; the summary adds `contract_clauses` and `contract_failures` |
-| `mz outline <file>`                 | the interface only (name, enums, props, contract subjects), as valid Mzizi       |
-| `mz hash <file>` / `mz ir <file>`   | the content-addressed root hash / every IR node with its hash and path           |
-| `mz build <service.mz> --out <dir>` | lowers a service to a Rust + axum Cargo package in `<dir>` (only a clean file)   |
-| `mz build <program.mz> --out <dir>` | lowers a program to a dependency-free Rust package in `<dir>`                    |
-| `mz run <program.mz>`               | lowers a program, builds it with Cargo and runs it                               |
-| `mz harness version`                | protocol, language version and the definition's SHA-256                          |
-| `mz harness definition --agent`     | every language-harness entry (features, operators, codes) as one line of JSON    |
-| `mz harness entry <name>`           | one entry, e.g. `mz harness entry let`                                           |
+| Command                             | Does                                                                              |
+| ----------------------------------- | --------------------------------------------------------------------------------- |
+| `mz check <file or dir>`            | human-readable diagnostics; a program with modules checks every file it imports   |
+| `mz check --agent <file or dir>`    | NDJSON: one diagnostic per line, then one summary line. **Target this.**          |
+| `mz fix <file>`                     | applies every `exact` fix in place, in one pass, then re-checks (also `--agent`)  |
+| `mz contract <file or dir>`         | evaluates the file's `contract` block (only on a file that checks clean)          |
+| `mz contract --agent <file or dir>` | the same, as NDJSON; the summary adds `contract_clauses` and `contract_failures`  |
+| `mz outline <file>`                 | a component's interface only (name, enums, props, contract subjects), valid Mzizi |
+| `mz hash <file>` / `mz ir <file>`   | a component's content-addressed root hash / every IR node with its hash and path  |
+| `mz build <service.mz> --out <dir>` | lowers a service to a Rust + axum Cargo package in `<dir>` (only a clean file)    |
+| `mz build <program.mz> --out <dir>` | lowers a program, and its modules, to a dependency-free Rust package in `<dir>`   |
+| `mz run [--release] <program.mz>`   | lowers a program, builds it with Cargo and runs it                                |
+| `mz harness version`                | protocol, language version and the definition's SHA-256                           |
+| `mz harness definition --agent`     | every language-harness entry (features, operators, codes) as one line of JSON     |
+| `mz harness entry <name>`           | one entry, e.g. `mz harness entry let` or `mz harness entry MZ1004`               |
 
 Exit status: **0** no errors (warnings do not fail), **1** errors or a failed contract
 assertion, **2** a usage or I/O problem. Branch on the status; parse the NDJSON for detail.
@@ -275,9 +373,11 @@ usage, environment or I/O problem (`--agent` is not accepted, a file that is not
 
 On a **service**, `mz contract` runs the service in process (no lowering, no socket), and the
 summary adds `contract_tested`, the number of generated requests its `ensure` clauses were
-tested over. `mz outline`, `mz hash` and `mz ir` do not cover services yet and exit 2. `mz
-build` on a component exits 2 ("components do not lower yet"), and on a file with errors it
-prints them, builds nothing and exits 1.
+tested over. `mz outline`, `mz hash` and `mz ir` cover components only and exit 2 on a service or a
+program. `mz fix` and `mz contract` exit 2 on a program with modules or on a `module` file, and so
+does `mz contract` on a directory that holds one, after it evaluates the rest. `mz build` on a
+component exits 2 ("components do not lower yet"), and on a file with errors it prints them, builds
+nothing and exits 1.
 
 `check` and `contract` are deliberately separate: a compile error is not a defect, and a
 contract failure is. Your file is done when **both** `mz check --agent` and
@@ -331,7 +431,7 @@ end
 
 ```text
 {"code":"MZ0101","severity":"error","file":"tag.mz","span":[8,8,8,14],"say":"`onPick` is not snake_case — Mzizi names are snake_case, so write `on_pick`","fix":{"span":[8,8,8,14],"replace":"on_pick","confidence":"exact"}}
-{"code":"MZ0602","severity":"error","file":"tag.mz","span":[21,26,21,28],"say":"a contract clause needs a predicate (is / in / contains / not_empty / at_least / uses / min_height / shows), found `52`","fix":{"span":[21,26,21,26],"replace":"is ","confidence":"exact"}}
+{"code":"MZ0602","severity":"error","file":"tag.mz","span":[21,26,21,28],"say":"a contract clause needs a predicate (is / in / contains / not_empty / at_least / uses / min_height / shows / omits), found `52`","fix":{"span":[21,26,21,26],"replace":"is ","confidence":"exact"}}
 {"code":"MZ0208","severity":"error","file":"tag.mz","span":[24,1,24,4],"say":"top-level blocks close with their name: write `end component tag`","fix":{"span":[24,1,24,4],"replace":"end component tag","confidence":"exact"}}
 {"summary":true,"errors":3,"warnings":0,"exact_fixable":3,"ms":0}
 ```
@@ -348,7 +448,8 @@ end
 
 ## Syntax essentials
 
-One file holds one component, or one service (see "Services" below). There is one form per
+One file holds one component, one service (see "Services" below), one program or one module (see
+"What exists, and what does not" above). This section is the component form. There is one form per
 intent: if a construct is not shown here or in the RFCs, assume it does not exist. The order
 inside a component is doc lines, `use`, `enum` and `record`, `prop`, `view`, `fn`, `contract`.
 
@@ -426,7 +527,16 @@ end component badge
 - **The view** holds exactly one element tree. An element is a bare word on its own line,
   closed by `end`. Inside it, each line is an attribute `name = value` (the `=` is required),
   a child element, a `when` block, a `for each`, or `nothing`. Strings interpolate with
-  `{...}`; there is no `+`.
+  `{...}`, never with `+`. Inside the braces `int` arithmetic works (`+ - * / %`, parentheses,
+  `min`, `max`), as in `primitives/progress.mz`: `style = "…{100 - min(max(value, 0), 100)}%…"`.
+- **Conditional attributes.** An attribute or `text` can choose its value with
+  `when … else …`, and is absent when no condition holds. From `primitives/separator.mz`:
+
+  ```mz
+      role = "none" when decorative else "separator"
+      aria_orientation = none when decorative else "vertical" when axis is vertical
+  ```
+
 - **Conditionals.** `when x` … `end`, `when not x`, `when v is <variant>`, and for an option or
   a list `when x is none` … `else` … `end`. There is no `if` (`MZ0407`, `exact` fix `when`)
   and no `match`. From `primitives/avatar.mz`:
@@ -465,7 +575,8 @@ end component badge
   branch renders. `className` pass-through has no equivalent.
 
 `benchmarks/prompts/mzizi-guide.md` is the complete one-file guide the benchmark gives a model,
-including records, `for each` and a React-to-Mzizi table. Read it before writing a component.
+including records, `for each` and a React-to-Mzizi table. Read it before writing a component, with
+one correction: it is an input to recorded benchmark runs, so it keeps the old 48px clause. Write 45.
 
 ## Services (the backend slice, RFC-0011)
 
@@ -626,22 +737,22 @@ responds too.
 
 **Building it.** `mz build registry.mz --out <dir>` checks the file and, with zero errors,
 writes `Cargo.toml`, `src/main.rs` and the fixtures. The package is its own workspace root,
-generated output that is never committed, and depends on `axum =0.8.9` and `tokio =1.53.1`
+generated output that is never committed, and depends on `axum` and `tokio`, pinned exactly
 (tests add `tower`, `http-body-util` and `serde_json`). Every `example` becomes one
 `#[tokio::test]` (`cargo test` in the package); `ensure` clauses are evaluated by
 `mz contract` only. `cargo run --release --manifest-path <dir>/Cargo.toml` serves
-`127.0.0.1:$PORT` (8080 by default) and prints `listening on http://127.0.0.1:<port>`.
+`127.0.0.1:$PORT` (8080 by default; set `HOST=0.0.0.0` in a container) and prints `listening on http://127.0.0.1:<port>`.
 
 ## Contracts
 
 Every component carries a `contract … end` block: one assertion per line,
 `<subject> <predicate>`, no colon. A file with no contract is warning `MZ0501`. It is checked
-against the file's own enums, view attributes and prop defaults (RFC-0006). From
-`primitives/button.mz`:
+against the file's own enums, view attributes and prop defaults (RFC-0006), and a `render` clause
+against the markup the component's static view gives (RFC-0017 §7). From `primitives/button.mz`:
 
 ```mz
   contract
-    every button_size height at_least 48
+    every button_size height at_least 45
     button_size.default height is 56
     button_size.sm height is 48
     button_variant.default class contains "bg-primary"
@@ -660,32 +771,48 @@ against the file's own enums, view attributes and prop defaults (RFC-0006). From
 
 Predicates: `is <value>` (exactly as written: `height is "52"` fails against `height 52`),
 `contains "<s>"`, `not_empty`, `at_least <n>`, `in "<a>" "<b>"`, `uses "--token"`,
-`uses <component>` (no subject), `shows <element> "<t>"` (after `when <name>`) and
-`min_height <n>`. `examples/connectivity_bar.mz` uses the last two:
+`uses <component>` (no subject), `shows <element> "<t>"` (after `when <name>`),
+`min_height <n>`, and `omits "<s>"` (a `render` clause only). `examples/connectivity_bar.mz` uses
+`shows` and `min_height`:
 
 ```mz
     when offline shows button "Retry"
-    button "Retry" min_height 48
+    button "Retry" min_height 45
 ```
 
-Assert what the source guarantees: every interactive size clears 48px, the `slot`, and the key
-cells. An assertion on a prop with no default is `MZ0605` (unevaluable), which fails.
+Assert what the source guarantees: every interactive size at or above the 45px touch hit region,
+the `slot`, and the key cells. 45px is the floor on touch and 24px on a desktop with a mouse; a
+control that is drawn smaller keeps that hit region (the `mzizi-design` skill has the sizes to
+draw). Pin a design height with its own clause, as `button_size.sm height is 48` does. An assertion
+on a prop with no default is `MZ0605` (unevaluable), which fails.
 
-`mz contract` checks nothing rendered. The rendered half is `benchmarks/harness`, which diffs a
-`.mz` component's variants, defaults, touch heights and `data-slot` set against the Rust
-reference. Mzizi Roots components carry the same clause grammar as `pub const CONTRACT` and
+A **`render` clause** renders the component with the props it names and tests the result:
+`render [with <prop> = <value> …] [of <attribute>] <predicate>`. From `primitives/separator.mz`:
+
+```mz
+    render of role is "none"
+    render with decorative = false of role is "separator"
+    render with decorative = false omits "aria-orientation"
+```
+
+A prop it does not name takes its default. A view the renderer cannot do yet (`for each`, or another
+component) is `MZ0605`, so a contract that cannot render never passes. This is a check on
+markup, not a browser. `benchmarks/harness` is the other rendered check: it diffs a `.mz`
+component's variants, defaults, touch heights and `data-slot` set against the Rust reference. Mzizi Roots components carry the same clause grammar as `pub const CONTRACT` and
 check it against their server-rendered markup (see the `mzizi-roots` skill).
 
 The direction (RFC-0010, draft) is that **everything built carries a contract**: components,
 language functions and backend handlers. The component form and the service form ("Services"
-above) are evaluated today; functions have no contracts because they have no bodies.
+above) are evaluated today. A `contract` block in a program is `MZ0919`: designed, not built.
 
 ## Diagnostic codes you will meet
 
 The ranges are `MZ01xx` lexing and names, `MZ02xx` blocks and closers, `MZ03xx` declarations,
-`MZ04xx` the view, `MZ05xx` lints, `MZ06xx` contracts, `MZ07xx` types and resolution, and
-`MZ08xx` services and handlers. The full tables are RFC-0001 §4.7, RFC-0006 §8, RFC-0008
-(types), RFC-0010 §6 and RFC-0011 §9. A service reuses `MZ0701`, `MZ0707`, `MZ0708` and
+`MZ04xx` the view, `MZ05xx` lints, `MZ06xx` contracts, `MZ07xx` types and resolution,
+`MZ08xx` services and handlers, `MZ09xx` programs, and `MZ10xx` modules. `mz harness entry <code>`
+explains any code a program or a module can raise, with a source that triggers it. The full tables
+are RFC-0001 §4.7, RFC-0006 §8, RFC-0008 (types), RFC-0010 §6, RFC-0011 §9, RFC-0013 §16 and
+RFC-0014 §10. A service reuses `MZ0701`, `MZ0707`, `MZ0708` and
 `MZ0710` for unknown names and un-narrowed options.
 
 | Code                | Severity | Written                                                                            | Repair                                         |
@@ -703,7 +830,7 @@ The ranges are `MZ01xx` lexing and names, `MZ02xx` blocks and closers, `MZ03xx` 
 | `MZ0408`            | error    | an attribute directly under `view`                                                 | move it inside the root element                |
 | `MZ0409`            | error    | `span class = "x"` (more after an element word)                                    | put the element word on its own line           |
 | `MZ0501`            | warning  | no `contract` block                                                                | write one                                      |
-| `MZ0502`            | warning  | `<other>_enum.variant` from another component                                      | none until modules                             |
+| `MZ0502`            | warning  | `<other>_enum.variant` from another component                                      | none yet; it is not checked                    |
 | `MZ0602`            | error    | a clause with no predicate (`height 52`)                                           | `exact`: insert `is` (needs an operand)        |
 | `MZ0603`            | error    | **an assertion that does not hold**                                                | fix the component or the clause                |
 | `MZ0605`            | error    | an assertion that cannot be evaluated                                              | assert something the file defines              |
@@ -728,6 +855,22 @@ The ranges are `MZ01xx` lexing and names, `MZ02xx` blocks and closers, `MZ03xx` 
 | `MZ0811`            | error    | a line a service or handler cannot hold (`return`, `=`, `view`)                    | see `say` (`is` for `=` is `exact`)            |
 | `MZ0812`            | error    | a second `fallback`, or a route or parameter name used twice                       | rename or delete one                           |
 
+In a program, the codes you will meet first:
+
+| Code                | Written                                                                     | Repair                                          |
+| ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------- |
+| `MZ0903`            | `def f`, `function f`, `-> int`, `f()` with no parameters                   | `exact`: `fn f`, `: int`, no parentheses        |
+| `MZ0906`            | a path that reaches `end fn` with no `return`                               | return a value on that path                     |
+| `MZ0910`            | `==`, `!=`, `&&`, `!`                                                       | `exact`: `is`, `is not`, `and`, `not`           |
+| `MZ0912`            | `int` with `float`, or `+` on text                                          | `x.to_float()`, or `"{a}{b}"`                   |
+| `MZ0919`            | a designed form that is not built (`option(T)` as a type, a contract)       | write it another way; `say` names the form      |
+| `MZ0922` / `MZ0923` | assigning to a `let`, or to a name never bound                              | `exact`: `var`, or add `let` / `var`            |
+| `MZ0930`            | a `match` that misses a case                                                | add the cases `say` names                       |
+| `MZ0950`            | a result nothing matches or propagates                                      | `match` it or use `try`                         |
+| `MZ0962`            | `len(x)`, `str(x)`, `s.strip()`                                             | `x.length()`, `"{x}"`, `s.trim()`               |
+| `MZ0991` / `MZ0992` | at run time: a trap (overflow, division by zero) / `main` returned an error | exit 101 / exit 1                               |
+| `MZ1001`–`MZ1009`   | modules: a wrong file name, a missing import, a private or unknown name     | see `say`; `mz check` reports, `mz fix` refuses |
+
 Two real outputs, from pilot-2 candidates written by the 7B model and re-checked on `main`
 (`benchmarks/results/2026-09-27-pilot-2/raw/scored/…/mzizi/{button,badge}/seed-1/iter-01/candidate.mz`):
 
@@ -739,17 +882,16 @@ Two real outputs, from pilot-2 candidates written by the 7B model and re-checked
 ## Contributing to the language
 
 - A language change needs an RFC in `design/`. Take the next number not used on `main` or
-  claimed by an open PR: RFC-0005 is reserved, and RFC-0011 (handlers), RFC-0012 (the language
-  harness), RFC-0013 (the core language) and RFC-0014 (Tier 2, draft) exist, so the next is
-  RFC-0015.
+  claimed by an open PR. RFC-0005 is reserved, and RFC-0018 (function values) is the highest on
+  `main` at `v0.37.0`; list `design/` rather than trusting this.
 - A PR that adds or changes a language feature adds or updates its language-harness entry in
   `compiler/src/harness.rs` in the same PR: one entry in `FEATURES`, one `Code` per diagnostic
   code with a `trigger`, and tested examples. `cargo test --test harness` is the check.
 - A PR that changes what the language can do updates its row in `LANGUAGE-TRACKER.md` in the
   same PR, with evidence, and adds a `CHANGELOG.md` entry.
-- CI runs `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`,
-  and `mz check` and `mz contract` over every file in `examples/` and `primitives/`, one file
-  per call. Its `lowering` job runs `mz build` on `examples/registry.mz`, then `cargo test` and
+- CI runs `cargo fmt -- --check`, `cargo clippy --all-targets --features driver -- -D warnings`,
+  `cargo test --features driver`, and check and contract over the files in `examples/` and
+  `primitives/`. The tests that spawn the command are skipped without `--features driver`. Its `lowering` job runs `mz build` on `examples/registry.mz`, then `cargo test` and
   one request over a socket against the package, `mzprobe verify` of task B1, and `mz run` of
   every example program with its output diffed against `examples/<name>.expected`. `AGENTS.md`
   in the repo has the exact script.
@@ -762,7 +904,8 @@ Two real outputs, from pilot-2 candidates written by the 7B model and re-checked
 
 - `LANGUAGE-TRACKER.md` (what Mzizi can and cannot do), `CHARTER.md` (v0.4),
   `design/RFC-0001` (syntax and the agent protocol), `RFC-0013` (the core language: programs),
-  `RFC-0014` (Tier 2, draft), `RFC-0006` (contracts), `RFC-0008`
+  `RFC-0014` (Tier 2: modules, and what is still a draft), `RFC-0017` (rendering a component's
+  view), `RFC-0018` (function values), `RFC-0006` (contracts), `RFC-0008`
   (types, collections, records), `RFC-0009` (the comparison benchmark and the kill
   criterion), `RFC-0010` (contracts everywhere, draft), `RFC-0011` (handlers, the backend
   slice), `RFC-0012` (the language harness, draft), `benchmarks/prompts/mzizi-be-guide.md` (the

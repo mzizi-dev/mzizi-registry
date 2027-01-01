@@ -50,13 +50,13 @@ function RecordingControls({
       {state === "recording" && (
         <div className="flex items-center gap-2">
           <div className="size-2 animate-pulse rounded-full bg-destructive" />
-          <span className="font-mono text-sm font-medium text-destructive-text tabular-nums">
+          <span className="font-mono text-sm font-medium text-white tabular-nums">
             {formatTime(elapsed)}
           </span>
         </div>
       )}
       {state === "paused" && (
-        <span className="font-mono text-sm font-medium text-status-warning-text tabular-nums">
+        <span className="font-mono text-sm font-medium text-white tabular-nums">
           {formatTime(elapsed)} (Paused)
         </span>
       )}
@@ -66,7 +66,7 @@ function RecordingControls({
           <button
             onClick={onRecord}
             aria-label="Start recording"
-            className="flex size-14 items-center justify-center rounded-full bg-destructive text-white shadow-lg"
+            className="flex size-14 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg"
           >
             <div className="size-5 rounded-full bg-white" />
           </button>
@@ -83,7 +83,7 @@ function RecordingControls({
             <button
               onClick={onStop}
               aria-label="Stop"
-              className="flex size-14 items-center justify-center rounded-full bg-destructive text-white shadow-lg"
+              className="flex size-14 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg"
             >
               <div className="size-5 rounded-[var(--radius-sm,7px)] bg-white" />
             </button>
@@ -94,7 +94,7 @@ function RecordingControls({
             <button
               onClick={onResume}
               aria-label="Resume"
-              className="flex size-14 items-center justify-center rounded-full bg-destructive text-white shadow-lg"
+              className="flex size-14 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg"
             >
               <div className="size-5 rounded-full bg-white" />
             </button>

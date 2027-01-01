@@ -72,7 +72,7 @@ export function BillingPage({
       {currentPlan && (
         <section
           aria-label="Current plan"
-          className="rounded-[var(--radius-xl,17px)] border border-border bg-gradient-to-r from-status-info/10 to-status-premium/10 p-6"
+          className="rounded-[var(--radius-xl,17px)] bg-card p-6 shadow-soft"
         >
           <p className="text-sm text-muted-foreground">Current Plan</p>
           <p className="mt-1 text-2xl font-bold">{currentPlan.name}</p>
@@ -90,7 +90,7 @@ export function BillingPage({
               className={cn(
                 "rounded-[var(--radius-lg,14px)] bg-card p-5 ring-1",
                 plan.isCurrent
-                  ? "ring-2 ring-status-info"
+                  ? "ring-2 ring-primary"
                   : "ring-border"
               )}
             >

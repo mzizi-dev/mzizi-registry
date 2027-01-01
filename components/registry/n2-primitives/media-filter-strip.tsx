@@ -63,7 +63,7 @@ function MediaFilterStrip({
           <span
             className={cn(
               "text-sm font-medium",
-              selectedId === filter.id ? "text-primary" : "text-white/60"
+              selectedId === filter.id ? "text-white" : "text-white/60"
             )}
           >
             {filter.name}

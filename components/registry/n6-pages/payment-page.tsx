@@ -80,7 +80,7 @@ export function PaymentPage({
       {/* Processing state */}
       {step === "processing" && (
         <div className="flex flex-col items-center gap-4 py-16" role="status">
-          <div className="size-16 animate-spin rounded-full border-4 border-muted border-t-status-info" />
+          <div className="size-16 animate-spin rounded-full border-4 border-muted border-t-primary" />
           <p className="text-sm text-muted-foreground">Processing payment...</p>
         </div>
       )}

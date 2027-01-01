@@ -205,7 +205,7 @@ export function MziziImageGallery({
               className="size-full object-cover"
             />
             {isLast && (
-              <div className="absolute inset-0 flex items-center justify-center bg-scrim">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/50">
                 <span className="text-2xl font-bold text-white">+{remaining}</span>
               </div>
             )}
@@ -245,7 +245,7 @@ export function MziziReaderMode({
   const [theme, setTheme] = React.useState<ReaderTheme>("dark")
   const [showControls, setShowControls] = React.useState(false)
 
-  const themeBg = { dark: "var(--muted)", light: "#FAFAF8", sepia: "#F4ECD8" }
+  const themeBg = { dark: "#1A1A1A", light: "#FAFAF8", sepia: "#F4ECD8" }
   const themeText = { dark: "#E0E0E0", light: "#1A1A1A", sepia: "#5B4636" }
 
   return (
@@ -257,7 +257,7 @@ export function MziziReaderMode({
       {/* Toolbar */}
       <div
         className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 backdrop-blur-xl"
-        style={{ backgroundColor: `${themeBg[theme]}CC` }}
+        style={{ backgroundColor: `color-mix(in srgb, ${themeBg[theme]} 80%, transparent)` }}
       >
         <button onClick={onClose} className="p-1">
           <X className="size-5" />

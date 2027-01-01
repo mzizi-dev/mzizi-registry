@@ -44,14 +44,14 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 
 ### Ink and accent
 
-- `primary` is ink: near-black in light, near-white in dark. The default button, checked controls and active states use it. This makes the UI ink-first, with colour reserved for meaning.
-- `brand-accent` is the one saturated brand fill per product. The registry default is gold (`#7a5c00` / `#ffd740`), with `brand-accent-foreground` on top. Each product sets it to its own ecosystem mineral (see below).
+- `primary` is the product's own colour: the main button, the chosen item, the unread mark and checked controls. The registry default is Mzizi's hematite, and each product sets it to its own ecosystem mineral (see below).
+- `brand-accent` is a second brand colour for accent fills and the page wash, with `brand-accent-foreground` on top. It follows `primary` unless a product names one. Mukoko Circles does.
 - Status: `success` (malachite), `warning` (amber), `destructive` (error), `info` (cobalt), `neutral`, `offline`, `syncing`. Destructive actions use a 10% `destructive` tint with `destructive` text, never a solid red block. Always pair a status colour with a word or icon.
 - **Every part takes its colours from these roles, so one setting recolours an app.** The main action, the chosen item and the unread mark use `primary`. Something that means a state uses its status: a pill is `status-success-container` with `status-success-on-container`, a word alone is `status-success-text`, a dot is `status-success`. A chart uses `chart-1` to `chart-7`. Name a palette colour only when the colour itself is the message, such as a transport line or a card's `tone`. Text on a tint of `primary` is `foreground`. Example: an approve button is `bg-primary text-primary-foreground` in every app, and Mukoko Events makes it malachite by setting `primary` once.
 
 ### Ecosystem minerals
 
-Every product in the ecosystem owns one mineral, which becomes its `brand-accent`. The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`. As of this writing:
+Every product in the ecosystem owns one mineral, which becomes its `primary`. The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`. As of this writing:
 
 - `copper`: Bundu.
 - `gold`: Nyuchi and every Nyuchi brand (Nyuchi Learning, Bushtrade, places, transport, wallet).

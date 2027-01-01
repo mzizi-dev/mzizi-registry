@@ -54,11 +54,11 @@ function Login01() {
       <Card className="w-full max-w-sm">
         {/* Mineral accent stripe */}
         <div className="flex h-1 w-full overflow-hidden rounded-t-2xl">
-          <div className="flex-1 bg-status-info" />
-          <div className="flex-1 bg-status-premium" />
-          <div className="flex-1 bg-status-success" />
-          <div className="flex-1 bg-status-warning" />
-          <div className="flex-1 bg-status-danger" />
+          <div className="flex-1 bg-cobalt" />
+          <div className="flex-1 bg-tanzanite" />
+          <div className="flex-1 bg-malachite" />
+          <div className="flex-1 bg-gold" />
+          <div className="flex-1 bg-terracotta" />
         </div>
         <CardHeader className="text-center">
           <CardTitle className="font-serif text-xl">Welcome back</CardTitle>
@@ -72,7 +72,7 @@ function Login01() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="login01-password">Password</Label>
-              <a href="#" className="text-xs text-status-info-text hover:underline">
+              <a href="#" className="text-xs text-primary hover:underline">
                 Forgot password?
               </a>
             </div>

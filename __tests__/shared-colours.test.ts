@@ -47,7 +47,7 @@ const OWN_COLOURS: Record<string, string> = {
 
 /** Names a component sets for itself or a library gives it. Not colours. */
 const LOCAL_NAMES =
-  /^(?:color-(?:\w*$|(?:cobalt|tanzanite|malachite|gold|terracotta|sodalite|copper)-(?:brand|on-brand)$)|anchor-width|available-height|app-|aspect-|focusRing-|radix-|strip-room|token-name)/
+  /^(?:color-(?:$|(?:cobalt|tanzanite|malachite|gold|terracotta|sodalite|copper)-(?:brand|on-brand)$)|anchor-width|available-height|app-|aspect-|focusRing-|radix-|strip-room|token-name)/
 
 function files(dir = ROOT): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -113,6 +113,8 @@ describe("every component's colours come from the shared roles", () => {
         [...text.matchAll(/var\(\s*--([\w-]+)/g)]
           .map((m) => m[1])
           .filter((v) => v && !known.has(v) && !own.has(v) && !LOCAL_NAMES.test(v))
+          // A chart names a colour for each of its own series.
+          .filter((v) => !(/\/chart-/.test(name) && v.startsWith("color-")))
           .map((v) => `${name}:${n} --${v}`)
       )
     })
@@ -141,7 +143,18 @@ describe("every component's colours come from the shared roles", () => {
           .map(() => `${name}:${n}`)
       )
     )
-    expect(found).toEqual([])
+    // The tint on an element and the text inside it, under the same condition.
+    const split = sources.flatMap(({ name, lines }) => {
+      const by = new Map<string, string>()
+      for (const { text } of lines) {
+        const m = /^\s*([\w!. &|()]+?)\s*&&\s*"([^"]*)"/.exec(text)
+        if (m?.[1]) by.set(m[1], `${by.get(m[1]) ?? ""} ${m[2]}`)
+      }
+      return [...by]
+        .filter(([, c]) => /(?<![:\w-])bg-primary\/(?:10|15|20)\b/.test(c) && /(?<![:\w-])text-primary(?![\w-])/.test(c))
+        .map(([when]) => `${name} when ${when}`)
+    })
+    expect([...found, ...split]).toEqual([])
   })
 
   it("every exception still needs its reason", () => {

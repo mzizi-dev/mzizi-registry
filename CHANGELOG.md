@@ -16,13 +16,22 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 
 - **One setting recolours an app.** The main action, the chosen item, the unread mark and today's date are `--primary`. 50 parts filled them with a mineral or a colour spelled out by hand, so Approve, Take, Send and Start stayed green or blue in every product.
 - **A state has one pill:** `status-success-container` with its own text, and so on for warning, information, danger and premium. The pairs are measured at Lc 73 or more. `StatusBadge` reads `status-stable`, `-beta`, `-alpha` and `-deprecated`.
-- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike.
+- **No private fallback.** 1,000 uses of `var(--name, #hex)` are the name alone. 25 names did not exist (`--severity-*`, `--connection-*`, `--health-*`, `--crypto-*`, `--moderation-*`, `--notification-*`), so those parts always painted the fallback, in light and dark alike. The reader's toolbar and a detail page without a cover had colours a browser can't read, and have them now.
 - **Text that could not be read.** White text on mint in the connection bar, dark text on dark blue in the alert banner's button, black text on dark red in the offline banner, and the brand's colour on its own tint (3.7:1 in light for some brands). Each now reads 4.5:1 or more.
 - **Charts** read `--chart-1` to `--chart-5`.
 - **One backdrop.** Dialogs, sheets, drawers, alerts and the command palette sit over `--scrim`, softer than the 80% black four of them used.
 - **Three more side edges removed:** the pinned message, the section header (a dot now) and the sample profile's cover. A note card's colour is its whole edge, not a stripe on top.
 - **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
+- **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
 - **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+
+### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
+
+Closes #970. Refs mzizi-dev/agent-tools#523.
+
+- **Each component's `docs` text** ends with `npx @nyuchi/mzizi-cli add <name>`, which writes the Astro or React build that fits the project, or names the crate in a Rust one. It was the shadcn line, which writes the React build only. The base layer and the theme keep the shadcn line, because `mz` has no installer for them.
+- **The bundled agent skills** are `@nyuchi/mzizi-skills` 0.40.0. They were 0.33.0, so `/v1/skills` was seven releases behind npm.
+- No component's code changes.
 
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 

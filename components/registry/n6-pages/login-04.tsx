@@ -47,8 +47,8 @@ function Login04() {
     >
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-status-premium/10">
-            <Mail className="size-6 text-status-premium-text" />
+          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-primary/10">
+            <Mail className="size-6 text-primary" />
           </div>
           <CardTitle className="font-serif text-xl">
             {sent ? "Check your email" : "Sign in with magic link"}

@@ -233,8 +233,8 @@ function MziziCalendar({
             /* Dominant mineral for the dot (first event mineral) */
             const dotMineral: Mineral = dayEvents[0]?.mineral || "malachite"
             const dotColor =
-              isToday || isSelected
-                ? "var(--background)"
+              isSelected
+                ? "var(--primary-foreground)"
                 : mineralColorMap[dotMineral]
 
             return (
@@ -254,8 +254,8 @@ function MziziCalendar({
                 <span
                   className={cn(
                     "text-sm",
-                    isSelected && "font-semibold text-background",
-                    isToday && !isSelected && "font-semibold text-primary",
+                    isSelected && "font-semibold text-primary-foreground",
+                    isToday && !isSelected && "font-semibold text-foreground",
                     !isToday && !isSelected && "text-foreground"
                   )}
                 >
