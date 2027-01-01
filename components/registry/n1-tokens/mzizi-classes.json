@@ -1954,6 +1954,10 @@
    ".max-w-\\[81px\\]{max-width:81px}"
   ],
   [
+   "max-w-[85%]",
+   ".max-w-\\[85\\%\\]{max-width:85%}"
+  ],
+  [
    "max-w-[90vw]",
    ".max-w-\\[90vw\\]{max-width:90vw}"
   ],

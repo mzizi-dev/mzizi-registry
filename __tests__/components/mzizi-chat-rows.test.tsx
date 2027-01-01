@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { ChatBubble } from "@/components/registry/n3-brand/chat-bubble";
 import { MziziConversationRow } from "@/components/registry/n3-brand/mzizi-conversation-row";
 import { MziziMessageBubble } from "@/components/registry/n3-brand/mzizi-message-bubble";
 
@@ -23,6 +24,27 @@ describe("MziziMessageBubble", () => {
     expect(marks()).toHaveLength(0);
     expect(marks("sent")).toHaveLength(1);
     expect(marks("read")).toHaveLength(1);
+  });
+});
+
+// Bundu floor: what people read is body size, and a time under it is still readable.
+describe("the words of a message", () => {
+  it.each([
+    ["MziziMessageBubble", <MziziMessageBubble key="a" content="Hi" timestamp="09:12" />],
+    [
+      "ChatBubble",
+      <ChatBubble key="b" content="Hi" sender={{ name: "Ada" }} timestamp="09:12" />,
+    ],
+  ])("%s draws them at body size and the time in full strength", (_, ui) => {
+    const box = draw(ui);
+    const classOf = (text: string) => {
+      const el = [...box.querySelectorAll("*")].find(
+        (e) => e.textContent === text && !e.children.length,
+      )!;
+      return `${el.className} ${el.parentElement!.className}`;
+    };
+    expect(classOf("Hi")).toMatch(/\btext-body\b/);
+    expect(classOf("09:12")).toMatch(/\btext-muted-foreground(?!\/)/);
   });
 });
 

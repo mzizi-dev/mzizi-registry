@@ -235,6 +235,14 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the 
 - **For a console:** `app-page-header` and `app-quick-search` have a Rust build too.
 - **The width goes to the content, on every screen:** at 320px the words in a card have 244px or more, and at 390px 314px or more. A card's words start 14px in, a dialog and a sheet reach nearer to the edge, the cards behind a deck stand in the page's own edge, and a picture beside words is smaller. They take more room from 640px. A long button label wraps, so nothing scrolls sideways at 390px with text at 200%.
 
+### Changed — chat messages are body size, and the message box is one row until you type (2027-01-01, #973)
+
+- **Messages:** `mzizi-message-bubble`, `chat-bubble` and `message-thread` draw their words at body size (17px on touch, 15px on a desktop; it was 14px). A long link wraps inside its message, and a message may take 85% of the width.
+- **The time under a message** is in the full muted colour. It was at half strength, under 4.5:1.
+- **A received `chat-bubble`** is a card with a soft lift, as `mzizi-message-bubble` is, so it shows on a light page.
+- **`mzizi-message-box`** is one row while nothing is typed. With a microphone in `end`, the send button shows once there is something to send, so the words keep their room on a 320px phone. Attachments and notes keep the two rows.
+- **`cn()` keeps Mzizi's own text sizes.** `text-body`, `text-body-sm`, `text-caption` and the heading sizes were removed when a text colour came after them in one call, so the words took the size around them. It touched `react-tabs`, `react-tooltip`, `app-data-table`, `app-tier-status` and `discover-card`, and any app that passes one of these sizes with a colour.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
