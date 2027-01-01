@@ -10,7 +10,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — one part can fail and the page stays up (2027-01-01, #PRNUM)
+### Added — one part can fail and the page stays up (2027-01-01, #980)
 
 Refs #472. A part that failed took its whole page with it: no shell, layout or page held its parts, and Astro had no boundary at all. Now every one of them does, with `section-error-boundary`.
 
