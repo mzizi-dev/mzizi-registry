@@ -10,6 +10,17 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — eight nodes hold every part, and each part is where its job says (2027-01-01)
+
+Refs #974. The owner (2027-01-01): "Families, fewer nodes", and of the families: "the family list is good". 285 of the 741 parts move to another node. **Nothing an app has installed changes:** every install name, install path, Rust crate and Python package is the same.
+
+- **N2 holds general parts only.** A part made for one job or one brand, such as `order-summary` or `cart-item`, is in N3.
+- **N6 holds whole pages only.** Parts that were kept there, such as `app-data-table` and `mzizi-search-field`, are in N2 or N3.
+- **Resilience and assurance parts are in N5 and N8**, icons and shared helpers in N1, and the shell's own parts in N7.
+- **N9, N10, N11 and N13 hold no parts.** `pnpm registry:catalog --node 13` still lists the ones it held, from `lib/retired-nodes.json`.
+- `mzizi-resilience` and `mzizi-layout` left N1, where a part may hold its own colours, so they take theirs from the shared roles now.
+- Tests in Rust and TypeScript find a part's file by its name.
+
 ### Changed — every part takes its colours from the shared roles (2027-01-01, #973)
 
 Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every component", "Accessibility wins everytime"). A part that kept a colour of its own did not change with the app's colour, the theme or the device's contrast setting. About 400 React, Astro and Rust files move; no part is added or removed.

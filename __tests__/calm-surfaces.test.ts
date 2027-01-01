@@ -78,7 +78,7 @@ describe("calm surfaces", () => {
       /(?<![\w-])border-[lrse]-(?:[2-9]|\[(?:var|#|[2-9]))|border(?:Left|InlineStart)Color|(?:before|after):w-(?:0\.5|1|\[[2-6]px\])[^"]*(?<!hover:)(?:before|after):bg-|inset -?[2-9]px 0 0|border-(?:left|inline-start):\s*(?:0?\.[1-9]\d*rem|[2-9]px|var\(--space)/
     expect(parts((l) => bar.test(l))).toEqual([])
     expect(sheets((l) => bar.test(l))).toEqual([])
-    expect(hits(REGISTRY, ["n2-primitives/markdown-parse.ts"], (l) => bar.test(l))).toEqual([])
+    expect(hits(REGISTRY, ["n3-brand/markdown-parse.ts"], (l) => bar.test(l))).toEqual([])
   })
   it("a shared stylesheet takes its shadows from the tokens", () => {
     const drop = /box-shadow:\s*(?!none|inset|var\()[^;]*(?:rgb|color-mix|#)/
@@ -121,7 +121,7 @@ describe("every part is on its own layer", () => {
     expect(chrome).toEqual([])
   })
   it("a card's own shadow class replaces the soft lift, in every copy of cn", async () => {
-    for (const cn of [(await import("@/lib/utils")).cn, (await import("../components/registry/n2-primitives/utils")).cn, (await import("../components/registry/n2-primitives/ui-utils")).cn])
+    for (const cn of [(await import("@/lib/utils")).cn, (await import("../components/registry/n1-tokens/utils")).cn, (await import("../components/registry/n1-tokens/ui-utils")).cn])
       expect(cn("shadow-soft", "shadow-none")).toBe("shadow-none")
   })
   it("a surface is a token: bg-background, bg-card, bg-popover, bg-secondary or bg-muted, never a colour of its own", () => {

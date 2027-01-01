@@ -3,7 +3,7 @@
   "name": "ui/address-code",
   "title": "AddressCode",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "A Kweli address code as a chip: the code in the mono face (a <code>), and a link that opens the address. Without `href` the chip is the code alone.",
   "implementations": {

@@ -3,7 +3,7 @@
   "name": "app/task-item",
   "title": "TaskItem",
   "version": "1.1.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "One task, as a row in a list or a card on a board: its state in words and a picture, a box to tick where a person may finish it, and room for a preview, a review and a control.",
   "implementations": {

@@ -11,7 +11,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest"
 
 import * as icons from "@/components/registry/n1-tokens/mzizi-icons"
 import { verificationTokens as n1VerificationTokens } from "@/components/registry/n1-tokens/mzizi-tokens-typescript"
-import { useMziziHarness, useNyuchiHarness } from "@/components/registry/n3-brand/mzizi-harness"
+import { useMziziHarness, useNyuchiHarness } from "@/components/registry/n1-tokens/mzizi-harness"
 import { MziziPlaceCard, type MziziPlaceCardLinkProps } from "@/components/registry/n3-brand/mzizi-place-card"
 import {
   MziziVerifiedBadge,

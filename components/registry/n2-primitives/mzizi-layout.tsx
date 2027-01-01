@@ -184,7 +184,7 @@ export function MziziPage({ children, layout, className }: MziziPageProps) {
       data-layout={layout}
       className={cn(
         "mx-auto w-full px-4 sm:px-6 lg:px-8",
-        "max-w-[var(--page-maxWidth,1280px)]",
+        "max-w-(--container-wide)",
         className
       )}
     >

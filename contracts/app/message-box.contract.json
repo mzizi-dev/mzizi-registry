@@ -3,7 +3,7 @@
   "name": "app/message-box",
   "title": "MessageBox",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "Where a message is written: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written.",
   "implementations": {

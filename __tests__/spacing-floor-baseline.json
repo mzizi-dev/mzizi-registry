@@ -9,16 +9,16 @@
   "components/registry/n2-primitives/activity-feed.tsx": {
     "padZero": 1
   },
-  "components/registry/n2-primitives/address-selector.astro": {
+  "components/registry/n3-brand/address-selector.astro": {
     "padZero": 1
   },
-  "components/registry/n2-primitives/address-selector.tsx": {
+  "components/registry/n3-brand/address-selector.tsx": {
     "padZero": 1
   },
   "components/registry/n2-primitives/analytics-dashboard-card.tsx": {
     "gap": 1
   },
-  "components/registry/n2-primitives/calendar-month-view.tsx": {
+  "components/registry/n3-brand/calendar-month-view.tsx": {
     "gap": 2
   },
   "components/registry/n2-primitives/calendar.tsx": {
@@ -36,7 +36,7 @@
   "components/registry/n2-primitives/chart-bar-interactive.tsx": {
     "padZero": 1
   },
-  "components/registry/n2-primitives/chat-list.tsx": {
+  "components/registry/n3-brand/chat-list.tsx": {
     "padZero": 1
   },
   "components/registry/n2-primitives/combobox.tsx": {
@@ -74,7 +74,7 @@
   "components/registry/n2-primitives/item.tsx": {
     "padZero": 1
   },
-  "components/registry/n2-primitives/itinerary-timeline.tsx": {
+  "components/registry/n3-brand/itinerary-timeline.tsx": {
     "gap": 1
   },
   "components/registry/n2-primitives/mega-menu.tsx": {
@@ -122,10 +122,10 @@
   "components/registry/n2-primitives/toolbar.tsx": {
     "negMargin": 1
   },
-  "components/registry/n2-primitives/vitals-display.tsx": {
+  "components/registry/n3-brand/vitals-display.tsx": {
     "gap": 1
   },
-  "components/registry/n2-primitives/voice-note-player.tsx": {
+  "components/registry/n3-brand/voice-note-player.tsx": {
     "gap": 1
   },
   "components/registry/n3-brand/mzizi-application-tracker.tsx": {
@@ -140,10 +140,10 @@
   "components/registry/n3-brand/mzizi-health-dashboard.tsx": {
     "gap": 2
   },
-  "components/registry/n13-identity/mzizi-profile-header.tsx": {
+  "components/registry/n3-brand/mzizi-profile-header.tsx": {
     "negMargin": 2
   },
-  "components/registry/n13-identity/mzizi-profile-page.tsx": {
+  "components/registry/n6-pages/mzizi-profile-page.tsx": {
     "negMargin": 3
   },
   "components/registry/n3-brand/mzizi-programme-item.tsx": {
@@ -152,37 +152,37 @@
   "components/registry/n3-brand/mzizi-route-planner.tsx": {
     "gap": 1
   },
-  "components/registry/n5-resilience/error-page.tsx": {
+  "components/registry/n6-pages/error-page.tsx": {
     "negMargin": 1
   },
-  "components/registry/n6-pages/app-bar-chart.astro": {
+  "components/registry/n2-primitives/app-bar-chart.astro": {
     "gap": 2
   },
-  "components/registry/n6-pages/app-bar-chart.tsx": {
+  "components/registry/n2-primitives/app-bar-chart.tsx": {
     "gap": 2
   },
-  "components/registry/n6-pages/app-data-table.astro": {
+  "components/registry/n2-primitives/app-data-table.astro": {
     "padZero": 1
   },
-  "components/registry/n6-pages/app-data-table.tsx": {
+  "components/registry/n2-primitives/app-data-table.tsx": {
     "padZero": 1
   },
-  "components/registry/n6-pages/app-stat-tiles.astro": {
+  "components/registry/n2-primitives/app-stat-tiles.astro": {
     "negMargin": 2
   },
-  "components/registry/n6-pages/app-stat-tiles.tsx": {
+  "components/registry/n2-primitives/app-stat-tiles.tsx": {
     "negMargin": 2
   },
-  "components/registry/n6-pages/app-toolbar.astro": {
+  "components/registry/n2-primitives/app-toolbar.astro": {
     "gap": 1
   },
-  "components/registry/n6-pages/app-toolbar.tsx": {
+  "components/registry/n2-primitives/app-toolbar.tsx": {
     "gap": 1
   },
-  "components/registry/n6-pages/discover-related-rail.astro": {
+  "components/registry/n3-brand/discover-related-rail.astro": {
     "padZero": 1
   },
-  "components/registry/n6-pages/discover-related-rail.tsx": {
+  "components/registry/n3-brand/discover-related-rail.tsx": {
     "padZero": 1
   },
   "components/registry/n6-pages/individual-profile-page.tsx": {
@@ -191,7 +191,7 @@
   "components/registry/n6-pages/mzizi-detail-page.tsx": {
     "negMargin": 1
   },
-  "components/registry/n13-identity/mzizi-profile-page-layout.tsx": {
+  "components/registry/n6-pages/mzizi-profile-page-layout.tsx": {
     "negMargin": 1
   },
   "components/registry/n6-pages/org-profile-page.tsx": {
