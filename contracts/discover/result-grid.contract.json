@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/result-grid",
   "title": "ResultGrid",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The results of a Discover page: a polite status line, the cards, the empty state, the error state and \"load more\". The results, the empty state and the error state are all in the markup; `state` picks one with CSS, so a server-filled shell needs no template logic.",
@@ -17,7 +17,10 @@
       "registry": "discover-result-grid",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-result-grid",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [

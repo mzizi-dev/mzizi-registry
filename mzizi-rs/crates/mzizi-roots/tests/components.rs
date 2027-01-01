@@ -674,6 +674,36 @@ fn site_cases() -> Vec<Case> {
                 "title": PROBE, "eyebrow": PROBE, "lead": PROBE, "count": PROBE,
                 "crumbs": [{ "label": PROBE, "href": PROBE }, { "label": PROBE }],
             }),
+            "discover-card" => json!({
+                "variant": "event", "href": PROBE, "title": PROBE, "eyebrow": PROBE,
+                "summary": PROBE, "image": PROBE, "imageAlt": PROBE, "datetime": PROBE,
+                "dateLabel": PROBE, "place": PROBE, "figure": PROBE, "figureLabel": PROBE,
+                "meta": [PROBE], "badge": PROBE, "badgeTone": PROBE, "appHref": PROBE,
+                "appLabel": PROBE,
+            }),
+            "discover-detail-actions" => json!({
+                "href": PROBE, "label": PROBE, "hint": PROBE, "shareLabel": PROBE,
+                "links": [{ "label": PROBE, "href": PROBE }],
+                "share": [{ "label": PROBE, "href": PROBE }],
+            }),
+            "discover-detail-hero" => json!({
+                "title": PROBE, "eyebrow": PROBE, "lead": PROBE, "image": PROBE,
+                "imageAlt": PROBE, "datetime": PROBE, "dateLabel": PROBE, "place": PROBE,
+            }),
+            "discover-meta-list" => json!({
+                "items": [{ "label": PROBE, "value": PROBE, "href": PROBE, "datetime": PROBE }],
+            }),
+            "discover-result-grid" => json!({
+                "label": PROBE, "state": PROBE, "summary": PROBE,
+            }),
+            "discover-search" => json!({
+                "label": PROBE, "action": PROBE, "q": PROBE, "placeholder": PROBE,
+                "submitLabel": PROBE, "id": PROBE, "keep": { PROBE: PROBE },
+            }),
+            "discover-section" => json!({
+                "id": PROBE, "title": PROBE, "eyebrow": PROBE, "description": PROBE,
+                "seeAllHref": PROBE, "seeAllLabel": PROBE, "state": PROBE,
+            }),
             other => panic!("write the probe for {other}"),
         };
         states.insert("escaped-text".to_owned(), json!({ "props": escaped }));

@@ -23,14 +23,35 @@ pub mod chart;
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
 
+#[path = "generated/discover-card.rs"]
+pub mod discover_card;
+
 #[path = "generated/discover-category-chip.rs"]
 pub mod discover_category_chip;
 
 #[path = "generated/discover-category-chips.rs"]
 pub mod discover_category_chips;
 
+#[path = "generated/discover-detail-actions.rs"]
+pub mod discover_detail_actions;
+
+#[path = "generated/discover-detail-hero.rs"]
+pub mod discover_detail_hero;
+
 #[path = "generated/discover-hero.rs"]
 pub mod discover_hero;
+
+#[path = "generated/discover-meta-list.rs"]
+pub mod discover_meta_list;
+
+#[path = "generated/discover-result-grid.rs"]
+pub mod discover_result_grid;
+
+#[path = "generated/discover-search.rs"]
+pub mod discover_search;
+
+#[path = "generated/discover-section.rs"]
+pub mod discover_section;
 
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
@@ -85,9 +106,16 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
+    ("discover-card", discover_card::CONTRACT),
     ("discover-category-chip", discover_category_chip::CONTRACT),
     ("discover-category-chips", discover_category_chips::CONTRACT),
+    ("discover-detail-actions", discover_detail_actions::CONTRACT),
+    ("discover-detail-hero", discover_detail_hero::CONTRACT),
     ("discover-hero", discover_hero::CONTRACT),
+    ("discover-meta-list", discover_meta_list::CONTRACT),
+    ("discover-result-grid", discover_result_grid::CONTRACT),
+    ("discover-search", discover_search::CONTRACT),
+    ("discover-section", discover_section::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),

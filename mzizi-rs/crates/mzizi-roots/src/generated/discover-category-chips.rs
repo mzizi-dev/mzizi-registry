@@ -16,6 +16,8 @@
 //!
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it, as it draws the Astro build.
+//!
+//! In Rust until the Mzizi language can build it.
 
 use super::discover_category_chip as chip;
 use crate::node::{Node, render_to_string};

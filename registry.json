@@ -7808,7 +7808,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "A place or city card: photo with credit, how many events, the weather now",
           "ONE card for every Discover page, with typed variants (article, event, circle, place) that share one anatomy: media, eyebrow, title (the primary link, covering the card), time, badge, figure, summary, meta, and actions (\"Open in Mukoko\") (Mzizi Discover Standard)"
@@ -7933,7 +7933,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The action row of one item's page: \"Open in Mukoko\" (an OpenInApp, primary, the canonical universal link) first, secondary links beside it, and share links under the hint (Mzizi Discover Standard)"
         ]
@@ -7974,7 +7974,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media (Mzizi Discover Standard)"
         ]
@@ -8125,7 +8125,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The facts of one item on its Discover page (when, where, price, organiser): a <dl> of label and value rows, each with an optional icon, link or machine-readable time, in responsive columns (Mzizi Discover Standard)"
         ]
@@ -8270,7 +8270,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The results of a Discover page: a polite status line, the cards, the empty state and \"load more\" (Mzizi Discover Standard)"
         ]
@@ -8305,7 +8305,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The one search box of a Discover page: a GET form, so every search is a URL that works with no JavaScript (Mzizi Discover Standard)"
         ]
@@ -8339,7 +8339,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "One band of a Discover page: eyebrow, heading, description and a \"See all\" link over its content (Mzizi Discover Standard)"
         ]

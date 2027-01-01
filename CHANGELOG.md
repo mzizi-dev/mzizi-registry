@@ -10,6 +10,14 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the rest of Discover has a Rust build (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it.
+
+- **`discover-card`, `discover-search`, `discover-section`, `discover-result-grid`, `discover-meta-list`, `discover-detail-hero` and `discover-detail-actions`** are in `mzizi_roots::components`, held to the contract that the React and Astro builds keep. They need no script. The two older builds are as they were.
+- **`styles/pattern/mzizi-discover.css`** draws them in a layer, so an app's own class always wins over it.
+- **The Rust contract test reads more of a contract:** selector lists, `~`, `+`, `:is()`, `:not()`, `:first-child`, `:last-child`, `:nth-child()`, `[a^=]`, `[a*=]` and `[a$=]`. A state that draws nothing must say so in a check.
+
 ### Changed — category chips take an icon and the app's colour, and the Discover hero takes a side (2027-01-01, #978)
 
 Refs #978, #973. BushTrade and Mukoko Events had built what these two lacked. It is back in Mzizi, and both parts have a Rust build now.

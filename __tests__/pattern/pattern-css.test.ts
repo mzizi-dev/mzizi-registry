@@ -304,8 +304,15 @@ describe.each([
   ],
   [
     "mzizi-discover.css",
-    "n3-brand/discover-hero.tsx n3-brand/discover-category-chip.tsx n3-brand/discover-category-chips.tsx",
-    ["category-chip-link"],
+    "n3-brand/discover-hero.rs n3-brand/discover-category-chip.rs n3-brand/discover-category-chips.rs n3-brand/discover-card.rs n3-brand/discover-search.rs n3-brand/discover-section.rs n3-brand/discover-result-grid.rs n3-brand/discover-meta-list.rs n3-brand/discover-detail-hero.rs n3-brand/discover-detail-actions.rs",
+    [
+      "category-chip-link",
+      "discover-card-app",
+      "discover-search-submit",
+      "discover-section-all",
+      "detail-actions-link",
+      "detail-actions-share-link",
+    ],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
@@ -340,7 +347,8 @@ describe.each([
   test("its own controls are 45px or more", () => {
     for (const slot of controls) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        // A part that shares its name with a build that has classes is drawn inside a layer.
+        `(?:^|\\n) *\\[data-slot="${slot}"\\],?(?: \\{|\\n)([^}]*)`,
       ).exec(css)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -614,6 +622,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-payment",
     "mzizi-map",
     "mzizi-events",
+    "mzizi-discover",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

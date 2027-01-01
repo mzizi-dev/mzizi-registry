@@ -120,18 +120,18 @@ One design for every public discover and browse page in the Mukoko family (circl
 | `discover/discover-shell`   | DiscoverShell      | N7   | 1.1.0   | `discover-shell`          | `discover-shell` (contract)          | —                                    |
 | `discover/discover-meta`    | DiscoverMeta       | N3   | 1.0.0   | `discover-meta`           | `discover-meta` (contract)           | —                                    |
 | `discover/discover-hero`    | DiscoverHero       | N3   | 2.0.0   | `discover-hero`           | `discover-hero` (contract)           | `discover-hero` (contract)           |
-| `discover/discover-search`  | DiscoverSearch     | N3   | 1.0.0   | `discover-search`         | `discover-search` (contract)         | —                                    |
+| `discover/discover-search`  | DiscoverSearch     | N3   | 1.1.0   | `discover-search`         | `discover-search` (contract)         | `discover-search` (contract)         |
 | `discover/category-chips`   | CategoryChips      | N3   | 2.0.0   | `discover-category-chips` | `discover-category-chips` (contract) | `discover-category-chips` (contract) |
 | `discover/category-chip`    | CategoryChip       | N3   | 2.0.0   | `discover-category-chip`  | `discover-category-chip` (contract)  | `discover-category-chip` (contract)  |
-| `discover/discover-section` | DiscoverSection    | N3   | 1.0.0   | `discover-section`        | `discover-section` (contract)        | —                                    |
-| `discover/result-grid`      | ResultGrid         | N3   | 1.1.0   | `discover-result-grid`    | `discover-result-grid` (contract)    | —                                    |
-| `discover/discover-card`    | DiscoverCard       | N3   | 1.2.0   | `discover-card`           | `discover-card` (contract)           | —                                    |
+| `discover/discover-section` | DiscoverSection    | N3   | 1.1.0   | `discover-section`        | `discover-section` (contract)        | `discover-section` (contract)        |
+| `discover/result-grid`      | ResultGrid         | N3   | 1.2.0   | `discover-result-grid`    | `discover-result-grid` (contract)    | `discover-result-grid` (contract)    |
+| `discover/discover-card`    | DiscoverCard       | N3   | 1.3.0   | `discover-card`           | `discover-card` (contract)           | `discover-card` (contract)           |
 | `discover/load-more`        | LoadMore           | N3   | 1.0.0   | `discover-load-more`      | `discover-load-more` (contract)      | —                                    |
 | `discover/open-in-app`      | OpenInApp          | N3   | 1.2.0   | `discover-open-in-app`    | `discover-open-in-app` (contract)    | —                                    |
 | `discover/breadcrumb`       | DiscoverBreadcrumb | N3   | 1.0.0   | `discover-breadcrumb`     | `discover-breadcrumb` (contract)     | —                                    |
-| `discover/detail-actions`   | DetailActions      | N3   | 1.1.0   | `discover-detail-actions` | `discover-detail-actions` (contract) | —                                    |
-| `discover/detail-hero`      | DetailHero         | N3   | 1.0.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | —                                    |
-| `discover/meta-list`        | MetaList           | N3   | 1.1.0   | `discover-meta-list`      | `discover-meta-list` (contract)      | —                                    |
+| `discover/detail-actions`   | DetailActions      | N3   | 1.2.0   | `discover-detail-actions` | `discover-detail-actions` (contract) | `discover-detail-actions` (contract) |
+| `discover/detail-hero`      | DetailHero         | N3   | 1.1.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | `discover-detail-hero` (contract)    |
+| `discover/meta-list`        | MetaList           | N3   | 1.2.0   | `discover-meta-list`      | `discover-meta-list` (contract)      | `discover-meta-list` (contract)      |
 | `discover/related-rail`     | RelatedRail        | N3   | 1.0.0   | `discover-related-rail`   | `discover-related-rail` (contract)   | —                                    |
 
 Every Discover component also works in a server-filled shell (an Astro page built once with `{{placeholders}}` and filled by a server, as circles.mukoko.com's Rust Worker does): text props are plain strings, empty text hides itself, and state switches are attributes styled by classes. Each contract has a `template` state where that matters.
@@ -182,8 +182,8 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/map-zoom`              | MapZoomControls     | N3   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
 | `ui/timeline-scrubber`     | TimelineScrubber    | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
 | `ui/map-sheet`             | MapSheet            | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
-| `ui/payment-status`        | PaymentStatus       | N2   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
-| `ui/payment-receipt`       | PaymentReceipt      | N2   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
+| `ui/payment-status`        | PaymentStatus       | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
+| `ui/payment-receipt`       | PaymentReceipt      | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard    | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
