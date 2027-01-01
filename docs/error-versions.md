@@ -60,7 +60,7 @@ Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDepe
 ## How to write it in Astro and Rust
 
 - **Astro**: `section-error-boundary.astro` takes the same props and holds its slot. Trying again is a link, so there is no `onRetry`. Only what is inside the slot is held, so read data in a component inside it, or catch it in the frontmatter and pass `state`.
-- **Rust**: the rules (`section_error` in the crate `mzizi-resilience`) and the boundary on `mzizi-roots` come next in this stream. Until then a Rust part returns its empty version itself, and leaves the failed one.
+- **Rust**: `section_error_boundary` in `mzizi-roots`. Rust has nothing to catch, so a part that can fail gives a `Result` to `hold(&props, part, report)`, and `report` gets the error and says whether it broke (`State::Failed`) or isn't there (`State::Missing`). `hold_panic` holds a part that may panic, on a native server. A part with a request that it knows went wrong returns `node(&props, State::Failed)`. Trying again is a link, so pass the page's own path as `retry_href`.
 
 ## The words
 

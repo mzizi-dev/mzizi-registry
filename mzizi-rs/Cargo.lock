@@ -1098,6 +1098,7 @@ dependencies = [
  "dioxus",
  "dioxus-ssr",
  "mzizi-brand",
+ "mzizi-resilience",
  "mzizi-shell",
  "mzizi-tokens",
  "mzizi-ui",

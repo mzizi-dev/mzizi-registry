@@ -1,7 +1,12 @@
 /**
- * What `section-error-boundary` says and who it tells, in one place, so the
- * Astro and React builds say the same thing. An app in another language passes
- * its own words to the component.
+ * What `section-error-boundary` decides: the words for a failed part, where trying
+ * again leads, when it may be drawn again, and who hears about it. The Astro and
+ * React builds only draw the answer.
+ *
+ * The rules themselves are Rust's, in `section-error.rs` (the crate
+ * `mzizi-resilience`). They are written again here, small enough for a page with
+ * no WebAssembly, and `__tests__/fixtures/resilience/section-error.json` holds both
+ * to the same answers. Change that file first.
  */
 
 import type { IconName } from "./site-icons";
@@ -131,6 +136,61 @@ export function sectionErrorWords(
   };
 }
 
+/** More than this many failures cleared in a row, each within a second, is a page drawing in circles. */
+const MOST_CLEARS = 5;
+const IN_A_ROW_MS = 1000;
+
+/**
+ * When a failed part may be drawn again. A build keeps one beside each part, tells
+ * it what happened, and draws the part again when the answer is true.
+ */
+export class SectionGuard {
+  /** How often the reader has asked for the part again since it last worked. */
+  tries = 0;
+  /** What the part shows is on its way: the page changed, or the reader asked for its data. */
+  private expecting = false;
+  private clears = 0;
+  private clearedAt?: number;
+
+  /** The part was drawn and did not fail. The next failure is a new one. */
+  worked(): void {
+    this.tries = 0;
+    this.expecting = false;
+  }
+
+  /** The reader asked for it again, so draw it. `asked`: its data was asked for too, and comes later. */
+  retry(asked: boolean): void {
+    this.tries++;
+    this.expecting = asked;
+  }
+
+  /** The page's address changed. A router can change it first, and the page after it. */
+  moved(now: number): boolean {
+    this.expecting = true;
+    return this.clear(now);
+  }
+
+  /** The part is about another thing now: another id, another tab. */
+  changed(now: number): boolean {
+    return this.clear(now);
+  }
+
+  /** A new part was handed over. It counts only when one was on its way. */
+  arrived(now: number): boolean {
+    return this.expecting && this.clear(now);
+  }
+
+  /** A failure that draws the page again would clear itself and fail again, without end. */
+  private clear(now: number): boolean {
+    const inARow = this.clearedAt !== undefined && Math.max(0, now - this.clearedAt) < IN_A_ROW_MS;
+    this.clears = inARow ? this.clears + 1 : 1;
+    this.clearedAt = now;
+    if (this.clears > MOST_CLEARS) return false;
+    this.tries = 0;
+    return true;
+  }
+}
+
 /** What a shell says when the whole page inside it failed: the shell still stands. */
 export const PAGE_ERROR = {
   section: "This page",
@@ -201,5 +261,8 @@ export function retryAddress(url: URL, referer: string | null): string {
     page = new URL("/", url);
     if (referer && URL.canParse(referer) && new URL(referer).origin === url.origin) page = new URL(referer);
   }
-  return page.pathname.replace(/^\/+/, "/") + page.search;
+  return ownAddress(page.pathname + page.search);
 }
+
+/** A path and query with exactly one slash at the start, so that it never names another site. */
+export const ownAddress = (pathAndQuery: string): string => `/${pathAndQuery.replace(/^[/\\]+/, "")}`;

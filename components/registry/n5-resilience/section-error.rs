@@ -194,7 +194,10 @@ mod tests {
         let mut guard = Guard::new();
         let cleared = (0..1_000).filter(|now| guard.changed(*now)).count();
         assert_eq!(cleared, MOST_CLEARS as usize);
-        assert!(guard.changed(999 + IN_A_ROW_MS), "and goes on after a pause");
+        assert!(
+            guard.changed(999 + IN_A_ROW_MS),
+            "and goes on after a pause"
+        );
     }
 
     #[test]

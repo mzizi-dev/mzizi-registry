@@ -968,11 +968,11 @@
     {
       "name": "app/section-error-boundary",
       "title": "SectionErrorBoundary",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/section-error-boundary.contract.json",
       "astro": "section-error-boundary",
       "tsx": "section-error-boundary",
-      "rs": null
+      "rs": "section-error-boundary"
     },
     {
       "name": "ui/map-zoom",

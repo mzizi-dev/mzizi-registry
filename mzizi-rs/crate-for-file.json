@@ -18,6 +18,7 @@
   "n2-primitives/markdown-renderer.rs": "mzizi-roots",
   "n3-brand/mzizi-map-sheet.rs": "mzizi-roots",
   "n3-brand/mzizi-timeline-scrubber.rs": "mzizi-roots",
+  "n5-resilience/section-error-boundary.rs": "mzizi-roots",
   "n6-pages/mzizi-chat-message.rs": "mzizi-roots",
   "n7-shell/docs-shell.rs": "mzizi-roots"
 }

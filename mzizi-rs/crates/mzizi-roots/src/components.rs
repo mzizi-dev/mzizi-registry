@@ -56,6 +56,9 @@ pub mod progress;
 #[path = "generated/safe-area-frame.rs"]
 pub mod safe_area_frame;
 
+#[path = "generated/section-error-boundary.rs"]
+pub mod section_error_boundary;
+
 #[path = "generated/separator.rs"]
 pub mod separator;
 
