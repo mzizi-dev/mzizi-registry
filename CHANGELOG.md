@@ -27,6 +27,7 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 - **The shell's strip and accents draw without Tailwind.** `mzizi-shell.css` read the minerals by their Tailwind names, which `tokens.css` does not have. It reads `--mineral-*` now, and the old names where an app has only those. A test holds every sheet to names that exist.
 - **`pnpm generate` needs one run after a token change.** It writes `styles/pattern/` first, and keeps `mzizi-updates` in step.
 - **Tests hold the rule, not the look.** Fourteen checks named the exact class or colour a part had, so a change of look failed them. Each now checks what the look has to do: a lift or a thin edge, 14px or more, words in the colour made for their fill. No contrast, size or hit-area minimum changed.
+- **The crates publish in an order that works.** `mzizi-roots` depends on `mzizi-resilience` now, and the list in `publish-crates.yml` had them the other way round, so that job stopped on `main`. A test holds the list to the Cargo.toml files on every pull request.
 - **`pnpm registry:serve`** serves a checkout the way api.mzizi.dev does, so the CLI can be tested against a branch.
 
 An app that installs one of these parts again gets one or more stylesheets with it.
