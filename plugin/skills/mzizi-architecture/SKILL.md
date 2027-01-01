@@ -19,8 +19,9 @@ pattern that you need, or has one that is wrong, change it in `mzizi-dev/mzizi-r
 contract in `contracts/` and its build in `@bundu/ui`. Keep a local copy only while that pull
 request is open, marked `TODO(mzizi): <PR URL>`. Never fork the shell or restyle it locally.
 
-This skill describes registry `main` at v4.65.0 (`a4cc8f8`, 2026-12-25), the Roots crates at
-0.20.0 and `@bundu/ui` 1.3.0. Counts move, so read the live sources below rather than this text.
+This skill was written against registry v4.70.0 (`05249f9`, 2026-12-26). Versions and counts move, so
+read the live sources below rather than this text: `mzizi_execute list_crates` for the Roots crates,
+and `npm view @bundu/ui version` for the package that the Bundu products share.
 
 ## Design architecture: the DNA helix
 
@@ -99,9 +100,19 @@ package, `@bundu/ui/contracts/app/*`.
 
 ### 2. Install it (Astro, the default)
 
+Ask the person before you install it, unless they already asked for it. `mz add` is the first way:
+it writes the shell and every part it needs into `src/components/mzizi/`, and `--dry-run` shows the
+files first (the `mzizi-roots` skill says how `mz` works).
+
 ```bash
-npm install @bundu/ui          # 1.3.0 or later: the header, phone menu, Profile and Settings
+npx @nyuchi/mzizi-cli add app-shell          # a signed-in app
+npx @nyuchi/mzizi-cli add discover-shell     # a public discover site
+npm install @bundu/ui                        # the stylesheets and brand overlays both read
 ```
+
+**A Bundu product** (News, Weather, Events, Bundu Family and the consoles) imports the shell, header,
+phone menu, Profile and Settings from `@bundu/ui` itself, so that all of them change together. It
+needs no copy of its own. Everything that only one app uses still comes in with `mz add`.
 
 Import the tokens and your brand's overlay (colour and mark only) in your global stylesheet, as
 the `mzizi-design` skill says. Then describe the navigation as data and wrap **every**
@@ -110,7 +121,8 @@ signed-in page in one layout that mounts `AppShell`:
 ```astro
 ---
 // src/layouts/App.astro: the one layout every signed-in page uses
-import AppShell from "@bundu/ui/app/AppShell.astro";
+import AppShell from "../components/mzizi/app-shell.astro";
+// A Bundu product: import AppShell from "@bundu/ui/app/AppShell.astro";
 import { nav } from "../nav";                      // navigation as data, not markup
 const { title } = Astro.props;
 ---
@@ -125,14 +137,16 @@ A public discover page puts `DiscoverMeta` in `<head>` and `DiscoverShell` in `<
 Then build pages from the patterns, never from scratch. For a dashboard, that means
 `PageHeader` first, then `Toolbar` or `FilterBar`, then `StatTiles`, then content in `Card`,
 `DataTable`, `FormLayout`, `EmptyState` or `DetailPanel`. For discover pages, that means
-`DiscoverSection`, `ResultGrid`, `DetailHero` and `RelatedRail`.
+`DiscoverSection`, `ResultGrid`, `DetailHero` and `RelatedRail`. Each has a registry name to add, such
+as `mz add app-page-header app-data-table`.
 
 ### 3. Check that the shell is there
 
 Run this before you add a page, and in review. An app passes when each line holds:
 
 ```bash
-# The shell is a dependency.
+# The shell is there: added with mz, or from the package.
+ls src/components/mzizi/app-shell.astro src/components/mzizi/discover-shell.astro 2>/dev/null
 grep -E '"@bundu/ui"' package.json
 # Exactly one layout mounts it.
 grep -rlE 'AppShell|DiscoverShell' src/layouts
@@ -164,15 +178,17 @@ A component imports from the layer below, never sideways or upward.
 ### 5. A React or Rust app
 
 - **React (Next.js) adopts through the registry's `.tsx` builds.** AppShell and DiscoverShell
-  have `.tsx` siblings that implement the same contract:
-  `npx shadcn@latest add https://api.mzizi.dev/v1/ui/app-shell`. Always give the full URL. A bare
-  name installs shadcn's own component and reports success.
+  have `.tsx` siblings that implement the same contract, and `mz add app-shell` writes them in a React
+  project. A project that uses the shadcn CLI gives it the full URL,
+  `https://api.mzizi.dev/v1/ui/app-shell`: a bare name installs shadcn's own component and reports
+  success.
 - **A Bundu product in React** (News, Weather, Events, Bundu Family) mounts
-  `mzizi-dashboard-layout` as its one shell. See "Every product looks the same around its content".
+  `mzizi-dashboard-layout` as its one shell (`mz add mzizi-dashboard-layout`). See "Every product looks
+  the same around its content".
 - **Rust.** `mzizi-shell` (in `mzizi-roots`) carries N7 parts such as the bottom nav, footer,
   command palette, connectivity bar, theme provider, route guard and deep links. **It has no
   AppShell or DiscoverShell.** Both contracts have `rs: null`. A Rust or Astro-with-Roots app
-  takes the shell from `@bundu/ui` and renders Roots components inside it. Do not write a Rust
+  takes the shell's Astro build and renders Roots components inside it. Do not write a Rust
   shell in an app. See the gaps below.
 
 ### 6. Every product looks the same around its content (React since registry 4.56.0, Astro since 4.63.0)
@@ -190,16 +206,18 @@ The parts, by their registry names:
 
 - **`mzizi-header`:** the mineral strip, the sidebar button, the mark and name, the sections, and an
   icon group that never changes order: search, the product's own action, profile. Pass
-  `icons={{ search, action, profile }}`; `pillActions` is deprecated. Pass your own `navItems` too,
-  because the header has no links of its own.
-- **`mzizi-bottom-nav`:** floats over the page on a phone. **Four places at most sit in the pill; a
-  fifth stands to its right as its own round button**, showing its icon only (owner, 2026-12-25;
-  registry 4.65.0). So give it four places, and a fifth only for something apart, such as Profile.
-  Keep each name to nine letters or fewer, so that four fit on the smallest phone. `inFlow` stands it
-  below the page for a screen that fills the window, such as a chat. `BOTTOM_NAV_CLEARANCE` keeps the
-  last row clear of it.
+  `icons={{ search, action, profile }}`, and leave out any the product doesn't have; `pillActions` is
+  deprecated. Pass your own `navItems` too, because the header has no links of its own.
+- **`mzizi-bottom-nav`:** floats over the page on a phone. **Up to five places share the pill evenly**,
+  each a full button with its icon and its name (owner, 2026-12-26; registry 4.70.0). Give it four, or
+  five when each is a main part of the app. A place with `aside: true` stands to the right as its own
+  round button, showing its icon only: use it for something apart, such as search. Until 4.70.0 a fifth
+  place stood there by itself. Keep each name to nine letters or fewer, so that it fits on the smallest
+  phone. `inFlow` stands it below the page for a screen that fills the window, such as a chat.
+  `BOTTOM_NAV_CLEARANCE` keeps the last row clear of it.
 - **`mzizi-bottom-nav` in Rust (breaking in the crates' 0.20.0):** `BottomNavItem` has an `icon`, a path
-  such as `icon_path("home")` from `mzizi-roots`. End each item in `..BottomNavItem::default()`.
+  such as `icon_path("home")` from `mzizi-roots`. End each item in `..BottomNavItem::default()`,
+  which also covers `aside`, new in 0.21.0.
 - **`app-account-panel` and `app-tab-nav`** (Astro and React, registry 4.63.0): the panel that the header's
   profile button opens, and the views of one page as links.
 - **`mzizi-update-prompt`:** tells people that a new version is ready, as a card or a small badge. It has an
@@ -247,8 +265,9 @@ These were found in the registry at v4.18.0, still hold at v4.65.0, and are trac
 - No shell contract exists for marketing sites (`site/` has no `site-shell`). The N6 doctrine
   names a "Site Standard", but docs.mzizi.dev has no page for it.
 
-When you hit one of these, open or comment on the registry issue instead of building a local
-shell.
+When you hit one of these, the answer is a registry issue, not a local shell. An issue or a
+comment is public and goes out under the person's name: show them the text and ask before you
+open or post it.
 
 ## System architecture
 
@@ -287,7 +306,7 @@ applies.
 ## Checklist for a new app or page
 
 - [ ] Helix placement decided, and its node's rules read live.
-- [ ] Shell chosen from the surface table, its contract read, and `@bundu/ui` installed.
+- [ ] Shell chosen from the surface table, its contract read, and the shell added with `mz add` (or from `@bundu/ui` in a Bundu product).
 - [ ] One layout mounts the shell, and every page uses it (the check in step 3 prints nothing).
 - [ ] Profile and Settings are the N13 module, not pages of the app's own.
 - [ ] Pages built from the Standard's patterns, with no hand-rolled header, nav or footer.

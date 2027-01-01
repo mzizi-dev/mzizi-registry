@@ -8,7 +8,7 @@
  * Production example from mukoko-weather:
  *   MongoDB cache (15min TTL) → Tomorrow.io → Open-Meteo → seasonal estimates
  *
- * Install via: npx shadcn@latest add https://api.mzizi.dev/v1/ui/fallback-chain
+ * Install via: npx @nyuchi/mzizi-cli add fallback-chain
  */
 
 import { withTimeout, TimeoutError } from "@/lib/timeout"

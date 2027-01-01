@@ -16,7 +16,7 @@ It has seven parts: **cut**, **versions**, **the main gate**, **queues**, **stal
 
 **Scope.** Which repos release this way: the org's repos with a `staging` branch that deploys
 or publishes from `main` (agent-tools, mzizi-registry, mzizi-api, mzizi-docs, mzizi-site,
-packages-npm). Each repo's own `AGENTS.md` wins where it differs. Who may release: only the
+bundu-sdk). Each repo's own `AGENTS.md` wins where it differs. Who may release: only the
 owner, or an agent the owner authorised for that release. Without that authority, stop at a
 merged PR into `staging` and say so in "Needs you:".
 
@@ -81,14 +81,14 @@ git push -u origin release/2026-11-04-skills
 
   | Repo                                    | Heading                                                                         | Where                                              |
   | --------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------- |
-  | `packages-npm`                          | `## [@bundu/ui 0.12.0] - 2026-11-04`                                            | a dated section per version (its `CLAUDE.md`)      |
+  | `bundu-sdk`                             | `## [@bundu/ui 0.12.0] - 2026-11-04`                                            | a dated section per version (its `CLAUDE.md`)      |
   | `agent-tools`                           | `### mzizi-skills 0.19.0 — what changed (2026-11-04, [#343](<issue URL>))`      | under `## [Unreleased]`, one `###` per package     |
   | `mzizi-registry`                        | `### Changed — what changed (2026-11-04, #PR)`, then `## [4.25.0] - 2026-11-04` | entries under Unreleased; a release dates them     |
   | `mzizi-api`, `mzizi-docs`, `mzizi-site` | `### Changed — what changed (2026-11-04, [#n](<issue URL>))`                    | under `## [Unreleased]`; no version in the heading |
 
   In `agent-tools` the publish job builds the release notes from the `###` headings that name
   the package and version, and a version without one fails before `npm publish`. In
-  `packages-npm` the release job needs the `## [<name> <version>]` section. For the others, read the
+  `bundu-sdk` the release job needs the `## [<name> <version>]` section. For the others, read the
   "Release notes" section of the repo's `AGENTS.md`. Whatever the style, the heading must be unique under
   `## [Unreleased]` (markdownlint MD024).
 
