@@ -16,7 +16,7 @@ const SEGMENT_SIZE = {
 } as const
 
 const SEGMENT =
-  "inline-flex items-center justify-center rounded-full font-medium text-foreground/80 transition-colors duration-200 ease-soft hover:text-foreground peer-checked:bg-card peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+  "inline-flex items-center justify-center rounded-full font-medium text-foreground/80 transition-colors duration-200 ease-soft hover:text-foreground peer-checked:bg-card peer-checked:text-foreground peer-checked:shadow-sm dark:peer-checked:bg-secondary peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
 
 interface SegmentedControlProps {
   /** The radio group's form field name. */
@@ -50,7 +50,7 @@ function SegmentedControl({
       >
         {legend}
       </legend>
-      <div className="inline-flex max-w-full flex-wrap gap-2 rounded-full border border-border bg-muted p-1">
+      <div className="inline-flex max-w-full flex-wrap gap-2 rounded-full border border-border bg-muted p-1 dark:bg-input">
         {options.map(([v, label]) => (
           <label key={v} className="relative cursor-pointer">
             <input
