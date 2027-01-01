@@ -57,10 +57,10 @@ Every format that exists is tested against the contract, here:
 | `app/update-prompt`          | UpdatePrompt         | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (slot)    |
 | `app/side-nav`               | SideNav              | N7   | 1.2.0   | `app-side-nav`              | `app-side-nav` (contract)            | —                               |
 | `app/workspace-switcher`     | WorkspaceSwitcher    | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                               |
-| `app/quick-search`           | QuickSearch          | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)        | —                               |
+| `app/quick-search`           | QuickSearch          | N7   | 1.2.0   | `app-quick-search`          | `app-quick-search` (contract)        | `app-quick-search` (contract)   |
 | `app/command-palette`        | CommandPalette       | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)     | —                               |
 | `app/top-bar-action`         | TopBarAction         | N7   | 1.0.0   | `app-top-bar-action`        | `app-top-bar-action` (contract)      | —                               |
-| `app/page-header`            | PageHeader           | N2   | 1.1.0   | `app-page-header`           | `app-page-header` (contract)         | —                               |
+| `app/page-header`            | PageHeader           | N2   | 1.2.0   | `app-page-header`           | `app-page-header` (contract)         | `app-page-header` (contract)    |
 | `app/toolbar`                | Toolbar              | N2   | 1.0.0   | `app-toolbar`               | `app-toolbar` (contract)             | —                               |
 | `app/toolbar-menu`           | ToolbarMenu          | N2   | 1.0.0   | `app-toolbar-menu`          | `app-toolbar-menu` (contract)        | —                               |
 | `app/stat-tiles`             | StatTiles            | N2   | 1.0.0   | `app-stat-tiles`            | `app-stat-tiles` (contract)          | —                               |

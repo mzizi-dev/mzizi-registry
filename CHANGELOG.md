@@ -10,43 +10,6 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — dialogs, menus, the card deck and the rest of Layout, Overlays and Site have a Rust build (2027-01-01, #978)
-
-Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it. Each of these is drawn by the same code in a Rust, an Astro and a React app.
-
-- **Over the page:** `dialog`, `sheet`, `drawer`, `mzizi-action-sheet`, `popover` and `dropdown-menu` are the browser's own dialog and popover, and need no script. Escape closes them, the focus comes back, and a browser that can't open a real modal opens the same box as a popover. `tooltip` is shown by the stylesheet, and Escape puts it away where the page runs `setupCore`.
-- **On the page:** `card-deck` takes a swipe, two buttons and the arrow keys. Until its rules are there it is a row that scrolls, and nothing moves when they come. The rules are in `mzizi-core` (feature `layout`, 7 KB over the wire). `lazy-section` leaves the work to the browser. `mzizi-cover-wash-header` puts its words on their own dark ground, so they can be read on any picture, and on none. `site-mineral-strip` and `app-brand-mark` stand beside their Astro and React builds.
-- **Two stylesheets:** `styles/pattern/mzizi-overlays.css`, and `styles/pattern/mzizi-layout.css`, which gives the Rust `card` and `separator` their look too. A card is soft and has no line. One goes all the way round where it is asked for by name, or where the device asks for more contrast.
-- **Every Discover part, and all of these, can be asked for by name** with `mzizi_roots::draw`. An Astro page uses a file of a few lines with no markup of its own.
-- **`mzizi-core.ts`** reads two more attributes, for any part: `data-key`, a key that presses a button, and `data-on-swipe`. Somebody on the keyboard stays with the part when what they were on goes out of reach.
-
-### Changed — what is in a dialog, a card or a deck can fail, and the rest stays (2027-01-01, #978)
-
-Refs #978, #973. Owner, 2027-01-01: "components can fail but the app, or layer underneath ... can't fail because of one small thing". In the React builds:
-
-- **`dialog`, `sheet`, `drawer` and `popover`** hold what is in them, and can still be closed. `label` says what it is called: "Your invite couldn't load".
-- **`card`, `lazy-section` and `mzizi-cover-wash-header`** take `label`, `state` (`"failed"` or `"missing"`) and `onRetry`.
-- **`card-deck`** holds each card by itself. **`mzizi-action-sheet`** says so where there is nothing to do.
-
-### Added — the rest of Discover has a Rust build (2027-01-01, #978)
-
-Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it.
-
-- **`discover-card`, `discover-search`, `discover-section`, `discover-result-grid`, `discover-meta-list`, `discover-detail-hero` and `discover-detail-actions`** are in `mzizi_roots::components`, held to the contract that the React and Astro builds keep. They need no script. The two older builds are as they were.
-- **`styles/pattern/mzizi-discover.css`** draws them in a layer, so an app's own class always wins over it.
-- **The Rust contract test reads more of a contract:** selector lists, `~`, `+`, `:is()`, `:not()`, `:first-child`, `:last-child`, `:nth-child()`, `[a^=]`, `[a*=]` and `[a$=]`. A state that draws nothing must say so in a check.
-
-### Changed — category chips take an icon and the app's colour, and the Discover hero takes a side (2027-01-01, #978)
-
-Refs #978, #973. BushTrade and Mukoko Events had built what these two lacked. It is back in Mzizi, and both parts have a Rust build now.
-
-- **`discover-category-chip` and `discover-category-chips`** (contracts 2.0.0): `icon`, a glyph before the name; `countLabel`, which reads "12 events" aloud where the eye sees 12; and the chosen chip is filled with the app's own colour, `--primary`. A row with no chip renders nothing, so there is never an empty landmark.
-- **`discover-hero`** (contract 2.0.0): `aside`, one thing to look at beside the words on a laptop and under them on a phone; `title-end`, a menu inside the heading; `after-title`, what that menu opens.
-- **Rust:** `mzizi_roots::components::{discover_category_chip, discover_category_chips, discover_hero}`, held to the Astro build in every state.
-- **`styles/pattern/mzizi-discover.css`** draws all three builds.
-
-**Breaking:** these parts carry no class any more. An app that installs one again loads `mzizi-discover.css` once, in its global stylesheet. A `linkComponent` must pass on every attribute it is given, because the look is keyed on `data-slot`.
-
 ### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
 
 Refs #978, #973. The ticket card, `mzizi-registration-card`, is the first part with one build: Rust, Astro and React apps draw it with the same code, and a browser, Swift and Kotlin use the same rules.
@@ -144,6 +107,45 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 - **Still a palette colour, on purpose:** charts and transport lines, badge rarities, star ratings (gold), a card's `tone`, photo and video controls, QR codes, the swatches a person picks from and other companies' marks. `__tests__/shared-colours.test.ts` lists each with its reason and refuses a new one.
 - **Breaking:** these parts have no colour without the Mzizi stylesheet, so take the stylesheet first, then the part again. A product that set only `--brand-accent` sets `--primary` too: the header, menus, main buttons and feeds read `--primary` now.
 - **Breaking (Rust):** `ConnectionState::colour` is `tone` and returns classes, and `AlertSeverity::surface` is gone; `text` is new.
+
+### Changed — category chips take an icon and the app's colour, and the Discover hero takes a side (2027-01-01, #978)
+
+Refs #978, #973. BushTrade and Mukoko Events had built what these two lacked. It is back in Mzizi, and both parts have a Rust build now.
+
+- **`discover-category-chip` and `discover-category-chips`** (contracts 2.0.0): `icon`, a glyph before the name; `countLabel`, which reads "12 events" aloud where the eye sees 12; and the chosen chip is filled with the app's own colour, `--primary`. A row with no chip renders nothing, so there is never an empty landmark.
+- **`discover-hero`** (contract 2.0.0): `aside`, one thing to look at beside the words on a laptop and under them on a phone; `title-end`, a menu inside the heading; `after-title`, what that menu opens.
+- **Rust:** `mzizi_roots::components::{discover_category_chip, discover_category_chips, discover_hero}`, held to the Astro build in every state.
+- **`styles/pattern/mzizi-discover.css`** draws all three builds.
+
+**Breaking:** these parts carry no class any more. An app that installs one again loads `mzizi-discover.css` once, in its global stylesheet. A `linkComponent` must pass on every attribute it is given, because the look is keyed on `data-slot`.
+
+### Added — the rest of Discover has a Rust build (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it.
+
+- **`discover-card`, `discover-search`, `discover-section`, `discover-result-grid`, `discover-meta-list`, `discover-detail-hero` and `discover-detail-actions`** are in `mzizi_roots::components`, held to the contract that the React and Astro builds keep. They need no script. The two older builds are as they were.
+- **`styles/pattern/mzizi-discover.css`** draws them in a layer, so an app's own class always wins over it.
+- **The Rust contract test reads more of a contract:** selector lists, `~`, `+`, `:is()`, `:not()`, `:first-child`, `:last-child`, `:nth-child()`, `[a^=]`, `[a*=]` and `[a$=]`. A state that draws nothing must say so in a check.
+
+### Changed — what is in a dialog, a card or a deck can fail, and the rest stays (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: "components can fail but the app, or layer underneath ... can't fail because of one small thing". In the React builds:
+
+- **`dialog`, `sheet`, `drawer` and `popover`** hold what is in them, and can still be closed. `label` says what it is called: "Your invite couldn't load".
+- **`card`, `lazy-section` and `mzizi-cover-wash-header`** take `label`, `state` (`"failed"` or `"missing"`) and `onRetry`.
+- **`card-deck`** holds each card by itself. **`mzizi-action-sheet`** says so where there is nothing to do.
+
+### Added — dialogs, menus, the card deck and the rest of Layout, Overlays and Site have a Rust build (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: one build for each part, in Rust, until the Mzizi language can build it. Each of these is drawn by the same code in a Rust, an Astro and a React app.
+
+- **Over the page:** `dialog`, `sheet`, `drawer`, `mzizi-action-sheet`, `popover` and `dropdown-menu` are the browser's own dialog and popover, and need no script. Escape closes them, the focus comes back, and a browser that can't open a real modal opens the same box as a popover. `tooltip` is shown by the stylesheet, and Escape puts it away where the page runs `setupCore`.
+- **On the page:** `card-deck` takes a swipe, two buttons and the arrow keys. Until its rules are there it is a row that scrolls, and nothing moves when they come. The rules are in `mzizi-core` (feature `layout`, 7 KB over the wire). `lazy-section` leaves the work to the browser. `mzizi-cover-wash-header` puts its words on their own dark ground, so they can be read on any picture, and on none. `site-mineral-strip` and `app-brand-mark` stand beside their Astro and React builds.
+- **Two stylesheets:** `styles/pattern/mzizi-overlays.css`, and `styles/pattern/mzizi-layout.css`, which gives the Rust `card` and `separator` their look too. A card is soft and has no line. One goes all the way round where it is asked for by name, or where the device asks for more contrast.
+- **Every Discover part, and all of these, can be asked for by name** with `mzizi_roots::draw`. An Astro page uses a file of a few lines with no markup of its own.
+- **`mzizi-core.ts`** reads two more attributes, for any part: `data-key`, a key that presses a button, and `data-on-swipe`. Somebody on the keyboard stays with the part when what they were on goes out of reach.
+- **For a console:** `app-page-header` and `app-quick-search` have a Rust build too.
+- **On a phone the width goes to the content:** a card's words start 14px in, and a dialog and a sheet reach nearer to the edge. They take more room from 640px.
 
 ## [4.87.0] - 2027-01-01
 

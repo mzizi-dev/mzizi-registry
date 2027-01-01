@@ -54,5 +54,7 @@
   "n3-brand/mzizi-cover-wash-header.rs": "mzizi-roots",
   "n2-primitives/card-deck.rs": "mzizi-roots",
   "n3-brand/site-mineral-strip.rs": "mzizi-roots",
-  "n3-brand/app-brand-mark.rs": "mzizi-roots"
+  "n3-brand/app-brand-mark.rs": "mzizi-roots",
+  "n2-primitives/app-page-header.rs": "mzizi-roots",
+  "n7-shell/app-quick-search.rs": "mzizi-roots"
 }

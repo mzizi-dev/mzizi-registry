@@ -1625,7 +1625,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "A page's title with optional breadcrumbs, a \"View docs\" pill, one line of description and actions (Mzizi Dashboard Standard)"
         ]
@@ -1746,7 +1746,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The sidebar's search button with its ⌘K hint (Mzizi Dashboard Standard)"
         ]

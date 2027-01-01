@@ -12,11 +12,11 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{
-    action_sheet, app_brand_mark, card, card_deck, cover_wash_header, dialog, discover_card,
-    discover_category_chip, discover_category_chips, discover_detail_actions, discover_detail_hero,
-    discover_hero, discover_meta_list, discover_result_grid, discover_search, discover_section,
-    drawer, dropdown_menu, lazy_section, popover, registration_card, separator, sheet,
-    site_mineral_strip, tooltip,
+    action_sheet, app_brand_mark, app_page_header, app_quick_search, card, card_deck,
+    cover_wash_header, dialog, discover_card, discover_category_chip, discover_category_chips,
+    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
+    discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, lazy_section,
+    popover, registration_card, separator, sheet, site_mineral_strip, tooltip,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string};
 
@@ -114,6 +114,12 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 pub const PARTS: &[(&str, Part)] = &[
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-page-header", |g| {
+        Ok(app_page_header::node(&app_page_header::read(g)?))
+    }),
+    ("app-quick-search", |g| {
+        Ok(app_quick_search::node(&app_quick_search::read(g)?))
     }),
     ("card", |g| Ok(card::node(&card::read(g)?))),
     ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),

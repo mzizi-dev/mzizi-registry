@@ -17,6 +17,12 @@ pub mod app_brand_mark;
 #[path = "generated/app-money.rs"]
 pub mod app_money;
 
+#[path = "generated/app-page-header.rs"]
+pub mod app_page_header;
+
+#[path = "generated/app-quick-search.rs"]
+pub mod app_quick_search;
+
 #[path = "generated/badge.rs"]
 pub mod badge;
 
@@ -142,6 +148,8 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-brand-mark", app_brand_mark::CONTRACT),
     ("app-money", app_money::CONTRACT),
+    ("app-page-header", app_page_header::CONTRACT),
+    ("app-quick-search", app_quick_search::CONTRACT),
     ("card", card::CONTRACT),
     ("card-deck", card_deck::CONTRACT),
     ("dialog", dialog::CONTRACT),

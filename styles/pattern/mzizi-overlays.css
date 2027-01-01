@@ -10,10 +10,11 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --border --destructive-text --elevation-lg --elevation-soft
- *   --font-family-sans --font-family-serif --foreground --fs-body --fs-h3 --fs-h5
- *   --fs-small --lh-h3 --lh-h5 --muted-foreground --popover --popover-foreground
- *   --r-base --r-dialog --r-full --r-md --ring --scrim
+ *   --background --border --border-control --destructive-text --elevation-lg
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground
+ *   --fs-body --fs-h3 --fs-h5 --fs-small --lh-h3 --lh-h5 --muted-foreground
+ *   --popover --popover-foreground --r-base --r-dialog --r-full --r-md --ring
+ *   --scrim
  * ════════════════════════════════════════════════════════════════════════════ */
 
 [data-slot="dialog"],
@@ -52,9 +53,9 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
     display: grid;
     flex: none;
     gap: 0.4375rem;
-    padding: 1.3125rem 1.3125rem 0;
-    /* Clear of the close button. */
-    &:not(:last-child):has(~ button:last-child) { padding-inline-end: 4.0625rem; }
+    padding: 1.3125rem 1.0625rem 0;
+    /* The name is clear of the close button, and what is under it has the whole width. */
+    &:not(:last-child):has(~ button:last-child) > :first-child { padding-inline-end: 2.8125rem; }
     &:has(> [data-hidden]:only-child) { padding-block-start: 0; }
   }
   & :is([data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="drawer-title"]) {
@@ -73,7 +74,7 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
   & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) {
     flex: 1 1 auto;
     min-height: 0;
-    padding: 1.3125rem;
+    padding: 1.0625rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     & > :first-child { margin-block-start: 0; }
@@ -87,7 +88,7 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
     flex-direction: column-reverse;
     gap: 0.5625rem;
     margin-block-start: auto;
-    padding: 1.3125rem;
+    padding: 1.0625rem;
     @media (min-width: 40rem) { flex-flow: row wrap; justify-content: flex-end; }
   }
   & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) + :is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) { padding-block-start: 0; }
@@ -122,7 +123,8 @@ dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot=
 
 /* In the middle of the screen. */
 dialog[data-slot="dialog-content"] {
-  width: calc(100% - 2.125rem);
+  /* A phone's width goes to what is in it. */
+  width: calc(100% - 1.3125rem);
   max-width: 28rem;
   height: fit-content;
   max-height: 85dvh;
@@ -131,7 +133,7 @@ dialog[data-slot="dialog-content"] {
 
 /* Against an edge of the screen. */
 dialog[data-slot="sheet-content"] {
-  width: 85%;
+  width: calc(100% - 2.1875rem);
   max-width: 24rem;
   height: 100dvh;
   max-height: none;
@@ -184,7 +186,7 @@ dialog[data-slot="action-sheet-content"] {
 [popover]:is([data-slot="popover-content"], [data-slot="dropdown-menu-content"]) {
   box-sizing: border-box;
   flex-direction: column;
-  max-width: calc(100% - 2.125rem);
+  max-width: calc(100% - 1.3125rem);
   margin: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -312,7 +314,7 @@ dialog[data-slot="action-sheet-content"] {
   font: inherit;
   font-size: var(--fs-small);
   /* A phone has no such keys. */
-  @media (pointer: coarse) { display: none; }
+  @media (pointer: coarse) or (width < 40rem) { display: none; }
 }
 
 /* ── A few words about a control ──────────────────────────────────────────── */
@@ -323,7 +325,7 @@ dialog[data-slot="action-sheet-content"] {
   z-index: 50;
   box-sizing: border-box;
   width: max-content;
-  max-width: min(20.25rem, 100vw - 2.125rem);
+  max-width: min(20.25rem, 100vw - 1.3125rem);
   padding: 0.4375rem 0.75rem; /* mzizi-spacing-exempt: one short line of words */
   border-radius: var(--r-md);
   background-color: var(--foreground);
@@ -366,6 +368,43 @@ dialog[data-slot="action-sheet-content"] {
   [data-slot="tooltip"][data-side="bottom"] > [data-slot="tooltip-content"] { position-area: block-end; }
   [data-slot="tooltip"][data-side="right"] > [data-slot="tooltip-content"] { position-area: inline-end; }
   [data-slot="tooltip"][data-side="left"] > [data-slot="tooltip-content"] { position-area: inline-start; }
+}
+
+/* ── The button that opens a command palette ──────────────────────────────── */
+
+@layer components {
+  [data-slot="quick-search"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.8125rem;
+    margin: 0;
+    padding: 0.3125rem 0.875rem;
+    border: 0;
+    border-radius: var(--r-full);
+    background-color: var(--background);
+    color: var(--muted-foreground);
+    font-family: var(--font-family-sans);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--border-control);
+    @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+    & > svg { flex: none; width: 1.3125rem; height: 1.3125rem; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (hover: hover) { &:hover { color: var(--foreground); } }
+  }
+  [data-qs-text] { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  /* The keys are for a keyboard: a phone gives their room to the words. */
+  [data-qs-kbd] { display: none; flex: none; color: inherit; font: inherit; }
+  @media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
+    [data-slot="quick-search"] { min-height: 2.25rem; }
+    [data-qs-kbd] { display: inline; }
+  }
 }
 
 /* ── Opening ──────────────────────────────────────────────────────────────── */

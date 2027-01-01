@@ -59,11 +59,11 @@
     {
       "name": "app/quick-search",
       "title": "QuickSearch",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/quick-search.contract.json",
       "astro": "app-quick-search",
       "tsx": "app-quick-search",
-      "rs": null
+      "rs": "app-quick-search"
     },
     {
       "name": "app/command-palette",
@@ -86,11 +86,11 @@
     {
       "name": "app/page-header",
       "title": "PageHeader",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/page-header.contract.json",
       "astro": "app-page-header",
       "tsx": "app-page-header",
-      "rs": null
+      "rs": "app-page-header"
     },
     {
       "name": "app/toolbar",

@@ -274,7 +274,7 @@ describe.each([
   ],
   [
     "mzizi-page.css",
-    "n2-primitives/app-page-header.tsx n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
+    "n2-primitives/app-page-header.tsx n2-primitives/app-page-header.rs n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
     ["docs-pill"],
   ],
   [
@@ -321,8 +321,8 @@ describe.each([
   ],
   [
     "mzizi-overlays.css",
-    "n2-primitives/dialog.rs n2-primitives/sheet.rs n2-primitives/drawer.rs n3-brand/mzizi-action-sheet.rs n2-primitives/popover.rs n2-primitives/dropdown-menu.rs n2-primitives/tooltip.rs",
-    ["dialog-close", "sheet-close", "drawer-close", "action-sheet-item"],
+    "n2-primitives/dialog.rs n2-primitives/sheet.rs n2-primitives/drawer.rs n3-brand/mzizi-action-sheet.rs n2-primitives/popover.rs n2-primitives/dropdown-menu.rs n2-primitives/tooltip.rs n7-shell/app-quick-search.rs",
+    ["dialog-close", "sheet-close", "drawer-close", "action-sheet-item", "quick-search"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);

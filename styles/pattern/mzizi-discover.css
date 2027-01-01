@@ -9,16 +9,19 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --border --border-control --card --card-foreground --elevation-soft
- *   --font-family-sans --font-family-serif --foreground --fs-body --fs-body-lg --fs-display
- *   --fs-display-sm --fs-h1 --fs-h2 --fs-h3 --fs-h4 --fs-h5 --fs-small --fw-h1 --fw-h2
- *   --hero-text --input --lh-h1 --lh-h2 --lh-h3 --lh-h5 --muted --muted-foreground
- *   --primary --primary-foreground --r-card --r-full --r-md --ring --secondary --space-card
- *   --space-card-gap --space-chip-x --space-control-between --space-control-gap
- *   --space-control-x --space-control-x-dense --space-field-x --space-page-x
- *   --space-page-x-lg --space-page-x-wide --space-page-x-xl --space-section
- *   --status-danger-container --status-danger-on-container --status-info-container
- *   --status-info-on-container --status-success-container --status-success-on-container
+ *   --background --border --border-control --card --card-foreground
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground
+ *   --fs-body --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-h2
+ *   --fs-h3 --fs-h4 --fs-h5 --fs-small --fw-h1 --fw-h2 --hero-text --input
+ *   --lh-h1 --lh-h2 --lh-h3 --lh-h5 --muted --muted-foreground --primary
+ *   --primary-foreground --r-card --r-full --r-md --ring --secondary
+ *   --space-card --space-card-dense --space-card-gap --space-chip-x
+ *   --space-control-between --space-control-gap --space-control-x
+ *   --space-control-x-dense --space-field-x --space-page-x --space-page-x-lg
+ *   --space-page-x-wide --space-page-x-xl --space-section
+ *   --status-danger-container --status-danger-on-container
+ *   --status-info-container --status-info-on-container
+ *   --status-success-container --status-success-on-container
  *   --status-warning-container --status-warning-on-container --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -272,7 +275,7 @@
   [data-slot="discover-card"] [data-place="top"] {
     position: relative;
     background-color: var(--muted);
-    & > :is(img, picture, video):first-child { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    & > :is(img, picture, video):first-child { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   }
   [data-slot="discover-card"] [data-place="end"] {
     flex-shrink: 0;
@@ -302,7 +305,7 @@
       &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     }
   }
-  [data-slot="discover-card-body"] { display: flex; flex: 1; flex-direction: column; gap: 0.875rem; padding: var(--space-card); }
+  [data-slot="discover-card-body"] { display: flex; flex: 1; flex-direction: column; gap: 0.875rem; padding: 1.0625rem var(--space-card-dense); @media (min-width: 40rem) { padding: var(--space-card); } }
   [data-slot="discover-card-head"] {
     display: flex;
     align-items: flex-start;

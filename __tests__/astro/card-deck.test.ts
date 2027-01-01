@@ -5,11 +5,11 @@ import { beforeAll, describe, expect, test } from "vitest";
 
 type Component = Parameters<AstroContainer["renderToString"]>[0];
 const modules = import.meta.glob<{ default: Component }>(
-  ["/components/registry/n2-primitives/card-deck.astro", "./fixtures/deck-of-three.astro"],
+  ["/components/registry/n2-primitives/card-deck.astro", "/__tests__/astro/fixtures/deck-of-three.astro"],
   { eager: true },
 );
 const CardDeck = modules["/components/registry/n2-primitives/card-deck.astro"]!.default;
-const DeckOfThree = modules["./fixtures/deck-of-three.astro"]!.default;
+const DeckOfThree = modules["/__tests__/astro/fixtures/deck-of-three.astro"]!.default;
 
 let container: AstroContainer;
 beforeAll(async () => {
