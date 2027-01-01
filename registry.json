@@ -6311,7 +6311,7 @@
       "meta": {
         "collection": "sets",
         "features": ["6 parts, each also installable by its own name"],
-        "node": 6,
+        "node": 3,
         "nodeLabel": "pages",
         "owner": "mzizi",
         "useCases": [
@@ -8956,7 +8956,7 @@
       "meta": {
         "collection": "sets",
         "features": ["11 parts, each also installable by its own name"],
-        "node": 6,
+        "node": 3,
         "nodeLabel": "pages",
         "owner": "mzizi",
         "useCases": [
@@ -21313,7 +21313,7 @@
       "meta": {
         "collection": "sets",
         "features": ["5 parts, each also installable by its own name"],
-        "node": 6,
+        "node": 3,
         "nodeLabel": "pages",
         "owner": "mzizi",
         "useCases": ["A checkout", "A payment's own page"]
@@ -21720,7 +21720,7 @@
       "meta": {
         "collection": "sets",
         "features": ["8 parts, each also installable by its own name"],
-        "node": 13,
+        "node": 3,
         "nodeLabel": "identity",
         "owner": "mzizi",
         "useCases": ["A profile page", "A settings page"]
@@ -26431,7 +26431,7 @@
       "meta": {
         "collection": "sets",
         "features": ["7 parts, each also installable by its own name"],
-        "node": 6,
+        "node": 3,
         "nodeLabel": "pages",
         "owner": "mzizi",
         "useCases": ["A to-do list", "A team's board"]

@@ -23,6 +23,11 @@ CODEOWNERS.example
 # these files.
 profile/governance/
 
+# Data written by scripts/generate-classes.mjs and generate-updates.mjs, one entry to a line, and gated
+# by their --check. Prettier would make each of them thousands of lines longer.
+components/registry/n1-tokens/mzizi-classes.json
+components/registry/n1-tokens/mzizi-updates.json
+
 # Lockfiles, generated output
 *-lock.json
 *-lock.yaml
