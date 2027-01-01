@@ -30,6 +30,7 @@ mod native {
                 return "";
             }
             // SAFETY: the caller promises a text that ends in a zero byte.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage (the caller promises a C string, as SAFETY says)
             unsafe { CStr::from_ptr(at) }.to_str().unwrap_or_default()
         };
         // The answer is JSON, which writes a zero byte as an escape, so it always fits.
@@ -47,6 +48,7 @@ mod native {
     pub unsafe extern "C" fn mzizi_core_free(answer: *mut c_char) {
         if !answer.is_null() {
             // SAFETY: the caller promises it is ours and is given back once.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage (it is the pointer `mzizi_core_step` gave, as SAFETY says)
             drop(unsafe { CString::from_raw(answer) });
         }
     }
@@ -127,6 +129,7 @@ mod page {
     #[unsafe(no_mangle)]
     pub unsafe extern "C" fn step(at: *const u8, len: usize, part: usize) -> *const u8 {
         // SAFETY: the page promises it is ours and was filled.
+        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage (the page fills what `alloc` gave it, as SAFETY says)
         let given = unsafe { core::slice::from_raw_parts(at, len) };
         let (name, input) = given.split_at(part.min(len));
         let text = |bytes| core::str::from_utf8(bytes).unwrap_or_default();
