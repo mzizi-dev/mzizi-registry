@@ -31,7 +31,7 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
         <ul class="flex flex-wrap items-center gap-2">
           <li>
             {page > 1 ? (
-              <a class={`${link} hover:bg-muted`} href={withParams(url, { page: page - 1 })} rel="prev">
+              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page - 1 })} rel="prev">
                 Previous
               </a>
             ) : (
@@ -49,7 +49,7 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
               )}
               <li>
                 <a
-                  class={`${link} ${p === page ? "bg-foreground text-background" : "hover:bg-muted"}`}
+                  class={`${link} ${p === page ? "bg-foreground text-background" : "hover:bg-foreground/6"}`}
                   href={withParams(url, { page: p })}
                   aria-current={p === page ? "page" : undefined}
                   aria-label={`Page ${p}`}
@@ -61,7 +61,7 @@ const link = "inline-flex h-control-sm min-w-control-sm items-center justify-cen
           ))}
           <li>
             {page < pageCount ? (
-              <a class={`${link} hover:bg-muted`} href={withParams(url, { page: page + 1 })} rel="next">
+              <a class={`${link} hover:bg-foreground/6`} href={withParams(url, { page: page + 1 })} rel="next">
                 Next
               </a>
             ) : (

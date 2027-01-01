@@ -35,7 +35,7 @@ function VitalsDisplay({ vitals, lastUpdated, className, ...props }: VitalsDispl
       data-slot="vitals-display"
       data-portal="https://mzizi.dev/components/vitals-display"
       role="article"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       <div className="flex items-center justify-between">

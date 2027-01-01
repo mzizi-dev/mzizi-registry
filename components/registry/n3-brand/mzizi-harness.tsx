@@ -146,7 +146,7 @@ class HarnessBoundary extends React.Component<
         this.props.fallback ?? (
           <div
             role="alert"
-            className="flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+            className="flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-6 text-center text-sm text-muted-foreground"
           >
             This section could not be displayed.
           </div>

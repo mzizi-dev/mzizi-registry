@@ -53,7 +53,7 @@ function AppointmentCard({
       data-portal="https://mzizi.dev/components/appointment-card"
       role="article"
       className={cn(
-        "flex gap-3 rounded-[var(--radius-lg,14px)] border border-border bg-card p-4",
+        "flex gap-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
         className
       )}
       {...props}
@@ -102,7 +102,7 @@ function AppointmentCard({
             {onReschedule && status === "scheduled" && (
               <button
                 onClick={onReschedule}
-                className="h-8 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-muted"
+                className="h-8 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-foreground/6"
               >
                 Reschedule
               </button>

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 type BodyRegion = "head" | "chest" | "abdomen" | "limbs" | "back" | "skin" | "general"
 type Severity = 1 | 2 | 3 | 4 | 5
@@ -60,7 +61,7 @@ function SymptomChecker({
       data-slot="symptom-checker"
       data-portal="https://mzizi.dev/components/symptom-checker"
       className={cn(
-        "space-y-4 rounded-[var(--radius-xl,17px)] border border-border bg-card p-5",
+        "space-y-4 rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5",
         className
       )}
       {...props}
@@ -81,7 +82,7 @@ function SymptomChecker({
               "h-8 rounded-full px-3 text-xs font-medium transition-colors",
               region === r.key
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             )}
           >
             {r.label}
@@ -150,7 +151,7 @@ function SymptomChecker({
                 className="text-muted-foreground hover:text-destructive"
                 aria-label="Remove"
               >
-                ×
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
           ))}

@@ -103,7 +103,7 @@ export function MziziWalletGate({
       aria-live="polite"
       style={animStyle}
       className={cn(
-        "flex flex-col items-center gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-center ring-1 ring-foreground/10",
+        "flex flex-col items-center gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-center shadow-soft",
         className,
       )}
     >

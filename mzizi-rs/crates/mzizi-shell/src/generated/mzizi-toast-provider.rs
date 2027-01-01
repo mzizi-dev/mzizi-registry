@@ -69,15 +69,21 @@ pub fn position_class(position: ToastPosition) -> &'static str {
     }
 }
 
-/// Tailwind accent classes for a [`ToastKind`].
-pub fn type_style_class(kind: ToastKind) -> &'static str {
+/// The colour of the dot before the title, for a [`ToastKind`]. A plain toast has none.
+pub fn type_dot_class(kind: ToastKind) -> Option<&'static str> {
     match kind {
-        ToastKind::Default => "border-border",
-        ToastKind::Success => "border-l-4 border-l-[var(--status-success,#64FFDA)]",
-        ToastKind::Error => "border-l-4 border-l-[var(--status-error,#FF5252)]",
-        ToastKind::Warning => "border-l-4 border-l-[var(--status-warning,#FFD740)]",
-        ToastKind::Info => "border-l-4 border-l-[var(--status-info,#00B0FF)]",
+        ToastKind::Default => None,
+        ToastKind::Success => Some("bg-[var(--status-success,#64FFDA)]"),
+        ToastKind::Error => Some("bg-[var(--status-error,#FF5252)]"),
+        ToastKind::Warning => Some("bg-[var(--status-warning,#FFD740)]"),
+        ToastKind::Info => Some("bg-[var(--status-info,#00B0FF)]"),
     }
+}
+
+/// The edge of a toast. Every kind has the same one now: the kind shows in [`type_dot_class`].
+#[deprecated(note = "every toast has the same edge; the kind shows as a dot, see type_dot_class")]
+pub fn type_style_class(_kind: ToastKind) -> &'static str {
+    "border-border"
 }
 
 /// A single toast in the queue.
@@ -143,10 +149,15 @@ pub fn MziziToastProvider(props: MziziToastProviderProps) -> Element {
                 div {
                     key: "{toast.id}",
                     role: "alert",
-                    class: "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-popover p-4 shadow-lg {type_style_class(toast.kind)}",
+                    class: "pointer-events-auto rounded-[var(--radius-lg,14px)] border border-border bg-popover p-4 shadow-lg",
                     div { class: "flex items-start justify-between gap-2",
                         div { class: "min-w-0",
-                            p { class: "text-sm font-medium", "{toast.title}" }
+                            p { class: "flex items-center gap-2 text-sm font-medium",
+                                if let Some(dot) = type_dot_class(toast.kind) {
+                                    span { "aria-hidden": "true", class: "size-2 shrink-0 rounded-full {dot}" }
+                                }
+                                "{toast.title}"
+                            }
                             if let Some(message) = &toast.message {
                                 p { class: "mt-0.5 text-xs text-muted-foreground", "{message}" }
                             }

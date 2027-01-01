@@ -34,7 +34,7 @@ function ModerationQueueItem({
       data-slot="moderation-queue-item"
       data-portal="https://mzizi.dev/components/moderation-queue-item"
       role="article"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-2">

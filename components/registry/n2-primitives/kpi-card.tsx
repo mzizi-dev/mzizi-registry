@@ -37,7 +37,7 @@ export function KPICard({
   return (
     <div
       data-slot="kpi-card"
-      className={cn("rounded-[var(--radius-lg,14px)] border border-border bg-card p-4", className)}
+      className={cn("rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4", className)}
       {...props}
     >
       <p className="text-xs text-muted-foreground">{label}</p>

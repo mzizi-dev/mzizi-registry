@@ -23,7 +23,7 @@ export const buttonVariants = cva(
         secondary: "bg-foreground text-background hover:opacity-90",
         outline:
           "border border-foreground text-foreground hover:bg-foreground hover:text-background",
-        ghost: "text-foreground hover:bg-muted",
+        ghost: "text-foreground hover:bg-foreground/6",
         // Danger is never a brand colour: only the destructive tokens,
         // whatever brand overlay is active. The label must say what is
         // destroyed; colour is never the only signal.
@@ -110,7 +110,7 @@ export const appButtonVariants = cva(
         /* Its own fill and a 3:1 edge, so it reads as a button on a card and on the page (#943). */
         outline:
           "border-border-control bg-secondary text-foreground hover:bg-foreground/20",
-        ghost: "text-foreground hover:bg-muted",
+        ghost: "text-foreground hover:bg-foreground/6",
         /** The one irreversible action on a page (e.g. "Delete my account"). */
         destructive:
           "bg-destructive text-destructive-foreground hover:opacity-90",
@@ -164,8 +164,8 @@ const badgeVariantClasses: Record<BadgeVariant, string> = {
   destructive:
     "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
   outline:
-    "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground bg-input/30",
-  ghost: "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+    "border-border text-foreground [a]:hover:bg-foreground/6 [a]:hover:text-muted-foreground bg-input/30",
+  ghost: "hover:bg-foreground/6 hover:text-muted-foreground ",
   link: "text-primary underline-offset-4 hover:underline",
 };
 
@@ -265,10 +265,11 @@ export const buttonRecipe = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
           "border-border-control bg-secondary text-foreground hover:bg-foreground/20 aria-expanded:bg-foreground/20",
+        /* A fill and a 3:1 edge: it is told from any layer it lies on, a card in a card included. */
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-border-control bg-secondary text-secondary-foreground hover:bg-foreground/20 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
+          "hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground",
         destructive:
           "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
         link: "text-primary underline-offset-4 hover:underline",

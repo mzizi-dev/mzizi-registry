@@ -60,7 +60,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+                  className="space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
                 >
                   <div className="h-3.5 w-1/4 rounded bg-muted" />
                   <div className="h-10 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -91,7 +91,7 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                   active === section.id
                     ? "bg-cobalt/10 font-medium text-cobalt-text"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
                 }`}
               >
                 <section.icon className="size-4" />

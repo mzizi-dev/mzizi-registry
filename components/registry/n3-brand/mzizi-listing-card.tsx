@@ -30,7 +30,7 @@ const mineralBadgeBg = {
 } as const
 
 const listingCardVariants = cva(
-  "group/listing bg-card text-card-foreground ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
+  "group/listing bg-card text-card-foreground shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-[length:var(--focusRing-width,2px)] focus-visible:outline-[var(--color-primary)] focus-visible:outline-offset-[var(--focusRing-offset,2px)]",
   {
     variants: {
       variant: {
@@ -162,7 +162,7 @@ function MziziListingCard({
           <img
             src={image}
             alt={title}
-            className="size-full object-cover transition-transform duration-300 group-hover/listing:scale-105"
+            className="size-full object-cover"
           />
         </div>
       )}
@@ -218,7 +218,7 @@ function MziziListingCard({
         )}
         <h3
           className={cn(
-            "leading-snug font-medium",
+            "leading-normal font-medium",
             isHero && "font-serif text-lg text-white sm:text-xl",
             (isRow || isCompact) && "text-sm text-foreground"
           )}

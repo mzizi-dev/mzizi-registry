@@ -37,7 +37,7 @@ function RevenueDashboardWidget({
       data-slot="revenue-dashboard-widget"
       data-portal="https://mzizi.dev/components/revenue-dashboard-widget"
       role="article"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       <div className="text-xs text-muted-foreground">{periodLabel}</div>

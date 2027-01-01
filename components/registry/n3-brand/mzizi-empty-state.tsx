@@ -83,7 +83,7 @@ export function MziziEmptyState({
 
       <h3
         className={cn("font-semibold text-foreground", compact ? "text-sm" : "text-base")}
-        style={{ fontFamily: "var(--font-serif)" }}
+        style={compact ? undefined : { fontFamily: "var(--font-serif)" }}
       >
         {title}
       </h3>
@@ -112,7 +112,7 @@ export function MziziEmptyState({
           {onSecondary && secondaryLabel && (
             <button
               onClick={onSecondary}
-              className="h-12 rounded-full border border-border bg-muted px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full border border-border bg-secondary px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               {secondaryLabel}
             </button>

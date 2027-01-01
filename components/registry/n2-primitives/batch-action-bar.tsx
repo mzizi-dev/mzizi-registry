@@ -34,7 +34,7 @@ function BatchActionBar({
       role="toolbar"
       aria-label={`${selectedCount} items selected`}
       className={cn(
-        "flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 shadow-lg",
+        "flex items-center gap-3 rounded-full border border-border bg-popover px-4 py-2 shadow-lg",
         className
       )}
       {...props}

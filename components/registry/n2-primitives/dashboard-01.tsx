@@ -77,7 +77,7 @@ function Dashboard01() {
               className={`flex items-center gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2 text-sm transition-colors ${
                 item.active
                   ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
               }`}
             >
               <item.icon className="size-4" />

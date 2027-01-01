@@ -85,7 +85,7 @@ function Stepper({
                   "disabled:cursor-default",
                   status === "completed" && "bg-malachite/20 text-malachite-text",
                   status === "active" && "bg-cobalt text-white",
-                  status === "upcoming" && "bg-muted text-muted-foreground"
+                  status === "upcoming" && "bg-secondary text-muted-foreground"
                 )}
               >
                 {status === "completed" ? (

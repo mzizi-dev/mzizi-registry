@@ -55,7 +55,7 @@ function DaoProposalCard({
       data-slot="dao-proposal-card"
       data-portal="https://mzizi.dev/components/dao-proposal-card"
       role="article"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-2">
@@ -128,7 +128,7 @@ function DaoProposalCard({
           </button>
           <button
             onClick={() => onVote("abstain")}
-            className="h-9 flex-1 rounded-full bg-muted text-xs font-medium text-muted-foreground"
+            className="h-9 flex-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
           >
             Abstain
           </button>

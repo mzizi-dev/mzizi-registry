@@ -65,7 +65,7 @@ function MziziMissionCard({
         data-portal="https://mzizi.dev/components/mzizi-mission-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex items-center gap-2">
           <div className="size-8 rounded bg-muted" />
@@ -92,10 +92,10 @@ function MziziMissionCard({
       onClick={onClick}
       className={cn(
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10 transition-shadow",
-        onClick && "cursor-pointer hover:shadow-md",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft transition-shadow",
+        onClick && "cursor-pointer hover:ring-1 hover:ring-border",
         isLocked && "opacity-40",
-        isCompleted && "ring-[var(--color-malachite)]/30",
+        isCompleted && "ring-1 ring-[var(--color-malachite)]/30",
         className
       )}
     >

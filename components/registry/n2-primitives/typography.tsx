@@ -62,7 +62,7 @@ function TypographyBlockquote({ className, ...props }: React.ComponentProps<"blo
   return (
     <blockquote
       data-slot="typography-blockquote"
-      className={cn("mt-6 border-l-2 pl-6 italic", className)}
+      className={cn("mt-6 rounded-lg bg-muted p-3.5 text-muted-foreground", className)}
       {...props}
     />
   )
@@ -105,7 +105,7 @@ function TypographySmall({ className, ...props }: React.ComponentProps<"small">)
   return (
     <small
       data-slot="typography-small"
-      className={cn("text-sm leading-none font-medium", className)}
+      className={cn("text-sm leading-normal font-medium", className)}
       {...props}
     />
   )

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -35,7 +36,7 @@ interface MziziRoutePlannerProps {
   className?: string
 }
 
-const modeIcons = { bus: "🚌", kombi: "🚐", taxi: "🚕", walk: "🚶", mixed: "🔀" } as const
+const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Shuffle } as const
 
 export function MziziRoutePlanner({
   loading = false,
@@ -55,6 +56,7 @@ export function MziziRoutePlanner({
   className,
 }: MziziRoutePlannerProps) {
   const { motion } = useMziziHarness("route-planner")
+  const ModeIcon = modeIcons[mode]
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -72,7 +74,7 @@ export function MziziRoutePlanner({
         data-loading
         role="article"
         aria-label="Route plan"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex items-center gap-3">
           <div className="size-10 shrink-0 rounded-full bg-muted" />
@@ -82,7 +84,7 @@ export function MziziRoutePlanner({
           </div>
         </div>
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="ml-5 flex items-center gap-3 border-l-2 border-muted py-2 pl-4">
+          <div key={i} className="ml-5 flex items-center gap-3 py-2 pl-4">
             <div className="size-2 rounded-full bg-muted" />
             <div className="flex-1">
               <div className="h-3 w-1/3 rounded bg-muted" />
@@ -98,13 +100,13 @@ export function MziziRoutePlanner({
         data-loading
         role="article"
         aria-label="Route plan"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex items-center gap-3">
           <div className="size-8 rounded-full bg-muted" />
           <div className="h-3.5 w-1/2 rounded bg-muted" />
         </div>
-        <div className="ml-4 space-y-3 border-l-2 border-muted pl-4">
+        <div className="ml-4 space-y-3 pl-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3">
               <div className="size-6 rounded-full bg-muted" />
@@ -126,17 +128,17 @@ export function MziziRoutePlanner({
       aria-label="Route plan"
       onClick={onClick}
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div className="flex items-center gap-3 border-b border-border bg-[var(--color-gold,#FFD740)]/5 px-4 py-3">
-        <span className="text-lg">{modeIcons[mode]}</span>
+        <ModeIcon className="size-5 shrink-0" aria-hidden="true" />
+        <span className="sr-only">{mode}</span>
         <div className="min-w-0 flex-1">
           <p
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {origin} → {destination}
           </p>
@@ -217,7 +219,7 @@ export function MziziRoutePlanner({
                 e.stopPropagation()
                 onSave()
               }}
-              className="h-12 rounded-full border border-border bg-muted px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full border border-border bg-secondary px-5 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
               Save
             </button>

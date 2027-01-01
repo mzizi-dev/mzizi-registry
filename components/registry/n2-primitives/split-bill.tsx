@@ -49,7 +49,7 @@ function SplitBill({
       data-portal="https://mzizi.dev/components/split-bill"
       role="form"
       aria-label="Split bill"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       <div className="flex items-center justify-between">

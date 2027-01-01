@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Play } from "@/lib/icons"
 
 interface Track {
   id: string
@@ -58,7 +59,7 @@ function MusicSelector({
             onClick={() => onSelect?.(track.id)}
             className={cn(
               "flex w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-left transition-colors",
-              selectedId === track.id ? "bg-primary/10 text-primary" : "hover:bg-muted"
+              selectedId === track.id ? "bg-primary/10 text-primary" : "hover:bg-foreground/6"
             )}
           >
             {/* Play preview */}
@@ -68,9 +69,9 @@ function MusicSelector({
                 onPreview?.(track.id)
               }}
               aria-label={`Preview ${track.title}`}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs hover:bg-border"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs hover:bg-border"
             >
-              ▶
+              <Play className="size-4" aria-hidden="true" />
             </button>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">{track.title}</div>
@@ -79,7 +80,12 @@ function MusicSelector({
             <span className="font-mono text-sm text-muted-foreground tabular-nums">
               {track.duration}
             </span>
-            {selectedId === track.id && <span className="text-primary">✓</span>}
+            {selectedId === track.id && (
+              <span className="text-primary">
+                <Check className="size-4" aria-hidden="true" />
+                <span className="sr-only">Selected</span>
+              </span>
+            )}
           </button>
         ))}
         {filtered.length === 0 && (

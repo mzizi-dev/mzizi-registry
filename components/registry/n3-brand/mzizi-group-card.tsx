@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Globe, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -68,7 +69,7 @@ export function MziziGroupCard({
         data-slot="mzizi-group-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card ring-1 ring-foreground/10"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
       >
         <div className="h-20 bg-muted" />
         <div className="space-y-2 p-4">
@@ -89,7 +90,7 @@ export function MziziGroupCard({
       onClick={onClick}
       style={animStyle}
       className={cn(
-        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card text-card-foreground transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-card-foreground transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
         onClick && "cursor-pointer",
         className
       )}
@@ -106,15 +107,19 @@ export function MziziGroupCard({
             : undefined
         }
       >
-        <span className="absolute top-3 right-3 rounded-full bg-background/80 px-2 py-0.5 text-sm font-medium text-muted-foreground backdrop-blur-sm">
-          {privacy === "secret" ? "🔒 Secret" : privacy === "closed" ? "🔐 Closed" : "🌍 Open"}
+        <span className="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-background/80 px-2 py-0.5 text-sm font-medium text-muted-foreground backdrop-blur-sm">
+          {privacy === "open" ? (
+            <Globe className="size-4" aria-hidden="true" />
+          ) : (
+            <Lock className="size-4" aria-hidden="true" />
+          )}
+          {privacy === "secret" ? "Secret" : privacy === "closed" ? "Closed" : "Open"}
         </span>
       </div>
       <div className="space-y-3 p-4">
         <div>
           <h3
             className="truncate text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {name}
           </h3>
@@ -172,7 +177,7 @@ export function MziziGroupCard({
             className={cn(
               "flex h-12 w-full items-center justify-center rounded-full text-sm font-medium transition-opacity hover:opacity-80",
               joined
-                ? "border border-border bg-muted text-foreground"
+                ? "border border-border bg-secondary text-foreground"
                 : "bg-[var(--brand-accent,var(--color-terracotta))] text-[var(--brand-accent-foreground,#0A0A0A)]"
             )}
           >

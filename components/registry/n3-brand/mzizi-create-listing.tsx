@@ -71,7 +71,7 @@ function CoverThemePicker({
       data-slot="cover-theme-picker"
       data-portal="https://mzizi.dev/components/cover-theme-picker"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >
@@ -143,7 +143,7 @@ function FormSection({ children, className }: FormSectionProps) {
     <div
       data-slot="form-section"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
         className
       )}
     >
@@ -208,7 +208,7 @@ function FormTextArea({
     <div
       data-slot="form-textarea"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >

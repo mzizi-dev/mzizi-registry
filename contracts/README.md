@@ -55,7 +55,7 @@ Every format that exists is tested against the contract, here:
 | `app/header`             | Header            | N7   | 1.2.0   | `mzizi-header`              | —                                    | —                               |
 | `app/bottom-nav`         | BottomNav         | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                    | —                               |
 | `app/update-prompt`      | UpdatePrompt      | N7   | 1.1.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (slot)    |
-| `app/side-nav`           | SideNav           | N7   | 1.1.0   | `app-side-nav`              | `app-side-nav` (contract)            | —                               |
+| `app/side-nav`           | SideNav           | N7   | 1.2.0   | `app-side-nav`              | `app-side-nav` (contract)            | —                               |
 | `app/workspace-switcher` | WorkspaceSwitcher | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                               |
 | `app/quick-search`       | QuickSearch       | N7   | 1.1.0   | `app-quick-search`          | `app-quick-search` (contract)        | —                               |
 | `app/command-palette`    | CommandPalette    | N7   | 1.0.0   | `app-command-palette`       | `app-command-palette` (contract)     | —                               |
@@ -160,7 +160,7 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | -------------------------- | ------------------- | ---- | ------- | ------------------------- | ------------------------------------ | ------------------------------------ |
 | `ui/alert`                 | Alert               | N2   | 1.0.0   | `alert`                   | `alert` (contract)                   | `alert` (contract)                   |
 | `ui/button`                | Button              | N2   | 1.0.0   | `button`                  | `button` (contract)                  | `button` (contract)                  |
-| `ui/card`                  | Card                | N2   | 1.0.0   | `card`                    | `card` (contract)                    | `card` (contract)                    |
+| `ui/card`                  | Card                | N2   | 1.1.0   | `card`                    | `card` (contract)                    | `card` (contract)                    |
 | `ui/device-code`           | DeviceCode          | N2   | 1.0.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
 | `ui/input`                 | Input               | N2   | 1.0.0   | `input`                   | `input` (contract)                   | `input` (contract)                   |
 | `ui/label`                 | Label               | N2   | 1.0.0   | `label`                   | `label` (contract)                   | `label` (contract)                   |

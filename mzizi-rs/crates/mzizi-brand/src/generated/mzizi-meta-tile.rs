@@ -107,9 +107,9 @@ pub fn MziziMetaTile(props: MziziMetaTileProps) -> Element {
         CHIP_SURFACE
     };
     let primary_class = if props.caption.is_some() {
-        "truncate text-[17px] leading-[1.25] font-semibold text-foreground mt-1"
+        "truncate text-[17px] leading-normal font-semibold text-foreground mt-1"
     } else {
-        "truncate text-[17px] leading-[1.25] font-semibold text-foreground"
+        "truncate text-[17px] leading-normal font-semibold text-foreground"
     };
     rsx! {
         div {
@@ -120,7 +120,7 @@ pub fn MziziMetaTile(props: MziziMetaTileProps) -> Element {
                 style: "border-color: {CHIP_BORDER}; background-color: {chip_background};",
                 "aria-hidden": "true",
                 if let Some(date) = &props.date {
-                    span { class: "text-sm leading-none font-semibold tracking-wide text-muted-foreground uppercase",
+                    span { class: "text-sm leading-normal font-semibold tracking-wide text-muted-foreground uppercase",
                         {month_abbrev(&date.month)}
                     }
                     span { class: "mt-0.5 text-xl leading-none font-bold", style: "color: {props.tint};",
@@ -132,7 +132,7 @@ pub fn MziziMetaTile(props: MziziMetaTileProps) -> Element {
             }
             div { class: "min-w-0 flex-1",
                 if let Some(caption) = &props.caption {
-                    div { class: "text-sm leading-none font-medium text-muted-foreground", "{caption}" }
+                    div { class: "text-sm leading-normal font-medium text-muted-foreground", "{caption}" }
                 }
                 div { class: "{primary_class}", "{props.primary}" }
                 if let Some(secondary) = &props.secondary {

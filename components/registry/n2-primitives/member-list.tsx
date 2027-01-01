@@ -74,7 +74,7 @@ function MemberList({
                   <button
                     key={member.id}
                     onClick={() => onMemberClick?.(member.id)}
-                    className="flex w-full items-center gap-2.5 rounded-[var(--radius-md,12px)] px-2 py-2 text-left transition-colors hover:bg-muted"
+                    className="flex w-full items-center gap-2.5 rounded-[var(--radius-md,12px)] px-2 py-2 text-left transition-colors hover:bg-foreground/6"
                   >
                     <div className="relative">
                       <div className="flex size-8 items-center justify-center rounded-full bg-muted text-sm font-medium">

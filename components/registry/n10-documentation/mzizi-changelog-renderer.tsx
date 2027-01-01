@@ -70,9 +70,9 @@ export function ChangelogRenderer({ entries, className }: ChangelogRendererProps
       aria-label="Changelog"
     >
       {entries.map((entry) => (
-        <article key={entry.version} className="relative border-l-2 border-border pl-6">
-          {/* Timeline dot */}
-          <div className="absolute top-1 -left-[5px] size-2 rounded-full bg-primary" />
+        <article key={entry.version} className="relative pl-6">
+          {/* The entry's dot */}
+          <div className="absolute top-2 left-0 size-2 rounded-full bg-primary" />
 
           {/* Version + date */}
           <div className="flex flex-wrap items-baseline gap-3">

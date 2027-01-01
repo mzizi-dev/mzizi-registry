@@ -29,7 +29,7 @@ function FontSettingsPanel({ settings, onChange, className, ...props }: FontSett
       data-slot="font-settings-panel"
       data-portal="https://mzizi.dev/components/font-settings-panel"
       className={cn(
-        "space-y-4 rounded-[var(--radius-xl,17px)] border border-border bg-card p-5",
+        "space-y-4 rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ function FontSettingsPanel({ settings, onChange, className, ...props }: FontSett
                 "h-control-lg pointer-coarse:h-touch-min flex-1 rounded-full text-sm font-medium transition-colors",
                 settings.fontFamily === f.key
                   ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground"
+                  : "bg-secondary text-muted-foreground"
               )}
               style={{ fontFamily: f.family }}
             >

@@ -121,7 +121,7 @@ function PlanSummary({
       data-status={status}
       aria-labelledby={`${id}-title`}
       className={cn(
-        "rounded-md border border-border bg-card p-5 text-card-foreground",
+        "rounded-md shadow-soft bg-card p-5 text-card-foreground",
         className,
       )}
     >

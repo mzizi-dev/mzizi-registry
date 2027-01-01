@@ -57,7 +57,7 @@ function AudioPlayer({
       data-slot="audio-player"
       data-portal="https://mzizi.dev/components/audio-player"
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 ring-1 ring-foreground/10",
+        "flex items-center gap-3 rounded-[var(--radius-xl,17px)] bg-card px-4 py-3 shadow-soft",
         className
       )}
       {...props}
@@ -102,7 +102,7 @@ function AudioPlayer({
       </div>
       <button
         onClick={cycleSpeed}
-        className="shrink-0 rounded-[var(--radius-md,12px)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="shrink-0 rounded-[var(--radius-md,12px)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
       >
         {speed}x
       </button>

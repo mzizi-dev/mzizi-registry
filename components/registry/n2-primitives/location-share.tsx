@@ -27,7 +27,7 @@ function LocationShare({
       data-slot="location-share"
       data-portal="https://mzizi.dev/components/location-share"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg,14px)] border border-border bg-card",
+        "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onOpen && "cursor-pointer",
         className
       )}

@@ -35,7 +35,7 @@ function FeatureFlagToggle({
       data-slot="feature-flag-toggle"
       data-portal="https://mzizi.dev/components/feature-flag-toggle"
       className={cn(
-        "flex items-center gap-4 rounded-[var(--radius-lg,14px)] border border-border bg-card px-4 py-3",
+        "flex items-center gap-4 rounded-[var(--radius-lg,14px)] shadow-soft bg-card px-4 py-3",
         className
       )}
       {...props}

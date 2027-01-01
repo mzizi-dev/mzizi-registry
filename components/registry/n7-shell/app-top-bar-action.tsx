@@ -21,7 +21,7 @@ interface TopBarActionProps {
 }
 
 const cls =
-  "inline-flex h-control-sm min-w-control-sm shrink-0 items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted pointer-coarse:h-touch-min pointer-coarse:min-w-touch-min"
+  "inline-flex h-control-sm min-w-control-sm shrink-0 items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted pointer-coarse:h-touch-min pointer-coarse:min-w-touch-min"
 
 function TopBarAction({ label, icon, href, external = false, popovertarget, current = false }: TopBarActionProps) {
   const labelClass = icon ? "sr-only sm:not-sr-only" : ""

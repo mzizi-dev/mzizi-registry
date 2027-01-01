@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { RotateCcw, Sparkles } from "@/lib/icons"
 
 type CameraMode = "photo" | "video" | "story"
 
@@ -66,7 +67,7 @@ function CameraViewfinder({
             aria-label="Flip camera"
             className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm"
           >
-            ↺
+            <RotateCcw className="size-5" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -79,7 +80,7 @@ function CameraViewfinder({
             aria-label="Effects"
             className="flex size-10 items-center justify-center rounded-full bg-white/10 text-xs text-white backdrop-blur-sm"
           >
-            ✨
+            <Sparkles className="size-5" aria-hidden="true" />
           </button>
         )}
 

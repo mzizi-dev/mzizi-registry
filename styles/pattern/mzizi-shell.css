@@ -12,9 +12,10 @@
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
- *   --background --border --card --foreground --muted --muted-foreground
- *   --popover --popover-foreground --primary --primary-foreground --ring
- *   --space-page-x --space-pill-x-dense
+ *   --background --border --card --elevation-2xl --elevation-lg --foreground
+ *   --muted --muted-foreground --popover --popover-foreground --primary
+ *   --primary-foreground --ring --secondary --space-page-x
+ *   --space-pill-x-dense
  * ════════════════════════════════════════════════════════════════════════════ */
 
 :where(:root) { --shell-accent: var(--primary); }
@@ -88,7 +89,7 @@
   border-radius: 9999px;
   background-color: transparent;
   color: var(--muted-foreground);
-  &:hover { background-color: var(--muted); color: var(--foreground); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); }
   & > svg { width: min(1.5rem, 28px); height: min(1.5rem, 28px); }
 }
 [data-slot="header-collapse-label"] { display: none; }
@@ -159,7 +160,8 @@
   color: var(--muted-foreground);
   font-size: 0.875rem;
   font-weight: 500;
-  &:hover, &[aria-current="page"] { background-color: var(--muted); color: var(--foreground); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); }
+  &[aria-current="page"] { background-color: var(--muted); color: var(--foreground); }
 }
 
 [data-slot="header-end"] {
@@ -251,7 +253,7 @@
   color: var(--popover-foreground);
   font-size: 0.875rem;
   line-height: 1.5;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--elevation-lg);
 }
 [data-slot="account-panel-person"],
 [data-slot="account-panel-actions"] { padding: 0.875rem; }
@@ -304,7 +306,7 @@
   font-size: 0.875rem;
   text-decoration: none;
   white-space: nowrap;
-  &:hover { background-color: var(--muted); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   &[aria-current="page"] {
     border-bottom-color: var(--shell-accent);
     color: color-mix(in oklab, var(--shell-accent) 85%, var(--foreground)); /* 4.5:1 on the page, copper too */
@@ -358,7 +360,7 @@
   border: 1px solid var(--border);
   border-radius: 9999px;
   background-color: var(--card);
-  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
+  box-shadow: var(--elevation-lg);
 }
 
 /* Each place is one button that holds its icon and its name, and the places share the pill equally,
@@ -417,10 +419,10 @@
   padding: 0; /* mzizi-spacing-exempt: an icon alone, centred in its round button */
   border: 1px solid var(--border);
   background-color: var(--card);
-  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
+  box-shadow: var(--elevation-lg);
   &[aria-current="page"] {
     background-color: var(--muted);
-    box-shadow: inset 0 0 0 min(0.3125rem, 5px) var(--card), 0 8px 24px -10px rgb(0 0 0 / 0.25);
+    box-shadow: inset 0 0 0 min(0.3125rem, 5px) var(--card), var(--elevation-lg);
   }
   & > [data-slot="bottom-nav-label"] {
     position: absolute;
@@ -545,7 +547,7 @@
   color: var(--foreground);
   font-size: 0.875rem;
   line-height: 1.5;
-  box-shadow: 0 27px 51px -12px rgb(0 0 0 / 0.25);
+  box-shadow: var(--elevation-2xl);
   &[data-size="compact"] {
     display: flex;
     align-items: center;
@@ -621,9 +623,9 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
   &:hover { background-color: color-mix(in oklab, var(--primary) 90%, transparent); }
 }
 [data-slot="update-prompt-later"] {
-  background-color: var(--muted);
+  background-color: var(--secondary);
   color: var(--foreground);
-  &:hover { background-color: color-mix(in oklab, var(--muted) 80%, transparent); }
+  &:hover { background-color: color-mix(in oklab, var(--secondary) 80%, transparent); }
 }
 [data-size="compact"] > [data-slot="update-prompt-actions"] > button {
   flex: none;
@@ -632,7 +634,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 }
 [data-size="compact"] [data-slot="update-prompt-later"] {
   background-color: transparent;
-  &:hover { background-color: var(--muted); }
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
 }
 
 /* ── AppShell's sidebar, beside that header ──────────────────────────────── */

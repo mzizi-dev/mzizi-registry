@@ -52,7 +52,7 @@ function Pagination({
             <li>
               {page > 1 ? (
                 <a
-                  className={`${link} hover:bg-muted`}
+                  className={`${link} hover:bg-foreground/6`}
                   href={withParams(url, { page: page - 1 })}
                   rel="prev"
                 >
@@ -76,7 +76,7 @@ function Pagination({
                 )}
                 <li>
                   <a
-                    className={`${link} ${p === page ? "bg-foreground text-background" : "hover:bg-muted"}`}
+                    className={`${link} ${p === page ? "bg-foreground text-background" : "hover:bg-foreground/6"}`}
                     href={withParams(url, { page: p })}
                     aria-current={p === page ? "page" : undefined}
                     aria-label={`Page ${p}`}
@@ -89,7 +89,7 @@ function Pagination({
             <li>
               {page < pageCount ? (
                 <a
-                  className={`${link} hover:bg-muted`}
+                  className={`${link} hover:bg-foreground/6`}
                   href={withParams(url, { page: page + 1 })}
                   rel="next"
                 >

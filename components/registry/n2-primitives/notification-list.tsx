@@ -89,7 +89,7 @@ function NotificationRow({
     <div
       data-slot="notification-item"
       className={cn(
-        "flex items-start gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-muted/50",
+        "flex items-start gap-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5 transition-colors hover:bg-foreground/6",
         !notification.read && "bg-muted/30"
       )}
       onMouseEnter={() => {

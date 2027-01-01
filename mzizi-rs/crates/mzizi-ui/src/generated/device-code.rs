@@ -99,7 +99,7 @@ pub mod text {
 /// The class strings, identical to `DEVICE_CODE_CLASSES` in `device-code-format.ts`.
 pub mod classes {
     /// The root.
-    pub const ROOT: &str = "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] border border-border bg-card text-center text-card-foreground";
+    pub const ROOT: &str = "group/device-code flex w-full flex-col items-center rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-center text-card-foreground";
     /// The root, by size: phone, tv.
     pub const ROOT_SIZE: [&str; 2] = ["max-w-sm gap-6 p-6", "gap-10 p-10"];
     /// The pending panel, by size.

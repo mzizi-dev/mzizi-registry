@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 interface SubscriptionGateProps extends React.ComponentProps<"div"> {
@@ -79,7 +80,7 @@ function SubscriptionGate({
           <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
             {features.map((f, i) => (
               <li key={i} className="flex items-center gap-2">
-                <span className="text-[var(--status-success,#22C55E)]">✓</span>
+                <Check className="size-4 shrink-0 text-[var(--status-success,#22C55E)]" aria-hidden="true" />
                 {f}
               </li>
             ))}

@@ -47,7 +47,7 @@ function TokenBalanceCard({
       data-slot="token-balance-card"
       data-portal="https://mzizi.dev/components/token-balance-card"
       role="article"
-      className={cn("rounded-[var(--radius-xl,17px)] border border-border bg-card p-5", className)}
+      className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
       {totalFiatValue !== undefined && (
