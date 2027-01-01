@@ -271,6 +271,9 @@ importers:
       jsdom:
         specifier: '>=30.1.3'
         version: 30.1.3(@noble/hashes@1.8.0)
+      lightningcss:
+        specifier: '>=1.33.0'
+        version: 1.33.0
       lint-staged:
         specifier: '>=17.5.1'
         version: 17.5.1

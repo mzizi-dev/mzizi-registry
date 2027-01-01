@@ -4,6 +4,7 @@
  *
  *   past     a fingerprint of every version of every installable file that a release had, by file name.
  *            A project's file with one of these is Mzizi's own, old and untouched, so it is safe to replace
+ *   installed  where a part lands when that is not its own name, and the part
  *   tokens   for each theme, every token with its value now and each value it had before
  *   retired  token names that no longer exist, and what to use
  *   banned   styles Mzizi no longer allows, each a pattern with its reason
@@ -98,6 +99,16 @@ const past = new Map(Object.entries(old.past).map(([k, v]) => [k, new Set(v)]))
 for (const [sha, files] of blobs)
   for (const name of files) past.set(name, (past.get(name) ?? new Set()).add(fingerprint(texts.get(sha))))
 
+// A part that installs under another name than its own: `mzizi-icons` is `lib/icons/index.tsx`.
+const installed = {}
+for (const { name, files = [] } of registry.items)
+  for (const { path, target = path } of files) {
+    if (!INSTALLED.test(target) || basename(target).replace(/\.\w+$/, "") === name) continue
+    installed[target] = name
+    const prints = past.get(basename(path))
+    if (prints) past.set(basename(target), new Set([...(past.get(basename(target)) ?? []), ...prints]))
+  }
+
 const now = readTokens(readFileSync(TOKENS, "utf8"))
 const seen = { light: {}, dark: {}, theme: {} }
 for (const theme of Object.keys(seen))
@@ -150,8 +161,14 @@ const banned = [
 ]
 
 const sorted = (m) => Object.fromEntries([...m].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, [...v].sort()]))
-const { renames = {} } = { renames: JSON.parse(readFileSync("lib/component-renames.json", "utf8")) }
-const doc = { format: 1, through: version, past: sorted(past), tokens, retired, banned, renames: renames.renames ?? renames }
+// Names from before lib/component-renames.json, and one that only a release note had. The other parts of
+// 4.0.1 with a new name (`event-card`, `user-menu`) are words an app may use for a file of its own.
+const renames = {
+  ...JSON.parse(readFileSync("lib/component-renames.json", "utf8")),
+  ...Object.fromEntries(["header", "footer", "sidebar", "bottom-nav"].map((n) => [`mukoko-${n}`, `mzizi-${n}`])),
+  "app-copy-button": "mzizi-copy-button",
+}
+const doc = { format: 1, through: version, past: sorted(past), installed, tokens, retired, banned, renames }
 writeFileSync(OUT, `${JSON.stringify(doc, null, 1)}\n`)
 const versions = [...past.values()].reduce((n, s) => n + s.size, 0)
 console.log(`✓ ${tags.length} releases: ${versions} versions of ${past.size} files, ${Object.values(tokens).flatMap(Object.values).filter((t) => t.was.length).length} tokens that changed`)

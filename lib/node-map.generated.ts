@@ -367,6 +367,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-chaos": "n8",
   "mzizi-chat-message": "n6",
   "mzizi-chat-styles": "n1",
+  "mzizi-classes": "n1",
   "mzizi-command-palette": "n7",
   "mzizi-commute-card": "n3",
   "mzizi-conformity-check": "n8",

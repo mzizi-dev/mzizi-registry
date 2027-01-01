@@ -46,6 +46,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n1-tokens/docs-shell-styles.css",
   "n1-tokens/mzizi-a11y.tsx",
   "n1-tokens/mzizi-chat-styles.css",
+  "n1-tokens/mzizi-classes.json",
   "n1-tokens/mzizi-data.tsx",
   "n1-tokens/mzizi-dx.ts",
   "n1-tokens/mzizi-floor-styles.css",

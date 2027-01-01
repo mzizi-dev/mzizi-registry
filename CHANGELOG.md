@@ -19,6 +19,7 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 - **An import in a comment is not a dependency.** `/v1/astro/ui-variants` asked for `@bundu/ui` because a comment showed how to import from it.
 - **`docs-shell` is in the list.** It was on `main` in Rust with no entry, so `mz add docs-shell` could not find it (Refs #802).
 - **`mzizi-updates`** is the registry's record of its own past, for `mz update`: a fingerprint of every version of every part since 4.0.1, each token's past values, the styles that are not allowed and the parts with a new name. `pnpm updates:generate` writes it from the release tags when a release is prepared, and CI checks that it knows the version in `package.json`.
+- **No Tailwind needed in an app.** `mzizi-classes` is the style of every utility class a part uses, each a plain rule built with Lightning CSS. `mz add` writes the ones the installed parts use to `styles/mzizi/classes.css` when the app has no Tailwind. 26 of the 51 parts in the sets still carry classes, and arrived unstyled there. `lightningcss` is a development dependency now; it was already installed through Vite.
 - **`pnpm registry:serve`** serves a checkout the way api.mzizi.dev does, so the CLI can be tested against a branch.
 
 An app that installs one of these parts again gets one or more stylesheets with it.

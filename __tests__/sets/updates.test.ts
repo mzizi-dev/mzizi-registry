@@ -58,6 +58,17 @@ describe("what mz update reads", () => {
     }
   })
 
+  test("every part a release had and this tree does not is either renamed or known to be a plain word", () => {
+    // Fewer names than this is fine. A new one means a part was renamed or removed: add it to
+    // lib/component-renames.json, so that an app with the old one is told.
+    const PLAIN = "dashboard-layout detail-layout event-card featured-card listing-card product-card profile-header profile-page profile-settings user-card user-menu"
+    const now = new Set((readdirSync(DIR, { recursive: true }) as string[]).map((f) => f.split("/").at(-1)))
+    const gone = Object.keys(data.past).filter(
+      (f) => /\.(?:tsx|astro)$/.test(f) && f !== "index.tsx" && !now.has(f) && !(f.replace(/\.\w+$/, "") in data.renames)
+    )
+    expect(gone.filter((f) => !PLAIN.split(" ").includes(f.replace(/\.\w+$/, "")))).toEqual([])
+  })
+
   test("an old name points at a part that is here", () => {
     for (const now of new Set(Object.values(data.renames))) expect(readComponent(now), now).not.toBeNull()
   })
