@@ -23,6 +23,8 @@ function MediaFilterStrip({
   className,
   ...props
 }: MediaFilterStripProps) {
+  // With no filters there is nothing to choose, so it leaves its room to the picture.
+  if (filters.length === 0) return null
   return (
     <div
       data-slot="media-filter-strip"

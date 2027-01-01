@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Check, CheckCheck, Clock } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 type DeliveryStatus = "sending" | "sent" | "delivered" | "read"
@@ -25,6 +26,10 @@ const deliveryIcons: Record<
 interface MziziMessageBubbleProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the message didn't come, or was taken away. */
+  state?: "failed" | "missing"
+  /** Asks for the message again. Without it the failed version has no button. */
+  onRetry?: () => void
   content: string
   variant?: BubbleVariant
   timestamp?: string
@@ -39,6 +44,8 @@ interface MziziMessageBubbleProps {
 
 function MziziMessageBubble({
   loading = false,
+  state,
+  onRetry,
   content,
   variant = "received",
   timestamp,
@@ -112,12 +119,19 @@ function MziziMessageBubble({
         <div
           className={cn(
             "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
-            isSent
+            isSent && !state
               ? "rounded-br-md bg-primary text-primary-foreground"
               : "rounded-bl-md bg-card text-foreground shadow-soft"
           )}
         >
-          {content}
+          <SectionErrorBoundary
+            section="This message"
+            size="inline"
+            state={state}
+            onRetry={onRetry}
+          >
+            {content}
+          </SectionErrorBoundary>
         </div>
         {/* Timestamp + delivery status */}
         <div

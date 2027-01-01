@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Plus, Trash2, Eye, EyeOff } from "@/lib/icons"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface EnvVariable {
@@ -14,11 +15,16 @@ interface EnvVariable {
 function EnvEditor({
   variables,
   onChange,
+  emptyTitle = "No variables yet",
+  emptyMessage = "Add the first one below.",
   className,
   ...props
 }: {
   variables: EnvVariable[]
   onChange: (variables: EnvVariable[]) => void
+  /** What it says when `variables` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & Omit<React.ComponentProps<"div">, "onChange">) {
   const [revealed, setRevealed] = React.useState<Set<number>>(new Set())
 
@@ -62,6 +68,9 @@ function EnvEditor({
       className={cn("flex flex-col gap-2", className)}
       {...props}
     >
+      {variables.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      )}
       {variables.map((variable, index) => (
         <div key={index} className="flex items-center gap-2">
           <input

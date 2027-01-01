@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Clock, BookOpen, CheckCircle, AlertTriangle, HelpCircle } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 type FactCheckStatus = "verified" | "disputed" | "unverified" | "false" | "pending"
@@ -25,6 +26,10 @@ const factCheckConfig: Record<
 interface MziziArticleCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the article didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the article again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   excerpt?: string
   image?: string
@@ -40,7 +45,31 @@ interface MziziArticleCardProps {
   className?: string
 }
 
-function MziziArticleCard({
+function MziziArticleCard({ state: asked, onRetry, ...card }: MziziArticleCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title || "This article"}
+      level={4}
+      state={state}
+      onRetry={onRetry}
+    >
+      <ArticleCard {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places the card in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-article-card" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary, in each of its three looks. */
+function ArticleCard({
   loading = false,
   title,
   excerpt,
@@ -55,7 +84,7 @@ function MziziArticleCard({
   variant = "row",
   onClick,
   className,
-}: MziziArticleCardProps) {
+}: Omit<MziziArticleCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("article-card")
   const animStyle = React.useMemo(
     () =>

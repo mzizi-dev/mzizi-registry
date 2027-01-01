@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface CodeTab {
@@ -11,14 +12,26 @@ interface CodeTab {
 
 function CodeTabs({
   tabs,
+  emptyTitle = "No code yet",
+  emptyMessage,
   className,
   ...props
 }: {
   tabs: CodeTab[]
+  /** What it says when `tabs` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & React.ComponentProps<"div">) {
   const [activeIndex, setActiveIndex] = React.useState(0)
 
   const activeTab = tabs[activeIndex]
+
+  if (tabs.length === 0)
+    return (
+      <div data-slot="code-tabs" className={className} {...props}>
+        <EmptyState level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
 
   return (
     <div

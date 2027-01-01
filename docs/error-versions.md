@@ -55,6 +55,12 @@ function Items({ items, emptyTitle, emptyMessage }) {
 6. **Something with panels** (tabs, an accordion, a carousel) holds each panel by itself. If one panel is drawn at a time, pass its id as `resetKey`.
 7. **A list with `renderItem`** holds each row. Copy it from `mzizi-feed-page.tsx`, which also keeps the row's own key.
 
+8. **Keep what is known.** A figure keeps its label and a row keeps its name, and only what didn't come is replaced. `kpi-card.tsx` and `mzizi-conversation-row.tsx` show it.
+9. **Claim nothing that isn't known.** A failed gauge has no 0, a failed task has no box to tick, and a failed check has no "inactive".
+10. **A gate stays shut.** A check that failed lets nobody through, so put the failed version before the line that draws `children`. `__tests__/components/gates-stay-shut.test.tsx` holds every gate to it.
+11. **Say only what failed.** A page that draws its own title or figures above `children` gives `PageErrorBoundary` a `section` and its `onRetry`, or a broken child reads "This page couldn't load".
+12. **Good data brings the part back.** Pass the data as `resetKey`, and `onRetry` to every boundary that can catch a bad row, or Try again only draws the same row again. `__tests__/components/part-comes-back.test.tsx` holds the pages to both.
+
 Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDependencies` in `registry.json`, or `mz add` won't bring them.
 
 ## How to write it in Rust and Astro
@@ -77,4 +83,4 @@ It is the soft card's, in both themes: no red, no edge down one side, the icon a
 
 ## The test
 
-Add the part to `PARTS` in `__tests__/components/error-versions.test.tsx`. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.
+Add the part to `PARTS` in `__tests__/components/error-versions.test.tsx`. Where one row or one panel fails by itself, `breaks` names it and `keeps` is what must still be there. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.

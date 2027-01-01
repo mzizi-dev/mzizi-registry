@@ -12,22 +12,9 @@ import { ChartContainer } from "@/components/registry/n2-primitives/chart"
 import { log } from "@/lib/observability"
 import { onSectionError } from "@/lib/section-error"
 
+import { Broken, FAMILY_PARTS, type Versions } from "../fixtures/resilience/family-versions"
+
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-
-interface Versions {
-  /** What the part is called by default: "<name> couldn't load". */
-  name: string
-  /** The request went wrong. */
-  failed?: (props: { state: "failed" | "missing"; onRetry?: () => void }) => React.ReactNode
-  /** The list has nothing in it, and the title it then shows. */
-  empty?: { title: string; draw: () => React.ReactNode }
-  /** Something the app gave it throws, or a record has something missing. */
-  broken?: () => React.ReactNode
-}
-
-const Broken = (): React.ReactNode => {
-  throw new Error("connect postgres://admin@10.0.0.4")
-}
 
 const PARTS: Record<string, Versions> = {
   "activity-feed": {
@@ -49,6 +36,7 @@ const PARTS: Record<string, Versions> = {
       </ChartContainer>
     ),
   },
+  ...FAMILY_PARTS,
 }
 
 const mounted: Root[] = []
@@ -83,12 +71,15 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe.each(Object.entries(PARTS))("%s", (_part, { name, failed, empty, broken }) => {
+describe.each(Object.entries(PARTS))("%s", (_part, { name, inline, failed, empty, broken, breaks, keeps }) => {
   if (failed) {
     it("says that it couldn't load, and asks again", () => {
       const onRetry = vi.fn()
       const box = render(failed({ state: "failed", onRetry }))
-      expect(box.querySelector('[role="alert"]')?.textContent).toContain(`${name} couldn't load`)
+      const said = inline
+        ? box.querySelector('[data-slot="section-error-boundary"] button')?.getAttribute("aria-label")
+        : box.querySelector('[role="alert"]')?.textContent
+      expect(said).toContain(`${name} couldn't load`)
       act(() => box.querySelector<HTMLElement>('[data-slot="section-error-boundary"] button')?.click())
       expect(onRetry).toHaveBeenCalledOnce()
     })
@@ -114,7 +105,8 @@ describe.each(Object.entries(PARTS))("%s", (_part, { name, failed, empty, broken
         </>
       )
       expect(box.querySelector("#beside")).not.toBeNull()
-      expect(reports).toEqual([name])
+      expect(reports).toEqual([breaks ?? name])
+      if (keeps) expect(box.textContent).toContain(keeps)
       expect(box.textContent).not.toContain("postgres")
     })
   }

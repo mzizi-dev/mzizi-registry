@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    ARC GAUGE — Layer 2 Primitive
@@ -27,8 +28,12 @@ interface ArcGaugeProps {
   size?: number
   /** Loading state */
   loading?: boolean
-  /** Accessible label */
+  /** Accessible label. Name what is measured: a failed gauge says "<ariaLabel> couldn't load". */
   ariaLabel?: string
+  /** Draws the failed or the not found version: the reading didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the reading again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -40,6 +45,8 @@ export function ArcGauge({
   size = 72,
   loading = false,
   ariaLabel,
+  state,
+  onRetry,
   className,
 }: ArcGaugeProps) {
   const filled = (Math.max(0, Math.min(100, percent)) / 100) * ARC_LEN
@@ -53,6 +60,27 @@ export function ArcGauge({
         className={cn("animate-pulse rounded-full bg-muted", className)}
         style={{ width: size, height: size }}
       />
+    )
+  }
+
+  // No meter without a reading: an arc at nothing would say that the value is 0.
+  if (state) {
+    return (
+      <div
+        data-slot="arc-gauge"
+        className={cn(
+          "flex max-w-full items-center justify-center text-center text-sm text-muted-foreground",
+          className
+        )}
+        style={{ minWidth: size, minHeight: size }}
+      >
+        <SectionErrorBoundary
+          section={ariaLabel ?? "The reading"}
+          size="inline"
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
     )
   }
 

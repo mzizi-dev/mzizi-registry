@@ -19,6 +19,7 @@ import {
   type Plugin,
 } from "chart.js"
 import { Chart } from "react-chartjs-2"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 import { resolveColor } from "@/lib/tokens"
 
@@ -63,7 +64,12 @@ interface CanvasChartProps<T extends ChartType = ChartType> {
   plugins?: Plugin<T>[]
   config: CanvasChartConfig
   loading?: boolean
+  /** What the chart is called: "<ariaLabel> couldn't load" (default "Chart"). */
   ariaLabel?: string
+  /** Draws the failed or the not found version: the request for its data went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -82,16 +88,14 @@ function resolveConfigColors(config: CanvasChartConfig): Record<string, string> 
   return resolved
 }
 
-export function CanvasChart<T extends ChartType = ChartType>({
+/** Drawn inside the boundary, so data that the chart can't draw takes only the chart's own room. */
+function Canvas<T extends ChartType>({
   type,
   data,
   options,
   plugins,
   config,
-  loading = false,
-  ariaLabel = "Chart",
-  className,
-}: CanvasChartProps<T>) {
+}: Pick<CanvasChartProps<T>, "type" | "data" | "options" | "plugins" | "config">) {
   const chartRef = React.useRef<ChartJS<T>>(null)
   const resolvedColors = resolveConfigColors(config)
   const colorHash = Object.values(resolvedColors).join(",")
@@ -131,6 +135,21 @@ export function CanvasChart<T extends ChartType = ChartType>({
     return { ...base, ...options } as ChartOptions<T>
   }, [options, isMobile, colorHash])
 
+  return <Chart ref={chartRef} type={type} data={data} options={mergedOptions} plugins={plugins} />
+}
+
+export function CanvasChart<T extends ChartType = ChartType>({
+  type,
+  data,
+  options,
+  plugins,
+  config,
+  loading = false,
+  ariaLabel = "Chart",
+  state,
+  onRetry,
+  className,
+}: CanvasChartProps<T>) {
   if (loading) {
     return (
       <div
@@ -156,8 +175,13 @@ export function CanvasChart<T extends ChartType = ChartType>({
   }
 
   return (
-    <div data-slot="canvas-chart" role="img" aria-label={ariaLabel} className={className}>
-      <Chart ref={chartRef} type={type} data={data} options={mergedOptions} plugins={plugins} />
+    <div data-slot="canvas-chart" className={className}>
+      <SectionErrorBoundary section={ariaLabel} look="plain" state={state} onRetry={onRetry}>
+        {/* The picture is in here: what fails has words and a button, and a picture has neither. */}
+        <div role="img" aria-label={ariaLabel} className="size-full">
+          <Canvas type={type} data={data} options={options} plugins={plugins} config={config} />
+        </div>
+      </SectionErrorBoundary>
     </div>
   )
 }

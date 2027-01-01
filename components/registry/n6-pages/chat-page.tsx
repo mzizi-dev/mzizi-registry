@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ArrowLeft } from "@/lib/icons"
 
 interface ChatPageProps {
@@ -13,6 +14,10 @@ interface ChatPageProps {
   inputArea?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the messages didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the messages again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -25,6 +30,8 @@ export function ChatPage({
   inputArea,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: ChatPageProps) {
   const { motion } = useMziziHarness("chat-page")
@@ -80,9 +87,17 @@ export function ChatPage({
           </div>
         </header>
       )}
-      <div className="flex-1 overflow-y-auto p-4">{children}</div>
+      <div className="flex-1 overflow-y-auto p-4">
+        <SectionErrorBoundary section={title ?? "Messages"} state={state} onRetry={onRetry}>
+          <PageErrorBoundary section={title ?? "Messages"} onRetry={onRetry}>{children}</PageErrorBoundary>
+        </SectionErrorBoundary>
+      </div>
       {variant === "conversation" && inputArea && (
-        <footer className="border-t border-border p-3">{inputArea}</footer>
+        <footer className="border-t border-border p-3">
+          <SectionErrorBoundary section="The message box" size="inline">
+            {inputArea}
+          </SectionErrorBoundary>
+        </footer>
       )}
     </main>
   )

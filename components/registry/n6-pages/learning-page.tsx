@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface LearningPageProps {
   courseName?: string
   progress?: number
@@ -9,6 +10,10 @@ interface LearningPageProps {
   sidebar?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the lesson didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the lesson again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function LearningPage({
@@ -18,6 +23,8 @@ export function LearningPage({
   sidebar,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: LearningPageProps) {
   const { motion } = useMziziHarness("learning-page")
@@ -54,7 +61,9 @@ export function LearningPage({
     >
       {sidebar && (
         <aside className="w-full border-r border-border p-4 lg:h-screen lg:w-72 lg:overflow-y-auto">
-          {sidebar}
+          <SectionErrorBoundary section="The list of lessons">
+            {sidebar}
+          </SectionErrorBoundary>
         </aside>
       )}
       <div className="flex-1 p-4">
@@ -68,7 +77,11 @@ export function LearningPage({
           </div>
         )}
         {lessonTitle && <h1 className="mt-4 text-xl font-bold">{lessonTitle}</h1>}
-        <div className="mt-6">{children}</div>
+        <div className="mt-6">
+          <SectionErrorBoundary section="This lesson" state={state} onRetry={onRetry}>
+            <PageErrorBoundary section="This lesson" onRetry={onRetry}>{children}</PageErrorBoundary>
+          </SectionErrorBoundary>
+        </div>
       </div>
     </main>
   )

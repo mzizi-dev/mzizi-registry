@@ -18,6 +18,8 @@ import {
   Minus,
   Plus,
 } from "@/lib/icons"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 /**
@@ -125,41 +127,29 @@ interface GalleryImage {
 interface MziziImageGalleryProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** What this is called where it stands: "<label> couldn't load" (default "Photos"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `images` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the photos again. Without it the failed version has no button. */
+  onRetry?: () => void
   images: GalleryImage[]
+  /** What it says when `images` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
   maxVisible?: number
   onImageTap?: (index: number) => void
   className?: string
 }
 
-export function MziziImageGallery({
-  loading = false,
+/** Drawn inside the boundary, so a photo with something missing takes only the gallery's own room. */
+function Gallery({
+  label,
   images,
   maxVisible = 4,
   onImageTap,
   className,
-}: MziziImageGalleryProps) {
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-image-gallery"
-        data-portal="https://mzizi.dev/components/mzizi-image-gallery"
-        data-loading
-        role="group"
-        aria-label="Image gallery"
-        className={cn(
-          "grid animate-pulse gap-2 overflow-hidden rounded-[var(--radius-lg,14px)]",
-          className
-        )}
-      >
-        <div className="aspect-video bg-muted" />
-        <div className="grid grid-cols-3 gap-2">
-          <div className="aspect-square bg-muted" />
-          <div className="aspect-square bg-muted" />
-          <div className="aspect-square bg-muted" />
-        </div>
-      </div>
-    )
-
+}: Pick<MziziImageGalleryProps, "label" | "images" | "maxVisible" | "onImageTap" | "className">) {
   const visible = images.slice(0, maxVisible)
   const remaining = Math.max(images.length - maxVisible, 0)
   const count = visible.length
@@ -177,7 +167,7 @@ export function MziziImageGallery({
     <div
       data-slot="mzizi-image-gallery"
       role="group"
-      aria-label="Image gallery"
+      aria-label={label}
       className={cn(
         "grid gap-2 overflow-hidden rounded-[var(--radius-card,14px)]",
         gridClass,
@@ -216,6 +206,65 @@ export function MziziImageGallery({
   )
 }
 
+export function MziziImageGallery({
+  loading = false,
+  label,
+  state,
+  onRetry,
+  images,
+  emptyTitle = "No photos yet",
+  emptyMessage,
+  maxVisible = 4,
+  onImageTap,
+  className,
+}: MziziImageGalleryProps) {
+  const name = label ?? "Image gallery"
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-image-gallery"
+        data-portal="https://mzizi.dev/components/mzizi-image-gallery"
+        data-loading
+        role="group"
+        aria-label={name}
+        className={cn(
+          "grid animate-pulse gap-2 overflow-hidden rounded-[var(--radius-lg,14px)]",
+          className
+        )}
+      >
+        <div className="aspect-video bg-muted" />
+        <div className="grid grid-cols-3 gap-2">
+          <div className="aspect-square bg-muted" />
+          <div className="aspect-square bg-muted" />
+          <div className="aspect-square bg-muted" />
+        </div>
+      </div>
+    )
+
+  if (state || images?.length === 0)
+    return (
+      <div data-slot="mzizi-image-gallery" className={className}>
+        {state ? (
+          <SectionErrorBoundary section={label ?? "Photos"} state={state} onRetry={onRetry} />
+        ) : (
+          <EmptyState icon="inbox" title={emptyTitle} message={emptyMessage} />
+        )}
+      </div>
+    )
+
+  return (
+    <SectionErrorBoundary section={label ?? "Photos"} onRetry={onRetry} resetKey={images}>
+      <Gallery
+        label={name}
+        images={images}
+        maxVisible={maxVisible}
+        onImageTap={onImageTap}
+        className={className}
+      />
+    </SectionErrorBoundary>
+  )
+}
+
 // ─── 2. READER MODE ────────────────────────────────────────
 // Long-form content reader for articles and novel chapters.
 
@@ -227,8 +276,22 @@ interface MziziReaderModeProps {
   author?: string
   publishedAt?: string
   estimatedReadTime?: string
+  /** Draws the failed or the not found version: the text didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the text again. Without it the failed version has no button. */
+  onRetry?: () => void
   onClose?: () => void
   className?: string
+}
+
+function ReaderText({ html, style }: { html: string; style: React.CSSProperties }) {
+  return (
+    <div
+      className="mt-8 font-serif"
+      style={style}
+      dangerouslySetInnerHTML={{ __html: sanitize(html) /* nosemgrep (DOMPurify, above) */ }}
+    />
+  )
 }
 
 export function MziziReaderMode({
@@ -237,6 +300,8 @@ export function MziziReaderMode({
   author,
   publishedAt,
   estimatedReadTime,
+  state,
+  onRetry,
   onClose,
   className,
 }: MziziReaderModeProps) {
@@ -326,11 +391,10 @@ export function MziziReaderMode({
             {publishedAt && <span>· {publishedAt}</span>}
           </div>
         )}
-        <div
-          className="mt-8 font-serif"
-          style={{ fontSize, lineHeight }}
-          dangerouslySetInnerHTML={{ __html: sanitize(content) /* nosemgrep (DOMPurify, above) */ }}
-        />
+        {/* The bar above keeps its close button, whatever happens to the text. */}
+        <SectionErrorBoundary section="The text" state={state} onRetry={onRetry}>
+          <ReaderText html={content} style={{ fontSize, lineHeight }} />
+        </SectionErrorBoundary>
       </article>
     </div>
   )
@@ -363,7 +427,16 @@ const mediaIcons: Record<MediaType, React.ComponentType<React.SVGProps<SVGSVGEle
   location: MapPin,
 }
 
-export function MziziMediaMessage({
+/** One attachment that can't be drawn leaves the chat around it. */
+export function MziziMediaMessage(props: MziziMediaMessageProps) {
+  return (
+    <SectionErrorBoundary section="This attachment" size="inline">
+      <MediaMessage {...props} />
+    </SectionErrorBoundary>
+  )
+}
+
+function MediaMessage({
   type,
   src,
   fileName,

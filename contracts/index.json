@@ -212,7 +212,7 @@
     {
       "name": "app/detail-panel",
       "title": "DetailPanel",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/detail-panel.contract.json",
       "astro": "app-detail-panel",
       "tsx": "app-detail-panel",

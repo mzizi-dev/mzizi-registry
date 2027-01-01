@@ -625,7 +625,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Analytics dashboard page. KPI cards, time-series charts, data tables, date range picker, export controls. Used by Mukoko Console, Nyuchi Web Services, and B2B partners. Open data compatible — sections can be made public. Competitors: Grafana, Google Analytics, Metabase.",
-      "docs": "Use it for: events, news, console, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add analytics-dashboard-page",
+      "docs": "Use it for: events, news, console, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add analytics-dashboard-page",
       "files": [
         {
           "path": "components/registry/n6-pages/analytics-dashboard-page.tsx",
@@ -638,14 +638,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -653,7 +655,10 @@
         "variants": ["default", "loading"]
       },
       "name": "analytics-dashboard-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Analytics Dashboard Page",
       "type": "registry:ui"
     },
@@ -726,7 +731,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "API explorer/playground page. Endpoint browser, request builder, response viewer, auth token input. For Nyuchi Web Services API docs. Competitors: Swagger UI, Postman, Stripe API Reference.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add api-explorer-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add api-explorer-page",
       "files": [
         {
           "path": "components/registry/n6-pages/api-explorer-page.tsx",
@@ -739,14 +744,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -754,7 +761,10 @@
         "variants": ["default", "loading"]
       },
       "name": "api-explorer-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "API Explorer Page",
       "type": "registry:ui"
     },
@@ -1207,7 +1217,7 @@
       "categories": ["app", "primitives"],
       "dependencies": [],
       "description": "One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions. Used beside a DataTable and for single-record sections.",
-      "docs": "Use it for: One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions (Mzizi Dashboard Standard).\nIncludes: A <section> labelled by its heading., Empty values read \"Not set\"., The record is text in a <pre>, never markup..\nAccessibility: aria-labelledby to the heading..\nInstall: npx @nyuchi/mzizi-cli add app-detail-panel",
+      "docs": "Use it for: One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions (Mzizi Dashboard Standard).\nIncludes: A <section> labelled by its heading., Empty values read \"Not set\"., The record is text in a <pre>, never markup., Says so when it is empty.\nAccessibility: aria-labelledby to the heading..\nInstall: npx @nyuchi/mzizi-cli add app-detail-panel",
       "files": [
         {
           "path": "components/registry/n2-primitives/app-detail-panel.tsx",
@@ -1222,7 +1232,8 @@
         "features": [
           "A <section> labelled by its heading.",
           "Empty values read \"Not set\".",
-          "The record is text in a <pre>, never markup."
+          "The record is text in a <pre>, never markup.",
+          "Says so when it is empty"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -1234,7 +1245,8 @@
       "name": "app-detail-panel",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/ui-utils",
-        "https://api.mzizi.dev/v1/ui/ui-variants"
+        "https://api.mzizi.dev/v1/ui/ui-variants",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "App Detail Panel",
       "type": "registry:ui"
@@ -2339,7 +2351,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "SVG radial arc gauge (270° sweep, open at bottom). Displays a percentage value as a filled arc with the value text centered inside. Uses stroke-dasharray animation. Proper role=\"meter\" with aria-valuenow/min/max. Used for UV index, trust scores, completion percentages, health metrics, battery levels — any bounded numeric value. Production-proven in mukoko-weather MetricCard.",
-      "docs": "Use it for: planner, wallet, transport.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add arc-gauge",
+      "docs": "Use it for: planner, wallet, transport.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add arc-gauge",
       "files": [
         {
           "path": "components/registry/n2-primitives/arc-gauge.tsx",
@@ -2348,16 +2360,27 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["planner", "wallet", "transport"],
         "variants": ["default", "sm", "lg"]
       },
       "name": "arc-gauge",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/utils"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Arc Gauge",
       "type": "registry:ui"
     },
@@ -2399,7 +2422,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Article/news reading page. Hero image, headline, author, read time, content body, source badge, related articles. Competitors: Medium, BBC, Al Jazeera.",
-      "docs": "Use it for: pulse, bytes, news.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add article-page",
+      "docs": "Use it for: pulse, bytes, news.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add article-page",
       "files": [
         {
           "path": "components/registry/n6-pages/article-page.tsx",
@@ -2412,14 +2435,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -2427,7 +2452,10 @@
         "variants": ["default", "loading"]
       },
       "name": "article-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Article Page",
       "type": "registry:ui"
     },
@@ -3380,7 +3408,7 @@
       "categories": ["primitives"],
       "dependencies": ["chart.js", "react-chartjs-2"],
       "description": "Chart.js Canvas-based chart renderer for data-heavy dashboards. Use INSTEAD of the Recharts chart when you have 100+ data points per chart or multiple charts per page. Canvas renders everything to a single DOM element regardless of data volume, while SVG (Recharts) creates a DOM node per data point. Includes CSS variable resolution for Canvas 2D context (which cannot read var() natively), theme-aware color fallbacks, mobile performance optimisation (reduced DPR, disabled animations), and automatic Chart.js instance cleanup on unmount to prevent canvas memory leaks. Production-proven in mukoko-weather with 7 charts × 365 data points.",
-      "docs": "Use it for: events, planner, news.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add canvas-chart",
+      "docs": "Use it for: events, planner, news.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add canvas-chart",
       "files": [
         {
           "path": "components/registry/n2-primitives/canvas-chart.tsx",
@@ -3389,9 +3417,17 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["events", "planner", "news"],
@@ -3400,7 +3436,8 @@
       "name": "canvas-chart",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-tokens",
-        "https://api.mzizi.dev/v1/ui/mzizi-tokens-typescript"
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-typescript",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Canvas Chart",
       "type": "registry:ui"
@@ -3693,7 +3730,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Table of contents / chapter navigation for serialized works. Shows chapter titles, word counts, publish dates, and locked/unlocked status for subscription-gated content. Maps to novels.chapter table.",
-      "docs": "Use it for: novels.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add chapter-list",
+      "docs": "Use it for: novels.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add chapter-list",
       "files": [
         {
           "path": "components/registry/n3-brand/chapter-list.tsx",
@@ -3704,7 +3741,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["novels"],
@@ -3713,7 +3754,8 @@
       "name": "chapter-list",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/accordion",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "Chapter List",
       "type": "registry:ui"
@@ -6416,7 +6458,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Scrollable conversation list with unread counts and active highlight.",
-      "docs": "Use it for: Conversations sidebar in chat layouts, Recent chats list with unread indicators, Customer support inbox display, Message thread navigation with active highlight, AI conversation history browser.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add chat-list",
+      "docs": "Use it for: Conversations sidebar in chat layouts, Recent chats list with unread indicators, Customer support inbox display, Message thread navigation with active highlight, AI conversation history browser.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add chat-list",
       "files": [
         {
           "path": "components/registry/n3-brand/chat-list.tsx",
@@ -6425,9 +6467,18 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -6443,7 +6494,9 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/scroll-area",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Chat List",
       "type": "registry:ui"
@@ -6453,7 +6506,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Chat/messaging page composition. Conversation list or active chat with message input, media attachments, read receipts. Competitors: WhatsApp, Telegram, WeChat.",
-      "docs": "Use it for: campfire, circles.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add chat-page",
+      "docs": "Use it for: campfire, circles.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add chat-page",
       "files": [
         {
           "path": "components/registry/n6-pages/chat-page.tsx",
@@ -6466,14 +6519,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -6483,7 +6538,8 @@
       "name": "chat-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Chat Page",
       "type": "registry:ui"
@@ -6739,7 +6795,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Tabbed code display for multiple languages/frameworks.",
-      "docs": "Use it for: Multi-language code examples in docs (JS/Python/Go), Framework-specific component usage examples, Before/after code comparison in migration guides, Client SDK examples across platforms, Request/response pair examples.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-tabs",
+      "docs": "Use it for: Multi-language code examples in docs (JS/Python/Go), Framework-specific component usage examples, Before/after code comparison in migration guides, Client SDK examples across platforms, Request/response pair examples.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-tabs",
       "files": [
         {
           "path": "components/registry/n3-brand/code-tabs.tsx",
@@ -6750,7 +6806,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -6763,7 +6823,7 @@
         "variants": ["default"]
       },
       "name": "code-tabs",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-empty-state"],
       "title": "Code Tabs",
       "type": "registry:ui"
     },
@@ -6984,7 +7044,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Threaded comments with nested replies and actions.",
-      "docs": "Use it for: Comments section below articles and posts, Code review threaded discussions, Product review conversations, Community Q&A with nested responses, Moderated discussion threads.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add comment-thread",
+      "docs": "Use it for: Comments section below articles and posts, Code review threaded discussions, Product review conversations, Community Q&A with nested responses, Moderated discussion threads.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add comment-thread",
       "files": [
         {
           "path": "components/registry/n3-brand/comment-thread.tsx",
@@ -6993,9 +7053,18 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -7008,7 +7077,11 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "comment-thread",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Comment Thread",
       "type": "registry:ui"
     },
@@ -7017,7 +7090,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Nyuchi Console main dashboard. Project overview, resource usage, API traffic, deploy status, quick actions. The control center for Nyuchi Web Services. Competitors: Vercel Dashboard, AWS Console, Cloudflare Dashboard.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add console-dashboard-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add console-dashboard-page",
       "files": [
         {
           "path": "components/registry/n6-pages/console-dashboard-page.tsx",
@@ -7030,14 +7103,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -7045,7 +7120,10 @@
         "variants": ["default", "loading"]
       },
       "name": "console-dashboard-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Console Dashboard Page",
       "type": "registry:ui"
     },
@@ -7361,7 +7439,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Data explorer page for open data. Table browser, SQL/filter builder, column selection, pagination, CSV/JSON export. Used by Nyuchi Open Data platform and B2B partners. Competitors: Metabase, data.gov, Socrata.",
-      "docs": "Use it for: shamwari, console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add data-explorer-page",
+      "docs": "Use it for: shamwari, console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add data-explorer-page",
       "files": [
         {
           "path": "components/registry/n6-pages/data-explorer-page.tsx",
@@ -7374,14 +7452,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -7389,7 +7469,10 @@
         "variants": ["default", "loading"]
       },
       "name": "data-explorer-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Data Explorer Page",
       "type": "registry:ui"
     },
@@ -7630,7 +7713,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Semantic key-value display using dl/dt/dd elements.",
-      "docs": "Use it for: Product specification displays, Settings summary views, Profile detail displays, Order detail metadata, Key-value data presentation with semantic markup.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add description-list",
+      "docs": "Use it for: Product specification displays, Settings summary views, Profile detail displays, Order detail metadata, Key-value data presentation with semantic markup.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add description-list",
       "files": [
         {
           "path": "components/registry/n2-primitives/description-list.tsx",
@@ -7641,7 +7724,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -7654,7 +7741,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "description-list",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
+      ],
       "title": "Description List",
       "type": "registry:ui"
     },
@@ -8665,7 +8755,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["class-variance-authority"],
       "description": "API endpoint display with method badge, path, and description.",
-      "docs": "Use it for: REST API endpoint listing in API reference, Webhook endpoint configuration display, GraphQL query explorer endpoint display, Integration API documentation, Server endpoint admin dashboard.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add endpoint-card",
+      "docs": "Use it for: REST API endpoint listing in API reference, Webhook endpoint configuration display, GraphQL query explorer endpoint display, Integration API documentation, Server endpoint admin dashboard.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add endpoint-card",
       "files": [
         {
           "path": "components/registry/n3-brand/endpoint-card.tsx",
@@ -8674,9 +8764,13 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -8689,7 +8783,9 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "endpoint-card",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Endpoint Card",
       "type": "registry:ui"
     },
@@ -8698,7 +8794,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Key-value environment variable editor with secret masking.",
-      "docs": "Use it for: Environment variable editor in admin panels, Secret configuration with masked values, Feature flag overrides in development environments, API key management interface, Deployment configuration editor.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add env-editor",
+      "docs": "Use it for: Environment variable editor in admin panels, Secret configuration with masked values, Feature flag overrides in development environments, API key management interface, Deployment configuration editor.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add env-editor",
       "files": [
         {
           "path": "components/registry/n3-brand/env-editor.tsx",
@@ -8709,7 +8805,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -8722,7 +8822,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "env-editor",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
+      ],
       "title": "Env Editor",
       "type": "registry:ui"
     },
@@ -9298,7 +9401,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Health dashboard page. Vitals overview, activity rings, medication reminders, upcoming appointments, health score. Competitors: Apple Health, MyFitnessPal, Babylon.",
-      "docs": "Use it for: health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add health-dashboard-page",
+      "docs": "Use it for: health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add health-dashboard-page",
       "files": [
         {
           "path": "components/registry/n6-pages/health-dashboard-page.tsx",
@@ -9311,14 +9414,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -9326,7 +9431,10 @@
         "variants": ["default", "loading"]
       },
       "name": "health-dashboard-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Health Dashboard Page",
       "type": "registry:ui"
     },
@@ -9501,7 +9609,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Simple label + value display row with optional icon. Used on detail pages for key-value information: \"Temperature: 28°C\", \"Location: Harare\", \"Status: Active\". Compact single-line layout with icon left, label middle, value right-aligned. Production-proven in mukoko-weather for atmospheric details.",
-      "docs": "Use it for: events, wallet, places.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add info-row",
+      "docs": "Use it for: events, wallet, places.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add info-row",
       "files": [
         {
           "path": "components/registry/n2-primitives/info-row.tsx",
@@ -9510,16 +9618,27 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["events", "wallet", "places"],
         "variants": ["default", "sm", "lg"]
       },
       "name": "info-row",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/utils"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Info Row",
       "type": "registry:ui"
     },
@@ -9528,7 +9647,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Infrastructure monitoring page. Service health grid, deployment history, resource utilization gauges, incident timeline. For Nyuchi Web Services ops. Competitors: Datadog, New Relic.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add infrastructure-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add infrastructure-page",
       "files": [
         {
           "path": "components/registry/n6-pages/infrastructure-page.tsx",
@@ -9541,14 +9660,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -9556,7 +9677,10 @@
         "variants": ["default", "loading"]
       },
       "name": "infrastructure-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Infrastructure Page",
       "type": "registry:ui"
     },
@@ -9850,7 +9974,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Job board/listings page. Search, filters (location, type, salary, industry), list of job cards. Competitors: LinkedIn, Indeed, Glassdoor.",
-      "docs": "Use it for: jobs.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add job-board-page",
+      "docs": "Use it for: jobs.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add job-board-page",
       "files": [
         {
           "path": "components/registry/n6-pages/job-board-page.tsx",
@@ -9863,14 +9987,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -9878,7 +10004,10 @@
         "variants": ["default", "loading"]
       },
       "name": "job-board-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Job Board Page",
       "type": "registry:ui"
     },
@@ -9986,7 +10115,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Key Performance Indicator card. Displays a metric label, large value, optional change percentage with trend direction. Extracted from analytics-dashboard-page, console-dashboard-page, and wallet-page where the same pattern was repeated inline. Brand-agnostic — uses semantic CSS vars only.",
-      "docs": "Use it for: events, news, console.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add kpi-card",
+      "docs": "Use it for: events, news, console.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add kpi-card",
       "files": [
         {
           "path": "components/registry/n2-primitives/kpi-card.tsx",
@@ -9995,16 +10124,22 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["events", "news", "console"],
         "variants": ["default"]
       },
       "name": "kpi-card",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Kpi Card",
       "type": "registry:ui"
     },
@@ -10376,7 +10511,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Learning/education page. Course content, lesson progress, quiz area, notes. Competitors: Duolingo, Coursera, Khan Academy.",
-      "docs": "Use it for: shamwari, lingo.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add learning-page",
+      "docs": "Use it for: shamwari, lingo.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add learning-page",
       "files": [
         {
           "path": "components/registry/n6-pages/learning-page.tsx",
@@ -10389,14 +10524,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -10404,7 +10541,10 @@
         "variants": ["default", "loading"]
       },
       "name": "learning-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Learning Page",
       "type": "registry:ui"
     },
@@ -10729,7 +10869,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Logs viewer page. Real-time log stream, severity filters, search, time range, structured log expansion. For Nyuchi Web Services debugging and compliance audit trails.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add logs-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add logs-page",
       "files": [
         {
           "path": "components/registry/n6-pages/logs-page.tsx",
@@ -10742,14 +10882,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -10757,7 +10899,10 @@
         "variants": ["default", "loading"]
       },
       "name": "logs-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Logs Page",
       "type": "registry:ui"
     },
@@ -11234,7 +11379,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Full-screen media player page. Video/audio player with controls, comments, related content. Competitors: YouTube, TikTok, Netflix, Spotify.",
-      "docs": "Use it for: pulse, bytes, news.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add media-player-page",
+      "docs": "Use it for: pulse, bytes, news.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add media-player-page",
       "files": [
         {
           "path": "components/registry/n6-pages/media-player-page.tsx",
@@ -11247,14 +11392,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -11262,7 +11409,9 @@
         "variants": ["default", "loading"]
       },
       "name": "media-player-page",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Media Player Page",
       "type": "registry:ui"
     },
@@ -11470,7 +11619,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Nested reply thread with indentation and collapse/expand.",
-      "docs": "Use it for: Reply threads within chat conversations, Nested replies in forum-style discussions, Email-style threaded message display, Issue comment threads with replies, Collaborative document comment chains.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add message-thread",
+      "docs": "Use it for: Reply threads within chat conversations, Nested replies in forum-style discussions, Email-style threaded message display, Issue comment threads with replies, Collaborative document comment chains.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add message-thread",
       "files": [
         {
           "path": "components/registry/n3-brand/message-thread.tsx",
@@ -11479,9 +11628,18 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -11494,7 +11652,10 @@
         "variants": ["default"]
       },
       "name": "message-thread",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Message Thread",
       "type": "registry:ui"
     },
@@ -11983,7 +12144,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded job application status timeline showing application stages (applied, reviewed, interview, offer, rejected) with timestamps and employer feedback. Gold mineral accent. Used in Jobs dashboard.",
-      "docs": "Use it for: jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-application-tracker",
+      "docs": "Use it for: jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, Says so when it is empty.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-application-tracker",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-application-tracker.tsx",
@@ -11996,14 +12157,17 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions",
+          "Says so when it is empty"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -12014,7 +12178,9 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Application Tracker",
       "type": "registry:ui"
@@ -12024,7 +12190,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "News article card extending mzizi-listing-card with factcheck badge, source attribution, journalist byline, and read time. Maps to news.news_article (67 columns) and news.feed_source. Used in Mukoko News feeds, Pulse aggregation, and content discovery.",
-      "docs": "Use it for: News article feeds in Mukoko News, Pulse aggregation article listings, Content discovery feeds with journalist attribution, Feature article grids with source credibility, Cross-source news aggregation displays.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-article-card",
+      "docs": "Use it for: News article feeds in Mukoko News, Pulse aggregation article listings, Content discovery feeds with journalist attribution, Feature article grids with source credibility, Cross-source news aggregation displays.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-article-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-article-card.tsx",
@@ -12036,14 +12202,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -12061,7 +12229,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-listing-card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Article Card",
       "type": "registry:ui"
@@ -12430,7 +12599,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Blockchain network verification gate. Checks which chain the user is connected to before rendering chain-dependent features. Supports Nyuchi Network (Cosmos SDK), Polygon, and Ethereum. Shows branded switch-network CTA with chain logos.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-chain-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-chain-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-chain-gate.tsx",
@@ -12441,14 +12610,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web3 integration"
+          "Web3 integration",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -12458,7 +12629,8 @@
       "name": "mzizi-chain-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Chain Gate",
       "type": "registry:ui"
@@ -12858,7 +13030,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Content access gate with age verification, location restrictions, and content sensitivity filters. Renders children when all checks pass. Shows a branded explanation with the specific restriction reason when blocked. Supports multiple gate types that can be composed.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-content-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-content-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-content-gate.tsx",
@@ -12869,14 +13041,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -12887,7 +13061,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Content Gate",
       "type": "registry:ui"
@@ -12897,7 +13072,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Chat conversation list row for Campfire messaging. Shows avatar, conversation name, last message preview, timestamp, unread count badge, and online status dot. Maps to campfire.conversation and campfire.participant tables. Used in the main chat list view.",
-      "docs": "Use it for: campfire, circles.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-conversation-row",
+      "docs": "Use it for: campfire, circles.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-conversation-row",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-conversation-row.tsx",
@@ -12909,14 +13084,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -12927,7 +13104,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Conversation Row",
       "type": "registry:ui"
@@ -13305,7 +13483,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Quantum-safe cryptographic verification gate. Validates signature strength — in quantum-ready mode requires PQC dual-signature (CRYSTALS-Dilithium + classical ECDSA). Degrades gracefully showing \"reduced security\" indicator when only classical signatures are available. Based on the QuantZen dual-signature pattern.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Post-quantum cryptography.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-crypto-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Post-quantum cryptography, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-crypto-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-crypto-gate.tsx",
@@ -13316,14 +13494,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Post-quantum cryptography"
+          "Post-quantum cryptography",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -13333,7 +13513,8 @@
       "name": "mzizi-crypto-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Crypto Gate",
       "type": "registry:ui"
@@ -13394,7 +13575,7 @@
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
       "description": "Data fetching and state management bridge between the 7-layer architecture and the UI. Exports useMziziQuery hook (local-first fetch: try SQLite/IndexedDB → edge D1 → cloud Supabase, with automatic background sync), MziziListView (declarative feed composition: listing-card + infinite scroll + pull-to-refresh + empty state + skeleton + error card), MziziSearchView (search input + filter bar + results + recent searches), and optimistic update utilities. Every data-driven screen in every Nyuchi app uses these patterns instead of raw fetch calls. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
-      "docs": "Use it for: Design token infrastructure, All layers consume L1.\nVariants: default.\nIncludes: Y-axis vertical spine, CSS custom properties, Multi-platform generators.\nAccessibility: Defines focus ring tokens, Touch target minimums, Contrast-safe pairings.\nInstall: npx @nyuchi/mzizi-cli add mzizi-data",
+      "docs": "Use it for: Design token infrastructure, All layers consume L1.\nVariants: default.\nIncludes: Y-axis vertical spine, CSS custom properties, Multi-platform generators.\nAccessibility: Defines focus ring tokens, Touch target minimums, Contrast-safe pairings, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-data",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-data.tsx",
@@ -13406,7 +13587,8 @@
         "a11y": [
           "Defines focus ring tokens",
           "Touch target minimums",
-          "Contrast-safe pairings"
+          "Contrast-safe pairings",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "styling-libs",
         "features": [
@@ -13424,7 +13606,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-listing-card",
         "https://api.mzizi.dev/v1/ui/mzizi-skeleton-set",
         "https://api.mzizi.dev/v1/ui/mzizi-error-set",
-        "https://api.mzizi.dev/v1/ui/mzizi-a11y"
+        "https://api.mzizi.dev/v1/ui/mzizi-a11y",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Data",
       "type": "registry:lib"
@@ -13594,7 +13777,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Decentralized Identifier (DID) credential gate. Verifies W3C Verifiable Credentials from the Nyuchi Honeycomb pod. Works offline by checking the local credential store first, then validates against the server when connectivity returns. Shows \"locally verified\" vs \"server confirmed\" status.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-did-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-did-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-did-gate.tsx",
@@ -13605,14 +13788,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -13622,7 +13807,8 @@
       "name": "mzizi-did-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Did Gate",
       "type": "registry:ui"
@@ -14104,7 +14290,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Feature flag gate. Instantly show/hide features based on remote config without deployment. Supports kill switch for instant feature disable. Based on Netflix feature flag pattern + OpenFeature standard. Checks local flag cache first (device-first), then remote config.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-feature-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-feature-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-feature-gate.tsx",
@@ -14115,14 +14301,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -14132,7 +14320,8 @@
       "name": "mzizi-feature-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Feature Gate",
       "type": "registry:ui"
@@ -14430,7 +14619,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded metric card with radial arc gauge, value display, label, and contextual description. The universal pattern extracted from mukoko-weather MetricCard. Used for UV index, trust scores, completion percentages, health vitals, battery levels, signal strength — any bounded numeric value displayed as a gauge. Composes the arc-gauge primitive with brand styling.",
-      "docs": "Use it for: planner, lingo, wallet, transport, weather.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-gauge-card",
+      "docs": "Use it for: planner, lingo, wallet, transport, weather.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-gauge-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-gauge-card.tsx",
@@ -14443,14 +14632,16 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14461,7 +14652,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/arc-gauge",
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Gauge Card",
       "type": "registry:ui"
@@ -14471,7 +14663,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Data sovereignty and jurisdiction gate. Ensures content and features comply with the user's local data protection laws (GDPR, POPIA, Zimbabwe DPRA). Blocks region-restricted content with branded explanation and jurisdiction info.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-geo-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-geo-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-geo-gate.tsx",
@@ -14482,14 +14674,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -14499,7 +14693,8 @@
       "name": "mzizi-geo-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Geo Gate",
       "type": "registry:ui"
@@ -14546,7 +14741,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded group/community card with dynamic mineral accent based on the parent app. Shows group name, member count, avatar strip, activity indicator, privacy level, topic tags, and join CTA. Used across Circles (communities), Campfire (group chats), BushTrade (seller groups), Mukoko Events (event communities), and any app with group-based features.",
-      "docs": "Use it for: campfire, circles, events, lingo, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-group-card",
+      "docs": "Use it for: campfire, circles, events, lingo, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-group-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-group-card.tsx",
@@ -14558,14 +14753,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14577,7 +14774,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Group Card",
       "type": "registry:ui"
@@ -14719,7 +14917,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded health overview card composing vitals-display, medication-reminder, and appointment-card primitives with malachite mineral accent. Shows key health metrics, upcoming appointments, and medication schedule at a glance. Sovereign data — all health data stays in the user pod.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-health-dashboard",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-health-dashboard",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-health-dashboard.tsx",
@@ -14732,14 +14930,16 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14753,7 +14953,8 @@
         "https://api.mzizi.dev/v1/ui/vitals-display",
         "https://api.mzizi.dev/v1/ui/appointment-card",
         "https://api.mzizi.dev/v1/ui/medication-reminder",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Health Dashboard",
       "type": "registry:ui"
@@ -14763,7 +14964,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded large primary value display with condition label, secondary stats, icon, and share button. The universal pattern extracted from mukoko-weather CurrentConditions. Used for: temperature (Weather), portfolio value (Wallet), trust score (ID), daily steps (Health), total revenue (BushTrade). Any screen that needs a single large number as its hero.",
-      "docs": "Use it for: jobs, wallet, transport, bushtrade, weather.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-hero-stat",
+      "docs": "Use it for: jobs, wallet, transport, bushtrade, weather.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-hero-stat",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-hero-stat.tsx",
@@ -14776,14 +14977,16 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14793,7 +14996,8 @@
       "name": "mzizi-hero-stat",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Hero Stat",
       "type": "registry:ui"
@@ -14954,7 +15158,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded job listing card with employer verification badge, salary range, location, skill tags, and apply CTA. Gold mineral accent. Renders inside MziziListView feeds. Appears in Jobs feed, Pulse aggregation, search results, and recommended listings. The job-specific data shape (salary, skills, match score, remote flag) makes this a distinct card type rather than a mzizi-listing-card variant.",
-      "docs": "Use it for: pulse, jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-job-card",
+      "docs": "Use it for: pulse, jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-job-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-job-card.tsx",
@@ -14966,7 +15170,8 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
@@ -14974,7 +15179,8 @@
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "I18N via Intl formatters"
+          "I18N via Intl formatters",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14986,7 +15192,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Job Card",
       "type": "registry:ui"
@@ -15077,7 +15284,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded language lesson card for Mukoko Lingo with cobalt mineral accent. Shows lesson title, language pair, progress percentage, streak indicator, difficulty level, and estimated time. Used in Lingo course listings and learning path displays.",
-      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-lesson-card",
+      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-lesson-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-lesson-card.tsx",
@@ -15089,14 +15296,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15108,7 +15317,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/progress",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Lesson Card",
       "type": "registry:ui"
@@ -15355,7 +15565,7 @@
       "categories": ["brand"],
       "dependencies": ["dompurify"],
       "description": "Brand media components for the Nyuchi ecosystem. Exports MukokoMediaViewer (full-screen image/video viewer with swipe navigation, pinch-to-zoom, share), MukokoImageGallery (multi-image grid with lightbox expansion and count badge), MukokoReaderMode (long-form content reader with adjustable font size, line height, theme, and estimated reading time for articles and novel chapters), MukokoMediaMessage (standardized format for image/video/audio/document/location messages in Campfire chat), and MukokoStoryRing (ephemeral content avatar ring with gradient border and unseen indicator). Maps to bytes.video_object, novels.chapter, news.news_article, campfire.message, and content.creative_work.",
-      "docs": "Use it for: pulse, campfire, circles, bytes, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-media",
+      "docs": "Use it for: pulse, campfire, circles, bytes, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, Says so when it is empty.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-media",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-media.tsx",
@@ -15368,14 +15578,17 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions",
+          "Says so when it is empty"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15388,7 +15601,9 @@
         "https://api.mzizi.dev/v1/ui/carousel",
         "https://api.mzizi.dev/v1/ui/lightbox",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Media",
       "type": "registry:ui"
@@ -15435,7 +15650,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Brand-styled chat message bubble for Campfire messaging. Supports sent/received variants, delivery status indicators (sent/delivered/read), emoji reactions, reply threading, and verified sender badge. Maps to campfire.message and campfire.reaction tables. The Mukoko chat identity: pill-shaped bubbles with malachite accent on sent messages.",
-      "docs": "Use it for: shamwari, campfire, circles.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-message-bubble",
+      "docs": "Use it for: shamwari, campfire, circles.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-message-bubble",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-message-bubble.tsx",
@@ -15447,14 +15662,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15465,7 +15682,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Message Bubble",
       "type": "registry:ui"
@@ -15631,7 +15849,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Content moderation status gate. Blocks rendering until content passes the Shamwari AI safety pipeline. Shows branded \"under review\" state with estimated wait time. Supports on-device moderation check (CoreML/NNAPI) before cloud verification. Based on TikTok two-stage AI moderation.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-moderation-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-moderation-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-moderation-gate.tsx",
@@ -15642,14 +15860,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -15659,7 +15879,8 @@
       "name": "mzizi-moderation-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Moderation Gate",
       "type": "registry:ui"
@@ -15832,7 +16053,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Offline feature availability gate. Determines if a feature works offline, with cached data, or requires a connection. Shows branded \"available offline\" or \"requires connection\" state. Critical for local-first architecture — treats connectivity as a gradient, not a binary. Based on WhatsApp offline queuing but for all feature types.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Local-first offline support.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-offline-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Local-first offline support, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-offline-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-offline-gate.tsx",
@@ -15843,14 +16064,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Local-first offline support"
+          "Local-first offline support",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -15860,7 +16083,8 @@
       "name": "mzizi-offline-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Offline Gate",
       "type": "registry:ui"
@@ -16205,7 +16429,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Verification tier gate. Checks the user's verification tier against the required tier before rendering children. Shows an upgrade explanation in the required tier's mineral, with the upgrade action on the brand's primary pair (bg-primary, text-primary-foreground), if insufficient. Maps to system.verification_tier (5 tiers: unverified, community, OTP, government, licensed). Renders children when check passes, branded explanation when it doesn't. Tier colours are the --tier-* roles with family fallbacks and no raw hex; tier 2 is \"Contact Verified\", tier 3 \"Government Verified\".",
-      "docs": "Use it for: Gate features behind verification tier, Block posting for unverified users, Require government ID for selling, Restrict moderation to trusted users.\nIncludes: Renders children when check passes, Upgrade action on the primary pair (--primary / --primary-foreground, at least 4.5:1 in both themes), 5 verification tiers, Maps to system.verification_tier.\nAccessibility: aria-live announces gate state, Focus moves to CTA when blocked, Screen reader explains what is required.\nInstall: npx @nyuchi/mzizi-cli add mzizi-permission-gate",
+      "docs": "Use it for: Gate features behind verification tier, Block posting for unverified users, Require government ID for selling, Restrict moderation to trusted users.\nIncludes: Renders children when check passes, Upgrade action on the primary pair (--primary / --primary-foreground, at least 4.5:1 in both themes), 5 verification tiers, Maps to system.verification_tier, Stays shut when its check fails or is missing.\nAccessibility: aria-live announces gate state, Focus moves to CTA when blocked, Screen reader explains what is required, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-permission-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-permission-gate.tsx",
@@ -16217,14 +16441,16 @@
         "a11y": [
           "aria-live announces gate state",
           "Focus moves to CTA when blocked",
-          "Screen reader explains what is required"
+          "Screen reader explains what is required",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Renders children when check passes",
           "Upgrade action on the primary pair (--primary / --primary-foreground, at least 4.5:1 in both themes)",
           "5 verification tiers",
-          "Maps to system.verification_tier"
+          "Maps to system.verification_tier",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -16239,7 +16465,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Permission Gate",
       "type": "registry:ui"
@@ -16288,7 +16515,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded word/phrase learning card for Mukoko Lingo with cobalt mineral accent. Shows phrase in source and target languages, pronunciation guide, usage example, and practice/audio controls. Part of the commitment to treating African languages as first-class citizens.",
-      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-phrase-card",
+      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-phrase-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-phrase-card.tsx",
@@ -16301,14 +16528,16 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -16319,7 +16548,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Phrase Card",
       "type": "registry:ui"
@@ -16497,7 +16727,7 @@
       "categories": ["observability", "assurance"],
       "dependencies": [],
       "description": "Transparent platform health dashboard — N8 Assurance (Z-axis/depth). Observes the full 3D architecture: every horizontal layer (L2-L7), every vertical spine (L1 tokens, L4 safety, L5 resilience), and reports which intersections are operational, degraded, or in outage. The depth view into the system.",
-      "docs": "Use it for: Platform monitoring, L8 assurance observability.\nVariants: default.\nIncludes: Z-axis depth observability, Cross-layer blast radius analysis via data-portal backlinks, L9 Fundi integration for auto-healing.\nAccessibility: Non-visual infrastructure — no direct a11y requirements.\nInstall: npx @nyuchi/mzizi-cli add mzizi-platform-health",
+      "docs": "Use it for: Platform monitoring, L8 assurance observability.\nVariants: default.\nIncludes: Z-axis depth observability, Cross-layer blast radius analysis via data-portal backlinks, L9 Fundi integration for auto-healing, Failed and not found versions, Says so when it is empty.\nAccessibility: Non-visual infrastructure — no direct a11y requirements, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-platform-health",
       "files": [
         {
           "path": "components/registry/n8-assurance/mzizi-platform-health.tsx",
@@ -16506,12 +16736,17 @@
         }
       ],
       "meta": {
-        "a11y": ["Non-visual infrastructure — no direct a11y requirements"],
+        "a11y": [
+          "Non-visual infrastructure — no direct a11y requirements",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "observability",
         "features": [
           "Z-axis depth observability",
           "Cross-layer blast radius analysis via data-portal backlinks",
-          "L9 Fundi integration for auto-healing"
+          "L9 Fundi integration for auto-healing",
+          "Failed and not found versions",
+          "Says so when it is empty"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -16519,7 +16754,11 @@
         "variants": ["default"]
       },
       "name": "mzizi-platform-health",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Platform Health",
       "type": "registry:ui"
     },
@@ -17224,7 +17463,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Client-side rate limiting gate. Shows \"too many attempts\" with cooldown timer BEFORE requests leave the device. Prevents unnecessary server load and gives immediate feedback. Based on WeChat gateway rate limiting pattern.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-rate-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-rate-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-rate-gate.tsx",
@@ -17235,14 +17474,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -17252,7 +17493,8 @@
       "name": "mzizi-rate-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Rate Gate",
       "type": "registry:ui"
@@ -17403,7 +17645,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded review card with trust-verified reviewer badge, star rating, review text, and helpful vote. Used across all domains where user reviews exist: Places (business reviews), BushTrade (seller reviews), Novels (book reviews), Health (provider reviews), Mukoko Events (event reviews). The reviewer verification tier is always visible — Ubuntu principle: trust is earned and displayed. An optional headline sits above the body; the body keeps its line breaks (whitespace-pre-line); the stars are the read-only rating (one role=img named \"4 out of 5 stars\"); the reviewer's tier is the mzizi-verified-badge, not an emoji.",
-      "docs": "Use it for: novels, events, places, bushtrade, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Optional headline, Body keeps line breaks (whitespace-pre-line), Stars are the read-only rating, named \"N out of 5 stars\", Reviewer tier shown with mzizi-verified-badge.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Stars are one role=img with an aria-label (\"4 out of 5 stars\"), The reviewer's tier badge is role=img named with the tier.\nInstall: npx @nyuchi/mzizi-cli add mzizi-review-card",
+      "docs": "Use it for: novels, events, places, bushtrade, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Optional headline, Body keeps line breaks (whitespace-pre-line), Stars are the read-only rating, named \"N out of 5 stars\", Reviewer tier shown with mzizi-verified-badge, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Stars are one role=img with an aria-label (\"4 out of 5 stars\"), The reviewer's tier badge is role=img named with the tier, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-review-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-review-card.tsx",
@@ -17417,7 +17659,8 @@
           "45px minimum touch targets",
           "ARIA role attribute",
           "Stars are one role=img with an aria-label (\"4 out of 5 stars\")",
-          "The reviewer's tier badge is role=img named with the tier"
+          "The reviewer's tier badge is role=img named with the tier",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
@@ -17428,7 +17671,8 @@
           "Optional headline",
           "Body keeps line breaks (whitespace-pre-line)",
           "Stars are the read-only rating, named \"N out of 5 stars\"",
-          "Reviewer tier shown with mzizi-verified-badge"
+          "Reviewer tier shown with mzizi-verified-badge",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -17442,7 +17686,8 @@
         "https://api.mzizi.dev/v1/ui/rating",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Review Card",
       "type": "registry:ui"
@@ -17725,7 +17970,7 @@
       "categories": ["resilience"],
       "dependencies": [],
       "description": "The workhorse section wrapper for every page. Combines error boundary, loading skeleton, health reporting, and optional lazy mounting into a single component. Every section of every page is wrapped in MziziSection. If one section fails, the rest keep working. Reports health status (healthy/degraded/error/loading) to the global health monitor. The architecture doc says: \"Every section of every page is wrapped in resilience.\"",
-      "docs": "Use it for: Wrap every page section in resilience, Isolate failures to individual sections, Report section health to global monitor, Lazy mount heavy sections.\nVariants: default, lazy, critical.\nIncludes: Error boundary integration, Loading skeleton, Health reporting (healthy/degraded/error/loading), Optional lazy mounting, data-slot attribute, data-portal backlink.\nAccessibility: aria-busy during loading, Error state announced to screen reader, Retry button keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add mzizi-section",
+      "docs": "Use it for: Wrap every page section in resilience, Isolate failures to individual sections, Report section health to global monitor, Lazy mount heavy sections.\nVariants: default, lazy, critical.\nIncludes: Error boundary integration, Loading skeleton, Health reporting (healthy/degraded/error/loading), Optional lazy mounting, data-slot attribute, data-portal backlink, Failed and not found versions.\nAccessibility: aria-busy during loading, Error state announced to screen reader, Retry button keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-section",
       "files": [
         {
           "path": "components/registry/n5-resilience/mzizi-section.tsx",
@@ -17737,7 +17982,8 @@
         "a11y": [
           "aria-busy during loading",
           "Error state announced to screen reader",
-          "Retry button keyboard accessible"
+          "Retry button keyboard accessible",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "resilience",
         "features": [
@@ -17746,7 +17992,8 @@
           "Health reporting (healthy/degraded/error/loading)",
           "Optional lazy mounting",
           "data-slot attribute",
-          "data-portal backlink"
+          "data-portal backlink",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -17763,6 +18010,7 @@
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
         "https://api.mzizi.dev/v1/ui/error-boundary",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
         "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Section",
@@ -18152,7 +18400,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "News source credibility indicator badge tied to verification tier. Shows the source name with a mineral-colored trust indicator. Maps to news.feed_source and news.news_media_organization verification status. Used inline on article cards and in source attribution lines.",
-      "docs": "Use it for: News source credibility indicators, Article source attribution, Media organization trust badges, Verified source displays, Source transparency in news feeds.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-source-badge",
+      "docs": "Use it for: News source credibility indicators, Article source attribution, Media organization trust badges, Verified source displays, Source transparency in news feeds.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-source-badge",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-source-badge.tsx",
@@ -18164,14 +18412,16 @@
         "a11y": [
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
-          "ARIA role attribute"
+          "ARIA role attribute",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -18188,7 +18438,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Source Badge",
       "type": "registry:ui"
@@ -18235,7 +18486,7 @@
       "categories": ["brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Horizontal compact stats bar for dashboards, home screens, and admin views. Displays 2–4 metric blocks inline with icon, label, value, and optional trend indicator. Uses mineral-colored icon backgrounds. The brand-standard way to show key metrics at a glance across all Mukoko apps.",
-      "docs": "Use it for: pulse, events, planner, wallet, bushtrade.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-stats-row",
+      "docs": "Use it for: pulse, events, planner, wallet, bushtrade.\nVariants: default, compact, hero.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, Says so when it is empty.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-stats-row",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-stats-row.tsx",
@@ -18248,14 +18499,17 @@
           "Focus-visible ring on interactive elements",
           "45px minimum touch targets",
           "ARIA role attribute",
-          "aria-label for screen readers"
+          "aria-label for screen readers",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "Failed and not found versions",
+          "Says so when it is empty"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -18265,7 +18519,9 @@
       "name": "mzizi-stats-row",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Stats Row",
       "type": "registry:ui"
@@ -18639,7 +18895,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal date-railed discovery list — the 4.2.0 signature timeline. Groups items by day: each day is a left rail (weekday, big day numeral, month) beside a stack of tight horizontal rows. Each row reads time, title, host, location with an overlapping avatar stack and a right-edge thumbnail. Harness-wired for reduced-motion staggered entry and observability. Quiet rows, full 1px borders, 13px muted metadata — the 4.2.0 density. Used for event/agenda discovery across the ecosystem (Mukoko Events listings, planner schedules, any date-anchored feed).",
-      "docs": "Use it for: Scoped discover timelines (Mukoko Events /events, /search), Circle Events tab, Signed-in home Your events, Planner day-grouped schedule.\nVariants: default.\nIncludes: 4.2.0 date-rail signature pattern, Day-grouped with weekday/day/month rail, Harness integration — reduced-motion staggered entry + observability, Full 1px borders, 13px muted metadata, 16px title (4.2.0 density), Avatar stack + right thumbnail per row, Mineral event dot per row.\nAccessibility: Decorative dots/avatars marked aria-hidden, Rows are focusable links with visible focus ring, Reduced-motion respected via harness, Truncating single-line title/host/location.\nInstall: npx @nyuchi/mzizi-cli add mzizi-timeline",
+      "docs": "Use it for: Scoped discover timelines (Mukoko Events /events, /search), Circle Events tab, Signed-in home Your events, Planner day-grouped schedule.\nVariants: default.\nIncludes: 4.2.0 date-rail signature pattern, Day-grouped with weekday/day/month rail, Harness integration — reduced-motion staggered entry + observability, Full 1px borders, 13px muted metadata, 16px title (4.2.0 density), Avatar stack + right thumbnail per row, Mineral event dot per row, Failed and not found versions.\nAccessibility: Decorative dots/avatars marked aria-hidden, Rows are focusable links with visible focus ring, Reduced-motion respected via harness, Truncating single-line title/host/location, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-timeline",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-timeline.tsx",
@@ -18652,7 +18908,8 @@
           "Decorative dots/avatars marked aria-hidden",
           "Rows are focusable links with visible focus ring",
           "Reduced-motion respected via harness",
-          "Truncating single-line title/host/location"
+          "Truncating single-line title/host/location",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
         "features": [
@@ -18661,7 +18918,8 @@
           "Harness integration — reduced-motion staggered entry + observability",
           "Full 1px borders, 13px muted metadata, 16px title (4.2.0 density)",
           "Avatar stack + right thumbnail per row",
-          "Mineral event dot per row"
+          "Mineral event dot per row",
+          "Failed and not found versions"
         ],
         "owner": "nyuchi",
         "useCases": [
@@ -18676,7 +18934,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/avatar",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Timeline",
       "type": "registry:ui"
@@ -19369,7 +19628,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Trust score threshold gate. Blocks features that require a minimum trust score. Shows the user's current score, the required threshold, and actionable steps to improve. Maps to the Ubuntu Layer trust model: Status × Verification Tier → Trust Score. Used for: posting requires > 0.1, selling requires > 0.3, moderating requires > 0.5. The ladder steps it suggests are coloured with the --tier-* roles (contact, government, community), the progress bar and shield with --tier-government, and the upgrade button is the primary pair.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-trust-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web2 safety gate, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-trust-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-trust-gate.tsx",
@@ -19380,14 +19639,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web2 safety gate"
+          "Web2 safety gate",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -19398,7 +19659,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Trust Gate",
       "type": "registry:ui"
@@ -19798,7 +20060,7 @@
       "categories": ["safety"],
       "dependencies": [],
       "description": "Web3 wallet connection gate. Verifies wallet is connected and optionally checks token balance (MIT soulbound, MXT transferable, NST storage, NHC utility). Shows branded connect CTA with mineral-colored wallet icon when not connected. Supports Cosmos SDK (Nyuchi Network), Polygon, and Ethereum wallets.",
-      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-wallet-gate",
+      "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration, Stays shut when its check fails or is missing.\nAccessibility: Screen reader announces gate state, Focus management on state change, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-wallet-gate",
       "files": [
         {
           "path": "components/registry/n4-safety/mzizi-wallet-gate.tsx",
@@ -19809,14 +20071,16 @@
       "meta": {
         "a11y": [
           "Screen reader announces gate state",
-          "Focus management on state change"
+          "Focus management on state change",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "safety",
         "features": [
           "Y-axis safety spine",
           "Renders children when check passes",
           "Branded explanation when blocked",
-          "Web3 integration"
+          "Web3 integration",
+          "Stays shut when its check fails or is missing"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -19826,7 +20090,8 @@
       "name": "mzizi-wallet-gate",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Wallet Gate",
       "type": "registry:ui"
@@ -20048,7 +20313,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Compact note display with title, excerpt, and timestamp.",
-      "docs": "Use it for: Notes app card list, Quick notes in dashboard widgets, Meeting notes summary display, Bookmark preview cards, Article snippet previews in feeds.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add note-card",
+      "docs": "Use it for: Notes app card list, Quick notes in dashboard widgets, Meeting notes summary display, Bookmark preview cards, Article snippet previews in feeds.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add note-card",
       "files": [
         {
           "path": "components/registry/n3-brand/note-card.tsx",
@@ -20057,9 +20322,13 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -20072,7 +20341,9 @@
         "variants": ["default"]
       },
       "name": "note-card",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Note Card",
       "type": "registry:ui"
     },
@@ -21098,7 +21369,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "In-chat poll creation and voting interface. Supports single-choice and multi-choice with real-time vote counts and percentage bars. Used in Campfire group chats and Circles community channels. Mineral-colored progress bars.",
-      "docs": "Use it for: campfire, circles.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add poll",
+      "docs": "Use it for: campfire, circles.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add poll",
       "files": [
         {
           "path": "components/registry/n3-brand/poll.tsx",
@@ -21109,7 +21380,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["campfire", "circles"],
@@ -21120,7 +21395,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/progress",
-        "https://api.mzizi.dev/v1/ui/radio-group"
+        "https://api.mzizi.dev/v1/ui/radio-group",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "Poll",
       "type": "registry:ui"
@@ -21167,7 +21443,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Choose output sizes from groups of presets, each a true-aspect SafeAreaFrame thumbnail. Two separate actions per size: select the card to make it the active size (aria-pressed, one at a time) and tick its checkbox to include it in a batch (any number). Built for nyuchi-tools' Studio.",
-      "docs": "Use it for: Pick the sizes for a campaign or launch set, Switch the size a live preview shows, Batch export selection.\nVariants: default.\nSizes: 2-4 columns, responsive.\nIncludes: Grouped by platform, Active vs included kept distinct, Safe-area thumbnails.\nAccessibility: aria-pressed on the active card, Labelled checkboxes (Include <size> in the set), 45px+ targets for both actions, Visible focus ring.\nInstall: npx @nyuchi/mzizi-cli add preset-picker",
+      "docs": "Use it for: Pick the sizes for a campaign or launch set, Switch the size a live preview shows, Batch export selection.\nVariants: default.\nSizes: 2-4 columns, responsive.\nIncludes: Grouped by platform, Active vs included kept distinct, Safe-area thumbnails, Says so when it is empty.\nAccessibility: aria-pressed on the active card, Labelled checkboxes (Include <size> in the set), 45px+ targets for both actions, Visible focus ring.\nInstall: npx @nyuchi/mzizi-cli add preset-picker",
       "files": [
         {
           "path": "components/registry/n3-brand/preset-picker.tsx",
@@ -21186,7 +21462,8 @@
         "features": [
           "Grouped by platform",
           "Active vs included kept distinct",
-          "Safe-area thumbnails"
+          "Safe-area thumbnails",
+          "Says so when it is empty"
         ],
         "owner": "mzizi",
         "sizes": ["2-4 columns, responsive"],
@@ -21198,7 +21475,10 @@
         "variants": ["default"]
       },
       "name": "preset-picker",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/safe-area-frame"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/safe-area-frame",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
+      ],
       "title": "Preset Picker",
       "type": "registry:ui"
     },
@@ -21456,7 +21736,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Key-value pair display with labels, values, and optional copy actions.",
-      "docs": "Use it for: Profile detail displays with copy actions, Transaction detail views, API key and token display with copy, Configuration value displays, Structured data presentation.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add property-list",
+      "docs": "Use it for: Profile detail displays with copy actions, Transaction detail views, API key and token display with copy, Configuration value displays, Structured data presentation.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add property-list",
       "files": [
         {
           "path": "components/registry/n2-primitives/property-list.tsx",
@@ -21467,7 +21747,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -21480,7 +21764,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "property-list",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
+      ],
       "title": "Property List",
       "type": "registry:ui"
     },
@@ -22456,7 +22743,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Report/document page. Structured report with title, date, sections, charts, tables, and print/export actions. For generated analytics reports, compliance docs, audit trails.",
-      "docs": "Use it for: shamwari, console, health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add report-page",
+      "docs": "Use it for: shamwari, console, health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add report-page",
       "files": [
         {
           "path": "components/registry/n6-pages/report-page.tsx",
@@ -22469,14 +22756,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -22484,7 +22773,10 @@
         "variants": ["default", "loading"]
       },
       "name": "report-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Report Page",
       "type": "registry:ui"
     },
@@ -22589,7 +22881,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Review or testimonial display with star rating, author info, and review text.",
-      "docs": "Use it for: Customer testimonial display on landing pages, Product review cards in marketplaces, Service provider reviews in platforms, Book and content reviews, App store-style rating testimonials.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add review-card",
+      "docs": "Use it for: Customer testimonial display on landing pages, Product review cards in marketplaces, Service provider reviews in platforms, Book and content reviews, App store-style rating testimonials.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add review-card",
       "files": [
         {
           "path": "components/registry/n3-brand/review-card.tsx",
@@ -22598,9 +22890,13 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -22613,7 +22909,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "review-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Review Card",
       "type": "registry:ui"
     },
@@ -23016,7 +23315,7 @@
       "categories": ["resilience"],
       "dependencies": [],
       "description": "Holds one part of a page, so that the page stays up when the part fails. The failed part draws its own calm version in the room it had, with a way to try again, and the failure is reported to whoever runs the app.",
-      "docs": "Use it for: A part that reads data, A part the app doesn't control, A list whose rows come from a function, A request that the page knows went wrong.\nVariants: section, inline.\nIncludes: A failed and a not found version, A small version for a bar, onSectionError hands every failure to the app's monitoring, Clears itself when the reader goes to another page, Lets Next.js's redirect and notFound through.\nAccessibility: The failure is announced and its title is a heading, The button's name says which part failed, Focus stays in place after trying again.\nInstall: npx @nyuchi/mzizi-cli add section-error-boundary",
+      "docs": "Use it for: A part that reads data, A part the app doesn't control, A list whose rows come from a function, A request that the page knows went wrong.\nVariants: section, inline.\nIncludes: A failed and a not found version, A small version for a bar, onSectionError hands every failure to the app's monitoring, Clears itself when the reader goes to another page, Lets Next.js's redirect and notFound through, A press on Try again does not open the card or the link around it.\nAccessibility: The failure is announced and its title is a heading, The button's name says which part failed, Focus stays in place after trying again.\nInstall: npx @nyuchi/mzizi-cli add section-error-boundary",
       "files": [
         {
           "path": "components/registry/n5-resilience/section-error-boundary.tsx",
@@ -23037,7 +23336,8 @@
           "A small version for a bar",
           "onSectionError hands every failure to the app's monitoring",
           "Clears itself when the reader goes to another page",
-          "Lets Next.js's redirect and notFound through"
+          "Lets Next.js's redirect and notFound through",
+          "A press on Try again does not open the card or the link around it"
         ],
         "hasDemo": true,
         "owner": "mzizi",
@@ -25182,7 +25482,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Social feed page. Infinite scroll content feed with stories/status bar, create post FAB, pull-to-refresh. Competitors: Instagram, TikTok, Twitter.",
-      "docs": "Use it for: pulse, campfire, circles, bytes.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add social-feed-page",
+      "docs": "Use it for: pulse, campfire, circles, bytes.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add social-feed-page",
       "files": [
         {
           "path": "components/registry/n6-pages/social-feed-page.tsx",
@@ -25195,14 +25495,16 @@
           "role=main",
           "aria-label",
           "Loading state with skeleton",
-          "Focus management"
+          "Focus management",
+          "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
-          "Children/slots for content"
+          "Children/slots for content",
+          "Failed and not found versions"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -25212,7 +25514,8 @@
       "name": "social-feed-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Social Feed Page",
       "type": "registry:ui"
@@ -26227,7 +26530,7 @@
       "categories": ["primitives"],
       "dependencies": ["chart.js", "react-chartjs-2"],
       "description": "Reusable Canvas-based time series chart with multi-series support, dual Y-axes, mixed line/bar types, custom tooltip and tick formatters. Built on canvas-chart. Draws lines, areas, and bars on a single canvas element. Production-proven in mukoko-weather for temperature trends, precipitation, humidity, UV index, and wind speed charts. Use this instead of composing individual Recharts chart blocks when you need a data-driven chart with dynamic series.",
-      "docs": "Use it for: planner, news, wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add time-series-chart",
+      "docs": "Use it for: planner, news, wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add time-series-chart",
       "files": [
         {
           "path": "components/registry/n2-primitives/time-series-chart.tsx",
@@ -26236,9 +26539,14 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["planner", "news", "wallet"],
@@ -26248,7 +26556,9 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/canvas-chart",
         "https://api.mzizi.dev/v1/ui/mzizi-tokens",
-        "https://api.mzizi.dev/v1/ui/mzizi-tokens-typescript"
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-typescript",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Time Series Chart",
       "type": "registry:ui"
@@ -26456,7 +26766,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Checkable task item with priority, due date, and assignee.",
-      "docs": "Use it for: Task management apps (standalone or part of larger workflow), Project milestone tracking, Daily planner apps, Team assignment lists, Onboarding step completion tracking.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add todo-item",
+      "docs": "Use it for: Task management apps (standalone or part of larger workflow), Project milestone tracking, Daily planner apps, Team assignment lists, Onboarding step completion tracking.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add todo-item",
       "files": [
         {
           "path": "components/registry/n3-brand/todo-item.tsx",
@@ -26465,9 +26775,17 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
+        "a11y": [
+          "ARIA attributes",
+          "Keyboard accessible",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -26480,7 +26798,10 @@
         "variants": ["default", "outline", "ghost", "destructive"]
       },
       "name": "todo-item",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Todo Item",
       "type": "registry:ui"
     },
@@ -27390,7 +27711,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["recharts"],
       "description": "Health metrics visualization showing blood pressure, heart rate, BMI, temperature, and custom vitals. Chart-based trend view with mineral-colored ranges (normal=malachite, warning=gold, critical=terracotta). Data from sovereign pod.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add vitals-display",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add vitals-display",
       "files": [
         {
           "path": "components/registry/n3-brand/vitals-display.tsx",
@@ -27401,7 +27722,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Says so when it is empty"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": ["health"],
@@ -27410,7 +27735,8 @@
       "name": "vitals-display",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/chart"
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "Vitals Display",
       "type": "registry:ui"
@@ -27578,7 +27904,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Webhook endpoint configuration display with status.",
-      "docs": "Use it for: Webhook endpoint configuration in integrations, Event subscription management, Webhook delivery status monitoring, Third-party integration setup, Event-driven workflow configuration.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add webhook-card",
+      "docs": "Use it for: Webhook endpoint configuration in integrations, Event subscription management, Webhook delivery status monitoring, Third-party integration setup, Event-driven workflow configuration.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add webhook-card",
       "files": [
         {
           "path": "components/registry/n3-brand/webhook-card.tsx",
@@ -27587,9 +27913,13 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "Failed and not found versions"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -27602,7 +27932,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "webhook-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Webhook Card",
       "type": "registry:ui"
     }

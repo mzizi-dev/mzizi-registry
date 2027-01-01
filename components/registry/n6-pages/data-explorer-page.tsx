@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface DataExplorerPageProps {
   datasetName?: string
   description?: string
@@ -12,6 +13,10 @@ interface DataExplorerPageProps {
   totalRows?: number
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the data went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function DataExplorerPage({
@@ -24,6 +29,8 @@ export function DataExplorerPage({
   totalRows,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: DataExplorerPageProps) {
   const { motion } = useMziziHarness("data-explorer-page")
@@ -78,10 +85,21 @@ export function DataExplorerPage({
           )}
         </div>
       </header>
-      {queryBuilder && <section aria-label="Query">{queryBuilder}</section>}
-      {columns && <section aria-label="Columns">{columns}</section>}
+      {queryBuilder && (
+        <section aria-label="Query">
+          <SectionErrorBoundary section="The query">{queryBuilder}</SectionErrorBoundary>
+        </section>
+      )}
+      {columns && (
+        <section aria-label="Columns">
+          <SectionErrorBoundary section="Columns">{columns}</SectionErrorBoundary>
+        </section>
+      )}
+      {/* Only the rows are replaced: a query that went wrong is changed in the part above. */}
       <section aria-label="Data" className="overflow-x-auto">
-        {children}
+        <SectionErrorBoundary section={datasetName ?? "The data"} state={state} onRetry={onRetry}>
+          {children}
+        </SectionErrorBoundary>
       </section>
     </main>
   )

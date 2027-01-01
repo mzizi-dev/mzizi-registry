@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { Clock, MapPin, Users } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -52,6 +53,12 @@ interface TimelineItem {
 interface MziziTimelineProps {
   items: TimelineItem[]
   loading?: boolean
+  /** What this is called where it stands: "<label> couldn't load" (default "Timeline"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `items` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the items again. Without it the failed version has no button. */
+  onRetry?: () => void
   emptyState?: React.ReactNode
   className?: string
 }
@@ -156,9 +163,8 @@ function TimelineRow({ item, index }: { item: TimelineItem; index: number }) {
   )
 }
 
-function MziziTimeline({ items, loading = false, emptyState, className }: MziziTimelineProps) {
-  useMziziHarness("timeline")
-
+/** Drawn inside the boundary: it reads every date before it draws the first day. */
+function Days({ items }: { items: TimelineItem[] }) {
   const groups = React.useMemo(() => {
     const map = new Map<string, { date: Date; items: TimelineItem[] }>()
     for (const item of items) {
@@ -170,6 +176,48 @@ function MziziTimeline({ items, loading = false, emptyState, className }: MziziT
     }
     return Array.from(map.values()).sort((a, b) => a.date.getTime() - b.date.getTime())
   }, [items])
+
+  return groups.map((group) => {
+    const weekday = group.date.toLocaleDateString(undefined, { weekday: "short" })
+    const month = group.date.toLocaleDateString(undefined, { month: "short" })
+    return (
+      <div key={dayKey(group.date)} className="flex gap-4">
+        {/* Date rail */}
+        <div className="w-12 shrink-0 pt-2 text-center">
+          <div className="text-sm leading-normal font-medium tracking-wide text-muted-foreground uppercase">
+            {weekday}
+          </div>
+          <div
+            className="mt-1 text-2xl leading-none font-bold text-foreground"
+            style={{ fontFamily: "var(--font-serif)" }}
+          >
+            {group.date.getDate()}
+          </div>
+          <div className="mt-0.5 text-sm leading-normal tracking-wide text-muted-foreground uppercase">
+            {month}
+          </div>
+        </div>
+        {/* Rows */}
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          {group.items.map((item, i) => (
+            <TimelineRow key={item.id} item={item} index={i} />
+          ))}
+        </div>
+      </div>
+    )
+  })
+}
+
+function MziziTimeline({
+  items,
+  loading = false,
+  label = "Timeline",
+  state,
+  onRetry,
+  emptyState,
+  className,
+}: MziziTimelineProps) {
+  useMziziHarness("timeline")
 
   if (loading) {
     return (
@@ -199,39 +247,13 @@ function MziziTimeline({ items, loading = false, emptyState, className }: MziziT
     )
   }
 
-  if (groups.length === 0) return <>{emptyState}</>
+  if (!state && items?.length === 0) return <>{emptyState}</>
 
   return (
     <div data-slot="mzizi-timeline" className={cn("flex flex-col gap-6", className)}>
-      {groups.map((group) => {
-        const weekday = group.date.toLocaleDateString(undefined, { weekday: "short" })
-        const month = group.date.toLocaleDateString(undefined, { month: "short" })
-        return (
-          <div key={dayKey(group.date)} className="flex gap-4">
-            {/* Date rail */}
-            <div className="w-12 shrink-0 pt-2 text-center">
-              <div className="text-sm leading-normal font-medium tracking-wide text-muted-foreground uppercase">
-                {weekday}
-              </div>
-              <div
-                className="mt-1 text-2xl leading-none font-bold text-foreground"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                {group.date.getDate()}
-              </div>
-              <div className="mt-0.5 text-sm leading-normal tracking-wide text-muted-foreground uppercase">
-                {month}
-              </div>
-            </div>
-            {/* Rows */}
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
-              {group.items.map((item, i) => (
-                <TimelineRow key={item.id} item={item} index={i} />
-              ))}
-            </div>
-          </div>
-        )
-      })}
+      <SectionErrorBoundary section={label} state={state} onRetry={onRetry} resetKey={items}>
+        <Days items={items} />
+      </SectionErrorBoundary>
     </div>
   )
 }

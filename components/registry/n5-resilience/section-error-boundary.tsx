@@ -189,6 +189,13 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     }
   }
 
+  /** Try again was pressed, and not the card or the link that the part stands in. */
+  private pressed = (event: React.MouseEvent) => {
+    event.preventDefault()
+    event.stopPropagation()
+    this.retry()
+  }
+
   private retry = () => {
     // The button that was pressed goes away. Remember its place, so that the keyboard stays there.
     const box = this.root.current
@@ -253,7 +260,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
               variant="ghost"
               size="sm"
               label={`${heading}. ${retryLabel}`}
-              onClick={this.retry}
+              onClick={this.pressed}
             >
               <Icon name="refresh" />
               {retryLabel}
@@ -270,7 +277,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
             look={look}
           >
             {canRetry && (
-              <Button variant="outline" size="sm" onClick={this.retry}>
+              <Button variant="outline" size="sm" onClick={this.pressed}>
                 {retryLabel}
               </Button>
             )}
@@ -301,18 +308,31 @@ function holdEach(parts: readonly React.ReactNode[], resetKey: unknown): React.R
  * itself, so one that fails leaves the others. A page that is one thing is held
  * whole, and says that the menu still works. Where the page changes and its
  * address doesn't, as with tabs, pass what it shows as `resetKey`.
+ *
+ * A page that draws its own title or figures above `children` passes `section`:
+ * then only that part couldn't load, and the page doesn't say that it all did.
  */
 export function PageErrorBoundary({
   children,
   resetKey,
+  section,
+  onRetry,
 }: {
   children?: React.ReactNode
   resetKey?: unknown
+  /** What `children` is, when it is one thing: "The jobs". Without it, the whole page. */
+  section?: string
+  /** Asks for it again, as on `SectionErrorBoundary`. */
+  onRetry?: () => void
 }) {
   // By the shape and not the count: a part that comes and goes must not draw the others again.
   if (Array.isArray(children)) return holdEach(children, resetKey)
   return (
-    <SectionErrorBoundary {...PAGE_ERROR} resetKey={resetKey}>
+    <SectionErrorBoundary
+      {...(section ? { section } : PAGE_ERROR)}
+      onRetry={onRetry}
+      resetKey={resetKey}
+    >
       {children}
     </SectionErrorBoundary>
   )

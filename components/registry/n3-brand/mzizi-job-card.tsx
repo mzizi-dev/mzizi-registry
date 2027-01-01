@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { BadgeCheck, MapPin } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI JOB CARD — Brand Component (Pre-Wired)
@@ -15,6 +16,10 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziJobCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the job didn't come, or is closed. */
+  state?: "failed" | "missing"
+  /** Asks for the job again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   company: string
   companyLogo?: string
@@ -33,8 +38,8 @@ interface MziziJobCardProps {
   className?: string
 }
 
-export function MziziJobCard({
-  loading = false,
+/** Drawn inside the boundary, so a job with something missing takes only the card's own room. */
+function Job({
   title,
   company,
   companyLogo,
@@ -49,53 +54,9 @@ export function MziziJobCard({
   matchScore,
   onApply,
   onSave,
-  onClick,
-  className,
-}: MziziJobCardProps) {
-  const { motion } = useMziziHarness("job-card")
-  const animStyle = React.useMemo(
-    () =>
-      motion.prefersReduced
-        ? {}
-        : {
-            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
-          },
-    [motion]
-  )
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-job-card"
-        data-portal="https://mzizi.dev/components/mzizi-job-card"
-        data-loading
-        role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
-      >
-        <div className="flex gap-3">
-          <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
-          <div className="flex-1 space-y-2">
-            <div className="h-3.5 w-2/3 rounded bg-muted" />
-            <div className="h-2.5 w-1/3 rounded bg-muted" />
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <div className="h-2.5 w-16 rounded bg-muted" />
-          <div className="h-2.5 w-12 rounded bg-muted" />
-        </div>
-      </div>
-    )
+}: Omit<MziziJobCardProps, "loading" | "state" | "onRetry" | "onClick" | "className">) {
   return (
-    <div
-      data-slot="mzizi-job-card"
-      style={animStyle}
-      role="article"
-      onClick={onClick}
-      className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        onClick && "cursor-pointer",
-        className
-      )}
-    >
+    <>
       <div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm,7px)] bg-muted text-sm">
           {companyLogo ? (
@@ -187,6 +148,99 @@ export function MziziJobCard({
           )}
         </div>
       </div>
+    </>
+  )
+}
+
+export function MziziJobCard({
+  loading = false,
+  state,
+  onRetry,
+  title,
+  company,
+  companyLogo,
+  companyVerified,
+  location,
+  remote,
+  salary,
+  currency,
+  type,
+  skills,
+  postedAt,
+  matchScore,
+  onApply,
+  onSave,
+  onClick,
+  className,
+}: MziziJobCardProps) {
+  const { motion } = useMziziHarness("job-card")
+  const animStyle = React.useMemo(
+    () =>
+      motion.prefersReduced
+        ? {}
+        : {
+            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
+          },
+    [motion]
+  )
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-job-card"
+        data-portal="https://mzizi.dev/components/mzizi-job-card"
+        data-loading
+        role="article"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+      >
+        <div className="flex gap-3">
+          <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
+          <div className="flex-1 space-y-2">
+            <div className="h-3.5 w-2/3 rounded bg-muted" />
+            <div className="h-2.5 w-1/3 rounded bg-muted" />
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <div className="h-2.5 w-16 rounded bg-muted" />
+          <div className="h-2.5 w-12 rounded bg-muted" />
+        </div>
+      </div>
+    )
+  return (
+    <div
+      data-slot="mzizi-job-card"
+      style={animStyle}
+      role="article"
+      onClick={onClick}
+      className={cn(
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        onClick && "cursor-pointer",
+        className
+      )}
+    >
+      <SectionErrorBoundary
+        section={title || "This job"}
+        look="plain"
+        level={3}
+        state={state}
+        onRetry={onRetry}
+      >
+        <Job
+          title={title}
+          company={company}
+          companyLogo={companyLogo}
+          companyVerified={companyVerified}
+          location={location}
+          remote={remote}
+          salary={salary}
+          currency={currency}
+          type={type}
+          skills={skills}
+          postedAt={postedAt}
+          matchScore={matchScore}
+          onApply={onApply}
+          onSave={onSave}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

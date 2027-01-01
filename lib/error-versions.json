@@ -26,7 +26,40 @@
     "tabs",
     "virtual-list"
   ],
-  "needsNo": {},
+  "needsNo": {
+    "mzizi-conversation-row": {
+      "versions": ["empty"],
+      "because": "The list that the check reads is the letters of a name."
+    },
+    "reaction-picker": {
+      "versions": ["empty"],
+      "because": "With no reactions yet, the button that adds the first one stands there by itself."
+    },
+    "avatar": {
+      "versions": ["failed"],
+      "because": "AvatarFallback stands in for a picture that is loading, failed or isn't there."
+    },
+    "co-author-strip": {
+      "versions": ["empty"],
+      "because": "It is there only for a work of two people or more, and draws nothing for one or none."
+    },
+    "markdown-renderer": {
+      "versions": ["empty"],
+      "because": "The lists that the check reads are the pieces of one text, and a text with nothing in it draws nothing."
+    },
+    "mzizi-chaos": {
+      "versions": ["failed"],
+      "because": "It has no look of its own. What it asks for is a check on an address, and a failure is the answer it reports."
+    },
+    "app-brand-mark": {
+      "versions": ["failed"],
+      "because": "Its `loading` says when the browser fetches the picture, and the picture comes with the package."
+    },
+    "mzizi-harness": {
+      "versions": ["failed"],
+      "because": "It has a boundary of its own, with `fallback` for what it shows. It is under every part, so it can't use one that stands on other parts."
+    }
+  },
   "lacking": {
     "actions": {
       "app-toolbar-menu": ["empty"],
@@ -85,24 +118,6 @@
       "step-progress": ["empty"],
       "stepper": ["empty"]
     },
-    "data": {
-      "analytics-dashboard-page": ["failed"],
-      "app-detail-panel": ["empty"],
-      "arc-gauge": ["failed"],
-      "avatar": ["failed"],
-      "canvas-chart": ["failed"],
-      "data-explorer-page": ["failed"],
-      "description-list": ["empty"],
-      "info-row": ["failed"],
-      "kpi-card": ["failed"],
-      "mzizi-gauge-card": ["failed"],
-      "mzizi-hero-stat": ["failed"],
-      "mzizi-stats-row": ["empty", "failed"],
-      "mzizi-timeline": ["failed"],
-      "property-list": ["empty"],
-      "report-page": ["failed"],
-      "time-series-chart": ["empty", "failed"]
-    },
     "account": {
       "admin-page": ["failed"],
       "contact-card": ["failed"],
@@ -126,33 +141,6 @@
       "session-list": ["empty"],
       "team-management-page": ["failed"],
       "verification-page": ["failed"]
-    },
-    "chat": {
-      "chat-list": ["empty", "failed"],
-      "chat-page": ["failed"],
-      "message-thread": ["empty", "failed"],
-      "mzizi-conversation-row": ["empty", "failed"],
-      "mzizi-group-card": ["failed"],
-      "mzizi-message-bubble": ["failed"],
-      "poll": ["empty"],
-      "reaction-picker": ["empty"],
-      "suggested-prompts": ["empty"]
-    },
-    "content": {
-      "article-page": ["failed"],
-      "chapter-list": ["empty"],
-      "co-author-strip": ["empty"],
-      "comment-thread": ["empty", "failed"],
-      "markdown-renderer": ["empty"],
-      "media-filter-strip": ["empty"],
-      "media-player-page": ["failed"],
-      "mzizi-article-card": ["failed"],
-      "mzizi-media": ["empty", "failed"],
-      "mzizi-review-card": ["failed"],
-      "mzizi-source-badge": ["failed"],
-      "preset-picker": ["empty"],
-      "review-card": ["failed"],
-      "social-feed-page": ["failed"]
     },
     "commerce": {
       "billing-page": ["failed"],
@@ -200,62 +188,11 @@
       "mzizi-suitability-card": ["failed"],
       "mzizi-timeline-scrubber": ["empty"]
     },
-    "work": {
-      "job-board-page": ["failed"],
-      "learning-page": ["failed"],
-      "mzizi-application-tracker": ["empty", "failed"],
-      "mzizi-job-card": ["failed"],
-      "mzizi-lesson-card": ["failed"],
-      "mzizi-phrase-card": ["failed"],
-      "note-card": ["failed"],
-      "todo-item": ["failed"]
-    },
-    "health": {
-      "health-dashboard-page": ["failed"],
-      "mzizi-health-dashboard": ["failed"],
-      "vitals-display": ["empty"]
-    },
-    "developer": {
-      "api-explorer-page": ["failed"],
-      "code-tabs": ["empty"],
-      "console-dashboard-page": ["failed"],
-      "endpoint-card": ["failed"],
-      "env-editor": ["empty"],
-      "infrastructure-page": ["failed"],
-      "logs-page": ["failed"],
-      "webhook-card": ["empty", "failed"]
-    },
     "site": {
       "changelog-entry": ["empty"],
       "mzizi-changelog-renderer": ["empty"],
       "mzizi-docs-engine": ["holds"],
       "site-breadcrumb": ["empty"]
-    },
-    "foundations": {
-      "app-brand-mark": ["failed"],
-      "mzizi-data": ["holds"],
-      "mzizi-harness": ["failed"]
-    },
-    "safety": {
-      "mzizi-chain-gate": ["empty", "failed"],
-      "mzizi-content-gate": ["failed"],
-      "mzizi-crypto-gate": ["failed"],
-      "mzizi-did-gate": ["failed"],
-      "mzizi-feature-gate": ["failed"],
-      "mzizi-geo-gate": ["failed"],
-      "mzizi-moderation-gate": ["failed"],
-      "mzizi-offline-gate": ["failed"],
-      "mzizi-permission-gate": ["failed"],
-      "mzizi-rate-gate": ["failed"],
-      "mzizi-trust-gate": ["failed"],
-      "mzizi-wallet-gate": ["failed"]
-    },
-    "resilience": {
-      "mzizi-section": ["failed"]
-    },
-    "assurance": {
-      "mzizi-chaos": ["failed"],
-      "mzizi-platform-health": ["empty", "failed"]
     }
   }
 }

@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Zap } from "@/lib/icons"
 
 interface FeatureFlag {
@@ -21,6 +22,10 @@ interface MziziFeatureGateProps {
   /** Show "coming soon" instead of hiding */
   showComingSoon?: boolean
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -31,6 +36,8 @@ export function MziziFeatureGate({
   fallback,
   showComingSoon = false,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziFeatureGateProps) {
   const { log, motion } = useMziziHarness("feature-gate")
@@ -45,8 +52,8 @@ export function MziziFeatureGate({
   )
 
   React.useEffect(() => {
-    if (!flag.enabled) log.info(`feature_disabled: key=${flag.key}, source=${flag.source}`)
-  }, [flag, log])
+    if (!state && !flag.enabled) log.info(`feature_disabled: key=${flag.key}, source=${flag.source}`)
+  }, [flag, log, state])
 
   if (loading)
     return (
@@ -58,7 +65,21 @@ export function MziziFeatureGate({
         className="h-16 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
       />
     )
-  if (flag.enabled) return <>{children}</>
+
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return silent ? null : (
+      <div data-slot="mzizi-feature-gate" className={className}>
+        <SectionErrorBoundary
+          section="The feature check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (flag.enabled) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (silent) return null
   if (fallback) return <>{fallback}</>
   if (!showComingSoon) return null

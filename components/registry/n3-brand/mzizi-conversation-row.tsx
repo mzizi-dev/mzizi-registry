@@ -6,11 +6,16 @@
 import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 interface MziziConversationRowProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the last message didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   avatar?: string
   lastMessage?: string
@@ -21,8 +26,98 @@ interface MziziConversationRowProps {
   className?: string
 }
 
+/** Drawn inside the boundary. The name stays when the last message didn't come. */
+function Conversation({
+  state,
+  onRetry,
+  name,
+  avatar,
+  lastMessage,
+  lastMessageTime,
+  unreadCount = 0,
+  isOnline,
+}: Omit<MziziConversationRowProps, "loading" | "onClick" | "className">) {
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+  const hasUnread = unreadCount > 0
+
+  return (
+    <>
+      {/* Avatar with online dot */}
+      <div className="relative shrink-0">
+        <div className="flex size-12 items-center justify-center overflow-hidden rounded-full bg-muted">
+          {avatar ? (
+            <img src={avatar} alt="" className="size-full object-cover" />
+          ) : (
+            <span className="text-sm font-semibold text-muted-foreground">{initials}</span>
+          )}
+        </div>
+        {isOnline && (
+          <div className="absolute right-0 bottom-0 size-3 rounded-full bg-status-success ring-2 ring-card" />
+        )}
+      </div>
+      {/* Content */}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={cn(
+              "truncate text-sm",
+              hasUnread ? "font-semibold text-foreground" : "font-medium text-foreground"
+            )}
+          >
+            {name}
+          </span>
+          {lastMessageTime && (
+            <span
+              className={cn(
+                "shrink-0 text-sm",
+                hasUnread ? "font-semibold text-primary" : "text-muted-foreground"
+              )}
+            >
+              {lastMessageTime}
+            </span>
+          )}
+        </div>
+        {state ? (
+          <SectionErrorBoundary
+            section={`The chat with ${name}`}
+            size="inline"
+            state={state}
+            onRetry={onRetry}
+          />
+        ) : (
+          (lastMessage || hasUnread) && (
+            <div className="flex items-center justify-between gap-2">
+              {lastMessage && (
+                <span
+                  className={cn(
+                    "truncate text-xs",
+                    hasUnread ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  {lastMessage}
+                </span>
+              )}
+              {hasUnread && (
+                <span className="ml-auto flex h-6 min-w-6 px-1 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground leading-none">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
+            </div>
+          )
+        )}
+      </div>
+    </>
+  )
+}
+
 function MziziConversationRow({
   loading = false,
+  state,
+  onRetry,
   name,
   avatar,
   lastMessage,
@@ -60,12 +155,6 @@ function MziziConversationRow({
       </div>
     )
 
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2)
-  const hasUnread = unreadCount > 0
 
   return (
     <div
@@ -80,61 +169,18 @@ function MziziConversationRow({
         className
       )}
     >
-      {/* Avatar with online dot */}
-      <div className="relative shrink-0">
-        <div className="flex size-12 items-center justify-center overflow-hidden rounded-full bg-muted">
-          {avatar ? (
-            <img src={avatar} alt="" className="size-full object-cover" />
-          ) : (
-            <span className="text-sm font-semibold text-muted-foreground">{initials}</span>
-          )}
-        </div>
-        {isOnline && (
-          <div className="absolute right-0 bottom-0 size-3 rounded-full bg-status-success ring-2 ring-card" />
-        )}
-      </div>
-      {/* Content */}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className={cn(
-              "truncate text-sm",
-              hasUnread ? "font-semibold text-foreground" : "font-medium text-foreground"
-            )}
-          >
-            {name}
-          </span>
-          {lastMessageTime && (
-            <span
-              className={cn(
-                "shrink-0 text-sm",
-                hasUnread ? "font-semibold text-primary" : "text-muted-foreground"
-              )}
-            >
-              {lastMessageTime}
-            </span>
-          )}
-        </div>
-        {(lastMessage || hasUnread) && (
-          <div className="flex items-center justify-between gap-2">
-            {lastMessage && (
-              <span
-                className={cn(
-                  "truncate text-xs",
-                  hasUnread ? "text-foreground" : "text-muted-foreground"
-                )}
-              >
-                {lastMessage}
-              </span>
-            )}
-            {hasUnread && (
-              <span className="ml-auto flex h-6 min-w-6 px-1 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground leading-none">
-                {unreadCount > 99 ? "99+" : unreadCount}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
+      <SectionErrorBoundary section="This conversation" size="inline" onRetry={onRetry}>
+        <Conversation
+          state={state}
+          onRetry={onRetry}
+          name={name}
+          avatar={avatar}
+          lastMessage={lastMessage}
+          lastMessageTime={lastMessageTime}
+          unreadCount={unreadCount}
+          isOnline={isOnline}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

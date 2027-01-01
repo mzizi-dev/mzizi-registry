@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { ThumbsUp } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 import { Rating } from "@/components/ui/rating"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { MziziVerifiedBadge, type VerificationTier } from "@/components/ui/mzizi-verified-badge"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -24,6 +25,10 @@ import { MziziVerifiedBadge, type VerificationTier } from "@/components/ui/mzizi
 interface MziziReviewCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the review didn't come, or was taken away. */
+  state?: "failed" | "missing"
+  /** Asks for the review again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** Reviewer name */
   reviewer: string
   /** Reviewer avatar */
@@ -52,8 +57,8 @@ interface MziziReviewCardProps {
 /** verificationTier (0-4) → the verified badge's tier; 0 draws nothing. */
 const TIER_BY_LEVEL: readonly VerificationTier[] = ["unverified", "community", "otp", "government", "licensed"]
 
-export function MziziReviewCard({
-  loading = false,
+/** Drawn inside the boundary, so a review with something missing takes only the card's own room. */
+function Review({
   reviewer,
   avatarUrl,
   verificationTier = 0,
@@ -65,54 +70,9 @@ export function MziziReviewCard({
   markedHelpful,
   onHelpful,
   onReport,
-  className,
-}: MziziReviewCardProps) {
-  const { motion } = useMziziHarness("review-card")
-  const animStyle = React.useMemo(
-    () =>
-      motion.prefersReduced
-        ? {}
-        : {
-            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
-          },
-    [motion]
-  )
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-review-card"
-        data-portal="https://mzizi.dev/components/mzizi-review-card"
-        data-loading
-        role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
-      >
-        <div className="flex items-center gap-2.5">
-          <div className="size-9 rounded-full bg-muted" />
-          <div className="flex-1 space-y-2">
-            <div className="h-3 w-1/4 rounded bg-muted" />
-            <div className="h-2.5 w-16 rounded bg-muted" />
-          </div>
-          <div className="flex gap-2">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="size-3 rounded bg-muted" />
-            ))}
-          </div>
-        </div>
-        <div className="h-3 w-full rounded bg-muted" />
-        <div className="h-3 w-3/4 rounded bg-muted" />
-      </div>
-    )
-
+}: Omit<MziziReviewCardProps, "loading" | "state" | "onRetry" | "className">) {
   return (
-    <div
-      data-slot="mzizi-review-card"
-      style={animStyle}
-      role="article"
-      className={cn(
-        "space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
-        className
-      )}
-    >
+    <>
       {/* Reviewer + rating */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5">
@@ -171,6 +131,94 @@ export function MziziReviewCard({
           </button>
         )}
       </div>
+    </>
+  )
+}
+
+export function MziziReviewCard({
+  loading = false,
+  state,
+  onRetry,
+  reviewer,
+  avatarUrl,
+  verificationTier,
+  rating,
+  headline,
+  text,
+  date,
+  helpfulCount,
+  markedHelpful,
+  onHelpful,
+  onReport,
+  className,
+}: MziziReviewCardProps) {
+  const { motion } = useMziziHarness("review-card")
+  const animStyle = React.useMemo(
+    () =>
+      motion.prefersReduced
+        ? {}
+        : {
+            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
+          },
+    [motion]
+  )
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-review-card"
+        data-portal="https://mzizi.dev/components/mzizi-review-card"
+        data-loading
+        role="article"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+      >
+        <div className="flex items-center gap-2.5">
+          <div className="size-9 rounded-full bg-muted" />
+          <div className="flex-1 space-y-2">
+            <div className="h-3 w-1/4 rounded bg-muted" />
+            <div className="h-2.5 w-16 rounded bg-muted" />
+          </div>
+          <div className="flex gap-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="size-3 rounded bg-muted" />
+            ))}
+          </div>
+        </div>
+        <div className="h-3 w-full rounded bg-muted" />
+        <div className="h-3 w-3/4 rounded bg-muted" />
+      </div>
+    )
+
+  return (
+    <div
+      data-slot="mzizi-review-card"
+      style={animStyle}
+      role="article"
+      className={cn(
+        "space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4",
+        className
+      )}
+    >
+      <SectionErrorBoundary
+        section="This review"
+        look="plain"
+        level={3}
+        state={state}
+        onRetry={onRetry}
+      >
+        <Review
+          reviewer={reviewer}
+          avatarUrl={avatarUrl}
+          verificationTier={verificationTier}
+          rating={rating}
+          headline={headline}
+          text={text}
+          date={date}
+          helpfulCount={helpfulCount}
+          markedHelpful={markedHelpful}
+          onHelpful={onHelpful}
+          onReport={onReport}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

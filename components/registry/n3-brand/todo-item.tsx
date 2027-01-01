@@ -4,6 +4,7 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 import { Calendar } from "@/lib/icons"
 
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 const priorityVariants = cva(
@@ -23,6 +24,8 @@ const priorityVariants = cva(
 
 function TodoItem({
   loading = false,
+  state,
+  onRetry,
   title,
   completed = false,
   priority = "low",
@@ -33,6 +36,10 @@ function TodoItem({
 }: {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the task didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the task again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   completed?: boolean
   priority?: "low" | "medium" | "high"
@@ -50,6 +57,22 @@ function TodoItem({
         <div className="h-4 w-2/3 rounded bg-muted" />
         <div className="h-3 w-full rounded bg-muted" />
         <div className="h-3 w-1/2 rounded bg-muted" />
+      </div>
+    )
+
+  // The name stays. There is no box to tick, because nobody knows whether the task is done.
+  if (state)
+    return (
+      <div
+        data-slot="todo-item"
+        className={cn(
+          "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] px-3 py-2.5",
+          className
+        )}
+        {...props}
+      >
+        <span className="min-w-0 flex-auto text-sm text-foreground">{title}</span>
+        <SectionErrorBoundary section="This task" size="inline" state={state} onRetry={onRetry} />
       </div>
     )
 

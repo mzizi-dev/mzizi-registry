@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Loader2, Shield } from "@/lib/icons"
 
 type ModerationStatus = "approved" | "pending" | "reviewing" | "flagged" | "rejected"
@@ -41,6 +42,10 @@ interface MziziModerationGateProps {
   estimatedWait?: string
   onAppeal?: () => void
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -52,6 +57,8 @@ export function MziziModerationGate({
   estimatedWait,
   onAppeal,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziModerationGateProps) {
   const { motion } = useMziziHarness("moderation-gate")
@@ -76,8 +83,22 @@ export function MziziModerationGate({
       />
     )
 
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-moderation-gate" className={className}>
+        <SectionErrorBoundary
+          section="The review of this content"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+
   const config = STATUS_CONFIG[status]
-  if (config.showContent) return <>{children}</>
+  if (config.showContent) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
 
   return (
     <div

@@ -4,6 +4,7 @@
  * read-only "full record" disclosure and an actions slot. Used for a
  * selected row beside a DataTable, and for single-record sections.
  */
+import EmptyState from "./app-empty-state.astro";
 import Card from "./app-card.astro";
 
 export interface DetailItem {
@@ -20,8 +21,11 @@ interface Props {
   /** Shown as formatted JSON under a "Full record" disclosure. */
   record?: unknown;
   id?: string;
+  /** What it says when `items` is empty. */
+  emptyTitle?: string;
+  emptyMessage?: string;
 }
-const { title, level = 2, description, items, record, id } = Astro.props;
+const { title, level = 2, description, items, record, id, emptyTitle = "No details yet", emptyMessage } = Astro.props;
 const Heading = level === 2 ? "h2" : "h3";
 const headingId = `${id ?? "detail"}-title`;
 ---
@@ -32,22 +36,27 @@ const headingId = `${id ?? "detail"}-title`;
       <Heading id={headingId} class="text-h6 font-semibold">{title}</Heading>
       {description && <p class="text-body-sm text-muted-foreground">{description}</p>}
     </div>
-    <dl class="divide-y divide-border">
-      {
-        items.map((item) => (
-          <div class="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6">
-            <dt class="text-body-sm font-medium text-muted-foreground">{item.label}</dt>
-            <dd class={item.mono ? "font-mono text-caption" : "text-body-sm"}>
-              {item.value ? (
-                item.value
-              ) : (
-                <span class="text-muted-foreground">Not set</span>
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    {/* A record or the page's own details below still say something, so nothing is missing. */}
+    {
+      items.length === 0 ? (
+        !Astro.slots.has("default") && record === undefined && <EmptyState look="plain" level={level === 2 ? 3 : 4} title={emptyTitle} message={emptyMessage} />
+      ) : (
+        <dl class="divide-y divide-border">
+          {items.map((item) => (
+              <div class="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6">
+                <dt class="text-body-sm font-medium text-muted-foreground">{item.label}</dt>
+                <dd class={item.mono ? "font-mono text-caption" : "text-body-sm"}>
+                  {item.value ? (
+                    item.value
+                  ) : (
+                    <span class="text-muted-foreground">Not set</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+        </dl>
+      )
+    }
     <slot />
     {
       record !== undefined && (

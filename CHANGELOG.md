@@ -85,6 +85,18 @@ Refs #472, #973, #978. What a failed part says, where trying again leads and whe
 - **`section-error-boundary` on Mzizi Roots** (contract 1.1.0): give `hold` the part's `Result` and the function that reports the error, and the rest of the page stays up. `hold_panic` holds a part that may panic, on a native server.
 - **`breaker-set`, `deadline` and `last-good`** are in the component list, so `mz add` finds them. They were in the crate only. Nothing changes for an app that uses the crate.
 
+### Added — 76 parts show a calm version of themselves when something goes wrong (2027-01-01, #472)
+
+Refs #472. Data, Chat, Content, Work, Health, Developer, Safety, Resilience, Assurance and Foundations have no part left on the list of `pnpm versions:list`.
+
+- **Failed and not found:** a part that waits for data takes `state` and `onRetry`, by the same names everywhere. What the app already knows stays: a figure keeps its label, a chat row its name, a page its title and its search.
+- **Empty:** a list says what belongs there, with `emptyTitle` and `emptyMessage` for the app's own words.
+- **One row doesn't take the list:** a conversation, a message, a comment or an item of `MziziListView` that can't be drawn leaves the others.
+- **A page's parts are held one by one:** filters, charts and side lists of the 15 pages here each fail by themselves.
+- **The safety gates stay shut:** a gate whose check failed says so and never draws what it guards.
+- **Nothing is claimed that isn't known:** a failed task has no box to tick, a failed webhook no "inactive", a failed gauge no 0. `mzizi-platform-health` said "All Systems Operational" when it had no services to ask; it now says "Status Unavailable", as the Rust build does.
+- **Changed:** No part shows an `Error`'s own words any more, which can hold an address or a key: `MziziListView`, `MziziSection`, `error-boundary`, `SectionFallback` and the two older section boundaries did. A string your app gives is still shown. `MziziSection` draws the same calm card as every page, and now uses its `errorFallback`, which it took and never drew. Press Try again inside a card or a link, and the card or the link doesn't open.
+
 ### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)
 
 Refs #472. A part that waits for data, draws a list or holds something of the app's needs its own version for when that goes wrong. `pnpm versions:list <family>` says which parts lack one, by family, and a new part that lacks one fails the tests, so the list only gets shorter. `docs/error-versions.md` shows how to write each version.

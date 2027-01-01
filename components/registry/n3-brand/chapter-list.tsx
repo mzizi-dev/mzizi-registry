@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 import { Check, Lock } from "@/lib/icons"
 
@@ -18,12 +19,17 @@ interface ChapterListProps extends React.ComponentProps<"nav"> {
   chapters: Chapter[]
   currentChapterId?: string
   onChapterSelect?: (id: string) => void
+  /** What it says when `chapters` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 function ChapterList({
   chapters,
   currentChapterId,
   onChapterSelect,
+  emptyTitle = "No chapters yet",
+  emptyMessage,
   className,
   ...props
 }: ChapterListProps) {
@@ -35,6 +41,9 @@ function ChapterList({
       className={cn("space-y-2", className)}
       {...props}
     >
+      {chapters.length === 0 && (
+        <EmptyState look="plain" icon="inbox" title={emptyTitle} message={emptyMessage} />
+      )}
       {chapters.map((ch) => (
         <button
           key={ch.id}
