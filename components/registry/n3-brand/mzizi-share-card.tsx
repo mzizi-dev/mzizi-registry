@@ -81,7 +81,7 @@ export function MziziShareCard({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 bg-[var(--scrim,rgba(0,0,0,0.6))]" onClick={onClose} />
+      <div className="fixed inset-0 z-50 bg-scrim" onClick={onClose} />
       <div
         data-slot="mzizi-share-card"
         style={animStyle}
@@ -90,7 +90,7 @@ export function MziziShareCard({
         aria-label="Share"
         aria-modal="true"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 rounded-t-[var(--radius-xl,17px)] border-t border-border bg-[var(--overlay,var(--card))] pb-[env(safe-area-inset-bottom)]",
+          "fixed inset-x-0 bottom-0 z-50 rounded-t-[var(--radius-xl,17px)] border-t border-border bg-background dark:bg-overlay pb-[env(safe-area-inset-bottom)]",
           className
         )}
       >
@@ -122,7 +122,7 @@ export function MziziShareCard({
                 onShareToCampfire()
                 onClose()
               }}
-              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Flame className="size-4" aria-hidden="true" />
               Share to Campfire
@@ -131,7 +131,7 @@ export function MziziShareCard({
           {onCopyLink && (
             <button
               onClick={onCopyLink}
-              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {copied ? (
                 <Check className="size-4" aria-hidden="true" />
@@ -147,7 +147,7 @@ export function MziziShareCard({
                 onNativeShare()
                 onClose()
               }}
-              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Share className="size-4" aria-hidden="true" />
               Share via...
@@ -160,7 +160,7 @@ export function MziziShareCard({
                 t.onShare()
                 onClose()
               }}
-              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <span className="text-base">{t.icon}</span> {t.label}
             </button>
@@ -170,7 +170,7 @@ export function MziziShareCard({
         <div className="px-4 pb-3">
           <button
             onClick={onClose}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md,12px)] bg-secondary text-sm font-medium text-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Cancel
           </button>

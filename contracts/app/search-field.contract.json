@@ -3,7 +3,7 @@
   "name": "app/search-field",
   "title": "SearchField",
   "version": "1.1.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "The box that searches one page's list, with its picture and a label a screen reader reads.",
   "implementations": {

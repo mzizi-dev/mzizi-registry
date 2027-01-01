@@ -10,9 +10,9 @@ import { TrendingUp, TrendingDown, Minus, Star } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 
 const podiumColors = [
-  "var(--color-gold,#FFD740)",
-  "var(--color-tanzanite,#B388FF)",
-  "var(--color-cobalt,#00B0FF)",
+  "var(--color-gold)",
+  "var(--color-tanzanite)",
+  "var(--color-cobalt)",
 ] /* Gold, Tanzanite, Cobalt */
 
 interface MziziLeaderboardRowProps {
@@ -84,9 +84,9 @@ function MziziLeaderboardRow({
       onClick={onClick}
       className={cn(
         "flex items-center gap-3 px-4 py-3 transition-colors",
-        isCurrentUser && "bg-[var(--color-malachite)]/[0.04]",
+        isCurrentUser && "bg-primary/5",
         onClick &&
-          "cursor-pointer hover:bg-foreground/[0.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "cursor-pointer hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >
@@ -129,9 +129,9 @@ function MziziLeaderboardRow({
             className={cn(
               "flex items-center gap-2 text-sm",
               trend === "up"
-                ? "text-[var(--status-success,#4ADE80)]"
+                ? "text-status-success-text"
                 : trend === "down"
-                  ? "text-[var(--status-error,#F87171)]"
+                  ? "text-destructive-text"
                   : "text-muted-foreground"
             )}
           >

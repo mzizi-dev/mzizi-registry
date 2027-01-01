@@ -3,7 +3,7 @@
   "name": "ui/markdown-renderer",
   "title": "MarkdownRenderer",
   "version": "1.3.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "Markdown, safe by construction: parsed into a typed tree and drawn as elements, never through an HTML string. Raw HTML in the source is text; links pass a scheme allow-list. One contract for the Astro, React and Mzizi Roots builds.",
   "implementations": {

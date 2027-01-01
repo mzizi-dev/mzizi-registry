@@ -100,13 +100,13 @@ export function MziziForecastCard({
       tabIndex={0}
       onClick={onClick}
       className={cn(
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card",
         onClick && "cursor-pointer",
         className
       )}
     >
-      <div className="space-y-2 bg-gradient-to-br from-[var(--color-cobalt,#00B0FF)]/10 to-transparent p-4">
+      <div className="space-y-2 bg-gradient-to-br from-status-info/10 to-transparent p-4">
         <div className="flex items-start justify-between">
           <div>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -160,7 +160,7 @@ export function MziziForecastCard({
       )}
       {farmingAdvice && (
         <div className="border-t border-border px-4 py-3">
-          <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-[var(--color-malachite-text,#64FFDA)]">
+          <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-status-success-text">
             <Wheat className="size-4" aria-hidden="true" />
             Farming Advisory
           </p>

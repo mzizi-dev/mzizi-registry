@@ -181,7 +181,7 @@ function InlineEdit({
           }}
         />
         {error && (
-          <p id={`${ariaLabel}-error`} className="mt-1 text-xs text-destructive" role="alert">
+          <p id={`${ariaLabel}-error`} className="mt-1 text-xs text-destructive-text" role="alert">
             {error}
           </p>
         )}

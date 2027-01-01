@@ -71,7 +71,7 @@ function Stepper({
               {orientation === "horizontal" && index > 0 && (
                 <div
                   data-slot="stepper-connector"
-                  className={cn("h-0.5 flex-1", index <= activeStep ? "bg-cobalt" : "bg-border")}
+                  className={cn("h-0.5 flex-1", index <= activeStep ? "bg-primary" : "bg-border")}
                 />
               )}
               <button
@@ -83,8 +83,8 @@ function Stepper({
                   "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors",
                   "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                   "disabled:cursor-default",
-                  status === "completed" && "bg-malachite/20 text-malachite-text",
-                  status === "active" && "bg-cobalt text-white",
+                  status === "completed" && "bg-status-success-container text-status-success-on-container",
+                  status === "active" && "bg-primary text-primary-foreground",
                   status === "upcoming" && "bg-secondary text-muted-foreground"
                 )}
               >
@@ -99,7 +99,7 @@ function Stepper({
               {orientation === "horizontal" && index < steps.length - 1 && (
                 <div
                   data-slot="stepper-connector"
-                  className={cn("h-0.5 flex-1", index < activeStep ? "bg-cobalt" : "bg-border")}
+                  className={cn("h-0.5 flex-1", index < activeStep ? "bg-primary" : "bg-border")}
                 />
               )}
               {orientation === "vertical" && index < steps.length - 1 && (
@@ -107,7 +107,7 @@ function Stepper({
                   data-slot="stepper-connector"
                   className={cn(
                     "my-1 min-h-6 w-0.5 flex-1",
-                    index < activeStep ? "bg-cobalt" : "bg-border"
+                    index < activeStep ? "bg-primary" : "bg-border"
                   )}
                 />
               )}

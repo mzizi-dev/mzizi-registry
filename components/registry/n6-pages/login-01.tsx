@@ -72,7 +72,7 @@ function Login01() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="login01-password">Password</Label>
-              <a href="#" className="text-xs text-cobalt-text hover:underline">
+              <a href="#" className="text-xs text-primary hover:underline">
                 Forgot password?
               </a>
             </div>

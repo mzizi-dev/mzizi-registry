@@ -19,11 +19,11 @@ interface APIExplorerPageProps {
   className?: string
 }
 const METHOD_COLORS: Record<HTTPMethod, string> = {
-  GET: "var(--status-success, var(--color-malachite, #64FFDA))",
-  POST: "var(--status-info, var(--color-cobalt, #00B0FF))",
-  PUT: "var(--status-warning, var(--color-gold, #FFD740))",
-  PATCH: "var(--status-warning, var(--color-gold, #FFD740))",
-  DELETE: "var(--status-error, var(--destructive, #FF5252))",
+  GET: "var(--status-success)",
+  POST: "var(--status-info)",
+  PUT: "var(--status-warning)",
+  PATCH: "var(--status-warning)",
+  DELETE: "var(--destructive)",
 }
 export function APIExplorerPage({
   endpoints,

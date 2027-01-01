@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  value: { label: "Score (%)", color: "var(--color-tanzanite, #B388FF)" },
+  value: { label: "Score (%)", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartRadarLabelCustom({ loading = false }: { loading?: boolean } = {}) {

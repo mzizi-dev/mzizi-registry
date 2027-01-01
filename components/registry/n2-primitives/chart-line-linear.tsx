@@ -19,7 +19,7 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  revenue: { label: "Revenue", color: "var(--color-tanzanite, #B388FF)" },
+  revenue: { label: "Revenue", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartLineLinear({ loading = false }: { loading?: boolean } = {}) {

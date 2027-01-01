@@ -73,10 +73,10 @@ impl GaugeMineral {
     #[must_use]
     pub const fn stroke(self) -> &'static str {
         match self {
-            Self::Cobalt => "var(--color-cobalt, #00B0FF)",
-            Self::Tanzanite => "var(--color-tanzanite, #B388FF)",
-            Self::Malachite => "var(--color-malachite, #64FFDA)",
-            Self::Gold => "var(--color-gold, #FFD740)",
+            Self::Cobalt => "var(--color-cobalt)",
+            Self::Tanzanite => "var(--color-tanzanite)",
+            Self::Malachite => "var(--color-malachite)",
+            Self::Gold => "var(--color-gold)",
             Self::Terracotta => "var(--color-terracotta)",
         }
     }
@@ -181,7 +181,7 @@ pub fn MziziGaugeCard(props: MziziGaugeCardProps) -> Element {
         .clone()
         .unwrap_or_else(|| props.mineral.stroke().to_owned());
     let now = clamp_percent(props.percent).round();
-    let base = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
+    let base = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
     let root = if props.class.is_empty() {
         base.to_owned()
     } else {

@@ -5,6 +5,10 @@
 //! (which the TypeScript suite runs too), and by no HTML string sink in any of the three files.
 //! The class-string parity this file used to hold went with the classes (#708).
 
+#[path = "../../../contract-eval/registry_file.rs"]
+mod registry_file;
+use registry_file::registry_file;
+
 mod markdown {
     use std::fs;
     use std::path::PathBuf;
@@ -16,9 +20,7 @@ mod markdown {
     use serde_json::{Value, json};
 
     fn source(file: &str) -> String {
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../components/registry/n2-primitives")
-            .join(file);
+        let path = super::registry_file(file);
         fs::read_to_string(&path).unwrap_or_else(|e| panic!("cannot read {path:?}: {e}"))
     }
 

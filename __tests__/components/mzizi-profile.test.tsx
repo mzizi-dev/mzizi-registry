@@ -7,12 +7,12 @@ import {
   SettingsChoice,
   SettingsLinkRow,
   SettingsSection,
-} from "@/components/registry/n2-primitives/settings-layout";
+} from "@/components/registry/n3-brand/settings-layout";
 import {
   MziziProfileCard,
   profileInitials,
   useSaveProgress,
-} from "@/components/registry/n13-identity/mzizi-profile-card";
+} from "@/components/registry/n3-brand/mzizi-profile-card";
 import {
   AddressForm,
   AppList,
@@ -21,9 +21,9 @@ import {
   InterestPicker,
   ThemeChoice,
   WelcomeStep,
-} from "@/components/registry/n13-identity/mzizi-profile-parts";
-import { MziziProfileTabs } from "@/components/registry/n13-identity/mzizi-profile-tabs";
-import { MziziProfilePageLayout } from "@/components/registry/n13-identity/mzizi-profile-page-layout";
+} from "@/components/registry/n3-brand/mzizi-profile-parts";
+import { MziziProfileTabs } from "@/components/registry/n3-brand/mzizi-profile-tabs";
+import { MziziProfilePageLayout } from "@/components/registry/n6-pages/mzizi-profile-page-layout";
 import { bunduAppsFor } from "@/components/registry/n7-shell/app-switcher";
 
 const mounted: Root[] = [];

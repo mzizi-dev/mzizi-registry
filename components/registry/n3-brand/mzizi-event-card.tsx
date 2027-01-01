@@ -15,13 +15,13 @@ type EventMineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 /* Complete literal class strings, so Tailwind generates every one. */
 const mineralColors: Record<EventMineral, string> = {
-  cobalt: "bg-[var(--color-cobalt)]",
-  tanzanite: "bg-[var(--color-tanzanite)]",
-  malachite: "bg-[var(--color-malachite)]",
-  gold: "bg-[var(--color-gold)]",
-  terracotta: "bg-[var(--color-terracotta)]",
-  sodalite: "bg-[var(--color-sodalite)]",
-  copper: "bg-[var(--color-copper)]",
+  cobalt: "bg-cobalt",
+  tanzanite: "bg-tanzanite",
+  malachite: "bg-malachite",
+  gold: "bg-gold",
+  terracotta: "bg-terracotta",
+  sodalite: "bg-sodalite",
+  copper: "bg-copper",
 }
 
 interface EventCardProps extends Omit<React.ComponentProps<"div">, "title"> {

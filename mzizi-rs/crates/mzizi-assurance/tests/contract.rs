@@ -3066,15 +3066,6 @@ fn the_status_labels_and_colour_variables_match_the_tsx() {
             status.as_str()
         );
     }
-    // The VALUE is not asserted, and must not be: the .tsx pairs each variable
-    // with a raw hex fallback (#22C55E and friends), which is a design value
-    // defined outside N1 — §7.4 forbids it, and copying it here would put the
-    // same wrong value in a second place. The fix is a token.
-    assert!(
-        ts.contains("#22C55E"),
-        "when the hex fallbacks become tokens, this assertion is the reminder \
-         that this comment needs deleting too"
-    );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

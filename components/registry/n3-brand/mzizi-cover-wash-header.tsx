@@ -29,10 +29,10 @@ import { cn } from "@/lib/utils"
 type Mineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 const mineralColors: Record<Mineral, string> = {
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
-  malachite: "var(--color-malachite,#64FFDA)",
-  gold: "var(--color-gold,#FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -93,7 +93,7 @@ function MziziCoverWashHeader({
 
   const accentColor = inheritWash
     ? "var(--event-primary)"
-    : (accent ?? (mineral ? mineralColors[mineral] : "var(--brand-accent, var(--color-primary))"))
+    : (accent ?? (mineral ? mineralColors[mineral] : "var(--primary)"))
   const wash = `color-mix(in srgb, ${accentColor} 8%, var(--surface))`
   const fallbackGradient = `linear-gradient(135deg, color-mix(in srgb, ${accentColor} 40%, transparent), color-mix(in srgb, ${accentColor} 12%, transparent))`
 

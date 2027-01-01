@@ -57,7 +57,7 @@ export class SectionErrorBoundary extends Component<SectionErrorBoundaryProps, S
           aria-label={`Error in ${this.props.section}`}
         >
           <div className="flex size-10 items-center justify-center rounded-[var(--radius-xl,17px)] bg-destructive/10">
-            <span className="text-sm text-destructive" aria-hidden="true">
+            <span className="text-sm text-destructive-text" aria-hidden="true">
               !
             </span>
           </div>

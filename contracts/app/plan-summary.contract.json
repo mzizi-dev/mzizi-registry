@@ -3,7 +3,7 @@
   "name": "app/plan-summary",
   "title": "PlanSummary",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The plan an account is on: its name, its price per interval, its status in words and a status pill, the date it renews or ends, what it includes, and its actions. Provider-neutral: no provider, no payment method, no default currency or locale.",
   "implementations": {

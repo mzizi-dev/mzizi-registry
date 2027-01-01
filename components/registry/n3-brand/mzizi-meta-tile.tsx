@@ -40,14 +40,14 @@ export function MziziMetaTile({
   caption,
   primary,
   secondary,
-  tint = "var(--brand-accent, var(--color-primary))",
+  tint = "var(--primary)",
   trailing,
   className,
 }: MziziMetaTileProps) {
   const chipSurface =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 12%, transparent)"
+    "color-mix(in srgb, var(--primary) 12%, transparent)"
   const chipBorder =
-    "color-mix(in srgb, var(--brand-accent, var(--color-primary)) 18%, transparent)"
+    "color-mix(in srgb, var(--primary) 18%, transparent)"
   return (
     <div data-slot="mzizi-meta-tile" className={cn("flex items-center gap-3", className)}>
       <div

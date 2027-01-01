@@ -22,7 +22,7 @@ fn unknown_receipts_remain_unreported_and_text_is_escaped() {
 fn receipt_vocabulary_matches_web_contract() {
     let web = std::fs::read_to_string(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../components/registry/n6-pages/mzizi-message-receipt.ts"),
+            .join("../../../components/registry/n3-brand/mzizi-message-receipt.ts"),
     )
     .expect("canonical web receipt vocabulary");
     for slug in [

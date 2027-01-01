@@ -10,17 +10,17 @@ import {
   SettingsRow,
   SettingsSection,
   SettingsSwitchRow,
-} from "@/components/registry/n2-primitives/settings-layout";
+} from "@/components/registry/n3-brand/settings-layout";
 import {
   SidebarProvider,
   useSidebar,
 } from "@/components/registry/n2-primitives/sidebar";
-import { DashboardLayout } from "@/components/registry/n6-pages/mzizi-dashboard-layout";
+import { DashboardLayout } from "@/components/registry/n7-shell/mzizi-dashboard-layout";
 import { MziziBottomNav } from "@/components/registry/n7-shell/mzizi-bottom-nav";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { MziziSidebar } from "@/components/registry/n7-shell/mzizi-sidebar";
 import { MziziHeader } from "@/components/registry/n7-shell/mzizi-header";
-import { MziziSettingsPage } from "@/components/registry/n13-identity/mzizi-settings-page";
+import { MziziSettingsPage } from "@/components/registry/n6-pages/mzizi-settings-page";
 import { Calendar, House } from "@/lib/icons";
 
 const mounted: Root[] = [];

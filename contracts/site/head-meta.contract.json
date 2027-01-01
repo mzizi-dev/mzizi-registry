@@ -3,7 +3,7 @@
   "name": "site/head-meta",
   "title": "HeadMeta",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The <head> tags every marketing page needs: canonical link, title, description, robots, Open Graph, Twitter card, article metadata, feed links, and the site's Organization and WebSite JSON-LD plus per-page JSON-LD.",
   "implementations": {

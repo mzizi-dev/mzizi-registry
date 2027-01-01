@@ -21,9 +21,9 @@ const statusLabels: Record<TranslationStatus, string> = {
 
 const statusColors: Record<TranslationStatus, string> = {
   original: "text-muted-foreground",
-  machine: "text-[var(--color-cobalt-text,#00B0FF)]",
-  community: "text-[var(--color-gold-text,#FFD740)]",
-  verified: "text-[var(--color-malachite-text,#64FFDA)]",
+  machine: "text-status-info-text",
+  community: "text-status-warning-text",
+  verified: "text-status-success-text",
 }
 
 function TranslationIndicator({
