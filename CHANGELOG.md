@@ -26,9 +26,26 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 - **No Tailwind needed in an app.** `mzizi-classes` is the style of every utility class a part uses, each a plain rule built with Lightning CSS. `mz add` writes the ones the installed parts use to `styles/mzizi/classes.css` when the app has no Tailwind. 26 of the 51 parts in the sets still carry classes, and arrived unstyled there. `lightningcss` is a development dependency now; it was already installed through Vite.
 - **The shell's strip and accents draw without Tailwind.** `mzizi-shell.css` read the minerals by their Tailwind names, which `tokens.css` does not have. It reads `--mineral-*` now, and the old names where an app has only those. A test holds every sheet to names that exist.
 - **`pnpm generate` needs one run after a token change.** It writes `styles/pattern/` first, and keeps `mzizi-updates` in step.
+- **Tests hold the rule, not the look.** Fourteen checks named the exact class or colour a part had, so a change of look failed them. Each now checks what the look has to do: a lift or a thin edge, 14px or more, words in the colour made for their fill. No contrast, size or hit-area minimum changed.
 - **`pnpm registry:serve`** serves a checkout the way api.mzizi.dev does, so the CLI can be tested against a branch.
 
 An app that installs one of these parts again gets one or more stylesheets with it.
+
+### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
+
+Refs #978, #973. The ticket card, `mzizi-registration-card`, is the first part with one build: Rust, Astro and React apps draw it with the same code, and a browser, Swift and Kotlin use the same rules.
+
+- **`mzizi-core`**, a new crate: what can be chosen, how many, what it comes to, what the app and a screen reader should hear. Plain data in, plain data out, with no dependency, no browser and no HTML, in one feature for each family. `money` moved into it from `mzizi-roots`, which still has it as `components::money`.
+- **`mzizi_roots::draw`** draws a part by its name, from props in JSON. `card` and `mzizi-registration-card` have it so far. `Node::Slot` is the place for content of the app's own; **breaking** for code that matches every `Node`.
+- **`mzizi-part`** puts a part in an Astro page, and **`mzizi-part-react`** in a React one, slots included. They run where the page is drawn, and nothing of them goes to the browser. In React that is a server component: one marked "use client" can't draw a part yet.
+- **`mzizi-registration-card`** is a plain form that works with no script. With `mzizi-core.ts` (or `mzizi-core-react`) the number steps, the total shows and each change is read out. The rules are 13 KB over the wire, fetched once the page is quiet, or at the first touch where the person saves data. Contract `ui/registration-card`, stylesheet `styles/pattern/mzizi-events.css`.
+- A page with a Content-Security-Policy adds `'wasm-unsafe-eval'` to `script-src`. Without it the card stays the plain form.
+- **`native/`**: one call each for Kotlin and Swift, held to the recorded answers that Rust and the browser give. The core compiles for an Android phone and an iPhone. Nothing has run on a phone yet, and there is no Compose or SwiftUI drawing: those come with the native set, after version 5.
+- The card's React build is as it was, and keeps its own rules.
+- `/v1/astro/{name}` serves an asset that a component imports as an address (`./assets/<file>?url`).
+- `pnpm core:build` builds what a server draws with and what a page loads; `pnpm core:build:check` fails where either is stale or a family is too heavy.
+- **Fixed, native controls in dark:** `floor.css` sets `color-scheme`, so the browser draws a radio button, a number field and a scroll bar for the theme the page is in. An empty radio button was a white disc in dark and looked chosen, in the payment methods too.
+- A crate added after a version is tagged waits for the next version, so merging a new crate does not release it.
 
 ### Added — a Rust part with no look, and a stylesheet under the spacing floor, are found before a release (2027-01-01)
 

@@ -30,6 +30,7 @@
 //! ```
 
 pub mod components;
+pub mod draw;
 pub mod node;
 pub mod styles;
 

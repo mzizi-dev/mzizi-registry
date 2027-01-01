@@ -136,6 +136,7 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
     "outline",
     "outline-offset",
     "transition",
+    "color-scheme",
   ]);
 
   test("only the minimums are declared", () => {
@@ -151,6 +152,16 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
   test("it reads only custom properties that tokens.css defines", () => {
     for (const v of floor.matchAll(/var\((--[\w-]+)/g))
       expect(TOKENS.has(v[1]!), v[1]).toBe(true);
+  });
+
+  test("the browser draws its own controls for the theme the page is in", () => {
+    const scheme = (theme: string) =>
+      rules(floor).find((r) => r.prelude === theme)?.body;
+    expect(scheme(":root")).toContain("color-scheme: light");
+    expect(scheme('[data-theme="dark"]')).toContain("color-scheme: dark");
+    expect(scheme("@media (prefers-color-scheme: dark)")).toMatch(
+      /:root:not\(\[data-theme\]\) \{ color-scheme: dark/,
+    );
   });
 
   test("it carries no colour literal", () => {
@@ -303,6 +314,11 @@ describe.each([
     "n3-brand/map-zoom.tsx n3-brand/mzizi-timeline-scrubber.tsx n3-brand/mzizi-map-sheet.tsx",
     ["timeline-range", "map-layer"],
   ],
+  [
+    "mzizi-events.css",
+    "n3-brand/mzizi-registration-card.rs",
+    ["registration-tier"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -418,11 +434,12 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     }
   });
 
-  test("the version line inherits 14px foreground text and wraps long tags", () => {
+  test("the version line inherits foreground text of 14px or more and wraps long tags", () => {
     const card = css
       .split('[data-slot="mzizi-update-prompt"][data-look="shell"] {')[1]!
       .split("&[")[0]!;
-    expect(card).toContain("font-size: 0.875rem;");
+    const size = Number(/font-size: ([\d.]+)rem;/.exec(card)?.[1]) * 16;
+    expect(size).toBeGreaterThanOrEqual(14);
     expect(card).toContain("color: var(--foreground);");
     expect(css).toContain(
       '[data-slot="update-prompt-body"] { margin-top: 0.3125rem; overflow-wrap: anywhere; }',
@@ -609,6 +626,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-events",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

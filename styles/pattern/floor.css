@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════
- * floor.css: the identity-neutral minimums for [data-slot="button"].
+ * floor.css: the identity-neutral minimums.
  *
  * Every adopter keeps these, whatever theme it brings. They are accessibility
  * and layout guarantees, not the Mzizi look (that is mzizi-theme.css):
@@ -9,11 +9,20 @@
  *   - a drawn minimum: the smallest standard control, 42px on touch (owner 2026-12-22), and
  *     28px on a desktop;
  *   - a visible focus indicator on keyboard focus, reading --ring;
+ *   - the browser's own controls (a radio button, a number field, a scroll bar) drawn for the
+ *     theme the page is in. Without it an empty radio button is a white disc in dark, and looks
+ *     chosen;
  *   - no motion for a reader who asked for reduced motion.
  *
  * It reads only custom properties from tokens.css. It sets no colour, radius,
  * font, padding or height: those are the theme's, or the adopter's.
  * ════════════════════════════════════════════════════════════════════════════ */
+
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
 
 [data-slot="button"] {
   position: relative;

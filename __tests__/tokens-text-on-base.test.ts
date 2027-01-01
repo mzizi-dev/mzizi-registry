@@ -5,7 +5,7 @@
 // so light hematite `#546E7A` passes `-aa` and still fails as text on the page
 // background: APCA Lc 69.7 on #F3F3F1. `mzizi-docs` derived `#4A616B` with
 // `walk()` by hand and cited it as a local value. These tests read the
-// COMMITTED stylesheet (the file a consumer copies) and pin the canon value.
+// COMMITTED stylesheet (the file a consumer copies) and hold it to the two measures, whatever the value.
 
 import { describe, expect, it } from "vitest"
 import { readFileSync } from "node:fs"
@@ -34,19 +34,7 @@ function value(block: string, name: string): string | undefined {
 }
 
 describe("mzizi-tokens-globals.css text-on-base tier", () => {
-  it("makes #3E515A canon for light hematite (was #4A616B, Lc 75.1 but 5.88:1), and keeps #C9D2D7 for dark", () => {
-    expect(BASE_LIGHT).toBe("#F3F3F1")
-    expect(value(ROOT, "--heritage-hematite-text")).toBe("#3e515a")
-    expect(value(DARK, "--heritage-hematite-text")).toBe("#c9d2d7")
-    expect(apca("#546E7A", BASE_LIGHT)).toBeLessThan(75)
-    expect(apca("#4A616B", BASE_LIGHT)).toBeGreaterThanOrEqual(75)
-    expect(wcag("#4A616B", SURFACE_LIGHT)).toBeLessThan(WCAG_BODY)
-    expect(wcag("#3E515A", SURFACE_LIGHT)).toBeGreaterThanOrEqual(WCAG_BODY)
-  })
-
-  it("leaves every -aa value as it was", () => {
-    expect(value(ROOT, "--heritage-hematite-aa")).toBe("#546e7a")
-    expect(value(DARK, "--heritage-hematite-aa")).toBe("#c9d2d7")
+  it("writes every -aa value as the palette and its tier give it", () => {
     const families = FAMILIES.map(([, f]) => f)
     const tier = a11yTier(families)
     for (const [prefix, f] of FAMILIES) {

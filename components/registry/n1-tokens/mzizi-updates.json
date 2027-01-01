@@ -4441,6 +4441,7 @@
   "styles/mzizi/mzizi-chat.css": "mzizi-chat-styles",
   "lib/data/index.tsx": "mzizi-data",
   "lib/dx/index.ts": "mzizi-dx",
+  "styles/mzizi/mzizi-events.css": "mzizi-events-styles",
   "styles/mzizi/floor.css": "mzizi-floor-styles",
   "lib/harness/index.tsx": "mzizi-harness",
   "lib/icons/index.tsx": "mzizi-icons",

@@ -13089,6 +13089,71 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "What joins a page to the Rust rules under a component: it loads them once the page is quiet, runs a press through them and shows the answer. One script for every component that has rules, and none of them named in it.",
+      "docs": "Use it for: Any Astro or Rust component with rules of its own.\nIncludes: The form works before it loads, and if it never does, Loads at the first touch only where the person saves data, The same rules as the Rust, Swift and Kotlin builds, Framework-free.\nAccessibility: A change is said once, in one sentence, where the component has a place for it, Nothing moves the focus.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-core.ts",
+          "target": "lib/mzizi-core.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A change is said once, in one sentence, where the component has a place for it",
+          "Nothing moves the focus"
+        ],
+        "collection": "lib",
+        "features": [
+          "The form works before it loads, and if it never does",
+          "Loads at the first touch only where the person saves data",
+          "The same rules as the Rust, Swift and Kotlin builds",
+          "Framework-free"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Any Astro or Rust component with rules of its own"]
+      },
+      "name": "mzizi-core",
+      "registryDependencies": [],
+      "title": "Mzizi Core",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Brings the Mzizi parts of a React page to life once it is shown. Put it in the layout once.",
+      "docs": "Use it for: A Next.js layout with Mzizi parts in it.\nIncludes: One script for every part with rules, Nothing to hydrate in the parts themselves.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-react",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-core-react.tsx",
+          "target": "lib/mzizi-core-react.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One script for every part with rules",
+          "Nothing to hydrate in the parts themselves"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["tsx"],
+        "useCases": ["A Next.js layout with Mzizi parts in it"]
+      },
+      "name": "mzizi-core-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-core"],
+      "title": "Mzizi Core React",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Cover image header with overlapping avatar or logo. Used by individual and org profile pages. Branded with mineral accents and verification badge slot. Extracted from individual-profile-page and org-profile-page. The cover is a real <img> (lazy and async by default; priority loads it eagerly with fetchpriority=\"high\" for LCP; coverAlt sets its alt, empty by default), the avatar box is drawn only when an avatar is given, and role=\"banner\" is opt-in (banner), because the header usually sits inside <main>, where a second banner landmark duplicates the page's own.",
@@ -14151,6 +14216,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the parts of an event: the ticket card.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-events-styles.css",
+          "target": "styles/mzizi/mzizi-events.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-events-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Events Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["safety"],
       "dependencies": [],
       "description": "Feature flag gate. Instantly show/hide features based on remote config without deployment. Supports kill switch for instant feature disable. Based on Netflix feature flag pattern + OpenFeature standard. Checks local flag cache first (device-first), then remote config.",
@@ -14284,7 +14372,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "The identity-neutral minimums for [data-slot=\"button\"].",
+      "description": "The identity-neutral minimums.",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-floor-styles.css",
@@ -16111,6 +16199,103 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Puts a Mzizi part, written once in Rust, in a page that is not Rust: its props go in, its finished markup comes out, and there is no second copy to keep the same.",
+      "docs": "Use it for: Using a Mzizi part in an Astro page.\nIncludes: One build of each part, in Rust, Slots for the page's own content, Says which prop is wrong, Runs where the page is drawn, and never in a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part.ts",
+          "target": "lib/mzizi-part.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots for the page's own content",
+          "Says which prop is wrong",
+          "Runs where the page is drawn, and never in a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Using a Mzizi part in an Astro page"]
+      },
+      "name": "mzizi-part",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-core",
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server"
+      ],
+      "title": "Mzizi Part",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "A Mzizi part in a React app, drawn on the server by the same Rust as everywhere else. It comes back as elements, so what is put in its slots stays React.",
+      "docs": "Use it for: Using a Mzizi part in a Next.js page.\nIncludes: One build of each part, in Rust, Slots take React children, For server components: nothing of it goes to the browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part-react",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part-react.tsx",
+          "target": "lib/mzizi-part-react.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots take React children",
+          "For server components: nothing of it goes to the browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["tsx"],
+        "useCases": ["Using a Mzizi part in a Next.js page"]
+      },
+      "name": "mzizi-part-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-part"],
+      "title": "Mzizi Part React",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Every Mzizi part as plain JavaScript, built from the Rust that draws it, for the server of an app that is not Rust. Install mzizi-part, which calls it.",
+      "docs": "Use it for: Drawing a Mzizi part on a server that is not Rust.\nIncludes: Built from mzizi-rs/crates/mzizi-roots by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-parts-server",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-parts-server.ts",
+          "target": "lib/mzizi-parts-server.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "Built from mzizi-rs/crates/mzizi-roots by pnpm core:build",
+          "Runs on a server that refuses to compile WebAssembly",
+          "Never sent to a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Drawing a Mzizi part on a server that is not Rust"]
+      },
+      "name": "mzizi-parts-server",
+      "registryDependencies": [],
+      "title": "Mzizi Parts Server",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["agentic-components", "brand"],
       "dependencies": [],
       "description": "Inline payment authorization rendered in the AI client. Selects a payment handler (rail) and authorizes an AP2 Payment Mandate — no browser checkout, and no card details leaving the wallet.",
@@ -17409,7 +17594,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Ticket registration panel — a labelled header, a selectable ticket-tier list, a clamped quantity stepper, and one saturated accent CTA. Tiers render as radios (role=radio / aria-checked) showing name + a price in the event currency (Free for 0) and disable with a Sold out label; the Minus/Plus stepper uses 48px pill targets and clamps to [min, max]. The accent CTA (pill, --brand-accent) shows the running total and a loading spinner. Harness-wired: tier and quantity changes are announced through the live region. Accent defaults to --brand-accent so each app swaps its own mineral.",
-      "docs": "Use it for: Event registration / ticketing panel (Mukoko Events), Paid RSVP tier selection, Any quantity + tier purchase sidebar.\nVariants: default.\nIncludes: Selectable ticket-tier list with radio semantics, Event currency and locale for numeric prices, Free for 0, Clamped quantity stepper (Minus/Plus, 48px pills), One saturated accent CTA with running total + loading spinner, Harness live-region announcements, --brand-accent neutral default.\nAccessibility: Tier rows are radios (role=radio, aria-checked) in a radiogroup, Quantity steppers are 48px targets with aria-labels, Live region announces tier + quantity changes, Sold-out tiers disabled and labelled Sold out, Visible focus-visible ring on every control.\nInstall: npx @nyuchi/mzizi-cli add mzizi-registration-card",
+      "docs": "Use it for: Event registration / ticketing panel (Mukoko Events), Paid RSVP tier selection, Any quantity + tier purchase sidebar.\nVariants: default.\nIncludes: Selectable ticket-tier list with radio semantics, Event currency and locale for numeric prices, Free for 0, Clamped quantity stepper (Minus/Plus, 48px pills), One saturated accent CTA with running total + loading spinner, Harness live-region announcements, --brand-accent neutral default, In Astro and Rust (mzizi-roots) it is a plain form that works with no script, and its rules are one Rust core.\nAccessibility: Tier rows are radios (role=radio, aria-checked) in a radiogroup, Quantity steppers are 48px targets with aria-labels, Live region announces tier + quantity changes, Sold-out tiers disabled and labelled Sold out, Visible focus-visible ring on every control.\nInstall: npx @nyuchi/mzizi-cli add mzizi-registration-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-registration-card.tsx",
@@ -17426,14 +17611,17 @@
           "Visible focus-visible ring on every control"
         ],
         "collection": "brand",
+        "contract": "ui/registration-card",
         "features": [
           "Selectable ticket-tier list with radio semantics",
           "Event currency and locale for numeric prices, Free for 0",
           "Clamped quantity stepper (Minus/Plus, 48px pills)",
           "One saturated accent CTA with running total + loading spinner",
-          "Harness live-region announcements, --brand-accent neutral default"
+          "Harness live-region announcements, --brand-accent neutral default",
+          "In Astro and Rust (mzizi-roots) it is a plain form that works with no script, and its rules are one Rust core"
         ],
         "owner": "nyuchi",
+        "targets": ["astro", "tsx"],
         "useCases": [
           "Event registration / ticketing panel (Mukoko Events)",
           "Paid RSVP tier selection",
@@ -22786,6 +22974,33 @@
       ],
       "title": "Recurrence Picker",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "The shape of what a registration card takes and shows: its tickets, its words and its view. Types only.",
+      "docs": "Use it for: Passing tickets to a registration card.\nIncludes: Types only, nothing at run time.\nInstall: npx @nyuchi/mzizi-cli add registration-parts",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/registration-parts.ts",
+          "target": "lib/registration-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": ["Types only, nothing at run time"],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Passing tickets to a registration card"]
+      },
+      "name": "registration-parts",
+      "registryDependencies": [],
+      "title": "Registration Parts",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

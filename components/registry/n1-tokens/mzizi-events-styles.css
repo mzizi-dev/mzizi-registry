@@ -1,0 +1,155 @@
+/* GENERATED from styles/pattern/mzizi-events.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-events.css: the Mzizi look of the parts of an event: the ticket card.
+ *
+ * It targets the attributes that mzizi-registration-card emits, in Rust and Astro
+ * alike, and reads values only from tokens.css. Load it once in the app's global
+ * stylesheet, beside mzizi-theme.css, which draws its buttons. The card carries no
+ * class of its own, so without this sheet it is plain, and still works. Nothing
+ * moves and nothing is loaded.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive-text --elevation-soft --foreground
+ *   --fs-body --fs-body-lg --fs-small --input --muted-foreground --primary
+ *   --radius-unit --ring --size-field --space-card --space-control-between
+ *   --space-control-gap --space-field-x --space-label-gap
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The card ─────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-registration-card"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3125rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  /* What needs the script is not there until it is. */
+  & [hidden] { display: none; }
+}
+[data-slot="registration-head"] { display: flex; align-items: flex-start; gap: var(--space-control-gap); }
+[data-slot="registration-mark"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  height: calc(var(--fs-body-lg) * 1.5);
+  color: var(--muted-foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="registration-words"] { min-width: 0; }
+[data-slot="registration-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+[data-slot="registration-none"] { margin: 0; color: var(--muted-foreground); }
+[data-slot="registration-helper"] { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="registration-error"] { margin: 0; color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
+
+/* ── The tickets ──────────────────────────────────────────────────────────── */
+
+[data-slot="registration-tiers"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a group with no edge; each ticket carries its own inset */
+  border: 0;
+}
+/* The title says it for a person who sees the card. */
+[data-slot="registration-legend"],
+[data-slot="registration-said"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A ticket is a layer on the card: a tint and no line, until it is the one chosen. */
+[data-slot="registration-tier"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  cursor: pointer;
+  & > input {
+    flex-shrink: 0;
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 10%, transparent); } }
+  &:has(:checked) { box-shadow: inset 0 0 0 1px var(--primary); }
+  &:has(:disabled) { color: var(--muted-foreground); cursor: not-allowed; }
+  @media (forced-colors: active) { &:has(:checked) { outline: 2px solid Highlight; } }
+}
+[data-slot="registration-tier-text"] { flex: 1; min-width: 0; }
+[data-slot="registration-tier-name"],
+[data-slot="registration-tier-note"] { display: block; }
+[data-slot="registration-tier-name"] { font-weight: 500; }
+[data-slot="registration-tier-note"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="registration-tier-price"] { text-align: end; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ── How many, and what it comes to ───────────────────────────────────────── */
+
+[data-slot="registration-number"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-label-gap) 0.875rem;
+}
+[data-slot="registration-number-label"] { font-weight: 500; }
+[data-slot="registration-stepper"] { display: flex; align-items: center; gap: var(--space-control-between); }
+[data-slot="registration-quantity"] {
+  box-sizing: border-box;
+  width: 5.25rem;
+  min-height: var(--size-field);
+  margin: 0;
+  padding-block: 0.1875rem;
+  padding-inline: var(--space-field-x);
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--input, var(--card));
+  color: var(--foreground);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:disabled { color: var(--muted-foreground); cursor: not-allowed; }
+}
+/* The buttons beside it do what the small arrows would. */
+[data-slot="registration-stepper"]:has(> button:not([hidden])) > [data-slot="registration-quantity"] {
+  width: 3.5rem;
+  padding-inline: 0.1875rem; /* mzizi-spacing-exempt: two digits in the middle of a narrow field */
+  appearance: textfield;
+  &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { margin: 0; appearance: none; }
+}
+[data-slot="registration-total"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4375rem 0.875rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--border);
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  /* A ticket priced in words has no total to show. */
+  &:has(> [data-slot="registration-total-amount"]:empty) { display: none; }
+}
+[data-slot="registration-total-amount"] { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+[data-slot="mzizi-registration-card"] > [data-slot="button"] { width: 100%; }

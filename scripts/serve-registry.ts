@@ -50,7 +50,8 @@ if (process.argv[1]?.endsWith("serve-registry.ts")) {
       const body = route && name ? documentFor(route, name) : null
       answer(body ? 200 : 404, body ?? { error: "not found" })
     } catch (e) {
-      answer(500, { error: e instanceof Error ? e.message : String(e) })
+      console.error(e)
+      answer(500, { error: "this registry could not make that part; its terminal says why" })
     }
   }).listen(port, "127.0.0.1", () => console.log(`serving this registry at http://127.0.0.1:${port}/v1`))
 }

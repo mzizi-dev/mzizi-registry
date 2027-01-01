@@ -295,17 +295,19 @@ describe("MziziBottomNav", () => {
     expect(box.querySelector("[data-aside]")).toBeNull();
   });
 
-  it("fills the round button with the muted disc when it is the current page", () => {
+  it("marks the round button when it is the current page, and not by colour alone", () => {
     const apart = (activeId: string) =>
       render(
         <MziziBottomNav items={places(5, 4)} activeId={activeId} />,
       ).box.querySelector("[data-aside]")!;
     const current = apart("e");
     expect(current.getAttribute("aria-current")).toBe("page");
-    expect(current.classList.contains("bg-muted")).toBe(true);
-    expect(current.classList.contains("bg-card")).toBe(false);
-    expect(current.className).toContain("shadow-[inset_");
-    expect(apart("a").classList.contains("bg-card")).toBe(true);
+    // It differs in its fill, and in an edge too, so the fill's colour is never the only sign.
+    const other = apart("a");
+    const fill = (el: Element) => [...el.classList].filter((c) => /^bg-/.test(c));
+    expect(fill(current)).not.toEqual(fill(other));
+    const edge = /shadow-\[inset_|(?:^|\s)(?:ring|border)-/;
+    expect(current.className).toMatch(edge);
   });
 });
 
