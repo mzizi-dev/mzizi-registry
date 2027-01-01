@@ -316,6 +316,8 @@ section[data-slot="sonner"] {
 }
 [data-slot="sonner-toast"] {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.5625rem;
   box-sizing: border-box;
@@ -347,6 +349,7 @@ section[data-slot="sonner"] {
   [data-kind="warning"] > &[data-for="warning"] { display: grid; background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
   [data-kind="error"] > &[data-for="error"] { display: grid; background-color: var(--destructive-container); color: var(--destructive-text); }
 }
-[data-slot="sonner-text"] { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* The button goes under the words when they have less than 8rem beside it. */
+[data-slot="sonner-text"] { flex: 1 1 8rem; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
 [data-slot="sonner-said"],
 [data-slot="sonner-urgent"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
