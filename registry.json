@@ -7697,7 +7697,9 @@
           "Login and signup modal flows",
           "Settings and preferences modal editors"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"]
+        "variants": ["default", "outline", "ghost", "destructive"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/dialog"
       },
       "name": "dialog",
       "registryDependencies": [
@@ -8453,7 +8455,9 @@
           "Notification panel",
           "Filter panel in mobile search"
         ],
-        "variants": ["default"]
+        "variants": ["default"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/drawer"
       },
       "name": "drawer",
       "registryDependencies": [],
@@ -8523,7 +8527,9 @@
           "Sort and filter menus",
           "Settings quick menus"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"]
+        "variants": ["default", "outline", "ghost", "destructive"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/dropdown-menu"
       },
       "name": "dropdown-menu",
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
@@ -11735,7 +11741,9 @@
         "hasDemo": true,
         "owner": "nyuchi",
         "useCases": ["pulse", "campfire", "bytes", "circles", "novels"],
-        "variants": ["default"]
+        "variants": ["default"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/action-sheet"
       },
       "name": "mzizi-action-sheet",
       "registryDependencies": [
@@ -20965,7 +20973,9 @@
           "Mini-detail views without full navigation",
           "Inline-action confirmations"
         ],
-        "variants": ["default"]
+        "variants": ["default"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/popover"
       },
       "name": "popover",
       "registryDependencies": [],
@@ -23571,7 +23581,9 @@
           "Settings panels on desktop layouts",
           "Secondary content overlays"
         ],
-        "variants": ["default", "outline", "ghost", "destructive"]
+        "variants": ["default", "outline", "ghost", "destructive"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/sheet"
       },
       "name": "sheet",
       "registryDependencies": [
@@ -26500,7 +26512,9 @@
           "Explanatory hints on form fields",
           "Help text on dashboard elements"
         ],
-        "variants": ["default", "sm", "lg"]
+        "variants": ["default", "sm", "lg"],
+        "targets": ["rs", "tsx"],
+        "contract": "ui/tooltip"
       },
       "name": "tooltip",
       "registryDependencies": [],

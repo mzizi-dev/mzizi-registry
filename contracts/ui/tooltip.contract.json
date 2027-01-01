@@ -1,0 +1,144 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/tooltip",
+  "title": "Tooltip",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A few words about a control, shown when a mouse rests on it or the keyboard reaches it, such as what an icon button does.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": {
+      "registry": "tooltip",
+      "identity": "contract"
+    },
+    "related": ["tooltip"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page, with no space."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The words."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"bottom\" | \"right\" | \"left\"",
+      "required": false,
+      "default": "top",
+      "values": ["top", "bottom", "right", "left"],
+      "description": "The side of the control they stand on, where there is room."
+    }
+  ],
+  "slots": [
+    {
+      "name": "control",
+      "description": "The control they are about: one link, button or field."
+    }
+  ],
+  "behaviour": [
+    "It shows after a moment under a mouse, and at once for the keyboard.",
+    "The mouse can cross to the words without losing them.",
+    "Escape puts it away, and it stays away until the mouse or the focus leaves.",
+    "It never shows on touch, where there is no hover, so nothing a person needs is only here.",
+    "It carries no class: `styles/pattern/mzizi-overlays.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "tip-save",
+        "text": "Save for later"
+      },
+      "slots": {
+        "control": "<button type='button' aria-label='Save'>☆</button>"
+      }
+    },
+    "described": {
+      "description": "A control that something else describes already.",
+      "props": {
+        "id": "tip-code",
+        "text": "Six digits",
+        "side": "right"
+      },
+      "slots": {
+        "control": "<input name='code' aria-describedby='code-help'>"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "tip-shona",
+        "text": "Chengeta",
+        "side": "bottom"
+      },
+      "slots": {
+        "control": "<a href='/saved'>☆</a>"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["tooltip"],
+    "keyboard": ["Tab to the control shows it.", "Escape puts it away."],
+    "focus": ["The focus stays on the control."],
+    "aria": [
+      "The control's aria-describedby is the words, beside anything that described it already."
+    ],
+    "wcag": ["1.3.1", "1.4.13", "2.1.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": ["--background", "--foreground", "--fs-small", "--r-md"],
+    "brandOverlay": "Nothing: it is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "It shows and hides under a mouse and for the keyboard.",
+    "with": "Escape puts it away (`setupCore`, in `mzizi-core.ts`)."
+  },
+  "responsive": [
+    "20rem wide at most.",
+    "Where the browser can, it turns to the side with room."
+  ],
+  "contract": "contract\n  slot is \"tooltip\"\n  uses tooltip-content\n  when default shows span \"Save for later\"\n  when language shows span \"Chengeta\"\nend",
+  "checks": [
+    {
+      "say": "The words describe the control.",
+      "select": "button[aria-describedby=\"tip-save\"]",
+      "count": 1
+    },
+    {
+      "say": "They are a tooltip.",
+      "select": "[id=\"tip-save\"][role=\"tooltip\"]",
+      "count": 1
+    },
+    {
+      "say": "What described it already still does.",
+      "state": "described",
+      "select": "input[aria-describedby=\"code-help tip-code\"]",
+      "count": 1
+    },
+    {
+      "say": "It stands where it is told.",
+      "state": "described",
+      "select": "[data-slot=\"tooltip\"][data-side=\"right\"]",
+      "count": 1
+    },
+    {
+      "say": "The words never take the focus.",
+      "state": "*",
+      "select": "[role=\"tooltip\"][tabindex]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name is built on Radix and keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

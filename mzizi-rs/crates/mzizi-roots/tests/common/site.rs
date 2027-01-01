@@ -41,12 +41,13 @@ fn current(v: &Value) -> Option<String> {
     }
 }
 
-fn list(v: &Value) -> impl Iterator<Item = &Value> {
+pub fn list(v: &Value) -> impl Iterator<Item = &Value> {
     v.as_array().into_iter().flatten()
 }
 
 /// The markup a contract writes in a slot, as the nodes a Roots build takes. It reads what the
-/// contracts use and no more: elements that are closed, attributes in single quotes, and text.
+/// contracts use and no more: elements that are closed (or have no end), attributes in single
+/// quotes, and text.
 pub fn slot(html: &Value) -> Vec<Node> {
     let html = html.as_str().unwrap_or("");
     let (nodes, rest) = nodes(html);
@@ -75,10 +76,16 @@ fn nodes(mut html: &str) -> (Vec<Node>, &str) {
             attrs.trim().is_empty(),
             "an attribute with no value: {open}"
         );
-        let (children, rest) = nodes(rest);
-        html = rest
-            .strip_prefix(&format!("</{name}>"))
-            .expect("the end of the element");
+        let children = if matches!(name, "img" | "input") {
+            html = rest;
+            Vec::new()
+        } else {
+            let (children, rest) = nodes(rest);
+            html = rest
+                .strip_prefix(&format!("</{name}>"))
+                .expect("the end of the element");
+            children
+        };
         let name: &'static str = Box::leak(name.to_owned().into_boxed_str());
         out.push(Node::element(name, &pairs, children));
     }
@@ -97,7 +104,7 @@ fn chip(p: &Value) -> discover_category_chip::RenderProps {
 }
 
 /// A text, or what it is when it is not given.
-fn or(v: &Value, default: &str) -> String {
+pub fn or(v: &Value, default: &str) -> String {
     text(v).unwrap_or_else(|| default.to_owned())
 }
 

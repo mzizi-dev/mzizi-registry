@@ -163,12 +163,36 @@ function run(root: HTMLElement, core: Core): void {
 
 const ready = new WeakSet<Element>();
 
+let quiet = false;
+
+/**
+ * Escape puts a tooltip away (WCAG 1.4.13). The stylesheet shows and hides it for everything
+ * else. It comes back once the mouse or the focus has left its control.
+ */
+function setupTooltips(): void {
+  if (quiet) return;
+  quiet = true;
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const tip of document.querySelectorAll<HTMLElement>('[data-slot="tooltip"]'))
+      if (tip.matches(":hover, :focus-within")) tip.dataset.quiet = "";
+  });
+  const back = (event: Event) => {
+    const tip = (event.target as Element).closest?.<HTMLElement>("[data-quiet]");
+    const to = (event as FocusEvent | PointerEvent).relatedTarget as Node | null;
+    if (tip && !tip.contains(to)) delete tip.dataset.quiet;
+  };
+  document.addEventListener("pointerout", back);
+  document.addEventListener("focusout", back);
+}
+
 /**
  * Brings every part on the page to life. Call it again after the page gains one.
  * A part tells the app what happened with events that bubble from it:
  * `mzizi:changed` and `mzizi:send`, each with the part's state in `detail`.
  */
 export function setupCore(): void {
+  setupTooltips();
   for (const root of document.querySelectorAll<HTMLElement>("[data-core][data-core-src]")) {
     if (ready.has(root)) continue;
     ready.add(root);

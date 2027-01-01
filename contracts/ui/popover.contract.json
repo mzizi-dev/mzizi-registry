@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/popover",
+  "title": "Popover",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A little more about one thing, beside the button that opens it, with the page still in reach. It needs no script.",
+  "implementations": {
+    "astro": null,
+    "tsx": null,
+    "rs": {
+      "registry": "popover",
+      "identity": "contract"
+    },
+    "related": ["popover"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page, with no space."
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": true,
+      "description": "What the button that opens it says."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What it is about. It is also its name for a screen reader."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The title is read and not shown."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line under the title."
+    },
+    {
+      "name": "side",
+      "type": "\"bottom\" | \"top\" | \"right\" | \"left\"",
+      "required": false,
+      "default": "bottom",
+      "values": ["bottom", "top", "right", "left"],
+      "description": "The side of its button that it opens on, where there is room."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\"",
+      "required": false,
+      "default": "center",
+      "values": ["center", "start", "end"],
+      "description": "Which edge of its button it keeps to."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What is in it."
+    }
+  ],
+  "behaviour": [
+    "A press on its button opens it and closes it again.",
+    "Escape or a press outside closes it, and the focus goes back to the button.",
+    "It turns to the other side where there is no room.",
+    "It carries no class: `styles/pattern/mzizi-overlays.css` draws it, and `mzizi-theme.css` draws its button."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "fee",
+        "trigger": "What is this fee?",
+        "title": "Booking fee",
+        "description": "It pays for the ticket scanner at the gate."
+      },
+      "slots": {
+        "default": "<a href='/fees'>All fees</a>"
+      }
+    },
+    "placed": {
+      "props": {
+        "id": "dates",
+        "trigger": "Dates",
+        "title": "Choose dates",
+        "hideTitle": true,
+        "side": "top",
+        "align": "end"
+      },
+      "slots": {
+        "default": "<p>12 to 14 March</p>"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "mari",
+        "trigger": "Mari iyi ndeyei?",
+        "title": "Mari yekubhuka"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["dialog"],
+    "keyboard": [
+      "Enter or Space on the button opens and closes it.",
+      "Tab goes from the button into it.",
+      "Escape closes it."
+    ],
+    "focus": [
+      "The focus stays on the button; the next Tab is inside.",
+      "The `--ring` outline on every control."
+    ],
+    "aria": [
+      "aria-labelledby is the title, shown or not; aria-describedby is the description.",
+      "The browser says on the button whether it is open."
+    ],
+    "wcag": ["1.4.10", "2.1.1", "2.1.2", "2.4.3", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--elevation-lg",
+      "--elevation-soft",
+      "--fs-h5",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--r-base"
+    ],
+    "brandOverlay": "Nothing: it is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: the browser opens and closes it."
+  },
+  "responsive": [
+    "20rem wide, and never wider than the screen.",
+    "Where the browser can't tie it to its button, it stands in the middle of the screen."
+  ],
+  "contract": "contract\n  slot is \"popover\"\n  uses popover-content\n  uses popover-title\n  when default shows button \"What is this fee?\"\n  when default shows h2 \"Booking fee\"\n  when default shows p \"It pays for the ticket scanner at the gate.\"\n  when language shows h2 \"Mari yekubhuka\"\nend",
+  "checks": [
+    {
+      "say": "The button opens it.",
+      "select": "button[popovertarget=\"fee\"]",
+      "attr": {
+        "type": "button",
+        "aria-haspopup": "dialog"
+      }
+    },
+    {
+      "say": "It is named by its title and described by its words.",
+      "select": "[id=\"fee\"][popover=\"auto\"][role=\"dialog\"]",
+      "attr": {
+        "aria-labelledby": "fee-title",
+        "aria-describedby": "fee-description",
+        "data-side": "bottom",
+        "data-align": "center"
+      }
+    },
+    {
+      "say": "No words, nothing to point at.",
+      "state": "placed",
+      "select": "[aria-describedby]",
+      "absent": true
+    },
+    {
+      "say": "It keeps the side and the edge it is given.",
+      "state": "placed",
+      "select": "[data-side=\"top\"][data-align=\"end\"]",
+      "count": 1
+    },
+    {
+      "say": "A hidden title is still there to be read.",
+      "state": "placed",
+      "select": "h2[data-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name is built on Radix and keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

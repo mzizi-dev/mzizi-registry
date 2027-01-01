@@ -42,5 +42,12 @@
   "n3-brand/discover-result-grid.rs": "mzizi-roots",
   "n3-brand/discover-meta-list.rs": "mzizi-roots",
   "n3-brand/discover-detail-hero.rs": "mzizi-roots",
-  "n3-brand/discover-detail-actions.rs": "mzizi-roots"
+  "n3-brand/discover-detail-actions.rs": "mzizi-roots",
+  "n2-primitives/dialog.rs": "mzizi-roots",
+  "n2-primitives/sheet.rs": "mzizi-roots",
+  "n2-primitives/drawer.rs": "mzizi-roots",
+  "n2-primitives/dropdown-menu.rs": "mzizi-roots",
+  "n3-brand/mzizi-action-sheet.rs": "mzizi-roots",
+  "n2-primitives/popover.rs": "mzizi-roots",
+  "n2-primitives/tooltip.rs": "mzizi-roots"
 }

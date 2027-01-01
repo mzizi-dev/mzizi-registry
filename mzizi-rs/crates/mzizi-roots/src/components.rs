@@ -5,6 +5,9 @@
 //! Every component here is unstyled: it renders `data-slot`, `data-variant`, `data-size`,
 //! `data-state` and ARIA, and no `class` attribute unless the caller passes one.
 
+#[path = "generated/mzizi-action-sheet.rs"]
+pub mod action_sheet;
+
 #[path = "generated/alert.rs"]
 pub mod alert;
 
@@ -22,6 +25,9 @@ pub mod chart;
 
 #[path = "generated/mzizi-chat-message.rs"]
 pub mod chat_message;
+
+#[path = "generated/dialog.rs"]
+pub mod dialog;
 
 #[path = "generated/discover-card.rs"]
 pub mod discover_card;
@@ -56,6 +62,12 @@ pub mod discover_section;
 #[path = "generated/docs-shell.rs"]
 pub mod docs_shell;
 
+#[path = "generated/drawer.rs"]
+pub mod drawer;
+
+#[path = "generated/dropdown-menu.rs"]
+pub mod dropdown_menu;
+
 #[path = "generated/mzizi-map-sheet.rs"]
 pub mod map_sheet;
 
@@ -80,6 +92,9 @@ pub mod payment_receipt;
 #[path = "generated/payment-status.rs"]
 pub mod payment_status;
 
+#[path = "generated/popover.rs"]
+pub mod popover;
+
 #[path = "generated/progress.rs"]
 pub mod progress;
 
@@ -92,6 +107,9 @@ pub mod safe_area_frame;
 #[path = "generated/separator.rs"]
 pub mod separator;
 
+#[path = "generated/sheet.rs"]
+pub mod sheet;
+
 #[path = "generated/site-icon.rs"]
 pub mod site_icon;
 
@@ -101,11 +119,15 @@ pub mod site_icons;
 #[path = "generated/mzizi-timeline-scrubber.rs"]
 pub mod timeline_scrubber;
 
+#[path = "generated/tooltip.rs"]
+pub mod tooltip;
+
 /// Every component here that exports a `CONTRACT`, with its registry name.
 pub const CONTRACTS: &[(&str, &str)] = &[
     ("alert", alert::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("card", card::CONTRACT),
+    ("dialog", dialog::CONTRACT),
     ("discover-card", discover_card::CONTRACT),
     ("discover-category-chip", discover_category_chip::CONTRACT),
     ("discover-category-chips", discover_category_chips::CONTRACT),
@@ -116,8 +138,11 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("discover-result-grid", discover_result_grid::CONTRACT),
     ("discover-search", discover_search::CONTRACT),
     ("discover-section", discover_section::CONTRACT),
+    ("drawer", drawer::CONTRACT),
+    ("dropdown-menu", dropdown_menu::CONTRACT),
     ("map-zoom", map_zoom::CONTRACT),
     ("markdown-renderer", markdown_renderer::CONTRACT),
+    ("mzizi-action-sheet", action_sheet::CONTRACT),
     ("mzizi-chat-message", chat_message::CONTRACT),
     ("mzizi-map-sheet", map_sheet::CONTRACT),
     ("mzizi-timeline-scrubber", timeline_scrubber::CONTRACT),
@@ -125,6 +150,9 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("payment-method-picker", payment_method_picker::CONTRACT),
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
+    ("popover", popover::CONTRACT),
     ("safe-area-frame", safe_area_frame::CONTRACT),
+    ("sheet", sheet::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("tooltip", tooltip::CONTRACT),
 ];

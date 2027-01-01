@@ -23,6 +23,8 @@ mod docs_shell_fixtures;
 mod events;
 #[path = "common/map.rs"]
 mod map;
+#[path = "common/overlays.rs"]
+mod overlays;
 #[path = "common/payment.rs"]
 mod payment;
 #[path = "common/site.rs"]
@@ -718,6 +720,54 @@ fn site_cases() -> Vec<Case> {
     out
 }
 
+/// The same props with the probe in every text, except what names one of a closed set.
+fn probed(v: &Value) -> Value {
+    match v {
+        Value::String(_) => json!(PROBE),
+        Value::Array(all) => all.iter().map(probed).collect(),
+        Value::Object(all) => all
+            .iter()
+            .map(|(name, v)| {
+                let closed = matches!(name.as_str(), "side" | "align" | "icon");
+                (name.clone(), if closed { v.clone() } else { probed(v) })
+            })
+            .collect(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of what opens over a page declare, and one more with the probe in every
+/// text.
+fn overlay_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/ui");
+    let contracts: Vec<Value> = fs::read_dir(dir)
+        .unwrap()
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let mut out = Vec::new();
+    for registry in overlays::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let default = states["default"].clone();
+        states.insert(
+            "escaped-text".to_owned(),
+            json!({ "props": probed(&default["props"]), "slots": default["slots"] }),
+        );
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                overlays::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 /// A row of categories with no category is no landmark.
 #[test]
 fn a_row_of_no_chips_renders_nothing() {
@@ -739,6 +789,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(payment_cases());
     all.extend(event_cases());
     all.extend(site_cases());
+    all.extend(overlay_cases());
     all.extend(progress_cases());
     all.extend(safe_area_cases());
     all.extend(separator_cases());

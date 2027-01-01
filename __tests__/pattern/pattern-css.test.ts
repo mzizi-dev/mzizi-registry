@@ -314,6 +314,11 @@ describe.each([
       "detail-actions-share-link",
     ],
   ],
+  [
+    "mzizi-overlays.css",
+    "n2-primitives/dialog.rs n2-primitives/sheet.rs n2-primitives/drawer.rs n3-brand/mzizi-action-sheet.rs n2-primitives/popover.rs n2-primitives/dropdown-menu.rs n2-primitives/tooltip.rs",
+    ["dialog-close", "sheet-close", "drawer-close", "action-sheet-item"],
+  ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
   const source = components
@@ -623,6 +628,7 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-map",
     "mzizi-events",
     "mzizi-discover",
+    "mzizi-overlays",
     "mzizi-status",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",

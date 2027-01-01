@@ -1009,6 +1009,69 @@
       "astro": "mzizi-map-sheet",
       "tsx": "mzizi-map-sheet",
       "rs": "mzizi-map-sheet"
+    },
+    {
+      "name": "ui/dialog",
+      "title": "Dialog",
+      "version": "1.0.0",
+      "file": "ui/dialog.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "dialog"
+    },
+    {
+      "name": "ui/sheet",
+      "title": "Sheet",
+      "version": "1.0.0",
+      "file": "ui/sheet.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "sheet"
+    },
+    {
+      "name": "ui/drawer",
+      "title": "Drawer",
+      "version": "1.0.0",
+      "file": "ui/drawer.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "drawer"
+    },
+    {
+      "name": "ui/dropdown-menu",
+      "title": "DropdownMenu",
+      "version": "1.0.0",
+      "file": "ui/dropdown-menu.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "dropdown-menu"
+    },
+    {
+      "name": "ui/action-sheet",
+      "title": "ActionSheet",
+      "version": "1.0.0",
+      "file": "ui/action-sheet.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "mzizi-action-sheet"
+    },
+    {
+      "name": "ui/popover",
+      "title": "Popover",
+      "version": "1.0.0",
+      "file": "ui/popover.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "popover"
+    },
+    {
+      "name": "ui/tooltip",
+      "title": "Tooltip",
+      "version": "1.0.0",
+      "file": "ui/tooltip.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "tooltip"
     }
   ]
 }

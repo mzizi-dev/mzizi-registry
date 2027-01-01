@@ -30,6 +30,8 @@ use serde_json::Value;
 mod events;
 #[path = "common/map.rs"]
 mod map;
+#[path = "common/overlays.rs"]
+mod overlays;
 #[path = "common/payment.rs"]
 mod payment;
 #[path = "common/site.rs"]
@@ -207,6 +209,7 @@ fn render_state(registry: &str) -> String {
                     .or_else(|| map::render(other, &s.borrow()))
                     .or_else(|| events::render(other, &s.borrow()))
                     .or_else(|| site::render(other, &s.borrow()))
+                    .or_else(|| overlays::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
@@ -380,7 +383,8 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
                 || payment::RENDERED.contains(&registry)
                 || map::RENDERED.contains(&registry)
                 || events::RENDERED.contains(&registry)
-                || site::RENDERED.contains(&registry),
+                || site::RENDERED.contains(&registry)
+                || overlays::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

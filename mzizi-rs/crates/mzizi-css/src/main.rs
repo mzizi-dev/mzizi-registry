@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 19] = [
+const SHEETS: [(&str, &str); 20] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -42,6 +42,7 @@ const SHEETS: [(&str, &str); 19] = [
     ("mzizi-map.css", "mzizi-map.min.css"),
     ("mzizi-events.css", "mzizi-events.min.css"),
     ("mzizi-discover.css", "mzizi-discover.min.css"),
+    ("mzizi-overlays.css", "mzizi-overlays.min.css"),
     ("mzizi-status.css", "mzizi-status.min.css"),
 ];
 
