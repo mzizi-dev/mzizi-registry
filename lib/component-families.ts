@@ -28,7 +28,14 @@ export const componentFamilies = data.families as ComponentFamily[]
 /** The three groups, in order, with the heading each one has. */
 export const componentGroups = data.groups as { id: ComponentGroup; title: string }[]
 
-const byName = new Map<string, string>()
+/**
+ * Names with a family chosen before they are in the registry, because the work that adds them
+ * is still open. They keep their family once they arrive, so that work has nothing to change
+ * here; move the name into its family's list afterwards.
+ */
+export const upcomingComponents = data.upcoming as Record<string, string>
+
+const byName = new Map<string, string>(Object.entries(upcomingComponents))
 for (const family of componentFamilies) {
   for (const name of family.components) byName.set(name, family.id)
 }

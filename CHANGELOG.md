@@ -12,7 +12,7 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ### Added — every item has a family, which says what it is for (2027-01-01, #975)
 
-Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Nodes, install names, install paths and the API are unchanged.
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Names that open pull requests are about to add, such as `invoice`, `docs-shell` and `deadline`, have their family already, under `upcoming`. Nodes, install names, install paths and the API are unchanged.
 
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { componentCatalog } from "@/lib/component-catalog"
-import { componentFamilies, componentGroups, familyOf } from "@/lib/component-families"
+import { componentFamilies, componentGroups, familyOf, upcomingComponents } from "@/lib/component-families"
 import { readComponents } from "@/lib/registry"
 
 const names = readComponents().map((item) => item.name)
@@ -18,6 +18,16 @@ describe("component families", () => {
     const known = new Set(names)
     const gone = listed.filter((name) => !known.has(name))
     expect(gone, "remove or rename these in lib/component-families.json").toEqual([])
+  })
+
+  it("knows the family of a name that is on its way, and lists it once", () => {
+    const ids = new Set(componentFamilies.map((family) => family.id))
+    const listedNames = new Set(listed)
+    for (const [name, family] of Object.entries(upcomingComponents)) {
+      expect(ids.has(family), `${name}: no family is called ${family}`).toBe(true)
+      expect(listedNames.has(name), `${name} is in a family now, so take it out of upcoming`).toBe(false)
+      expect(familyOf(name)).toBe(family)
+    }
   })
 
   it("gives every item a node, beside its family", () => {

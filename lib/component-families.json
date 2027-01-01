@@ -932,5 +932,40 @@
         "rtl-conformity-check"
       ]
     }
-  ]
+  ],
+  "upcoming": {
+    "breaker-set": "resilience",
+    "card-deck-styles": "foundations",
+    "chat": "chat",
+    "deadline": "resilience",
+    "docs-shell": "site",
+    "docs-shell-styles": "foundations",
+    "events": "events",
+    "invoice": "commerce",
+    "last-good": "resilience",
+    "mzizi-chat-styles": "foundations",
+    "mzizi-floor-styles": "foundations",
+    "mzizi-map-styles": "foundations",
+    "mzizi-page-styles": "foundations",
+    "mzizi-payment-styles": "foundations",
+    "mzizi-profile-styles": "foundations",
+    "mzizi-reading-page-styles": "foundations",
+    "mzizi-shell-styles": "foundations",
+    "mzizi-sidebar-styles": "foundations",
+    "mzizi-status-styles": "foundations",
+    "mzizi-tailwind-styles": "foundations",
+    "mzizi-theme-styles": "foundations",
+    "mzizi-tokens-styles": "foundations",
+    "mzizi-tv-nav-styles": "foundations",
+    "mzizi-tv-settings-styles": "foundations",
+    "mzizi-workspace-styles": "foundations",
+    "payments": "commerce",
+    "plan-picker": "commerce",
+    "profile": "account",
+    "section-error": "resilience",
+    "shell": "navigation",
+    "subscription-status": "commerce",
+    "tasks": "work",
+    "usage-meter": "commerce"
+  }
 }
