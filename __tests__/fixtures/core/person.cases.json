@@ -1,0 +1,559 @@
+{
+  "$comment": "Questions and answers for the rules under a person's own pages, which mzizi-identity.ts has for the web. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "a name as typed wins, without its spare spaces",
+      "input": {
+        "props": { "name": "  Tariro   Anesu Moyo ", "givenName": "T" }
+      },
+      "output": {
+        "view": {
+          "initials": "TM",
+          "name": "Tariro Anesu Moyo",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the two parts are used when there is none",
+      "input": {
+        "props": { "name": "  ", "givenName": "Chipo", "familyName": "Dube" }
+      },
+      "output": {
+        "view": {
+          "initials": "CD",
+          "name": "Chipo Dube",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one word has one initial",
+      "input": { "props": { "name": "Ọlá" } },
+      "output": {
+        "view": {
+          "initials": "Ọ",
+          "name": "Ọlá",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "nobody has none",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "an initial is a capital",
+      "input": { "props": { "name": "ñandu é" } },
+      "output": {
+        "view": {
+          "initials": "ÑÉ",
+          "name": "ñandu é",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the day before eighteen is a child",
+      "input": {
+        "props": { "birthdate": "2009-01-02", "today": "2027-01-01" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": true,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the day itself is not",
+      "input": {
+        "props": { "birthdate": "2009-01-01", "today": "2027-01-01" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": false,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "born on a leap day, still a child on 28 February",
+      "input": {
+        "props": { "birthdate": "2008-02-29", "today": "2026-02-28" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": true,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "and not on 1 March",
+      "input": {
+        "props": { "birthdate": "2008-02-29", "today": "2026-03-01" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": false,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a day there never was is not known",
+      "input": {
+        "props": { "birthdate": "2009-02-29", "today": "2027-01-01" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a child's profile is never public",
+      "input": {
+        "props": {
+          "birthdate": "2015-06-01",
+          "today": "2027-01-01",
+          "visibility": "public",
+          "whenUnset": "public"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": true,
+          "visibility": "connections",
+          "canSee": false,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "nor is one nobody chose",
+      "input": {
+        "props": { "child": true, "whenUnset": "public", "viewer": "anyone" }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "connections",
+          "canSee": false,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "an adult's can be",
+      "input": {
+        "props": {
+          "child": false,
+          "visibility": "public",
+          "whenUnset": "private"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "public",
+          "canSee": true,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a connection sees what is for connections",
+      "input": {
+        "props": {
+          "child": false,
+          "visibility": "connections",
+          "whenUnset": "private",
+          "viewer": "connection"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "connections",
+          "canSee": true,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "anyone else does not",
+      "input": {
+        "props": {
+          "child": false,
+          "visibility": "connections",
+          "whenUnset": "private"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "connections",
+          "canSee": false,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "what is not known is private",
+      "input": {
+        "props": {
+          "child": false,
+          "visibility": "friends",
+          "whenUnset": "public",
+          "viewer": "connection"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "private",
+          "canSee": false,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a person sees their own",
+      "input": {
+        "props": {
+          "child": true,
+          "visibility": "private",
+          "whenUnset": "private",
+          "viewer": "self"
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": "private",
+          "canSee": true,
+          "groups": [],
+          "others": []
+        },
+        "state": { "interests": [], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "activities stand under the interests chosen",
+      "input": {
+        "props": {
+          "list": [
+            {
+              "id": "farm",
+              "activities": [{ "id": "maize" }, { "id": "bees" }]
+            },
+            {
+              "id": "music",
+              "activities": [{ "id": "mbira" }, { "id": "bees" }]
+            },
+            { "id": "quiet", "activities": [] }
+          ],
+          "interests": ["music", "farm", "quiet"],
+          "activities": ["bees"]
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": ["farm", "music"],
+          "others": []
+        },
+        "state": {
+          "interests": ["music", "farm", "quiet"],
+          "activities": ["bees"]
+        },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one chosen under an interest that went can be removed",
+      "input": {
+        "props": {
+          "list": [
+            {
+              "id": "farm",
+              "activities": [{ "id": "maize" }, { "id": "bees" }]
+            },
+            {
+              "id": "music",
+              "activities": [{ "id": "mbira" }, { "id": "bees" }]
+            },
+            { "id": "quiet", "activities": [] }
+          ],
+          "interests": ["farm"],
+          "activities": ["mbira", "bees"]
+        }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": ["farm"],
+          "others": ["mbira"]
+        },
+        "state": { "interests": ["farm"], "activities": ["mbira", "bees"] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one press adds one",
+      "input": {
+        "props": {
+          "list": [
+            {
+              "id": "farm",
+              "activities": [{ "id": "maize" }, { "id": "bees" }]
+            },
+            {
+              "id": "music",
+              "activities": [{ "id": "mbira" }, { "id": "bees" }]
+            },
+            { "id": "quiet", "activities": [] }
+          ]
+        },
+        "state": { "interests": ["farm"], "activities": [] },
+        "action": { "do": "interest", "value": "music", "on": true }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": ["farm", "music"],
+          "others": []
+        },
+        "state": { "interests": ["farm", "music"], "activities": [] },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "the same press changes nothing",
+      "input": {
+        "props": {
+          "list": [
+            {
+              "id": "farm",
+              "activities": [{ "id": "maize" }, { "id": "bees" }]
+            },
+            {
+              "id": "music",
+              "activities": [{ "id": "mbira" }, { "id": "bees" }]
+            },
+            { "id": "quiet", "activities": [] }
+          ]
+        },
+        "state": { "interests": ["farm"], "activities": [] },
+        "action": { "do": "interest", "value": "farm", "on": true }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": ["farm"],
+          "others": []
+        },
+        "state": { "interests": ["farm"], "activities": [] },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "another takes it away",
+      "input": {
+        "props": {
+          "list": [
+            {
+              "id": "farm",
+              "activities": [{ "id": "maize" }, { "id": "bees" }]
+            },
+            {
+              "id": "music",
+              "activities": [{ "id": "mbira" }, { "id": "bees" }]
+            },
+            { "id": "quiet", "activities": [] }
+          ]
+        },
+        "state": { "interests": ["farm"], "activities": ["bees"] },
+        "action": { "do": "activity", "value": "bees", "on": false }
+      },
+      "output": {
+        "view": {
+          "initials": "",
+          "name": "",
+          "child": null,
+          "visibility": null,
+          "canSee": null,
+          "groups": ["farm"],
+          "others": []
+        },
+        "state": { "interests": ["farm"], "activities": [] },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "what the service does for nobody's choice is needed",
+      "input": { "props": { "visibility": "public" } },
+      "output": {
+        "error": "whenUnset is missing. Pass what your service does for a person who never chose."
+      }
+    },
+    {
+      "say": "and what not knowing an age means",
+      "input": { "props": { "whenUnset": "public" } },
+      "output": {
+        "error": "child is missing. There is no birthdate, so say what not knowing means."
+      }
+    },
+    {
+      "say": "and today, with a birthdate",
+      "input": { "props": { "birthdate": "2015-06-01" } },
+      "output": { "error": "today is missing. Pass the day as YYYY-MM-DD." }
+    }
+  ]
+}

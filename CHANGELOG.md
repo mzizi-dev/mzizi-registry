@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the rules of the Navigation and Account families in the Rust core (2027-01-01, #988)
+
+Refs #988, #978, #973. Rules only: no component draws from them yet, and nothing an app installs changes.
+
+- **`mzizi_core::navigation`**, feature `navigation`. `places`: which place is the current one, groups and branches from flat registrations, a page's own views, and the search of a menu. `pagination`: which page numbers are shown and the line that says what is on the page. `tabs`: which tab is chosen and where a key goes, in a row, in a column and right to left.
+- **`mzizi_core::account`**, feature `account`. `person`: the one name every app shows, its initials, who can see a profile, and the interests and activities chosen. `theme`: the theme button.
+- `app-nav.ts` and `mzizi-identity.ts` stay as they are and are held to the same questions and answers as the Rust (`__tests__/fixtures/core/`), so the two cannot drift apart. Search folds the accents of Latin letters, and only makes other scripts small.
+- Both are also behind the C interface, for Swift and Kotlin. Neither is built for a page yet: a menu and a profile need no script.
+
 ### Added — the ticket card in Rust and Astro, on one Rust core (2027-01-01, #978)
 
 Refs #978, #973. The rules under a component are now written once, in Rust, and every build draws from them. `mzizi-registration-card` is the first.

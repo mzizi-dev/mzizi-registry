@@ -50,8 +50,15 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+#[cfg(any(feature = "account", feature = "navigation"))]
+mod fold;
+
+#[cfg(feature = "account")]
+pub mod account;
 #[cfg(feature = "events")]
 pub mod events;
+#[cfg(feature = "navigation")]
+pub mod navigation;
 
 use alloc::string::String;
 use alloc::vec;
@@ -80,6 +87,16 @@ impl core::error::Error for Error {}
 pub const PARTS: &[&str] = &[
     #[cfg(feature = "events")]
     "registration",
+    #[cfg(feature = "navigation")]
+    "places",
+    #[cfg(feature = "navigation")]
+    "pagination",
+    #[cfg(feature = "navigation")]
+    "tabs",
+    #[cfg(feature = "account")]
+    "person",
+    #[cfg(feature = "account")]
+    "theme",
 ];
 
 /// One step of a part, as JSON.
@@ -94,6 +111,16 @@ pub fn step(part: &str, input: &str) -> String {
         .and_then(|input| match part {
             #[cfg(feature = "events")]
             "registration" => events::registration::step(&input),
+            #[cfg(feature = "navigation")]
+            "places" => navigation::places::step(&input),
+            #[cfg(feature = "navigation")]
+            "pagination" => navigation::pagination::step(&input),
+            #[cfg(feature = "navigation")]
+            "tabs" => navigation::tabs::step(&input),
+            #[cfg(feature = "account")]
+            "person" => account::person::step(&input),
+            #[cfg(feature = "account")]
+            "theme" => account::theme::step(&input),
             _ => Err(Error::new(["no part is called \"", part, "\""].concat())),
         });
     let mut out = String::new();
