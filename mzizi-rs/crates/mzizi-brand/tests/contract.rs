@@ -139,13 +139,6 @@ fn hero_stat() -> Case {
     }
 }
 
-fn empty_action(label: &str) -> EmptyStateAction {
-    EmptyStateAction {
-        label: label.into(),
-        on_press: noop(),
-    }
-}
-
 fn cover_header() -> Case {
     Case {
         name: "mzizi-cover-header",

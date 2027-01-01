@@ -4,11 +4,12 @@
 
 use mzizi_core::date::{Date, Month};
 use mzizi_core::feedback::notification::Kind;
+use mzizi_core::feedback::toasts;
 use mzizi_core::forms::{calendar as dates, rating as stars};
 use mzizi_roots::components::{
     alert_banner, app_notice, calendar, checkbox, create_listing, empty, empty_state, filter_bar,
-    mzizi_calendar, notification_item, progress, radio_group, rating, select, spinner, switch,
-    textarea, theme_toggle, toggle, toggle_group,
+    mzizi_calendar, notification_item, progress, radio_group, rating, select, sonner, spinner,
+    switch, textarea, theme_toggle, toggle, toggle_group,
 };
 use mzizi_roots::node::Node;
 use serde_json::Value;
@@ -29,6 +30,7 @@ pub const RENDERED: &[(&str, &str)] = &[
     ("radio-group", "ui/radio-group"),
     ("rating", "ui/rating"),
     ("select", "ui/select"),
+    ("sonner", "ui/sonner"),
     ("spinner", "ui/spinner"),
     ("switch", "ui/switch"),
     ("textarea", "ui/textarea"),
@@ -101,8 +103,8 @@ fn slot(state: &Value) -> Vec<Node> {
             "div",
             &[("data-slot", "form-section")],
             vec![
-                Node::element("label", &[("for", "name")], vec![Node::text("Name")]),
-                Node::element("input", &[("id", "name"), ("name", "name")], vec![]),
+                Node::element("label", &[("data-slot", "label"), ("for", "name")], vec![Node::text("Name")]),
+                Node::element("input", &[("data-slot", "input"), ("id", "name"), ("name", "name")], vec![]),
             ],
         ),
     }]
@@ -366,6 +368,23 @@ pub fn render(registry: &str, state: &Value) -> Option<String> {
                 action: p.text("action"),
                 id: p.or("id", own.id),
                 children: slot(state),
+            })
+        }
+        "sonner" => {
+            let own = sonner::RenderProps::default();
+            sonner::render(&sonner::RenderProps {
+                props: toasts::Props {
+                    duration: p.number("duration").unwrap_or(own.props.duration),
+                    limit: p.number("limit").unwrap_or(own.props.limit),
+                },
+                messages: p.list("messages", |m| sonner::Message {
+                    kind: toasts::Kind::parse(&m.or("kind", "info")),
+                    text: m.must("text"),
+                    action: m.text("action"),
+                }),
+                label: p.or("label", own.label),
+                close: p.or("close", own.close),
+                core_src: p.text("coreSrc"),
             })
         }
         "spinner" => spinner::render(&spinner::RenderProps {

@@ -47,6 +47,8 @@ export interface Answer<View = Record<string, unknown>, State = Record<string, u
 export interface Action {
   do: string;
   value?: string;
+  /** What else the part's rules ask for, by name. */
+  [more: string]: unknown;
 }
 
 /**
@@ -130,13 +132,46 @@ function run(root: HTMLElement, core: Core): void {
   const part = root.dataset.core!;
   const props = JSON.parse(root.dataset.coreProps ?? "{}");
   let state: unknown;
+  let clock: ReturnType<typeof setTimeout> | undefined;
+  let since = 0;
   const act = (action?: Action): Answer => {
+    if (action) pause();
     const answer: Answer = step(core, part, { props, state, action });
     state = answer.state;
     show(root, { ...answer.view, say: answer.say });
+    go(answer.view.next);
     return answer;
   };
-  act();
+  /** A view can say how long until something in it goes, in milliseconds, and is told when it has. */
+  const go = (next: unknown) => {
+    // Nothing goes while a person is on it, or is not looking.
+    if (typeof next !== "number" || document.hidden || root.matches(":hover, :focus-within")) return;
+    since = Date.now();
+    clock = setTimeout(pause, next, true);
+  };
+  /** Stops the clock and says how long it ran. */
+  const pause = (on = false) => {
+    if (clock === undefined) return;
+    clearTimeout(clock);
+    clock = undefined;
+    const answer: Answer = step(core, part, {
+      props,
+      state,
+      action: { do: "pass", value: String(Date.now() - since) },
+    });
+    state = answer.state;
+    if (!on) return;
+    show(root, { ...answer.view, say: answer.say });
+    go(answer.view.next);
+  };
+  if (typeof act().view.next === "number" || root.hasAttribute("data-clock")) {
+    for (const type of ["pointerenter", "focusin"]) root.addEventListener(type, () => pause());
+    const on = () => setTimeout(() => clock === undefined && act());
+    for (const type of ["pointerleave", "focusout"]) root.addEventListener(type, on);
+    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : on()));
+  }
+  // What the app tells the part: see `tell`.
+  root.addEventListener("mzizi:do", (event) => act((event as CustomEvent<Action>).detail));
   for (const element of root.querySelectorAll<HTMLElement>("[data-live]")) {
     element.hidden = false;
     element.removeAttribute("data-live");
@@ -163,6 +198,17 @@ function run(root: HTMLElement, core: Core): void {
     });
 }
 
+/**
+ * Tells a part of the page something the person did not do by hand, such as
+ * `tell("toasts", { do: "show", kind: "success", value: "Saved" })`. One that is told
+ * before its rules are here does it once they are.
+ */
+export function tell(part: string, action: Action): void {
+  document
+    .querySelector(`[data-core="${part}"]`)
+    ?.dispatchEvent(new CustomEvent("mzizi:do", { detail: action }));
+}
+
 const ready = new WeakSet<Element>();
 
 /**
@@ -181,12 +227,19 @@ export function setupCore(): void {
       const field = (event.target as Element).closest<HTMLInputElement>("[data-on-change]");
       if (field) waiting.add(field);
     };
+    // What the app told it before the rules came.
+    const told: Action[] = [];
+    const hear = (event: Event) => {
+      told.push((event as CustomEvent<Action>).detail);
+      start();
+    };
     const start = () => {
       if (started) return;
       started = true;
       load(root.dataset.coreSrc!).then(
         (core) => {
           root.removeEventListener("change", note);
+          root.removeEventListener("mzizi:do", hear);
           // A browser that comes back to a page fills its form again without saying so.
           for (const field of root.querySelectorAll<HTMLInputElement>("[data-on-change]"))
             if (field.type === "radio" ? field.checked && !field.defaultChecked : field.value !== field.defaultValue)
@@ -198,11 +251,13 @@ export function setupCore(): void {
             else field.value = value;
             field.dispatchEvent(new Event("change", { bubbles: true }));
           }
+          for (const detail of told) root.dispatchEvent(new CustomEvent("mzizi:do", { detail }));
         },
         () => (started = false),
       );
     };
     root.addEventListener("change", note);
+    root.addEventListener("mzizi:do", hear);
     for (const type of ["pointerdown", "focusin"]) root.addEventListener(type, start, { passive: true });
     const { saveData } = (navigator as { connection?: { saveData?: boolean } }).connection ?? {};
     if (!saveData) {

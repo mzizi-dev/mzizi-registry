@@ -51,5 +51,6 @@
   "n3-brand/mzizi-empty-state.rs": "mzizi-roots",
   "n3-brand/mzizi-notification-item.rs": "mzizi-roots",
   "n7-shell/app-notice.rs": "mzizi-roots",
-  "n7-shell/theme-toggle.rs": "mzizi-roots"
+  "n7-shell/theme-toggle.rs": "mzizi-roots",
+  "n2-primitives/sonner.rs": "mzizi-roots"
 }

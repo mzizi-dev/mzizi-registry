@@ -5,14 +5,8 @@
       "say": "nothing to say",
       "input": { "props": {} },
       "output": {
-        "view": {
-          "toasts": [],
-          "waiting": 0,
-          "next": null,
-          "pressed": null,
-          "urgent": null
-        },
-        "state": { "toasts": [], "last": 0 },
+        "view": { "toasts": [], "waiting": 0, "next": null, "urgent": null },
+        "state": { "toasts": [], "last": 0, "pressed": null },
         "event": null,
         "say": null
       }
@@ -37,7 +31,6 @@
           ],
           "waiting": 0,
           "next": 5000,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -50,7 +43,8 @@
               "left": 5000
             }
           ],
-          "last": 1
+          "last": 1,
+          "pressed": null
         },
         "event": null,
         "say": "Saved"
@@ -94,7 +88,6 @@
           ],
           "waiting": 0,
           "next": 3000,
-          "pressed": null,
           "urgent": "Not sent"
         },
         "state": {
@@ -114,7 +107,8 @@
               "left": null
             }
           ],
-          "last": 2
+          "last": 2,
+          "pressed": null
         },
         "event": null,
         "say": null
@@ -139,7 +133,6 @@
           ],
           "waiting": 0,
           "next": null,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -152,7 +145,8 @@
               "left": null
             }
           ],
-          "last": 1
+          "last": 1,
+          "pressed": null
         },
         "event": null,
         "say": "Removed"
@@ -217,7 +211,6 @@
           ],
           "waiting": 1,
           "next": 1000,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -251,7 +244,8 @@
               "left": 5000
             }
           ],
-          "last": 4
+          "last": 4,
+          "pressed": null
         },
         "event": null,
         "say": null
@@ -323,7 +317,6 @@
           ],
           "waiting": 0,
           "next": 1000,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -350,7 +343,8 @@
               "left": 4000
             }
           ],
-          "last": 4
+          "last": 4,
+          "pressed": null
         },
         "event": null,
         "say": "4"
@@ -375,14 +369,8 @@
         "action": { "do": "close", "value": "1" }
       },
       "output": {
-        "view": {
-          "toasts": [],
-          "waiting": 0,
-          "next": null,
-          "pressed": null,
-          "urgent": null
-        },
-        "state": { "toasts": [], "last": 1 },
+        "view": { "toasts": [], "waiting": 0, "next": null, "urgent": null },
+        "state": { "toasts": [], "last": 1, "pressed": null },
         "event": null,
         "say": null
       }
@@ -406,14 +394,18 @@
         "action": { "do": "press", "value": "1" }
       },
       "output": {
-        "view": {
+        "view": { "toasts": [], "waiting": 0, "next": null, "urgent": null },
+        "state": {
           "toasts": [],
-          "waiting": 0,
-          "next": null,
-          "pressed": 1,
-          "urgent": null
+          "last": 1,
+          "pressed": {
+            "id": 1,
+            "kind": "info",
+            "text": "Removed",
+            "action": "Undo",
+            "left": null
+          }
         },
-        "state": { "toasts": [], "last": 1 },
         "event": "press",
         "say": null
       }
@@ -449,7 +441,6 @@
           ],
           "waiting": 0,
           "next": 900,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -462,7 +453,8 @@
               "left": 900
             }
           ],
-          "last": 1
+          "last": 1,
+          "pressed": null
         },
         "event": null,
         "say": null
@@ -499,7 +491,6 @@
           ],
           "waiting": 0,
           "next": 5000,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -512,7 +503,8 @@
               "left": 5000
             }
           ],
-          "last": 1
+          "last": 1,
+          "pressed": null
         },
         "event": null,
         "say": null
@@ -537,14 +529,8 @@
         "action": { "do": "clear" }
       },
       "output": {
-        "view": {
-          "toasts": [],
-          "waiting": 0,
-          "next": null,
-          "pressed": null,
-          "urgent": null
-        },
-        "state": { "toasts": [], "last": 1 },
+        "view": { "toasts": [], "waiting": 0, "next": null, "urgent": null },
+        "state": { "toasts": [], "last": 1, "pressed": null },
         "event": null,
         "say": null
       }
@@ -568,7 +554,6 @@
           ],
           "waiting": 0,
           "next": 4000,
-          "pressed": null,
           "urgent": null
         },
         "state": {
@@ -581,7 +566,8 @@
               "left": 4000
             }
           ],
-          "last": 1
+          "last": 1,
+          "pressed": null
         },
         "event": null,
         "say": "Hello"
@@ -630,7 +616,6 @@
           ],
           "waiting": 0,
           "next": null,
-          "pressed": null,
           "urgent": "Not sent"
         },
         "state": {
@@ -643,7 +628,8 @@
               "left": null
             }
           ],
-          "last": 2
+          "last": 2,
+          "pressed": null
         },
         "event": null,
         "say": null

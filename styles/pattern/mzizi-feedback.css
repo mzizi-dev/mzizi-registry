@@ -1,0 +1,350 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-feedback.css: the Mzizi look of what an app says back: a badge, a bar that
+ * fills, a ring that turns, an empty place, a banner, a notification and the
+ * messages that come and go.
+ *
+ * It targets the attributes those parts emit, and reads values only from tokens.css.
+ * Load it once in the app's global stylesheet, beside mzizi-theme.css, which draws
+ * the buttons. The parts carry no class of their own, so without this sheet they are
+ * plain, and still work. One that brings classes of its own, as the React ones do, is
+ * left alone.
+ *
+ * A tone is a soft fill with its own ink, all round and never on one side, and there
+ * is always a word or a picture beside it.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive-container --destructive-text
+ *   --elevation-soft --foreground --fs-body --fs-body-lg --fs-small --muted
+ *   --muted-foreground --primary --primary-foreground --r-full --r-lg --r-sm
+ *   --ring --secondary --secondary-foreground --space-card --space-label-gap
+ *   --status-danger-container --status-danger-on-container
+ *   --status-info-container --status-info-on-container --status-neutral-container
+ *   --status-neutral-on-container --status-premium-container
+ *   --status-premium-on-container --status-success-container
+ *   --status-success-on-container --status-warning-container
+ *   --status-warning-on-container --target-floor --z-toast
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A badge ──────────────────────────────────────────────────────────────── */
+
+[data-slot="badge"]:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.5rem;
+  padding: 0.0625rem 0.5625rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  &[data-variant="default"] { background-color: var(--primary); color: var(--primary-foreground); }
+  &[data-variant="secondary"] { border-color: var(--border-control); background-color: var(--secondary); color: var(--secondary-foreground); }
+  &[data-variant="destructive"] { background-color: var(--destructive-container); color: var(--destructive-text); }
+  &[data-variant="outline"] { border-color: var(--border-control); color: var(--foreground); }
+  &[data-variant="ghost"] { color: var(--foreground); }
+  &[data-variant="link"] { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+  @media (forced-colors: active) { border-color: currentColor; }
+}
+
+/* ── How far something is ─────────────────────────────────────────────────── */
+
+[data-slot="progress"]:not([class]) { display: grid; gap: var(--space-label-gap); min-width: 0; color: var(--foreground); font-size: var(--fs-small); line-height: 1.5; }
+[data-slot="progress-head"] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.875rem; }
+[data-slot="progress-label"] { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+[data-slot="progress-text"] { margin-inline-start: auto; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+[data-slot="progress-bar"] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-full);
+  background-color: var(--muted);
+  overflow: hidden;
+  appearance: none;
+  [data-size="sm"] > & { height: 0.4375rem; }
+  &::-webkit-progress-bar { background-color: transparent; }
+  &::-webkit-progress-value { border-radius: var(--r-full); background-color: var(--primary); }
+  &::-moz-progress-bar { border-radius: var(--r-full); background-color: var(--primary); }
+  /* Nobody knows how far: a band that goes across, or stands in the middle where motion is not wanted. */
+  &:not([value]) {
+    background-image: linear-gradient(90deg, transparent, var(--primary) 35% 65%, transparent);
+    background-position: 50% 0;
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    &::-moz-progress-bar { background-color: transparent; }
+    @media (prefers-reduced-motion: no-preference) { animation: mzizi-progress 1.75s ease-in-out infinite alternate; }
+  }
+  @media (forced-colors: active) { appearance: auto; }
+}
+@keyframes mzizi-progress { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+/* ── A ring that turns ────────────────────────────────────────────────────── */
+
+[data-slot="spinner"]:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  vertical-align: middle;
+  & > svg {
+    flex-shrink: 0;
+    width: 1.3125rem;
+    height: 1.3125rem;
+    @media (prefers-reduced-motion: no-preference) { animation: mzizi-spin 1s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { animation: mzizi-breathe 2.625s ease-in-out infinite alternate; }
+  }
+  &[data-size="sm"] > svg { width: 1.0625rem; height: 1.0625rem; }
+  &[data-size="lg"] > svg { width: 2.1875rem; height: 2.1875rem; }
+}
+@keyframes mzizi-spin { to { transform: rotate(1turn); } }
+@keyframes mzizi-breathe { to { opacity: 0.5; } }
+[data-slot="spinner-label"][data-hidden],
+[data-slot="progress-label"][data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Nothing here yet ─────────────────────────────────────────────────────── */
+
+[data-slot="empty"]:not([class]),
+[data-slot="mzizi-empty-state"]:not([class]) {
+  display: grid;
+  justify-items: center;
+  gap: 0.4375rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 3.0625rem var(--space-card);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  &[data-size="compact"] { padding-block: 1.3125rem; font-size: var(--fs-small); }
+  &[data-look="card"] {
+    border-radius: var(--r-lg);
+    background-color: var(--card);
+    box-shadow: var(--elevation-soft);
+    @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  }
+}
+[data-slot="empty-icon"]:not([class]) {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-block-end: 0.4375rem;
+  border-radius: var(--r-full);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  & > svg { width: 1.5rem; height: 1.5rem; }
+  [data-look="card"] > &, [data-size="compact"] > & { width: 2.8125rem; height: 2.8125rem; }
+}
+[data-slot="empty-title"]:not([class]) {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+  [data-size="compact"] > & { font-size: var(--fs-body); }
+}
+[data-slot="empty-message"] { max-width: 28rem; margin: 0; color: var(--muted-foreground); text-wrap: pretty; }
+[data-slot="empty-actions"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5625rem; margin-block-start: 0.875rem; }
+
+/* ── A banner ─────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-alert-banner"]:not([class]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0.875rem;
+  border-radius: var(--r-lg);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  &[data-severity="watch"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  &[data-severity="moderate"] { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  &[data-severity="severe"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  @media (prefers-contrast: more) { outline: 1px solid; outline-offset: -1px; }
+}
+[data-slot="alert-banner-icon"] { flex-shrink: 0; & > svg { display: block; width: 1.3125rem; height: 1.3125rem; margin-block: 0.0625rem; } }
+[data-slot="alert-banner-words"] { flex: 1; min-width: 0; & > p { margin: 0; } }
+[data-slot="alert-banner-kind"] { font-size: var(--fs-small); }
+[data-slot="alert-banner-severity"] { font-weight: 700; }
+[data-slot="alert-banner-headline"] { font-weight: 600; }
+[data-slot="alert-banner-areas"],
+[data-slot="alert-banner-valid"] { font-size: var(--fs-small); }
+[data-slot="alert-banner-instructions"] { padding-block-start: 0.4375rem; font-weight: 500; }
+[data-slot="alert-banner-details"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+[data-slot="alert-banner-close"] { flex-shrink: 0; margin: -0.5625rem; } /* mzizi-spacing-exempt: a 42px press in the corner of the banner */
+
+/* ── A notification ───────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-notification-item"]:not([class]) {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.8125rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--r-lg);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  @media (hover: hover) { &:has([data-slot="notification-link"]):hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+  /* Not read yet: a dot at the end of its row, and the word before its title. */
+  &[data-read="false"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-block-start: 0.5rem;
+    border-radius: var(--r-full);
+    background-color: var(--primary);
+    @media (forced-colors: active) { background-color: Highlight; forced-color-adjust: none; }
+  }
+}
+[data-slot="notification-picture"] {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: var(--r-full);
+  background-color: var(--status-neutral-container);
+  color: var(--status-neutral-on-container);
+  & svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  [data-tone="success"] > & { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  [data-tone="info"] > & { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  [data-tone="warning"] > & { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  [data-tone="danger"] > & { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  [data-tone="premium"] > & { background-color: var(--status-premium-container); color: var(--status-premium-on-container); }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+[data-slot="notification-image"] { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+[data-slot="notification-initials"] { font-size: var(--fs-small); font-weight: 600; }
+/* Beside a person, what happened is a small picture at the corner of theirs. */
+[data-slot="notification-image"] + [data-slot="notification-icon"],
+[data-slot="notification-initials"] + [data-slot="notification-icon"] {
+  position: absolute;
+  inset-block-end: -0.1875rem;
+  inset-inline-end: -0.1875rem;
+  display: grid;
+  place-items: center;
+  width: 1.3125rem;
+  height: 1.3125rem;
+  border-radius: var(--r-full);
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border);
+  & > svg { width: 0.75rem; height: 0.75rem; }
+}
+[data-slot="notification-words"] { flex: 1; min-width: 0; & > p { margin: 0; } }
+[data-slot="notification-title"] { [data-read="false"] & { font-weight: 600; } }
+[data-slot="notification-link"] {
+  color: inherit;
+  text-decoration: none;
+  &:focus-visible { outline: none; }
+  &::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+}
+[data-slot="notification-unread"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot="notification-message"] {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+[data-slot="notification-time"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="notification-state"] { align-self: center; margin: 0; color: var(--muted-foreground); }
+[data-slot="notification-bar"] {
+  display: block;
+  width: 70%;
+  height: 0.875rem;
+  margin-block: 0.3125rem;
+  border-radius: var(--r-sm);
+  background-color: var(--muted);
+  & + & { width: 40%; }
+}
+
+/* ── Messages that come and go ────────────────────────────────────────────── */
+
+/* It takes no room and no press of its own, so what is under it still works. */
+section[data-slot="sonner"] {
+  position: fixed;
+  right: var(--space-page-x);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.3125rem);
+  left: var(--space-page-x);
+  z-index: var(--z-toast);
+  pointer-events: none;
+  @media (min-width: 640px) { left: auto; width: 24.0625rem; }
+}
+[data-slot="sonner-list"] {
+  display: grid;
+  gap: 0.5625rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a list with no edge; each message carries its own inset */
+  list-style: none;
+}
+[data-slot="sonner-toast"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-lg);
+  background-color: var(--popover);
+  box-shadow: var(--elevation-lg);
+  color: var(--popover-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  pointer-events: auto;
+  &[hidden], & > [hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) { animation: mzizi-toast 200ms ease-out; }
+}
+@keyframes mzizi-toast { from { opacity: 0; transform: translateY(0.875rem); } }
+[data-slot="toast-icon"] {
+  display: none;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.0625rem;
+  height: 2.0625rem;
+  border-radius: var(--r-full);
+  & > svg { width: 1.0625rem; height: 1.0625rem; }
+  [data-kind="info"] > &[data-for="info"] { display: grid; background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  [data-kind="success"] > &[data-for="success"] { display: grid; background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  [data-kind="warning"] > &[data-for="warning"] { display: grid; background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  [data-kind="error"] > &[data-for="error"] { display: grid; background-color: var(--destructive-container); color: var(--destructive-text); }
+}
+[data-slot="sonner-text"] { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+[data-slot="sonner-said"],
+[data-slot="sonner-urgent"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

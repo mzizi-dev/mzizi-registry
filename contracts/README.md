@@ -82,7 +82,7 @@ Every format that exists is tested against the contract, here:
 | `app/account-menu`           | AccountMenu          | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)        | —                               |
 | `app/account-panel`          | AccountPanel         | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)       | —                               |
 | `app/tab-nav`                | TabNav               | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | —                               |
-| `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | —                               |
+| `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | `app-notice` (contract)         |
 | `app/bar-chart`              | BarChart             | N2   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | —                               |
 | `app/button`                 | Button               | N2   | 1.1.1   | `app-button`                | `app-button` (contract)              | —                               |
 | `app/badge`                  | Badge                | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)              | `badge` (slot+variants)         |
@@ -186,25 +186,26 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/payment-status`        | PaymentStatus         | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
 | `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard      | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
-| `ui/toggle`                | Toggle                | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/toggle-group`          | ToggleGroup           | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/theme-toggle`          | ThemeToggle           | N7   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/checkbox`              | Checkbox              | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/switch`                | Switch                | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/radio-group`           | RadioGroup            | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/select`                | Select                | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/textarea`              | Textarea              | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/rating`                | Rating                | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/filter-bar`            | FilterBar             | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/calendar`              | Calendar              | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/mzizi-calendar`        | MziziCalendar         | N3   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/create-listing`        | CreateListing         | N3   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/spinner`               | Spinner               | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/progress`              | Progress              | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/empty`                 | Empty                 | N2   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/empty-state`           | MziziEmptyState       | N3   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/alert-banner`          | MziziAlertBanner      | N3   | 1.0.0   | —                         | —                                    | —                                    |
-| `ui/notification-item`     | MziziNotificationItem | N3   | 1.0.0   | —                         | —                                    | —                                    |
+| `ui/toggle`                | Toggle                | N2   | 1.0.0   | —                         | —                                    | `toggle` (contract)                  |
+| `ui/toggle-group`          | ToggleGroup           | N2   | 1.0.0   | —                         | —                                    | `toggle-group` (contract)            |
+| `ui/theme-toggle`          | ThemeToggle           | N7   | 1.0.0   | —                         | —                                    | `theme-toggle` (contract)            |
+| `ui/checkbox`              | Checkbox              | N2   | 1.0.0   | —                         | —                                    | `checkbox` (contract)                |
+| `ui/switch`                | Switch                | N2   | 1.0.0   | —                         | —                                    | `switch` (contract)                  |
+| `ui/radio-group`           | RadioGroup            | N2   | 1.0.0   | —                         | —                                    | `radio-group` (contract)             |
+| `ui/select`                | Select                | N2   | 1.0.0   | —                         | —                                    | `select` (contract)                  |
+| `ui/textarea`              | Textarea              | N2   | 1.0.0   | —                         | —                                    | `textarea` (contract)                |
+| `ui/rating`                | Rating                | N2   | 1.0.0   | —                         | —                                    | `rating` (contract)                  |
+| `ui/filter-bar`            | FilterBar             | N2   | 1.0.0   | —                         | —                                    | `filter-bar` (contract)              |
+| `ui/calendar`              | Calendar              | N2   | 1.0.0   | —                         | —                                    | `calendar` (contract)                |
+| `ui/mzizi-calendar`        | MziziCalendar         | N3   | 1.0.0   | —                         | —                                    | `mzizi-calendar` (contract)          |
+| `ui/create-listing`        | CreateListing         | N3   | 1.0.0   | —                         | —                                    | `mzizi-create-listing` (contract)    |
+| `ui/sonner`                | Sonner                | N2   | 1.0.0   | —                         | —                                    | `sonner` (contract)                  |
+| `ui/spinner`               | Spinner               | N2   | 1.0.0   | —                         | —                                    | `spinner` (contract)                 |
+| `ui/progress`              | Progress              | N2   | 1.0.0   | —                         | —                                    | `progress` (contract)                |
+| `ui/empty`                 | Empty                 | N2   | 1.0.0   | —                         | —                                    | `empty` (contract)                   |
+| `ui/empty-state`           | MziziEmptyState       | N3   | 1.0.0   | —                         | —                                    | `mzizi-empty-state` (contract)       |
+| `ui/alert-banner`          | MziziAlertBanner      | N3   | 1.0.0   | —                         | —                                    | `mzizi-alert-banner` (contract)      |
+| `ui/notification-item`     | MziziNotificationItem | N3   | 1.0.0   | —                         | —                                    | `mzizi-notification-item` (contract) |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

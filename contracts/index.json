@@ -1180,6 +1180,15 @@
       "astro": null,
       "tsx": null,
       "rs": "mzizi-notification-item"
+    },
+    {
+      "name": "ui/sonner",
+      "title": "Sonner",
+      "version": "1.0.0",
+      "file": "ui/sonner.contract.json",
+      "astro": null,
+      "tsx": null,
+      "rs": "sonner"
     }
   ]
 }

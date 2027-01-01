@@ -289,6 +289,14 @@ fn toast_json(toast: &Toast) -> Json {
     ])
 }
 
+fn message(value: &Json) -> (Kind, String, Option<String>) {
+    (
+        Kind::parse(value.get("kind").text().unwrap_or_default()),
+        given(value.get("text")).unwrap_or_default(),
+        given(value.get("action")),
+    )
+}
+
 fn state(value: &Json) -> Result<State, Error> {
     Ok(State {
         toasts: value
@@ -310,6 +318,21 @@ fn state(value: &Json) -> Result<State, Error> {
     })
 }
 
+/// What the page came with: messages the server already drew, said before there was a script.
+#[must_use]
+pub fn start(props: &Props, messages: &[(Kind, String, Option<String>)]) -> State {
+    messages
+        .iter()
+        .fold(State::default(), |state, (kind, text, action)| {
+            let show = Action::Show {
+                kind: *kind,
+                text: text.clone(),
+                action: action.clone(),
+            };
+            update(props, &state, show).state
+        })
+}
+
 /// The part behind [`crate::step`].
 pub(crate) fn step(input: &Json) -> Result<Json, Error> {
     let given = input.get("props");
@@ -318,11 +341,18 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
         duration: count(given.get("duration"), "duration")?.unwrap_or(own.duration),
         limit: count(given.get("limit"), "limit")?.unwrap_or(own.limit),
     };
-    let old = state(input.get("state"))?;
+    let old = match input.get("state") {
+        Json::Null => {
+            let messages: Vec<_> = given.get("messages").list().iter().map(message).collect();
+            start(&props, &messages)
+        }
+        old => state(old)?,
+    };
+    let pressed = |id: u32| old.toasts.iter().find(|t| t.id == id).map(toast_json);
     let out = match action(input.get("action"))? {
         Some(action) => update(&props, &old, action),
         None => Outcome {
-            state: old,
+            state: old.clone(),
             pressed: None,
             say: None,
             urgent: None,
@@ -339,7 +369,6 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
                 ),
                 ("waiting", view.waiting.into()),
                 ("next", view.next.into()),
-                ("pressed", out.pressed.into()),
                 ("urgent", out.urgent.into()),
             ]),
         ),
@@ -351,6 +380,8 @@ pub(crate) fn step(input: &Json) -> Result<Json, Error> {
                     Json::List(out.state.toasts.iter().map(toast_json).collect()),
                 ),
                 ("last", out.state.last.into()),
+                // The app hears the state, so which one was pressed is in it.
+                ("pressed", out.pressed.and_then(pressed).into()),
             ]),
         ),
         ("event", out.pressed.map(|_| "press").into()),

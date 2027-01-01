@@ -7,7 +7,7 @@
 //!
 //! In Rust until the Mzizi language can build it: then the contract stays and this file goes (#983).
 
-use crate::node::{Node, el, render_to_string};
+use crate::node::{El, Node, el, render_to_string};
 use crate::parts::{given, heading, icon, words};
 
 /// Whether it has a fill of its own.
@@ -71,11 +71,9 @@ pub struct RenderProps {
     pub children: Vec<Node>,
 }
 
-/// The same under any `data-slot`.
-pub(crate) fn draw(slot: &str, props: &RenderProps) -> Node {
-    el("div")
-        .attr("data-slot", slot)
-        .attr("data-look", props.look.slug())
+/// What stands in the empty place, whatever it is called.
+pub(crate) fn draw(root: El, props: &RenderProps) -> Node {
+    root.attr("data-look", props.look.slug())
         .attr("data-size", props.size.slug())
         .child(
             given(&props.icon)
@@ -94,7 +92,7 @@ pub(crate) fn draw(slot: &str, props: &RenderProps) -> Node {
 /// The empty place as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    draw("empty", props)
+    draw(el("div").attr("data-slot", "empty"), props)
 }
 
 /// Render it to an HTML string.

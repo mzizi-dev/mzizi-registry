@@ -104,6 +104,9 @@ pub mod site_icon;
 #[path = "generated/site-icons.rs"]
 pub mod site_icons;
 
+#[path = "generated/sonner.rs"]
+pub mod sonner;
+
 #[path = "generated/spinner.rs"]
 pub mod spinner;
 
@@ -158,6 +161,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("safe-area-frame", safe_area_frame::CONTRACT),
     ("select", select::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("sonner", sonner::CONTRACT),
     ("spinner", spinner::CONTRACT),
     ("switch", switch::CONTRACT),
     ("textarea", textarea::CONTRACT),

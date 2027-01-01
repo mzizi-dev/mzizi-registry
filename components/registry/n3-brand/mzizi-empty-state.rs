@@ -63,7 +63,7 @@ fn action(action: &EmptyAction, variant: &str) -> Node {
 pub fn node(props: &RenderProps) -> Node {
     let actions = [(&props.action, "default"), (&props.secondary, "secondary")];
     empty::draw(
-        "mzizi-empty-state",
+        el("div").attr("data-slot", "mzizi-empty-state"),
         &empty::RenderProps {
             title: props.title.clone(),
             message: props.message.clone(),
