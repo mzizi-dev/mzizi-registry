@@ -29,10 +29,10 @@ import {
   readAsk,
   redeem,
 } from "@/components/registry/n4-safety/server-account-handover";
-import { cases as addresses } from "../fixtures/core/address.cases.json";
-import { cases as devices } from "../fixtures/core/device.cases.json";
-import { cases as handovers } from "../fixtures/core/handover.cases.json";
-import { interests } from "../fixtures/core/interests.cases.json";
+import { cases as addresses } from "../fixtures/account/address.cases.json";
+import { cases as devices } from "../fixtures/account/device.cases.json";
+import { cases as handovers } from "../fixtures/account/handover.cases.json";
+import { interests } from "../fixtures/account/interests.cases.json";
 
 interface Case<Input> {
   say: string;

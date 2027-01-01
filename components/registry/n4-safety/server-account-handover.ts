@@ -15,16 +15,13 @@
  * app's list. The refresh token never leaves the app: this file has no place for
  * one.
  *
- * The account site has four things to do, or this is not safe:
+ * What the account site does:
  *
  * - It keeps the verifier and the `state` with the browser that asked, and
- *   refuses an answer whose `state` is not that browser's. Otherwise somebody
- *   could be signed in to an account that is not theirs.
- * - It refuses an answer whose `iss` is not the app it asked (RFC 9207).
- *   Otherwise one app that was broken into could collect sign-ins from others.
+ *   refuses an answer whose `state` is not that browser's (RFC 6749).
+ * - It checks `iss`, the app that answered (RFC 9207).
  * - Its callback answers with a redirect and `no-referrer`, loads nothing, and
- *   keeps its query out of logs: anybody can make a challenge of their own, and
- *   then has the verifier for the code it brings.
+ *   keeps its query out of logs.
  * - It asks for the token on a server, never in a browser.
  *
  * Nothing here knows who signs people in: the app says who it is. The Rust core
@@ -40,8 +37,8 @@ export const ACCOUNT_PATH = "/auth/account";
 /** Where the browser goes back to on the account site. */
 export const ACCOUNT_CALLBACK = "/auth/callback/app";
 /**
- * What a code is sealed for: this, and this app. So it opens as nothing else,
- * and in no other app, even where two share a secret.
+ * What a code is sealed for: this, and this app. It opens as nothing else, and
+ * in no other app.
  */
 export const codePurpose = (app: string): string =>
   `mzizi/account-handover/v1/${app}`;

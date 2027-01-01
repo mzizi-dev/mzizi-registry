@@ -1,4 +1,4 @@
-//! The account family, held to the files the TypeScript is held to (`__tests__/core/account.test.ts`).
+//! The account family, held to the files the TypeScript is held to (`__tests__/lib/account-rules.test.ts`).
 
 use mzizi_core::account::address::areas_of;
 use mzizi_core::account::device::{Device, Hints};
@@ -8,7 +8,7 @@ use mzizi_core::json::{self, Json};
 
 fn path(part: &str) -> String {
     format!(
-        "{}/../../../__tests__/fixtures/core/{part}.cases.json",
+        "{}/../../../__tests__/fixtures/account/{part}.cases.json",
         env!("CARGO_MANIFEST_DIR")
     )
 }

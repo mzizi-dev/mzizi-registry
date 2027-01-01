@@ -146,8 +146,8 @@ Refs #998, #973, #988, #960. Three apps kept the same files each. Now one part i
 - **`device-info`**: "Safari on iOS" from a user agent, which is never kept. A browser that says "Microsoft" is no longer called a Chromebook.
 - **`address-areas`**: a map is asked for the area of a home or work address, and never told which house it is. Numbers in every script stay behind.
 - **`use-tab-address`**: the tab and the open section of a page in its address, with any router or none.
-- **`server-account-handover`**: an app tells an account site who is signed in, so nobody signs in twice. The browser carries a code sealed for one app and one minute, never a token. The answer names the app (`iss`, RFC 9207), so an account site can refuse one from an app it did not ask.
-- **`mzizi-core` has an `account` feature**, on by default, with the same rules in Rust. Both are held to the same files in `__tests__/fixtures/core/`. What a page downloads does not grow.
+- **`server-account-handover`**: an app tells an account site who is signed in, so nobody signs in twice. The browser carries a code sealed for one app and one minute, never a token. The answer names the app (`iss`, RFC 9207).
+- **`mzizi-core` has an `account` feature**, on by default, with the same rules in Rust. Both are held to the same files in `__tests__/fixtures/account/`. They are functions for a Rust app and not parts, so `step` has no name for them. What a page downloads does not grow.
 
 ## [4.87.0] - 2027-01-01
 

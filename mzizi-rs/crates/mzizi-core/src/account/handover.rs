@@ -12,16 +12,13 @@
 //! verifier, and a browser is sent to no site that is not on the app's list. There is no place here
 //! for a refresh token.
 //!
-//! The account site has four things to do, or this is not safe:
+//! What the account site does:
 //!
 //! - It keeps the verifier and the `state` with the browser that asked, and refuses an answer whose
-//!   `state` is not that browser's. Otherwise somebody could be signed in to an account that is not
-//!   theirs.
-//! - It refuses an answer whose `iss` is not the app it asked (RFC 9207). Otherwise one app that was
-//!   broken into could collect sign-ins from others.
+//!   `state` is not that browser's (RFC 6749).
+//! - It checks `iss`, the app that answered (RFC 9207).
 //! - Its callback answers with a redirect and `no-referrer`, loads nothing, and keeps its query out
-//!   of logs: anybody can make a challenge of their own, and then has the verifier for the code it
-//!   brings.
+//!   of logs.
 //! - It asks for the token on a server, never in a browser.
 //!
 //! An app brings what this crate has none of: AES-256-GCM with a fresh 12-byte nonce, its key made
@@ -47,8 +44,8 @@ pub const MAX_CODE: usize = 6000;
 /// The longest body that can hold a code and its verifier, in bytes.
 pub const MAX_BODY: usize = 8 * 1024;
 
-/// What a code is sealed for: this, and this app, by its own origin. So it opens as nothing else, and
-/// in no other app, even where two share a secret.
+/// What a code is sealed for: this, and this app, by its own origin. It opens as nothing else, and in
+/// no other app.
 #[must_use]
 pub fn purpose(app: &str) -> String {
     ["mzizi/account-handover/v1/", app].concat()

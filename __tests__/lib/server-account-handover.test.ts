@@ -78,7 +78,7 @@ describe("/auth/account", () => {
     expect(res.status).toBe(302);
     expect(to.origin + to.pathname).toBe(`${SITE}/auth/callback/app`);
     expect(to.searchParams.get("state")).toBe(STATE);
-    // So the account site can tell that this is the app it asked.
+    // The app that answered (RFC 9207).
     expect(to.searchParams.get("iss")).toBe(APP);
     for (const secretText of [TOKEN, "tariro", btoa(TOKEN).slice(0, 12)]) {
       expect(to.href).not.toContain(secretText);
@@ -194,7 +194,7 @@ describe("/auth/account", () => {
     expect(await sealer.unseal("my-app/session/v1", code)).toBeNull();
   });
 
-  it("opens no code of another app, even where the two share a secret", async () => {
+  it("opens no code of another app", async () => {
     const other = accountHandover({
       app: "https://other.example.org",
       sites: [SITE],
