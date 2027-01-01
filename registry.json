@@ -12899,12 +12899,12 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "primitives"],
       "dependencies": [],
-      "description": "The rules under the event components as plain JavaScript, built from Rust, for the server that draws the page. A browser loads the same rules as WebAssembly.",
-      "docs": "Use it for: Drawing a registration card on the server.\nIncludes: Built from mzizi-rs/crates/mzizi-core by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-events-server",
+      "description": "Brings the Mzizi parts of a React page to life once it is shown. Put it in the layout once.",
+      "docs": "Use it for: A Next.js layout with Mzizi parts in it.\nIncludes: One script for every part with rules, Nothing to hydrate in the parts themselves.\nInstall: npx @nyuchi/mzizi-cli add mzizi-core-react",
       "files": [
         {
-          "path": "components/registry/n2-primitives/mzizi-core-events-server.ts",
-          "target": "lib/mzizi-core-events-server.ts",
+          "path": "components/registry/n2-primitives/mzizi-core-react.tsx",
+          "target": "lib/mzizi-core-react.tsx",
           "type": "registry:lib"
         }
       ],
@@ -12912,18 +12912,17 @@
         "a11y": [],
         "collection": "lib",
         "features": [
-          "Built from mzizi-rs/crates/mzizi-core by pnpm core:build",
-          "Runs on a server that refuses to compile WebAssembly",
-          "Never sent to a browser"
+          "One script for every part with rules",
+          "Nothing to hydrate in the parts themselves"
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
-        "useCases": ["Drawing a registration card on the server"]
+        "targets": ["tsx"],
+        "useCases": ["A Next.js layout with Mzizi parts in it"]
       },
-      "name": "mzizi-core-events-server",
-      "registryDependencies": [],
-      "title": "Mzizi Core Events Server",
+      "name": "mzizi-core-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-core"],
+      "title": "Mzizi Core React",
       "type": "registry:lib"
     },
     {
@@ -15862,6 +15861,103 @@
       ],
       "title": "Mzizi Page",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Puts a Mzizi part, written once in Rust, in a page that is not Rust: its props go in, its finished markup comes out, and there is no second copy to keep the same.",
+      "docs": "Use it for: Using a Mzizi part in an Astro page.\nIncludes: One build of each part, in Rust, Slots for the page's own content, Says which prop is wrong, Runs where the page is drawn, and never in a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part.ts",
+          "target": "lib/mzizi-part.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots for the page's own content",
+          "Says which prop is wrong",
+          "Runs where the page is drawn, and never in a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Using a Mzizi part in an Astro page"]
+      },
+      "name": "mzizi-part",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-core",
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server"
+      ],
+      "title": "Mzizi Part",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "A Mzizi part in a React app, drawn on the server by the same Rust as everywhere else. It comes back as elements, so what is put in its slots stays React.",
+      "docs": "Use it for: Using a Mzizi part in a Next.js page.\nIncludes: One build of each part, in Rust, Slots take React children, For server components: nothing of it goes to the browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-part-react",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-part-react.tsx",
+          "target": "lib/mzizi-part-react.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "One build of each part, in Rust",
+          "Slots take React children",
+          "For server components: nothing of it goes to the browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["tsx"],
+        "useCases": ["Using a Mzizi part in a Next.js page"]
+      },
+      "name": "mzizi-part-react",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-part"],
+      "title": "Mzizi Part React",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "primitives"],
+      "dependencies": [],
+      "description": "Every Mzizi part as plain JavaScript, built from the Rust that draws it, for the server of an app that is not Rust. Install mzizi-part, which calls it.",
+      "docs": "Use it for: Drawing a Mzizi part on a server that is not Rust.\nIncludes: Built from mzizi-rs/crates/mzizi-roots by pnpm core:build, Runs on a server that refuses to compile WebAssembly, Never sent to a browser.\nInstall: npx @nyuchi/mzizi-cli add mzizi-parts-server",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-parts-server.ts",
+          "target": "lib/mzizi-parts-server.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [],
+        "collection": "lib",
+        "features": [
+          "Built from mzizi-rs/crates/mzizi-roots by pnpm core:build",
+          "Runs on a server that refuses to compile WebAssembly",
+          "Never sent to a browser"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Drawing a Mzizi part on a server that is not Rust"]
+      },
+      "name": "mzizi-parts-server",
+      "registryDependencies": [],
+      "title": "Mzizi Parts Server",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

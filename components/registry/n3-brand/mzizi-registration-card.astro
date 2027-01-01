@@ -15,15 +15,13 @@
  * quantity }`. Where the app answers `mzizi:send` with preventDefault, it sends the
  * registration itself and the form stays where it is.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-events.css`, which an
+ * The markup is the Rust build's own (`mzizi-registration-card.rs`): this file only
+ * puts it in the page. It carries no class: the look is in `styles/pattern/mzizi-events.css`, which an
  * app loads once.
  */
 import coreSrc from "./assets/mzizi-core-events.wasm?url";
-import { step } from "./mzizi-core";
-import { core } from "./mzizi-core-events-server";
-import { safeHref } from "./markdown-parse";
-import type { RegistrationLabels, RegistrationTier, RegistrationView, RegistrationWords } from "./registration-parts";
-import Icon from "./site-icon.astro";
+import { draw } from "./mzizi-part";
+import type { RegistrationLabels, RegistrationTier, RegistrationWords } from "./registration-parts";
 
 interface Props {
   tiers: RegistrationTier[];
@@ -61,131 +59,10 @@ interface Props {
   /** The id the parts' are built from. */
   id?: string;
 }
-const {
-  tiers,
-  currency,
-  locale,
-  selected,
-  quantity,
-  min,
-  max,
-  title = "Registration",
-  helper,
-  error,
-  disabled,
-  sending,
-  words,
-  labels,
-  action,
-  method = "post",
-  headingLevel = 2,
-  id = "registration",
-} = Astro.props;
-// What the rules need, as the page carries it to the script. What was not given is left out.
-const props = { tiers, currency, locale, selected, quantity, min, max, disabled, sending, words };
-const { view } = step<RegistrationView>(core, "registration", { props });
-const Heading = `h${headingLevel}` as const;
-const none = !view.tiers.some((t) => t.chosen);
-const still = disabled || sending;
+const html = draw("mzizi-registration-card", { ...Astro.props, coreSrc });
 ---
 
-<form
-  data-slot="mzizi-registration-card"
-  action={(action && safeHref(action)) || undefined}
-  method={method}
-  aria-labelledby={`${id}-title`}
-  aria-describedby={error ? `${id}-error` : undefined}
-  data-core="registration"
-  data-core-src={coreSrc}
-  data-core-props={JSON.stringify(props)}
-  data-on-submit="send"
->
-  <div data-slot="registration-head">
-    <span data-slot="registration-mark"><Icon name="ticket" /></span>
-    <div data-slot="registration-words">
-      <Heading data-slot="registration-title" id={`${id}-title`}>{title}</Heading>
-      {helper && <p data-slot="registration-helper">{helper}</p>}
-    </div>
-  </div>
-  {error && <p data-slot="registration-error" id={`${id}-error`} role="alert">{error}</p>}
-  {view.none ? (
-    <p data-slot="registration-none">{view.none}</p>
-  ) : (
-    <Fragment>
-      <fieldset data-slot="registration-tiers" disabled={still}>
-        <legend data-slot="registration-legend">{labels?.tickets ?? "Tickets"}</legend>
-        {
-          view.tiers.map((t, i) => (
-            <label data-slot="registration-tier">
-              <input
-                type="radio"
-                name="tier"
-                value={t.id}
-                required
-                checked={t.chosen}
-                disabled={t.closed}
-                data-on-change="choose"
-                data-bind={`checked:tiers.${i}.chosen`}
-              />
-              <span data-slot="registration-tier-text">
-                <span data-slot="registration-tier-name">{t.name}</span>
-                {t.note && <span data-slot="registration-tier-note">{t.note}</span>}
-              </span>
-              <span data-slot="registration-tier-price">{t.price}</span>
-            </label>
-          ))
-        }
-      </fieldset>
-      <div data-slot="registration-number">
-        <label data-slot="registration-number-label" for={`${id}-quantity`}>{labels?.quantity ?? "Quantity"}</label>
-        <div data-slot="registration-stepper">
-          <button
-            type="button"
-            data-slot="button"
-            data-variant="secondary"
-            data-size="icon"
-            aria-label={labels?.fewer ?? "One fewer"}
-            data-on-click="take"
-            data-bind="disabled:!canTake"
-            data-live
-            hidden
-          ><Icon name="minus" /></button>
-          <input
-            data-slot="registration-quantity"
-            id={`${id}-quantity`}
-            type="number"
-            name="quantity"
-            inputmode="numeric"
-            min={String(view.min)}
-            max={String(view.max)}
-            value={String(view.quantity)}
-            required
-            disabled={still || none}
-            data-on-change="set"
-            data-bind="value:quantity max:max"
-          />
-          <button
-            type="button"
-            data-slot="button"
-            data-variant="secondary"
-            data-size="icon"
-            aria-label={labels?.more ?? "One more"}
-            data-on-click="add"
-            data-bind="disabled:!canAdd"
-            data-live
-            hidden
-          ><Icon name="plus" /></button>
-        </div>
-      </div>
-      <div data-slot="registration-total" data-live hidden>
-        <span data-slot="registration-total-label">{labels?.total ?? "Total"}</span>
-        <span data-slot="registration-total-amount" data-bind="text:total.text"></span>
-      </div>
-    </Fragment>
-  )}
-  <button type="submit" data-slot="button" data-variant="default" data-size="lg" aria-busy={sending ? "true" : undefined} disabled={!view.canSend}>{view.send}</button>
-  <span data-slot="registration-said" role="status" data-bind="text:say"></span>
-</form>
+<Fragment set:html={html} />
 
 <script>
   import { setupCore } from "./mzizi-core";

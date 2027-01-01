@@ -63,7 +63,8 @@ use json::Json;
 pub struct Error(pub String);
 
 impl Error {
-    pub(crate) fn new(text: impl Into<String>) -> Self {
+    /// An error that says this.
+    pub fn new(text: impl Into<String>) -> Self {
         Self(text.into())
     }
 }

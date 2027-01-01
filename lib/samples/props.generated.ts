@@ -10145,6 +10145,23 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-part-react": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "props",
+      "type": "object",
+      "required": false
+    },
+    {
+      "name": "slots",
+      "type": "Record<string, ReactNode>",
+      "required": false
+    }
+  ],
   "mzizi-payment-mandate-card": [
     {
       "name": "summary",
