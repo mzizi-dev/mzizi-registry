@@ -7231,7 +7231,8 @@
       "name": "currency-input",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/input",
-        "https://api.mzizi.dev/v1/ui/select"
+        "https://api.mzizi.dev/v1/ui/select",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Currency Input",
       "type": "registry:ui"
@@ -22829,7 +22830,8 @@
         "https://api.mzizi.dev/v1/ui/currency-input",
         "https://api.mzizi.dev/v1/ui/stepper",
         "https://api.mzizi.dev/v1/ui/transaction-receipt",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Send Money Flow",
       "type": "registry:ui"
@@ -24967,7 +24969,8 @@
       "name": "split-bill",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/currency-input",
-        "https://api.mzizi.dev/v1/ui/avatar-group"
+        "https://api.mzizi.dev/v1/ui/avatar-group",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Split Bill",
       "type": "registry:ui"
