@@ -94,7 +94,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Chronological action list with timeline pattern for dashboards and profiles.",
-      "docs": "Use it for: User profile activity timeline, Project activity feed in dashboards, Admin audit timeline, Version history and changelog display, Team collaboration activity in workspace apps.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add activity-feed",
+      "docs": "Use it for: User profile activity timeline, Project activity feed in dashboards, Admin audit timeline, Version history and changelog display, Team collaboration activity in workspace apps.\nVariants: default, sm, lg.\nIncludes: Loading, empty, failed and not found versions, A record with something missing leaves the page around it.\nAccessibility: The failure is announced and its title is a heading, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add activity-feed",
       "files": [
         {
           "path": "components/registry/n2-primitives/activity-feed.tsx",
@@ -103,9 +103,15 @@
         }
       ],
       "meta": {
-        "a11y": ["Semantic HTML"],
+        "a11y": [
+          "The failure is announced and its title is a heading",
+          "Try again keeps the keyboard in place"
+        ],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "Loading, empty, failed and not found versions",
+          "A record with something missing leaves the page around it"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -118,7 +124,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "activity-feed",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Activity Feed",
       "type": "registry:ui"
     },
@@ -3736,7 +3745,9 @@
         "variants": ["default"]
       },
       "name": "chart",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Chart",
       "type": "registry:ui"
     },

@@ -1,0 +1,78 @@
+# Error versions: what a part shows when things go wrong
+
+One part can fail and the page stays up (owner, 2027-01-01). The shells, layouts and pages already hold whatever stands in them. This is the other half: a part's own calm version of itself, in its own words and its own room.
+
+To see what is left in a family, run `pnpm versions:list overlays`. Without a family it lists them all. When a part has its version, run `pnpm versions:write`, and it leaves the list in `lib/error-versions.json`. The list never gets longer: a new part that lacks a version fails `__tests__/lib/error-versions.test.ts`.
+
+## Which version a part needs
+
+| The part                                                                     | Needs                                            |
+| ---------------------------------------------------------------------------- | ------------------------------------------------ |
+| only draws what it is given: a button, an icon, a badge                      | nothing                                          |
+| draws a list that it can't do without                                        | an **empty** version                             |
+| waits for something (`loading`), or asks for its data itself                 | a **failed** version, which is also "not found"  |
+| draws something the app works out (`renderItem`), or opens or switches to it | to **hold** it: a dialog, a tab, a card, a slide |
+
+Where the check reads a part wrongly, add it to `needsNo` in `lib/error-versions.json` with the reason. Don't write a version that no reader will ever see.
+
+## How to write it in React
+
+Everything comes from two parts that Mzizi already has: `section-error-boundary` and `app-empty-state`. Don't write another boundary, and don't draw another error card.
+
+`activity-feed.tsx` is the finished example. It has all three:
+
+```tsx
+interface ActivityFeedProps {
+  loading?: boolean
+  items: ActivityFeedItem[]
+  /** What this feed is called where it stands: "<label> couldn't load" (default "Activity"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `items` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the items again. Without it the failed version has no button. */
+  onRetry?: () => void
+  emptyTitle?: string
+  emptyMessage?: string
+}
+
+/** Drawn inside the boundary, so a record with something missing takes only the feed's own room. */
+function Items({ items, emptyTitle, emptyMessage }) {
+  if (items.length === 0)
+    return <EmptyState look="plain" icon="inbox" title={emptyTitle} message={emptyMessage} />
+  return items.map((item) => <Row key={item.id} {...item} />)
+}
+
+<SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+  <Items items={items} emptyTitle={emptyTitle} emptyMessage={emptyMessage} />
+</SectionErrorBoundary>
+```
+
+1. **Use these prop names**: `label`, `state`, `onRetry`, `emptyTitle`, `emptyMessage`. An app then learns them once.
+2. **Draw the content in a component of its own, inside the boundary.** What the part works out in its own body runs outside the boundary, and nothing there can catch it. `chart.tsx` shows the same for a part that takes `children`.
+3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame.
+4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip.
+5. **Something that opens** (a dialog, a sheet, a popover) holds its `children` and keeps its close button outside the boundary. A reader must always be able to close it.
+6. **Something with panels** (tabs, an accordion, a carousel) holds each panel by itself. If one panel is drawn at a time, pass its id as `resetKey`.
+7. **A list with `renderItem`** holds each row. Copy it from `mzizi-feed-page.tsx`, which also keeps the row's own key.
+
+Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDependencies` in `registry.json`, or `mz add` won't bring them.
+
+## How to write it in Astro and Rust
+
+- **Astro**: `section-error-boundary.astro` takes the same props and holds its slot. Trying again is a link, so there is no `onRetry`. Only what is inside the slot is held, so read data in a component inside it, or catch it in the frontmatter and pass `state`.
+- **Rust**: the rules (`section_error` in the crate `mzizi-resilience`) and the boundary on `mzizi-roots` come next in this stream. Until then a Rust part returns its empty version itself, and leaves the failed one.
+
+## The words
+
+- Say which part it was and what still works. Never say "Oops", "Error" or "Something went wrong".
+- Never show the error's own words. They can hold an address, a name or a key. They go to `onSectionError`.
+- An empty version says what belongs there and, where the reader can do something about it, how: "No activity yet. What people do here shows up in this list."
+- Every word is a prop, so an app can pass its own language.
+
+## The look
+
+It is the soft card's, in both themes: no red, no edge down one side, the icon and the words in quiet text. `EmptyState` draws it, so there is nothing to style.
+
+## The test
+
+Add the part to `PARTS` in `__tests__/components/error-versions.test.tsx`. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.
