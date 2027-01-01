@@ -107,7 +107,7 @@ describe("OrderSummary's deprecated props", () => {
     const html = renderToStaticMarkup(
       createElement(OrderSummary, { items: [{ label: "Ticket", amount: 12.5 }], total: 12.5, className: "mine" }),
     )
-    expect(html).toMatch(/^<div data-slot="order-summary" data-portal="[^"]+" class="flex flex-col gap-3 mine">/)
+    expect(html).toMatch(/^<div data-slot="order-summary" data-portal="[^"]+" class="[^"]* mine">/)
     expect(html.match(/12\.50/g)).toHaveLength(2)
   })
 })

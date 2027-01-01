@@ -162,11 +162,13 @@ type Manifest = { items?: RegistryItem[] }
 /**
  * Items whose payload is DATA, not a source file.
  *
- * Two kinds, and the distinction is not "has cssVars":
+ * Three kinds, and the distinction is not "has cssVars":
  *
  *   registry:theme   the tokens themselves (mzizi-tokens) — payload is `cssVars`/`css`
  *   registry:base    a project foundation (mzizi-base)     — payload is the CONFIG
  *                    (style / iconLibrary / baseColor / tailwind) plus dependencies
+ *   a set            what `mz add shell` installs (lib/sets.json) — payload is the list
+ *                    of parts in `registryDependencies`
  *
  * A base legitimately carries no `cssVars` at all: `mzizi-base` pulls N1 through
  * `registryDependencies: ["mzizi-tokens"]` rather than duplicating 324 values, because N1
@@ -175,7 +177,11 @@ type Manifest = { items?: RegistryItem[] }
  */
 function isDataItem(item: RegistryItem): boolean {
   return Boolean(
-    item.cssVars || item.css || item.type === "registry:base" || item.type === "registry:style"
+    item.cssVars ||
+    item.css ||
+    item.type === "registry:base" ||
+    item.type === "registry:style" ||
+    item.meta?.collection === "sets"
   )
 }
 
