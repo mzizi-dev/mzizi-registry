@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI SETTINGS PAGE — Layer 6 Page Orchestrator
@@ -84,7 +85,9 @@ export function MziziSettingsPage({
             </div>
           </nav>
           {/* Content */}
-          <div className="min-w-0 flex-1">{children}</div>
+          <div className="min-w-0 flex-1">
+            <PageErrorBoundary resetKey={active}>{children}</PageErrorBoundary>
+          </div>
         </div>
       </div>
     </div>

@@ -1,0 +1,15 @@
+---
+/** Fixture: a part of a page, which throws when it is the one that `fails`. */
+interface Props {
+  name: string;
+  fails?: string;
+}
+const { name, fails } = Astro.props;
+// Read first, as a part that fetches its data does: the failure comes late.
+await Promise.resolve();
+---
+
+<p data-part={name}>{name}{fails === name && (() => { throw Object.assign(new Error("connect postgres://admin@10.0.0.4"), Astro.props.name === "gone" && { status: 404 }); })()}</p>
+<script>
+  document.documentElement.dataset.part = "";
+</script>

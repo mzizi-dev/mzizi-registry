@@ -25,6 +25,7 @@ import {
   DENSITY_TABLET_QUERY,
   ROLES,
 } from "../lib/tokens/roles.source";
+import { registryFile } from "./helpers/registry-file";
 
 const ROOT = join(__dirname, "..");
 const CSS = readFileSync(
@@ -305,8 +306,6 @@ describe("the contract runner holds the spacing floor", () => {
     // Source-level and precise: a bare `px-<n>` (no variant) under INSET_FLOOR_PX on the line that carries the control's
     // classes. The rendered contracts cannot see these (the label sits in a child span), so the source is pinned.
     // Block-axis padding and the fixed heights (45px touch hit regions) are exempt, as the rule says.
-    const N6 = "components/registry/n6-pages";
-    const N7 = "components/registry/n7-shell";
     const controls: [string, string][] = [
       ["app-toolbar-menu", "<summary"],
       ["app-data-table", "<summary"],
@@ -318,10 +317,8 @@ describe("the contract runner holds the spacing floor", () => {
     ];
     for (const [name, anchor] of controls) {
       for (const ext of ["astro", "tsx"]) {
-        const dir =
-          name.startsWith("app-toolbar") || name === "app-data-table" ? N6 : N7;
-        const file = `${dir}/${name}.${ext}`;
-        const lines = readFileSync(join(ROOT, file), "utf8")
+        const file = `${name}.${ext}`;
+        const lines = readFileSync(registryFile(file), "utf8")
           .split("\n")
           .filter((l) => l.includes(anchor));
         expect(lines.length, `${file}: ${anchor}`).toBeGreaterThan(0);
