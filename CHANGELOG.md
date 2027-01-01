@@ -10,14 +10,18 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+## [4.88.0] - 2027-01-01
+
+Releases the changes merged since 4.87.0 as the next minor (nyuchi/.github#80). Includes Mzizi Roots 0.30.0.
+
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 
 Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
 
-- **One edge.** A card at rest has `ring-border`. 139 places drew `ring-foreground/10` or `/5`. A menu or panel that floats keeps the stronger one.
+- **One edge.** Where a line is drawn it is `ring-border`. 139 places drew `ring-foreground/10` or `/5`. A menu or panel that floats keeps the stronger one.
 - **One hover.** A row or a quiet button takes a 6% tint of the text colour, and a part with its own fill takes `--secondary`. It was `--muted`, which in dark is under the page: 1.05:1 on the page, and a dark hole in a card. The tint is 1.1:1 or more on every layer, in both themes, in the parts and in `styles/pattern/`.
 - **Buttons stand up in dark.** 64 quiet buttons and chosen tabs were filled with `--muted`, a black hole in a dark card. They take `--secondary`.
-- **Cards do not lift or zoom.** Under a pointer a card's edge goes to `--border-control`. 28 grew a shadow and 12 zoomed.
+- **Cards do not lift or zoom.** Under a pointer a card gets its hairline. 28 grew a shadow and 12 zoomed.
 - **Shadows.** `--elevation-sm` to `-2xl` are soft ink (6% to 18%, were 15% to 40% black), and dark has its own deeper set, so what floats still shows there. Seven recipes in `styles/pattern/` read the tokens now. Three were made from `--foreground`, which drew a pale glow in dark (the button on the profile cover was one).
 - **A card is soft by default** (owner, 2027-01-01: "the softer card is the default the usual card"). Every card, in React, Astro and Rust and in the shared stylesheets, drops its line for one slight lift, the new `--elevation-soft` (`shadow-soft`). `Card` names its edges: `edge="lift"` (the default), `"line"` (a hairline all the way round) or `"line-lift"` (both), and `tone="cobalt"`, or any of the 21 families, colours the whole hairline where a card has to be told apart (`ui/card` contract 1.1.0).
 - **Layers are automatic** (owner, 2027-01-01: "a lot of our build was struggling to identify and set the different layers in place when needed to and as a default"). The stylesheet paints the page, and each part knows its own layer. A card in a card, in a menu or in a dark dialog steps up by itself, at any depth, with a 7% tint of the text colour. 14 parts that float sat on the card's layer and moved to their own: menus, palettes, prompts and toasts to `popover`, dialogs and sheets to `background`, or `overlay` in dark. The rule and its table are in `design-system/README.md`.
@@ -31,6 +35,10 @@ Refs #968. Two screens built from the registry did not feel like one: a card had
 - **Rust:** the same classes, and `type_dot_class` for a toast. `type_style_class` is deprecated: every toast has the same edge.
 
 `__tests__/calm-surfaces.test.ts` holds each rule. An app that keeps its own copy of the tokens sees the new shadows when it refreshes it, and needs `--elevation-md` and `-lg` for the shared stylesheets.
+
+### Changed — Mzizi Roots crates 0.30.0
+
+Every `mzizi-rs` crate goes from 0.29.0 to 0.30.0. `card::RenderProps` gains `edge` and `tone`, and the components take the soft cards, the dots and the new layers above.
 
 ## [4.87.0] - 2027-01-01
 
