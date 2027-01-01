@@ -10,15 +10,21 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
-### Added — the rules under the calendars, the rating, toasts and notifications, in Rust (2027-01-01, #983)
+### Added — the buttons, fields and messages of version 5, each built once in Rust (2027-01-01, #983)
 
-Refs #983, #978, #973. Two more families in `mzizi-core`. No component draws from them yet; their Astro and Rust builds follow.
+Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 21 parts have one Rust build that a Rust, an Astro and a React app draw with the same code, and `badge` can now be asked for the same way. Each has a contract, a light and a dark look, and a loading, an empty or a failed version where it can need one. Five wait for the move off Dioxus (#957): `button`, `input`, `label`, `skeleton` and `mzizi-update-prompt`. The React builds are as they were.
 
-- **`forms`**: `calendar` (one set of date rules for both calendars: which month, which days can be chosen, what each day is called and what is on it) and `rating` (how full each star is, in tenths, so what is drawn is what is said).
-- **`feedback`**: `toasts` (how many are shown, which wait and when each goes; an error, or one with a button, stays until it is closed, none goes in under four seconds, and each is said when it is shown) and `notification` (the picture, the tone and the two letters for a person with no picture).
-- `mzizi_core::date`: a day and a month with no clock and no time zone. The app says what today is.
-- Every word is passed in, so each part reads in any language.
+- **Actions:** `toggle`, `toggle-group` and `theme-toggle`.
+- **Forms:** `checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, `filter-bar`, `calendar`, `mzizi-calendar` and `mzizi-create-listing`. Each is the browser's own control in a form, so it works with no script. An error is in words, tied to its control, and never in colour alone.
+- **Feedback:** `spinner`, `progress`, `empty`, `mzizi-empty-state`, `mzizi-alert-banner`, `mzizi-notification-item`, `sonner` and `app-notice`.
+- **Two parts do more with a script.** `calendar` turns its month in place and keeps the day that was chosen; without the script the server turns it. `sonner` shows a message when the app says `tell("toasts", { do: "show", kind: "success", value: "Saved" })`. One goes by itself, waits while a person is on it, and stays where something went wrong or it holds a button.
+- **Their rules are in `mzizi-core`:** `forms` (one set of date rules for both calendars, and how full each star is, in tenths) and `feedback` (which messages are shown and when each goes, and the picture, tone and initials of a notification). `mzizi_core::date` is a day and a month with no clock and no time zone: the app says what today is. Every word is passed in, so each part reads in any language.
+- **Three stylesheets** in `styles/pattern/`: `mzizi-actions.css`, `mzizi-forms.css` and `mzizi-feedback.css`. They read the shared roles only, no part has a line on one side, and a part that brings classes of its own, as the React ones do, is left alone. `badge` and `progress` have a look now and leave the list of parts without one.
+- **Changed:** `app-notice` is a soft card with no line round it, and its button is the app's main colour.
+- `mzizi-core.ts` can be told things by the app (`tell`), and runs a clock for a part that asks for one. A button that the rules answered no longer sends the form as well.
+- `mzizi_roots::node` has `el`, which writes an element as it reads, and `draw::Given` reads lists, counts and groups of words.
 - `pnpm core:build` marks each family with the digest of its own source, so a change to one family no longer makes the others out of date.
+- **Breaking, Rust:** `progress` takes a reading and a name (`value`, `max`, `label`, `text`) in place of a percentage, and is the browser's own progress bar. `mzizi-alert-banner` and `mzizi-empty-state` moved from `mzizi-brand` to `mzizi-roots`, with no Dioxus in them.
 
 ### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
 

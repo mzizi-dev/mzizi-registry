@@ -14,9 +14,14 @@ The core has no dependency and no renderer. It has two parts:
 - **`components`**: the components that render through the core, each unstyled. They carry the hooks
   a stylesheet keys off (`data-slot`, `data-variant`, `data-size`, `data-state`, `data-loading`, ARIA)
   and no class names. A `class` passed in is a pass-through for the adopter's own styling, written
-  last, as given. They are alert, app-money, badge, card, chart, docs-shell, map-zoom,
-  mzizi-map-sheet, mzizi-registration-card, mzizi-timeline-scrubber, order-summary, payment-method-picker, payment-receipt, payment-status, progress, separator, safe-area-frame,
-  markdown-renderer and site-icon, which draws Mzizi's own icon set (`site_icons`). `docs-shell` is the frame of the Bundu technical sites
+  last, as given. They are alert, app-money, app-notice, badge, calendar, card, chart, checkbox, docs-shell, empty,
+  filter-bar, map-zoom, markdown-renderer, mzizi-alert-banner, mzizi-calendar, mzizi-chat-message,
+  mzizi-create-listing, mzizi-empty-state, mzizi-map-sheet, mzizi-notification-item,
+  mzizi-registration-card, mzizi-timeline-scrubber, order-summary, payment-method-picker,
+  payment-receipt, payment-status, progress, radio-group, rating, safe-area-frame, select,
+  separator, sonner, spinner, switch, textarea, theme-toggle, toggle, toggle-group and site-icon,
+  which draws Mzizi's own icon set (`site_icons`).
+  `docs-shell` is the frame of the Bundu technical sites
   (skip link, vertical mineral strip, header, sidebar, `<main>`, footer); its look is
   `styles/pattern/docs-shell.css`.
 
@@ -42,6 +47,12 @@ The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mz
 chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too. Pass `core_src`, the
 address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
+
+The buttons, fields and messages are drawn by three sheets: `mzizi-actions.css` (`toggle`, `toggle-group`, the chips of
+`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars and
+`mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
+`mzizi-notification-item` and `sonner`). Load them beside `mzizi-theme.css`, which draws the buttons in them. Only `calendar`
+and `sonner` have a script, and the calendar works without it.
 
 A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The
 registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.

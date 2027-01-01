@@ -9,11 +9,11 @@ and what the app should hear, comes out.
 
 ## One feature for each family
 
-| Feature    | What is in it                                                                        |
-| ---------- | ------------------------------------------------------------------------------------ |
-| `events`   | `events::registration`: the ticket card (`mzizi-registration-card`)                  |
-| `feedback` | `feedback::toasts` (`toaster`), `feedback::notification` (`mzizi-notification-item`) |
-| `forms`    | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)         |
+| Feature    | What is in it                                                                       |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `events`   | `events::registration`: the ticket card (`mzizi-registration-card`)                 |
+| `feedback` | `feedback::toasts` (`sonner`), `feedback::notification` (`mzizi-notification-item`) |
+| `forms`    | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)        |
 
 `money` and `json` are always in.
 
