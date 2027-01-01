@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 type BodyRegion = "head" | "chest" | "abdomen" | "limbs" | "back" | "skin" | "general"
 type Severity = 1 | 2 | 3 | 4 | 5
@@ -150,7 +151,7 @@ function SymptomChecker({
                 className="text-muted-foreground hover:text-destructive"
                 aria-label="Remove"
               >
-                ×
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
           ))}

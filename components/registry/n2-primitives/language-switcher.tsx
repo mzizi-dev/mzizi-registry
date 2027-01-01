@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ChevronDown } from "@/lib/icons"
 
 interface Language {
   code: string
@@ -87,7 +88,7 @@ function LanguageSwitcher({
         ))}
       </select>
       <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground">
-        ▾
+        <ChevronDown className="size-4" aria-hidden="true" />
       </div>
     </div>
   )

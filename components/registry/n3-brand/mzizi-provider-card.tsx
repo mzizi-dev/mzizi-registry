@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Star, User, Video } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -97,28 +98,35 @@ export function MziziProviderCard({
     >
       <div className="flex items-start gap-3">
         <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-lg">
-          {avatarUrl ? <img src={avatarUrl} alt={name} className="size-full object-cover" /> : "👨‍⚕️"}
+          {avatarUrl ? <img src={avatarUrl} alt={name} className="size-full object-cover" /> : <User className="size-5" aria-hidden="true" />}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h3 className="truncate text-sm font-semibold text-foreground">{name}</h3>
             {verified && (
-              <span className="text-xs" style={{ color: tierMineral[verificationTier] }}>
-                ✓
+              <span className="shrink-0" style={{ color: tierMineral[verificationTier] }}>
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
               </span>
             )}
           </div>
           <p className="text-sm text-muted-foreground">{specialty}</p>
           <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
             {rating && (
-              <span className="font-medium" style={{ color: "var(--color-gold,#FFD740)" }}>
-                ★ {rating}
+              <span
+                className="inline-flex items-center gap-2 font-medium"
+                style={{ color: "var(--color-gold,#FFD740)" }}
+              >
+                <Star className="size-4 fill-current" aria-hidden="true" />
+                <span className="sr-only">Rating</span>
+                {rating}
                 {reviewCount ? ` (${reviewCount})` : ""}
               </span>
             )}
             {telemedicine && (
-              <span className="rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
-                📹 Tele
+              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
+                <Video className="size-4" aria-hidden="true" />
+                Tele
               </span>
             )}
             {location && <span>{location}</span>}

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ThumbsUp } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 import { Rating } from "@/components/ui/rating"
 import { MziziVerifiedBadge, type VerificationTier } from "@/components/ui/mzizi-verified-badge"
@@ -157,7 +158,8 @@ export function MziziReviewCard({
                 : "min-h-[48px] text-muted-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             )}
           >
-            👍 Helpful{helpfulCount ? ` (${helpfulCount})` : ""}
+            <ThumbsUp className="size-4" aria-hidden="true" />
+            Helpful{helpfulCount ? ` (${helpfulCount})` : ""}
           </button>
         )}
         {onReport && (

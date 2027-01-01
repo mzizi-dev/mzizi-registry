@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { CloudDrizzle, MapPin, Sun, Waves, Wheat } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -108,7 +109,10 @@ export function MziziForecastCard({
       <div className="space-y-2 bg-gradient-to-br from-[var(--color-cobalt,#00B0FF)]/10 to-transparent p-4">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm text-muted-foreground">📍 {location}</p>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              {location}
+            </p>
             <p className="mt-1 text-4xl font-bold text-foreground">
               {temperature}°{unit}
             </p>
@@ -119,13 +123,27 @@ export function MziziForecastCard({
             )}
           </div>
           <div className="text-right">
-            <span className="text-3xl">{icon || "☀️"}</span>
+            <span className="flex justify-end text-3xl">
+              {icon || <Sun className="size-8" aria-hidden="true" />}
+            </span>
             <p className="mt-1 text-xs text-foreground">{condition}</p>
           </div>
         </div>
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          {humidity != null && <span>💧 {humidity}%</span>}
-          {windSpeed && <span>💨 {windSpeed}</span>}
+          {humidity != null && (
+            <span className="inline-flex items-center gap-2">
+              <CloudDrizzle className="size-4" aria-hidden="true" />
+              <span className="sr-only">Humidity</span>
+              {humidity}%
+            </span>
+          )}
+          {windSpeed && (
+            <span className="inline-flex items-center gap-2">
+              <Waves className="size-4" aria-hidden="true" />
+              <span className="sr-only">Wind</span>
+              {windSpeed}
+            </span>
+          )}
         </div>
       </div>
       {forecast.length > 0 && (
@@ -142,8 +160,9 @@ export function MziziForecastCard({
       )}
       {farmingAdvice && (
         <div className="border-t border-border px-4 py-3">
-          <p className="mb-1 text-sm font-semibold text-[var(--color-malachite-text,#64FFDA)]">
-            🌾 Farming Advisory
+          <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-[var(--color-malachite-text,#64FFDA)]">
+            <Wheat className="size-4" aria-hidden="true" />
+            Farming Advisory
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">{farmingAdvice}</p>
         </div>

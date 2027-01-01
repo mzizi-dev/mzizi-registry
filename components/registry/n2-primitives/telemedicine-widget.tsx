@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Camera, CameraOff, Mic, MicOff, PhoneOff } from "@/lib/icons"
 
 type CallStatus = "connecting" | "active" | "paused" | "ended"
 
@@ -91,7 +92,11 @@ function TelemedicineWidget({
             micOn ? "bg-white/10 hover:bg-white/20" : "bg-destructive/80 hover:bg-destructive"
           )}
         >
-          {micOn ? "🎤" : "🔇"}
+          {micOn ? (
+            <Mic className="size-5" aria-hidden="true" />
+          ) : (
+            <MicOff className="size-5" aria-hidden="true" />
+          )}
         </button>
         <button
           onClick={onToggleCamera}
@@ -101,14 +106,18 @@ function TelemedicineWidget({
             cameraOn ? "bg-white/10 hover:bg-white/20" : "bg-white/20"
           )}
         >
-          {cameraOn ? "📷" : "📷̸"}
+          {cameraOn ? (
+            <Camera className="size-5" aria-hidden="true" />
+          ) : (
+            <CameraOff className="size-5" aria-hidden="true" />
+          )}
         </button>
         <button
           onClick={onEndCall}
           aria-label="End call"
           className="flex size-14 items-center justify-center rounded-full bg-destructive text-lg text-white shadow-lg hover:bg-destructive/80"
         >
-          ✕
+          <PhoneOff className="size-5" aria-hidden="true" />
         </button>
       </div>
     </div>

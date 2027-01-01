@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Star } from "@/lib/icons"
 
 type WorkStatus = "ongoing" | "completed" | "hiatus" | "dropped"
 type WorkType =
@@ -75,8 +76,10 @@ function NovelCover({
           </span>
         )}
         {rating !== undefined && (
-          <span className="absolute top-2 right-2 rounded-full bg-black/60 px-1.5 py-0.5 text-sm font-medium text-white">
-            ★ {rating.toFixed(1)}
+          <span className="absolute top-2 right-2 inline-flex items-center gap-2 rounded-full bg-black/60 px-1.5 py-0.5 text-sm font-medium text-white">
+            <Star className="size-4 fill-current" aria-hidden="true" />
+            <span className="sr-only">Rating</span>
+            {rating.toFixed(1)}
           </span>
         )}
       </div>

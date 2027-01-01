@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Gem } from "@/lib/icons"
 
 type NftType = "ticket" | "badge" | "chapter" | "artwork" | "collectible"
 
@@ -53,7 +54,7 @@ function NftCard({
           />
         ) : (
           <div className="flex size-full items-center justify-center text-2xl text-muted-foreground">
-            ◆
+            <Gem className="size-8" aria-hidden="true" />
           </div>
         )}
       </div>

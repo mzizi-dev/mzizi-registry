@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -35,7 +36,7 @@ interface MziziRoutePlannerProps {
   className?: string
 }
 
-const modeIcons = { bus: "🚌", kombi: "🚐", taxi: "🚕", walk: "🚶", mixed: "🔀" } as const
+const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Shuffle } as const
 
 export function MziziRoutePlanner({
   loading = false,
@@ -55,6 +56,7 @@ export function MziziRoutePlanner({
   className,
 }: MziziRoutePlannerProps) {
   const { motion } = useMziziHarness("route-planner")
+  const ModeIcon = modeIcons[mode]
   const animStyle = React.useMemo(
     () =>
       motion.prefersReduced
@@ -132,11 +134,11 @@ export function MziziRoutePlanner({
       )}
     >
       <div className="flex items-center gap-3 border-b border-border bg-[var(--color-gold,#FFD740)]/5 px-4 py-3">
-        <span className="text-lg">{modeIcons[mode]}</span>
+        <ModeIcon className="size-5 shrink-0" aria-hidden="true" />
+        <span className="sr-only">{mode}</span>
         <div className="min-w-0 flex-1">
           <p
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {origin} → {destination}
           </p>

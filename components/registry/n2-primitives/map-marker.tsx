@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 
 type MineralColor = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
@@ -70,7 +71,15 @@ function MapMarker({
         )}
         style={{ backgroundColor: bg, color: "var(--foreground, #0A0A0A)" }}
       >
-        {cluster ? (cluster > 99 ? "99+" : cluster) : tier !== undefined && tier > 0 ? "✓" : ""}
+        {cluster ? (
+          cluster > 99 ? (
+            "99+"
+          ) : (
+            cluster
+          )
+        ) : tier !== undefined && tier > 0 ? (
+          <Check className="size-4" aria-hidden="true" />
+        ) : null}
       </div>
 
       {/* Pin tail */}

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Hourglass, QrCode } from "@/lib/icons"
 
 interface BookingConfirmationProps extends React.ComponentProps<"div"> {
   title: string
@@ -46,7 +47,11 @@ function BookingConfirmation({
             : "bg-[var(--color-gold,#FFD740)]/15"
         )}
       >
-        {status === "confirmed" ? "✓" : "⏳"}
+        {status === "confirmed" ? (
+          <Check className="size-5" aria-hidden="true" />
+        ) : (
+          <Hourglass className="size-5" aria-hidden="true" />
+        )}
       </div>
       <div
         className="mt-3 text-base font-semibold"
@@ -85,7 +90,7 @@ function BookingConfirmation({
 
       {/* QR placeholder */}
       <div className="mx-auto mt-4 flex size-24 items-center justify-center rounded-[var(--radius-md,12px)] bg-muted">
-        <span className="text-3xl text-muted-foreground">▣</span>
+        <QrCode className="size-8 text-muted-foreground" aria-hidden="true" />
       </div>
 
       <div className="mt-4 flex gap-2">

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Star } from "@/lib/icons"
 
 interface NearbyItem {
   id: string
@@ -62,7 +63,10 @@ function NearbyList({
             <div className="flex items-center gap-2">
               <span className="truncate text-sm font-medium">{item.title}</span>
               {item.verified && (
-                <span className="text-sm text-[var(--color-gold-text,#FFD740)]">✓</span>
+                <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+                  <BadgeCheck className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Verified</span>
+                </span>
               )}
             </div>
             {item.subtitle && (
@@ -75,7 +79,11 @@ function NearbyList({
                 </span>
               )}
               {item.rating !== undefined && (
-                <span className="text-[var(--color-gold-text,#FFD740)]">★ {item.rating.toFixed(1)}</span>
+                <span className="inline-flex items-center gap-2 text-[var(--color-gold-text,#FFD740)]">
+                  <Star className="size-4 fill-current" aria-hidden="true" />
+                  <span className="sr-only">Rating</span>
+                  {item.rating.toFixed(1)}
+                </span>
               )}
             </div>
           </div>

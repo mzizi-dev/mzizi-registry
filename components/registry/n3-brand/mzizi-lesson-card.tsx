@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Flame, Languages, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -94,12 +95,18 @@ export function MziziLessonCard({
     >
       <div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm,7px)] bg-[var(--color-cobalt,#00B0FF)]/10 text-lg">
-          {locked ? "🔒" : "🗣"}
+          {locked ? (
+            <>
+              <Lock className="size-5" aria-hidden="true" />
+              <span className="sr-only">Locked</span>
+            </>
+          ) : (
+            <Languages className="size-5" aria-hidden="true" />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <h3
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {title}
           </h3>
@@ -110,7 +117,9 @@ export function MziziLessonCard({
         </div>
         {streak != null && streak > 0 && (
           <div className="flex shrink-0 items-center gap-2 rounded-full bg-[var(--color-gold,#FFD740)]/10 px-2 py-0.5 text-sm font-bold text-[var(--color-gold-text,#FFD740)]">
-            🔥 {streak}
+            <Flame className="size-4" aria-hidden="true" />
+            <span className="sr-only">Streak</span>
+            {streak}
           </div>
         )}
       </div>

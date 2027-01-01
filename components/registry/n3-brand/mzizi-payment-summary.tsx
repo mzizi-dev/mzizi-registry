@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { CreditCard, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -118,7 +119,6 @@ export function MziziPaymentSummary({
       <div className="border-b border-border px-4 py-3">
         <h3
           className="text-sm font-semibold text-foreground"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           {title}
         </h3>
@@ -169,10 +169,16 @@ export function MziziPaymentSummary({
       {/* Payment method + escrow */}
       {(paymentMethod || escrow) && (
         <div className="flex items-center justify-between border-t border-border px-4 py-2.5 text-sm text-muted-foreground">
-          {paymentMethod && <span>💳 {paymentMethod}</span>}
+          {paymentMethod && (
+            <span className="inline-flex items-center gap-2">
+              <CreditCard className="size-4 shrink-0" aria-hidden="true" />
+              {paymentMethod}
+            </span>
+          )}
           {escrow && (
-            <span className="rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 font-medium text-[var(--color-malachite-text,#64FFDA)]">
-              🔒 Escrow protected
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 font-medium text-[var(--color-malachite-text,#64FFDA)]">
+              <Lock className="size-4" aria-hidden="true" />
+              Escrow protected
             </span>
           )}
         </div>

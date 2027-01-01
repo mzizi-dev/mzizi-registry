@@ -60,7 +60,6 @@ export function MziziSidebarNav({
       {title && (
         <p
           className="mb-3 px-2 text-xs font-medium tracking-wider text-muted-foreground uppercase"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           {title}
         </p>

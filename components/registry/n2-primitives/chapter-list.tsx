@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Lock } from "@/lib/icons"
 
 interface Chapter {
   id: string
@@ -55,9 +56,17 @@ function ChapterList({
           <span className="flex-1 truncate">{ch.title}</span>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {ch.wordCount && <span>{(ch.wordCount / 1000).toFixed(1)}k</span>}
-            {ch.locked && <span className="text-[var(--color-gold-text,#FFD740)]">🔒</span>}
+            {ch.locked && (
+              <span className="text-[var(--color-gold-text,#FFD740)]">
+                <Lock className="size-4" aria-hidden="true" />
+                <span className="sr-only">Locked</span>
+              </span>
+            )}
             {ch.read && !ch.locked && (
-              <span className="text-[var(--color-malachite-text,#64FFDA)]">✓</span>
+              <span className="text-[var(--color-malachite-text,#64FFDA)]">
+                <Check className="size-4" aria-hidden="true" />
+                <span className="sr-only">Read</span>
+              </span>
             )}
           </div>
         </button>

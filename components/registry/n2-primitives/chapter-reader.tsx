@@ -4,6 +4,7 @@ import * as React from "react"
 import DOMPurify from "dompurify"
 
 import { cn } from "@/lib/utils"
+import { ArrowLeft, ArrowRight, Star } from "@/lib/icons"
 
 /**
  * Tags a chapter body may contain.
@@ -155,7 +156,8 @@ function ChapterReader({
             className="mt-3 inline-flex h-8 items-center gap-2 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-foreground/6"
             aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
           >
-            {isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+            <Star className={cn("size-4", isBookmarked && "fill-current")} aria-hidden="true" />
+            {isBookmarked ? "Bookmarked" : "Bookmark"}
           </button>
         )}
       </header>
@@ -176,9 +178,10 @@ function ChapterReader({
           {hasPrev && onPrevChapter ? (
             <button
               onClick={onPrevChapter}
-              className="h-12 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-foreground/6"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-foreground/6"
             >
-              ← Previous
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Previous
             </button>
           ) : (
             <div />
@@ -186,9 +189,10 @@ function ChapterReader({
           {hasNext && onNextChapter ? (
             <button
               onClick={onNextChapter}
-              className="h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground"
             >
-              Next Chapter →
+              Next Chapter
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
             <div />

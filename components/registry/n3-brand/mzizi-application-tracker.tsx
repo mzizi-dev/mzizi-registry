@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Award, Eye, Mic, RotateCcw, Send, X } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -28,12 +29,12 @@ interface MziziApplicationTrackerProps {
 }
 
 const stageIcons = {
-  applied: "📤",
-  reviewed: "👀",
-  interview: "🎙",
-  offer: "🎉",
-  rejected: "✕",
-  withdrawn: "↩",
+  applied: Send,
+  reviewed: Eye,
+  interview: Mic,
+  offer: Award,
+  rejected: X,
+  withdrawn: RotateCcw,
 } as const
 
 export function MziziApplicationTracker({
@@ -91,7 +92,6 @@ export function MziziApplicationTracker({
       <div>
         <h3
           className="text-sm font-semibold text-foreground"
-          style={{ fontFamily: "var(--font-serif)" }}
         >
           {jobTitle}
         </h3>
@@ -113,7 +113,7 @@ export function MziziApplicationTracker({
                         : "bg-muted text-muted-foreground/40"
                 )}
               >
-                {stageIcons[s.stage]}
+                {React.createElement(stageIcons[s.stage], { className: "size-4", "aria-hidden": true })}
               </div>
               {i < stages.length - 1 && <div className="min-h-[12px] w-px flex-1 bg-border" />}
             </div>

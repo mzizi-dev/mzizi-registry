@@ -7,7 +7,8 @@
  *     which in dark is under the page (a part with a fill of its own takes `--secondary`);
  *   - a card under a pointer gets a stronger edge. Nothing lifts or zooms;
  *   - a shadow is an `--elevation-*` token, never made from `--foreground` (in dark it would glow);
- *   - no coloured left edge: the colour is a dot, an icon or a tint, with words.
+ *   - no coloured left edge: the colour is a dot, an icon or a tint, with words;
+ *   - an icon is one of Mzizi's own (`@/lib/icons`), never an emoji or a typed mark.
  *
  * `.mz` files are left out: the language's own build writes them.
  */
@@ -52,6 +53,44 @@ describe("calm surfaces", () => {
     const coloured = /border-l-\[(?:var|#)|borderLeftColor|inset [23]px 0 0 var\(/
     expect(parts((l) => coloured.test(l))).toEqual([])
     expect(sheets((l) => coloured.test(l))).toEqual([])
+  })
+  it("no part draws an icon with an emoji or a typed mark", () => {
+    // Emoji, dingbats, arrows, the technical and geometric marks, and a × that stands alone.
+    const mark = /[\u2190-\u21FF\u231A-\u23FF\u25A0-\u27BF\u2B00-\u2BFF\u{1F300}-\u{1FAFF}]|>\s*×|^\s*×\s*$|["']×["']/gu
+    // Where the character is the content: a key's own name, "from → to", the emoji a person reacts with.
+    const CONTENT: Record<string, string> = {
+      "n2-primitives/command-center.tsx": "↑↓↵",
+      "n7-shell/mzizi-command-palette.tsx": "↑↓↵",
+      "n7-shell/app-command-palette.tsx": "↑↓",
+      "n7-shell/app-command-palette.astro": "↑↓",
+      "n2-primitives/exchange-rate.tsx": "→",
+      "n2-primitives/stop-card.tsx": "→",
+      "n2-primitives/verification-review-card.tsx": "→",
+      "n3-brand/mzizi-commute-card.tsx": "→",
+      "n3-brand/mzizi-lesson-card.tsx": "→",
+      "n3-brand/mzizi-phrase-card.tsx": "→",
+      "n3-brand/mzizi-route-planner.tsx": "→",
+      "n4-safety/ai-safety.tsx": "→",
+      "n7-shell/mzizi-mini-app-runtime.tsx": "→",
+      "n8-assurance/mzizi-a11y-audit.rs": "→",
+      "n8-assurance/mzizi-incident-manager.rs": "→",
+      "n2-primitives/markdown-renderer.rs": "◦", // a bullet it reads
+      "n2-primitives/reaction-picker.tsx": "👍❤😂😮😢🎉🔥👏",
+      // Not content: `mzizi-brand` has no icon set to draw from yet (`site_icon` is in `mzizi-roots`).
+      "n3-brand/mzizi-alert-banner.rs": "👁⚠🚨✕⚡",
+    }
+    // The header of a file ticks off its checks with ✅, so a whole block comment is left out here.
+    const block = /(?<=^|[\s{])\/\*[\s\S]*?\*\//g
+    const drawn = PARTS.flatMap((f) =>
+      readFileSync(join(REGISTRY, f), "utf8")
+        .replace(block, (c) => c.replace(/[^\n]/g, ""))
+        .split("\n")
+        .flatMap((l, i) => {
+          const marks = /^\s*\/\//.test(l) ? [] : (l.match(mark) ?? [])
+          return marks.some((m) => !(CONTENT[f] ?? "").includes(m)) ? [`${f}:${i + 1}`] : []
+        }),
+    )
+    expect(drawn).toEqual([])
   })
   it("a shared stylesheet takes its shadows from the tokens", () => {
     const drop = /box-shadow:\s*(?!none|inset|var\()[^;]*(?:rgb|color-mix|#)/

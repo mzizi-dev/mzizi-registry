@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Clock, ImageIcon, Search } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -105,7 +106,9 @@ export function MziziSearchView({
     >
       {/* Search input */}
       <div className="relative">
-        <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">🔍</span>
+        <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">
+          <Search className="size-4" aria-hidden="true" />
+        </span>
         <input
           type="text"
           value={localQuery}
@@ -161,13 +164,18 @@ export function MziziSearchView({
                 {r.imageUrl ? (
                   <img src={r.imageUrl} alt="" className="size-full object-cover" />
                 ) : (
-                  <span className="text-sm">🔹</span>
+                  <ImageIcon className="size-5 text-muted-foreground" aria-hidden="true" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-foreground">
-                  {r.title}
-                  {r.verified && <span className="ml-1 text-[var(--color-gold-text,#FFD740)]">✓</span>}
+                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <span className="truncate">{r.title}</span>
+                  {r.verified && (
+                    <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+                      <BadgeCheck className="size-4" aria-hidden="true" />
+                      <span className="sr-only">Verified</span>
+                    </span>
+                  )}
                 </p>
                 {r.subtitle && (
                   <p className="truncate text-sm text-muted-foreground">{r.subtitle}</p>
@@ -204,7 +212,8 @@ export function MziziSearchView({
                     }}
                     className="flex w-full items-center gap-2 rounded-[var(--radius-sm,7px)] px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
                   >
-                    🕐 {s}
+                    <Clock className="size-4 shrink-0" aria-hidden="true" />
+                    {s}
                   </button>
                 ))}
               </div>

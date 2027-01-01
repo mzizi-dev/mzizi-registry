@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 
 type FlowStep = "recipient" | "amount" | "confirm" | "receipt"
 
@@ -193,7 +194,7 @@ function SendMoneyFlow({
         {step === "receipt" && (
           <div className="flex flex-col items-center gap-3 py-4">
             <div className="flex size-14 items-center justify-center rounded-full bg-[var(--color-malachite,#64FFDA)]/15 text-xl">
-              ✓
+              <Check className="size-5" aria-hidden="true" />
             </div>
             <div
               className="text-base font-semibold"

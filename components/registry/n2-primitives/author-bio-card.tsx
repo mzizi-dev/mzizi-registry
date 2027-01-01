@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck } from "@/lib/icons"
 
 interface AuthorBioCardProps extends React.ComponentProps<"div"> {
   name: string
@@ -57,10 +58,11 @@ function AuthorBioCard({
                 Tier > 0 means verified, matching `user-management-row`. */}
             {(verified || (verificationTier !== undefined && verificationTier > 0)) && (
               <span
-                className="text-xs text-[var(--color-gold-text,#FFD740)]"
+                className="text-[var(--color-gold-text,#FFD740)]"
                 title={verificationTier ? `Verification tier ${verificationTier}` : "Verified"}
               >
-                ✓
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
               </span>
             )}
           </div>

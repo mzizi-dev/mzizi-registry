@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowLeft, Fingerprint } from "@/lib/icons"
 
 interface PaymentPinPadProps extends React.ComponentProps<"div"> {
   /** PIN length */
@@ -106,7 +107,7 @@ function PaymentPinPad({
               className="flex size-16 items-center justify-center rounded-full bg-muted text-lg hover:bg-border"
               aria-label="Use biometric"
             >
-              👆
+              <Fingerprint className="size-5" aria-hidden="true" />
             </button>
           ) : null}
         </div>
@@ -122,7 +123,7 @@ function PaymentPinPad({
           className="flex size-16 items-center justify-center rounded-full text-lg text-muted-foreground hover:bg-foreground/6 disabled:opacity-30"
           aria-label="Backspace"
         >
-          ⌫
+          <ArrowLeft className="size-5" aria-hidden="true" />
         </button>
       </div>
 

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { AtSign, Camera } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -114,7 +115,7 @@ export function MziziContentComposer({
                     className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
                     aria-label="Attach media"
                   >
-                    📷
+                    <Camera className="size-5" aria-hidden="true" />
                   </button>
                 )}
                 {onMention && (
@@ -123,7 +124,7 @@ export function MziziContentComposer({
                     className="flex size-9 min-h-[48px] items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
                     aria-label="Mention someone"
                   >
-                    @
+                    <AtSign className="size-5" aria-hidden="true" />
                   </button>
                 )}
               </div>

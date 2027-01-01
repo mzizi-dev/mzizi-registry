@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Repeat, X } from "@/lib/icons"
 
 interface ReminderCardProps extends React.ComponentProps<"div"> {
   title: string
@@ -75,8 +76,9 @@ function ReminderCard({
           </div>
           {description && <div className="mt-1 text-xs text-muted-foreground">{description}</div>}
           {recurring && (
-            <div className="mt-1 text-sm text-[var(--color-cobalt-text,#00B0FF)]">
-              🔁 {recurrenceLabel || "Recurring"}
+            <div className="mt-1 flex items-center gap-2 text-sm text-[var(--color-cobalt-text,#00B0FF)]">
+              <Repeat className="size-4 shrink-0" aria-hidden="true" />
+              {recurrenceLabel || "Recurring"}
             </div>
           )}
         </div>
@@ -86,7 +88,7 @@ function ReminderCard({
             className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
             aria-label="Dismiss"
           >
-            ×
+            <X className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>

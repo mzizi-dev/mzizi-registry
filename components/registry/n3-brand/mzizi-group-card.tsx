@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Globe, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -106,15 +107,19 @@ export function MziziGroupCard({
             : undefined
         }
       >
-        <span className="absolute top-3 right-3 rounded-full bg-background/80 px-2 py-0.5 text-sm font-medium text-muted-foreground backdrop-blur-sm">
-          {privacy === "secret" ? "🔒 Secret" : privacy === "closed" ? "🔐 Closed" : "🌍 Open"}
+        <span className="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-background/80 px-2 py-0.5 text-sm font-medium text-muted-foreground backdrop-blur-sm">
+          {privacy === "open" ? (
+            <Globe className="size-4" aria-hidden="true" />
+          ) : (
+            <Lock className="size-4" aria-hidden="true" />
+          )}
+          {privacy === "secret" ? "Secret" : privacy === "closed" ? "Closed" : "Open"}
         </span>
       </div>
       <div className="space-y-3 p-4">
         <div>
           <h3
             className="truncate text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {name}
           </h3>

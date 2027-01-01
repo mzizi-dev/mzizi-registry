@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Flame, Link, Share } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -123,7 +124,8 @@ export function MziziShareCard({
               }}
               className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
-              <span className="text-base">🔥</span> Share to Campfire
+              <Flame className="size-4" aria-hidden="true" />
+              Share to Campfire
             </button>
           )}
           {onCopyLink && (
@@ -131,7 +133,11 @@ export function MziziShareCard({
               onClick={onCopyLink}
               className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
-              <span className="text-base">{copied ? "✅" : "🔗"}</span>{" "}
+              {copied ? (
+                <Check className="size-4" aria-hidden="true" />
+              ) : (
+                <Link className="size-4" aria-hidden="true" />
+              )}
               {copied ? "Link copied!" : "Copy link"}
             </button>
           )}
@@ -143,7 +149,8 @@ export function MziziShareCard({
               }}
               className="flex min-h-[48px] w-full items-center gap-3 rounded-[var(--radius-md,12px)] px-4 py-3.5 text-sm font-medium text-foreground hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
             >
-              <span className="text-base">📤</span> Share via...
+              <Share className="size-4" aria-hidden="true" />
+              Share via...
             </button>
           )}
           {targets.map((t) => (

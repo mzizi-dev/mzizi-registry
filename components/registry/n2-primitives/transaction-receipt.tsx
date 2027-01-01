@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Hourglass, X } from "@/lib/icons"
 
 type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
 
@@ -50,7 +51,7 @@ function TransactionReceipt({
       <div className="flex flex-col items-center border-b border-dashed border-border pb-4">
         <span
           className={cn(
-            "rounded-full px-3 py-1 text-xs font-medium",
+            "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
             status === "confirmed"
               ? "bg-[var(--color-malachite,#64FFDA)]/10 text-[var(--color-malachite-text,#64FFDA)]"
               : status === "pending"
@@ -58,7 +59,15 @@ function TransactionReceipt({
                 : "bg-destructive/10 text-destructive"
           )}
         >
-          {status === "confirmed" ? "✓" : status === "pending" ? "⏳" : "✕"} {typeLabels[type]}
+          {status === "confirmed" ? (
+            <Check className="size-4" aria-hidden="true" />
+          ) : status === "pending" ? (
+            <Hourglass className="size-4" aria-hidden="true" />
+          ) : (
+            <X className="size-4" aria-hidden="true" />
+          )}
+          {typeLabels[type]}
+          <span className="sr-only">{status}</span>
         </span>
         <div className="mt-3 text-3xl font-bold tabular-nums">
           {type === "send" ? "-" : "+"}

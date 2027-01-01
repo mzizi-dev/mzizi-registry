@@ -83,7 +83,7 @@ export function MziziEmptyState({
 
       <h3
         className={cn("font-semibold text-foreground", compact ? "text-sm" : "text-base")}
-        style={{ fontFamily: "var(--font-serif)" }}
+        style={compact ? undefined : { fontFamily: "var(--font-serif)" }}
       >
         {title}
       </h3>

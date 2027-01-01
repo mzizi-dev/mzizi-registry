@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowRight, ArrowUp } from "@/lib/icons"
 
 interface AnalyticsDashboardCardProps extends React.ComponentProps<"div"> {
   title: string
@@ -64,7 +65,13 @@ function AnalyticsDashboardCard({
                     : "text-muted-foreground"
               )}
             >
-              {trend === "up" ? "↑" : trend === "down" ? "↓" : "→"}
+              {trend === "up" ? (
+                <ArrowUp className="size-4" />
+              ) : trend === "down" ? (
+                <ArrowDown className="size-4" />
+              ) : (
+                <ArrowRight className="size-4" />
+              )}
             </span>
           )}
           {changePct !== undefined && (

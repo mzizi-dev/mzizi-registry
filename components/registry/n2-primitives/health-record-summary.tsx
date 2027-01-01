@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Lock } from "@/lib/icons"
 
 interface HealthRecordSummaryProps extends React.ComponentProps<"div"> {
   lastVisit?: string
@@ -29,8 +30,9 @@ function HealthRecordSummary({
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Health Summary</span>
         {podEncrypted && (
-          <span className="rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 text-sm font-medium text-[var(--color-malachite-text,#64FFDA)]">
-            🔒 Pod Encrypted
+          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-malachite,#64FFDA)]/10 px-2 py-0.5 text-sm font-medium text-[var(--color-malachite-text,#64FFDA)]">
+            <Lock className="size-4" aria-hidden="true" />
+            Pod Encrypted
           </span>
         )}
       </div>

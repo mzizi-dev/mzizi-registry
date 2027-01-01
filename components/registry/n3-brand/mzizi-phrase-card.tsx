@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Check, Volume2 } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -107,7 +108,7 @@ export function MziziPhraseCard({
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 text-[var(--color-cobalt-text,#00B0FF)] transition-colors hover:bg-[var(--color-cobalt,#00B0FF)]/20"
               aria-label="Play audio"
             >
-              🔊
+              <Volume2 className="size-5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -131,7 +132,12 @@ export function MziziPhraseCard({
               {language}
               {targetLanguage ? ` → ${targetLanguage}` : ""}
             </span>
-            {mastered && <span className="text-[var(--color-malachite-text,#64FFDA)]">✓ Mastered</span>}
+            {mastered && (
+              <span className="inline-flex items-center gap-2 text-[var(--color-malachite-text,#64FFDA)]">
+                <Check className="size-4" aria-hidden="true" />
+                Mastered
+              </span>
+            )}
           </div>
           {onPractice && (
             <button

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck } from "@/lib/icons"
 
 interface UserManagementRowProps extends React.ComponentProps<"div"> {
   name: string
@@ -64,7 +65,10 @@ function UserManagementRow({
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium">{name}</span>
           {verificationTier !== undefined && verificationTier > 0 && (
-            <span className="text-sm text-[var(--color-gold-text,#FFD740)]">✓</span>
+            <span className="shrink-0 text-[var(--color-gold-text,#FFD740)]">
+              <BadgeCheck className="size-4" aria-hidden="true" />
+              <span className="sr-only">Verified</span>
+            </span>
           )}
         </div>
         <div className="truncate text-xs text-muted-foreground">{email}</div>

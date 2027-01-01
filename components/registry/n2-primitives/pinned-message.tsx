@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 interface PinnedMessageProps extends React.ComponentProps<"div"> {
   /** Message content preview */
@@ -67,7 +68,7 @@ function PinnedMessage({
           className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground"
           aria-label="Unpin message"
         >
-          ×
+          <X className="size-4" aria-hidden="true" />
         </button>
       )}
     </div>

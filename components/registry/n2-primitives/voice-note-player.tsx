@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Pause, Play } from "@/lib/icons"
 
 interface VoiceNotePlayerProps extends React.ComponentProps<"div"> {
   /** Audio source URL */
@@ -85,7 +86,11 @@ function VoiceNotePlayer({
         aria-label={playing ? "Pause" : "Play"}
         className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-malachite,#64FFDA)] text-sm font-bold text-[var(--primary-foreground,#0A0A0A)]"
       >
-        {playing ? "⏸" : "▶"}
+        {playing ? (
+          <Pause className="size-4 fill-current" aria-hidden="true" />
+        ) : (
+          <Play className="size-4 fill-current" aria-hidden="true" />
+        )}
       </button>
       <div className="flex-1">
         {/* Waveform placeholder — visual bars */}

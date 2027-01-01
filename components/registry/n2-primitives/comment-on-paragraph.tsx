@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 interface ParagraphComment {
   id: string
@@ -123,7 +124,8 @@ function CommentOnParagraph({
         onClick={() => onOpenChange?.(false)}
         className="absolute -top-2 -right-2 flex h-7 min-w-7 px-1 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground shadow hover:text-foreground leading-none"
       >
-        ×
+        <X className="size-4" aria-hidden="true" />
+        <span className="sr-only">Close</span>
       </button>
     </div>
   )

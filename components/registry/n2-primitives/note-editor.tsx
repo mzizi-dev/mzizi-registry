@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { X } from "@/lib/icons"
 
 interface NoteEditorProps extends Omit<React.ComponentProps<"div">, "autoSave"> {
   title?: string
@@ -84,7 +85,7 @@ function NoteEditor({
                 className="text-muted-foreground transition-colors hover:text-foreground"
                 aria-label={`Remove tag ${tag}`}
               >
-                ×
+                <X className="size-4" aria-hidden="true" />
               </button>
             </span>
           ))}
