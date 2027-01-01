@@ -77,6 +77,7 @@ export const REGISTRY_FILES: readonly string[] = [
   "n1-tokens/mzizi-tokens-typescript.ts",
   "n1-tokens/mzizi-tv-nav-styles.css",
   "n1-tokens/mzizi-tv-settings-styles.css",
+  "n1-tokens/mzizi-updates.json",
   "n1-tokens/mzizi-workspace-styles.css",
   "n10-documentation/mzizi-ai-context.rs",
   "n10-documentation/mzizi-ai-context.ts",

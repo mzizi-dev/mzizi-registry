@@ -19897,6 +19897,27 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "What `mz update` reads: a fingerprint of every past version of every part, each token's past values, and the styles Mzizi no longer allows. Written by scripts/generate-updates.mjs at each release.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-updates.json",
+          "target": "mzizi-updates.json",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-updates",
+      "registryDependencies": [],
+      "title": "Mzizi Updates",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Compact user profile card with avatar, name, role, and actions.",

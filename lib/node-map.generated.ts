@@ -544,6 +544,7 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-tv-settings": "n13",
   "mzizi-tv-settings-styles": "n1",
   "mzizi-update-prompt": "n7",
+  "mzizi-updates": "n1",
   "mzizi-user-card": "n3",
   "mzizi-user-menu": "n3",
   "mzizi-verified-badge": "n3",
