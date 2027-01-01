@@ -1,12 +1,14 @@
 //! The registry's contracts, evaluated on the Mzizi Roots builds in `mzizi_roots::components`.
 //!
-//! Every contract that declares a `.rs` build whose file is in `mzizi-roots` (listed in
-//! `mzizi-rs/crate-for-file.json`) is evaluated here, with the shared evaluator in
-//! `mzizi-rs/contract-eval/`. Each state the contract declares is rendered with `render`, then
+//! Every contract that declares a `.rs` build with no class of its own (`common/unstyled.rs`) is
+//! evaluated here, with the shared evaluator in
+//! `mzizi-rs/crates/mzizi-roots/src/contract.rs`. Each state the contract declares is rendered with `render`, then
 //! every clause, check and the CSP rule is held to the markup.
 //!
-//! One rule differs from the styled builds, and it is the owner's (#708): a Roots build carries no
-//! class names, so a clause or check that asserts a class cannot hold here. Those are dropped
+//! The builds that write their own Tailwind classes are in `contracts_styled.rs`.
+//!
+//! One rule differs from those, and it is the owner's (#708): an unstyled build carries no class
+//! names, so a clause or check that asserts a class cannot hold here. Those are dropped
 //! before evaluation: a `class contains` clause, and a check whose selector names a class. The
 //! styled builds (`.tsx`, `.astro`) keep them in the same contract file. The rule that replaces
 //! them is `components::no_default_build_writes_a_class_attribute`, in `tests/components.rs`.
@@ -33,9 +35,11 @@ mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::{Case, Rendered, select};
+#[path = "common/unstyled.rs"]
+mod unstyled_builds;
+use unstyled_builds::UNSTYLED;
+
+use mzizi_roots::contract::{Case, Rendered, select};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -307,26 +311,6 @@ fn run_check(name: &str, contract: &Value, case: &Case, check: &Value) {
     }
 }
 
-/// The Roots builds: the `.rs` files `mzizi-rs/crate-for-file.json` places in `mzizi-roots`.
-fn roots_registry_names() -> Vec<String> {
-    let map: Value = serde_json::from_str(
-        &fs::read_to_string(repo().join("mzizi-rs/crate-for-file.json")).unwrap(),
-    )
-    .unwrap();
-    map.as_object()
-        .unwrap()
-        .iter()
-        .filter(|(_, krate)| krate.as_str() == Some("mzizi-roots"))
-        .map(|(path, _)| {
-            path.rsplit('/')
-                .next()
-                .unwrap()
-                .trim_end_matches(".rs")
-                .to_owned()
-        })
-        .collect()
-}
-
 /// Every contract file (`contracts/<family>/<name>.contract.json`).
 fn contract_files() -> Vec<Value> {
     let mut out = Vec::new();
@@ -346,15 +330,14 @@ fn contract_files() -> Vec<Value> {
     out
 }
 
-/// Every contract that declares a Roots build, with its registry name.
+/// Every contract that declares an unstyled build, with its registry name.
 fn roots_contracts() -> Vec<(String, Value)> {
-    let roots = roots_registry_names();
     contract_files()
         .into_iter()
         .filter_map(|c| {
             let registry = c["implementations"]["rs"]["registry"].as_str()?.to_owned();
-            roots
-                .contains(&registry)
+            UNSTYLED
+                .contains(&registry.as_str())
                 .then(|| (c["name"].as_str().unwrap().to_owned(), c))
         })
         .collect()

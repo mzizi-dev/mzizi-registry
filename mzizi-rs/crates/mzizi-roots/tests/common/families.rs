@@ -18,6 +18,7 @@ pub const RENDERED: &[(&str, &str)] = &[
     ("mzizi-create-listing", "ui/create-listing"),
     ("mzizi-empty-state", "ui/empty-state"),
     ("mzizi-notification-item", "ui/notification-item"),
+    ("mzizi-update-prompt", "app/update-prompt"),
     ("progress", "ui/progress"),
     ("radio-group", "ui/radio-group"),
     ("rating", "ui/rating"),

@@ -315,7 +315,7 @@ describe.each([
   ],
   [
     "mzizi-feedback.css",
-    "n2-primitives/badge.rs n2-primitives/progress.rs n2-primitives/spinner.rs n2-primitives/empty.rs n3-brand/mzizi-empty-state.rs n3-brand/mzizi-alert-banner.rs n3-brand/mzizi-notification-item.rs n2-primitives/sonner.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    "n2-primitives/skeleton.rs n2-primitives/badge.rs n2-primitives/progress.rs n2-primitives/spinner.rs n2-primitives/empty.rs n3-brand/mzizi-empty-state.rs n3-brand/mzizi-alert-banner.rs n3-brand/mzizi-notification-item.rs n2-primitives/sonner.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
     [],
   ],
 ])("%s draws its components", (sheet, components, controls) => {

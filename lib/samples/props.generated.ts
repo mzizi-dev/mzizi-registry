@@ -12606,6 +12606,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onDismiss",
       "type": "() => void",
       "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof WORDS>",
+      "required": false
     }
   ],
   "mzizi-user-card": [

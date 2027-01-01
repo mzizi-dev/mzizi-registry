@@ -10,6 +10,31 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Changed — **Breaking for Rust callers:** every Rust component runs on Mzizi's own runtime, and no crate depends on Dioxus (2027-01-01, #957)
+
+Refs #710. Refs #702.
+
+The components of `mzizi-ui`, `mzizi-brand`, `mzizi-shell` and `mzizi-docs` were Dioxus components. They are now functions in `mzizi-roots`, which has no UI framework underneath, and they draw what they drew before: 109 states of the 31 components that moved are held to the markup Dioxus wrote for them, with the colours and edges `main` has given them since (#969, #979). Nothing changes for an app on React or Astro, or for one that already takes `mzizi-roots` without its default features.
+
+What a Rust caller changes, for the crates after 0.29.0:
+
+- **Drawing:** `mzizi_footer::render(&props)` gives the HTML and `mzizi_footer::node(&props)` an element to put inside another. There is no `rsx!`. A prop that took an `Element` takes a `mzizi_roots::Node`.
+- **Events:** a handler prop is gone. A control names its action in the markup (`data-on-click`, `data-arg`) and the module's `Action::read` says what was meant. Where a control showed only when its handler was passed, a flag shows it, such as `dismissible: true`.
+- **Crates:** `mzizi-ui`, `mzizi-brand` and `mzizi-shell` re-export `mzizi_roots::components`, `::brand` and `::shell`, so their module paths hold. New work can depend on `mzizi-roots` alone.
+
+The README of `mzizi-roots` has the table of what to write instead. CI fails when any crate depends on Dioxus.
+
+### Added — a Rust component answers in the browser (2027-01-01, #957)
+
+Refs #710. With the `client` feature of `mzizi-roots`, an app is its state, how that state is drawn and what an event does to it. `mzizi_roots::client::mount` takes over the markup the server wrote, listens at its root, and after an event changes only what is drawn differently, so a field keeps its focus and what was typed. It uses `web-sys` and no framework, and `tests/browser.rs` runs it with the real components in Chrome.
+
+### Added — Rust components without Tailwind, and a contract any build can be held to (2027-01-01, #957)
+
+Refs #702.
+
+- **No classes:** without the new `tailwind` feature of `mzizi-roots` (on by default) a component writes its attributes and no class, for a project that styles it from `tokens.css`. The README says which components write classes.
+- **Contracts:** the checker the crates' own suites use is `mzizi_roots::contract`, behind the `contract` feature. Give it a component's `CONTRACT` and the HTML of any renderer, and `Case::failures` lists what that HTML breaks.
+
 ### Added — a part is built once, in Rust, and every app asks for it (2027-01-01, #978)
 
 Refs #978, #973. The ticket card, `mzizi-registration-card`, is the first part with one build: Rust, Astro and React apps draw it with the same code, and a browser, Swift and Kotlin use the same rules.
@@ -110,11 +135,11 @@ Refs #973 (owner, 2027-01-01: "Surface colors etc primary colors apply to every 
 
 ### Added — the buttons, fields and messages of version 5, each built once in Rust (2027-01-01, #983)
 
-Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 22 parts have one Rust build that a Rust, an Astro and a React app draw with the same code, and `badge` can now be asked for the same way. Each has a contract, a light and a dark look, and a loading, an empty or a failed version where it can need one. Five wait for the move off Dioxus (#957): `button`, `input`, `label`, `skeleton` and `mzizi-update-prompt`. The React builds are as they were.
+Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 27 parts have one Rust build that a Rust, an Astro and a React app draw with the same code, and `badge` can now be asked for the same way. Each has a contract, a light and a dark look, and a loading, an empty or a failed version where it can need one. The React builds are as they were, but for the words and the colour of `app-state-message`.
 
-- **Actions:** `toggle`, `toggle-group` and `theme-toggle`.
-- **Forms:** `checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, `filter-bar`, `calendar`, `mzizi-calendar` and `mzizi-create-listing`. Each is the browser's own control in a form, so it works with no script. An error is in words, tied to its control, and never in colour alone.
-- **Feedback:** `spinner`, `progress`, `empty`, `mzizi-empty-state`, `mzizi-alert-banner`, `mzizi-notification-item`, `sonner`, `app-notice` and `app-state-message`.
+- **Actions:** `button`, `toggle`, `toggle-group` and `theme-toggle`.
+- **Forms:** `input`, `label`, `checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, `filter-bar`, `calendar`, `mzizi-calendar` and `mzizi-create-listing`. Each is the browser's own control in a form, so it works with no script. An error is in words, tied to its control, and never in colour alone.
+- **Feedback:** `skeleton`, `spinner`, `progress`, `empty`, `mzizi-empty-state`, `mzizi-alert-banner`, `mzizi-notification-item`, `sonner`, `app-notice`, `app-state-message` and `mzizi-update-prompt`.
 - **On a phone** the words have the full width, also in a card inside a card: a banner's picture and its close button stand beside its first line alone, a button goes under the words it would squeeze, and a month uses the card's edges.
 - **When something didn't load:** `app-state-message` has a Rust build and a new `missing` state, for a thing that isn't there. Its first words are "This couldn't load" and "This isn't here", and it is a calm card, no longer red.
 - **Two parts do more with a script.** `calendar` turns its month in place and keeps the day that was chosen; without the script the server turns it. `sonner` shows a message when the app says `tell("toasts", { do: "show", kind: "success", value: "Saved" })`. One goes by itself, waits while a person is on it, and stays where something went wrong or it holds a button.
@@ -124,7 +149,7 @@ Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 22 parts 
 - `mzizi-core.ts` can be told things by the app (`tell`), and runs a clock for a part that asks for one. A button that the rules answered no longer sends the form as well.
 - `mzizi_roots::node` has `el`, which writes an element as it reads, and `draw::Given` reads lists, counts and groups of words.
 - `pnpm core:build` marks each family with the digest of its own source, so a change to one family no longer makes the others out of date.
-- **Breaking, Rust:** `progress` takes a reading and a name (`value`, `max`, `label`, `text`) in place of a percentage, and is the browser's own progress bar. `mzizi-alert-banner` and `mzizi-empty-state` moved from `mzizi-brand` to `mzizi-roots`, with no Dioxus in them.
+- **Breaking, Rust:** `progress` takes a reading and a name (`value`, `max`, `label`, `text`) in place of a percentage, and is the browser's own progress bar. `mzizi-alert-banner` and `mzizi-empty-state` moved from `brand` to `components`, and `mzizi-update-prompt` from `shell` (which still has its name); each is unstyled and takes the props in its contract, every word among them, so the props it had are gone.
 
 ## [4.87.0] - 2027-01-01
 

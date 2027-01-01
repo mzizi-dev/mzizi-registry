@@ -13,5 +13,5 @@ homepage.workspace = true
 workspace = true
 
 [dependencies]
-# The core only: the element tree, the unstyled components and the docs shell. No Dioxus.
+# The core only: the element tree, the unstyled components and the docs shell. No UI framework.
 mzizi-roots = { path = "../mzizi-roots", version = "0.29.0", default-features = false }

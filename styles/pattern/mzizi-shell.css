@@ -543,13 +543,15 @@
   max-width: 24rem;
   margin-inline: auto;
   padding: 1.0625rem;
-  border: 1px solid var(--border);
   border-radius: 17px;
   background-color: var(--popover);
   color: var(--foreground);
   font-size: 0.875rem;
   line-height: 1.5;
+  /* Its lift sets it apart from the page; a person's own settings bring the edge. */
   box-shadow: var(--elevation-2xl);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  @media (prefers-contrast: more) { outline: 1px solid; outline-offset: -1px; }
   &[data-size="compact"] {
     display: flex;
     align-items: center;
@@ -567,7 +569,6 @@
     margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     padding: 0; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     overflow: hidden;
-    border: 0;
     clip-path: inset(50%);
   }
 }

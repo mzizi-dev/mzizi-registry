@@ -17,7 +17,7 @@
  *   --border --border-control --card --destructive-container --destructive-text
  *   --elevation-lg --elevation-soft --foreground --fs-body --fs-body-lg --fs-small
  *   --muted --muted-foreground --popover --popover-foreground --primary
- *   --primary-foreground --r-full --r-lg --r-sm --ring --secondary
+ *   --primary-foreground --r-full --r-lg --r-sm --radius-unit --ring --secondary
  *   --secondary-foreground --space-card --space-label-gap --space-page-x
  *   --status-danger-container --status-danger-on-container --status-info-container
  *   --status-info-on-container --status-neutral-container
@@ -208,6 +208,20 @@
   [data-slot="alert-banner-kind"] { padding-inline: 1.875rem; }
   [data-slot="alert-banner-headline"] { padding-block-start: 0.4375rem; }
 }
+
+/* ── Where something will be ────────────────────────────────────────────── */
+
+/* A placeholder as wide as its place and a line high, until the app sizes it. The builds that bring their own classes
+   draw themselves. */
+:where([data-slot="skeleton"]:not([class*="animate-pulse"])) {
+  min-height: 1.3125rem;
+  border-radius: var(--radius-unit);
+  background-color: var(--secondary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-slot="skeleton"]:not([class*="animate-pulse"])) { animation: skeleton-wait 2s ease-in-out infinite; }
+}
+@keyframes skeleton-wait { 50% { opacity: 0.6; } }
 
 /* ── A notification ───────────────────────────────────────────────────────── */
 

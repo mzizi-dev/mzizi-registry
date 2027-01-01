@@ -92,7 +92,8 @@ describe("messages", () => {
   async function ready(): Promise<HTMLElement> {
     const root = page("feedback", "sonner/default");
     setupCore();
-    await new Promise((r) => setTimeout(r, 50));
+    // `data-live` goes once the rules are here and the part listens.
+    await vi.waitFor(() => expect(root.querySelector("[data-live]")).toBeNull());
     vi.useFakeTimers();
     return root;
   }

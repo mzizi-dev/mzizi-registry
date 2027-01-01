@@ -1,37 +1,31 @@
-//! MZIZI UPDATE PROMPT — N7 shell, Dioxus.
+//! MZIZI UPDATE PROMPT — N7 shell, Mzizi Roots.
 //!
-//! The Rust sibling of `mzizi-update-prompt.tsx`: tells people a new version is ready and
-//! lets them choose when to take it, sharing its contract: same `data-slot`, same
-//! critical/optional split, same `compact` badge.
+//! Tells people a new version is ready and lets them choose when to take it: a card, or a one-row
+//! badge for an update that can wait.
 //!
 //! # Accessibility
 //!
-//! An optional update is a status message (WCAG 4.1.3): announced politely, never taking
-//! focus. The live region stays mounted while the prompt is hidden, because a region that
-//! arrives together with its text is often not announced. A critical update asks for a
-//! decision, so it alone is an `alertdialog`, with focus on "Update".
+//! An optional update is a status message (WCAG 4.1.3): announced politely, never taking focus. The
+//! live region stays on the page while the prompt is hidden, because a region that arrives together
+//! with its text is often not announced. A critical update asks for a decision, so it alone is an
+//! `alertdialog`, with focus on "Update" and no "Later".
 //!
-//! # The harness's motion preference is a parameter, not a dependency
+//! # Who opens it
 //!
-//! The `.tsx` reads `motion.prefersReduced` and `motion.enterDuration`/`enterEasing` from
-//! `useMziziHarness`, which is an N3 component (`mzizi-harness.tsx`) with no Rust port yet.
-//! [`UpdatePromptProps::prefers_reduced_motion`] takes the one bit this component actually
-//! branches on directly; a host with the full harness passes its `motion.prefersReduced`
-//! through, and a host without one can pass `false` and get the entrance animation.
+//! An update is found while the page is open. An app that draws in the browser draws it again with
+//! `visible`, and [`Action::read`] says what was pressed. A page the server wrote runs the script of
+//! `mzizi-update-prompt.astro`, which finds the same markup and its words.
+//!
+//! Unstyled: `styles/pattern/mzizi-shell.css` draws it, and its entrance stops for a person who asked
+//! for less motion.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
-use dioxus::prelude::*;
-
-const POSITION: &str = "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-popover shadow-2xl";
-const CARD: &str = "max-w-sm rounded-[var(--radius-xl,17px)] p-4";
-const BADGE: &str =
-    "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4";
-const UPDATE_BUTTON: &str = "min-h-[48px] flex-1 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const DISMISS_BUTTON: &str = "min-h-[48px] rounded-full bg-secondary px-4 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const BADGE_UPDATE_BUTTON: &str = "min-h-[45px] rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const BADGE_DISMISS_BUTTON: &str = "min-h-[45px] rounded-full px-3 text-sm font-medium text-foreground transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-
-/// Names the body for a critical update's `aria-describedby`; an app shows one prompt.
-const BODY_ID: &str = "mzizi-update-prompt-body";
+use crate::draw::Given;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
+use crate::parts::{given as filled, words};
+use mzizi_core::Error;
 
 /// How much room the prompt takes.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -43,252 +37,343 @@ pub enum UpdatePromptSize {
     Compact,
 }
 
-/// Whether the badge is drawn: asked for, and not a critical update.
-#[must_use]
-pub fn is_compact(size: UpdatePromptSize, is_critical: bool) -> bool {
-    size == UpdatePromptSize::Compact && !is_critical
-}
+impl UpdatePromptSize {
+    /// Every one.
+    pub const ALL: [Self; 2] = [Self::Default, Self::Compact];
 
-/// Join a base class string with a consumer's extra classes.
-fn join(base: &str, extra: &str) -> String {
-    if extra.is_empty() {
-        base.to_owned()
-    } else {
-        format!("{base} {extra}")
-    }
-}
-
-/// The body copy, matching the `.tsx` exactly including its conditional phrasing.
-#[must_use]
-pub fn body_text(version: Option<&str>, is_critical: bool) -> String {
-    let lead = version.map_or_else(
-        || "A new version is ready.".to_owned(),
-        |v| format!("Version {v} is ready."),
-    );
-    let tail = if is_critical {
-        "This update is required to continue."
-    } else {
-        "Refresh to get the latest improvements."
-    };
-    format!("{lead} {tail}")
-}
-
-/// Shared with the card and badge. An unknown offer never borrows the running version.
-#[must_use]
-pub fn prompt_text(
-    version: Option<&str>,
-    current_version: Option<&str>,
-    is_critical: bool,
-    size: UpdatePromptSize,
-) -> Option<String> {
-    let version = version.filter(|v| !v.is_empty());
-    if let (Some(ready), Some(have)) = (version, current_version.filter(|v| !v.is_empty())) {
-        let mut text = format!("Version {ready} is ready. You have {have}.");
-        if is_critical {
-            text.push_str(" This update is required to continue.");
+    /// The `data-size` value.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Default => "default",
+            Self::Compact => "compact",
         }
-        return Some(text);
-    }
-    if is_compact(size, is_critical) {
-        version.map(|v| format!("Version {v}"))
-    } else {
-        Some(body_text(version, is_critical))
     }
 }
 
-/// The animation inline style, matching the `.tsx`'s `motion.prefersReduced` branch.
-///
-/// Empty when motion is reduced, matching the `.tsx`'s `{}`.
-#[must_use]
-pub fn entrance_style(prefers_reduced_motion: bool, duration_ms: u32, easing: &str) -> String {
-    if prefers_reduced_motion {
-        String::new()
-    } else {
-        format!("animation: nyuchi-fade-slide-up {duration_ms}ms {easing} both;")
+/// Every word on it, for another language. `{version}` and `{currentVersion}` are filled in.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Labels {
+    /// The title of an update that can wait.
+    pub title: String,
+    /// The title of one that cannot.
+    pub critical: String,
+    /// Which version is ready.
+    pub ready: String,
+    /// Which is ready, and which this window runs.
+    pub both: String,
+    /// That one is ready, where the version is not known.
+    pub unknown: String,
+    /// What to do about an update that can wait.
+    pub refresh: String,
+    /// What to do about one that cannot.
+    pub required: String,
+    /// The version alone, on the badge.
+    pub short: String,
+    /// The button that takes it.
+    pub update: String,
+    /// The button that puts it off.
+    pub later: String,
+}
+
+impl Default for Labels {
+    fn default() -> Self {
+        Self {
+            title: "Update available".to_owned(),
+            critical: "Critical update required".to_owned(),
+            ready: "Version {version} is ready.".to_owned(),
+            both: "Version {version} is ready. You have {currentVersion}.".to_owned(),
+            unknown: "A new version is ready.".to_owned(),
+            refresh: "Refresh to get the latest improvements.".to_owned(),
+            required: "This update is required to continue.".to_owned(),
+            short: "Version {version}".to_owned(),
+            update: "Update".to_owned(),
+            later: "Later".to_owned(),
+        }
     }
 }
 
-/// Props for [`UpdatePrompt`].
-#[derive(Props, Clone, PartialEq)]
+/// What a person can do on the prompt. The markup names each one: see [`crate::event`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// "Update" was pressed.
+    Update,
+    /// "Later" was pressed.
+    Dismiss,
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "update" => Self::Update,
+            "dismiss" => Self::Dismiss,
+            _ => return None,
+        })
+    }
+}
+
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UpdatePromptProps {
+    /// The prompt's id.
+    pub id: String,
     /// Whether the prompt is shown.
-    #[props(default = false)]
     pub visible: bool,
     /// Version being offered.
-    #[props(default)]
     pub version: Option<String>,
     /// The running release, shown only alongside a known offer.
-    #[props(default)]
     pub current_version: Option<String>,
-    /// Whether declining is not an option — hides the dismiss button.
-    #[props(default = false)]
+    /// The person cannot put it off. Always draws the full card.
     pub is_critical: bool,
     /// The full card or the one-row badge.
-    #[props(default)]
     pub size: UpdatePromptSize,
-    /// Called when the user chooses to update.
-    #[props(default)]
-    pub on_update: Option<EventHandler<()>>,
-    /// Called when the user dismisses. Ignored when `is_critical` is true, matching the
-    /// `.tsx`'s `{!isCritical && onDismiss && ...}`.
-    #[props(default)]
-    pub on_dismiss: Option<EventHandler<()>>,
-    /// See the module docs.
-    #[props(default = false)]
-    pub prefers_reduced_motion: bool,
-    /// Entrance animation duration in ms, when motion is not reduced.
-    #[props(default = 220)]
-    pub enter_duration_ms: u32,
-    /// Entrance animation easing, when motion is not reduced.
-    #[props(default = "ease-out".to_owned())]
-    pub enter_easing: String,
-    /// Extra classes, merged onto the root.
-    #[props(default)]
+    /// Every word on it.
+    pub labels: Labels,
+    /// The app's own classes.
     pub class: String,
     /// Any other root attributes.
-    #[props(extends = GlobalAttributes)]
-    pub attributes: Vec<Attribute>,
+    pub attributes: Vec<(String, String)>,
 }
 
-/// Tells people a new version is ready, as a card or a one-row badge.
-#[component]
-pub fn UpdatePrompt(props: UpdatePromptProps) -> Element {
-    let compact = is_compact(props.size, props.is_critical);
-    let heading = if props.is_critical {
-        "Critical update required"
-    } else {
-        "Update available"
-    };
-    let body = prompt_text(
-        props.version.as_deref(),
-        props.current_version.as_deref(),
-        props.is_critical,
-        props.size,
-    );
-    // The live region stays mounted while hidden: see the module docs.
-    let class = if props.visible {
-        let surface = format!("{POSITION} {}", if compact { BADGE } else { CARD });
-        join(&surface, &props.class)
-    } else {
-        "sr-only".to_owned()
-    };
-    let role = match (props.visible, props.is_critical) {
-        (false, _) => None,
-        (true, true) => Some("alertdialog"),
-        (true, false) => Some("group"),
-    };
-    let (update_class, dismiss_class) = if compact {
-        (BADGE_UPDATE_BUTTON, BADGE_DISMISS_BUTTON)
-    } else {
-        (UPDATE_BUTTON, DISMISS_BUTTON)
-    };
-    let style = entrance_style(
-        props.prefers_reduced_motion,
-        props.enter_duration_ms,
-        &props.enter_easing,
-    );
-    let show_dismiss = !props.is_critical && props.on_dismiss.is_some();
-
-    rsx! {
-        div {
-            "data-slot": "mzizi-update-prompt",
-            "data-portal": "https://mzizi.dev/components/mzizi-update-prompt",
-            "data-state": if props.visible { "open" } else { "closed" },
-            "data-size": if compact { "compact" } else { "default" },
-            role,
-            "aria-label": if props.visible { Some(heading) } else { None },
-            "aria-describedby": if props.visible && props.is_critical { Some(BODY_ID) } else { None },
-            style: if props.visible { Some(style) } else { None },
-            class,
-            ..props.attributes,
-
-            div {
-                role: if props.is_critical { None } else { Some("status") },
-                class: "min-w-0",
-                if props.visible {
-                    p { class: "text-sm font-semibold", "{heading}" }
-                    if let Some(body) = body {
-                        p {
-                            id: BODY_ID,
-                            class: if compact { "text-sm text-foreground [overflow-wrap:anywhere]" } else { "mt-1 text-sm text-foreground [overflow-wrap:anywhere]" },
-                            "{body}"
-                        }
-                    }
-                }
-            }
-            if props.visible {
-                div {
-                    class: if compact { "flex shrink-0 items-center gap-2" } else { "mt-3 flex gap-2" },
-                    button {
-                        r#type: "button",
-                        autofocus: props.is_critical,
-                        class: update_class,
-                        onclick: move |_| {
-                            if let Some(h) = props.on_update { h.call(()) }
-                        },
-                        "Update"
-                    }
-                    if show_dismiss {
-                        button {
-                            r#type: "button",
-                            class: dismiss_class,
-                            onclick: move |_| {
-                                if let Some(h) = props.on_dismiss { h.call(()) }
-                            },
-                            "Later"
-                        }
-                    }
-                }
-            }
+impl Default for UpdatePromptProps {
+    fn default() -> Self {
+        Self {
+            id: "update-prompt".to_owned(),
+            visible: false,
+            version: None,
+            current_version: None,
+            is_critical: false,
+            size: UpdatePromptSize::default(),
+            labels: Labels::default(),
+            class: String::new(),
+            attributes: Vec::new(),
         }
     }
 }
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<UpdatePromptProps, Error> {
+    let own = UpdatePromptProps::default();
+    Ok(UpdatePromptProps {
+        id: given.text_or("id", own.id),
+        visible: given.is("visible"),
+        version: given.text("version"),
+        current_version: given.text("currentVersion"),
+        is_critical: given.is("isCritical"),
+        size: given.one_of("size", &UpdatePromptSize::ALL, UpdatePromptSize::slug)?,
+        labels: {
+            let own = Labels::default();
+            let g = given.of("labels");
+            Labels {
+                title: g.text_or("title", own.title),
+                critical: g.text_or("critical", own.critical),
+                ready: g.text_or("ready", own.ready),
+                both: g.text_or("both", own.both),
+                unknown: g.text_or("unknown", own.unknown),
+                refresh: g.text_or("refresh", own.refresh),
+                required: g.text_or("required", own.required),
+                short: g.text_or("short", own.short),
+                update: g.text_or("update", own.update),
+                later: g.text_or("later", own.later),
+            }
+        },
+        class: given.text_or("class", own.class),
+        attributes: own.attributes,
+    })
+}
+
+/// The line under the title, for each thing that may be known about the version.
+struct Lines {
+    known: String,
+    both: String,
+    unknown: String,
+}
+
+impl Lines {
+    fn new(props: &UpdatePromptProps, compact: bool) -> Self {
+        let labels = &props.labels;
+        let next = if props.is_critical {
+            &labels.required
+        } else {
+            &labels.refresh
+        };
+        Self {
+            known: if compact {
+                labels.short.clone()
+            } else {
+                format!("{} {next}", labels.ready)
+            },
+            both: if props.is_critical {
+                format!("{} {next}", labels.both)
+            } else {
+                labels.both.clone()
+            },
+            unknown: if compact {
+                String::new()
+            } else {
+                format!("{} {next}", labels.unknown)
+            },
+        }
+    }
+
+    /// The one that fits, with its versions. A version that is not known borrows nothing.
+    fn body(&self, props: &UpdatePromptProps) -> String {
+        match (filled(&props.version), filled(&props.current_version)) {
+            (None, _) => self.unknown.clone(),
+            (Some(version), None) => fill(&self.known, version, ""),
+            (Some(version), Some(current)) => fill(&self.both, version, current),
+        }
+    }
+}
+
+/// Fill in the versions, once: a text inside a version never becomes a second place.
+fn fill(line: &str, version: &str, current: &str) -> String {
+    let mut out = String::with_capacity(line.len() + version.len() + current.len());
+    let mut rest = line;
+    while let Some(at) = rest.find('{') {
+        out.push_str(&rest[..at]);
+        rest = &rest[at..];
+        if let Some(after) = rest.strip_prefix("{version}") {
+            out.push_str(version);
+            rest = after;
+        } else if let Some(after) = rest.strip_prefix("{currentVersion}") {
+            out.push_str(current);
+            rest = after;
+        } else {
+            out.push('{');
+            rest = &rest[1..];
+        }
+    }
+    out + rest
+}
+
+/// The prompt as a node tree.
+#[must_use]
+pub fn node(props: &UpdatePromptProps) -> Node {
+    let critical = props.is_critical;
+    let visible = props.visible;
+    let compact = props.size == UpdatePromptSize::Compact && !critical;
+    let labels = &props.labels;
+    let title = if critical {
+        &labels.critical
+    } else {
+        &labels.title
+    };
+    let lines = Lines::new(props, compact);
+    let body = visible.then(|| lines.body(props)).filter(|b| !b.is_empty());
+    let (title_id, body_id) = (format!("{}-title", props.id), format!("{}-body", props.id));
+    let role = if critical { "alertdialog" } else { "group" };
+    let size = if compact {
+        UpdatePromptSize::Compact
+    } else {
+        UpdatePromptSize::Default
+    };
+
+    el("div")
+        .attr("id", &props.id)
+        .attr("data-slot", "mzizi-update-prompt")
+        .attr(
+            "data-portal",
+            "https://mzizi.dev/components/mzizi-update-prompt",
+        )
+        .attr("data-look", "shell")
+        .attr("data-state", if visible { "open" } else { "closed" })
+        .attr("data-size", size.slug())
+        .flag("data-critical", critical)
+        .attr_opt("role", visible.then_some(role))
+        .attr_opt("aria-labelledby", visible.then_some(&title_id))
+        .attr_opt(
+            "aria-describedby",
+            (visible && critical).then_some(&body_id),
+        )
+        .extra_class(&props.class)
+        .attrs(&props.attributes)
+        .child(
+            el("div")
+                .attr_opt("role", (!critical).then_some("status"))
+                .attr("data-slot", "update-prompt-text")
+                .attr("data-title", title)
+                .attr("data-known", &lines.known)
+                .attr("data-both", &lines.both)
+                .attr("data-unknown", &lines.unknown)
+                .child(
+                    visible.then(|| words("p", "update-prompt-title", title).attr("id", &title_id)),
+                )
+                .child(
+                    body.map(|body| words("p", "update-prompt-body", &body).attr("id", &body_id)),
+                ),
+        )
+        .child(
+            el("div")
+                .attr("data-slot", "update-prompt-actions")
+                .flag("hidden", !visible)
+                .child(
+                    words("button", "update-prompt-update", &labels.update)
+                        .attr("type", "button")
+                        .flag("autofocus", visible && critical)
+                        .on("click", "update"),
+                )
+                .child((!critical).then(|| {
+                    words("button", "update-prompt-later", &labels.later)
+                        .attr("type", "button")
+                        .on("click", "dismiss")
+                })),
+        )
+        .into()
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &UpdatePromptProps) -> String {
+    render_to_string(&[node(props)])
+}
+
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/app/update-prompt.contract.json`.
+pub const CONTRACT: &str = r#"contract
+  slot is "mzizi-update-prompt"
+  portal is "https://mzizi.dev/components/mzizi-update-prompt"
+  role is "group"
+  when default shows p "Update available"
+  when default shows p "Version 4.64.0 is ready. Refresh to get the latest improvements."
+  when default shows button "Update"
+  when default shows button "Later"
+  when compact shows p "Update available"
+  when compact shows p "Version 4.64.0"
+  when compact shows button "Later"
+  when critical role is "alertdialog"
+  when critical shows p "Critical update required"
+  when critical shows p "Version 4.64.0 is ready. This update is required to continue."
+  when unknown shows p "A new version is ready. Refresh to get the latest improvements."
+  when both shows p "Version 0.25.0 is ready. You have 0.24.1."
+  when compact-both shows p "Version 0.25.0 is ready. You have 0.24.1."
+  when critical-both shows p "Version 0.25.0 is ready. You have 0.24.1. This update is required to continue."
+  when current-only shows p "A new version is ready. Refresh to get the latest improvements."
+  when empty-current shows p "Version 0.25.0 is ready. Refresh to get the latest improvements."
+  when localised shows p "Pane shanduro itsva"
+  when localised shows p "Shanduro 4.64.0 yagadzirira. Vhura zvakare kuti uiwane."
+  when localised shows button "Gare gare"
+end"#;
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::fill;
 
     #[test]
-    fn body_text_with_version_and_critical() {
+    fn a_version_that_holds_a_place_is_not_filled_again() {
         assert_eq!(
-            body_text(Some("4.2.0"), true),
-            "Version 4.2.0 is ready. This update is required to continue."
+            fill(
+                "{version} over {currentVersion}, {x}",
+                "{currentVersion}",
+                "1"
+            ),
+            "{currentVersion} over 1, {x}"
         );
-    }
-
-    #[test]
-    fn body_text_without_version_and_optional() {
-        assert_eq!(
-            body_text(None, false),
-            "A new version is ready. Refresh to get the latest improvements."
-        );
-    }
-
-    #[test]
-    fn reduced_motion_produces_no_animation_style() {
-        assert_eq!(entrance_style(true, 220, "ease-out"), "");
-    }
-
-    #[test]
-    fn full_motion_names_the_fade_slide_up_keyframe() {
-        let style = entrance_style(false, 300, "ease-in-out");
-        assert!(style.contains("nyuchi-fade-slide-up"));
-        assert!(style.contains("300ms"));
-        assert!(style.contains("ease-in-out"));
-    }
-
-    #[test]
-    fn the_update_button_meets_the_touch_floor() {
-        assert!(UPDATE_BUTTON.contains("min-h-[48px]"));
-        assert!(DISMISS_BUTTON.contains("min-h-[48px]"));
-        assert!(BADGE_UPDATE_BUTTON.contains("min-h-[45px]"));
-        assert!(BADGE_DISMISS_BUTTON.contains("min-h-[45px]"));
-    }
-
-    #[test]
-    fn a_critical_update_never_shrinks_to_the_badge() {
-        assert!(is_compact(UpdatePromptSize::Compact, false));
-        assert!(!is_compact(UpdatePromptSize::Compact, true));
-        assert!(!is_compact(UpdatePromptSize::Default, false));
     }
 }

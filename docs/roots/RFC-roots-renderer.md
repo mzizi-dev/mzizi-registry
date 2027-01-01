@@ -1,12 +1,13 @@
 # RFC: Mzizi Roots without Dioxus
 
-**Status:** proposed, 2026-10-20; partly built. **Progress on `staging`:** the
-skeleton `render` (#506) and six static primitives (#510) are merged, which is PR 0 and six of the
-thirteen components in PR 1 (§5). Dioxus is still a dependency of `mzizi-ui`, `mzizi-brand`,
-`mzizi-shell`, `mzizi-docs` and the two umbrellas, and nothing is published or version-bumped. **Tracking:** [#503](https://github.com/mzizi-dev/mzizi-registry/issues/503).
-**Later (#710, 2026-11-17):** `alert`, `badge`, `card`, `chart`, `markdown-renderer`, `progress`,
-`safe-area-frame` and `separator` moved from `mzizi-ui` to `mzizi-roots`, which no longer depends on
-Dioxus. Where this RFC names `mzizi-ui` for those components, it describes the state before that move.
+**Status:** built, 2026-12-29 ([#710](https://github.com/mzizi-dev/mzizi-registry/issues/710)), and it
+differs from this proposal in three ways. There is one crate, `mzizi-roots`, which `mzizi-ui`,
+`mzizi-brand` and `mzizi-shell` re-export. A component builds an element tree (`node`) that
+`render` writes as HTML, where §3.1 proposed writing strings. In place of `attach` (§3.3), a
+control names its action in the markup, the module's `Action::read` says what it means, and the `client`
+feature of `mzizi-roots` applies it in the browser. No crate depends on Dioxus, and CI fails if one does.
+The rest of this document is the proposal as written on 2026-10-20 and describes the crates as they were then.
+**Tracking:** [#503](https://github.com/mzizi-dev/mzizi-registry/issues/503).
 **Amends:** [RFC-roots](./RFC-roots.md) §2.1 ("UI components are Dioxus") and §3 (the Dioxus
 islands). The server half of Roots (`mzizi-roots-server`, `mzizi-assurance`, `mzizi-fundi`,
 `mzizi-discovery`, `mzizi-activitypub`) is not affected, except the `docs` feature it inherits

@@ -12,12 +12,12 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{
-    alert_banner, app_notice, badge, calendar, card, checkbox, create_listing, empty, empty_state,
-    filter_bar, mzizi_calendar, notification_item, progress, radio_group, rating,
-    registration_card, select, sonner, spinner, state_message, switch, textarea, theme_toggle,
-    toggle, toggle_group,
+    alert_banner, app_notice, badge, button, calendar, card, checkbox, create_listing, empty,
+    empty_state, filter_bar, input, label, mzizi_calendar, notification_item, progress,
+    radio_group, rating, registration_card, select, skeleton, sonner, spinner, state_message,
+    switch, textarea, theme_toggle, toggle, toggle_group, update_prompt,
 };
-use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string};
+use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
 #[derive(Debug, Clone, Copy)]
@@ -132,6 +132,31 @@ impl Given<'_> {
             .collect()
     }
 
+    /// What was given as HTML attributes: everything but the props named here. A script in an
+    /// attribute (`onclick`) is not one: see [`crate::event`] for what a press means.
+    #[must_use]
+    pub fn attributes(&self, props: &[&str]) -> Vec<(String, String)> {
+        let Json::Object(pairs) = self.props else {
+            return vec![];
+        };
+        let plain = |(name, value): &(String, Json)| {
+            let lower = name.to_ascii_lowercase();
+            if props.contains(&name.as_str()) || lower.starts_with("on") {
+                return None;
+            }
+            let value = match value {
+                Json::Bool(true) if lower.starts_with("aria-") => "true".to_owned(),
+                Json::Bool(false) if lower.starts_with("aria-") => "false".to_owned(),
+                Json::Bool(true) => String::new(),
+                Json::Text(text) => text.clone(),
+                Json::Int(number) => number.to_string(),
+                _ => return None,
+            };
+            Some((name.clone(), value))
+        };
+        pairs.iter().filter_map(plain).collect()
+    }
+
     /// Texts by name, in the order they came.
     #[must_use]
     pub fn pairs(&self, name: &str) -> Vec<(String, String)> {
@@ -155,6 +180,7 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(state_message::node(&state_message::read(g)?))
     }),
     ("badge", |g| Ok(badge::node(&badge::read(g)?))),
+    ("button", |g| Ok(button::node(&button::read(g)?))),
     ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
     ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
@@ -162,6 +188,8 @@ pub const PARTS: &[(&str, Part)] = &[
     ("filter-bar", |g| {
         Ok(filter_bar::node(&filter_bar::read(g)?))
     }),
+    ("input", |g| Ok(input::node(&input::read(g)?))),
+    ("label", |g| Ok(label::node(&label::read(g)?))),
     ("mzizi-alert-banner", |g| {
         Ok(alert_banner::node(&alert_banner::read(g)?))
     }),
@@ -180,12 +208,16 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-registration-card", |g| {
         Ok(registration_card::node(&registration_card::read(g)?))
     }),
+    ("mzizi-update-prompt", |g| {
+        Ok(update_prompt::node(&update_prompt::read(g)?))
+    }),
     ("progress", |g| Ok(progress::node(&progress::read(g)?))),
     ("radio-group", |g| {
         Ok(radio_group::node(&radio_group::read(g)?))
     }),
     ("rating", |g| Ok(rating::node(&rating::read(g)?))),
     ("select", |g| Ok(select::node(&select::read(g)?))),
+    ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
     ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
     ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
     ("switch", |g| Ok(switch::node(&switch::read(g)?))),
@@ -233,6 +265,11 @@ fn tree(node: &Node, depth: usize) -> Json {
         Node::Text(text) => text.as_str().into(),
         Node::Slot(name) => Json::object(vec![("slot", (*name).into())]),
         Node::Fragment(nodes) => Json::object(vec![("all", list(nodes))]),
+        Node::Style(css) => Json::List(vec![
+            "style".into(),
+            Json::Object(Vec::new()),
+            Json::List(vec![safe_css(css).as_str().into()]),
+        ]),
         Node::Element {
             tag,
             attrs,
@@ -265,6 +302,38 @@ mod tests {
             draw("card", r#"{"as":"tree","slots":["default"]}"#),
             r#"{"tree":["div",{"data-slot":"card","data-size":"default","data-edge":"lift"},[{"slot":"default"}]]}"#
         );
+    }
+
+    #[test]
+    fn passes_what_else_is_given_as_attributes_and_no_script() {
+        let input = draw(
+            "input",
+            r#"{"props":{"name":"seats","maxlength":3,"required":true,"disabled":false,"aria-invalid":true,"onclick":"x()","ONINPUT":"x()","class":"wide"}}"#,
+        );
+        for part in [
+            r#"name=\"seats\""#,
+            r#"maxlength=\"3\""#,
+            r#"required=\"\""#,
+            r#"aria-invalid=\"true\""#,
+            "wide",
+        ] {
+            assert!(input.contains(part), "{part}: {input}");
+        }
+        assert!(
+            !input.contains("x()") && !input.contains("disabled=\\\""),
+            "{input}"
+        );
+
+        let button = draw(
+            "button",
+            r#"{"props":{"type":"submit","variant":"ghost","disabled":true},"slots":["default"]}"#,
+        );
+        assert!(button.contains(r#"data-variant=\"ghost\" data-size=\"default\" data-state=\"disabled\" disabled=\"\" type=\"submit\">\u003c!--mzizi-slot:default-->"#), "{button}");
+        assert!(
+            draw("label", r#"{"props":{"for":"seats"},"slots":["default"]}"#)
+                .contains(r#"for=\"seats\""#)
+        );
+        assert!(draw("skeleton", r#"{"props":{"class":"wide"}}"#).contains("wide"));
     }
 
     #[test]

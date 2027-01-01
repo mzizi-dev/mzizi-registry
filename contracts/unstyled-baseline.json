@@ -685,7 +685,6 @@
     "components/registry/n7-shell/mzizi-sidebar.tsx",
     "components/registry/n7-shell/mzizi-toast-provider.rs",
     "components/registry/n7-shell/mzizi-toast-provider.tsx",
-    "components/registry/n7-shell/mzizi-update-prompt.rs",
     "components/registry/n7-shell/mzizi-update-prompt.tsx",
     "components/registry/n7-shell/sidebar-01.tsx",
     "components/registry/n7-shell/sidebar-02.tsx",
