@@ -50,6 +50,13 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+pub mod number;
+
+pub mod price;
+
+#[cfg(feature = "data")]
+pub mod data;
+
 #[cfg(feature = "events")]
 pub mod events;
 

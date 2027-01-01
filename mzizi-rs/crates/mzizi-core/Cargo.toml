@@ -17,9 +17,11 @@ workspace = true
 [features]
 # One feature for each family (lib/component-families.json), so an app carries the rules of the
 # families it uses and no others.
-default = ["events"]
+default = ["data", "events"]
 # Calendars, tickets and replies to an invitation: the registration card.
 events = []
+# Charts, and what comes in order of its day.
+data = []
 
 [dev-dependencies]
 # Holds the JSON here to one everybody uses.

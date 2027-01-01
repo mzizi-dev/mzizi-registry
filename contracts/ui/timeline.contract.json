@@ -1,0 +1,218 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/timeline",
+  "title": "Timeline",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What is on, day by day: the day stands beside what is on it. The days are put in order; what is on one keeps the order it was given.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-timeline",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Timeline.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-timeline",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "items",
+      "type": "{ date: string; title: string; time?: string; host?: string; location?: string; attendeeCount?: number; avatars?: string[]; thumbnail?: string; href?: string; category?: string }[]",
+      "required": false,
+      "description": "What is on. `date` is a day such as 2027-01-16, or a day with a time."
+    },
+    {
+      "name": "weekdays",
+      "type": "string[]",
+      "required": false,
+      "description": "The seven days of the week, short, from Monday, for another language."
+    },
+    {
+      "name": "months",
+      "type": "string[]",
+      "required": false,
+      "description": "The twelve months, short, for another language."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5",
+      "required": false,
+      "default": 2,
+      "description": "The level of a day's heading. What is on it is one under.",
+      "values": [2, 3, 4, 5]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ going?: string; empty?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The days and their order are in `mzizi_core::data::days`, in Rust, and are tested there.",
+    "A date keeps the day it is written with, so it is the same day to every reader, wherever they are.",
+    "A date that is not one is an error, and says which.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "Two days, given out of order.",
+      "props": {
+        "items": [
+          {
+            "date": "2027-01-17",
+            "time": "10:00",
+            "title": "Market day",
+            "location": "Mbare"
+          },
+          {
+            "date": "2027-01-16T18:00:00+02:00",
+            "time": "18:00",
+            "title": "Jazz night",
+            "host": "Reps",
+            "location": "Avondale",
+            "attendeeCount": 1204,
+            "avatars": ["/a.webp", "/b.webp", "/c.webp", "/d.webp"],
+            "thumbnail": "/jazz.webp",
+            "href": "/e/1",
+            "category": "Music"
+          },
+          {
+            "date": "2027-01-17",
+            "title": "Dinner"
+          }
+        ],
+        "locale": "en-ZW"
+      }
+    },
+    "empty": {
+      "description": "Nothing is on.",
+      "props": {
+        "items": []
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "items": [
+          {
+            "date": "2027-01-16",
+            "title": "Jazz"
+          }
+        ],
+        "weekdays": ["Muv", "Chp", "Cht", "Chn", "Chs", "Mug", "Svo"],
+        "months": [
+          "Ndi",
+          "Kuk",
+          "Kur",
+          "Kub",
+          "Chv",
+          "Chk",
+          "Chg",
+          "Nya",
+          "Gun",
+          "Gum",
+          "Mbu",
+          "Zvi"
+        ],
+        "headingLevel": 3
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["list", "listitem", "heading", "link"],
+    "keyboard": ["Tab reaches each link."],
+    "focus": ["The focus ring is drawn round the whole row."],
+    "aria": [
+      "Each day is a heading with its date for a machine.",
+      "The faces are hidden, because the number of people is said in words."
+    ],
+    "wcag": ["1.3.1", "1.3.2", "2.4.4", "2.4.6", "2.4.7"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-h3",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--r-full",
+      "--radius-unit",
+      "--ring",
+      "--space-card-stack"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "The day is a line above its rows on a phone, so they have the whole width, and stands beside them from 28rem."
+  ],
+  "contract": "contract\n  slot is \"mzizi-timeline\"\n  uses timeline-day\n  when default shows h3 \"Jazz night\"\n  when default shows span \"1,204 going\"\n  when empty shows p \"Nothing is on yet\"\n  when localised shows span \"Mug\"\nend",
+  "checks": [
+    {
+      "say": "A heading for each day.",
+      "state": "default",
+      "select": "li > h2 > time",
+      "count": 2
+    },
+    {
+      "say": "Each day can be read by a machine.",
+      "state": "default",
+      "select": "time[datetime=\"2027-01-16\"]",
+      "count": 1
+    },
+    {
+      "say": "What is on is a list under it.",
+      "state": "default",
+      "select": "[data-slot=\"timeline-rows\"] > li",
+      "count": 3
+    },
+    {
+      "say": "Three faces at most.",
+      "state": "default",
+      "select": "[data-slot=\"avatar\"]",
+      "count": 3
+    },
+    {
+      "say": "Its title is the link.",
+      "state": "default",
+      "select": "h3 > a[href=\"/e/1\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

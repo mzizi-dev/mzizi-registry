@@ -170,6 +170,18 @@ Owner decisions, 2027-01-01. Big brands keep their colour, most apps wear the br
 - **New role `shared`** (with `shared-foreground`), a readable hematite, and `data-shared-part`: tasks, projects and chat look the same inside every app.
 - **The experimental seven are in full use**, not only for newsroom work.
 
+### Added — fourteen parts for events, places, selling, data and posts are built once, in Rust (2027-01-01, #978)
+
+Refs #978, #973. Astro and React server pages draw these with the same Rust a Rust app uses, and none of them needs a script: `mzizi-rsvp-button`, `mzizi-ticket-card`, `mzizi-programme-item`, `mzizi-place-card`, `mzizi-listing-card`, `mzizi-group-card`, `mzizi-review-card`, `mzizi-content-composer`, `mzizi-leaderboard-row`, `mzizi-timeline`, `stats-card`, `table`, `qr-code` and `app-bar-chart`.
+
+- **Thirteen contracts** in `contracts/ui/`, and `app/bar-chart` 1.3.0 names its Rust build. Each of the thirteen has an `.astro` file that only asks the Rust for its markup. The React builds, and the Astro build of the bar chart, are as they were.
+- **Words keep their width.** What stands at the end of a row goes under the words before it would squeeze them, a card answers to its own width and not the window's, and on a small phone a picture stands beside the first two lines only. A name wraps, and is cut after two lines only where the card links to its page. A table of more than three columns becomes one card for each row where the columns have no room.
+- **A price is always an amount in minor units and a currency**, written for the reader's language. There is no default currency.
+- **Three stylesheets** in `styles/pattern/`: `mzizi-parts.css` (what the others share), `mzizi-cards.css` and `mzizi-data.css`. `mzizi-events.css` has the event parts.
+- **`mzizi-core`** has `number` (a decimal held exactly, so 20.1 is 20.1), `price`, `events::rsvp`, and a `data` feature with the rules of a bar chart and of the days of a timeline.
+- **`mzizi_roots::kit`** is what these parts share: a picture, a face, an icon with a fact, a name that is the card's one link. `qr-code` draws the same squares as `qr-code.ts`.
+- `mzizi-roots` always brings the `qrcode` encoder now, which has no dependency of its own. The `ui` feature still adds `device_code`.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

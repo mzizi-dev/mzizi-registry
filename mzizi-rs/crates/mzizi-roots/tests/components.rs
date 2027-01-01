@@ -718,32 +718,60 @@ fn map_cases() -> Vec<Case> {
     out
 }
 
-/// Every state the contracts of the event parts declare, and one more with the probe in every text.
+/// The same props with the probe in every text. What picks a value, a picture or a day stays.
+fn probed(name: &str, value: &Value) -> Value {
+    const KEPT: &[&str] = &[
+        "activity", "align", "currency", "ecc", "icon", "layout", "locale", "privacy", "status",
+        "trend", "variant",
+    ];
+    match value {
+        Value::String(text) if KEPT.contains(&name) || text.starts_with("2027-") => value.clone(),
+        Value::String(_) => PROBE.into(),
+        Value::Array(list) => list.iter().map(|v| probed(name, v)).collect(),
+        Value::Object(pairs) => pairs
+            .iter()
+            .map(|(k, v)| (k.clone(), probed(k, v)))
+            .collect::<serde_json::Map<_, _>>()
+            .into(),
+        _ => value.clone(),
+    }
+}
+
+/// Every state the contracts of these parts declare, and one more with the probe in every text.
 /// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
 fn event_cases() -> Vec<Case> {
     let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
     let mut out = Vec::new();
-    for registry in events::RENDERED {
+    for (registry, contract) in events::CONTRACTS {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../contracts/ui")
-            .join(format!(
-                "{}.contract.json",
-                registry.trim_start_matches("mzizi-")
-            ));
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
         let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
         let mut states = contract["states"].as_object().unwrap().clone();
-        let props = json!({
-            "tiers": [
-                { "id": PROBE, "name": PROBE, "priceText": PROBE, "note": PROBE },
-                { "id": "2", "name": PROBE, "priceMinor": 0, "soldOut": true },
-            ],
-            "title": PROBE, "helper": PROBE, "error": PROBE, "id": PROBE, "action": PROBE,
-            "words": { "free": PROBE, "soldOut": PROBE, "send": PROBE },
-            "labels": {
-                "tickets": PROBE, "quantity": PROBE, "fewer": PROBE, "more": PROBE, "total": PROBE,
-            },
-        });
-        states.insert("escaped-text".to_owned(), json!({ "props": props }));
+        // The default state, with the texts that only another state has.
+        let mut escaped = probed("", &states["default"]["props"]);
+        for state in states.values() {
+            for (name, value) in state["props"].as_object().into_iter().flatten() {
+                if value.is_string() && escaped[name].is_null() {
+                    escaped[name] = probed(name, value);
+                }
+            }
+        }
+        if *registry == "mzizi-registration-card" {
+            escaped = json!({
+                "tiers": [
+                    { "id": PROBE, "name": PROBE, "priceText": PROBE, "note": PROBE },
+                    { "id": "2", "name": PROBE, "priceMinor": 0, "soldOut": true },
+                ],
+                "title": PROBE, "helper": PROBE, "error": PROBE, "id": PROBE, "action": PROBE,
+                "words": { "free": PROBE, "soldOut": PROBE, "send": PROBE },
+                "labels": {
+                    "tickets": PROBE, "quantity": PROBE, "fewer": PROBE, "more": PROBE,
+                    "total": PROBE,
+                },
+            });
+        }
+        states.insert("escaped-text".to_owned(), json!({ "props": escaped }));
         for (state, body) in &states {
             out.push(case(
                 registry,

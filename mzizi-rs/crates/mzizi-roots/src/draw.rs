@@ -10,8 +10,13 @@
 
 use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
+use mzizi_core::price::{self, Price};
 
-use crate::components::{card, registration_card};
+use crate::components::{
+    bar_chart, card, content_composer, group_card, leaderboard_row, listing_card, place_card,
+    programme_item, qr_code, registration_card, review_card, rsvp_button, stats_card, table,
+    ticket_card, timeline,
+};
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
@@ -34,6 +39,115 @@ impl Given<'_> {
     #[must_use]
     pub fn text(&self, name: &str) -> Option<String> {
         self.props.get(name).text().map(str::to_owned)
+    }
+
+    /// A text prop that has something in it.
+    #[must_use]
+    pub fn some(&self, name: &str) -> Option<String> {
+        self.text(name).filter(|t| !t.is_empty())
+    }
+
+    /// A text prop the part can't do without.
+    ///
+    /// # Errors
+    ///
+    /// It is missing, or there is nothing in it.
+    pub fn need(&self, name: &str) -> Result<String, Error> {
+        self.some(name)
+            .ok_or_else(|| Error::new(format!("{name} is missing")))
+    }
+
+    /// The same host, reading one thing in a list of its props.
+    #[must_use]
+    pub const fn of<'b>(&'b self, props: &'b Json) -> Given<'b> {
+        Given {
+            props,
+            slots: self.slots,
+        }
+    }
+
+    /// A list of texts. What is not a text is left out.
+    #[must_use]
+    pub fn texts(&self, name: &str) -> Vec<String> {
+        let list = self.props.get(name).list().iter();
+        list.filter_map(|t| t.text().map(str::to_owned)).collect()
+    }
+
+    /// A figure: a number as a reader of `locale` writes it, or words the host wrote.
+    #[must_use]
+    pub fn figure(&self, name: &str, locale: &str) -> Option<String> {
+        let given = self.props.get(name);
+        given
+            .decimal()
+            .map(|n| n.format(locale))
+            .or_else(|| self.some(name))
+    }
+
+    /// Whether a prop is `true`, or nothing where it is not said.
+    #[must_use]
+    pub fn maybe(&self, name: &str) -> Option<bool> {
+        match self.props.get(name) {
+            Json::Bool(b) => Some(*b),
+            _ => None,
+        }
+    }
+
+    /// What a screen reader says of a rating, with how many people gave one where that is known.
+    #[must_use]
+    pub fn score_words(&self) -> String {
+        if *self.props.get("reviewCount") == Json::Null {
+            self.word("rating", "{rating} out of 5")
+        } else {
+            self.word("ratingCount", "{rating} out of 5, from {n} reviews")
+        }
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn flag(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A number from 0.
+    ///
+    /// # Errors
+    ///
+    /// It is under 0, or not a whole number.
+    pub fn count(&self, name: &str) -> Result<Option<u32>, Error> {
+        json::count(self.props.get(name), name)
+    }
+
+    /// The level of the part's heading, or `own` where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a whole number.
+    pub fn level(&self, own: u8) -> Result<u8, Error> {
+        Ok(self
+            .count("headingLevel")?
+            .map_or(own, |n| u8::try_from(n).unwrap_or(6)))
+    }
+
+    /// One of the part's own words, in the reader's language where the host gives it in `words`.
+    #[must_use]
+    pub fn word(&self, name: &str, own: &str) -> String {
+        self.props
+            .get("words")
+            .get(name)
+            .text()
+            .unwrap_or(own)
+            .to_owned()
+    }
+
+    /// The price of what the part shows, and the currency and locale it is written in.
+    ///
+    /// # Errors
+    ///
+    /// It is an amount with no currency, or under zero.
+    pub fn price(&self) -> Result<Option<String>, Error> {
+        let price = Price::read(self.props, price::currency(self.props)?)?;
+        let locale = self.text("locale").unwrap_or_default();
+        Ok(price.map(|p| p.say(&locale, &self.word("free", "Free"))))
     }
 
     /// A prop with a closed list of values.
@@ -63,10 +177,48 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
+    ("app-bar-chart", |g| {
+        Ok(bar_chart::node(&bar_chart::read(g)?))
+    }),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("mzizi-content-composer", |g| {
+        Ok(content_composer::node(&content_composer::read(g)?))
+    }),
+    ("mzizi-group-card", |g| {
+        Ok(group_card::node(&group_card::read(g)?))
+    }),
+    ("mzizi-leaderboard-row", |g| {
+        Ok(leaderboard_row::node(&leaderboard_row::read(g)?))
+    }),
+    ("mzizi-listing-card", |g| {
+        Ok(listing_card::node(&listing_card::read(g)?))
+    }),
+    ("mzizi-place-card", |g| {
+        Ok(place_card::node(&place_card::read(g)?))
+    }),
+    ("mzizi-programme-item", |g| {
+        Ok(programme_item::node(&programme_item::read(g)?))
+    }),
     ("mzizi-registration-card", |g| {
         Ok(registration_card::node(&registration_card::read(g)?))
     }),
+    ("mzizi-review-card", |g| {
+        Ok(review_card::node(&review_card::read(g)?))
+    }),
+    ("mzizi-rsvp-button", |g| {
+        Ok(rsvp_button::node(&rsvp_button::read(g)?))
+    }),
+    ("mzizi-ticket-card", |g| {
+        Ok(ticket_card::node(&ticket_card::read(g)?))
+    }),
+    ("mzizi-timeline", |g| {
+        Ok(timeline::node(&timeline::read(g)?))
+    }),
+    ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
+    ("stats-card", |g| {
+        Ok(stats_card::node(&stats_card::read(g)?))
+    }),
+    ("table", |g| Ok(table::node(&table::read(g)?))),
 ];
 
 /// One part, drawn. See the module.

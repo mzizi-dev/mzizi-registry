@@ -27,10 +27,23 @@ const PARTS = [
   "map-zoom",
   "mzizi-map-sheet",
   "mzizi-timeline-scrubber",
+  "mzizi-content-composer",
+  "mzizi-group-card",
+  "mzizi-leaderboard-row",
+  "mzizi-listing-card",
+  "mzizi-place-card",
+  "mzizi-programme-item",
   "mzizi-registration-card",
+  "mzizi-review-card",
+  "mzizi-rsvp-button",
+  "mzizi-ticket-card",
+  "mzizi-timeline",
+  "qr-code",
+  "stats-card",
+  "table",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
-  "/components/registry/{n2-primitives,n3-brand}/*.astro",
+  "/components/registry/{n1-tokens,n2-primitives,n3-brand}/*.astro",
   { eager: true },
 );
 

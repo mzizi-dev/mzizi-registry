@@ -83,7 +83,7 @@ Every format that exists is tested against the contract, here:
 | `app/account-panel`          | AccountPanel         | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)       | —                                   |
 | `app/tab-nav`                | TabNav               | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | —                                   |
 | `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | —                                   |
-| `app/bar-chart`              | BarChart             | N2   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | —                                   |
+| `app/bar-chart`              | BarChart             | N2   | 1.3.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | `app-bar-chart` (contract)          |
 | `app/button`                 | Button               | N2   | 1.1.1   | `app-button`                | `app-button` (contract)              | —                                   |
 | `app/badge`                  | Badge                | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)              | `badge` (slot+variants)             |
 | `app/card`                   | Card                 | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)                | —                                   |
@@ -186,6 +186,19 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/payment-status`        | PaymentStatus       | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
 | `ui/payment-receipt`       | PaymentReceipt      | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard    | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
+| `ui/rsvp-button`           | RsvpButton          | N3   | 1.0.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
+| `ui/ticket-card`           | TicketCard          | N3   | 1.0.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |
+| `ui/programme-item`        | ProgrammeItem       | N3   | 1.0.0   | `mzizi-programme-item`    | —                                    | `mzizi-programme-item` (contract)    |
+| `ui/place-card`            | PlaceCard           | N3   | 1.0.0   | `mzizi-place-card`        | —                                    | `mzizi-place-card` (contract)        |
+| `ui/listing-card`          | ListingCard         | N3   | 1.0.0   | `mzizi-listing-card`      | —                                    | `mzizi-listing-card` (contract)      |
+| `ui/group-card`            | GroupCard           | N3   | 1.0.0   | `mzizi-group-card`        | —                                    | `mzizi-group-card` (contract)        |
+| `ui/review-card`           | ReviewCard          | N3   | 1.0.0   | `mzizi-review-card`       | —                                    | `mzizi-review-card` (contract)       |
+| `ui/content-composer`      | ContentComposer     | N3   | 1.0.0   | `mzizi-content-composer`  | —                                    | `mzizi-content-composer` (contract)  |
+| `ui/leaderboard-row`       | LeaderboardRow      | N3   | 1.0.0   | `mzizi-leaderboard-row`   | —                                    | `mzizi-leaderboard-row` (contract)   |
+| `ui/stats-card`            | StatsCard           | N2   | 1.0.0   | `stats-card`              | —                                    | `stats-card` (contract)              |
+| `ui/table`                 | Table               | N2   | 1.0.0   | `table`                   | —                                    | `table` (contract)                   |
+| `ui/timeline`              | Timeline            | N3   | 1.0.0   | `mzizi-timeline`          | —                                    | `mzizi-timeline` (contract)          |
+| `ui/qr-code`               | QrCode              | N1   | 1.0.0   | `qr-code`                 | —                                    | `qr-code` (contract)                 |
 
 **Follow-ups.** Rust ports of the app, discover and site components ([#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)); each is done when it passes its contract. `button`, `card` and `input` share only their slot with their `.tsx` and `.rs`, which keep the registry's own variants, parts or height (each divergence is listed in the contract).
 

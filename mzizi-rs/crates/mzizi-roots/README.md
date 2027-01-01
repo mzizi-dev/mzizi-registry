@@ -38,7 +38,7 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
 | Feature    | What it adds                                                                            | Default |
 | ---------- | --------------------------------------------------------------------------------------- | ------- |
 | (none)     | `node`, `event` and `components`: the element tree and the primitives                   | always  |
-| `ui`       | `components::device_code`, which brings the `qrcode` encoder                            | yes     |
+| `ui`       | `components::device_code`, which reads the clock                                        | yes     |
 | `brand`    | the brand components, `mzizi_roots::brand`                                              | yes     |
 | `shell`    | the app shell, `mzizi_roots::shell`, which brings `regex`                               | yes     |
 | `tailwind` | the components' own Tailwind classes                                                    | yes     |
@@ -58,7 +58,11 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   mzizi-registration-card (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`),
   order-summary, payment-method-picker,
   payment-receipt, payment-status, progress, safe-area-frame, separator, site-icon (Mzizi's own icon
-  set), skeleton and status-badge.
+  set), skeleton and status-badge. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
+  `mzizi-`, content-composer, group-card, leaderboard-row, listing-card, place-card, programme-item, review-card,
+  rsvp-button, ticket-card and timeline.
+- **`kit`**: what a part is put together from: a picture, a face, an icon with a fact, a button that sends a form, and
+  a name that is the one link of a whole card. Use it before you write one.
 - **`brand`**: alert banner, avatar stack, cover header, empty state, escalation card, gauge card,
   hero stat, meta tile, stats row, success screen, suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
@@ -78,7 +82,8 @@ so you can style them from `tokens.css` with your own rules.
 
 The other primitives never write a class. Their look is a plain stylesheet built on the tokens: `button`
 in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map
-in `mzizi-map.css` and `docs-shell` in `docs-shell.css`.
+in `mzizi-map.css`, `docs-shell` in `docs-shell.css`, and the parts for events, places, selling, data and posts in
+`mzizi-events.css`, `mzizi-cards.css` and `mzizi-data.css`, each over `mzizi-parts.css`.
 
 A `class` you pass in is always written, last and as given.
 

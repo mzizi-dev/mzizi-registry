@@ -929,7 +929,7 @@
       "categories": ["app", "primitives"],
       "dependencies": [],
       "description": "A bar chart rendered on the server as plain HTML: columns over time or labelled rows, the exact figures in a real table under \"Show the figures\", following the theme through tokens.",
-      "docs": "Use it for: A bar chart rendered on the server as plain HTML: columns over time or labelled rows, the exact figures in a real table under \"Show the figures\", following the theme through tokens (Mzizi Dashboard Standard).\nIncludes: The bars are aria-hidden; the figures table (with a total) is the accessible version., No data, or every value 0 with none null: \"Nothing to chart in this range.\", A null value draws no bar. In columns it leaves a small muted baseline tick (`fill-muted-foreground`) on a column marked `data-missing`, whose title reads \"<label>: <missingLabel>\"; in rows the bar is empty and the value is the missingLabel in muted text., The figures table shows the missingLabel (muted) for a null; the total sums the known values and reads \"At least <n>\" when any value is null (values are non-negative counts)., Every value null: \"No figure in this range can be shown: <missingLabel, lower-cased> for every point.\", Axis labels (columns) are thinned so they never crowd: always the first and the last, never one crowding the last; at most 6 from sm up, and below sm only the first, the middle (with at least 5 points) and the last., Bar sizes are SVG geometry (a <rect>'s height or width in a 0–100 viewBox), never inline styles: a CSP needs no style-src-attr 'unsafe-inline'..\nAccessibility: Bars aria-hidden; the table has a caption..\nInstall: npx @nyuchi/mzizi-cli add app-bar-chart",
+      "docs": "Use it for: A bar chart rendered on the server as plain HTML: columns over time or labelled rows, the exact figures in a real table under \"Show the figures\", following the theme through tokens (Mzizi Dashboard Standard).\nIncludes: The bars are aria-hidden; the figures table (with a total) is the accessible version., No data, or every value 0 with none null: \"Nothing to chart in this range.\", A null value draws no bar. In columns it leaves a small muted baseline tick (`fill-muted-foreground`) on a column marked `data-missing`, whose title reads \"<label>: <missingLabel>\"; in rows the bar is empty and the value is the missingLabel in muted text., The figures table shows the missingLabel (muted) for a null; the total sums the known values and reads \"At least <n>\" when any value is null (values are non-negative counts)., Every value null: \"No figure in this range can be shown: <missingLabel, lower-cased> for every point.\", Axis labels (columns) are thinned so they never crowd: always the first and the last, never one crowding the last; at most 6 from sm up, and below sm only the first, the middle (with at least 5 points) and the last., Bar sizes are SVG geometry (a <rect>'s height or width in a 0–100 viewBox), never inline styles: a CSP needs no style-src-attr 'unsafe-inline'., One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Bars aria-hidden; the table has a caption..\nInstall: npx @nyuchi/mzizi-cli add app-bar-chart",
       "files": [
         {
           "path": "components/registry/n2-primitives/app-bar-chart.tsx",
@@ -948,7 +948,8 @@
           "The figures table shows the missingLabel (muted) for a null; the total sums the known values and reads \"At least <n>\" when any value is null (values are non-negative counts).",
           "Every value null: \"No figure in this range can be shown: <missingLabel, lower-cased> for every point.\"",
           "Axis labels (columns) are thinned so they never crowd: always the first and the last, never one crowding the last; at most 6 from sm up, and below sm only the first, the middle (with at least 5 points) and the last.",
-          "Bar sizes are SVG geometry (a <rect>'s height or width in a 0–100 viewBox), never inline styles: a CSP needs no style-src-attr 'unsafe-inline'."
+          "Bar sizes are SVG geometry (a <rect>'s height or width in a 0–100 viewBox), never inline styles: a CSP needs no style-src-attr 'unsafe-inline'.",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -12816,7 +12817,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal freeform content creation component — the branded way to compose posts, updates, stories, and messages across the ecosystem. Combines text input, media attachment, mention tagging, and mineral-accented submit button. Used in Circles (posts), Pulse (updates), Campfire (messages), Novels (chapter drafts), and anywhere users create unstructured content. Distinct from mzizi-create-listing which handles structured form-based creation.",
-      "docs": "Use it for: pulse, campfire, bytes, circles, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-content-composer",
+      "docs": "Use it for: pulse, campfire, bytes, circles, novels.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-content-composer",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-content-composer.tsx",
@@ -12835,7 +12836,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -14546,7 +14548,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded group/community card with dynamic mineral accent based on the parent app. Shows group name, member count, avatar strip, activity indicator, privacy level, topic tags, and join CTA. Used across Circles (communities), Campfire (group chats), BushTrade (seller groups), Mukoko Events (event communities), and any app with group-based features.",
-      "docs": "Use it for: campfire, circles, events, lingo, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-group-card",
+      "docs": "Use it for: campfire, circles, events, lingo, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-group-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-group-card.tsx",
@@ -14565,7 +14567,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15031,7 +15034,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Ranked leaderboard row with position indicator, avatar, name, score, and trend. Maps to ubuntu.leaderboards table. Used in community rankings, Ubuntu point leaderboards, and competitive features. Top 3 positions get mineral-colored rank badges (Gold, Tanzanite, Cobalt).",
-      "docs": "Use it for: Community Ubuntu point leaderboards, Competition and challenge rankings, Top contributor displays, Weekly and monthly leaderboards, Group and circle ranking views.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-leaderboard-row",
+      "docs": "Use it for: Community Ubuntu point leaderboards, Competition and challenge rankings, Top contributor displays, Weekly and monthly leaderboards, Group and circle ranking views.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-leaderboard-row",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-leaderboard-row.tsx",
@@ -15050,7 +15053,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -15118,7 +15122,7 @@
       "categories": ["brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Universal content card for all Mukoko listing types — events, products, news, bush trade, directories. Supports row, compact, and hero variants with mineral-colored category accents. The foundational brand component: every listing across the super app uses this pattern.",
-      "docs": "Use it for: Event listings (Mukoko Events), Product listings (BushTrade), News articles (News), Place listings (Places), Job listings (Jobs).\nVariants: row, compact, hero.\nIncludes: Mineral-colored category accent, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced, Verified badge slot, Mini-app aware mineral accent.\nAccessibility: role=article, aria-label with title, Focus-visible ring, 45px minimum touch target, Screen reader announces category and title.\nInstall: npx @nyuchi/mzizi-cli add mzizi-listing-card",
+      "docs": "Use it for: Event listings (Mukoko Events), Product listings (BushTrade), News articles (News), Place listings (Places), Job listings (Jobs).\nVariants: row, compact, hero.\nIncludes: Mineral-colored category accent, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced, Verified badge slot, Mini-app aware mineral accent, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: role=article, aria-label with title, Focus-visible ring, 45px minimum touch target, Screen reader announces category and title.\nInstall: npx @nyuchi/mzizi-cli add mzizi-listing-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-listing-card.tsx",
@@ -15140,7 +15144,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced",
           "Verified badge slot",
-          "Mini-app aware mineral accent"
+          "Mini-app aware mineral accent",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -16399,7 +16404,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Place/location card with map pin, verification badge (mzizi-verified-badge), distance, rating and an open/closed flag. Two variants: row and compact. Pass href (and target=\"_top\" in an embed) to make the whole card a real link, with rel=\"noopener noreferrer\" for any target but _self, _top and _parent, and linkComponent (Next Link, a React Router Link) to render that link through the app's router for client-side navigation and prefetch; the cover image loads lazily and decodes asynchronously unless priority is set (eager, fetchpriority=\"high\", for the card above the fold); or pass onClick for a role=\"button\" card that answers Enter and Space. A footer slot renders under the row; without href it may hold controls, whose clicks and keys never reach the card's onClick. Maps to places.places. Used in Mukoko Places, Kweli place embeds, Shamwari location suggestions and any app that displays a physical location. tierLabel names the tier in the app's own words: it is the badge's label (its title and accessible name) and the text showTierLabel prints. linkLabel sets the accessible name of the card's link or button.",
-      "docs": "Use it for: Mukoko Places location listings, Shamwari hospitality suggestions, Nearby places discovery, Verified business directories, Location-based search results.\nVariants: row, compact.\nIncludes: Verification badge from mzizi-verified-badge, with an optional tier label (\"Unverified\" at tier 0), Category under the name in both variants, Open/closed flag (no opening-hours schedule), href + target render the root as a real link, with rel=noopener noreferrer for any target but _self, _top and _parent, linkComponent renders that link through the app's router (Next Link, React Router Link), with the same href, className, children and attributes, Cover image loads lazily and decodes asynchronously; priority loads it eagerly with fetchpriority=high, Footer slot under the row, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes on the card and its skeleton, tierLabel passed to the verified badge's label and the printed tier, linkLabel sets the link's (or button's) accessible name.\nAccessibility: With href the root is an <a>, with no nested interactive element, With onClick and no href the card is role=button, focusable, and answers Enter and Space, Clicks and keys on a control inside the card (a footer button) stay with that control and never fire the card's onClick, Focus-visible ring, Verification badge is role=img with an aria-label naming the tier, Decorative images and icons are hidden from assistive technology.\nInstall: npx @nyuchi/mzizi-cli add mzizi-place-card",
+      "docs": "Use it for: Mukoko Places location listings, Shamwari hospitality suggestions, Nearby places discovery, Verified business directories, Location-based search results.\nVariants: row, compact.\nIncludes: Verification badge from mzizi-verified-badge, with an optional tier label (\"Unverified\" at tier 0), Category under the name in both variants, Open/closed flag (no opening-hours schedule), href + target render the root as a real link, with rel=noopener noreferrer for any target but _self, _top and _parent, linkComponent renders that link through the app's router (Next Link, React Router Link), with the same href, className, children and attributes, Cover image loads lazily and decodes asynchronously; priority loads it eagerly with fetchpriority=high, Footer slot under the row, Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes on the card and its skeleton, tierLabel passed to the verified badge's label and the printed tier, linkLabel sets the link's (or button's) accessible name, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: With href the root is an <a>, with no nested interactive element, With onClick and no href the card is role=button, focusable, and answers Enter and Space, Clicks and keys on a control inside the card (a footer button) stay with that control and never fire the card's onClick, Focus-visible ring, Verification badge is role=img with an aria-label naming the tier, Decorative images and icons are hidden from assistive technology.\nInstall: npx @nyuchi/mzizi-cli add mzizi-place-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-place-card.tsx",
@@ -16430,7 +16435,8 @@
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes on the card and its skeleton",
           "tierLabel passed to the verified badge's label and the printed tier",
-          "linkLabel sets the link's (or button's) accessible name"
+          "linkLabel sets the link's (or button's) accessible name",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -17136,7 +17142,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Timeline-style programme/schedule item for event agendas. Shows time slot, title, speaker/host, and mineral-colored timeline dot. Maps to events.programme_item table. Used on event detail pages for agenda/programme display.",
-      "docs": "Use it for: Event programme and schedule displays, Conference agenda timelines, Workshop session listings, Multi-day event schedules, Time-slot-based event programmes.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-programme-item",
+      "docs": "Use it for: Event programme and schedule displays, Conference agenda timelines, Workshop session listings, Multi-day event schedules, Time-slot-based event programmes.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-programme-item",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-programme-item.tsx",
@@ -17155,7 +17161,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -17403,7 +17410,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal branded review card with trust-verified reviewer badge, star rating, review text, and helpful vote. Used across all domains where user reviews exist: Places (business reviews), BushTrade (seller reviews), Novels (book reviews), Health (provider reviews), Mukoko Events (event reviews). The reviewer verification tier is always visible — Ubuntu principle: trust is earned and displayed. An optional headline sits above the body; the body keeps its line breaks (whitespace-pre-line); the stars are the read-only rating (one role=img named \"4 out of 5 stars\"); the reviewer's tier is the mzizi-verified-badge, not an emoji.",
-      "docs": "Use it for: novels, events, places, bushtrade, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Optional headline, Body keeps line breaks (whitespace-pre-line), Stars are the read-only rating, named \"N out of 5 stars\", Reviewer tier shown with mzizi-verified-badge.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Stars are one role=img with an aria-label (\"4 out of 5 stars\"), The reviewer's tier badge is role=img named with the tier.\nInstall: npx @nyuchi/mzizi-cli add mzizi-review-card",
+      "docs": "Use it for: novels, events, places, bushtrade, health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Optional headline, Body keeps line breaks (whitespace-pre-line), Stars are the read-only rating, named \"N out of 5 stars\", Reviewer tier shown with mzizi-verified-badge, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Stars are one role=img with an aria-label (\"4 out of 5 stars\"), The reviewer's tier badge is role=img named with the tier.\nInstall: npx @nyuchi/mzizi-cli add mzizi-review-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-review-card.tsx",
@@ -17428,7 +17435,8 @@
           "Optional headline",
           "Body keeps line breaks (whitespace-pre-line)",
           "Stars are the read-only rating, named \"N out of 5 stars\"",
-          "Reviewer tier shown with mzizi-verified-badge"
+          "Reviewer tier shown with mzizi-verified-badge",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -17576,7 +17584,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Stateful RSVP button with confirmation status variants: pending, confirmed, waitlisted, declined. Pill-shaped with mineral accent, loading state, and capacity indicator. Maps to events.rsvp_action table. The standardized way to handle event registration across Mukoko Events.",
-      "docs": "Use it for: circles, events, planner.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Event currency and locale for numeric prices, announced RSVP changes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-rsvp-button",
+      "docs": "Use it for: circles, events, planner.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Event currency and locale for numeric prices, announced RSVP changes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-rsvp-button",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-rsvp-button.tsx",
@@ -17596,7 +17604,8 @@
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "Event currency and locale for numeric prices, announced RSVP changes"
+          "Event currency and locale for numeric prices, announced RSVP changes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -18592,7 +18601,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Event ticket display card with QR code area, ticket tier, status indicator (valid/used/cancelled/transferred), and event details. Maps to events.ticket and events.ticket_tier tables. Used in My Events, check-in flows, and digital wallet views.",
-      "docs": "Use it for: Event tickets in My Events, Check-in flow displays, Digital wallet ticket views, QR code entry credentials, Ticket transfer and gift flows.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-ticket-card",
+      "docs": "Use it for: Event tickets in My Events, Check-in flow displays, Digital wallet ticket views, QR code entry credentials, Ticket transfer and gift flows.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-ticket-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-ticket-card.tsx",
@@ -18611,7 +18620,8 @@
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
-          "data-slot + data-portal DOM attributes"
+          "data-slot + data-portal DOM attributes",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -18639,7 +18649,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Universal date-railed discovery list — the 4.2.0 signature timeline. Groups items by day: each day is a left rail (weekday, big day numeral, month) beside a stack of tight horizontal rows. Each row reads time, title, host, location with an overlapping avatar stack and a right-edge thumbnail. Harness-wired for reduced-motion staggered entry and observability. Quiet rows, full 1px borders, 13px muted metadata — the 4.2.0 density. Used for event/agenda discovery across the ecosystem (Mukoko Events listings, planner schedules, any date-anchored feed).",
-      "docs": "Use it for: Scoped discover timelines (Mukoko Events /events, /search), Circle Events tab, Signed-in home Your events, Planner day-grouped schedule.\nVariants: default.\nIncludes: 4.2.0 date-rail signature pattern, Day-grouped with weekday/day/month rail, Harness integration — reduced-motion staggered entry + observability, Full 1px borders, 13px muted metadata, 16px title (4.2.0 density), Avatar stack + right thumbnail per row, Mineral event dot per row.\nAccessibility: Decorative dots/avatars marked aria-hidden, Rows are focusable links with visible focus ring, Reduced-motion respected via harness, Truncating single-line title/host/location.\nInstall: npx @nyuchi/mzizi-cli add mzizi-timeline",
+      "docs": "Use it for: Scoped discover timelines (Mukoko Events /events, /search), Circle Events tab, Signed-in home Your events, Planner day-grouped schedule.\nVariants: default.\nIncludes: 4.2.0 date-rail signature pattern, Day-grouped with weekday/day/month rail, Harness integration — reduced-motion staggered entry + observability, Full 1px borders, 13px muted metadata, 16px title (4.2.0 density), Avatar stack + right thumbnail per row, Mineral event dot per row, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Decorative dots/avatars marked aria-hidden, Rows are focusable links with visible focus ring, Reduced-motion respected via harness, Truncating single-line title/host/location.\nInstall: npx @nyuchi/mzizi-cli add mzizi-timeline",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-timeline.tsx",
@@ -18661,7 +18671,8 @@
           "Harness integration — reduced-motion staggered entry + observability",
           "Full 1px borders, 13px muted metadata, 16px title (4.2.0 density)",
           "Avatar stack + right thumbnail per row",
-          "Mineral event dot per row"
+          "Mineral event dot per row",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "owner": "nyuchi",
         "useCases": [
@@ -21522,7 +21533,7 @@
       "categories": ["lib", "tokens"],
       "dependencies": [],
       "description": "A framework-free QR Code encoder (ISO/IEC 18004): byte mode, versions 1 to 40, error correction L/M/Q/H, and SVG path data to draw it with one path in currentColor. No dependencies and no network: the code is made on the device. Chooses masks as the qrcode Rust crate does, so Rust and TypeScript builds draw the same matrix.",
-      "docs": "Use it for: Drawing a sign-in or pairing address as a QR code without a network service, Invite and share links as QR codes.\nIncludes: Byte mode (UTF-8), versions 1 to 40, Error correction L, M, Q, H, SVG path output, no inline style, Same matrix as the qrcode Rust crate.\nAccessibility: Non-visual helper - the component drawing it names the image.\nInstall: npx @nyuchi/mzizi-cli add qr-code",
+      "docs": "Use it for: Drawing a sign-in or pairing address as a QR code without a network service, Invite and share links as QR codes.\nIncludes: Byte mode (UTF-8), versions 1 to 40, Error correction L, M, Q, H, SVG path output, no inline style, Same matrix as the qrcode Rust crate, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Non-visual helper - the component drawing it names the image.\nInstall: npx @nyuchi/mzizi-cli add qr-code",
       "files": [
         {
           "path": "components/registry/n1-tokens/qr-code.ts",
@@ -21539,7 +21550,8 @@
           "Byte mode (UTF-8), versions 1 to 40",
           "Error correction L, M, Q, H",
           "SVG path output, no inline style",
-          "Same matrix as the qrcode Rust crate"
+          "Same matrix as the qrcode Rust crate",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -25385,7 +25397,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "A metric card displaying a value with optional trend indicator, icon, and description.",
-      "docs": "Use it for: KPI dashboards with primary metrics, Revenue and growth indicators, User count and engagement metrics, Service health score displays, Analytics summary cards with trend.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add stats-card",
+      "docs": "Use it for: KPI dashboards with primary metrics, Revenue and growth indicators, User count and engagement metrics, Service health score displays, Analytics summary cards with trend.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add stats-card",
       "files": [
         {
           "path": "components/registry/n2-primitives/stats-card.tsx",
@@ -25396,7 +25408,11 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
         "useCases": [
@@ -25883,7 +25899,7 @@
       "categories": ["components", "primitives"],
       "dependencies": [],
       "description": "A responsive table component.",
-      "docs": "Use it for: Tabular data display (orders, users, products), Settings tables with key-value rows, Reference tables (pricing, specifications), Report tables with grouped rows, Simple data listings without heavy interactivity.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add table",
+      "docs": "Use it for: Tabular data display (orders, users, products), Settings tables with key-value rows, Reference tables (pricing, specifications), Report tables with grouped rows, Simple data listings without heavy interactivity.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add table",
       "files": [
         {
           "path": "components/registry/n2-primitives/table.tsx",
@@ -25894,7 +25910,11 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "components",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is, with no script"
+        ],
         "hasDemo": true,
         "owner": "framework",
         "useCases": [

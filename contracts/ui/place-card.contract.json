@@ -1,0 +1,288 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/place-card",
+  "title": "PlaceCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A place in a list or a grid: what it is, how far, what people give it and whether it is open. Its name is the link, and the whole card is the link's target.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-place-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PlaceCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-place-card",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The place."
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "required": false,
+      "description": "What kind of place it is."
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "required": false,
+      "description": "Where it is."
+    },
+    {
+      "name": "distance",
+      "type": "string",
+      "required": false,
+      "description": "How far, in words."
+    },
+    {
+      "name": "rating",
+      "type": "number",
+      "required": false,
+      "description": "What people give it, out of five. It is shown to one place: 4.3."
+    },
+    {
+      "name": "reviewCount",
+      "type": "number",
+      "required": false,
+      "description": "How many people gave one."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "priority",
+      "type": "boolean",
+      "required": false,
+      "description": "The picture is the first thing on the page, so it loads at once."
+    },
+    {
+      "name": "openNow",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether it is open now. Left out, nothing is said."
+    },
+    {
+      "name": "tierLabel",
+      "type": "string",
+      "required": false,
+      "description": "How sure it is that the place is who it says, in words beside the badge."
+    },
+    {
+      "name": "variant",
+      "type": "\"row\" | \"compact\"",
+      "required": false,
+      "default": "row",
+      "description": "A line of a list, or a tile of a grid.",
+      "values": ["row", "compact"]
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page. An address that is not a web address is left out."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ open?: string; closed?: string; rating?: string; ratingCount?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {rating} and {n} are filled in."
+    }
+  ],
+  "slots": [
+    {
+      "name": "badge",
+      "expects": "ui/mzizi-verified-badge",
+      "description": "The badge of the place, beside its name."
+    },
+    {
+      "name": "footer",
+      "description": "What is under it. It can hold buttons and links, and they stay their own."
+    }
+  ],
+  "behaviour": [
+    "The name is the link, and the link's target covers the card, so a screen reader hears one short link and a button in `footer` is still a button.",
+    "The picture says nothing the name does not, so it has no alternative text.",
+    "Pictures load when they are near the screen, unless `priority` is given.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A line with everything.",
+      "props": {
+        "name": "Mbare Musika",
+        "category": "Market",
+        "address": "Mbare, Harare",
+        "distance": "2 km",
+        "rating": 4.25,
+        "reviewCount": 1280,
+        "openNow": true,
+        "href": "/places/mbare",
+        "locale": "en-ZW"
+      }
+    },
+    "compact": {
+      "description": "A tile with a picture, closed.",
+      "props": {
+        "name": "Reps Theatre",
+        "variant": "compact",
+        "image": "/reps.webp",
+        "priority": true,
+        "rating": 4,
+        "openNow": false
+      }
+    },
+    "slots": {
+      "description": "With a badge and a button.",
+      "props": {
+        "name": "Gava's",
+        "tierLabel": "Identity verified"
+      },
+      "slots": {
+        "badge": "Verified",
+        "footer": "Call"
+      }
+    },
+    "plain": {
+      "description": "Only a name, and an address that runs a script.",
+      "props": {
+        "name": "A place",
+        "href": "javascript:alert(1)"
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "name": "Musika weMbare",
+        "openNow": true,
+        "rating": 5,
+        "headingLevel": 2,
+        "words": {
+          "open": "Yakavhurwa",
+          "rating": "{rating} pa5"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "link"],
+    "keyboard": [
+      "Tab reaches the link, and then what the page put in the card."
+    ],
+    "focus": ["The focus ring is drawn round the whole card."],
+    "aria": [
+      "The rating is said as a sentence: \"4.3 out of 5, from 1,280 reviews\".",
+      "Open and closed are words, not only colours."
+    ],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "1.4.3", "2.4.4", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--destructive-text",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--mineral-gold-text",
+      "--muted",
+      "--muted-foreground",
+      "--radius-unit",
+      "--ring",
+      "--space-card",
+      "--space-card-stack",
+      "--space-control-between",
+      "--status-success-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "A row puts what is at its end under the name where there is no room, and on a small phone its picture stands beside the first two lines only; a tile is as wide as its column."
+  ],
+  "contract": "contract\n  slot is \"mzizi-place-card\"\n  when default shows h3 \"Mbare Musika\"\n  when default shows span \"4.3 (1,280)\"\n  when default shows span \"4.3 out of 5, from 1,280 reviews\"\n  when compact shows span \"Closed\"\n  when localised shows span \"5.0 pa5\"\nend",
+  "checks": [
+    {
+      "say": "The name is the one link.",
+      "state": "default",
+      "select": "h3 > a[href=\"/places/mbare\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is no link.",
+      "state": "plain",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "The first picture loads at once.",
+      "state": "compact",
+      "select": "img[alt=\"\"][loading=\"eager\"][fetchpriority=\"high\"]",
+      "count": 1
+    },
+    {
+      "say": "What the page puts under it stands outside the link.",
+      "state": "slots",
+      "select": "a [data-slot=\"card-controls\"]",
+      "absent": true
+    },
+    {
+      "say": "Nothing is said of the hours where they are not known.",
+      "state": "plain",
+      "select": "[data-slot=\"place-open\"]",
+      "absent": true
+    },
+    {
+      "say": "What is on its way is busy.",
+      "state": "loading",
+      "select": "article[aria-busy=\"true\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

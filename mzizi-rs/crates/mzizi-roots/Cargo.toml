@@ -24,14 +24,14 @@ workspace = true
 # registry source).
 url = "2.5.4"
 # What sits under the parts and is not drawing: money, and the rules of each family.
-mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false, features = ["events"] }
+mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false, features = ["data", "events"] }
 # The rules for a failed part (`section_error`): logic only, with no dependency of its own.
 mzizi-resilience = { path = "../mzizi-resilience", version = "0.29.0" }
 mzizi-tokens = { path = "../mzizi-tokens", version = "0.29.0" }
-# `device-code` draws its QR code on the device, never through a network service. The encoder only:
-# default features off, so no `image`, `svg` or `pic` renderers come along (the component draws its
+# `qr-code`, `ticket_card` and `device-code` draw a QR code on the device, never through a network service. The encoder only:
+# default features off, so no `image`, `svg` or `pic` renderers come along (each draws its
 # own SVG), and the crate brings in no dependencies of its own.
-qrcode = { version = "0.14", default-features = false, optional = true }
+qrcode = { version = "0.14", default-features = false }
 # `mzizi-deep-link-handler` matches a URL against a table of routes.
 regex = { version = "1", optional = true }
 
@@ -39,8 +39,8 @@ regex = { version = "1", optional = true }
 # The whole design system, looking as Mzizi draws it. `default-features = false` keeps the element
 # tree and the N2 primitives; add the parts you need.
 default = ["ui", "brand", "shell", "tailwind"]
-# The device pairing code, the one N2 primitive with a dependency of its own (the QR encoder).
-ui = ["dep:qrcode", "dep:js-sys"]
+# The device pairing code, the one N2 primitive that reads a clock (`js-sys`, in a browser).
+ui = ["dep:js-sys"]
 # N3 brand components.
 brand = []
 # N7 app shell (`regex`, for deep links).

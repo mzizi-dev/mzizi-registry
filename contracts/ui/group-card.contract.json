@@ -1,0 +1,309 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/group-card",
+  "title": "GroupCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A circle of people: who is in it, how busy it is and what they talk about, with the way in. Joining is a plain form.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-group-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/GroupCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-group-card",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The group."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "What it is about. Two lines are shown."
+    },
+    {
+      "name": "memberCount",
+      "type": "number",
+      "required": true,
+      "description": "How many people are in it."
+    },
+    {
+      "name": "members",
+      "type": "{ name: string; avatarUrl?: string }[]",
+      "required": false,
+      "description": "A few of them. Five are shown."
+    },
+    {
+      "name": "topics",
+      "type": "string[]",
+      "required": false,
+      "description": "What they talk about. Three are shown."
+    },
+    {
+      "name": "activity",
+      "type": "\"quiet\" | \"active\" | \"buzzing\"",
+      "required": false,
+      "description": "How busy it is. Left out, nothing is said.",
+      "values": ["quiet", "active", "buzzing"]
+    },
+    {
+      "name": "privacy",
+      "type": "\"open\" | \"closed\" | \"secret\"",
+      "required": false,
+      "default": "open",
+      "description": "Who can come in.",
+      "values": ["open", "closed", "secret"]
+    },
+    {
+      "name": "coverUrl",
+      "type": "string",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "joined",
+      "type": "boolean",
+      "required": false,
+      "description": "The reader is in it."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form to come in or leave goes. Without it there is none."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page. An address that is not a web address is left out."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ open?: string; closed?: string; secret?: string; quiet?: string; active?: string; buzzing?: string; member?: string; members?: string; join?: string; ask?: string; leave?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The form sends `membership` as `join`, as `ask` where the group is closed, or as `leave` where the reader is in it.",
+    "A secret group shows no way in to somebody who is not in it.",
+    "The name is the link, and the link's target covers the card; the button is outside it.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "An open group.",
+      "props": {
+        "name": "Harare Runners",
+        "description": "Every Saturday at six, from the Avenues.",
+        "memberCount": 1204,
+        "members": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube",
+            "avatarUrl": "/rudo.webp"
+          }
+        ],
+        "topics": ["Running", "Health", "Harare", "Races"],
+        "activity": "buzzing",
+        "coverUrl": "/runners.webp",
+        "action": "/circles/1",
+        "href": "/circles/1",
+        "locale": "en-ZW"
+      }
+    },
+    "joined": {
+      "description": "The reader is in it.",
+      "props": {
+        "name": "Book club",
+        "memberCount": 1,
+        "joined": true,
+        "action": "/circles/2"
+      }
+    },
+    "closed": {
+      "description": "It asks first.",
+      "props": {
+        "name": "Stokvel",
+        "memberCount": 12,
+        "privacy": "closed",
+        "action": "/circles/3"
+      }
+    },
+    "secret": {
+      "description": "Only who is invited.",
+      "props": {
+        "name": "Family",
+        "memberCount": 9,
+        "privacy": "secret",
+        "action": "/circles/4"
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true,
+        "name": "",
+        "memberCount": 0
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "name": "Vamhanyi",
+        "memberCount": 30,
+        "action": "/c",
+        "words": {
+          "members": "Nhengo {n}",
+          "open": "Yakavhurika",
+          "join": "Pinda"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "article",
+      "heading",
+      "link",
+      "list (the topics)",
+      "form",
+      "button"
+    ],
+    "keyboard": ["Tab reaches the link, and then the button."],
+    "focus": [
+      "The focus ring is drawn round the whole card for the link, and round the button for the button."
+    ],
+    "aria": [
+      "The button says which group it is for: \"Join Harare Runners\".",
+      "The faces are hidden, because the number of people is said in words."
+    ],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "2.4.4", "2.4.6", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--destructive",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--lh-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--radius-unit",
+      "--ring",
+      "--secondary",
+      "--secondary-foreground",
+      "--size-control",
+      "--size-control-icon",
+      "--size-control-lg",
+      "--size-control-sm",
+      "--space-card",
+      "--space-card-stack",
+      "--space-chip-x-dense",
+      "--space-control-between",
+      "--space-control-gap",
+      "--space-control-gap-dense",
+      "--space-control-x",
+      "--space-control-x-dense",
+      "--space-pill-gap",
+      "--space-pill-x",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["As wide as its column; the facts and the topics wrap."],
+  "contract": "contract\n  slot is \"mzizi-group-card\"\n  when default shows h3 \"Harare Runners\"\n  when default shows span \"1,204 members\"\n  when joined shows span \"1 member\"\n  when closed shows button \"Ask to join\"\n  when localised shows span \"Nhengo 30\"\nend",
+  "checks": [
+    {
+      "say": "Joining is a form.",
+      "state": "default",
+      "select": "form[method=\"post\"][action=\"/circles/1\"] > button[name=\"membership\"][value=\"join\"]",
+      "count": 1
+    },
+    {
+      "say": "Somebody in it can leave.",
+      "state": "joined",
+      "select": "button[value=\"leave\"]",
+      "count": 1
+    },
+    {
+      "say": "A closed group asks.",
+      "state": "closed",
+      "select": "button[value=\"ask\"]",
+      "count": 1
+    },
+    {
+      "say": "A secret one shows no way in.",
+      "state": "secret",
+      "select": "form",
+      "absent": true
+    },
+    {
+      "say": "Three topics at most.",
+      "state": "default",
+      "select": "[data-slot=\"group-topics\"] > li",
+      "count": 3
+    },
+    {
+      "say": "The faces are for the eye.",
+      "state": "default",
+      "select": "[data-slot=\"avatar-group\"][aria-hidden=\"true\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

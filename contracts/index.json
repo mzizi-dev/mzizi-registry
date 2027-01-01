@@ -284,11 +284,11 @@
     {
       "name": "app/bar-chart",
       "title": "BarChart",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "file": "app/bar-chart.contract.json",
       "astro": "app-bar-chart",
       "tsx": "app-bar-chart",
-      "rs": null
+      "rs": "app-bar-chart"
     },
     {
       "name": "app/button",
@@ -1009,6 +1009,123 @@
       "astro": "mzizi-map-sheet",
       "tsx": "mzizi-map-sheet",
       "rs": "mzizi-map-sheet"
+    },
+    {
+      "name": "ui/rsvp-button",
+      "title": "RsvpButton",
+      "version": "1.0.0",
+      "file": "ui/rsvp-button.contract.json",
+      "astro": "mzizi-rsvp-button",
+      "tsx": null,
+      "rs": "mzizi-rsvp-button"
+    },
+    {
+      "name": "ui/ticket-card",
+      "title": "TicketCard",
+      "version": "1.0.0",
+      "file": "ui/ticket-card.contract.json",
+      "astro": "mzizi-ticket-card",
+      "tsx": null,
+      "rs": "mzizi-ticket-card"
+    },
+    {
+      "name": "ui/programme-item",
+      "title": "ProgrammeItem",
+      "version": "1.0.0",
+      "file": "ui/programme-item.contract.json",
+      "astro": "mzizi-programme-item",
+      "tsx": null,
+      "rs": "mzizi-programme-item"
+    },
+    {
+      "name": "ui/place-card",
+      "title": "PlaceCard",
+      "version": "1.0.0",
+      "file": "ui/place-card.contract.json",
+      "astro": "mzizi-place-card",
+      "tsx": null,
+      "rs": "mzizi-place-card"
+    },
+    {
+      "name": "ui/listing-card",
+      "title": "ListingCard",
+      "version": "1.0.0",
+      "file": "ui/listing-card.contract.json",
+      "astro": "mzizi-listing-card",
+      "tsx": null,
+      "rs": "mzizi-listing-card"
+    },
+    {
+      "name": "ui/group-card",
+      "title": "GroupCard",
+      "version": "1.0.0",
+      "file": "ui/group-card.contract.json",
+      "astro": "mzizi-group-card",
+      "tsx": null,
+      "rs": "mzizi-group-card"
+    },
+    {
+      "name": "ui/review-card",
+      "title": "ReviewCard",
+      "version": "1.0.0",
+      "file": "ui/review-card.contract.json",
+      "astro": "mzizi-review-card",
+      "tsx": null,
+      "rs": "mzizi-review-card"
+    },
+    {
+      "name": "ui/content-composer",
+      "title": "ContentComposer",
+      "version": "1.0.0",
+      "file": "ui/content-composer.contract.json",
+      "astro": "mzizi-content-composer",
+      "tsx": null,
+      "rs": "mzizi-content-composer"
+    },
+    {
+      "name": "ui/leaderboard-row",
+      "title": "LeaderboardRow",
+      "version": "1.0.0",
+      "file": "ui/leaderboard-row.contract.json",
+      "astro": "mzizi-leaderboard-row",
+      "tsx": null,
+      "rs": "mzizi-leaderboard-row"
+    },
+    {
+      "name": "ui/stats-card",
+      "title": "StatsCard",
+      "version": "1.0.0",
+      "file": "ui/stats-card.contract.json",
+      "astro": "stats-card",
+      "tsx": null,
+      "rs": "stats-card"
+    },
+    {
+      "name": "ui/table",
+      "title": "Table",
+      "version": "1.0.0",
+      "file": "ui/table.contract.json",
+      "astro": "table",
+      "tsx": null,
+      "rs": "table"
+    },
+    {
+      "name": "ui/timeline",
+      "title": "Timeline",
+      "version": "1.0.0",
+      "file": "ui/timeline.contract.json",
+      "astro": "mzizi-timeline",
+      "tsx": null,
+      "rs": "mzizi-timeline"
+    },
+    {
+      "name": "ui/qr-code",
+      "title": "QrCode",
+      "version": "1.0.0",
+      "file": "ui/qr-code.contract.json",
+      "astro": "qr-code",
+      "tsx": null,
+      "rs": "qr-code"
     }
   ]
 }

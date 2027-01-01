@@ -247,11 +247,12 @@ fn leak(s: &str) -> &'static str {
     Box::leak(s.to_owned().into_boxed_str())
 }
 
-/// The contract text with its class clauses removed: `class contains …` on a `when` or a bare line.
+/// The contract text with its class clauses removed: `class contains …` on a `when` or a bare line, and
+/// `min_height`, which is read from classes as a density row is.
 fn unstyled(contract: &str) -> String {
     contract
         .lines()
-        .filter(|line| !line.contains("class contains"))
+        .filter(|line| !line.contains("class contains") && !line.contains(" min_height "))
         .collect::<Vec<_>>()
         .join("\n")
 }
@@ -267,7 +268,7 @@ fn names_a_class(selector: &str) -> bool {
             _ => {}
         }
     }
-    unquoted.contains('.')
+    unquoted.contains('.') || unquoted.contains("[class")
 }
 
 fn state_names(contract: &Value, which: Option<&str>) -> Vec<String> {
@@ -312,7 +313,8 @@ fn run_check(name: &str, contract: &Value, case: &Case, check: &Value) {
                 "{name} [{state}]: {say} (nothing matched)"
             );
             for e in &hits {
-                for (k, v) in attrs {
+                // An unstyled build has no classes: its look is in the sheet.
+                for (k, v) in attrs.iter().filter(|(k, _)| *k != "class") {
                     match v {
                         Value::String(s) => {
                             assert_eq!(e.attr(k), Some(s.as_str()), "{name} [{state}]: {say}")
@@ -387,7 +389,7 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
             RENDERED.contains(&registry)
                 || payment::RENDERED.contains(&registry)
                 || map::RENDERED.contains(&registry)
-                || events::RENDERED.contains(&registry),
+                || events::CONTRACTS.iter().any(|(name, _)| *name == registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(

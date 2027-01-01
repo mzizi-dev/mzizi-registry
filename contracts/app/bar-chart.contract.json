@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bar-chart",
   "title": "BarChart",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "node": 2,
   "kind": "pattern",
   "summary": "A bar chart rendered on the server as plain HTML: columns over time or labelled rows, the exact figures in a real table under \"Show the figures\", following the theme through tokens.",
@@ -17,7 +17,10 @@
       "registry": "app-bar-chart",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-bar-chart",
+      "identity": "contract"
+    },
     "related": ["chart"]
   },
   "props": [

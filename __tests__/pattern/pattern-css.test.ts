@@ -87,7 +87,9 @@ describe("tokens.css is values only", () => {
       const inner = rules(r.body);
       // what a device asks for holds in both themes, so it is set on each theme's own rule
       if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
-        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        expect(inner.map((x) => x.prelude)).toEqual([
+          ':root, [data-theme="dark"], :root:not([data-theme])',
+        ]);
         continue;
       }
       expect(
@@ -193,9 +195,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     "mzizi-settings-group.tsx",
     "mzizi-settings-row.tsx",
   ]
-    .map((file) =>
-      readFileSync(registryFile(file), "utf8"),
-    )
+    .map((file) => readFileSync(registryFile(file), "utf8"))
     .join("\n");
 
   test("every slot it targets is one that the components emit", () => {
@@ -299,8 +299,23 @@ describe.each([
   ],
   [
     "mzizi-events.css",
-    "n3-brand/mzizi-registration-card.rs",
+    "n3-brand/mzizi-registration-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-ticket-card.rs n3-brand/mzizi-programme-item.rs n1-tokens/qr-code.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["registration-tier"],
+  ],
+  [
+    "mzizi-parts.css",
+    "n1-tokens/qr-code.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    [],
+  ],
+  [
+    "mzizi-cards.css",
+    "n3-brand/mzizi-place-card.rs n3-brand/mzizi-listing-card.rs n3-brand/mzizi-group-card.rs n3-brand/mzizi-review-card.rs n3-brand/mzizi-content-composer.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["composer-text"],
+  ],
+  [
+    "mzizi-data.css",
+    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["chart-figures"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
@@ -337,10 +352,14 @@ describe.each([
       const body = new RegExp(
         `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(css)![1]!;
-      expect(
-        Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
-        slot,
-      ).toBeGreaterThanOrEqual(45);
+      // A control's own height, or the token that is one: 45px on touch, less on a mouse.
+      const height = /min-height: (?:([\d.]+)rem|var\((--[\w-]+)\))/.exec(
+        body,
+      )!;
+      const touch = new RegExp(`\\n  ${height[2]}: ([\\d.]+)rem`).exec(tokens);
+      expect(Number(height[1] ?? touch![1]) * 16, slot).toBeGreaterThanOrEqual(
+        45,
+      );
     }
   });
 });
@@ -502,9 +521,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       "mzizi-bottom-nav.tsx",
       "mzizi-update-prompt.tsx",
     ])
-      expect(
-        readFileSync(registryFile(f), "utf8"),
-      ).not.toContain("data-look");
+      expect(readFileSync(registryFile(f), "utf8")).not.toContain("data-look");
   });
 });
 
@@ -608,6 +625,9 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-parts",
+    "mzizi-cards",
+    "mzizi-data",
     "mzizi-events",
     "mzizi-status",
   ])(
