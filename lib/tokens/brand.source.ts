@@ -214,7 +214,7 @@ export const semanticColors: BrandColorToken[] = [
   {
     name: "brand-accent",
     usage:
-      "A second brand colour for accent fills and the page wash, with --brand-accent-foreground on it. It follows --primary unless a product names one (Mukoko Circles: terracotta). Actions take --primary. Distinct from the semantic --accent (a pale fill for hover/selected states).",
+      "A second brand colour for accent fills and the page wash, with --brand-accent-foreground on it. It follows --primary unless a product names one; none does today. Actions take --primary. Distinct from the semantic --accent (a pale fill for hover/selected states).",
     colorType: "semantic",
     darkValue: "#FFD740",
     lightValue: "#7A5C00",

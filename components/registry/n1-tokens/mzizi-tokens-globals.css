@@ -2114,6 +2114,15 @@
 [data-shared-part] {
   --primary: var(--shared);
   --primary-foreground: var(--shared-foreground);
+  /* These follow --primary, but a custom property is worked out where it is declared, so a part
+   * inside an app would inherit the app's. Say them again here. */
+  --accent: color-mix(in oklab, var(--primary) 12%, var(--base));
+  --brand-accent: var(--primary);
+  --brand-accent-foreground: var(--primary-foreground);
+  --app-accent: var(--primary);
+  --app-accent-foreground: var(--primary-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════

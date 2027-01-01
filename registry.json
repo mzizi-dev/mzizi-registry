@@ -9969,7 +9969,7 @@
       "categories": ["assets"],
       "dependencies": [],
       "description": "The kweli favicon: the kweli mark (a shield with a tick) at 32px, mono in tanzanite, switching between the light-surface and dark-surface tanzanite with prefers-color-scheme. Kweli's own shipped favicon (mukoko-dev/kweli). Installs into public/favicon.svg; link it with <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">.",
-      "docs": "Use it for: The kweli.mukoko.com browser tab icon, Bookmarks and pinned tabs.\nIncludes: 32px vector favicon, Follows prefers-color-scheme: malachite #004d40 on light, #64ffda on dark, The kweli mark, unchanged.\nAccessibility: Decorative: the page <title> names the site.\nInstall: npx @nyuchi/mzizi-cli add kweli-favicon",
+      "docs": "Use it for: The kweli.mukoko.com browser tab icon, Bookmarks and pinned tabs.\nIncludes: 32px vector favicon, Follows prefers-color-scheme: tanzanite #4b0082 on light, #b388ff on dark, The kweli mark, unchanged.\nAccessibility: Decorative: the page <title> names the site.\nInstall: npx @nyuchi/mzizi-cli add kweli-favicon",
       "files": [
         {
           "path": "components/registry/assets/kweli-favicon.svg",
@@ -9982,7 +9982,7 @@
         "collection": "assets",
         "features": [
           "32px vector favicon",
-          "Follows prefers-color-scheme: malachite #004d40 on light, #64ffda on dark",
+          "Follows prefers-color-scheme: tanzanite #4b0082 on light, #b388ff on dark",
           "The kweli mark, unchanged"
         ],
         "owner": "mzizi",
@@ -10092,7 +10092,7 @@
       "categories": ["assets"],
       "dependencies": [],
       "description": "The kweli mark for dark grounds: a shield with a tick, for verified presence, drawn mono in tanzanite (Mukoko's colour, #b388ff). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The kweli mark on dark grounds, App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Malachite, kweli's mineral (mukoko mini-app variant), role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its dark ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-dark",
+      "docs": "Use it for: The kweli mark on dark grounds, App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Tanzanite, Mukoko's colour, which kweli wears as a supportive app, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its dark ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-dark",
       "files": [
         {
           "path": "components/registry/assets/kweli-mark-dark.svg",
@@ -10108,7 +10108,7 @@
         "collection": "assets",
         "features": [
           "Vector SVG master",
-          "Malachite, kweli's mineral (mukoko mini-app variant)",
+          "Tanzanite, Mukoko's colour, which kweli wears as a supportive app",
           "role=\"img\" with a <title>"
         ],
         "owner": "mzizi",
@@ -10128,7 +10128,7 @@
       "categories": ["assets"],
       "dependencies": [],
       "description": "The kweli mark for light grounds (background, card): a shield with a tick, for verified presence, drawn mono in tanzanite (Mukoko's colour, #4b0082). Kweli's own shipped artwork (mukoko-dev/kweli), not redrawn. A vector SVG master; installs into public/brand/. Never recolour or redraw it.",
-      "docs": "Use it for: The kweli mark on light grounds (background, card), App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Malachite, kweli's mineral (mukoko mini-app variant), role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its light ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-light",
+      "docs": "Use it for: The kweli mark on light grounds (background, card), App icons and lockups, Headers and footers on kweli.mukoko.com.\nIncludes: Vector SVG master, Tanzanite, Mukoko's colour, which kweli wears as a supportive app, role=\"img\" with a <title>.\nAccessibility: role=\"img\" and aria-label=\"kweli\", Stroke clears 3:1 on its light ground.\nInstall: npx @nyuchi/mzizi-cli add kweli-mark-light",
       "files": [
         {
           "path": "components/registry/assets/kweli-mark-light.svg",
@@ -10144,7 +10144,7 @@
         "collection": "assets",
         "features": [
           "Vector SVG master",
-          "Malachite, kweli's mineral (mukoko mini-app variant)",
+          "Tanzanite, Mukoko's colour, which kweli wears as a supportive app",
           "role=\"img\" with a <title>"
         ],
         "owner": "mzizi",

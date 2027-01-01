@@ -2689,6 +2689,15 @@ ${brandBlocks(heritage, experimental)}
 [data-shared-part] {
   --primary: var(--shared);
   --primary-foreground: var(--shared-foreground);
+  /* These follow --primary, but a custom property is worked out where it is declared, so a part
+   * inside an app would inherit the app's. Say them again here. */
+  --accent: color-mix(in oklab, var(--primary) 12%, var(--base));
+  --brand-accent: var(--primary);
+  --brand-accent-foreground: var(--primary-foreground);
+  --app-accent: var(--primary);
+  --app-accent-foreground: var(--primary-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -2759,6 +2768,7 @@ export function renderGlobalsJson(
       metric: "APCA Lc 75 as text on surfaces.base",
     };
   };
+  const shades = appShades(families, tier);
   const aaOf = (name: string, canonL: string, canonD: string) => ({
     light: tier.get(name)?.light?.hex ?? canonL.toUpperCase(),
     dark: tier.get(name)?.dark?.hex ?? canonD.toUpperCase(),
@@ -2851,7 +2861,7 @@ export function renderGlobalsJson(
     muted: {
       light: MUTED[0],
       dark: MUTED[1],
-      usage: "Deepest inset fill — not a ladder rung",
+      usage: "Quiet fill: initials, a loading photo, a chip, a track. Not a ladder rung",
     },
     text: {
       primary: {
@@ -2924,18 +2934,23 @@ export function renderGlobalsJson(
           throw new Error(
             `brand ${brand} names unknown palette family "${mineral}"`,
           );
+        // A row with a `shade` wears its own mix, as in the stylesheet.
+        const shade = shades.find((x) => x.name === brand);
+        const worn = shade
+          ? { light: shade.light.toUpperCase(), dark: shade.dark.toUpperCase() }
+          : aaOf(mineral, m.lightHex, m.darkHex);
         return [
           brand,
           {
             mineral,
             source,
-            primary: aaOf(mineral, m.lightHex, m.darkHex),
+            primary: worn,
             ring: aaOf(
               "cobalt",
               minerals.find((x) => x.name === "cobalt")!.lightHex,
               minerals.find((x) => x.name === "cobalt")!.darkHex,
             ),
-            brandAccent: aaOf(mineral, m.lightHex, m.darkHex),
+            brandAccent: worn,
             accent: {
               $derived: "color-mix(in oklab, primary 12%, surfaces.base)",
             },

@@ -530,6 +530,7 @@ a[data-slot="mzizi-settings-row"] {
     inset: 0 0.875rem auto;
     border-top: 1px solid var(--border);
   }
+  & > li + li:has([data-slot="profile-row-icon"])::before { inset-inline-start: 2.9375rem; }
   & + [data-slot="save-status"] { padding: 0.5625rem 0.875rem; }
 }
 

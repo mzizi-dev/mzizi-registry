@@ -88,6 +88,8 @@ describe("shared parts", () => {
     const block = CSS.match(/\[data-shared-part\] \{([^}]*)\}/)?.[1] ?? ""
     expect(block).toContain("--primary: var(--shared)")
     expect(block).toContain("--primary-foreground: var(--shared-foreground)")
+    // Everything worked out from --primary is said again, or a part would inherit the app's.
+    for (const name of ["accent", "brand-accent", "app-accent", "sidebar-primary"]) expect(block, name).toContain(`--${name}: `)
     // After the brand blocks, so an app's own colour never wins inside a shared part.
     expect(CSS.indexOf("[data-shared-part]")).toBeGreaterThan(CSS.lastIndexOf("[data-brand="))
   })

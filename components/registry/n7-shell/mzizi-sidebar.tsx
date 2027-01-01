@@ -391,8 +391,8 @@ export function MziziSidebar({
                         {item.badge != null && (
                           <SidebarMenuBadge className={cn(
                               folds && "right-[45px]",
-                              // In the middle of a row of 45px, and of 33px under a mouse.
-                              "bg-primary/15 font-semibold text-foreground peer-data-[size=default]/menu-button:top-[11px] md:pointer-fine:peer-data-[size=default]/menu-button:top-1"
+                              // In the middle of a row of 45px, and of 36px under a mouse.
+                              "bg-primary/15 font-semibold text-foreground peer-data-[size=default]/menu-button:top-[11px] md:pointer-fine:peer-data-[size=default]/menu-button:top-1.5"
                             )}>
                             {item.badge}
                           </SidebarMenuBadge>
