@@ -3,6 +3,7 @@
   "shell": {
     "title": "Shell",
     "description": "The frame round an app: the Bundu header, the sidebar, the phone menu, the footer, the account panel, and what shows when the app is offline, has an update or fails.",
+    "family": "navigation",
     "node": 7,
     "nodeLabel": "shell",
     "package": "@bundu/ui/sets/shell",
@@ -30,6 +31,7 @@
   "profile": {
     "title": "Profile",
     "description": "A person's own Profile and Settings pages: the card with the band of hexagons, the tabs, and the rows and groups inside them.",
+    "family": "account",
     "node": 13,
     "nodeLabel": "identity",
     "package": "@bundu/identity",
@@ -48,6 +50,7 @@
   "chat": {
     "title": "Chat",
     "description": "A conversation between people or with an assistant: the list of conversations, a message with its receipt, and the box it is written in.",
+    "family": "chat",
     "node": 6,
     "nodeLabel": "pages",
     "package": "@bundu/ui/sets/chat",
@@ -64,6 +67,7 @@
   "tasks": {
     "title": "Tasks",
     "description": "Tasks as a list or a board: the task, its column, the search box above them, and the menu and panel that open from one.",
+    "family": "work",
     "node": 6,
     "nodeLabel": "pages",
     "package": "@bundu/ui/sets/tasks",
@@ -81,6 +85,7 @@
   "payments": {
     "title": "Payments",
     "description": "Paying for something, from what it costs to the receipt: the order, the ways to pay, how the payment is going, and what a person keeps.",
+    "family": "commerce",
     "node": 6,
     "nodeLabel": "pages",
     "package": "@bundu/ui/sets/payments",
@@ -96,6 +101,7 @@
   "events": {
     "title": "Events",
     "description": "Finding an event or a place and saying you will be there: search and categories, the results, one event's page, the RSVP button and the ticket.",
+    "family": "events",
     "node": 6,
     "nodeLabel": "pages",
     "package": "@bundu/ui/sets/events",

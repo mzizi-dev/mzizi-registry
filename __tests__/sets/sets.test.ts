@@ -6,6 +6,7 @@ import { describe, expect, test } from "vitest"
 import { readComponents } from "@/lib/registry"
 import { documentFor } from "@/scripts/serve-registry"
 import registry from "@/registry.json"
+import { componentFamilies, familyOf } from "@/lib/component-families"
 import setsJson from "@/lib/sets.json"
 
 const { $comment: _, ...sets } = setsJson
@@ -91,4 +92,11 @@ describe("what an installer gets", () => {
     const doc = documentFor("astro", "ui-variants") as { dependencies?: string[] }
     expect(doc.dependencies ?? []).not.toContain("@bundu/ui")
   })
+})
+
+test("a set is the starter list of one family, and is filed there", () => {
+  for (const [name, set] of Object.entries(sets)) {
+    expect(familyOf(name), name).toBe(set.family)
+    expect(componentFamilies.some((f) => f.id === set.family)).toBe(true)
+  }
 })

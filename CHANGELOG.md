@@ -24,6 +24,18 @@ Refs #976. `mz add` can take a set: `shell`, `profile`, `chat`, `tasks`, `paymen
 
 An app that installs one of these parts again gets one or more stylesheets with it.
 
+### Added — every item has a family, which says what it is for (2027-01-01, #975)
+
+Refs #974. `lib/component-families.json` puts each of the 741 items in one of 22 families, such as commerce, chat or overlays, in three groups: building blocks, product parts and platform. `pnpm registry:catalog --family commerce` lists every part about money, whichever node it is in. A new item needs a line there: a test fails when one has no family, two families or no node. Names that open pull requests are about to add, such as `invoice`, `docs-shell` and `deadline`, have their family already, under `upcoming`. Nodes, install names, install paths and the API are unchanged.
+
+### Changed — every component says to install with `mz add`, and the skills are 0.40.0 (2027-01-01)
+
+Closes #970. Refs mzizi-dev/agent-tools#523.
+
+- **Each component's `docs` text** ends with `npx @nyuchi/mzizi-cli add <name>`, which writes the Astro or React build that fits the project, or names the crate in a Rust one. It was the shadcn line, which writes the React build only. The base layer and the theme keep the shadcn line, because `mz` has no installer for them.
+- **The bundled agent skills** are `@nyuchi/mzizi-skills` 0.40.0. They were 0.33.0, so `/v1/skills` was seven releases behind npm.
+- No component's code changes.
+
 ### Changed — every part draws its edge, its hover and its shadow the same way (2027-01-01, #968)
 
 Refs #968. Two screens built from the registry did not feel like one: a card had one of three edges, a row under a pointer vanished in dark, and shadows were typed by hand. No part is added or removed, and the only new props are `edge` and `tone` on `Card`. The header's coloured capsule, the hexagon cover, the underlined tabs and the mineral strip stay as they are.
