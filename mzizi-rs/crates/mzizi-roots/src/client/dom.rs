@@ -132,9 +132,20 @@ impl<A: App + 'static> Mounted<A> {
         let patches = diff(&self.drawn.borrow(), &new);
         *self.drawn.borrow_mut() = new;
         self.drawing.set(true);
-        let done = patches
-            .iter()
-            .all(|patch| apply(&self.root, patch).is_some());
+        // An element that is given `autofocus` takes the focus once everything is in place, because
+        // what it stands in may have been hidden until now.
+        let mut asks = None;
+        let done = patches.iter().all(|patch| {
+            if let Patch::Set(path, name, _) = patch
+                && name == "autofocus"
+            {
+                asks = node_at(&self.root, path);
+            }
+            apply(&self.root, patch).is_some()
+        });
+        if let Some(asks) = asks {
+            focus(&asks);
+        }
         self.drawing.set(false);
         if !done {
             // Something else changed the page, so the places no longer fit.

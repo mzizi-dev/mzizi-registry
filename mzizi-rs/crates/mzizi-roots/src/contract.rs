@@ -5,7 +5,7 @@
 //! clause, so a port in another template language can prove it is the same component:
 //!
 //! ```
-//! use mzizi_roots::brand::mzizi_empty_state::CONTRACT;
+//! use mzizi_roots::components::empty_state::CONTRACT;
 //! use mzizi_roots::contract::{Case, Rendered};
 //!
 //! // The page your own templates write, in each state the contract names.
@@ -1213,7 +1213,10 @@ impl<'a> Case<'a> {
         };
         let mut used: Vec<&str> = Vec::new();
         for (state, rendered) in &self.states {
-            if rendered.attr("data-slot") != slot {
+            // A contract that gives a state a slot of its own says which, and that clause is held below.
+            let own = format!("when {state} slot is ");
+            let has_own = self.contract.lines().any(|l| l.trim().starts_with(&own));
+            if !has_own && rendered.attr("data-slot") != slot {
                 out.push(format!("the `{state}` state renders a different data-slot"));
             }
             for e in rendered.elements() {

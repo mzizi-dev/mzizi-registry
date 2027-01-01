@@ -88,7 +88,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         .list()
         .iter()
         .map(|item| {
-            let item = given.of(item);
+            let item = given.reading(item);
             let date = item.need("date")?;
             Ok(Item {
                 day: Day::parse(&date).ok_or_else(|| {

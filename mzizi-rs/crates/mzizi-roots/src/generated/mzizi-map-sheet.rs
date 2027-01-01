@@ -123,7 +123,7 @@ impl RenderProps {
 pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     let layers = given.props.get("layers").list().iter();
     let layers = layers.map(|l| {
-        let l = given.of(l);
+        let l = given.reading(l);
         Ok(MapLayer {
             id: l.need("id")?,
             label: l.need("label")?,
@@ -132,7 +132,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     });
     let legend = match given.props.get("legend") {
         Json::Null => None,
-        scale => Some(read_legend(given.of(scale))?),
+        scale => Some(read_legend(given.reading(scale))?),
     };
     Ok(RenderProps {
         unit: given.some("unit"),
@@ -155,7 +155,7 @@ fn read_legend(given: Given<'_>) -> Result<MapLegend, Error> {
     let stops = given.props.get("stops").list().iter();
     let stops = stops.map(|s| {
         Ok(LegendStop {
-            color: given.of(s).need("color")?,
+            color: given.reading(s).need("color")?,
             at: s.get("at").decimal().map(Decimal::near),
         })
     });

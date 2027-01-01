@@ -101,7 +101,7 @@ pub struct RenderProps {
 pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     let steps = given.props.get("steps").list().iter();
     let steps = steps.map(|s| {
-        let s = given.of(s);
+        let s = given.reading(s);
         Ok(TimelineStep {
             label: s.need("label")?,
             value_text: s.need("valueText")?,
@@ -109,7 +109,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
             current: s.flag("current"),
         })
     });
-    let words = given.of(given.props.get("labels"));
+    let words = given.reading(given.props.get("labels"));
     let own = TimelineLabels::default();
     // The nearest step there is: a clock can be a little before the first, or between two.
     let value = given.props.get("value").decimal();

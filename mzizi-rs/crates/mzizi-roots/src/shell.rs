@@ -12,8 +12,7 @@
 #[path = "generated/mzizi-connectivity-bar.rs"]
 pub mod mzizi_connectivity_bar;
 
-#[path = "generated/mzizi-update-prompt.rs"]
-pub mod mzizi_update_prompt;
+pub use crate::components::update_prompt as mzizi_update_prompt;
 
 #[path = "generated/mzizi-deep-link-handler.rs"]
 pub mod mzizi_deep_link_handler;

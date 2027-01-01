@@ -13,8 +13,8 @@
  * --primary, or the mineral AppShell is given as `accent`. An app may set it.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; the last two have a fallback):
- *   --background --border --card --elevation-2xl --elevation-lg --foreground
- *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
+ *   --background --border --card --elevation-2xl --elevation-lg --elevation-soft
+ *   --foreground --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
  *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta
  *   --muted --muted-foreground --popover --popover-foreground --primary
  *   --primary-foreground --ring --secondary --space-page-x
@@ -497,9 +497,10 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid var(--muted-foreground);
   border-radius: 17px;
   background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   color: var(--foreground);
   line-height: 1.5;
 }
@@ -509,8 +510,9 @@
   background-color: color-mix(in oklab, var(--primary) 12%, transparent);
   & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
 }
-/* The button goes under the words only when they have less than 7rem beside it. */
-[data-slot="notice-text"] { flex: 1 1 7rem; min-width: 0; overflow-wrap: anywhere; }
+/* The button goes under the words, as wide as the notice, when it leaves them less than 12.5rem, and they go under the
+   picture when that leaves them less than 9.5rem. */
+[data-slot="notice-text"] { flex: 999 1 min(12.5rem, max(100% - 3.5rem, 9.5rem)); max-width: 42rem; min-width: 0; overflow-wrap: anywhere; }
 [data-slot="notice-title"],
 [data-slot="notice-summary"] { margin: 0; }
 [data-slot="notice-title"] { font-weight: 600; }
@@ -520,13 +522,14 @@
   box-sizing: border-box;
   align-items: center;
   min-height: 2.8125rem;
+  flex: 1 0 auto;
+  justify-content: center;
   margin: 0;
-  margin-inline-start: auto;
   padding: 0.4375rem 1.0625rem;
   border: 0;
   border-radius: 9999px;
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
   font: inherit;
   font-weight: 500;
   text-decoration-line: none;
@@ -545,13 +548,15 @@
   max-width: 24rem;
   margin-inline: auto;
   padding: 1.0625rem;
-  border: 1px solid var(--border);
   border-radius: 17px;
   background-color: var(--popover);
   color: var(--foreground);
   font-size: 0.875rem;
   line-height: 1.5;
+  /* Its lift sets it apart from the page; a person's own settings bring the edge. */
   box-shadow: var(--elevation-2xl);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  @media (prefers-contrast: more) { outline: 1px solid; outline-offset: -1px; }
   &[data-size="compact"] {
     display: flex;
     align-items: center;
@@ -569,7 +574,6 @@
     margin: -1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     padding: 0; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */
     overflow: hidden;
-    border: 0;
     clip-path: inset(50%);
   }
 }
@@ -601,6 +605,7 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
 
 [data-slot="update-prompt-actions"] {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5625rem;
   margin-top: 0.75rem;
   &[hidden] { display: none; }

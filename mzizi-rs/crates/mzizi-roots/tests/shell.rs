@@ -11,9 +11,6 @@
 use std::fs;
 
 use mzizi_roots::shell::mzizi_connectivity_bar::ConnectionState;
-use mzizi_roots::shell::mzizi_update_prompt::{
-    UpdatePromptSize, body_text, entrance_style, prompt_text,
-};
 
 use mzizi_roots::shell::mzizi_bottom_nav::{BottomNavItem, is_active};
 use mzizi_roots::shell::mzizi_command_palette::node_mineral_class;
@@ -73,88 +70,6 @@ fn connectivity_bar_touch_floor_is_raised_above_the_typescript() {
         ts.contains("pointer-coarse:min-h-touch-min"),
         "the .tsx no longer ships the touch floor (pointer-coarse:min-h-touch-min) — remove this test"
     );
-}
-
-// ─── mzizi-update-prompt ───────────────────────────────────────────────────
-
-#[test]
-fn update_prompt_keeps_the_data_slot_and_portal() {
-    let ts = tsx("mzizi-update-prompt");
-    assert!(ts.contains("mzizi-update-prompt"));
-    assert!(ts.contains("https://mzizi.dev/components/mzizi-update-prompt"));
-}
-
-#[test]
-fn update_prompt_body_text_matches_both_typescript_branches() {
-    let ts = tsx("mzizi-update-prompt");
-    assert!(ts.contains("is ready."));
-    assert!(ts.contains("This update is required to continue."));
-    assert!(ts.contains("Refresh to get the latest improvements."));
-    // And the composed strings this crate produces are exactly what the .tsx's template
-    // literals would produce for the same inputs.
-    assert_eq!(
-        body_text(Some("9.9.9"), true),
-        "Version 9.9.9 is ready. This update is required to continue."
-    );
-}
-
-#[test]
-fn update_prompt_words_follow_the_shared_fixtures() {
-    use mzizi_roots::shell::mzizi_update_prompt::{UpdatePromptProps, render};
-
-    let json = include_str!("../../../../contracts/app/update-prompt.contract.json");
-    let contract: serde_json::Value = serde_json::from_str(json).unwrap();
-    let clauses = contract["contract"].as_str().unwrap();
-    for (name, state) in contract["states"].as_object().unwrap() {
-        let props = &state["props"];
-        let size = if props["size"] == "compact" {
-            UpdatePromptSize::Compact
-        } else {
-            UpdatePromptSize::Default
-        };
-        let body = prompt_text(
-            props["version"].as_str(),
-            props["currentVersion"].as_str(),
-            props["isCritical"] == true,
-            size,
-        );
-        let html = render(&UpdatePromptProps {
-            visible: props["visible"] == true,
-            version: props["version"].as_str().map(str::to_owned),
-            current_version: props["currentVersion"].as_str().map(str::to_owned),
-            is_critical: props["isCritical"] == true,
-            size,
-            prefers_reduced_motion: true,
-            ..UpdatePromptProps::default()
-        });
-        assert!(html.contains(r#"data-slot="mzizi-update-prompt""#));
-        if props["visible"] != true || name == "compact-unknown" {
-            assert!(!html.contains("mzizi-update-prompt-body"));
-            continue;
-        }
-        assert!(html.contains(body.as_deref().unwrap()));
-        assert!(html.contains("text-sm text-foreground"));
-        let expected = format!("when {name} shows p {}", serde_json::json!(body));
-        assert!(
-            clauses.lines().any(|line| line.trim() == expected),
-            "{name}"
-        );
-    }
-}
-
-#[test]
-fn update_prompt_animation_keyframe_matches_the_typescript() {
-    let ts = tsx("mzizi-update-prompt");
-    assert!(ts.contains("nyuchi-fade-slide-up"));
-    assert!(entrance_style(false, 1, "linear").contains("nyuchi-fade-slide-up"));
-}
-
-#[test]
-fn update_prompt_touch_floor_matches_the_typescript() {
-    // Unlike the connectivity bar, the .tsx here already ships min-h-[48px] — no divergence.
-    let ts = tsx("mzizi-update-prompt");
-    assert_eq!(ts.matches("min-h-[48px]").count(), 2);
-    assert!(!ts.contains("min-h-[44px]"));
 }
 
 // ─── mzizi-deep-link-handler ───────────────────────────────────────────────

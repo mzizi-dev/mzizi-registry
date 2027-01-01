@@ -52,27 +52,6 @@ macro_rules! acts {
 
 #[test]
 fn brand_components() {
-    acts!(
-        mzizi_alert_banner,
-        MziziAlertBannerProps {
-            dismissible: true,
-            details: true,
-            ..MziziAlertBannerProps::new("Wind", AlertSeverity::Watch, "Wind")
-        },
-        [Dismiss, Details]
-    );
-    let label = |label: &str| EmptyStateAction {
-        label: label.to_owned(),
-    };
-    acts!(
-        mzizi_empty_state,
-        MziziEmptyStateProps {
-            action: Some(label("Create")),
-            secondary: Some(label("Learn more")),
-            ..MziziEmptyStateProps::new("Nothing here")
-        },
-        [Primary, Secondary]
-    );
     let option = |id: &str| EscalationOption {
         id: id.to_owned(),
         label: id.to_owned(),
@@ -210,7 +189,6 @@ fn shell_components() {
         mzizi_update_prompt,
         mzizi_update_prompt::UpdatePromptProps {
             visible: true,
-            dismissible: true,
             ..Default::default()
         },
         [Update, Dismiss]

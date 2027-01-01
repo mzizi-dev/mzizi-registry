@@ -112,37 +112,6 @@ fn primitives() {
 fn brand() {
     let mut d = Drawn::new();
 
-    use mzizi_alert_banner as alert;
-    d.is(
-        "mzizi-alert-banner/full",
-        &alert::render(&MziziAlertBannerProps {
-            description: some(PROBE),
-            areas: vec![s("Harare"), s("Chitungwiza")],
-            valid_from: some("06:00"),
-            valid_until: some("18:00"),
-            instructions: some("Stay in"),
-            dismissible: true,
-            details: true,
-            class: s("mt-2"),
-            ..MziziAlertBannerProps::new("Thunderstorm", AlertSeverity::Severe, "Severe storms")
-        }),
-    );
-    d.is(
-        "mzizi-alert-banner/watch",
-        &alert::render(&MziziAlertBannerProps {
-            valid_until: some("18:00"),
-            ..MziziAlertBannerProps::new("Wind", AlertSeverity::Watch, "Wind")
-        }),
-    );
-    d.is(
-        "mzizi-alert-banner/moderate",
-        &alert::render(&MziziAlertBannerProps::new(
-            "Heat",
-            AlertSeverity::Moderate,
-            "Heat",
-        )),
-    );
-
     d.is(
         "mzizi-cover-header/default",
         &mzizi_cover_header::render(&MziziCoverHeaderProps {
@@ -175,34 +144,6 @@ fn brand() {
             cover_height: CoverHeight::Sm,
             ..MziziCoverHeaderProps::new("Tendai")
         }),
-    );
-
-    let action = |label: &str| Some(EmptyStateAction { label: s(label) });
-    d.is(
-        "mzizi-empty-state/full",
-        &mzizi_empty_state::render(&MziziEmptyStateProps {
-            icon: Some(dot()),
-            description: some("Make one"),
-            action: action("Create"),
-            secondary: action("Learn more"),
-            class: s("mt-2"),
-            ..MziziEmptyStateProps::new("No events yet")
-        }),
-    );
-    d.is(
-        "mzizi-empty-state/compact",
-        &mzizi_empty_state::render(&MziziEmptyStateProps {
-            icon: Some(dot()),
-            description: some("Make one"),
-            density: EmptyStateDensity::Compact,
-            prefers_reduced_motion: true,
-            secondary: action("Learn more"),
-            ..MziziEmptyStateProps::new("Nothing here")
-        }),
-    );
-    d.is(
-        "mzizi-empty-state/bare",
-        &mzizi_empty_state::render(&MziziEmptyStateProps::new("Nothing here")),
     );
 
     let ask = MziziEscalationCardProps::new(
@@ -772,79 +713,6 @@ fn shell() {
         }),
     );
 
-    use mzizi_update_prompt::{UpdatePromptProps, UpdatePromptSize::Compact};
-    let hidden = UpdatePromptProps::default();
-    let shown = UpdatePromptProps {
-        visible: true,
-        version: some("4.1"),
-        ..UpdatePromptProps::default()
-    };
-    for (state, props) in [
-        (
-            "hidden",
-            UpdatePromptProps {
-                version: some("4.1"),
-                class: s("mt-2"),
-                ..hidden.clone()
-            },
-        ),
-        (
-            "card",
-            UpdatePromptProps {
-                dismissible: true,
-                class: s("mt-2"),
-                attributes: attr("id", "u"),
-                ..shown.clone()
-            },
-        ),
-        (
-            "card-both",
-            UpdatePromptProps {
-                current_version: some("4.0"),
-                ..shown.clone()
-            },
-        ),
-        (
-            "critical",
-            UpdatePromptProps {
-                is_critical: true,
-                dismissible: true,
-                ..shown.clone()
-            },
-        ),
-        (
-            "hidden-critical",
-            UpdatePromptProps {
-                is_critical: true,
-                ..hidden
-            },
-        ),
-        (
-            "compact",
-            UpdatePromptProps {
-                size: Compact,
-                dismissible: true,
-                prefers_reduced_motion: true,
-                ..shown.clone()
-            },
-        ),
-        (
-            "compact-unknown",
-            UpdatePromptProps {
-                version: None,
-                size: Compact,
-                enter_duration_ms: 100,
-                enter_easing: s("linear"),
-                ..shown
-            },
-        ),
-    ] {
-        d.is(
-            &format!("mzizi-update-prompt/{state}"),
-            &mzizi_update_prompt::render(&props),
-        );
-    }
-
     d.finish(&[
         "mzizi-bottom-nav",
         "mzizi-command-palette",
@@ -856,6 +724,5 @@ fn shell() {
         "mzizi-persistent-player",
         "mzizi-theme-provider",
         "mzizi-toast-provider",
-        "mzizi-update-prompt",
     ]);
 }

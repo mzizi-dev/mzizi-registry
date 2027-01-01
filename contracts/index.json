@@ -32,7 +32,7 @@
     {
       "name": "app/update-prompt",
       "title": "UpdatePrompt",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/update-prompt.contract.json",
       "astro": "mzizi-update-prompt",
       "tsx": "mzizi-update-prompt",
@@ -239,11 +239,11 @@
     {
       "name": "app/state-message",
       "title": "StateMessage",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/state-message.contract.json",
       "astro": "app-state-message",
       "tsx": "app-state-message",
-      "rs": null
+      "rs": "app-state-message"
     },
     {
       "name": "app/toast",
@@ -936,7 +936,7 @@
       "file": "app/notice.contract.json",
       "astro": "app-notice",
       "tsx": "app-notice",
-      "rs": null
+      "rs": "app-notice"
     },
     {
       "name": "app/icon-picker",
@@ -1252,6 +1252,186 @@
       "astro": "card-deck",
       "tsx": null,
       "rs": "card-deck"
+    },
+    {
+      "name": "ui/toggle",
+      "title": "Toggle",
+      "version": "1.0.0",
+      "file": "ui/toggle.contract.json",
+      "astro": "toggle",
+      "tsx": null,
+      "rs": "toggle"
+    },
+    {
+      "name": "ui/toggle-group",
+      "title": "ToggleGroup",
+      "version": "1.0.0",
+      "file": "ui/toggle-group.contract.json",
+      "astro": "toggle-group",
+      "tsx": null,
+      "rs": "toggle-group"
+    },
+    {
+      "name": "ui/theme-toggle",
+      "title": "ThemeToggle",
+      "version": "1.0.0",
+      "file": "ui/theme-toggle.contract.json",
+      "astro": "theme-toggle",
+      "tsx": null,
+      "rs": "theme-toggle"
+    },
+    {
+      "name": "ui/checkbox",
+      "title": "Checkbox",
+      "version": "1.0.0",
+      "file": "ui/checkbox.contract.json",
+      "astro": "checkbox",
+      "tsx": null,
+      "rs": "checkbox"
+    },
+    {
+      "name": "ui/switch",
+      "title": "Switch",
+      "version": "1.0.0",
+      "file": "ui/switch.contract.json",
+      "astro": "switch",
+      "tsx": null,
+      "rs": "switch"
+    },
+    {
+      "name": "ui/radio-group",
+      "title": "RadioGroup",
+      "version": "1.0.0",
+      "file": "ui/radio-group.contract.json",
+      "astro": "radio-group",
+      "tsx": null,
+      "rs": "radio-group"
+    },
+    {
+      "name": "ui/select",
+      "title": "Select",
+      "version": "1.0.0",
+      "file": "ui/select.contract.json",
+      "astro": "select",
+      "tsx": null,
+      "rs": "select"
+    },
+    {
+      "name": "ui/textarea",
+      "title": "Textarea",
+      "version": "1.0.0",
+      "file": "ui/textarea.contract.json",
+      "astro": "textarea",
+      "tsx": null,
+      "rs": "textarea"
+    },
+    {
+      "name": "ui/rating",
+      "title": "Rating",
+      "version": "1.0.0",
+      "file": "ui/rating.contract.json",
+      "astro": "rating",
+      "tsx": null,
+      "rs": "rating"
+    },
+    {
+      "name": "ui/filter-bar",
+      "title": "FilterBar",
+      "version": "1.0.0",
+      "file": "ui/filter-bar.contract.json",
+      "astro": "filter-bar",
+      "tsx": null,
+      "rs": "filter-bar"
+    },
+    {
+      "name": "ui/calendar",
+      "title": "Calendar",
+      "version": "1.0.0",
+      "file": "ui/calendar.contract.json",
+      "astro": "calendar",
+      "tsx": null,
+      "rs": "calendar"
+    },
+    {
+      "name": "ui/mzizi-calendar",
+      "title": "MziziCalendar",
+      "version": "1.0.0",
+      "file": "ui/mzizi-calendar.contract.json",
+      "astro": "mzizi-calendar",
+      "tsx": null,
+      "rs": "mzizi-calendar"
+    },
+    {
+      "name": "ui/create-listing",
+      "title": "CreateListing",
+      "version": "1.0.0",
+      "file": "ui/create-listing.contract.json",
+      "astro": "mzizi-create-listing",
+      "tsx": null,
+      "rs": "mzizi-create-listing"
+    },
+    {
+      "name": "ui/spinner",
+      "title": "Spinner",
+      "version": "1.0.0",
+      "file": "ui/spinner.contract.json",
+      "astro": "spinner",
+      "tsx": null,
+      "rs": "spinner"
+    },
+    {
+      "name": "ui/progress",
+      "title": "Progress",
+      "version": "1.0.0",
+      "file": "ui/progress.contract.json",
+      "astro": "progress",
+      "tsx": null,
+      "rs": "progress"
+    },
+    {
+      "name": "ui/empty",
+      "title": "Empty",
+      "version": "1.0.0",
+      "file": "ui/empty.contract.json",
+      "astro": "empty",
+      "tsx": null,
+      "rs": "empty"
+    },
+    {
+      "name": "ui/empty-state",
+      "title": "MziziEmptyState",
+      "version": "1.0.0",
+      "file": "ui/empty-state.contract.json",
+      "astro": "mzizi-empty-state",
+      "tsx": null,
+      "rs": "mzizi-empty-state"
+    },
+    {
+      "name": "ui/alert-banner",
+      "title": "MziziAlertBanner",
+      "version": "1.0.0",
+      "file": "ui/alert-banner.contract.json",
+      "astro": "mzizi-alert-banner",
+      "tsx": null,
+      "rs": "mzizi-alert-banner"
+    },
+    {
+      "name": "ui/notification-item",
+      "title": "MziziNotificationItem",
+      "version": "1.0.0",
+      "file": "ui/notification-item.contract.json",
+      "astro": "mzizi-notification-item",
+      "tsx": null,
+      "rs": "mzizi-notification-item"
+    },
+    {
+      "name": "ui/sonner",
+      "title": "Sonner",
+      "version": "1.0.0",
+      "file": "ui/sonner.contract.json",
+      "astro": "sonner",
+      "tsx": null,
+      "rs": "sonner"
     }
   ]
 }

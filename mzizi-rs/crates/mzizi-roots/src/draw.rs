@@ -14,16 +14,19 @@ use mzizi_core::money::Currency;
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    action_sheet, app_brand_mark, app_page_header, app_quick_search, avatar, avatar_stack,
-    bar_chart, card, card_deck, content_composer, cover_wash_header, device_code, dialog,
-    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
-    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
-    discover_section, drawer, dropdown_menu, group_card, lazy_section, leaderboard_row,
-    listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile, order_summary,
-    payment_method_picker, payment_receipt, payment_status, place_card, popover, programme_item,
-    qr_code, registration_card, review_card, rsvp_button, safe_area_frame, separator, sheet,
-    site_mineral_strip, stats_card, status_badge, table, ticket_card, timeline, timeline_scrubber,
-    tooltip,
+    action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header, app_quick_search,
+    avatar, avatar_stack, badge, bar_chart, button, calendar, card, card_deck, checkbox,
+    content_composer, cover_wash_header, create_listing, device_code, dialog, discover_card,
+    discover_category_chip, discover_category_chips, discover_detail_actions, discover_detail_hero,
+    discover_hero, discover_meta_list, discover_result_grid, discover_search, discover_section,
+    drawer, dropdown_menu, empty, empty_state, filter_bar, group_card, input, label, lazy_section,
+    leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
+    mzizi_calendar, notification_item, order_summary, payment_method_picker, payment_receipt,
+    payment_status, place_card, popover, programme_item, progress, qr_code, radio_group, rating,
+    registration_card, review_card, rsvp_button, safe_area_frame, select, separator, sheet,
+    site_mineral_strip, skeleton, sonner, spinner, state_message, stats_card, status_badge, switch,
+    table, textarea, theme_toggle, ticket_card, timeline, timeline_scrubber, toggle, toggle_group,
+    tooltip, update_prompt,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -79,18 +82,11 @@ impl Given<'_> {
 
     /// The same host, reading one thing in a list of its props.
     #[must_use]
-    pub const fn of<'b>(&'b self, props: &'b Json) -> Given<'b> {
+    pub const fn reading<'b>(&'b self, props: &'b Json) -> Given<'b> {
         Given {
             props,
             slots: self.slots,
         }
-    }
-
-    /// A list of texts. What is not a text is left out.
-    #[must_use]
-    pub fn texts(&self, name: &str) -> Vec<String> {
-        let list = self.props.get(name).list().iter();
-        list.filter_map(|t| t.text().map(str::to_owned)).collect()
     }
 
     /// A figure: a number as a reader of `locale` writes it, or words the host wrote.
@@ -126,15 +122,6 @@ impl Given<'_> {
     #[must_use]
     pub fn flag(&self, name: &str) -> bool {
         self.props.get(name).is_true()
-    }
-
-    /// A number from 0.
-    ///
-    /// # Errors
-    ///
-    /// It is under 0, or not a whole number.
-    pub fn count(&self, name: &str) -> Result<Option<u32>, Error> {
-        json::count(self.props.get(name), name)
     }
 
     /// An amount in the currency's smallest unit. What is taken off is under 0.
@@ -223,6 +210,111 @@ impl Given<'_> {
             .find(|v| slug(*v) == given)
             .ok_or_else(|| Error::new(format!("{name} can't be \"{given}\"")))
     }
+
+    /// What is under this name, read the same way.
+    #[must_use]
+    pub fn of(&self, name: &str) -> Given<'_> {
+        Given {
+            props: self.props.get(name),
+            slots: &Json::Null,
+        }
+    }
+
+    /// A text the part can't do without.
+    ///
+    /// # Errors
+    ///
+    /// It is not given.
+    pub fn must(&self, name: &str) -> Result<String, Error> {
+        self.text(name)
+            .ok_or_else(|| Error::new(format!("{name} is needed")))
+    }
+
+    /// A text prop, or the part's own.
+    #[must_use]
+    pub fn text_or(&self, name: &str, own: String) -> String {
+        self.text(name).unwrap_or(own)
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn is(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A count, or nothing where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count.
+    pub fn count(&self, name: &str) -> Result<Option<u32>, Error> {
+        json::count(self.props.get(name), name)
+    }
+
+    /// A list, each read the same way.
+    ///
+    /// # Errors
+    ///
+    /// What is wrong with the first that can't be read.
+    pub fn each<T>(
+        &self,
+        name: &str,
+        one: impl Fn(Given<'_>) -> Result<T, Error>,
+    ) -> Result<Vec<T>, Error> {
+        let list = self.props.get(name).list().iter();
+        list.map(|props| {
+            one(Given {
+                props,
+                slots: &Json::Null,
+            })
+        })
+        .collect()
+    }
+
+    /// A text, or a list of them.
+    #[must_use]
+    pub fn texts(&self, name: &str) -> Vec<String> {
+        let given = self.props.get(name);
+        let one = given.text().into_iter();
+        one.chain(given.list().iter().filter_map(Json::text))
+            .map(str::to_owned)
+            .collect()
+    }
+
+    /// What was given as HTML attributes: everything but the props named here. A script in an
+    /// attribute (`onclick`) is not one: see [`crate::event`] for what a press means.
+    #[must_use]
+    pub fn attributes(&self, props: &[&str]) -> Vec<(String, String)> {
+        let Json::Object(pairs) = self.props else {
+            return vec![];
+        };
+        let plain = |(name, value): &(String, Json)| {
+            let lower = name.to_ascii_lowercase();
+            if props.contains(&name.as_str()) || lower.starts_with("on") {
+                return None;
+            }
+            let value = match value {
+                Json::Bool(true) if lower.starts_with("aria-") => "true".to_owned(),
+                Json::Bool(false) if lower.starts_with("aria-") => "false".to_owned(),
+                Json::Bool(true) => String::new(),
+                Json::Text(text) => text.clone(),
+                Json::Int(number) => number.to_string(),
+                _ => return None,
+            };
+            Some((name.clone(), value))
+        };
+        pairs.iter().filter_map(plain).collect()
+    }
+
+    /// Texts by name, in the order they came.
+    #[must_use]
+    pub fn pairs(&self, name: &str) -> Vec<(String, String)> {
+        let Json::Object(pairs) = self.props.get(name) else {
+            return vec![];
+        };
+        let text = |(name, value): &(String, Json)| Some((name.clone(), value.text()?.to_owned()));
+        pairs.iter().filter_map(text).collect()
+    }
 }
 
 /// A text in `of` that a part can't be drawn without.
@@ -248,15 +340,25 @@ pub const PARTS: &[(&str, Part)] = &[
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
     }),
+    ("app-notice", |g| {
+        Ok(app_notice::node(&app_notice::read(g)?))
+    }),
     ("app-page-header", |g| {
         Ok(app_page_header::node(&app_page_header::read(g)?))
     }),
     ("app-quick-search", |g| {
         Ok(app_quick_search::node(&app_quick_search::read(g)?))
     }),
+    ("app-state-message", |g| {
+        Ok(state_message::node(&state_message::read(g)?))
+    }),
     ("avatar", |g| Ok(avatar::node(&avatar::read(g)?))),
+    ("badge", |g| Ok(badge::node(&badge::read(g)?))),
+    ("button", |g| Ok(button::node(&button::read(g)?))),
+    ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
     ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
+    ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
     ("device-code", |g| {
         Ok(device_code::node(&device_code::read(g)?))
     }),
@@ -301,6 +403,12 @@ pub const PARTS: &[(&str, Part)] = &[
     ("dropdown-menu", |g| {
         Ok(dropdown_menu::node(&dropdown_menu::read(g)?))
     }),
+    ("empty", |g| Ok(empty::node(&empty::read(g)?))),
+    ("filter-bar", |g| {
+        Ok(filter_bar::node(&filter_bar::read(g)?))
+    }),
+    ("input", |g| Ok(input::node(&input::read(g)?))),
+    ("label", |g| Ok(label::node(&label::read(g)?))),
     ("lazy-section", |g| {
         Ok(lazy_section::node(&lazy_section::read(g)?))
     }),
@@ -311,14 +419,26 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-action-sheet", |g| {
         Ok(action_sheet::node(&action_sheet::read(g)?))
     }),
+    ("mzizi-alert-banner", |g| {
+        Ok(alert_banner::node(&alert_banner::read(g)?))
+    }),
     ("mzizi-avatar-stack", |g| {
         Ok(avatar_stack::node(&avatar_stack::read(g)?))
+    }),
+    ("mzizi-calendar", |g| {
+        Ok(mzizi_calendar::node(&mzizi_calendar::read(g)?))
     }),
     ("mzizi-content-composer", |g| {
         Ok(content_composer::node(&content_composer::read(g)?))
     }),
     ("mzizi-cover-wash-header", |g| {
         Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
+    }),
+    ("mzizi-create-listing", |g| {
+        Ok(create_listing::node(&create_listing::read(g)?))
+    }),
+    ("mzizi-empty-state", |g| {
+        Ok(empty_state::node(&empty_state::read(g)?))
     }),
     ("mzizi-group-card", |g| {
         Ok(group_card::node(&group_card::read(g)?))
@@ -334,6 +454,9 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("mzizi-meta-tile", |g| {
         Ok(meta_tile::node(&meta_tile::read(g)?))
+    }),
+    ("mzizi-notification-item", |g| {
+        Ok(notification_item::node(&notification_item::read(g)?))
     }),
     ("mzizi-place-card", |g| {
         Ok(place_card::node(&place_card::read(g)?))
@@ -359,6 +482,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-timeline-scrubber", |g| {
         Ok(timeline_scrubber::node(&timeline_scrubber::read(g)?))
     }),
+    ("mzizi-update-prompt", |g| {
+        Ok(update_prompt::node(&update_prompt::read(g)?))
+    }),
     ("order-summary", |g| {
         Ok(order_summary::node(&order_summary::read(g)?))
     }),
@@ -374,22 +500,40 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(payment_status::node(&payment_status::read(g)?))
     }),
     ("popover", |g| Ok(popover::node(&popover::read(g)?))),
+    ("progress", |g| Ok(progress::node(&progress::read(g)?))),
     ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
+    ("radio-group", |g| {
+        Ok(radio_group::node(&radio_group::read(g)?))
+    }),
+    ("rating", |g| Ok(rating::node(&rating::read(g)?))),
     ("safe-area-frame", |g| {
         Ok(safe_area_frame::node(&safe_area_frame::read(g)?))
     }),
+    ("select", |g| Ok(select::node(&select::read(g)?))),
     ("separator", |g| Ok(separator::node(&separator::read(g)?))),
     ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
     ("site-mineral-strip", |g| {
         Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
     }),
+    ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
+    ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
+    ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
     ("stats-card", |g| {
         Ok(stats_card::node(&stats_card::read(g)?))
     }),
     ("status-badge", |g| {
         Ok(status_badge::node(&status_badge::read(g)?))
     }),
+    ("switch", |g| Ok(switch::node(&switch::read(g)?))),
     ("table", |g| Ok(table::node(&table::read(g)?))),
+    ("textarea", |g| Ok(textarea::node(&textarea::read(g)?))),
+    ("theme-toggle", |g| {
+        Ok(theme_toggle::node(&theme_toggle::read(g)?))
+    }),
+    ("toggle", |g| Ok(toggle::node(&toggle::read(g)?))),
+    ("toggle-group", |g| {
+        Ok(toggle_group::node(&toggle_group::read(g)?))
+    }),
     ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
 ];
 
@@ -464,6 +608,38 @@ mod tests {
             draw("card", r#"{"as":"tree","slots":["default"]}"#),
             r#"{"tree":["div",{"data-slot":"card","data-size":"default","data-edge":"lift"},[{"slot":"default"}]]}"#
         );
+    }
+
+    #[test]
+    fn passes_what_else_is_given_as_attributes_and_no_script() {
+        let input = draw(
+            "input",
+            r#"{"props":{"name":"seats","maxlength":3,"required":true,"disabled":false,"aria-invalid":true,"onclick":"x()","ONINPUT":"x()","class":"wide"}}"#,
+        );
+        for part in [
+            r#"name=\"seats\""#,
+            r#"maxlength=\"3\""#,
+            r#"required=\"\""#,
+            r#"aria-invalid=\"true\""#,
+            "wide",
+        ] {
+            assert!(input.contains(part), "{part}: {input}");
+        }
+        assert!(
+            !input.contains("x()") && !input.contains("disabled=\\\""),
+            "{input}"
+        );
+
+        let button = draw(
+            "button",
+            r#"{"props":{"type":"submit","variant":"ghost","disabled":true},"slots":["default"]}"#,
+        );
+        assert!(button.contains(r#"data-variant=\"ghost\" data-size=\"default\" data-state=\"disabled\" disabled=\"\" type=\"submit\">\u003c!--mzizi-slot:default-->"#), "{button}");
+        assert!(
+            draw("label", r#"{"props":{"for":"seats"},"slots":["default"]}"#)
+                .contains(r#"for=\"seats\""#)
+        );
+        assert!(draw("skeleton", r#"{"props":{"class":"wide"}}"#).contains("wide"));
     }
 
     #[test]

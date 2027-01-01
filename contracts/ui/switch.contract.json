@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/switch",
+  "title": "Switch",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A setting that is on or off, and takes effect at once. It is a checkbox with the switch role.",
+  "implementations": {
+    "astro": {
+      "registry": "switch",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Switch.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "switch",
+      "identity": "contract"
+    },
+    "related": ["checkbox", "toggle", "mzizi-settings-row"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is on or off."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Its name in the form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": "on",
+      "description": "What is sent when it is on."
+    },
+    {
+      "name": "on",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is on."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The name is for a screen reader only, such as a box at the start of a table row."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "A line under it that says what it is for, or how to answer."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the answer, in words."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "sm"],
+      "description": "How tall it is drawn. What a finger can press is never under the Bundu floor."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be changed."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "The id the parts' are built from. The name, unless it is given."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <label> round its words and the track. The words come first and the track stands at the end.",
+    "On and off differ by where the thumb is, as well as by colour.",
+    "An app that keeps the setting at once listens for `change`. In a plain form it goes with the others.",
+    "`error` is drawn under the control, marks it `aria-invalid` and is tied to it with `aria-describedby`, after the hint.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Event reminders",
+        "name": "reminders"
+      }
+    },
+    "on": {
+      "props": {
+        "label": "Event reminders",
+        "name": "reminders",
+        "on": true,
+        "hint": "The day before, on your phone."
+      }
+    },
+    "error": {
+      "props": {
+        "label": "Event reminders",
+        "name": "reminders",
+        "error": "It was not saved. Try again."
+      }
+    },
+    "small": {
+      "props": {
+        "label": "Zviyeuchidzo",
+        "name": "reminders",
+        "size": "sm",
+        "hideLabel": true
+      }
+    },
+    "disabled": {
+      "props": {
+        "label": "Event reminders",
+        "name": "reminders",
+        "on": true,
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["switch, named by its words"],
+    "keyboard": ["Tab reaches it; Space turns it on or off."],
+    "focus": ["`--ring` focus ring round the track."],
+    "aria": ["`aria-describedby` names the hint and what is wrong."],
+    "wcag": ["1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.5.8", "3.3.1", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--border-control",
+      "--background",
+      "--destructive-text",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "On is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["The words wrap; the track keeps its size."],
+  "contract": "contract\n  slot is \"switch\"\n  when default shows span \"Event reminders\"\n  when error shows p \"It was not saved. Try again.\"\nend",
+  "checks": [
+    {
+      "say": "It is a checkbox with the switch role.",
+      "state": "*",
+      "select": "label > input[type=\"checkbox\"][role=\"switch\"]",
+      "count": 1
+    },
+    {
+      "say": "On is the browser's own checked.",
+      "state": "on",
+      "select": "input[checked]",
+      "count": 1
+    },
+    {
+      "say": "Off is not.",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "What is wrong is tied to it.",
+      "state": "error",
+      "select": "input[aria-describedby=\"reminders-error\"][aria-invalid=\"true\"]",
+      "count": 1
+    }
+  ]
+}

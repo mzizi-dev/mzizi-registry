@@ -117,7 +117,7 @@ impl RenderProps {
 pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     let methods = given.props.get("methods").list().iter();
     let methods = methods.map(|m| {
-        let m = given.of(m);
+        let m = given.reading(m);
         Ok(PaymentMethod {
             id: m.need("id")?,
             label: m.need("label")?,
@@ -127,7 +127,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
             needs_phone: m.flag("needsPhone"),
         })
     });
-    let phone = given.of(given.props.get("phone"));
+    let phone = given.reading(given.props.get("phone"));
     Ok(RenderProps {
         legend: given.need("legend")?,
         methods: methods.collect::<Result<_, Error>>()?,

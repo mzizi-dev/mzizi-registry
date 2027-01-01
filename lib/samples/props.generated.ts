@@ -1540,11 +1540,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "app-state-message": [
     {
-      "name": "kind",
-      "type": "\"empty\" | \"error\" | \"unconfigured\" | \"unavailable\" | \"loading\"",
-      "required": true
-    },
-    {
       "name": "title",
       "type": "string",
       "required": false
@@ -12727,6 +12722,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onDismiss",
       "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof WORDS>",
       "required": false
     }
   ],

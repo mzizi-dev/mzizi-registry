@@ -22,8 +22,12 @@
 //!
 //! What a press means is the host's to name: pass `data-on-click` in `attributes` (see
 //! [`crate::event`]), or `type="submit"` in a form.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
 
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
 
 /// Visual treatment. The set matches `button.tsx` exactly; a variant that exists on one
 /// target and not the other is a broken contract, not a feature.
@@ -61,6 +65,16 @@ pub enum ButtonSize {
 }
 
 impl ButtonVariant {
+    /// Every one.
+    pub const ALL: [Self; 6] = [
+        Self::Default,
+        Self::Outline,
+        Self::Secondary,
+        Self::Ghost,
+        Self::Destructive,
+        Self::Link,
+    ];
+
     /// The `data-variant` value, matching what the React component emits.
     pub const fn slug(self) -> &'static str {
         match self {
@@ -75,6 +89,9 @@ impl ButtonVariant {
 }
 
 impl ButtonSize {
+    /// Every one.
+    pub const ALL: [Self; 5] = [Self::Default, Self::Sm, Self::Lg, Self::Icon, Self::IconSm];
+
     /// The `data-size` value.
     pub const fn slug(self) -> &'static str {
         match self {
@@ -102,6 +119,22 @@ pub struct RenderProps {
     pub attributes: Vec<(String, String)>,
     /// The button's words, and an icon if it has one.
     pub children: Vec<Node>,
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        variant: given.one_of("variant", &ButtonVariant::ALL, ButtonVariant::slug)?,
+        size: given.one_of("size", &ButtonSize::ALL, ButtonSize::slug)?,
+        disabled: given.is("disabled"),
+        class: given.text_or("class", String::new()),
+        attributes: given.attributes(&["variant", "size", "disabled", "class"]),
+        children: given.slot("default").into_iter().collect(),
+    })
 }
 
 /// A button with structure, state and ARIA only.

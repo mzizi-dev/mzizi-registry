@@ -85,8 +85,6 @@ enum Suite {
     /// `brand.rs`: one `Case` per entry of `brand::CONTRACTS` (that suite asserts its cases and
     /// `CONTRACTS` are the same list).
     Brand,
-    /// The update prompt renders each contract state in `shell.rs`.
-    Shell,
 }
 
 /// The one suite that evaluates `<registry>.rs`, the `.rs` build contract `name` declares.
@@ -126,8 +124,6 @@ fn suite_for(name: &str, registry: &str) -> Suite {
         Suite::Unstyled
     } else if brand::CONTRACTS.iter().any(|(n, _)| *n == registry) {
         Suite::Brand
-    } else if name == "app/update-prompt" && registry == "mzizi-update-prompt" {
-        Suite::Shell
     } else {
         panic!("{name} ({path}): no Rust suite evaluates it, so add it to one")
     }
@@ -292,7 +288,7 @@ fn a_declared_rust_build_no_suite_evaluates_fails() {
 #[should_panic(expected = "no Rust suite evaluates it")]
 fn a_declared_primitive_without_a_renderer_fails() {
     // A real component that no contract declares, so it has no renderer here.
-    suite_for("ui/x", "progress");
+    suite_for("ui/x", "chart");
 }
 
 fn render_state(registry: &str, state: &Value) -> Rendered {

@@ -111,7 +111,7 @@ pub(super) fn lines(given: Given<'_>) -> Result<Vec<OrderLine>, Error> {
     let lines = given.props.get("lines").list().iter();
     lines
         .map(|line| {
-            let line = given.of(line);
+            let line = given.reading(line);
             Ok(OrderLine {
                 label: line.need("label")?,
                 detail: line.some("detail"),

@@ -6,7 +6,8 @@
 //! a page needs no logic.
 //!
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
-//! `styles/pattern/mzizi-discover.css` draws it.
+//! `styles/pattern/mzizi-discover.css` draws it, and `styles/pattern/mzizi-page.css` what it says when it is
+//! empty or failed.
 //!
 //! Mzizi next, once the language has: option types; calls from Rust.
 

@@ -1,0 +1,126 @@
+/* GENERATED from styles/pattern/mzizi-actions.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-actions.css: the Mzizi look of what a person presses to turn something on:
+ * a toggle, a few of them together, and the chips of a filter bar.
+ *
+ * It targets the attributes that toggle, toggle-group and filter-bar emit, and reads
+ * values only from tokens.css. Load it once in the app's global stylesheet, beside
+ * mzizi-theme.css, which draws the buttons. Those parts carry no class of their own,
+ * so without this sheet they are the browser's own checkboxes, and still work.
+ *
+ * Off is an edge and on is a fill, so each is told from the other, and from what it
+ * lies on, at 3:1 or more.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border-control --foreground --fs-small --primary --primary-foreground
+ *   --r-full --ring --secondary --size-control --size-control-sm
+ *   --space-control-between --space-control-gap --space-control-gap-dense
+ *   --space-control-x --space-control-x-dense --space-label-gap --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A toggle ─────────────────────────────────────────────────────────────── */
+
+label[data-slot="toggle"] {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  /* The browser's own control lies over the face, as large as a finger needs. */
+  & > input {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: max(100%, var(--target-floor));
+    height: max(100%, var(--target-floor));
+    margin: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    cursor: inherit;
+  }
+}
+[data-slot="toggle-face"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-control-gap);
+  box-sizing: border-box;
+  min-width: var(--size-control);
+  min-height: var(--size-control);
+  max-width: 100%;
+  padding-inline: var(--space-control-x);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-full);
+  background-color: var(--secondary);
+  overflow-wrap: anywhere;
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  [data-variant="outline"] > & { background-color: transparent; }
+  [data-size="sm"] > & {
+    gap: var(--space-control-gap-dense);
+    min-width: var(--size-control-sm);
+    min-height: var(--size-control-sm);
+    padding-inline: var(--space-control-x-dense);
+  }
+  &:has([data-hidden]) { padding-inline: 0; } /* mzizi-spacing-exempt: a round face around one picture */
+  @media (hover: hover) {
+    label:hover > & { background-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
+  }
+  :checked + & {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :focus-visible + & { outline: 2px solid var(--ring); outline-offset: 2px; }
+  :disabled + & { opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+  }
+  @media (forced-colors: active) {
+    :checked + & { border-color: Highlight; background-color: Highlight; color: HighlightText; forced-color-adjust: none; }
+  }
+}
+label[data-slot="toggle"]:has(:disabled) { cursor: not-allowed; }
+
+/* ── A few together ───────────────────────────────────────────────────────── */
+
+fieldset[data-slot="toggle-group"],
+[data-slot="filter-chips"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-between);
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a group with no edge; each toggle carries its own inset */
+  border: 0;
+}
+fieldset[data-slot="toggle-group"][data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  & [data-slot="toggle-face"] { flex: 1; justify-content: flex-start; }
+}
+[data-slot="toggle-legend"] {
+  padding: 0 0 var(--space-label-gap); /* mzizi-spacing-exempt: a name over a group with no edge */
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+}
+[data-slot="toggle-label"][data-hidden],
+[data-slot="toggle-legend"][data-hidden],
+[data-slot="filter-legend"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-slot="filter-count"] { font-weight: 400; font-variant-numeric: tabular-nums; }

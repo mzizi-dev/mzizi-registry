@@ -1,95 +1,35 @@
-//! MZIZI ALERT BANNER — N3 brand, Mzizi Roots. A Mzizi Roots component.
+//! MZIZI ALERT BANNER — N3 brand, Mzizi Roots.
 //!
-//! The Rust sibling of `mzizi-alert-banner.tsx`: the mineral-coded severity alert used for
-//! weather, security, trust and system alerts across the ecosystem. Same `data-slot`, same
-//! `role="alert"`, same three severities with the same mineral and surface expressions.
+//! Something that matters where a person is: the weather, their account, a service. How serious it is
+//! stands in words, with an icon, on a soft fill all round. Only the most serious interrupts a person.
+//! Closing it is a form and more of it is a link, so it needs no script.
 //!
-//! # Named for the registry item, not the `.tsx` export
+//! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! The `.tsx` exports this component as `MziziWeatherAlert`, a name from before it was
-//! generalised. The registry item is `mzizi-alert-banner`, so the Rust component is
-//! `mzizi_alert_banner`.
-//!
-//! # The details button meets the touch floor here
-//!
-//! The `.tsx`'s "View Details" button is `h-10` — 40px, under the 45px floor its own header
-//! claims (`TOUCH 45px+`). This port renders it `min-h-[48px]`, and the contract asserts it.
-//! **The `.tsx` sibling now draws `h-control` and holds the 45px touch floor (`pointer-coarse:h-touch-min`).**
+//! Mzizi next, once the language has: option types; calls from Rust.
 
-use crate::event::Event;
+use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
+use crate::parts::{address, given, icon, words};
+use mzizi_core::Error;
 
-/// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
-/// evaluates every clause against this component's server-rendered markup and fails on any
-/// clause it cannot evaluate.
-pub const CONTRACT: &str = r#"contract
-  slot is "mzizi-alert-banner"
-  portal is "https://mzizi.dev/components/mzizi-alert-banner"
-  role is "alert"
-  every alert_severity label not_empty
-  watch.mineral uses "--status-info"
-  severe.mineral uses "--destructive"
-  button "Dismiss" min_height 48
-  button "View Details" min_height 48
-end"#;
-
-/// How serious the alert is. Matches `severityConfig` in the `.tsx`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// How serious it is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum AlertSeverity {
-    /// Heads-up; the information role.
+    /// Something to keep an eye on.
+    #[default]
     Watch,
-    /// Take care; the warning role.
+    /// Something to plan round.
     Moderate,
-    /// Act now; the destructive role.
+    /// Something to act on now.
     Severe,
 }
 
 impl AlertSeverity {
-    /// Every severity, for exhaustive checks.
+    /// Every one, the least serious first.
     pub const ALL: [Self; 3] = [Self::Watch, Self::Moderate, Self::Severe];
 
-    /// The status role mixed at 8% into the card surface.
-    #[must_use]
-    pub const fn mineral(self) -> &'static str {
-        match self {
-            Self::Watch => "var(--status-info)",
-            Self::Moderate => "var(--status-warning)",
-            Self::Severe => "var(--destructive)",
-        }
-    }
-
-    /// The label's text tier: readable at caption size in both themes.
-    #[must_use]
-    pub const fn text(self) -> &'static str {
-        match self {
-            Self::Watch => "text-status-info-text",
-            Self::Moderate => "text-status-warning-text",
-            Self::Severe => "text-destructive-text",
-        }
-    }
-
-    /// The leading glyph.
-    #[must_use]
-    pub const fn icon(self) -> &'static str {
-        match self {
-            Self::Watch => "👁",
-            Self::Moderate => "⚠️",
-            Self::Severe => "🚨",
-        }
-    }
-
-    /// The uppercase label shown before the alert type.
-    #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::Watch => "Watch",
-            Self::Moderate => "Moderate",
-            Self::Severe => "Severe",
-        }
-    }
-
-    /// The value the `.tsx` accepts for `severity`.
+    /// The `data-severity` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
         match self {
@@ -98,219 +38,210 @@ impl AlertSeverity {
             Self::Severe => "severe",
         }
     }
-}
 
-/// The validity line, matching the `.tsx`'s two optional template fragments.
-#[must_use]
-pub fn validity_line(valid_from: Option<&str>, valid_until: Option<&str>) -> Option<String> {
-    match (valid_from, valid_until) {
-        (None, None) => None,
-        (Some(from), None) => Some(format!("From {from}")),
-        (None, Some(until)) => Some(format!(" until {until}")),
-        (Some(from), Some(until)) => Some(format!("From {from} until {until}")),
-    }
-}
-
-const DISMISS: &str = "min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const DETAILS: &str = "min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80";
-
-/// What a person can do on an alert. The markup names each one: see [`crate::event`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Action {
-    /// The dismiss control was pressed.
-    Dismiss,
-    /// "View Details" was pressed.
-    Details,
-}
-
-impl Action {
-    /// The action an event names, or `None` when it is not one of these.
+    /// Its picture, by name.
     #[must_use]
-    pub fn read(event: &Event<'_>) -> Option<Self> {
-        Some(match event.action {
-            "dismiss" => Self::Dismiss,
-            "details" => Self::Details,
-            _ => return None,
-        })
-    }
-}
-
-/// Props of this component.
-#[derive(Debug, Clone, PartialEq)]
-pub struct MziziAlertBannerProps {
-    /// Alert type, shown after the severity label (e.g. "Thunderstorm").
-    pub r#type: String,
-    /// How serious the alert is.
-    pub severity: AlertSeverity,
-    /// The headline.
-    pub headline: String,
-    /// Supporting description.
-    pub description: Option<String>,
-    /// Affected areas, joined with commas.
-    pub areas: Vec<String>,
-    /// Start of validity, as the host formats it.
-    pub valid_from: Option<String>,
-    /// End of validity, as the host formats it.
-    pub valid_until: Option<String>,
-    /// What to do.
-    pub instructions: Option<String>,
-    /// Shows the dismiss control, which sends [`Action::Dismiss`].
-    pub dismissible: bool,
-    /// Shows a "View Details" button, which sends [`Action::Details`].
-    pub details: bool,
-    /// Extra classes, appended last.
-    pub class: String,
-}
-
-impl MziziAlertBannerProps {
-    /// With what it cannot do without; the rest is at its default.
-    #[must_use]
-    pub fn new(
-        r#type: impl Into<String>,
-        severity: AlertSeverity,
-        headline: impl Into<String>,
-    ) -> Self {
-        Self {
-            r#type: r#type.into(),
-            severity,
-            headline: headline.into(),
-            description: None,
-            areas: Vec::new(),
-            valid_from: None,
-            valid_until: None,
-            instructions: None,
-            dismissible: false,
-            details: false,
-            class: String::new(),
+    pub const fn icon(self) -> &'static str {
+        match self {
+            Self::Watch => "info",
+            Self::Moderate => "warning",
+            Self::Severe => "close-octagon",
         }
     }
 }
 
-/// A mineral-coded severity alert.
+/// How serious it is, in words, and the word before where it is.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Labels {
+    /// Something to keep an eye on.
+    pub watch: String,
+    /// Something to plan round.
+    pub moderate: String,
+    /// Something to act on now.
+    pub severe: String,
+    /// Before where it is.
+    pub areas: String,
+}
+
+impl Default for Labels {
+    fn default() -> Self {
+        Self {
+            watch: "Watch".to_owned(),
+            moderate: "Moderate".to_owned(),
+            severe: "Severe".to_owned(),
+            areas: "Areas:".to_owned(),
+        }
+    }
+}
+
+/// The props a render takes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RenderProps {
+    /// How serious it is.
+    pub severity: AlertSeverity,
+    /// What kind it is.
+    pub kind: String,
+    /// What is happening.
+    pub headline: String,
+    /// More about it.
+    pub description: Option<String>,
+    /// Where.
+    pub areas: Vec<String>,
+    /// When, in words.
+    pub valid: Option<String>,
+    /// What to do.
+    pub instructions: Option<String>,
+    /// Where to read more.
+    pub href: Option<String>,
+    /// The words on that.
+    pub details: String,
+    /// Where closing it goes. Left out, it cannot be closed.
+    pub dismiss: Option<String>,
+    /// What closing it is called.
+    pub dismiss_label: String,
+    /// How serious it is, in words.
+    pub labels: Labels,
+}
+
+impl Default for RenderProps {
+    fn default() -> Self {
+        Self {
+            severity: AlertSeverity::default(),
+            kind: String::new(),
+            headline: String::new(),
+            description: None,
+            areas: Vec::new(),
+            valid: None,
+            instructions: None,
+            href: None,
+            details: "View details".to_owned(),
+            dismiss: None,
+            dismiss_label: "Dismiss".to_owned(),
+            labels: Labels::default(),
+        }
+    }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            severity: given.one_of("severity", &AlertSeverity::ALL, AlertSeverity::slug)?,
+            kind: given.must("type")?,
+            headline: given.must("headline")?,
+            description: given.text("description"),
+            areas: given.texts("areas"),
+            valid: given.text("valid"),
+            instructions: given.text("instructions"),
+            href: given.text("href"),
+            details: given.text_or("details", own.details),
+            dismiss: given.text("dismiss"),
+            dismiss_label: given.text_or("dismissLabel", own.dismiss_label),
+            labels: {
+                let own = Labels::default();
+                let g = given.of("labels");
+                Labels {
+                    watch: g.text_or("watch", own.watch),
+                    moderate: g.text_or("moderate", own.moderate),
+                    severe: g.text_or("severe", own.severe),
+                    areas: g.text_or("areas", own.areas),
+                }
+            },
+        }
+    })
+}
+
+/// The banner as a node tree.
 #[must_use]
-pub fn node(props: &MziziAlertBannerProps) -> Node {
-    let severity = props.severity;
-    let mineral = severity.mineral();
-    let validity = validity_line(props.valid_from.as_deref(), props.valid_until.as_deref());
-    let areas = props.areas.join(", ");
-    Node::from(
-        el("div")
-            .attr("data-slot", "mzizi-alert-banner")
-            .attr(
-                "data-portal",
-                "https://mzizi.dev/components/mzizi-alert-banner",
-            )
-            .attr("data-severity", severity.slug())
-            .attr("role", "alert")
-            .class(
-                "space-y-2 rounded-[var(--radius-lg,14px)] border \
-                border-border p-4",
-            )
-            .extra_class(&props.class)
-            .attr(
-                "style",
-                format_args!(
-                    "background-color: color-mix(in srgb, {mineral} 8%, \
-                    var(--card));"
-                ),
-            )
+pub fn node(props: &RenderProps) -> Node {
+    let severity = match props.severity {
+        AlertSeverity::Watch => &props.labels.watch,
+        AlertSeverity::Moderate => &props.labels.moderate,
+        AlertSeverity::Severe => &props.labels.severe,
+    };
+    let role = if props.severity == AlertSeverity::Severe {
+        "alert"
+    } else {
+        "status"
+    };
+    let line = |slot: &str, text: &Option<String>| -> Node {
+        given(text).map(|text| words("p", slot, text)).into()
+    };
+    let areas = (!props.areas.is_empty()).then(|| {
+        words(
+            "p",
+            "alert-banner-areas",
+            &format!("{} {}", props.labels.areas, props.areas.join(", ")),
+        )
+    });
+    let details = address(&props.href).map(|to| {
+        el("a")
+            .attr("href", to)
+            .attr("data-slot", "alert-banner-details")
+            .text(&props.details)
+    });
+    let dismiss = address(&props.dismiss).map(|to| {
+        el("form")
+            .attr("data-slot", "alert-banner-close")
+            .attr("method", "post")
+            .attr("action", to)
             .child(
-                el("div")
-                    .class("flex items-start justify-between gap-2")
-                    .child(
-                        el("div")
-                            .class("flex items-center gap-2")
-                            .child(el("span").child(severity.icon()))
-                            .child(
-                                el("span")
-                                    .class(format_args!(
-                                        "text-xs font-bold tracking-wider uppercase {}",
-                                        severity.text()
-                                    ))
-                                    .text(format_args!("{} — {}", severity.label(), props.r#type)),
-                            ),
-                    )
-                    .child(props.dismissible.then(|| {
-                        el("button")
-                            .attr("type", "button")
-                            .class(DISMISS)
-                            .attr("aria-label", "Dismiss")
-                            .on("click", "dismiss")
-                            .text("✕")
-                    })),
-            )
-            .child(
-                el("p")
-                    .class("text-sm font-semibold text-foreground")
-                    .attr("style", "font-family: var(--font-serif);")
-                    .text(&props.headline),
-            )
-            .child(props.description.as_ref().map(|description| {
-                el("p")
-                    .class("text-xs leading-relaxed text-muted-foreground")
-                    .text(description)
-            }))
-            .child((!props.areas.is_empty()).then(|| {
-                el("p")
-                    .class("text-sm text-muted-foreground")
-                    .text(format_args!("Areas: {areas}"))
-            }))
-            .child(validity.map(|validity| {
-                el("p")
-                    .class("text-sm text-muted-foreground")
-                    .text(validity)
-            }))
-            .child(props.instructions.as_ref().map(|instructions| {
-                el("div")
-                    .class("rounded-[var(--radius-sm,7px)] bg-muted p-2.5")
-                    .child(
-                        el("p")
-                            .class("text-xs leading-relaxed text-foreground")
-                            .text(format_args!("⚡ {instructions}")),
-                    )
-            }))
-            .child(props.details.then(|| {
                 el("button")
-                    .attr("type", "button")
-                    .class(DETAILS)
-                    .on("click", "details")
-                    .text("View Details")
-            })),
-    )
+                    .attr("type", "submit")
+                    .attr("data-slot", "button")
+                    .attr("data-variant", "ghost")
+                    .attr("data-size", "icon-sm")
+                    .attr("aria-label", &props.dismiss_label)
+                    .child(icon("close")),
+            )
+    });
+    el("div")
+        .attr("data-slot", "mzizi-alert-banner")
+        .attr("data-severity", props.severity.slug())
+        .attr("role", role)
+        .child(
+            el("span")
+                .attr("data-slot", "alert-banner-icon")
+                .child(icon(props.severity.icon())),
+        )
+        .child(
+            el("div")
+                .attr("data-slot", "alert-banner-words")
+                .child(
+                    el("p")
+                        .attr("data-slot", "alert-banner-kind")
+                        .child(words("span", "alert-banner-severity", severity))
+                        .text(" ")
+                        .child(words("span", "alert-banner-type", &props.kind)),
+                )
+                .child(words("p", "alert-banner-headline", &props.headline))
+                .child(line("alert-banner-description", &props.description))
+                .child(areas)
+                .child(line("alert-banner-valid", &props.valid))
+                .child(line("alert-banner-instructions", &props.instructions))
+                .child(details),
+        )
+        .child(dismiss)
+        .into()
 }
 
 /// Render it to an HTML string.
 #[must_use]
-pub fn render(props: &MziziAlertBannerProps) -> String {
+pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn validity_matches_the_two_template_fragments() {
-        assert_eq!(validity_line(None, None), None);
-        assert_eq!(
-            validity_line(Some("06:00"), None).as_deref(),
-            Some("From 06:00")
-        );
-        assert_eq!(
-            validity_line(None, Some("18:00")).as_deref(),
-            Some(" until 18:00")
-        );
-        assert_eq!(
-            validity_line(Some("06:00"), Some("18:00")).as_deref(),
-            Some("From 06:00 until 18:00")
-        );
-    }
-
-    #[test]
-    fn every_severity_has_a_distinct_mineral() {
-        let minerals: Vec<_> = AlertSeverity::ALL.iter().map(|s| s.mineral()).collect();
-        assert_eq!(minerals.len(), 3);
-        assert_ne!(minerals[0], minerals[1]);
-        assert_ne!(minerals[1], minerals[2]);
-    }
-}
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/alert-banner.contract.json`: edit the contract file, never this copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "mzizi-alert-banner"
+  role is "alert"
+  when default shows p "The Mazowe is over the road at Christon Bank"
+  when watch shows span "Chenjera"
+  when watch role is "status"
+end"#;

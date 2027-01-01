@@ -82,8 +82,8 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         details: details
             .map(|d| {
                 Ok(ReceiptDetail {
-                    label: given.of(d).need("label")?,
-                    value: given.of(d).need("value")?,
+                    label: given.reading(d).need("label")?,
+                    value: given.reading(d).need("value")?,
                 })
             })
             .collect::<Result<_, Error>>()?,
