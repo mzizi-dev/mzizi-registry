@@ -522,7 +522,14 @@ a[data-slot="mzizi-settings-row"] {
 [data-slot="device-list"],
 [data-slot="organization-list"],
 [data-slot="app-list"] {
-  & > li + li { border-top: 1px solid var(--border); }
+  /* As in a settings group: the line stops at the inset, and starts where the words do after an icon. */
+  & > li { position: relative; }
+  & > li + li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.875rem auto;
+    border-top: 1px solid var(--border);
+  }
   & + [data-slot="save-status"] { padding: 0.5625rem 0.875rem; }
 }
 
@@ -557,6 +564,7 @@ a[data-slot="mzizi-settings-row"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-control-gap);
   padding: 0.875rem;
+  [data-slot="settings-group-card"]:not([data-rows]) > & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
 }
 [data-slot="theme-choice-option"] {
   position: relative;
@@ -634,7 +642,7 @@ a[data-slot="mzizi-settings-row"] {
   padding-inline: 0.875rem;
   border: 1px solid var(--border-control);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
   font-size: var(--fs-body);
   cursor: pointer;
@@ -661,7 +669,7 @@ a[data-slot="mzizi-settings-row"] {
     padding: 0.4375rem 0.875rem;
     border: 1px solid var(--border-control);
     border-radius: 9999px;
-    background-color: var(--background);
+    background-color: transparent;
     box-shadow: none;
     color: var(--foreground);
     font-family: inherit;

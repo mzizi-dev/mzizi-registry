@@ -86,7 +86,7 @@ const SEMANTIC: [string, string][] = [
   ["primary-foreground", "Text and icons on primary."],
   ["secondary", "Secondary button fill."],
   ["secondary-foreground", "Text on secondary."],
-  ["muted", "Inset fills — tab lists, metadata rows, skeletons. Deepest fill in dark for maximum text contrast."],
+  ["muted", "Quiet fills: initials, a loading photo, chips, progress tracks. A step above its layer in dark, never a hole."],
   ["muted-foreground", "Secondary text, descriptions, placeholders, captions on background, card and muted."],
   ["accent", "Hover fills and selected rows."],
   ["accent-foreground", "Text on accent."],

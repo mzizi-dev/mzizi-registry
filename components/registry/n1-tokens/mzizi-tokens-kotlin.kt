@@ -277,7 +277,7 @@ object MziziRoles {
         val raised = Color(0xFF2E2C29)
         val scrim = Color(0x99000000)
         val wash = Color(0xFF252524)
-        val muted = Color(0xFF050504)
+        val muted = Color(0xFF2D2B27)
         val surfaceQr = Color(0xFFFFFFFF)
         val onSurfaceQr = Color(0xFF0E0D0C)
         val textPrimary = Color(0xFFE5E5E3)

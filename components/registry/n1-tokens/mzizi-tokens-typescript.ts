@@ -1915,7 +1915,7 @@ export const roles = {
     kind: "surface",
     cssVar: "--muted",
     light: "#EEEEEC",
-    dark: "#050504",
+    dark: "#2D2B27",
   },
   "surface-qr": {
     kind: "surface",

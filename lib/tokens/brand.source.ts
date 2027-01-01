@@ -298,9 +298,10 @@ export const backgroundColors: BrandColorToken[] = [
   },
   {
     name: "muted",
-    usage: "Deepest fill — inset sections, metadata rows, maximum text contrast",
+    usage: "Quiet fill: initials, a photo still loading, a chip, a progress track. Never darker than what it lies on in dark",
     colorType: "background",
-    darkValue: "#050504",
+    // Owner, 2027-01-01 (#973), calm in light and dark: near black (#050504) until then, so every initials tile read as a hole.
+    darkValue: "#2D2B27",
     // The surface step, so a chosen tab or a chip shows on a white card (#943); #FAF9F5 was 1.05:1 there.
     lightValue: "#EEEEEC",
     hcDarkValue: null,

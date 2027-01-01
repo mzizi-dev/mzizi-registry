@@ -274,7 +274,7 @@ public struct MziziRoles {
         public static let raised = Color(hex: "#2E2C29")
         public static let scrim = Color.black.opacity(0.6)
         public static let wash = Color(hex: "#252524")
-        public static let muted = Color(hex: "#050504")
+        public static let muted = Color(hex: "#2D2B27")
         public static let surfaceQr = Color(hex: "#FFFFFF")
         public static let onSurfaceQr = Color(hex: "#0E0D0C")
         public static let textPrimary = Color(hex: "#E5E5E3")

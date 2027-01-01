@@ -34,11 +34,11 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
   In dark, each layer up is lighter. Never draw a card darker than its page. Example: an orders page is `background`, its list is a `Card`, and a delivery card inside the list is another `Card`, with no class on either: white then a light grey in light, and two steps lighter than the page in dark.
 
 - A quiet button is `secondary` with a `border-control` edge, never `muted` and never the card's own colour. Both are measured from the layer under it, a card in a card included.
-- Inset areas (tab lists, metadata rows) use `muted`.
+- Initials, a photo still loading, a chip and a progress track use `muted`: 9% of the text colour over the layer it lies on, so it never looks like a hole in dark. A row of choices in one box (tabs, a segmented control) is `muted`, `input` in dark, and the chosen one is `card`, `secondary` in dark.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
 - Borders are hairlines: `border` is 6% ink. **A card is soft: no edge, a slight lift (`elevation-soft`).** When a device asks for more contrast or less transparency, or forces its own colours, the lift becomes a hairline all the way round by itself. Ask for the hairline (`edge="line"`) where a card needs it. Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
 - Every `elevation-*` token above `elevation-soft` is only for things that float above the page (menus, sheets, the phone bar). Never make a shadow from `foreground`: in dark it glows.
-- Under a pointer, a row or a quiet button takes a 6% tint of `foreground`, a part with its own fill takes `secondary`, and a card's edge goes to `border-control`. Nothing lifts or zooms. Never use `muted` for a hover: in dark it is under the page.
+- Under a pointer, a row or a quiet button takes a 6% tint of `foreground`, a part with its own fill takes `secondary`, and a card's edge goes to `border-control`. Nothing lifts or zooms. Never use `muted` for a hover: it is the same fill as a part that isn't pressed.
 - **A side edge is banned**: no card, alert, quote, row or menu item has a line on one side, coloured or not. Show the colour as a dot, an icon or a tint, with words.
 - Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.
 

@@ -579,7 +579,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   );
-  --muted: #050504;
+  --muted: #2d2b27;
   --text-primary: #e5e5e3;
   --text-secondary: #d3d3d1;
   --text-tertiary: #babab8;
@@ -864,7 +864,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   );
-    --muted: #050504;
+    --muted: #2d2b27;
     --text-primary: #e5e5e3;
     --text-secondary: #d3d3d1;
     --text-tertiary: #babab8;

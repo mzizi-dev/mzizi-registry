@@ -677,7 +677,7 @@
     var(--surface) 93%,
     var(--brand-accent)
   ); /* Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark) */
-  --muted: #eeeeec; /* Deepest inset fill — not a ladder rung */
+  --muted: #eeeeec; /* Quiet fill — not a ladder rung; a card, menu or dialog measures its own */
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #373635; /* APCA Lc 90.4 on --base, 87.4 on --surface */
@@ -1238,7 +1238,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   ); /* Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark) */
-  --muted: #050504; /* Deepest inset fill — not a ladder rung */
+  --muted: #2d2b27; /* Quiet fill — not a ladder rung; a card, menu or dialog measures its own */
 
   /* ── TEXT RAMP — three tiers, APCA-measured on --base ────────────────────── */
   --text-primary: #e5e5e3; /* APCA Lc -90.7 on --base, -90.3 on --surface */
@@ -1739,7 +1739,8 @@
  *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
  *   menu     popover      menus, toasts, palettes: what opens over a card
  *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
- *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *   quiet    muted        initials, a loading photo, a chip: 9% of the text colour over its layer
+ *   control  secondary    a quiet button. Never muted: that is for what is not pressed
  *
  * Use the part and say nothing. Name a layer only to override it.
  * ════════════════════════════════════════════════════════════════════════════ */
@@ -1764,6 +1765,7 @@
     --card: var(--card-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     :is(.bg-card, [data-slot="card"])
@@ -1779,11 +1781,13 @@
       var(--foreground) 62%,
       var(--popover)
     );
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--popover));
   }
   :where(.bg-popover :is([data-slot="card"], .shadow-soft)) {
     --card: var(--popover-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     .bg-popover
@@ -1799,6 +1803,7 @@
       var(--foreground) 62%,
       var(--overlay)
     );
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--overlay));
   }
   :where(
     :is(.dark, [data-theme="dark"])
@@ -1808,6 +1813,7 @@
     --card: var(--overlay-1);
     --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--card));
   }
   :where(
     :is(.dark, [data-theme="dark"])

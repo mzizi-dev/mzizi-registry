@@ -741,7 +741,7 @@ pub struct RoleColors {
     pub scrim: &'static str,
     /// Cover-colour page wash — surface tinted with the active brand accent (~7% light / ~12% dark)
     pub wash: &'static str,
-    /// Deepest fill — inset sections, metadata rows, maximum text contrast
+    /// Quiet fill: initials, a photo still loading, a chip, a progress track. Never darker than what it lies on in dark
     pub muted: &'static str,
     /// The plate behind a QR code: white in every theme, so the code is never inverted.
     pub surface_qr: &'static str,
@@ -1244,7 +1244,7 @@ impl Roles {
                 raised: "#2E2C29",
                 scrim: "rgba(0, 0, 0, 0.6)",
                 wash: "#252524",
-                muted: "#050504",
+                muted: "#2D2B27",
                 surface_qr: "#FFFFFF",
                 on_surface_qr: "#0E0D0C",
                 text_primary: "#E5E5E3",

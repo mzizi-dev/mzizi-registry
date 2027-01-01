@@ -384,7 +384,11 @@ export function MziziSidebar({
 
                         {/* L1: TOKENS — Badge uses mineral accent */}
                         {item.badge != null && (
-                          <SidebarMenuBadge className={cn(folds && "right-[45px]", "bg-primary/15 font-semibold text-foreground")}>
+                          <SidebarMenuBadge className={cn(
+                              folds && "right-[45px]",
+                              // In the middle of a row of 45px, and of 33px under a mouse.
+                              "bg-primary/15 font-semibold text-foreground peer-data-[size=default]/menu-button:top-[11px] md:pointer-fine:peer-data-[size=default]/menu-button:top-1"
+                            )}>
                             {item.badge}
                           </SidebarMenuBadge>
                         )}

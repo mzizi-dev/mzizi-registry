@@ -275,7 +275,7 @@ export const LADDER: ReadonlyArray<readonly [string, string, string, string]> =
     ] as const;
   });
 
-/** The tenth background — deepest inset fill, not a ladder rung. */
+/** The tenth background: the quiet fill, not a ladder rung. */
 export const MUTED: readonly [string, string] = (() => {
   const row = background("muted");
   return [
@@ -1759,7 +1759,7 @@ export function renderGlobalsCss(
       out.push(`  --${name}: ${lo(pick(l, d))}; /* ${usage} */`);
     }
     out.push(
-      `  --muted: ${lo(pick(MUTED[0], MUTED[1]))}; /* Deepest inset fill — not a ladder rung */`,
+      `  --muted: ${lo(pick(MUTED[0], MUTED[1]))}; /* Quiet fill — not a ladder rung; a card, menu or dialog measures its own */`,
     );
 
     out.push("");
@@ -2571,9 +2571,11 @@ function layers(): string {
   const steps = (fill: string) => `    --${fill}-1: ${tint(7, fill)};\n    --${fill}-2: ${tint(14, fill)};`;
   /* A quiet button and a control's edge are measured from the fill they lie on, 1.25:1 and 3:1. */
   const controls = (fill: string) => `    --secondary: ${tint(16, fill)};\n    --border-control: ${tint(62, fill)};`;
-  const nest = (under: string, fill: string) => `${fill === "card" ? "" : `  :where(${under}) {\n${controls(fill)}\n  }\n`}  :where(${under} ${card}) {
+  const quiet = (fill: string) => `    --muted: ${tint(9, fill)};`;
+  const nest = (under: string, fill: string) => `${fill === "card" ? "" : `  :where(${under}) {\n${controls(fill)}\n${quiet(fill)}\n  }\n`}  :where(${under} ${card}) {
     --card: var(--${fill}-1);
 ${controls("card")}
+${quiet("card")}
   }
   :where(${under} ${card} ${card}) {
     --card: var(--${fill}-2);
@@ -2586,7 +2588,8 @@ ${controls("card")}
  *   nested   (automatic)  a card in a card, a menu or a dark dialog steps up by itself
  *   menu     popover      menus, toasts, palettes: what opens over a card
  *   dialog   background, and overlay in dark   dialogs and sheets, over a scrim
- *   control  secondary    a quiet button. Never muted: that is a well, under the page in dark
+ *   quiet    muted        initials, a loading photo, a chip: 9% of the text colour over its layer
+ *   control  secondary    a quiet button. Never muted: that is for what is not pressed
  *
  * Use the part and say nothing. Name a layer only to override it.
  * ════════════════════════════════════════════════════════════════════════════ */
