@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { amountText, readAmount } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type FlowStep = "recipient" | "amount" | "confirm" | "receipt"
@@ -43,6 +44,7 @@ function SendMoneyFlow({
   className,
   ...props
 }: SendMoneyFlowProps) {
+  const [typed, setTyped] = React.useState<string>()
   return (
     <div
       data-slot="send-money-flow"
@@ -128,10 +130,11 @@ function SendMoneyFlow({
               <input
                 type="text"
                 inputMode="decimal"
-                value={amount || ""}
+                value={amountText(typed, amount)}
                 onChange={(e) => {
-                  const v = parseFloat(e.target.value.replace(/[^0-9.]/g, ""))
-                  if (!isNaN(v)) onAmountChange?.(v)
+                  const next = readAmount(e.target.value)
+                  setTyped(next.text)
+                  onAmountChange?.(next.amount)
                 }}
                 placeholder="0.00"
                 className="w-48 bg-transparent text-center text-4xl font-bold tabular-nums outline-none placeholder:text-muted-foreground/30"

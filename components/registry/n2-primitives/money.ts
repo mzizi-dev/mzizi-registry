@@ -103,3 +103,23 @@ export function formatTicketPrice(amount: number, currency: string, locale: stri
   }
   return new Intl.NumberFormat(locale, { style: "currency", currency: code }).format(amount)
 }
+
+/**
+ * What a person has typed into an amount field: the text to keep in the field, and
+ * the number it stands for. The text keeps a dot that has no digit after it yet, and
+ * a last zero, which a number cannot hold ("12." and "12.50" are 12 and 12.5).
+ */
+export function readAmount(raw: string): { text: string; amount: number } {
+  const [whole = "", ...rest] = raw.replace(/[^0-9.]/g, "").split(".")
+  const text = rest.length ? `${whole}.${rest.join("")}` : whole
+  return { text, amount: Number.parseFloat(text) || 0 }
+}
+
+/**
+ * The text an amount field shows: what was typed while it still stands for the
+ * amount, and the amount itself once the app has set another.
+ */
+export function amountText(typed: string | undefined, amount: number | undefined): string {
+  if (typed !== undefined && readAmount(typed).amount === (amount ?? 0)) return typed
+  return amount ? String(amount) : ""
+}
