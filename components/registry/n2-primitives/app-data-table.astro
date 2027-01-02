@@ -235,7 +235,7 @@ const asObject = (cell: Cell): CellObject | null => {
                       );
                     }
                     return (
-                      <details data-slot="row-actions-menu" class="relative inline-block text-start">
+                      <details data-slot="row-actions-menu" name="row-actions" class="relative inline-block text-start">
                         <summary class="inline-flex h-control-sm cursor-pointer list-none items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
                           <Icon name="more" class="h-4 w-4 shrink-0" />
                           <span class="sr-only">{menu}</span>
@@ -266,3 +266,15 @@ const asObject = (cell: Cell): CellObject | null => {
     </tbody>
   </table>
 </div>
+
+<style is:global>
+  /* A keyboard that goes on past an open menu is not followed by it: it would lie on the next
+     row's button. It is back when the keyboard is. */
+  :root:has(:focus-visible) [data-slot="row-actions-menu"][open]:not(:focus-within) > ul {
+    display: none;
+  }
+  /* An open menu of the last row is not cut off by the table. */
+  [data-slot="data-table"]:has([data-slot="row-actions-menu"][open]) {
+    overflow: visible;
+  }
+</style>

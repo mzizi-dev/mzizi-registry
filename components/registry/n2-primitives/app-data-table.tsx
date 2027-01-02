@@ -116,6 +116,19 @@ interface DataTableProps {
   words?: DataTableWords;
 }
 
+/**
+ * A keyboard that goes on past an open menu is not followed by it: it would lie on the
+ * next row's button. And an open menu of the last row is not cut off by the table.
+ */
+const CSS = `
+:root:has(:focus-visible) [data-slot="row-actions-menu"][open]:not(:focus-within) > ul {
+  display: none;
+}
+[data-slot="data-table"]:has([data-slot="row-actions-menu"][open]) {
+  overflow: visible;
+}
+`;
+
 const itemClasses = (destructive?: boolean) =>
   cn(
     "flex min-h-control-sm w-full items-center rounded-sm px-3.5 text-start text-body-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min",
@@ -173,6 +186,7 @@ function RowActions({
   return (
     <details
       data-slot="row-actions-menu"
+      name="row-actions"
       className="relative inline-block text-start"
     >
       <summary className="inline-flex h-control-sm cursor-pointer list-none items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
@@ -337,6 +351,11 @@ function DataTable({
       className="overflow-hidden rounded-md shadow-soft bg-card"
       data-slot="data-table"
     >
+      {hasActions && (
+        <style href="mzizi-app-data-table" precedence="default">
+          {CSS}
+        </style>
+      )}
       <table
         aria-busy={instead?.kind === "loading" ? "true" : undefined}
         className="w-full border-collapse text-body-sm"
