@@ -93,7 +93,7 @@ function NotificationList({
                 <SectionErrorBoundary
                   key={notification?.id ?? i}
                   section="This notification"
-                  size="inline"
+                  size="row"
                   resetKey={notification}
                   onRetry={onRetry}
                 >

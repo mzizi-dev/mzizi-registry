@@ -379,6 +379,31 @@ describe("PageErrorBoundary", () => {
   })
 })
 
+describe("a row", () => {
+  const row = (state: "failed" | "missing") =>
+    render(
+      <SectionErrorBoundary section="This conversation" size="row" state={state} onRetry={() => {}} />
+    ).box
+
+  it("says what failed beside the button, and a screen reader hears it once", () => {
+    const box = row("failed")
+    const words = box.querySelector("p")!
+    expect(words.textContent).toBe("This conversation couldn't load")
+    expect(words.getAttribute("aria-hidden")).toBe("true")
+    const button = box.querySelector("button")!
+    expect(button.textContent).toBe("Try again")
+    expect(button.getAttribute("aria-label")).toBe("This conversation couldn't load. Try again")
+  })
+
+  it("says that it can't be found, with nothing to try", () => {
+    const box = row("missing")
+    const words = box.querySelector("p")!
+    expect(words.textContent).toBe("This conversation can't be found")
+    expect(words.hasAttribute("aria-hidden")).toBe(false)
+    expect(box.querySelector("button")).toBeNull()
+  })
+})
+
 describe("the failed versions keep the contract", () => {
   const contract = loadContracts().find((c) => c.name === "app/section-error-boundary")!
   // React tries again with a button, so the links that Astro draws are not held here.

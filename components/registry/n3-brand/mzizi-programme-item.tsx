@@ -55,7 +55,9 @@ function MziziProgrammeItem({ state: asked, onRetry, ...card }: MziziProgrammeIt
           role="listitem"
           className={cn("flex flex-wrap items-center gap-x-3 pb-6", card.className)}
         >
-          <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+          )}
         </div>
       }
     >

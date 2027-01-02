@@ -420,6 +420,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   "admin-page": page(AdminPage, "This part"),
   "contact-card": {
     name: "Rudo",
+    inline: true,
     failed: (p) => <ContactCard name="Rudo" {...p} />,
     broken: () => <ContactCard name={none} />,
     breaks: "This contact",
@@ -495,6 +496,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-user-card": {
     name: "Rudo",
+    inline: true,
     failed: (p) => <UserCard name="Rudo" {...p} />,
     broken: () => <UserCard name={none} />,
     breaks: "This person",
@@ -687,6 +689,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-provider-card": {
     name: "Dr Moyo",
+    inline: true,
     failed: (p) => <MziziProviderCard name="Dr Moyo" specialty="" {...p} />,
     broken: () => <MziziProviderCard name="Dr Moyo" specialty={{} as never} />,
   },
@@ -700,6 +703,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "payment-method-card": {
     name: "This way to pay",
+    inline: true,
     failed: (p) => <PaymentMethodCard brand="Visa" lastFour="" expiry="" {...p} />,
     broken: () => <PaymentMethodCard brand={{} as never} lastFour="" expiry="" />,
   },
@@ -784,7 +788,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     broken: () => <MziziRSVPButton status={odd} />,
   },
   "mzizi-ticket-card": {
-    name: "The bee fair",
+    name: "Your ticket",
     failed: (p) => <MziziTicketCard eventTitle="The bee fair" eventDate="" {...p} />,
     broken: () => <MziziTicketCard eventTitle="The bee fair" eventDate="" status={odd} />,
   },
@@ -822,6 +826,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-commute-card": {
     name: "To work",
+    inline: true,
     failed: (p) => <MziziCommuteCard label="To work" origin="" destination="" {...p} />,
     broken: () => <MziziCommuteCard label="To work" origin="" destination="" mode={odd} />,
   },
@@ -834,6 +839,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-place-card": {
     name: "Mbare Musika",
+    inline: true,
     failed: (p) => <MziziPlaceCard name="Mbare Musika" {...p} />,
     broken: () => <MziziPlaceCard name="Mbare Musika" rating={"4.5" as never} />,
   },
@@ -844,6 +850,7 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-suitability-card": {
     name: "Braai",
+    inline: true,
     failed: (p) => <MziziSuitabilityCard title="Braai" level="good" {...p} />,
     broken: () => <MziziSuitabilityCard title="Braai" level={odd} />,
   },

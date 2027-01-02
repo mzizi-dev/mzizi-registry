@@ -88,7 +88,7 @@ function VirtualList<T>({
         >
           <SectionErrorBoundary
             section="This one"
-            size="inline"
+            size="row"
             resetKey={items[i]}
             onRetry={onRetry}
           >

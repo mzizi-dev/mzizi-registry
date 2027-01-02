@@ -43,7 +43,9 @@ function InvoiceRow({ state: asked, onRetry, ...card }: InvoiceRowProps) {
       // The app's own class places it in its list, so the failed version keeps it.
       frame={
         <div data-slot="invoice-row" {...placeOf({ ...card, id: undefined })} className={cn("flex flex-wrap items-center gap-4 border-b border-border py-3 text-sm last:border-b-0", card.className)}>
-          <span className="min-w-0 flex-auto font-medium text-foreground">{`${card.id ?? ""}`}</span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto font-medium text-foreground">{`${card.id ?? ""}`}</span>
+          )}
         </div>
       }
     >

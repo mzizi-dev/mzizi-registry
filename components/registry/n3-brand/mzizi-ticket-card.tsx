@@ -47,7 +47,7 @@ function MziziTicketCard({ state: asked, onRetry, ...card }: MziziTicketCardProp
   const state = card.loading ? undefined : asked
   return (
     <SectionErrorBoundary
-      section={card.eventTitle || "This ticket"}
+      section="Your ticket"
       level={3}
       state={state}
       onRetry={onRetry}

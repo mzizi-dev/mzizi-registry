@@ -25,13 +25,25 @@ function UserCard({ state: asked, onRetry, ...card }: UserCardProps) {
   return (
     <SectionErrorBoundary
       section={card.name || "This person"}
-      level={3}
+      size="inline"
       state={state}
       onRetry={onRetry}
       resetKey={card}
       // The app's own class places it in its list, so the failed version keeps it.
       frame={
-        <div data-slot="user-card" role="article" {...placeOf(card)} className={card.className} />
+        <div
+          data-slot="user-card"
+          role="article"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.name ?? ""}`}</span>
+          )}
+        </div>
       }
     >
       <Person {...card} />

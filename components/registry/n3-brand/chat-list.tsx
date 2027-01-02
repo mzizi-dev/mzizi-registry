@@ -134,7 +134,7 @@ function Conversations({
     <SectionErrorBoundary
       key={conversation?.id ?? i}
       section="This conversation"
-      size="inline"
+      size="row"
       resetKey={conversation}
     >
       {() => (

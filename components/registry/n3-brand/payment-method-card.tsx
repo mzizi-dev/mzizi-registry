@@ -27,12 +27,27 @@ function PaymentMethodCard({ state: asked, onRetry, ...card }: PaymentMethodCard
   return (
     <SectionErrorBoundary
       section="This way to pay"
-      level={3}
+      size="inline"
       state={state}
       onRetry={onRetry}
       resetKey={card}
       // The app's own class places it in its list, so the failed version keeps it.
-      frame={<div data-slot="payment-method-card" {...placeOf(card)} className={card.className} />}
+      frame={
+        <div
+          data-slot="payment-method-card"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">
+              This way to pay
+            </span>
+          )}
+        </div>
+      }
     >
       <Method {...card} />
     </SectionErrorBoundary>

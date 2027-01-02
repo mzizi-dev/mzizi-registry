@@ -42,13 +42,26 @@ export function MziziProviderCard({ state: asked, onRetry, ...card }: MziziProvi
   return (
     <SectionErrorBoundary
       section={card.name || "This provider"}
-      level={3}
+      size="inline"
       state={state}
       onRetry={onRetry}
       resetKey={card}
       // The app's own class places it in its list, so the failed version keeps it.
       frame={
-        <div data-slot="mzizi-provider-card" role="article" className={card.className} />
+        <div
+          data-slot="mzizi-provider-card"
+          role="article"
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">
+              {`${card.name ?? ""}`}
+            </span>
+          )}
+        </div>
       }
     >
       <Provider {...card} />

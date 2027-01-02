@@ -304,7 +304,12 @@ export function MziziListView<T>({
 
       {/* Items */}
       {items.map((item, i) => (
-        <SectionErrorBoundary key={i} section="This item" size="inline" resetKey={item}>
+        <SectionErrorBoundary
+          key={i}
+          section="This item"
+          size="row"
+          resetKey={item}
+        >
           {() => renderItem(item, i)}
         </SectionErrorBoundary>
       ))}

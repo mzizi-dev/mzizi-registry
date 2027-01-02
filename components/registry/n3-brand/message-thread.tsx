@@ -99,7 +99,7 @@ function Messages({
     <SectionErrorBoundary
       key={message?.id ?? i}
       section="This message"
-      size="inline"
+      size="row"
       resetKey={message}
     >
       <MessageItem message={message} onReply={onReply} />

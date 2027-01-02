@@ -53,7 +53,21 @@ export function MapPage({
         </div>
       )}
       <div className="relative flex-1">
-        <SectionErrorBoundary section="The map" state={state} onRetry={onRetry}>
+        <SectionErrorBoundary
+          section="The map"
+          look="plain"
+          state={state}
+          onRetry={onRetry}
+          // It fills the map's place, and starts below the search box that floats there.
+          frame={
+            <div
+              className={cn(
+                "flex h-full flex-col items-center justify-center bg-muted",
+                searchBar && "pt-16"
+              )}
+            />
+          }
+        >
           {mapContent || (
             <div className="flex h-full items-center justify-center bg-muted text-sm text-muted-foreground">
               Map loads here

@@ -85,6 +85,7 @@ export function KPICard({
       <SectionErrorBoundary
         section={label}
         size="inline"
+        frame={<div className="flex justify-end" />}
         state={state}
         onRetry={onRetry}
         resetKey={value}

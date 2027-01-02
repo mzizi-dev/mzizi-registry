@@ -79,9 +79,11 @@ function MziziTransactionRow({ state: asked, onRetry, ...card }: MziziTransactio
           role="listitem"
           className={cn("flex flex-wrap items-center gap-3 px-4 py-3", card.className)}
         >
-          <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
-            {`${card.description || card.counterparty || ""}`}
-          </span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
+              {`${card.description || card.counterparty || ""}`}
+            </span>
+          )}
         </div>
       }
     >

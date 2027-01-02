@@ -99,7 +99,9 @@ function MziziNotificationItem({ state: asked, onRetry, ...card }: MziziNotifica
           role="article"
           className={cn("flex flex-wrap items-center gap-x-3 px-4 py-3", card.className)}
         >
-          <span className="min-w-0 flex-auto text-sm text-foreground">{`${card.title ?? ""}`}</span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm text-foreground">{`${card.title ?? ""}`}</span>
+          )}
         </div>
       }
     >

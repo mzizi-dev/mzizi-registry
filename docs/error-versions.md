@@ -50,7 +50,7 @@ function Items({ items, emptyTitle, emptyMessage }) {
 1. **Use these prop names**: `label`, `state`, `onRetry`, `emptyTitle`, `emptyMessage`. An app then learns them once.
 2. **Draw the content in a component of its own, inside the boundary.** What the part works out in its own body runs outside the boundary, and nothing there can catch it. `chart.tsx` shows the same for a part that takes `children`.
 3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame. A card or a row that is held whole gives its frame as `frame={<div … />}`, with its class, its role and its name.
-4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip.
+4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip. A card that is one row, such as a place or a contact, is a row too: its name and the button, never a tall empty card. A row whose name isn't known uses `size="row"`, which says what failed beside the button.
 5. **Something that opens** (a dialog, a sheet, a popover) holds its `children` and keeps its close button outside the boundary. A reader must always be able to close it.
 6. **Something with panels** (tabs, an accordion, a carousel) holds each panel by itself. If one panel is drawn at a time, pass its id as `resetKey`.
 7. **A list with `renderItem`** holds each row. Copy it from `mzizi-feed-page.tsx`, which also keeps the row's own key.

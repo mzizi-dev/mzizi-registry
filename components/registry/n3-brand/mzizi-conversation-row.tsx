@@ -169,7 +169,11 @@ function MziziConversationRow({
         className
       )}
     >
-      <SectionErrorBoundary section="This conversation" size="inline" onRetry={onRetry}>
+      <SectionErrorBoundary
+        section="This conversation"
+        size="row"
+        onRetry={onRetry}
+      >
         <Conversation
           state={state}
           onRetry={onRetry}

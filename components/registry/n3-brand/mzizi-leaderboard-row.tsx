@@ -52,9 +52,11 @@ function MziziLeaderboardRow({ state: asked, onRetry, ...card }: MziziLeaderboar
           role="listitem"
           className={cn("flex items-center gap-3 px-4 py-3", card.className)}
         >
-          <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
-            {`${card.name ?? ""}`}
-          </span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
+              {`${card.name ?? ""}`}
+            </span>
+          )}
         </div>
       }
     >

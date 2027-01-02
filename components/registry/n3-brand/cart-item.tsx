@@ -44,7 +44,9 @@ function CartItem({ state: asked, onRetry, ...card }: CartItemProps) {
             card.className
           )}
         >
-          <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+          )}
         </div>
       }
     >

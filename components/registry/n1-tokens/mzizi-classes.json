@@ -4429,6 +4429,10 @@
    ".pt-6{padding-top:calc(var(--spacing) * 6)}"
   ],
   [
+   "pt-16",
+   ".pt-16{padding-top:4.125rem}"
+  ],
+  [
    "pt-[33px]",
    ".pt-\\[33px\\]{padding-top:33px}"
   ],

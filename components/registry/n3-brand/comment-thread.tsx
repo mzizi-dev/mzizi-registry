@@ -92,7 +92,7 @@ function Comments({
     <SectionErrorBoundary
       key={comment?.id ?? i}
       section="This comment"
-      size="inline"
+      size="row"
       resetKey={comment}
     >
       <CommentNode comment={comment} onReply={onReply} />

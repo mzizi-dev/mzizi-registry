@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Button } from "@/components/ui/app-button"
 import { EmptyState } from "@/components/ui/app-empty-state"
+import { Item, ItemActions, ItemContent, ItemDescription } from "@/components/ui/item"
 import { Icon } from "@/components/ui/site-icon"
 import {
   PAGE_ERROR,
@@ -58,8 +59,11 @@ export interface SectionErrorBoundaryProps {
   section: string
   /** The part, or a function that draws it. */
   children?: React.ReactNode | (() => React.ReactNode)
-  /** "inline" is one small button, for a part that stands in a bar. */
-  size?: "section" | "inline"
+  /**
+   * "inline" is one small button, for a part that stands in a bar. "row" is a row of a list: it
+   * says what failed, beside the button.
+   */
+  size?: "section" | "inline" | "row"
   /** "plain" draws no edge or fill, for standing inside a card. */
   look?: "card" | "plain"
   /** Heading level of the title (default 2). */
@@ -275,6 +279,13 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     // A state that the page set is the page's to clear: with no `onRetry` there is nothing to try.
     const canRetry = kind === "failed" && (failed || !!onRetry)
 
+    const again = canRetry ? (
+      <Button variant="ghost" size="sm" label={`${heading}. ${retryLabel}`} onClick={this.pressed}>
+        <Icon name="refresh" />
+        {retryLabel}
+      </Button>
+    ) : null
+
     const version = (
       <div
         ref={this.root}
@@ -284,22 +295,18 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
         data-size={size}
         // One step for a television's remote, so that it reaches the button and leaves it again.
         data-remote-row=""
-        role={size === "inline" ? "status" : "alert"}
+        role={size === "section" ? "alert" : "status"}
       >
         {size === "inline" ? (
-          canRetry ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              label={`${heading}. ${retryLabel}`}
-              onClick={this.pressed}
-            >
-              <Icon name="refresh" />
-              {retryLabel}
-            </Button>
-          ) : (
-            heading
-          )
+          (again ?? heading)
+        ) : size === "row" ? (
+          <Item size="sm">
+            <ItemContent>
+              {/* The button says it too. */}
+              <ItemDescription aria-hidden={again ? true : undefined}>{heading}</ItemDescription>
+            </ItemContent>
+            {again && <ItemActions>{again}</ItemActions>}
+          </Item>
         ) : (
           <EmptyState
             title={heading}

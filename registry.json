@@ -24853,6 +24853,7 @@
         "https://api.mzizi.dev/v1/ui/section-error",
         "https://api.mzizi.dev/v1/ui/app-button",
         "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/item",
         "https://api.mzizi.dev/v1/ui/site-icon"
       ],
       "title": "Section Error Boundary",
