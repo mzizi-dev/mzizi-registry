@@ -15,6 +15,8 @@ use mzizi_core::json::{Json, count};
 use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
+use super::site_icon;
+
 /// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RenderProps {
@@ -125,7 +127,13 @@ pub fn node(props: &RenderProps) -> Node {
     children.push(Node::element(
         "button",
         &[("type", "submit"), ("data-slot", "discover-search-submit")],
-        vec![Node::text(props.submit_label.as_str())],
+        vec![
+            site_icon::node(&site_icon::RenderProps {
+                name: "search".to_owned(),
+                ..site_icon::RenderProps::default()
+            }),
+            Node::element("span", &[], vec![Node::text(props.submit_label.as_str())]),
+        ],
     ));
     Node::element(
         "form",

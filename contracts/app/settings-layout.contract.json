@@ -191,7 +191,7 @@
     "without": "Everything: it is server-rendered HTML with no script."
   },
   "responsive": [
-    "Under 48rem the menu stands over the section as a row of tabs. Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.",
+    "Under 48rem the menu stands over the section as a row of tabs. Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, beside a name so long that no other can be partly in view, and where a browser can't tell which side has more.",
     "From 48rem it is a column that stays in view."
   ],
   "contract": "contract\n  slot is \"settings-layout\"\n  uses settings-nav\n  uses settings-layout-content\n  a \"Alerts\" min_height 45\n  when default shows main \"Alerts\"\nend",

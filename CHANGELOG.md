@@ -303,6 +303,7 @@ Refs #983, #978, #974, #973. The Actions, Forms and Feedback families: 27 parts 
 Refs #988, #978, #973.
 
 - **Twenty parts have a Rust build**, drawn by `mzizi_roots::draw` for a Rust, an Astro or a server-drawn React page: app-shell, app-side-nav, app-switcher, app-tab-nav, app-pagination, mzizi-header, mzizi-search-view, tabs, app-account-panel, mzizi-profile-card, mzizi-profile-tabs, mzizi-profile-page-layout, mzizi-profile-parts, mzizi-badge-display, mzizi-verified-badge, mzizi-settings-group, mzizi-settings-row, settings-layout, mzizi-connection-notice and mzizi-error-page. Each draws its empty and its failed state too. The Astro file of a part that had none is a thin one that asks for the Rust part. The React builds stay.
+- **The phone menu and the foot of an app have a build with no class**, for a page that is not Rust too: `mzizi-bottom-nav` and `mzizi-footer` are drawn by `mzizi_roots::draw` from the contracts `app/bottom-nav` 1.4.0 and `app/footer` 1.0.0, which is new. `mzizi-footer` has an Astro file, a thin one that asks for the Rust part. Every text of the foot is a prop, and the languages, the theme button, a notice and the credits each have a slot. The sheets `mzizi-shell.css` and `mzizi-navigation.css` have their look. The two that carry classes stay as they were.
 - **Their rules are in `mzizi-core`**, with no browser and no HTML in them: `navigation` (the current place, the search of a menu, page numbers, tabs, addresses, the apps), `account` (names and initials, who can see a profile, the theme, trust marks, every word a page shows) and `resilience` (the connection, and what to say about a fault). `app-nav.ts` and `mzizi-identity.ts` answer the same questions the same way (`__tests__/fixtures/core/`), so the two cannot drift apart.
 - **`mzizi-navigation.css`**, a new pattern sheet for the app switcher, page numbers, tabs and search. The profile, shell and sidebar sheets have the rest.
 - **Contracts** for app-switcher, badge-display, profile-parts, search-view, settings-layout and tabs. A `min_height` clause reads a class-free build's height from its sheet.
@@ -315,7 +316,7 @@ Refs #988.
 
 - **Side menu:** a long name takes two lines. It was cut after one, and before that it pushed the counts and the arrows off the side.
 - **Devices and settings rows:** a button or a value goes under the words when they would have less than 200px.
-- **A row of tabs** stays one row where its names don't fit: `app-tab-nav`, the tabs of Profile and Settings, `tabs`, and the sections of `settings-layout` on a phone. `setupTabRows` in `shell-parts` lets it scroll in its own box, never the page. Only the side that holds more fades, over a name partly in view, and the chosen tab and the one with the keyboard's focus stand clear of the fade. The row wraps, with no fade, without that script, where the device asks for more contrast, its own colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.
+- **A row of tabs** stays one row where its names don't fit: `app-tab-nav`, the tabs of Profile and Settings, `tabs`, and the sections of `settings-layout` on a phone. `setupTabRows` in `shell-parts` lets it scroll in its own box, never the page. Only the side that holds more fades, over a name partly in view, and the chosen tab and the one with the keyboard's focus stand clear of the fade. The row wraps, with no fade, without that script, where the device asks for more contrast, its own colours or less motion, where the text is at 175% or more, beside a name so long that no other can be partly in view, and where a browser can't tell which side has more.
 - **The offline notice** no longer lies on the foot of the page: while it shows, the page ends above it.
 - **`mzizi-header`:** an icon with `wide` is left out under 48rem. Give it to an action that a phone has as the round button beside its menu, and the app's name keeps one line.
 - **Badges** are rows in one card, not a card for each inside another.
@@ -363,6 +364,15 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part. No app in the organ
 - **`markdown-renderer`:** a code block and a wide table can be reached and scrolled from the keyboard, in React too.
 - **An amount in Astro** is written for English, Shona and Ndebele readers. Any other language shows the code and spaces, as in `EUR 1 234.50`, where the browser's own rules were used before.
 - **Breaking, in Rust:** `device_code::RenderProps::new` takes the time now, its own QR code is gone for `qr_code`, and `status_badge_variants` and `STATUS_BADGE_STATUSES` are gone. `device_code` no longer needs the `ui` feature, which is empty and stays so that nothing that names it breaks.
+
+### Changed — the page header, a menu's rows, the event card and the search box read better on a phone (2027-01-01, #978)
+
+Found by looking at the pictures of these families.
+
+- **A page's title and its action share one line.** The button sat above the title, beside the trail, and "View docs" sat beside the title. In Rust the trail comes first, then the title with its action, the words, and the link to the documentation, and the keyboard goes in that order.
+- **A menu's words start on one line.** A row with no icon keeps the place of one when another row has it, in `dropdown-menu` and `mzizi-action-sheet`.
+- **An event card has no empty band.** The place follows the date, and the spare room in a row of cards is at the bottom.
+- **The search box keeps the whole line on a phone.** The button is an icon at the end of the field, with its words for a screen reader. From 40rem it is a button with words, as before.
 
 ### Added — the account logic the Mukoko apps share is six parts (2027-01-01, #998)
 

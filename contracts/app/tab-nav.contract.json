@@ -47,7 +47,7 @@
   "behaviour": [
     "Each view is a link, so the Back button and a shared address work.",
     "With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`.",
-    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.",
+    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, beside a name so long that no other can be partly in view, and where a browser can't tell which side has more.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
   ],
   "states": {
