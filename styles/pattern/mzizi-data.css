@@ -120,7 +120,7 @@
     text-align: start;
     overflow-wrap: anywhere;
     &:first-child, &:has([data-slot="cell-mono"]) { min-width: 9.625rem; }
-    &:has([data-slot="person"]) { min-width: 15.75rem; }
+    &:has([data-slot="person"]) { min-width: 17.5rem; }
     &[data-align="end"] { text-align: end; font-variant-numeric: tabular-nums; }
   }
   & thead th { height: auto; color: var(--muted-foreground); font-weight: 500; }
