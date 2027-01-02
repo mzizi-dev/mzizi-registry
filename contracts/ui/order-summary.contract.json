@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/order-summary",
   "title": "OrderSummary",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "node": 3,
   "kind": "primitive",
   "summary": "What a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. Provider-neutral: no default currency or locale.",
@@ -262,6 +262,6 @@
     }
   ],
   "gaps": [
-    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+    "The Rust build, which an Astro page draws too, has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
   ]
 }

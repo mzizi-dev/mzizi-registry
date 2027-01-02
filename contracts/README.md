@@ -83,7 +83,7 @@ Every format that exists is tested against the contract, here:
 | `app/account-panel`          | AccountPanel         | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)       | `app-account-panel` (contract)         |
 | `app/tab-nav`                | TabNav               | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | `app-tab-nav` (contract)               |
 | `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | `app-notice` (contract)                |
-| `app/bar-chart`              | BarChart             | N2   | 1.2.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | —                                      |
+| `app/bar-chart`              | BarChart             | N2   | 1.3.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | `app-bar-chart` (contract)             |
 | `app/button`                 | Button               | N2   | 1.1.1   | `app-button`                | `app-button` (contract)              | —                                      |
 | `app/badge`                  | Badge                | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)              | `badge` (slot+variants)                |
 | `app/card`                   | Card                 | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)                | —                                      |
@@ -168,15 +168,15 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/alert`                 | Alert                 | N2   | 1.0.0   | `alert`                   | `alert` (contract)                   | `alert` (contract)                   |
 | `ui/button`                | Button                | N2   | 1.0.0   | `button`                  | `button` (contract)                  | `button` (contract)                  |
 | `ui/card`                  | Card                  | N2   | 1.1.0   | `card`                    | `card` (contract)                    | `card` (contract)                    |
-| `ui/device-code`           | DeviceCode            | N3   | 1.0.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
+| `ui/device-code`           | DeviceCode            | N3   | 1.1.0   | `device-code`             | `device-code` (contract)             | `device-code` (contract)             |
 | `ui/input`                 | Input                 | N2   | 1.0.0   | `input`                   | `input` (contract)                   | `input` (contract)                   |
 | `ui/label`                 | Label                 | N2   | 1.0.0   | `label`                   | `label` (contract)                   | `label` (contract)                   |
-| `ui/markdown-renderer`     | MarkdownRenderer      | N3   | 1.3.0   | `markdown-renderer`       | `markdown-renderer` (contract)       | `markdown-renderer` (contract)       |
+| `ui/markdown-renderer`     | MarkdownRenderer      | N3   | 1.3.1   | `markdown-renderer`       | `markdown-renderer` (contract)       | `markdown-renderer` (contract)       |
 | `ui/native-select`         | NativeSelect          | N2   | 2.0.0   | `native-select`           | `native-select` (contract)           | —                                    |
-| `ui/safe-area-frame`       | SafeAreaFrame         | N3   | 1.0.0   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
+| `ui/safe-area-frame`       | SafeAreaFrame         | N3   | 1.0.1   | `safe-area-frame`         | `safe-area-frame` (contract)         | `safe-area-frame` (contract)         |
 | `ui/segmented-control`     | SegmentedControl      | N2   | 1.1.0   | `segmented-control`       | `segmented-control` (contract)       | —                                    |
 | `ui/skeleton`              | Skeleton              | N2   | 1.0.0   | `skeleton`                | `skeleton` (contract)                | `skeleton` (contract)                |
-| `ui/status-badge`          | StatusBadge           | N2   | 1.1.0   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
+| `ui/status-badge`          | StatusBadge           | N2   | 2.0.0   | `status-badge`            | `status-badge` (contract)            | `status-badge` (contract)            |
 | `ui/toaster`               | Toaster               | N2   | 1.1.0   | `toaster`                 | `toaster` (contract)                 | —                                    |
 | `ui/address-code`          | AddressCode           | N3   | 1.0.0   | `address-code`            | `address-code` (contract)            | —                                    |
 | `ui/address-private-row`   | AddressPrivateRow     | N3   | 1.0.0   | `address-private-row`     | `address-private-row` (contract)     | —                                    |
@@ -184,14 +184,41 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/address-share-card`    | AddressShareCard      | N3   | 1.1.0   | `address-share-card`      | `address-share-card` (contract)      | —                                    |
 | `ui/mzizi-trust-meter`     | MziziTrustMeter       | N3   | 2.2.0   | `mzizi-trust-meter`       | `mzizi-trust-meter` (contract)       | —                                    |
 | `ui/mzizi-verified-badge`  | MziziVerifiedBadge    | N3   | 1.2.0   | `mzizi-verified-badge`    | `mzizi-verified-badge` (contract)    | `mzizi-verified-badge` (contract)    |
-| `ui/order-summary`         | OrderSummary          | N3   | 1.0.0   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
+| `ui/order-summary`         | OrderSummary          | N3   | 1.0.1   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
 | `ui/payment-method-picker` | PaymentMethodPicker   | N3   | 1.0.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
 | `ui/map-zoom`              | MapZoomControls       | N3   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
 | `ui/timeline-scrubber`     | TimelineScrubber      | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
 | `ui/map-sheet`             | MapSheet              | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
 | `ui/payment-status`        | PaymentStatus         | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
-| `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.0.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
+| `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.0.1   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/registration-card`     | RegistrationCard      | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
+| `ui/rsvp-button`           | RsvpButton            | N3   | 1.0.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
+| `ui/ticket-card`           | TicketCard            | N3   | 1.0.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |
+| `ui/programme-item`        | ProgrammeItem         | N3   | 1.0.0   | `mzizi-programme-item`    | —                                    | `mzizi-programme-item` (contract)    |
+| `ui/place-card`            | PlaceCard             | N3   | 1.0.0   | `mzizi-place-card`        | —                                    | `mzizi-place-card` (contract)        |
+| `ui/listing-card`          | ListingCard           | N3   | 1.0.0   | `mzizi-listing-card`      | —                                    | `mzizi-listing-card` (contract)      |
+| `ui/group-card`            | GroupCard             | N3   | 1.0.0   | `mzizi-group-card`        | —                                    | `mzizi-group-card` (contract)        |
+| `ui/review-card`           | ReviewCard            | N3   | 1.0.0   | `mzizi-review-card`       | —                                    | `mzizi-review-card` (contract)       |
+| `ui/content-composer`      | ContentComposer       | N3   | 1.0.0   | `mzizi-content-composer`  | —                                    | `mzizi-content-composer` (contract)  |
+| `ui/leaderboard-row`       | LeaderboardRow        | N3   | 1.0.0   | `mzizi-leaderboard-row`   | —                                    | `mzizi-leaderboard-row` (contract)   |
+| `ui/stats-card`            | StatsCard             | N2   | 1.0.0   | `stats-card`              | —                                    | `stats-card` (contract)              |
+| `ui/table`                 | Table                 | N2   | 1.0.0   | `table`                   | —                                    | `table` (contract)                   |
+| `ui/timeline`              | Timeline              | N3   | 1.0.0   | `mzizi-timeline`          | —                                    | `mzizi-timeline` (contract)          |
+| `ui/qr-code`               | QrCode                | N1   | 1.0.0   | `qr-code`                 | —                                    | `qr-code` (contract)                 |
+| `ui/avatar`                | Avatar                | N2   | 1.0.0   | `avatar`                  | —                                    | `avatar` (contract)                  |
+| `ui/avatar-stack`          | AvatarStack           | N3   | 1.0.0   | `mzizi-avatar-stack`      | —                                    | `mzizi-avatar-stack` (contract)      |
+| `ui/meta-tile`             | MetaTile              | N3   | 1.0.0   | `mzizi-meta-tile`         | —                                    | `mzizi-meta-tile` (contract)         |
+| `ui/dialog`                | Dialog                | N2   | 1.0.0   | `dialog`                  | —                                    | `dialog` (contract)                  |
+| `ui/sheet`                 | Sheet                 | N2   | 1.0.0   | `sheet`                   | —                                    | `sheet` (contract)                   |
+| `ui/drawer`                | Drawer                | N2   | 1.0.0   | `drawer`                  | —                                    | `drawer` (contract)                  |
+| `ui/dropdown-menu`         | DropdownMenu          | N2   | 1.0.0   | `dropdown-menu`           | —                                    | `dropdown-menu` (contract)           |
+| `ui/action-sheet`          | ActionSheet           | N3   | 1.0.0   | `mzizi-action-sheet`      | —                                    | `mzizi-action-sheet` (contract)      |
+| `ui/popover`               | Popover               | N2   | 1.0.0   | `popover`                 | —                                    | `popover` (contract)                 |
+| `ui/tooltip`               | Tooltip               | N2   | 1.0.0   | `tooltip`                 | —                                    | `tooltip` (contract)                 |
+| `ui/separator`             | Separator             | N2   | 1.0.0   | `separator`               | —                                    | `separator` (contract)               |
+| `ui/lazy-section`          | LazySection           | N2   | 1.0.0   | `lazy-section`            | —                                    | `lazy-section` (contract)            |
+| `ui/cover-wash-header`     | CoverWashHeader       | N3   | 1.0.0   | `mzizi-cover-wash-header` | —                                    | `mzizi-cover-wash-header` (contract) |
+| `ui/card-deck`             | CardDeck              | N2   | 1.0.0   | `card-deck`               | —                                    | `card-deck` (contract)               |
 | `ui/toggle`                | Toggle                | N2   | 1.0.0   | `toggle`                  | —                                    | `toggle` (contract)                  |
 | `ui/toggle-group`          | ToggleGroup           | N2   | 1.0.0   | `toggle-group`            | —                                    | `toggle-group` (contract)            |
 | `ui/theme-toggle`          | ThemeToggle           | N7   | 1.0.0   | `theme-toggle`            | —                                    | `theme-toggle` (contract)            |

@@ -22,10 +22,6 @@ use std::path::PathBuf;
 
 use mzizi_roots::brand;
 use mzizi_roots::components::button::{self, ButtonSize, ButtonVariant};
-use mzizi_roots::components::device_code::{
-    self, DeviceCodeSize, DeviceCodeStatus, rfc3339_to_unix_ms,
-};
-use mzizi_roots::components::status_badge::{self, StatusBadgeStatus};
 use mzizi_roots::components::{CONTRACTS, input, label, skeleton};
 use mzizi_roots::node::Node;
 use serde_json::Value;
@@ -174,21 +170,6 @@ fn slot(name: &str) -> Option<String> {
     PROPS.with(|p| p.borrow()["slots"][name].as_str().map(str::to_owned))
 }
 
-fn status_badge_state() -> String {
-    let status = match prop("status").as_deref() {
-        None | Some("stable") => StatusBadgeStatus::Stable,
-        Some("beta") => StatusBadgeStatus::Beta,
-        Some("alpha") => StatusBadgeStatus::Alpha,
-        Some("deprecated") => StatusBadgeStatus::Deprecated,
-        Some(other) => panic!("status-badge: the contract names an unknown status `{other}`"),
-    };
-    status_badge::render(&status_badge::RenderProps {
-        status,
-        label: slot("default"),
-        ..status_badge::RenderProps::default()
-    })
-}
-
 fn flag(name: &str) -> bool {
     PROPS.with(|p| p.borrow()["props"][name] == true)
 }
@@ -241,42 +222,6 @@ fn label_state() -> String {
     })
 }
 
-fn device_code_state() -> String {
-    let time = |name: &str| {
-        prop(name).map(|t| {
-            rfc3339_to_unix_ms(&t)
-                .unwrap_or_else(|| panic!("device-code: `{name}` is not RFC 3339: {t}"))
-        })
-    };
-    let status = match prop("status").as_deref() {
-        None | Some("pending") => DeviceCodeStatus::Pending,
-        Some("approved") => DeviceCodeStatus::Approved,
-        Some("expired") => DeviceCodeStatus::Expired,
-        Some("denied") => DeviceCodeStatus::Denied,
-        Some("error") => DeviceCodeStatus::Error,
-        Some(other) => panic!("device-code: the contract names an unknown status `{other}`"),
-    };
-    let size = match prop("size").as_deref() {
-        None | Some("phone") => DeviceCodeSize::Phone,
-        Some("tv") => DeviceCodeSize::Tv,
-        Some(other) => panic!("device-code: the contract names an unknown size `{other}`"),
-    };
-    let needed = |name: &str| prop(name).unwrap_or_else(|| panic!("device-code: {name}"));
-    device_code::render(&device_code::RenderProps {
-        now: time("now"),
-        status,
-        size,
-        refresh_href: prop("refreshHref"),
-        class: prop("class").unwrap_or_default(),
-        ..device_code::RenderProps::new(
-            needed("userCode"),
-            needed("verificationUri"),
-            needed("verificationUriComplete"),
-            time("expiresAt").expect("device-code: expiresAt"),
-        )
-    })
-}
-
 fn skeleton_state() -> String {
     skeleton::render(&skeleton::RenderProps {
         class: prop("class").unwrap_or_default(),
@@ -288,11 +233,9 @@ fn skeleton_state() -> String {
 fn renderer(registry: &str) -> Option<fn() -> String> {
     Some(match registry {
         "button" => button_state,
-        "device-code" => device_code_state,
         "input" => input_state,
         "label" => label_state,
         "skeleton" => skeleton_state,
-        "status-badge" => status_badge_state,
         _ => return None,
     })
 }
@@ -345,7 +288,7 @@ fn a_declared_rust_build_no_suite_evaluates_fails() {
 #[should_panic(expected = "no Rust suite evaluates it")]
 fn a_declared_primitive_without_a_renderer_fails() {
     // A real component that no contract declares, so it has no renderer here.
-    suite_for("ui/x", "avatar");
+    suite_for("ui/x", "chart");
 }
 
 fn render_state(registry: &str, state: &Value) -> Rendered {
@@ -680,7 +623,7 @@ fn the_inline_style_rule_finds_one_on_any_element() {
         inline_styles(&second),
         vec![r#"<span> style="--tint: var(--primary)""#.to_owned()]
     );
-    assert!(styles(&status_badge::render(&Default::default())).is_empty());
+    assert!(styles(&button::render(&Default::default())).is_empty());
 }
 
 #[test]

@@ -15,9 +15,14 @@
 //! adds nothing up: the total is the one the payment is made for, given by the caller.
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::app_money;
 use super::money::{Currency, CurrencyDisplay, Money};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// What a line is.
@@ -35,6 +40,9 @@ pub enum LineKind {
 }
 
 impl LineKind {
+    /// Every kind.
+    pub const ALL: &[Self] = &[Self::Item, Self::Fee, Self::Tax, Self::Discount];
+
     /// The `data-kind` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -101,6 +109,46 @@ impl RenderProps {
             heading_level: 2,
         }
     }
+}
+
+/// The lines of an order, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// One has no name, no whole amount, or a kind there is no word for.
+pub(super) fn lines(given: Given<'_>) -> Result<Vec<OrderLine>, Error> {
+    let lines = given.props.get("lines").list().iter();
+    lines
+        .map(|line| {
+            let line = given.reading(line);
+            Ok(OrderLine {
+                label: line.need("label")?,
+                detail: line.some("detail"),
+                amount_minor: line.minor("amountMinor")?,
+                kind: line.one_of("kind", LineKind::ALL, LineKind::slug)?,
+            })
+        })
+        .collect()
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// A line, the total, the currency or the locale is missing, or an amount is not whole.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        title: given.some("title"),
+        total_label: given.or("totalLabel", "Total"),
+        id: given.or("id", "order-summary"),
+        heading_level: given.level(2)?,
+        ..RenderProps::new(
+            lines(given)?,
+            given.minor("totalMinor")?,
+            given.currency()?,
+            given.need("locale")?,
+        )
+    })
 }
 
 /// The heading tag of a level, held to 2 to 4.

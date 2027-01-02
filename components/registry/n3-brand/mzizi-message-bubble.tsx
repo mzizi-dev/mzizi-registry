@@ -101,7 +101,7 @@ function MziziMessageBubble({
       )}
       {!isSent && !isFirstInGroup && <div className="size-8 shrink-0" />}
 
-      <div className={cn("max-w-[75%]", isSent && "items-end", !isSent && "items-start")}>
+      <div className={cn("min-w-0 max-w-[85%]", isSent && "items-end", !isSent && "items-start")}>
         {/* Sender name */}
         {!isSent && isFirstInGroup && senderName && (
           <span className="mb-0.5 ml-1 text-sm font-medium text-muted-foreground">
@@ -111,7 +111,7 @@ function MziziMessageBubble({
         {/* Bubble */}
         <div
           className={cn(
-            "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+            "rounded-2xl px-3.5 py-2.5 text-body leading-relaxed [overflow-wrap:anywhere]",
             isSent
               ? "rounded-br-md bg-primary text-primary-foreground"
               : "rounded-bl-md bg-card text-foreground shadow-soft"
@@ -126,7 +126,7 @@ function MziziMessageBubble({
             isSent ? "justify-end" : "justify-start"
           )}
         >
-          {timestamp && <span className="text-sm text-muted-foreground/50">{timestamp}</span>}
+          {timestamp && <span className="text-sm text-muted-foreground">{timestamp}</span>}
           {isSent && ds && <ds.icon className="size-3" style={{ color: ds.color }} />}
         </div>
         {/* Reactions */}

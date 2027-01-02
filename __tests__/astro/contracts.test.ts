@@ -91,6 +91,17 @@ async function renderStates(c: Contract): Promise<Rendered> {
   return out;
 }
 
+/** Its markup is the Rust build's own. */
+const drawsRust = (c: Contract) => {
+  const rel = astroFiles.get(registryOf(c));
+  return (
+    !!rel &&
+    readFileSync(path.join(REGISTRY, rel), "utf8").includes(
+      'from "./mzizi-part"',
+    )
+  );
+};
+
 /** `.astro` files that are building blocks of others, not contracted components. */
 const SUPPORT = new Set(["site-cta-button"]);
 
@@ -125,9 +136,31 @@ describe("coverage", () => {
   });
 });
 
+/**
+ * What a contract asks of a build that carries no class. An `.astro` that draws the Rust build has its
+ * look in styles/pattern/ (#708), so a clause, a check or a height that reads a class is held against the
+ * build that still writes them, as `mzizi-rs/crates/mzizi-roots/tests/contracts.rs` does for the Rust.
+ */
+function unstyled(c: Contract): Contract {
+  const reads = /\bclass (has|contains|not contains) /;
+  const lines = c.contract.split("\n");
+  if (!lines.some((line) => reads.test(line))) return c;
+  return {
+    ...c,
+    contract: lines
+      .filter((line) => !reads.test(line) && !/ min_height /.test(line))
+      .join("\n"),
+    checks: c.checks.filter(
+      (check) => !/\.[a-z]/i.test(check.select.replace(/"[^"]*"/g, "")),
+    ),
+    density: [],
+  };
+}
+
 describe.each(contracts.map((c) => [c.name, c] as const))(
   "%s (.astro) keeps its contract",
-  (_name, c) => {
+  (_name, written) => {
+    const c = drawsRust(written) ? unstyled(written) : written;
     const rel = astroFiles.get(registryOf(c)) ?? "";
     const source = rel ? readFileSync(path.join(REGISTRY, rel), "utf8") : "";
     let rendered: Rendered;

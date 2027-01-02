@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/markdown-renderer",
   "title": "MarkdownRenderer",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "node": 3,
   "kind": "primitive",
   "summary": "Markdown, safe by construction: parsed into a typed tree and drawn as elements, never through an HTML string. Raw HTML in the source is text; links pass a scheme allow-list. One contract for the Astro, React and Mzizi Roots builds.",
@@ -62,7 +62,7 @@
   ],
   "slots": [],
   "behaviour": [
-    "The Markdown is parsed into a typed tree (blocks and inlines) and the tree is rendered as elements. No build has an HTML string sink: no dangerouslySetInnerHTML, no set:html, no dangerous_inner_html.",
+    "The Markdown is parsed into a typed tree (blocks and inlines) and the tree is rendered as elements. No build has an HTML string sink that a caller can reach: no dangerouslySetInnerHTML, no dangerous_inner_html, and the one set:html in the Astro file holds only what the Rust build drew, where every text and address is escaped.",
     "Blocks: paragraphs (every line break is a hard break; a backslash at the end of a line is dropped only when another line follows, so on the last line it is text), ATX headings, bulleted and numbered lists nested by indentation (a numbered list keeps its first number; as in CommonMark, a list interrupts a paragraph, or the text of the item before it, only when its first item has text and, if numbered, is numbered 1, so a line such as \"1984. was a year\" stays in its paragraph; an item indented between two levels joins the deeper list), blockquotes, fenced code (``` or ~~~, the info word as data-language), horizontal rules and GFM tables with column alignment.",
     "Inlines: code spans, links, bold (** or __), italic (* or _), bold italic (***), strikethrough (~~), bare http:// and https:// autolinks, backslash escapes. A marker with no partner, and an underscore inside a word, stay text. Autolinks trim trailing sentence punctuation (a ) stays when the address holds a matching (), pass the same safeLink allow-list as [text](url) links, and are not read inside a code span, a fenced block, a word, or a markdown link's words.",
     "Raw HTML in the source is text: <script>, <img onerror> and <a href> show as written.",
@@ -72,7 +72,8 @@
     "A link inside a link's words renders as its words.",
     "Nesting is bounded: lists and blockquotes 8 deep, inline marks 16 deep; deeper markers read as text.",
     "Hostile text stays linear: each inline parse has a scanning budget (100000 steps plus 32 per character); when it runs out, markers still looking for a partner read as text.",
-    "Rich text (from=html or auto): block elements and <br> end lines, source newlines are spaces, list items are one line each with their nested lists kept (to 8 deep; a list placed directly in a list, as Google Docs and Word paste one, nests under the item before it) and <ol start> kept, a <br> in <pre> is a line break (only a source newline right after <pre> is dropped), and text after a nested list follows it in order, bold, italic, strikethrough, code and links keep their meaning, script-like elements are dropped with their content up to the end tag a browser ends them at: a text element (script, style, textarea, …) at its own end tag (</script followed by whitespace, / or >, so </scripts> does not end a script; inside <!-- a nested <script> needs its own </script> first), and a template, svg, math, object or head at the end tag that matches it, after any of these, a table, or an SVG or MathML element opened inside it has closed, so one nested in itself does not end at the inner end tag. An end tag inside a comment, an attribute value or a nested text element does not end it, and inside SVG or MathML a script or style is not a text element until a tag such as <p> returns to HTML. Where a browser would end a dropped element sooner, it is dropped to the later end, never the earlier. Tags, comments (ended by --> or --!>), a doctype and other bogus comments (<!…>, <?…>, </ …>) are read as the HTML tokenizer reads them, so none shows as text. Every other tag is a plain container."
+    "Rich text (from=html or auto): block elements and <br> end lines, source newlines are spaces, list items are one line each with their nested lists kept (to 8 deep; a list placed directly in a list, as Google Docs and Word paste one, nests under the item before it) and <ol start> kept, a <br> in <pre> is a line break (only a source newline right after <pre> is dropped), and text after a nested list follows it in order, bold, italic, strikethrough, code and links keep their meaning, script-like elements are dropped with their content up to the end tag a browser ends them at: a text element (script, style, textarea, …) at its own end tag (</script followed by whitespace, / or >, so </scripts> does not end a script; inside <!-- a nested <script> needs its own </script> first), and a template, svg, math, object or head at the end tag that matches it, after any of these, a table, or an SVG or MathML element opened inside it has closed, so one nested in itself does not end at the inner end tag. An end tag inside a comment, an attribute value or a nested text element does not end it, and inside SVG or MathML a script or style is not a text element until a tag such as <p> returns to HTML. Where a browser would end a dropped element sooner, it is dropped to the later end, never the earlier. Tags, comments (ended by --> or --!>), a doctype and other bogus comments (<!…>, <?…>, </ …>) are read as the HTML tokenizer reads them, so none shows as text. Every other tag is a plain container.",
+    "The Rust build, which an Astro page draws too, carries no class of its own: `styles/pattern/mzizi-markdown.css` draws it. The React build still writes its own classes, so the clauses and heights that name a class are held against React alone."
   ],
   "states": {
     "default": {
@@ -129,22 +130,34 @@
     "roles": [
       "None of its own: the semantic elements (headings, lists, blockquote, table with th scope=col, code) carry the structure."
     ],
-    "keyboard": ["Links are native anchors in reading order."],
-    "focus": ["Links show a focus-visible outline in the ring token."],
+    "keyboard": [
+      "Links are native anchors in reading order. Tab also reaches a block of code and a wide table, so the arrow keys can scroll them."
+    ],
+    "focus": [
+      "Links, blocks of code and tables show a focus-visible outline in the ring token."
+    ],
     "aria": ["None needed: the markup is native HTML."],
     "wcag": ["1.3.1", "1.4.3", "2.4.4", "2.4.7", "4.1.2"]
   },
   "density": [],
   "theming": {
     "tokens": [
-      "--foreground",
-      "--muted",
-      "--muted-foreground",
       "--border",
+      "--font-family-mono",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h4",
+      "--fs-h5",
+      "--fs-small",
+      "--muted-foreground",
       "--primary",
+      "--radius-unit",
       "--ring",
-      "--radius-md",
-      "--radius-xl"
+      "--space-card"
     ],
     "brandOverlay": "Links read --primary and their focus outline --ring, so a brand overlay recolours them; nothing else changes.",
     "statusColours": []

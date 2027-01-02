@@ -1,47 +1,57 @@
-//! The parts of an event, rendered from the states their contracts declare
-//! (`contracts/ui/registration-card`). `contracts.rs` holds that markup to the contracts and
-//! `components.rs` to its goldens, which the Astro suite compares its own build with.
+//! The parts a host asks for by name, drawn from the states their contracts declare. `contracts.rs`
+//! holds that markup to the contracts and `components.rs` to its goldens, which the Astro suite
+//! compares its own build with. They are drawn as an Astro or a React app draws them, through
+//! [`draw`], so the door is held to the contracts with them.
 
-use mzizi_core::events::registration::props;
-use mzizi_roots::components::registration_card;
-use serde_json::Value;
+use mzizi_roots::draw::draw;
+use serde_json::{Value, json};
 
-/// The registry builds [`render`] draws.
-pub const RENDERED: &[&str] = &["mzizi-registration-card"];
+/// The registry builds [`render`] draws, with their contracts.
+pub const CONTRACTS: &[(&str, &str)] = &[
+    ("app-bar-chart", "app/bar-chart"),
+    ("avatar", "ui/avatar"),
+    ("device-code", "ui/device-code"),
+    ("map-zoom", "ui/map-zoom"),
+    ("markdown-renderer", "ui/markdown-renderer"),
+    ("mzizi-avatar-stack", "ui/avatar-stack"),
+    ("mzizi-content-composer", "ui/content-composer"),
+    ("mzizi-group-card", "ui/group-card"),
+    ("mzizi-leaderboard-row", "ui/leaderboard-row"),
+    ("mzizi-listing-card", "ui/listing-card"),
+    ("mzizi-map-sheet", "ui/map-sheet"),
+    ("mzizi-meta-tile", "ui/meta-tile"),
+    ("mzizi-place-card", "ui/place-card"),
+    ("mzizi-programme-item", "ui/programme-item"),
+    ("mzizi-registration-card", "ui/registration-card"),
+    ("mzizi-review-card", "ui/review-card"),
+    ("mzizi-rsvp-button", "ui/rsvp-button"),
+    ("mzizi-ticket-card", "ui/ticket-card"),
+    ("mzizi-timeline", "ui/timeline"),
+    ("mzizi-timeline-scrubber", "ui/timeline-scrubber"),
+    ("order-summary", "ui/order-summary"),
+    ("payment-method-picker", "ui/payment-method-picker"),
+    ("payment-receipt", "ui/payment-receipt"),
+    ("payment-status", "ui/payment-status"),
+    ("qr-code", "ui/qr-code"),
+    ("safe-area-frame", "ui/safe-area-frame"),
+    ("stats-card", "ui/stats-card"),
+    ("status-badge", "ui/status-badge"),
+    ("table", "ui/table"),
+];
 
-fn text(v: &Value) -> Option<String> {
-    v.as_str().map(str::to_owned)
-}
-
-/// Render one state (`{ "props": …, "slots": … }`) of an event's part, or `None` for any other.
+/// Render one state (`{ "props": …, "slots": … }`) of one of them, or `None` for any other part.
 pub fn render(registry: &str, state: &Value) -> Option<String> {
-    if registry != "mzizi-registration-card" {
-        return None;
+    CONTRACTS.iter().find(|(name, _)| *name == registry)?;
+    let slots = state["slots"].as_object();
+    let names: Vec<&String> = slots.into_iter().flat_map(|s| s.keys()).collect();
+    let input = json!({ "props": state["props"], "slots": names });
+    let answer: Value = serde_json::from_str(&draw(registry, &input.to_string())).unwrap();
+    let mut html = answer["html"]
+        .as_str()
+        .unwrap_or_else(|| panic!("{registry}: {answer}"))
+        .to_owned();
+    for (name, text) in slots.into_iter().flatten() {
+        html = html.replace(&format!("<!--mzizi-slot:{name}-->"), text.as_str().unwrap());
     }
-    let p = &state["props"];
-    // The tickets and their limits are read as a page reads them, by the core itself.
-    let given = mzizi_core::json::parse(&p.to_string()).expect("JSON");
-    let base = registration_card::RenderProps::new(props(&given).expect("props"));
-    let labels = registration_card::Labels::default();
-    let label = |name: &str, own: String| text(&p["labels"][name]).unwrap_or(own);
-    Some(registration_card::render(&registration_card::RenderProps {
-        selected: text(&p["selected"]),
-        quantity: p["quantity"].as_u64().map(|n| n as u32),
-        title: text(&p["title"]).unwrap_or(base.title),
-        helper: text(&p["helper"]),
-        error: text(&p["error"]),
-        labels: registration_card::Labels {
-            tickets: label("tickets", labels.tickets),
-            quantity: label("quantity", labels.quantity),
-            fewer: label("fewer", labels.fewer),
-            more: label("more", labels.more),
-            total: label("total", labels.total),
-        },
-        action: text(&p["action"]),
-        get: p["method"] == "get",
-        heading_level: p["headingLevel"].as_u64().unwrap_or(2) as u8,
-        id: text(&p["id"]).unwrap_or(base.id),
-        props: base.props,
-        core_src: None,
-    }))
+    Some(html)
 }

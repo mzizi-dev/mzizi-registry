@@ -19,7 +19,6 @@ const OWN_COLOURS: Record<string, string> = {
   "n3-brand/caption-editor.tsx": "The colours are the choices a person picks for a caption.",
   "n2-primitives/chart.tsx": "Selectors that find the chart library's own grey and repaint it with a role.",
   "n2-primitives/color-picker.tsx": "The colours are the choices a person picks.",
-  "n3-brand/device-code.rs": "A QR code is black on white in every theme, or a camera can't read it.",
   "n3-brand/device-code-format.ts": "A QR code is black on white in every theme, or a camera can't read it.",
   "n3-brand/font-settings-panel.tsx": "Swatches of the reader's own dark and sepia pages.",
   "n2-primitives/lightbox.tsx": "A photo on black, whatever the theme.",

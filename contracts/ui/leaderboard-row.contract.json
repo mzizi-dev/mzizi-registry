@@ -1,0 +1,222 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/leaderboard-row",
+  "title": "LeaderboardRow",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "One person's place and score, as an item of the page's own list, with where they moved since last time.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-leaderboard-row",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/LeaderboardRow.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-leaderboard-row",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "position",
+      "type": "number",
+      "required": true,
+      "description": "Their place, from 1."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Who."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "required": false,
+      "description": "Their picture."
+    },
+    {
+      "name": "score",
+      "type": "number | string",
+      "required": true,
+      "description": "Their score. A number is written the reader's way."
+    },
+    {
+      "name": "trend",
+      "type": "\"up\" | \"down\" | \"same\"",
+      "required": false,
+      "description": "Where they moved.",
+      "values": ["up", "down", "same"]
+    },
+    {
+      "name": "trendPositions",
+      "type": "number",
+      "required": false,
+      "description": "How many places."
+    },
+    {
+      "name": "current",
+      "type": "boolean",
+      "required": false,
+      "description": "It is the reader."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ unit?: string; up?: string; down?: string; same?: string; you?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [
+    {
+      "name": "badge",
+      "expects": "ui/mzizi-verified-badge",
+      "description": "The badge of the person, beside their name."
+    }
+  ],
+  "behaviour": [
+    "It is an <li>: put it in an <ol>, in order.",
+    "The first three are marked by their number and a stronger look.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "First, and up two.",
+      "props": {
+        "position": 1,
+        "name": "Tendai Moyo",
+        "score": 12480,
+        "trend": "up",
+        "trendPositions": 2,
+        "locale": "en-ZW"
+      }
+    },
+    "current": {
+      "description": "It is the reader, and down one.",
+      "props": {
+        "position": 14,
+        "name": "Rudo Ncube",
+        "score": "3 h 12 min",
+        "trend": "down",
+        "trendPositions": 1,
+        "current": true
+      }
+    },
+    "same": {
+      "description": "Nowhere.",
+      "props": {
+        "position": 4,
+        "name": "N",
+        "score": 9.5,
+        "trend": "same"
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "position": 2,
+        "name": "Rudo",
+        "score": 10,
+        "trend": "up",
+        "trendPositions": 3,
+        "words": {
+          "unit": "zvibodzwa",
+          "up": "Kukwira {n}"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["listitem"],
+    "keyboard": ["Nothing in it takes the focus."],
+    "focus": ["None."],
+    "aria": [
+      "Where they moved is said in words: \"Up 2\".",
+      "The reader's own row is aria-current, and says \"You\"."
+    ],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--card",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--r-full",
+      "--radius-unit",
+      "--space-card-stack",
+      "--space-pill-gap",
+      "--space-pill-x",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "Nothing is cut: a long name wraps, and the score goes under a name that would be squeezed by it."
+  ],
+  "contract": "contract\n  slot is \"mzizi-leaderboard-row\"\n  when default shows span \"12,480\"\n  when default shows span \"Up 2\"\n  when current shows span \"You\"\n  when localised shows span \"Kukwira 3\"\nend",
+  "checks": [
+    {
+      "say": "It is an item of a list.",
+      "state": "default",
+      "select": "li[data-position=\"1\"]",
+      "count": 1
+    },
+    {
+      "say": "The reader's own is marked.",
+      "state": "current",
+      "select": "li[aria-current=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "No other is.",
+      "state": "default",
+      "select": "[aria-current]",
+      "absent": true
+    },
+    {
+      "say": "A move is an icon and words.",
+      "state": "default",
+      "select": "[data-slot=\"trend\"][data-trend=\"up\"] > svg[aria-hidden=\"true\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

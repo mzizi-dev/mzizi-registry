@@ -149,7 +149,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "Full width up to 36rem; the button sits beside the field and wraps under it only when the field would be narrower than 14rem."
+    "Full width up to 36rem; the button sits beside the field. On a phone it is an icon at the end of the field, so the field has the whole line; a build that draws no icon wraps the button under the field once that is narrower than 14rem."
   ],
   "contract": "contract\n  slot is \"discover-search\"\n  role is \"search\"\n  label is \"Search circles\"\n  button \"Search\" min_height 44\n  when default shows label \"Search circles\"\n  when idle label is \"Search\"\nend",
   "checks": [

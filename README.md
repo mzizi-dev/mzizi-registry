@@ -29,7 +29,7 @@ source of truth checked from both directions.
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
 ```
 
-**788 registry items** (`registry.json`: 538 `registry:ui`, 112 `registry:block` and 138 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
+**793 registry items** (`registry.json`: 538 `registry:ui`, 112 `registry:block` and 143 libraries, hooks and other items) across 8 architectural nodes and 5 rungs, served from disk —
 `registry.json` and the component files in this repo are the source of truth, not a
 database. **21 colour families.** **One MCP server** (served from `mzizi-dev/agent-tools`) any AI
 client can install against.
@@ -81,7 +81,7 @@ the names those crates had before, and re-export it.
 
 A part is built once, in Rust. `mzizi-core` is what is under it and is not drawing: its rules, for every host, Swift and
 Kotlin included. `mzizi-roots` draws it, for a Rust app and, through `mzizi-part.ts`, for an Astro or a React page. The
-ticket card (`mzizi-registration-card`) is the first part done this way. `mzizi-core-host` puts both behind a WebAssembly
+ticket card (`mzizi-registration-card`) was the first part done this way, and seventeen more have followed. `mzizi-core-host` puts both behind a WebAssembly
 module and a C interface, and is not published.
 
 The server crates are host-agnostic and are meant for three build targets: Cloudflare Workers,

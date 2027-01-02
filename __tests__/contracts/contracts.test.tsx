@@ -84,7 +84,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 66, discover: 16, site: 9, ui: 59 } as const;
+const FAMILIES = { app: 66, discover: 16, site: 9, ui: 75 } as const;
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -367,10 +367,16 @@ describe("Rust (.rs) siblings carry the contract's identity", () => {
     const sib = c.implementations.rs as Sibling;
     const rs = registryFile(sib.registry, "rs");
     // A Roots build writes its attributes as `"name", "value"` pairs (mzizi-roots `node`). An element
-    // with attributes that may be missing writes `"name", Some("value")` (`Node::with`).
+    // with attributes that may be missing writes `"name", Some("value")` (`Node::with`). `part("article",
+    // "<slot>", …)` of its `kit` writes the slot's pair for the part.
     const attr = (name: string, value: string) =>
       new RegExp(`"${name}", ?(?:Some\\()?"${value}"`);
-    expect(rs).toMatch(attr("data-slot", slotOf(c) ?? ""));
+    const slot = slotOf(c) ?? "";
+    expect(rs).toMatch(
+      new RegExp(
+        `${attr("data-slot", slot).source}|\\bpart\\(\\s*"[a-z]+",\\s*"${slot}",`,
+      ),
+    );
     if (sib.identity === "slot+variants") {
       expect(rs).toContain(`"data-variant"`);
       for (const v of variantsOf(c)) expect(rs, v).toContain(`"${v}"`);

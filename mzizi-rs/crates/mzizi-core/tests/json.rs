@@ -49,7 +49,9 @@ fn it_refuses_what_is_not_json() {
         "\"\\ud83c\\u0041\"",
         "\"\\udf9f\"",
         "01x",
-        "1.5",
+        "1.",
+        ".5",
+        "1.5e3",
         "1e3",
         "99999999999999999999",
         "nul",
@@ -61,6 +63,25 @@ fn it_refuses_what_is_not_json() {
         assert!(parse(wrong).is_err(), "{wrong}");
     }
     assert!(parse(&"[".repeat(100_000)).is_err());
+}
+
+#[test]
+fn a_fraction_is_kept_as_it_was_written() {
+    use mzizi_core::number::Decimal;
+    for (text, units, places) in [
+        ("4.3", 43, 1),
+        ("-0.05", -5, 2),
+        ("0.30000000000000004", 30_000_000_000_000_004, 17),
+        ("12.50", 125, 1),
+    ] {
+        assert_eq!(
+            parse(text).unwrap(),
+            Json::Decimal(Decimal::new(units, places)),
+            "{text}"
+        );
+    }
+    assert_eq!(parse("4.0").unwrap(), Json::Int(4));
+    assert_eq!(parse("-0.05").unwrap().to_string(), "-0.05");
 }
 
 #[test]

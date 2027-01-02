@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/payment-receipt",
   "title": "PaymentReceipt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "node": 3,
   "kind": "primitive",
   "summary": "What a person keeps after paying: its reference, when it was paid, further facts, what it was for and the total. It prints.",
@@ -300,6 +300,6 @@
     }
   ],
   "gaps": [
-    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+    "The Rust build, which an Astro page draws too, has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
   ]
 }

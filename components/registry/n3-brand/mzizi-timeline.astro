@@ -1,0 +1,30 @@
+---
+/**
+ * Timeline: what is on, day by day: the day stands beside what is on it. The days are put in
+ * order; what is on one keeps the order it was given.
+ *
+ * The markup is the Rust build's own (`mzizi-timeline.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-data.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** It is not here yet: the card shows its lines and is busy. */
+  loading?: boolean;
+  /** What is on. `date` is a day such as 2027-01-16, or a day with a time. */
+  items?: { date: string; title: string; time?: string; host?: string; location?: string; attendeeCount?: number; avatars?: string[]; thumbnail?: string; href?: string; category?: string }[];
+  /** The seven days of the week, short, from Monday, for another language. */
+  weekdays?: string[];
+  /** The twelve months, short, for another language. */
+  months?: string[];
+  /** The level of a day's heading. What is on it is one under. */
+  headingLevel?: 2 | 3 | 4 | 5;
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** The part's own words, for another language. {n} is filled in. */
+  words?: { going?: string; empty?: string; loading?: string };
+}
+const html = draw("mzizi-timeline", Astro.props);
+---
+
+<Fragment set:html={html} />
