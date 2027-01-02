@@ -1,118 +1,172 @@
 //! PROGRESS — N2 primitive, Mzizi Roots.
 //!
-//! The Rust sibling of `progress.tsx`, which wraps Radix's `Progress.Root` and `Indicator`.
+//! How far something is: its name, the number in words and the browser's own progress bar. So no style is
+//! written into the page, and a strict Content-Security-Policy has nothing to refuse.
 //!
-//! Registry issue #223 requires `role="progressbar"` with a working `aria-valuenow`, min and max,
-//! and a real indeterminate state. Both builds carry it, and both fill `value / max` of the track
-//! (#718).
+//! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! Unstyled: the track and the indicator carry no class names. The indicator's fill is the one
-//! inline style, `transform: translateX(...)`, because the fill is the value itself: without it a
-//! bar cannot show its progress. A stylesheet decides the colours and sizes.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
-use crate::node::{Node, render_to_string};
+use crate::draw::Given;
+use crate::node::{Node, el, render_to_string};
+use crate::parts::{given, words};
+use mzizi_core::Error;
+use mzizi_core::json::Json;
 
-/// Progress state, matching Radix's own `data-state` values and their derivation: no value at all
-/// is indeterminate; a value at the max is complete; anything else is in progress.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ProgressState {
-    Indeterminate,
-    Loading,
-    Complete,
+/// How thick the bar is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ProgressSize {
+    /// The usual bar.
+    #[default]
+    Default,
+    /// A thin one.
+    Sm,
 }
 
-impl ProgressState {
-    const fn slug(self) -> &'static str {
+impl ProgressSize {
+    /// The `data-size` value.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
         match self {
-            Self::Indeterminate => "indeterminate",
-            Self::Loading => "loading",
-            Self::Complete => "complete",
+            Self::Default => "default",
+            Self::Sm => "sm",
         }
     }
 }
 
-fn state_for(value: Option<u8>, max: u8) -> ProgressState {
-    match value {
-        None => ProgressState::Indeterminate,
-        Some(v) if v >= max => ProgressState::Complete,
-        Some(_) => ProgressState::Loading,
-    }
-}
-
-/// How far the indicator is shifted left, in percent of its own width: `100 - value / max`. The
-/// fill is `value / max` of the track, so a bar at 25 of 50 shows half, a shift of 50. No reading
-/// is a fully shifted (empty) bar. A `max` of 0 has nothing to fill, so any reading is complete.
-fn offset_percent(value: Option<u8>, max: u8) -> u16 {
-    match value {
-        None => 100,
-        Some(_) if max == 0 => 0,
-        Some(v) => 100 - u16::from(v.min(max)) * 100 / u16::from(max),
-    }
-}
-
-/// The props a progress render takes.
+/// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RenderProps {
-    /// Current value, 0 to `max`. `None` is the indeterminate state: no reading yet, not a `0`.
-    pub value: Option<u8>,
-    /// The value that counts as complete.
-    pub max: u8,
-    /// Extra classes, passed through as the `class` attribute when not empty.
-    pub class: String,
+    /// What is on its way.
+    pub label: String,
+    /// How far it is. Nothing where nobody knows.
+    pub value: Option<i64>,
+    /// Where it is done.
+    pub max: i64,
+    /// How far it is, in words.
+    pub text: Option<String>,
+    /// The name is for a screen reader only.
+    pub hide_label: bool,
+    /// How thick the bar is.
+    pub size: ProgressSize,
+    /// The id the parts' are built from.
+    pub id: String,
 }
 
 impl Default for RenderProps {
     fn default() -> Self {
         Self {
+            label: String::new(),
             value: None,
             max: 100,
-            class: String::new(),
+            text: None,
+            hide_label: false,
+            size: ProgressSize::default(),
+            id: "progress".to_owned(),
         }
     }
 }
 
-/// The progress bar as a node tree.
-#[must_use]
-pub fn node(props: &RenderProps) -> Node {
-    let state = state_for(props.value, props.max);
-    let transform = format!(
-        "transform: translateX(-{}%);",
-        offset_percent(props.value, props.max)
-    );
-    let max = props.max.to_string();
-    let value = props.value.map(|v| v.to_string());
-    let mut attrs = vec![
-        ("data-slot", "progress"),
-        ("data-portal", "https://mzizi.dev/components/progress"),
-        ("data-state", state.slug()),
-    ];
-    if let Some(v) = value.as_deref() {
-        attrs.push(("data-value", v));
+/// How far it is and where it is done, inside what a bar can show. With nothing left to do it is done.
+fn reading(value: Option<i64>, max: i64) -> (Option<i64>, i64) {
+    if max <= 0 {
+        (value.map(|_| 1), 1)
+    } else {
+        (value.map(|v| v.clamp(0, max)), max)
     }
-    attrs.push(("data-max", max.as_str()));
-    attrs.push(("role", "progressbar"));
-    attrs.push(("aria-valuemin", "0"));
-    attrs.push(("aria-valuemax", max.as_str()));
-    if let Some(v) = value.as_deref() {
-        attrs.push(("aria-valuenow", v));
-    }
-    if !props.class.is_empty() {
-        attrs.push(("class", props.class.as_str()));
-    }
-    let indicator = Node::element(
-        "div",
-        &[
-            ("data-slot", "progress-indicator"),
-            ("data-state", state.slug()),
-            ("style", transform.as_str()),
-        ],
-        vec![],
-    );
-    Node::element("div", &attrs, vec![indicator])
 }
 
-/// Render a progress bar to an HTML string.
+fn whole(given: Given<'_>, name: &str) -> Result<Option<i64>, Error> {
+    match given.props.get(name) {
+        Json::Null => Ok(None),
+        Json::Int(n) => Ok(Some(*n)),
+        _ => Err(Error::new(format!("{name} is not a whole number"))),
+    }
+}
+
+/// The props, from what an app that is not Rust gives, by the names in the contract.
+///
+/// # Errors
+///
+/// What is missing, or is not one of the values it may have.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok({
+        let own = RenderProps::default();
+        RenderProps {
+            label: given.must("label")?,
+            value: whole(given, "value")?,
+            max: whole(given, "max")?.unwrap_or(own.max),
+            text: given.text("text"),
+            hide_label: given.is("hideLabel"),
+            size: given.one_of(
+                "size",
+                &[ProgressSize::Default, ProgressSize::Sm],
+                ProgressSize::slug,
+            )?,
+            id: given.text_or("id", own.id),
+        }
+    })
+}
+
+/// The bar as a node tree.
+#[must_use]
+pub fn node(props: &RenderProps) -> Node {
+    let (value, max) = reading(props.value, props.max);
+    let text = given(&props.text);
+    el("div")
+        .attr("data-slot", "progress")
+        .attr("data-size", props.size.slug())
+        .child(
+            el("div")
+                .attr("data-slot", "progress-head")
+                .child(
+                    words("label", "progress-label", &props.label)
+                        .attr("for", &props.id)
+                        .flag("data-hidden", props.hide_label),
+                )
+                // The bar says it.
+                .child(text.map(|t| words("span", "progress-text", t).attr("aria-hidden", "true"))),
+        )
+        .child(
+            el("progress")
+                .attr("data-slot", "progress-bar")
+                .attr("id", &props.id)
+                .attr_opt("value", value)
+                .attr("max", max)
+                .attr_opt("aria-valuetext", text),
+        )
+        .into()
+}
+
+/// Render it to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
+}
+
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/progress.contract.json`: edit the contract file, never this copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "progress"
+  when default shows label "Places taken"
+  when default shows span "12 of 30"
+end"#;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_reading_is_never_outside_the_bar() {
+        assert_eq!(reading(Some(12), 30), (Some(12), 30));
+        assert_eq!(reading(Some(42), 30), (Some(30), 30));
+        assert_eq!(reading(Some(-4), 30), (Some(0), 30));
+        assert_eq!(reading(None, 30), (None, 30));
+    }
+
+    #[test]
+    fn nothing_left_to_do_is_done() {
+        assert_eq!(reading(Some(0), 0), (Some(1), 1));
+        assert_eq!(reading(None, 0), (None, 1));
+    }
 }

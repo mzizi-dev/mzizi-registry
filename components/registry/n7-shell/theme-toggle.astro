@@ -1,0 +1,29 @@
+---
+/**
+ * ThemeToggle. One button that steps through automatic, light and dark, and says which one is on.
+ * It sends the next one to the app, which keeps it and draws the page in it.
+ *
+ * The markup is the Rust build's own (`theme-toggle.rs`): this file only puts it in the page. It
+ * carries no class: the look is the button's, in `styles/pattern/mzizi-theme.css`.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The one that is on, from `readTheme`. */
+  theme?: "system" | "light" | "dark";
+  /** Where the app keeps it. An address that is not a web address is left out. */
+  action: string;
+  /** Its name in the form. */
+  name?: string;
+  /** The page to come back to, sent as `back`. */
+  back?: string;
+  /**
+   * What the button is called while each theme is on, for another language. Each says which is on,
+   * and what a press does.
+   */
+  labels?: { system?: string; light?: string; dark?: string };
+}
+const html = draw("theme-toggle", Astro.props);
+---
+
+<Fragment set:html={html} />

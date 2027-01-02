@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/category-chips",
   "title": "CategoryChips",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The row of category links on a Discover page, as a named navigation landmark. Chips wrap; the page never scrolls sideways.",
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/discover/CategoryChips.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "discover-category-chips", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "discover-category-chips",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "discover-category-chips",
+      "identity": "contract"
+    },
     "related": ["filter-bar"]
   },
   "props": [
@@ -26,7 +32,7 @@
     },
     {
       "name": "items",
-      "type": "{ href: string; label: string; count?: string | number; current?: boolean | string }[]",
+      "type": "{ href: string; label: string; icon?: IconName; count?: string | number; countLabel?: string; current?: boolean | string }[]",
       "required": false,
       "default": [],
       "description": "The chips."
@@ -60,7 +66,9 @@
   ],
   "behaviour": [
     "A <nav> named by `label`, holding one <ul> of CategoryChip.",
-    "Filtering by category is navigation to that category's URL; it never filters in the browser."
+    "Filtering by category is navigation to that category's URL; it never filters in the browser.",
+    "With no chip at all it renders nothing, so there is never a landmark with nothing in it.",
+    "It carries no class of its own: `styles/pattern/mzizi-discover.css` draws every build."
   ],
   "states": {
     "default": {
@@ -76,7 +84,8 @@
             "href": "/categories/music",
             "label": "Music",
             "count": "1,204",
-            "current": true
+            "current": true,
+            "icon": "ticket"
           }
         ],
         "allHref": "/circles",
@@ -96,27 +105,16 @@
     "roles": ["navigation", "list"],
     "keyboard": ["Tab through the chips."],
     "focus": ["Each chip shows the `--ring` focus outline."],
-    "aria": ["The nav is named; the current chip has aria-current=\"page\"."],
+    "aria": [
+      "The nav is named; the current chip has aria-current=\"page\".",
+      "The list keeps role=\"list\": without its markers Safari would not call it one."
+    ],
     "wcag": ["1.3.1", "2.4.4", "1.4.10"]
   },
-  "density": [
-    {
-      "part": "chip",
-      "select": "a",
-      "fine": 33,
-      "coarse": 45
-    }
-  ],
+  "density": [],
   "theming": {
-    "tokens": [
-      "--card",
-      "--border",
-      "--foreground",
-      "--background",
-      "--muted-foreground",
-      "--ring"
-    ],
-    "brandOverlay": "None.",
+    "tokens": ["--space-control-between"],
+    "brandOverlay": "The current chip takes `--primary` (CategoryChip).",
     "statusColours": []
   },
   "noJs": {
@@ -143,6 +141,11 @@
       "say": "Fragments go in the list.",
       "state": "slotted",
       "select": "ul > li",
+      "count": 1
+    },
+    {
+      "say": "An item's icon reaches its chip.",
+      "select": "li svg[data-icon=\"ticket\"]",
       "count": 1
     }
   ]

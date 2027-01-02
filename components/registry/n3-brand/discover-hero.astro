@@ -5,14 +5,20 @@
  * same block on the home page (`size="home"`, larger) and on a list,
  * category or search page (`size="page"`).
  *
+ * `aside` is one thing to look at beside the words on a laptop and under them
+ * on a phone, such as a card deck; the hero closes up so both fit on the first
+ * screen. `title-end` sits inside the heading, after the title, for a menu that
+ * is part of the sentence ("What's on in Harare"), and `after-title` holds what
+ * that menu opens, which a heading can't contain.
+ *
  * Text props that may arrive empty from a server-filled shell hide
- * themselves (`empty:hidden`), so a `{{placeholder}}` that fills to ""
- * leaves no gap.
+ * themselves, so a `{{placeholder}}` that fills to "" leaves no gap.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-discover.css`,
+ * which an app loads once.
  *
  * Mzizi Discover Standard (contracts/discover/discover-hero).
  */
-import { cn } from "./ui-utils";
-
 interface Crumb {
   label: string;
   /** Omit on the last crumb: it is the current page. */
@@ -31,43 +37,47 @@ const { title, eyebrow, lead, count, crumbs = [], size = "page" } = Astro.props;
 const hasActions = Astro.slots.has("actions") || count !== undefined;
 ---
 
-<section class="gradient-showcase border-b border-border" data-slot="discover-hero" data-size={size}>
-  <div class={cn("container-custom", size === "home" ? "py-16 md:py-24" : "py-12 md:py-16")}>
+<section data-slot="discover-hero" data-size={size}>
+  <div data-slot="discover-hero-body">
+    <div data-slot="discover-hero-words">
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" data-slot="discover-hero-crumbs">
+            <ol role="list">
+              {crumbs.map((c, i) => (
+                <li>
+                  {i > 0 && <span aria-hidden="true">/</span>}
+                  {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      {eyebrow !== undefined && <p data-slot="discover-hero-eyebrow">{eyebrow}</p>}
+      <h1 data-slot="discover-hero-title">{title} <slot name="title-end" /></h1>
+      <slot name="after-title" />
+      {lead !== undefined && <p data-slot="discover-hero-lead">{lead}</p>}
+      {
+        Astro.slots.has("search") && (
+          <div data-slot="discover-hero-search">
+            <slot name="search" />
+          </div>
+        )
+      }
+      {
+        hasActions && (
+          <div data-slot="discover-hero-actions">
+            <slot name="actions" />
+            {count !== undefined && <p data-slot="discover-hero-count">{count}</p>}
+          </div>
+        )
+      }
+    </div>
     {
-      crumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" class="mb-4 text-body-sm">
-          <ol class="flex flex-wrap items-center gap-2">
-            {crumbs.map((c, i) => (
-              <li class="inline-flex items-center gap-2">
-                {i > 0 && <span aria-hidden="true" class="text-muted-foreground">/</span>}
-                {c.href ? (
-                  <a class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground" href={c.href}>
-                    {c.label}
-                  </a>
-                ) : (
-                  <span aria-current="page">{c.label}</span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
-    {eyebrow !== undefined && <p class="eyebrow empty:hidden">{eyebrow}</p>}
-    <h1 class={cn("max-w-4xl font-serif text-h1 text-balance", size === "home" && "md:text-display")}>{title}</h1>
-    {lead !== undefined && <p class="mt-4 max-w-2xl text-body-lg text-muted-foreground text-pretty empty:hidden">{lead}</p>}
-    {
-      Astro.slots.has("search") && (
-        <div class="mt-8">
-          <slot name="search" />
-        </div>
-      )
-    }
-    {
-      hasActions && (
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <slot name="actions" />
-          {count !== undefined && <p class="text-body-sm text-muted-foreground empty:hidden">{count}</p>}
+      Astro.slots.has("aside") && (
+        <div data-slot="discover-hero-aside">
+          <slot name="aside" />
         </div>
       )
     }

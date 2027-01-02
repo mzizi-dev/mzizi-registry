@@ -17,7 +17,10 @@
       "registry": "app-notice",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-notice",
+      "identity": "contract"
+    },
     "related": ["app-alert", "mzizi-update-prompt"]
   },
   "props": [
@@ -155,7 +158,12 @@
     },
     {
       "say": "It is not an alert.",
-      "select": "[role], [aria-live]",
+      "select": "[role]",
+      "absent": true
+    },
+    {
+      "say": "Nor is it a live region.",
+      "select": "[aria-live]",
       "absent": true
     },
     {
@@ -172,7 +180,13 @@
     {
       "say": "What is not given is not drawn.",
       "state": "waiting",
-      "select": "[data-slot=\"notice-summary\"], [data-slot=\"notice-action\"]",
+      "select": "[data-slot=\"notice-summary\"]",
+      "absent": true
+    },
+    {
+      "say": "With nothing to press, nothing is drawn to press.",
+      "state": "waiting",
+      "select": "[data-slot=\"notice-action\"]",
       "absent": true
     },
     {

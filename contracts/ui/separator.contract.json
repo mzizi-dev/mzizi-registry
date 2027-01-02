@@ -1,0 +1,124 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/separator",
+  "title": "Separator",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A thin line between two things. It is for the eye, unless it is told that it parts two sections.",
+  "implementations": {
+    "astro": {
+      "registry": "separator",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Separator.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "separator",
+      "identity": "contract"
+    },
+    "related": ["separator"]
+  },
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "default": "horizontal",
+      "values": ["horizontal", "vertical"],
+      "description": "Which way the line runs."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "It is only for the eye, so a screen reader passes it by."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the app's own styling, written last."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A line that parts two sections says so to a screen reader; one that is only for the eye says nothing.",
+    "It carries no class of its own: `styles/pattern/mzizi-layout.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {}
+    },
+    "vertical": {
+      "props": {
+        "orientation": "vertical"
+      }
+    },
+    "section": {
+      "description": "It parts two sections.",
+      "props": {
+        "decorative": false
+      }
+    },
+    "vertical-section": {
+      "props": {
+        "orientation": "vertical",
+        "decorative": false
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["none", "separator"],
+    "keyboard": ["None: it is not a control."],
+    "focus": ["None."],
+    "aria": [
+      "Only an upright line that parts two sections has aria-orientation: a level one is what a separator is."
+    ],
+    "wcag": ["1.3.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": ["--border"],
+    "brandOverlay": "Nothing: it is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": ["It fills the width, or the height, of what it is in."],
+  "contract": "contract\n  slot is \"separator\"\n  role is \"none\"\n  when section role is \"separator\"\n  when vertical role is \"none\"\nend",
+  "checks": [
+    {
+      "say": "It runs across.",
+      "select": "[data-orientation=\"horizontal\"]",
+      "count": 1
+    },
+    {
+      "say": "It runs down.",
+      "state": "vertical",
+      "select": "[data-orientation=\"vertical\"]",
+      "count": 1
+    },
+    {
+      "say": "An upright line that parts two sections says which way it runs.",
+      "state": "vertical-section",
+      "select": "[role=\"separator\"]",
+      "attr": {
+        "aria-orientation": "vertical"
+      }
+    },
+    {
+      "say": "A level one need not.",
+      "state": "section",
+      "select": "[aria-orientation]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name has its own props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

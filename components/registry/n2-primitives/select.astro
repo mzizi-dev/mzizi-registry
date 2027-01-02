@@ -1,0 +1,38 @@
+---
+/**
+ * Select. One answer from a list too long to show. It is the browser's own select, so a phone opens
+ * its own picker and a keyboard types to find.
+ *
+ * The markup is the Rust build's own (`select.rs`): this file only puts it in the page. It carries
+ * no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Its id, for the label. */
+  id: string;
+  /** Its name in the form. The id, unless it is given. */
+  name?: string;
+  /** The answers, in order. One with `options` of its own is a group. */
+  options: ({ value: string; label: string; disabled?: boolean } | { label: string; options: { value: string; label: string; disabled?: boolean }[] })[];
+  /** The answer already chosen. */
+  value?: string;
+  /** Shown while nothing is chosen. It cannot be sent. */
+  placeholder?: string;
+  /** Its name, where no <label> names it. */
+  label?: string;
+  /** How tall it is drawn. What a finger can press is never under the Bundu floor. */
+  size?: "default" | "sm";
+  /** The form is not sent without an answer. */
+  required?: boolean;
+  /** It cannot be changed. */
+  disabled?: boolean;
+  /** The answer is wrong. */
+  invalid?: boolean;
+  /** The ids of its hint and of what is wrong. */
+  describedBy?: string;
+}
+const html = draw("select", Astro.props);
+---
+
+<Fragment set:html={html} />

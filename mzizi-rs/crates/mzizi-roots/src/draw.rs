@@ -11,7 +11,20 @@
 use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
-use crate::components::{card, registration_card};
+use crate::components::{
+    account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
+    app_quick_search, app_shell, app_switcher, badge, badge_display, button, calendar, card,
+    card_deck, checkbox, connection_notice, cover_wash_header, create_listing, dialog,
+    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
+    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
+    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, header,
+    input, label, lazy_section, mzizi_calendar, notification_item, pagination, popover,
+    profile_card, profile_page_layout, profile_parts, profile_tabs, progress, radio_group, rating,
+    registration_card, search_view, select, separator, settings_group, settings_layout,
+    settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message,
+    switch, tab_nav, tabs, textarea, theme_toggle, toggle, toggle_group, tooltip, update_prompt,
+    verified_badge,
+};
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
@@ -25,15 +38,46 @@ pub struct Given<'a> {
 impl Given<'_> {
     /// The place for this slot, where the host has content for it.
     #[must_use]
-    pub fn slot(&self, name: &'static str) -> Option<Node> {
+    pub fn slot(&self, name: &str) -> Option<Node> {
         let has = self.slots.list().iter().any(|s| s.text() == Some(name));
-        has.then_some(Node::Slot(name))
+        has.then_some(Node::Slot(name.to_owned()))
     }
 
     /// A text prop, or nothing where it is not given.
     #[must_use]
     pub fn text(&self, name: &str) -> Option<String> {
         self.props.get(name).text().map(str::to_owned)
+    }
+
+    /// The same place, as the content of a part: one node, or none.
+    #[must_use]
+    pub fn content(&self, slot: &'static str) -> Vec<Node> {
+        self.slot(slot).into_iter().collect()
+    }
+
+    /// A text prop that the part can't be drawn without.
+    ///
+    /// # Errors
+    ///
+    /// It is not given.
+    pub fn need(&self, name: &str) -> Result<String, Error> {
+        need(self.props, name)
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn flag(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A small count, such as a number of columns or the level of a heading. 0 where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count, or it is more than 255.
+    pub fn small(&self, name: &str) -> Result<u8, Error> {
+        let n = json::count(self.props.get(name), name)?.unwrap_or_default();
+        u8::try_from(n).map_err(|_| Error::new(format!("{name} is too many: {n}")))
     }
 
     /// A prop with a closed list of values.
@@ -56,6 +100,123 @@ impl Given<'_> {
             .find(|v| slug(*v) == given)
             .ok_or_else(|| Error::new(format!("{name} can't be \"{given}\"")))
     }
+
+    /// What is under this name, read the same way.
+    #[must_use]
+    pub fn of(&self, name: &str) -> Given<'_> {
+        Given {
+            props: self.props.get(name),
+            slots: &Json::Null,
+        }
+    }
+
+    /// A text the part can't do without.
+    ///
+    /// # Errors
+    ///
+    /// It is not given.
+    pub fn must(&self, name: &str) -> Result<String, Error> {
+        self.text(name)
+            .ok_or_else(|| Error::new(format!("{name} is needed")))
+    }
+
+    /// A text prop, or the part's own.
+    #[must_use]
+    pub fn text_or(&self, name: &str, own: String) -> String {
+        self.text(name).unwrap_or(own)
+    }
+
+    /// Whether a prop is `true`.
+    #[must_use]
+    pub fn is(&self, name: &str) -> bool {
+        self.props.get(name).is_true()
+    }
+
+    /// A count, or nothing where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a count.
+    pub fn count(&self, name: &str) -> Result<Option<u32>, Error> {
+        json::count(self.props.get(name), name)
+    }
+
+    /// A list, each read the same way.
+    ///
+    /// # Errors
+    ///
+    /// What is wrong with the first that can't be read.
+    pub fn each<T>(
+        &self,
+        name: &str,
+        one: impl Fn(Given<'_>) -> Result<T, Error>,
+    ) -> Result<Vec<T>, Error> {
+        let list = self.props.get(name).list().iter();
+        list.map(|props| {
+            one(Given {
+                props,
+                slots: &Json::Null,
+            })
+        })
+        .collect()
+    }
+
+    /// A text, or a list of them.
+    #[must_use]
+    pub fn texts(&self, name: &str) -> Vec<String> {
+        let given = self.props.get(name);
+        let one = given.text().into_iter();
+        one.chain(given.list().iter().filter_map(Json::text))
+            .map(str::to_owned)
+            .collect()
+    }
+
+    /// What was given as HTML attributes: everything but the props named here. A script in an
+    /// attribute (`onclick`) is not one: see [`crate::event`] for what a press means.
+    #[must_use]
+    pub fn attributes(&self, props: &[&str]) -> Vec<(String, String)> {
+        let Json::Object(pairs) = self.props else {
+            return vec![];
+        };
+        let plain = |(name, value): &(String, Json)| {
+            let lower = name.to_ascii_lowercase();
+            if props.contains(&name.as_str()) || lower.starts_with("on") {
+                return None;
+            }
+            let value = match value {
+                Json::Bool(true) if lower.starts_with("aria-") => "true".to_owned(),
+                Json::Bool(false) if lower.starts_with("aria-") => "false".to_owned(),
+                Json::Bool(true) => String::new(),
+                Json::Text(text) => text.clone(),
+                Json::Int(number) => number.to_string(),
+                _ => return None,
+            };
+            Some((name.clone(), value))
+        };
+        pairs.iter().filter_map(plain).collect()
+    }
+
+    /// Texts by name, in the order they came.
+    #[must_use]
+    pub fn pairs(&self, name: &str) -> Vec<(String, String)> {
+        let Json::Object(pairs) = self.props.get(name) else {
+            return vec![];
+        };
+        let text = |(name, value): &(String, Json)| Some((name.clone(), value.text()?.to_owned()));
+        pairs.iter().filter_map(text).collect()
+    }
+}
+
+/// A text in `of` that a part can't be drawn without.
+///
+/// # Errors
+///
+/// It is not given.
+pub fn need(of: &Json, name: &str) -> Result<String, Error> {
+    of.get(name)
+        .text()
+        .map(str::to_owned)
+        .ok_or_else(|| Error::new(format!("{name} is missing")))
 }
 
 /// How a part reads its props and draws itself.
@@ -63,10 +224,179 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
+    ("app-brand-mark", |g| {
+        Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-notice", |g| {
+        Ok(app_notice::node(&app_notice::read(g)?))
+    }),
+    ("app-page-header", |g| {
+        Ok(app_page_header::node(&app_page_header::read(g)?))
+    }),
+    ("app-quick-search", |g| {
+        Ok(app_quick_search::node(&app_quick_search::read(g)?))
+    }),
+    ("app-state-message", |g| {
+        Ok(state_message::node(&state_message::read(g)?))
+    }),
+    ("badge", |g| Ok(badge::node(&badge::read(g)?))),
+    ("button", |g| Ok(button::node(&button::read(g)?))),
+    ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
+    ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
+    ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
+    ("dialog", |g| Ok(dialog::node(&dialog::read(g)?))),
+    ("discover-card", |g| {
+        Ok(discover_card::node(&discover_card::read(g)?))
+    }),
+    ("discover-category-chip", |g| {
+        Ok(discover_category_chip::node(&discover_category_chip::read(
+            g,
+        )?))
+    }),
+    ("discover-category-chips", |g| {
+        Ok(discover_category_chips::node(
+            &discover_category_chips::read(g)?,
+        ))
+    }),
+    ("discover-detail-actions", |g| {
+        Ok(discover_detail_actions::node(
+            &discover_detail_actions::read(g)?,
+        ))
+    }),
+    ("discover-detail-hero", |g| {
+        Ok(discover_detail_hero::node(&discover_detail_hero::read(g)?))
+    }),
+    ("discover-hero", |g| {
+        Ok(discover_hero::node(&discover_hero::read(g)?))
+    }),
+    ("discover-meta-list", |g| {
+        Ok(discover_meta_list::node(&discover_meta_list::read(g)?))
+    }),
+    ("discover-result-grid", |g| {
+        Ok(discover_result_grid::node(&discover_result_grid::read(g)?))
+    }),
+    ("discover-search", |g| {
+        Ok(discover_search::node(&discover_search::read(g)?))
+    }),
+    ("discover-section", |g| {
+        Ok(discover_section::node(&discover_section::read(g)?))
+    }),
+    ("drawer", |g| Ok(drawer::node(&drawer::read(g)?))),
+    ("dropdown-menu", |g| {
+        Ok(dropdown_menu::node(&dropdown_menu::read(g)?))
+    }),
+    ("empty", |g| Ok(empty::node(&empty::read(g)?))),
+    ("filter-bar", |g| {
+        Ok(filter_bar::node(&filter_bar::read(g)?))
+    }),
+    ("input", |g| Ok(input::node(&input::read(g)?))),
+    ("label", |g| Ok(label::node(&label::read(g)?))),
+    ("lazy-section", |g| {
+        Ok(lazy_section::node(&lazy_section::read(g)?))
+    }),
+    ("mzizi-action-sheet", |g| {
+        Ok(action_sheet::node(&action_sheet::read(g)?))
+    }),
+    ("mzizi-alert-banner", |g| {
+        Ok(alert_banner::node(&alert_banner::read(g)?))
+    }),
+    ("mzizi-calendar", |g| {
+        Ok(mzizi_calendar::node(&mzizi_calendar::read(g)?))
+    }),
+    ("mzizi-cover-wash-header", |g| {
+        Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
+    }),
+    ("mzizi-create-listing", |g| {
+        Ok(create_listing::node(&create_listing::read(g)?))
+    }),
+    ("mzizi-empty-state", |g| {
+        Ok(empty_state::node(&empty_state::read(g)?))
+    }),
+    ("mzizi-notification-item", |g| {
+        Ok(notification_item::node(&notification_item::read(g)?))
+    }),
     ("mzizi-registration-card", |g| {
         Ok(registration_card::node(&registration_card::read(g)?))
     }),
+    ("mzizi-update-prompt", |g| {
+        Ok(update_prompt::node(&update_prompt::read(g)?))
+    }),
+    ("app-account-panel", |g| {
+        Ok(account_panel::node(&account_panel::read(g)?))
+    }),
+    ("app-pagination", |g| {
+        Ok(pagination::node(&pagination::read(g)?))
+    }),
+    ("app-shell", |g| Ok(app_shell::node(&app_shell::read(g)?))),
+    ("app-side-nav", |g| Ok(side_nav::node(&side_nav::read(g)?))),
+    ("app-switcher", |g| {
+        Ok(app_switcher::node(&app_switcher::read(g)?))
+    }),
+    ("app-tab-nav", |g| Ok(tab_nav::node(&tab_nav::read(g)?))),
+    ("mzizi-badge-display", |g| {
+        Ok(badge_display::node(&badge_display::read(g)?))
+    }),
+    ("mzizi-connection-notice", |g| {
+        Ok(connection_notice::node(&connection_notice::read(g)?))
+    }),
+    ("mzizi-error-page", |g| {
+        Ok(error_page::node(&error_page::read(g)?))
+    }),
+    ("mzizi-header", |g| Ok(header::node(&header::read(g)?))),
+    ("mzizi-profile-card", |g| {
+        Ok(profile_card::node(&profile_card::read(g)?))
+    }),
+    ("mzizi-profile-page-layout", |g| {
+        Ok(profile_page_layout::node(&profile_page_layout::read(g)?))
+    }),
+    ("mzizi-profile-parts", |g| {
+        Ok(profile_parts::node(&profile_parts::read(g)?))
+    }),
+    ("mzizi-profile-tabs", |g| {
+        Ok(profile_tabs::node(&profile_tabs::read(g)?))
+    }),
+    ("mzizi-search-view", |g| {
+        Ok(search_view::node(&search_view::read(g)?))
+    }),
+    ("mzizi-settings-group", |g| {
+        Ok(settings_group::node(&settings_group::read(g)?))
+    }),
+    ("mzizi-settings-row", |g| {
+        Ok(settings_row::node(&settings_row::read(g)?))
+    }),
+    ("mzizi-verified-badge", |g| {
+        Ok(verified_badge::node(&verified_badge::read(g)?))
+    }),
+    ("settings-layout", |g| {
+        Ok(settings_layout::node(&settings_layout::read(g)?))
+    }),
+    ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
+    ("popover", |g| Ok(popover::node(&popover::read(g)?))),
+    ("progress", |g| Ok(progress::node(&progress::read(g)?))),
+    ("radio-group", |g| {
+        Ok(radio_group::node(&radio_group::read(g)?))
+    }),
+    ("rating", |g| Ok(rating::node(&rating::read(g)?))),
+    ("select", |g| Ok(select::node(&select::read(g)?))),
+    ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
+    ("site-mineral-strip", |g| {
+        Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
+    }),
+    ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
+    ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
+    ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
+    ("switch", |g| Ok(switch::node(&switch::read(g)?))),
+    ("textarea", |g| Ok(textarea::node(&textarea::read(g)?))),
+    ("theme-toggle", |g| {
+        Ok(theme_toggle::node(&theme_toggle::read(g)?))
+    }),
+    ("toggle", |g| Ok(toggle::node(&toggle::read(g)?))),
+    ("toggle-group", |g| {
+        Ok(toggle_group::node(&toggle_group::read(g)?))
+    }),
+    ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
 ];
 
 /// One part, drawn. See the module.
@@ -101,7 +431,7 @@ fn tree(node: &Node, depth: usize) -> Json {
     let list = |nodes: &[Node]| Json::List(nodes.iter().map(|n| tree(n, depth + 1)).collect());
     match node {
         Node::Text(text) => text.as_str().into(),
-        Node::Slot(name) => Json::object(vec![("slot", (*name).into())]),
+        Node::Slot(name) => Json::object(vec![("slot", name.as_str().into())]),
         Node::Fragment(nodes) => Json::object(vec![("all", list(nodes))]),
         Node::Style(css) => Json::List(vec![
             "style".into(),
@@ -131,6 +461,58 @@ mod tests {
     use super::draw;
 
     #[test]
+    fn a_tab_s_content_is_never_lost_to_its_name() {
+        let tabs = |id: &str| {
+            draw(
+                "tabs",
+                &format!(
+                    r#"{{"props":{{"label":"Years","tabs":[{{"id":"{id}","label":"One"}}]}},"slots":["{id}"]}}"#
+                ),
+            )
+        };
+        for id in ["2026", "past_events", "ok"] {
+            assert!(tabs(id).contains(&format!("mzizi-slot:{id}--")), "{id}");
+        }
+        assert!(tabs("past events").contains("error"));
+    }
+
+    #[test]
+    fn a_search_keeps_what_its_address_says() {
+        let html = draw(
+            "mzizi-search-view",
+            r#"{"props":{"query":"jazz","action":"/search?lang=sn&q=old"}}"#,
+        );
+        assert!(html.contains(r#"name=\"lang\" value=\"sn\""#), "{html}");
+        assert!(!html.contains(r#"value=\"old\""#), "{html}");
+    }
+
+    #[test]
+    fn a_wide_action_of_the_header_is_marked() {
+        let header = |wide: &str| {
+            draw(
+                "mzizi-header",
+                &format!(
+                    r#"{{"props":{{"icons":{{"search":{{"href":"/search"}},"action":{{"icon":"plus","label":"New event","href":"/new"{wide}}}}}}}}}"#
+                ),
+            )
+        };
+        assert_eq!(header(r#","wide":true"#).matches("data-wide").count(), 1);
+        assert!(!header("").contains("data-wide"));
+    }
+
+    #[test]
+    fn a_locked_section_gives_no_address() {
+        let html = draw(
+            "settings-layout",
+            r#"{"props":{"groups":[{"items":[{"href":"/settings/team","label":"Team","locked":"For owners"}]}]}}"#,
+        );
+        assert!(
+            html.contains("For owners") && !html.contains("/settings/team"),
+            "{html}"
+        );
+    }
+
+    #[test]
     fn leaves_a_place_for_each_slot_the_host_has() {
         assert_eq!(
             draw("card", r#"{"props":{"edge":"line"},"slots":["default"]}"#),
@@ -140,6 +522,38 @@ mod tests {
             draw("card", r#"{"as":"tree","slots":["default"]}"#),
             r#"{"tree":["div",{"data-slot":"card","data-size":"default","data-edge":"lift"},[{"slot":"default"}]]}"#
         );
+    }
+
+    #[test]
+    fn passes_what_else_is_given_as_attributes_and_no_script() {
+        let input = draw(
+            "input",
+            r#"{"props":{"name":"seats","maxlength":3,"required":true,"disabled":false,"aria-invalid":true,"onclick":"x()","ONINPUT":"x()","class":"wide"}}"#,
+        );
+        for part in [
+            r#"name=\"seats\""#,
+            r#"maxlength=\"3\""#,
+            r#"required=\"\""#,
+            r#"aria-invalid=\"true\""#,
+            "wide",
+        ] {
+            assert!(input.contains(part), "{part}: {input}");
+        }
+        assert!(
+            !input.contains("x()") && !input.contains("disabled=\\\""),
+            "{input}"
+        );
+
+        let button = draw(
+            "button",
+            r#"{"props":{"type":"submit","variant":"ghost","disabled":true},"slots":["default"]}"#,
+        );
+        assert!(button.contains(r#"data-variant=\"ghost\" data-size=\"default\" data-state=\"disabled\" disabled=\"\" type=\"submit\">\u003c!--mzizi-slot:default-->"#), "{button}");
+        assert!(
+            draw("label", r#"{"props":{"for":"seats"},"slots":["default"]}"#)
+                .contains(r#"for=\"seats\""#)
+        );
+        assert!(draw("skeleton", r#"{"props":{"class":"wide"}}"#).contains("wide"));
     }
 
     #[test]

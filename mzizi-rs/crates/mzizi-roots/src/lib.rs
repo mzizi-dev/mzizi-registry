@@ -13,6 +13,7 @@
 //! - `shell`: the N7 app shell (feature `shell`).
 //! - `client`: a page that answers to its events, in the browser (feature `client`).
 //! - `contract`: holds any renderer's HTML to a component's contract (feature `contract`).
+//! - [`styles`]: the stylesheets that draw those components, the same ones a React or Astro app gets.
 //! - [`draw`]: a part by name, with its props as JSON, for a host that is not Rust.
 //!
 //! ```
@@ -54,6 +55,8 @@ pub mod contract;
 pub mod draw;
 pub mod event;
 pub mod node;
+mod parts;
+pub mod styles;
 
 #[cfg(feature = "brand")]
 pub mod brand;

@@ -9,9 +9,14 @@ and what the app should hear, comes out.
 
 ## One feature for each family
 
-| Feature  | What is in it                                                       |
-| -------- | ------------------------------------------------------------------- |
-| `events` | `events::registration`: the ticket card (`mzizi-registration-card`) |
+| Feature      | What is in it                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`    | `account::person`: a name, its initials, who can see a profile, and the interests chosen. `account::theme`: the theme button          |
+| `events`     | `events::registration`: the ticket card (`mzizi-registration-card`)                                                                   |
+| `feedback`   | `feedback::toasts` (`sonner`), `feedback::notification` (`mzizi-notification-item`)                                                   |
+| `forms`      | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)                                                          |
+| `layout`     | `layout::deck`: a deck of cards to swipe through (`card-deck`)                                                                        |
+| `navigation` | `navigation::places`: the current place, groups, search. `navigation::pagination`: page numbers. `navigation::tabs`: where a key goes |
 
 `money` and `json` are always in.
 

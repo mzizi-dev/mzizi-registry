@@ -1,8 +1,9 @@
 /**
  * TabNav (React) — the views of one page as links, so each view has its own
  * address, the Back button works, and nothing needs a script. It draws the same
- * bar as the tabs of Profile and Settings. A view can carry a count. The bar
- * wraps on a narrow screen, so no view is hidden off the side.
+ * bar as the tabs of Profile and Settings. A view can carry a count. Where
+ * the names don't fit, `setupTabRows` of `shell-parts` lets the bar scroll in
+ * its own box, with the view shown in sight; without it the bar wraps.
  *
  * It carries no class: the look is in `styles/pattern/mzizi-shell.css`, which
  * an app loads once.

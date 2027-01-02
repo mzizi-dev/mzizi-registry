@@ -1,0 +1,33 @@
+---
+/**
+ * Progress. How far something is. It is the browser's own progress bar, with its name and its
+ * number in words.
+ *
+ * The markup is the Rust build's own (`progress.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-feedback.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What is on its way. */
+  label: string;
+  /** How far it is, from 0 to `max`. Nothing where nobody knows. */
+  value?: number | null;
+  /** Where it is done. */
+  max?: number;
+  /**
+   * How far it is, in words: "12 of 30 places taken". It stands at the end of the line, and is what
+   * is said.
+   */
+  text?: string;
+  /** The name is for a screen reader only. */
+  hideLabel?: boolean;
+  /** How thick the bar is. */
+  size?: "default" | "sm";
+  /** The id the parts' are built from. */
+  id?: string;
+}
+const html = draw("progress", Astro.props);
+---
+
+<Fragment set:html={html} />

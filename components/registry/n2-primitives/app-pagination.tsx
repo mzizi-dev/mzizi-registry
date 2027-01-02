@@ -41,13 +41,17 @@ function Pagination({
       className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
       data-slot="pagination"
     >
-      <p className="text-caption text-muted-foreground" aria-live="polite">
+      <p
+        className="text-caption text-muted-foreground"
+        aria-live="polite"
+        data-slot="pagination-summary"
+      >
         {total === 0
           ? `No ${noun}`
           : `Showing ${from}–${to} of ${total} ${noun}`}
       </p>
       {pageCount > 1 && (
-        <nav aria-label="Pagination">
+        <nav aria-label="Pagination" data-slot="pagination-nav">
           <ul className="flex flex-wrap items-center gap-2">
             <li>
               {page > 1 ? (
@@ -55,6 +59,7 @@ function Pagination({
                   className={`${link} hover:bg-foreground/6`}
                   href={withParams(url, { page: page - 1 })}
                   rel="prev"
+                  data-slot="pagination-link"
                 >
                   Previous
                 </a>
@@ -62,6 +67,7 @@ function Pagination({
                 <span
                   className={`${link} text-muted-foreground`}
                   aria-disabled="true"
+                  data-slot="pagination-link"
                 >
                   Previous
                 </span>
@@ -70,7 +76,11 @@ function Pagination({
             {pages.map((p, i) => (
               <Fragment key={p}>
                 {i > 0 && p - (pages[i - 1] ?? p) > 1 && (
-                  <li aria-hidden="true" className="px-2 text-muted-foreground">
+                  <li
+                    aria-hidden="true"
+                    className="px-2 text-muted-foreground"
+                    data-slot="pagination-gap"
+                  >
                     …
                   </li>
                 )}
@@ -80,6 +90,7 @@ function Pagination({
                     href={withParams(url, { page: p })}
                     aria-current={p === page ? "page" : undefined}
                     aria-label={`Page ${p}`}
+                    data-slot="pagination-link"
                   >
                     {p}
                   </a>
@@ -92,6 +103,7 @@ function Pagination({
                   className={`${link} hover:bg-foreground/6`}
                   href={withParams(url, { page: page + 1 })}
                   rel="next"
+                  data-slot="pagination-link"
                 >
                   Next
                 </a>
@@ -99,6 +111,7 @@ function Pagination({
                 <span
                   className={`${link} text-muted-foreground`}
                   aria-disabled="true"
+                  data-slot="pagination-link"
                 >
                   Next
                 </span>

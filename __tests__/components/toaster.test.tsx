@@ -31,18 +31,18 @@ describe("Toaster", () => {
     const el = container.querySelector('[data-slot="toast"]')!
     expect(el.textContent).toBe("<b>Saved</b>")
     expect(el.querySelector("b")).toBeNull()
-    expect(el.className).toContain("border-border")
+    expect(el.className).not.toContain("destructive")
     act(() => vi.advanceTimersByTime(2999))
     expect(container.querySelector('[data-slot="toast"]')).not.toBeNull()
     act(() => vi.advanceTimersByTime(1))
     expect(container.querySelector('[data-slot="toast"]')).toBeNull()
   })
 
-  it("marks an error with the destructive border, and sets window.toast once mounted", () => {
+  it("marks an error with the destructive colour, and sets window.toast once mounted", () => {
     const { container } = render(<Toaster />)
     expect(window.toast).toBe(toast)
     act(() => window.toast?.("Failed", "error"))
-    expect(container.querySelector('[data-slot="toast"]')!.className).toContain("border-destructive")
+    expect(container.querySelector('[data-slot="toast"]')!.className).toContain("destructive")
   })
 
   it("does nothing with no Toaster on the page", () => {

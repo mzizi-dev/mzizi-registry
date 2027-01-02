@@ -1,0 +1,33 @@
+---
+/**
+ * Rating. Stars: what people gave something, or what a person gives it.
+ *
+ * The markup is the Rust build's own (`rating.rs`): this file only puts it in the page. It carries
+ * no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The rating in tenths of a star: 45 is four and a half. Nothing where nobody has rated it. */
+  tenths?: number;
+  /** How many stars, 1 to 10. */
+  max?: number;
+  /** Its name in a form. With it, a person gives a rating; without it, it is a picture of one. */
+  name?: string;
+  /** The question, where a person gives one. */
+  legend?: string;
+  /** Write the number beside the stars. */
+  showValue?: boolean;
+  /** How large the stars are drawn. */
+  size?: "sm" | "default" | "lg";
+  /** The form is not sent without one. */
+  required?: boolean;
+  /** It cannot be changed. */
+  disabled?: boolean;
+  /** What is said, for another language. {n} and {max} are filled in. */
+  words?: { rating?: string; star?: string; stars?: string; none?: string };
+}
+const html = draw("rating", Astro.props);
+---
+
+<Fragment set:html={html} />

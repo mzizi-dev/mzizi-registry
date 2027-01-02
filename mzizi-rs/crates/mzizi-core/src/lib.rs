@@ -50,8 +50,26 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+#[cfg(feature = "forms")]
+pub mod date;
+#[cfg(any(feature = "account", feature = "navigation"))]
+mod fold;
+
+#[cfg(feature = "account")]
+pub mod account;
 #[cfg(feature = "events")]
 pub mod events;
+#[cfg(feature = "feedback")]
+pub mod feedback;
+#[cfg(feature = "forms")]
+pub mod forms;
+#[cfg(feature = "navigation")]
+pub mod navigation;
+#[cfg(feature = "resilience")]
+pub mod resilience;
+
+#[cfg(feature = "layout")]
+pub mod layout;
 
 use alloc::string::String;
 use alloc::vec;
@@ -79,8 +97,40 @@ impl core::error::Error for Error {}
 
 /// The parts this build holds, by the name [`step`] takes.
 pub const PARTS: &[&str] = &[
+    #[cfg(feature = "layout")]
+    "deck",
     #[cfg(feature = "events")]
     "registration",
+    #[cfg(feature = "forms")]
+    "calendar",
+    #[cfg(feature = "forms")]
+    "rating",
+    #[cfg(feature = "feedback")]
+    "notification",
+    #[cfg(feature = "feedback")]
+    "toasts",
+    #[cfg(feature = "navigation")]
+    "places",
+    #[cfg(feature = "navigation")]
+    "pagination",
+    #[cfg(feature = "navigation")]
+    "tabs",
+    #[cfg(feature = "navigation")]
+    "address",
+    #[cfg(feature = "navigation")]
+    "apps",
+    #[cfg(feature = "account")]
+    "person",
+    #[cfg(feature = "account")]
+    "theme",
+    #[cfg(feature = "account")]
+    "trust",
+    #[cfg(feature = "account")]
+    "words",
+    #[cfg(feature = "resilience")]
+    "connection",
+    #[cfg(feature = "resilience")]
+    "fault",
 ];
 
 /// One step of a part, as JSON.
@@ -93,8 +143,40 @@ pub fn step(part: &str, input: &str) -> String {
     let answer = json::parse(input)
         .map_err(|e| Error::new(["the input is not JSON: ", &e].concat()))
         .and_then(|input| match part {
+            #[cfg(feature = "layout")]
+            "deck" => layout::deck::step(&input),
             #[cfg(feature = "events")]
             "registration" => events::registration::step(&input),
+            #[cfg(feature = "forms")]
+            "calendar" => forms::calendar::step(&input),
+            #[cfg(feature = "forms")]
+            "rating" => forms::rating::step(&input),
+            #[cfg(feature = "feedback")]
+            "notification" => feedback::notification::step(&input),
+            #[cfg(feature = "feedback")]
+            "toasts" => feedback::toasts::step(&input),
+            #[cfg(feature = "navigation")]
+            "places" => navigation::places::step(&input),
+            #[cfg(feature = "navigation")]
+            "pagination" => navigation::pagination::step(&input),
+            #[cfg(feature = "navigation")]
+            "tabs" => navigation::tabs::step(&input),
+            #[cfg(feature = "navigation")]
+            "address" => navigation::address::step(&input),
+            #[cfg(feature = "navigation")]
+            "apps" => navigation::apps::step(&input),
+            #[cfg(feature = "account")]
+            "person" => account::person::step(&input),
+            #[cfg(feature = "account")]
+            "theme" => account::theme::step(&input),
+            #[cfg(feature = "account")]
+            "trust" => account::trust::step(&input),
+            #[cfg(feature = "account")]
+            "words" => account::words::step(&input),
+            #[cfg(feature = "resilience")]
+            "connection" => resilience::connection::step(&input),
+            #[cfg(feature = "resilience")]
+            "fault" => resilience::fault::step(&input),
             _ => Err(Error::new(["no part is called \"", part, "\""].concat())),
         });
     let mut out = String::new();

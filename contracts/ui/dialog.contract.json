@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/dialog",
+  "title": "Dialog",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "One thing to settle before the page goes on: a box in the middle of the screen, with the page behind it out of reach. It needs no script.",
+  "implementations": {
+    "astro": {
+      "registry": "dialog",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Dialog.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "dialog",
+      "identity": "contract"
+    },
+    "related": ["dialog"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page, with no space. The title's id and the description's are made from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What it is about. It is also its name for a screen reader."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The title is read and not shown."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line under the title."
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false,
+      "description": "What the button that opens it says. Without it, another button opens it."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Close",
+      "description": "What its close button is called. Empty for no such button: then the footer needs one."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What is in it."
+    },
+    {
+      "name": "footer",
+      "description": "The way on and the way back, the way on last."
+    }
+  ],
+  "behaviour": [
+    "A press on its button opens it. A browser that knows `command` opens a real modal, with the page behind it out of reach; an older one opens the same box as a popover.",
+    "Escape, its close button or a press outside closes it, and the focus goes back to where it was.",
+    "Any other button can open it: it takes the same four attributes.",
+    "A long middle scrolls; the title and the footer stay in view.",
+    "It carries no class: `styles/pattern/mzizi-overlays.css` draws it, and `mzizi-theme.css` draws its buttons."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "invite",
+        "title": "Invite your family",
+        "description": "They join when they open the link.",
+        "trigger": "Invite"
+      },
+      "slots": {
+        "default": "<label>Name <input name='name'></label>",
+        "footer": "<button type='button'>Send the invite</button>"
+      }
+    },
+    "plain": {
+      "description": "No button of its own, no description and no footer.",
+      "props": {
+        "id": "terms",
+        "title": "Terms"
+      },
+      "slots": {
+        "default": "<p>Short and plain.</p>"
+      }
+    },
+    "hidden": {
+      "description": "The title is for the ear, and the close button is left to the footer.",
+      "props": {
+        "id": "photo",
+        "title": "Photo of the garden",
+        "hideTitle": true,
+        "closeLabel": ""
+      },
+      "slots": {
+        "default": "<img src='/garden.jpg' alt='Rows of maize'>",
+        "footer": "<button type='button'>Done</button>"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "koka",
+        "title": "Koka mhuri yako",
+        "trigger": "Koka",
+        "closeLabel": "Vhara"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["dialog"],
+    "keyboard": [
+      "Enter or Space on the button opens it.",
+      "Tab and Shift+Tab stay inside it where it is a modal.",
+      "Escape closes it."
+    ],
+    "focus": [
+      "It starts on the first thing to do inside, and the close button comes last.",
+      "The `--ring` outline on every control."
+    ],
+    "aria": [
+      "aria-labelledby is the title, shown or not; aria-describedby is the description where there is one.",
+      "The button has aria-haspopup=\"dialog\"."
+    ],
+    "wcag": ["1.4.10", "2.1.1", "2.1.2", "2.4.3", "2.4.11", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--elevation-lg",
+      "--elevation-soft",
+      "--fs-body",
+      "--fs-h3",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--r-dialog",
+      "--ring",
+      "--scrim"
+    ],
+    "brandOverlay": "Nothing of its own. A primary button in its footer takes `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything. Without `command` the same button opens it as a popover."
+  },
+  "responsive": [
+    "28rem wide at most, and 17px clear of each edge of a phone.",
+    "85% of the screen's height at most; what is in it scrolls.",
+    "Under 40rem the footer's buttons stack, with the way on under the thumb."
+  ],
+  "contract": "contract\n  slot is \"dialog\"\n  uses dialog-content\n  uses dialog-title\n  uses dialog-close\n  when default shows h2 \"Invite your family\"\n  when default shows p \"They join when they open the link.\"\n  when default shows button \"Invite\"\n  when plain shows h2 \"Terms\"\n  when language shows h2 \"Koka mhuri yako\"\nend",
+  "checks": [
+    {
+      "say": "One box.",
+      "state": "*",
+      "select": "dialog[data-slot=\"dialog-content\"]",
+      "count": 1
+    },
+    {
+      "say": "The button opens a modal where the browser can, and a popover where it can't.",
+      "select": "button[commandfor=\"invite\"][command=\"show-modal\"]",
+      "attr": {
+        "popovertarget": "invite",
+        "aria-haspopup": "dialog",
+        "type": "button"
+      }
+    },
+    {
+      "say": "The box is named by its title.",
+      "select": "dialog[aria-labelledby=\"invite-title\"] h2[id=\"invite-title\"]",
+      "count": 1
+    },
+    {
+      "say": "And described by its words.",
+      "select": "dialog[aria-describedby=\"invite-description\"] p[id=\"invite-description\"]",
+      "count": 1
+    },
+    {
+      "say": "No description, nothing to point at.",
+      "state": "plain",
+      "select": "dialog[aria-describedby]",
+      "absent": true
+    },
+    {
+      "say": "No button unless it is asked for.",
+      "state": "plain",
+      "select": "[data-slot=\"dialog\"] > button",
+      "absent": true
+    },
+    {
+      "say": "Its way out is inside, last, and has a name.",
+      "select": "dialog > button[command=\"close\"]:last-child",
+      "attr": {
+        "aria-label": "Close",
+        "popovertarget": "invite",
+        "popovertargetaction": "hide"
+      }
+    },
+    {
+      "say": "The way out is in the reader's language.",
+      "state": "language",
+      "select": "button[command=\"close\"]",
+      "attr": {
+        "aria-label": "Vhara"
+      }
+    },
+    {
+      "say": "A hidden title is still there to be read.",
+      "state": "hidden",
+      "select": "h2[data-hidden=\"true\"]",
+      "count": 1,
+      "text": "Photo of the garden"
+    },
+    {
+      "say": "No close button where the footer has one.",
+      "state": "hidden",
+      "select": "[data-slot=\"dialog-close\"]",
+      "absent": true
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name is built on Radix and keeps its own parts and props, so it is listed under `related` and not as a build of this contract.",
+    "A browser from before popovers (2024) shows the button and can't open it."
+  ]
+}

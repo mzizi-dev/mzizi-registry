@@ -1,0 +1,275 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/badge-display",
+  "title": "BadgeDisplay",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The badges a person has earned, and the ones still to earn.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-badge-display",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/BadgeDisplay.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-badge-display",
+      "identity": "contract"
+    },
+    "related": ["mzizi-profile-card", "mzizi-verified-badge"]
+  },
+  "props": [
+    {
+      "name": "badges",
+      "type": "{ name: string; description?: string; icon?: string; rarity?: \"common\" | \"uncommon\" | \"rare\" | \"legendary\"; locked?: boolean }[]",
+      "required": false,
+      "description": "The badges, in order. An empty list is an answer too."
+    },
+    {
+      "name": "layout",
+      "type": "\"grid\" | \"strip\"",
+      "required": false,
+      "default": "grid",
+      "description": "A card for each, or a row of small pictures for the top of a profile.",
+      "values": ["grid", "strip"]
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "The most to draw. The rest are counted."
+    },
+    {
+      "name": "moreHref",
+      "type": "string",
+      "required": false,
+      "description": "Where all of them are. Makes the count a link."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "They are not here yet."
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "required": false,
+      "description": "They could not be read."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where \"Try again\" goes: this page's own address."
+    },
+    {
+      "name": "words",
+      "type": "object",
+      "required": false,
+      "description": "The part's own words, for another language."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A badge that is locked says \"Locked\" in words and keeps its words readable. How rare it is stands in words too.",
+    "How rare a locked badge is, is not said: it is for the day it is earned.",
+    "In a strip the words are there for a screen reader.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "badges": [
+          {
+            "name": "First event",
+            "description": "Went to an event",
+            "rarity": "common"
+          },
+          {
+            "name": "Host",
+            "description": "Held five events",
+            "icon": "calendar",
+            "rarity": "legendary"
+          },
+          {
+            "name": "Guide",
+            "description": "Answered a hundred questions",
+            "rarity": "rare",
+            "locked": true
+          }
+        ]
+      }
+    },
+    "strip": {
+      "props": {
+        "badges": [
+          {
+            "name": "First event",
+            "description": "Went to an event",
+            "rarity": "common"
+          },
+          {
+            "name": "Host",
+            "description": "Held five events",
+            "icon": "calendar",
+            "rarity": "legendary"
+          },
+          {
+            "name": "Guide",
+            "description": "Answered a hundred questions",
+            "rarity": "rare",
+            "locked": true
+          }
+        ],
+        "layout": "strip",
+        "max": 2,
+        "moreHref": "/me/badges"
+      }
+    },
+    "empty": {
+      "props": {
+        "badges": []
+      }
+    },
+    "loading": {
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "props": {
+        "failed": true,
+        "retryHref": "/me"
+      }
+    },
+    "localised": {
+      "props": {
+        "badges": [
+          {
+            "name": "First event",
+            "description": "Went to an event",
+            "rarity": "common"
+          },
+          {
+            "name": "Host",
+            "description": "Held five events",
+            "icon": "calendar",
+            "rarity": "legendary"
+          },
+          {
+            "name": "Guide",
+            "description": "Answered a hundred questions",
+            "rarity": "rare",
+            "locked": true
+          }
+        ],
+        "words": {
+          "label": "Mabheji",
+          "locked": "Yakakiyiwa"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "region, named Badges",
+      "list",
+      "status (loading)",
+      "alert (it failed)"
+    ],
+    "keyboard": [
+      "Tab reaches the count where it is a link, and \"Try again\"."
+    ],
+    "focus": ["`--ring` focus ring on a link."],
+    "aria": ["The pictures are hidden: the name says what each is."],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "1.4.3", "1.4.10", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--mineral-cobalt-container",
+      "--mineral-cobalt-on-container",
+      "--mineral-gold-container",
+      "--mineral-gold-on-container",
+      "--mineral-tanzanite-container",
+      "--mineral-tanzanite-on-container",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--status-neutral-container",
+      "--status-neutral-on-container"
+    ],
+    "brandOverlay": "None: a badge is the same in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": ["As many cards to a row as fit, two on a small phone."],
+  "contract": "contract\n  slot is \"mzizi-badge-display\"\n  label is \"Badges\"\n  uses badge-list\n  when default shows li \"Legendary\"\n  when localised shows li \"Yakakiyiwa\"\nend",
+  "checks": [
+    {
+      "say": "A list of every badge.",
+      "select": "ul[role=\"list\"] > [data-slot=\"badge-item\"]",
+      "count": 3
+    },
+    {
+      "say": "A locked badge says so in words.",
+      "select": "[data-locked] > [data-slot=\"badge-item-state\"]",
+      "count": 1,
+      "text": "Locked"
+    },
+    {
+      "say": "A strip draws the most it may, and counts the rest.",
+      "state": "strip",
+      "select": "[data-slot=\"badge-item\"]",
+      "count": 2
+    },
+    {
+      "say": "The count leads to all of them.",
+      "state": "strip",
+      "select": "[data-slot=\"badge-more\"] > a[href=\"/me/badges\"]",
+      "count": 1,
+      "text": "1 more"
+    },
+    {
+      "say": "None is said in words.",
+      "state": "empty",
+      "select": "[data-slot=\"profile-empty\"]",
+      "count": 1,
+      "text": "No badges yet."
+    },
+    {
+      "say": "A failure is an alert with a way to try again.",
+      "state": "failed",
+      "select": "[role=\"alert\"] > a[href=\"/me\"]",
+      "count": 1
+    },
+    {
+      "say": "A failure never says that there are none.",
+      "state": "failed",
+      "select": "[data-slot=\"profile-empty\"]",
+      "absent": true
+    },
+    {
+      "say": "Loading is said.",
+      "state": "loading",
+      "select": "[role=\"status\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup."
+  ]
+}

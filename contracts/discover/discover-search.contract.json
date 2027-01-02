@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/discover-search",
   "title": "DiscoverSearch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The one search box of a Discover page: a GET form, so every search is a URL that works with no JavaScript. 49px on touch, and 36px at desktop density (the field roles: a native input cannot carry a pseudo-element;  this supersedes the earlier same-size-on-every-pointer rule, an owner call flagged in #597).",
@@ -17,7 +17,10 @@
       "registry": "discover-search",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-search",
+      "identity": "contract"
+    },
     "related": ["app/filter-bar"]
   },
   "props": [

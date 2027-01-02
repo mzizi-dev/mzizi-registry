@@ -10,8 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame,
-    section_error_boundary, separator, site_icon, site_icons,
+    alert, badge, card, chart, markdown_renderer, safe_area_frame, section_error_boundary,
+    separator, site_icon, site_icons,
 };
 use mzizi_roots::node::Node;
 use serde_json::{Value, json};
@@ -19,8 +19,14 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/asked.rs"]
+mod asked;
 #[path = "common/events.rs"]
 mod events;
+#[path = "common/families.rs"]
+mod families;
+#[path = "common/family.rs"]
+mod family;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
@@ -372,42 +378,6 @@ fn markdown_cases() -> Vec<Case> {
     ]
 }
 
-fn progress_cases() -> Vec<Case> {
-    let p = |value, max, class: &str| progress::RenderProps {
-        value,
-        max,
-        class: class.to_owned(),
-    };
-    vec![
-        case("progress", "empty", progress::render(&p(None, 100, ""))),
-        case(
-            "progress",
-            "loading",
-            progress::render(&p(Some(40), 100, "")),
-        ),
-        case(
-            "progress",
-            "complete",
-            progress::render(&p(Some(100), 100, "")),
-        ),
-        case(
-            "progress",
-            "custom-max",
-            progress::render(&p(Some(3), 4, "")),
-        ),
-        case(
-            "progress",
-            "half-of-fifty",
-            progress::render(&p(Some(25), 50, "")),
-        ),
-        case(
-            "progress",
-            "escaped-class",
-            progress::render(&p(Some(40), 100, PROBE)),
-        ),
-    ]
-}
-
 fn safe_area_cases() -> Vec<Case> {
     let s = |width, height, safe, box_px, class: &str| safe_area_frame::RenderProps {
         width,
@@ -755,6 +725,228 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the Actions, Forms and Feedback parts declare, and one more for each
+/// with the probe in every text.
+fn form_cases() -> Vec<Case> {
+    /// The probe in place of every text, except where a word picks a look or is a date.
+    fn probe(name: &str, value: &Value) -> Value {
+        match value {
+            Value::String(_)
+                if !matches!(
+                    name,
+                    "type"
+                        | "size"
+                        | "variant"
+                        | "orientation"
+                        | "look"
+                        | "state"
+                        | "severity"
+                        | "kind"
+                        | "theme"
+                        | "icon"
+                        | "today"
+                        | "month"
+                        | "chosen"
+                        | "first"
+                        | "last"
+                        | "closed"
+                        | "date"
+                ) =>
+            {
+                json!(PROBE)
+            }
+            Value::Array(all) => all.iter().map(|v| probe(name, v)).collect(),
+            Value::Object(all) => {
+                let all = all.iter().map(|(k, v)| (k.clone(), probe(k, v)));
+                Value::Object(all.collect())
+            }
+            _ => value.clone(),
+        }
+    }
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, file) in families::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{file}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        // Every prop that any state gives, at once.
+        let mut every = serde_json::Map::new();
+        for body in states.values() {
+            for (k, v) in body["props"].as_object().into_iter().flatten() {
+                every.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+        }
+        for flag in ["state", "loading", "decorative"] {
+            every.remove(flag);
+        }
+        states.insert(
+            "escaped-text".to_owned(),
+            json!({ "props": probe("", &Value::Object(every)) }),
+        );
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                families::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// What a contract's props name and do not write as text: a choice, an icon, a day, and the
+/// markup of a slot.
+const NAMES: &[&str] = &[
+    "accent",
+    "assurance",
+    "checkedAt",
+    "code",
+    "detailIcon",
+    "drawer",
+    "icon",
+    "layout",
+    "locale",
+    "panel",
+    "part",
+    "rarity",
+    "sidebarWidth",
+    "size",
+    "state",
+    "status",
+    "tier",
+    "tone",
+    "type",
+    "variant",
+    "view",
+];
+
+/// The same, in the contracts of what stands over a page, on it, and in Discover.
+const CLOSED: &[&str] = &[
+    "side",
+    "align",
+    "icon",
+    "variant",
+    "size",
+    "layout",
+    "tone",
+    "space",
+    "level",
+    "as",
+    "mediaPosition",
+    "orientation",
+    "service",
+    "mineral",
+];
+
+/// The same props with the probe in every text, except what `names` names.
+fn probed(value: &Value, names: &[&str]) -> Value {
+    match value {
+        Value::String(_) => json!(PROBE),
+        Value::Array(items) => items.iter().map(|item| probed(item, names)).collect(),
+        Value::Object(fields) => fields
+            .iter()
+            .map(|(name, value)| {
+                let kept = names.contains(&name.as_str()) && value.is_string();
+                let value = if kept {
+                    value.clone()
+                } else {
+                    probed(value, names)
+                };
+                (name.clone(), value)
+            })
+            .collect(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of the navigation and the account parts declare, and the first of them
+/// again with the probe in every text. `__tests__/astro/payment-parity.test.ts` holds the Astro
+/// builds to the same goldens.
+fn family_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, contract) in family::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let mut props = probed(&states["default"]["props"], NAMES);
+        // Where the first state says nothing of its own.
+        let words: &[&str] = match *registry {
+            "app-pagination" => &["noun"],
+            "app-switcher" => &["label", "hereLabel"],
+            "mzizi-connection-notice" => &["message", "onlineMessage", "closeLabel"],
+            "mzizi-error-page" => &["title", "message", "homeLabel"],
+            "mzizi-verified-badge" => &["label", "ariaLabel"],
+            _ => &[],
+        };
+        for name in words {
+            props[name] = json!(PROBE);
+        }
+        let probe = json!({ "props": props });
+        states.insert("escaped-text".to_owned(), probe);
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                family::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// Every state the contracts of these parts declare, and one more with the probe in every text. A part
+/// with no text of its own has no such state.
+fn asked_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
+        .iter()
+        .flat_map(|family| {
+            let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts");
+            fs::read_dir(dir.join(family)).unwrap()
+        })
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let mut out = Vec::new();
+    for registry in asked::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let default = states["default"].clone();
+        let probe = probed(&default["props"], CLOSED);
+        if probe.to_string().contains("ünï") {
+            states.insert(
+                "escaped-text".to_owned(),
+                json!({ "props": probe, "slots": default["slots"] }),
+            );
+        }
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                asked::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// A row of categories with no category is no landmark.
+#[test]
+fn a_row_of_no_chips_renders_nothing() {
+    let body = json!({ "props": { "label": "Categories", "items": [] } });
+    assert_eq!(
+        asked::render("discover-category-chips", &body).as_deref(),
+        Some("")
+    );
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -765,7 +957,9 @@ fn all_cases() -> Vec<Case> {
     all.extend(map_cases());
     all.extend(payment_cases());
     all.extend(event_cases());
-    all.extend(progress_cases());
+    all.extend(form_cases());
+    all.extend(asked_cases());
+    all.extend(family_cases());
     all.extend(safe_area_cases());
     all.extend(section_error_cases());
     all.extend(separator_cases());
@@ -778,33 +972,6 @@ fn golden_path(c: &Case) -> PathBuf {
         .join("tests/goldens")
         .join(c.component)
         .join(format!("{}.html", c.state))
-}
-
-/// The fill's `translateX` for one reading: the indicator is shifted left by the part of the track
-/// it does not fill.
-fn progress_offset(value: Option<u8>, max: u8) -> String {
-    let html = progress::render(&progress::RenderProps {
-        value,
-        max,
-        class: String::new(),
-    });
-    let start = html
-        .find("transform: translateX(-")
-        .expect("an indicator transform");
-    html[start..].split('%').next().unwrap().to_owned()
-}
-
-#[test]
-fn progress_fill_is_value_over_max_not_value_over_100() {
-    assert_eq!(progress_offset(Some(25), 50), "transform: translateX(-50");
-    assert_eq!(progress_offset(Some(3), 4), "transform: translateX(-25");
-    assert_eq!(progress_offset(Some(40), 100), "transform: translateX(-60");
-    assert_eq!(progress_offset(Some(100), 100), "transform: translateX(-0");
-    // Past the max is complete, not a negative fill.
-    assert_eq!(progress_offset(Some(60), 50), "transform: translateX(-0");
-    // No reading is an empty bar, and a zero max has nothing to fill, so any reading is complete.
-    assert_eq!(progress_offset(None, 50), "transform: translateX(-100");
-    assert_eq!(progress_offset(Some(0), 0), "transform: translateX(-0");
 }
 
 #[test]

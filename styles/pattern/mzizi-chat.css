@@ -192,6 +192,29 @@
   background-color: var(--muted);
   color: var(--muted-foreground);
 }
+/* While nothing is typed it is one row: the tools, the words, the buttons. Notes and
+   attachments keep the two rows, because they stand above the words. */
+[data-slot="mzizi-message-box"]:has(> [data-slot="message-box-text"]:placeholder-shown):not(
+    :has(> :is([data-slot="message-box-notes"], [data-slot="message-box-attachments"]))
+  ) {
+  flex-flow: row nowrap;
+  align-items: center;
+  & > [data-slot="message-box-bar"] { display: contents; }
+  & [data-slot="message-box-tools"] { flex: none; order: -1; flex-wrap: nowrap; }
+  & > [data-slot="message-box-text"] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-inline: 0.4375rem; /* mzizi-spacing-exempt: the round buttons carry their own inset */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* With a microphone there, the send button waits until there is something to send:
+     on the smallest phone its room goes to the words. */
+  & [data-slot="message-box-end"] > :not([data-slot="message-box-send"], [data-slot="message-box-stop"])
+    ~ [data-slot="message-box-send"] { display: none; }
+}
 
 /* ── The list to pick from ────────────────────────────────────────────────── */
 

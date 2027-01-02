@@ -56,7 +56,7 @@ function MessageItem({
           <span className="text-sm font-medium text-foreground">{message.sender}</span>
           <span className="text-xs text-muted-foreground">{message.timestamp}</span>
         </div>
-        <p className="mt-1 text-sm text-foreground">{message.content}</p>
+        <p className="mt-1 text-body text-foreground [overflow-wrap:anywhere]">{message.content}</p>
         <div className="mt-1.5 flex items-center gap-3">
           {onReply && (
             <button

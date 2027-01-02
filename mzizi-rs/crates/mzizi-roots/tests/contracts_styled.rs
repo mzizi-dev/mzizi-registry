@@ -89,8 +89,6 @@ enum Suite {
     /// `brand.rs`: one `Case` per entry of `brand::CONTRACTS` (that suite asserts its cases and
     /// `CONTRACTS` are the same list).
     Brand,
-    /// The update prompt renders each contract state in `shell.rs`.
-    Shell,
 }
 
 /// The one suite that evaluates `<registry>.rs`, the `.rs` build contract `name` declares.
@@ -130,8 +128,6 @@ fn suite_for(name: &str, registry: &str) -> Suite {
         Suite::Unstyled
     } else if brand::CONTRACTS.iter().any(|(n, _)| *n == registry) {
         Suite::Brand
-    } else if name == "app/update-prompt" && registry == "mzizi-update-prompt" {
-        Suite::Shell
     } else {
         panic!("{name} ({path}): no Rust suite evaluates it, so add it to one")
     }

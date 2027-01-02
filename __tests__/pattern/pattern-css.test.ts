@@ -9,12 +9,12 @@
  *   mzizi-profile.css  targets the profile and settings pages' data-slot names, and reads only
  *                  tokens.css variables. mzizi-tv-nav.css, mzizi-tv-settings.css, mzizi-reading-page.css,
  *                  card-deck.css, mzizi-workspace.css, mzizi-page.css, mzizi-sidebar.css,
- *                  mzizi-payment.css and mzizi-map.css do the same.
+ *                  mzizi-navigation.css, mzizi-payment.css and mzizi-map.css do the same.
  *
  * And the Bundu floor the sizes must keep, resolved from tokens.css: 45px hit region on touch, 24px on a
  * desktop with a fine pointer; the three control heights in the contract (49/56, 36/40, 32).
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { registryFile } from "../helpers/registry-file";
@@ -87,7 +87,9 @@ describe("tokens.css is values only", () => {
       const inner = rules(r.body);
       // what a device asks for holds in both themes, so it is set on each theme's own rule
       if (/prefers-(contrast|reduced-transparency)/.test(sel)) {
-        expect(inner.map((x) => x.prelude)).toEqual([':root, [data-theme="dark"], :root:not([data-theme])']);
+        expect(inner.map((x) => x.prelude)).toEqual([
+          ':root, [data-theme="dark"], :root:not([data-theme])',
+        ]);
         continue;
       }
       expect(
@@ -110,6 +112,10 @@ describe("tokens.css is values only", () => {
 });
 
 /** The custom properties a stylesheet defines, by name. */
+/** Whether the property is the sheet's own: it has the value from the sheet and not from tokens.css. */
+const sets = (css: string, name: string) =>
+  !defined(tokens).has(name) && defined(css).has(name);
+
 function defined(css: string): Set<string> {
   const names = new Set<string>();
   for (const r of rules(css)) {
@@ -171,6 +177,30 @@ describe("floor.css reads only tokens.css and sets no identity", () => {
   });
 });
 
+describe("every pattern stylesheet", () => {
+  // An app with no Tailwind has tokens.css and nothing else, so a name from elsewhere draws nothing.
+  const sheets = readdirSync(DIR).filter((f) => f.endsWith(".css"));
+  test.each(sheets)(
+    "%s reads only values that tokens.css or the sheet sets, or says what to use instead",
+    (f) => {
+      const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+      const known = new Set(
+        [...`${tokens}${css}`.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]),
+      );
+      const bare = [...css.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map(
+        (m) => m[1],
+      );
+      // `var(--a, var(--b))` may end on a name an app brings.
+      const ends = new Set(
+        [
+          ...css.matchAll(/var\(\s*--[\w-]+\s*,\s*var\(\s*(--[\w-]+)\s*\)/g),
+        ].map((m) => m[1]),
+      );
+      expect(bare.filter((n) => !known.has(n) && !ends.has(n))).toEqual([]);
+    },
+  );
+});
+
 describe("mzizi-theme.css targets the button's attributes", () => {
   test("every rule is keyed on the button's data-slot", () => {
     for (const r of rules(theme))
@@ -192,10 +222,13 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     "mzizi-profile-page-layout.astro",
     "mzizi-settings-group.tsx",
     "mzizi-settings-row.tsx",
+    "mzizi-profile-parts.rs",
+    "mzizi-profile-tabs.rs",
+    "mzizi-verified-badge.rs",
+    "mzizi-badge-display.rs",
+    "settings-layout.rs",
   ]
-    .map((file) =>
-      readFileSync(registryFile(file), "utf8"),
-    )
+    .map((file) => readFileSync(registryFile(file), "utf8"))
     .join("\n");
 
   test("every slot it targets is one that the components emit", () => {
@@ -213,7 +246,7 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
     expect(
       [...profile.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        .filter((v) => !TOKENS.has(v)),
+        .filter((v) => !TOKENS.has(v) && !sets(profile, v)),
     ).toEqual([]);
     expect(profile).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -226,9 +259,10 @@ describe("mzizi-profile.css draws the profile and settings pages", () => {
       "profile-section-back",
       "profile-row",
       "mzizi-settings-row",
+      "settings-nav-item",
     ]) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        `(?:^|\\n)(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(profile)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -250,7 +284,11 @@ describe.each([
     "n6-pages/mzizi-reading-page.tsx",
     ["page-body-back"],
   ],
-  ["card-deck.css", "n2-primitives/card-deck.tsx", ["card-deck-turn"]],
+  [
+    "card-deck.css",
+    "n2-primitives/card-deck.tsx n2-primitives/card-deck.rs",
+    ["card-deck-turn"],
+  ],
   [
     "mzizi-workspace.css",
     "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
@@ -269,18 +307,29 @@ describe.each([
   ],
   [
     "mzizi-status.css",
-    "n6-pages/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx",
+    "n6-pages/mzizi-error-page.tsx n5-resilience/mzizi-connection-notice.tsx n7-shell/mzizi-bottom-nav.tsx n7-shell/app-shell.tsx",
     ["error-page-action", "connection-notice-close"],
   ],
   [
     "mzizi-page.css",
-    "n2-primitives/app-page-header.tsx n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
+    "n2-primitives/app-page-header.tsx n2-primitives/app-page-header.rs n2-primitives/app-empty-state.tsx n2-primitives/app-state-message.tsx",
     ["docs-pill"],
   ],
   [
     "mzizi-sidebar.css",
-    "n7-shell/app-shell.tsx n7-shell/app-side-nav.tsx",
+    "n7-shell/app-shell.tsx n7-shell/app-side-nav.tsx n7-shell/app-side-nav.rs",
     ["topbar-menu"],
+  ],
+  [
+    "mzizi-navigation.css",
+    "n7-shell/app-switcher.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
+    [
+      "app-switcher-button",
+      "app-switcher-app",
+      "pagination-link",
+      "search-view-field",
+      "search-view-item",
+    ],
   ],
   [
     "mzizi-chat.css",
@@ -301,6 +350,50 @@ describe.each([
     "mzizi-events.css",
     "n3-brand/mzizi-registration-card.rs",
     ["registration-tier"],
+  ],
+  [
+    "mzizi-actions.css",
+    "n2-primitives/toggle.rs n2-primitives/toggle-group.rs n2-primitives/filter-bar.rs",
+    // A toggle's height is a token, and the tokens are held to the floor below.
+    [],
+  ],
+  [
+    "mzizi-forms.css",
+    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    ["calendar-day"],
+  ],
+  [
+    "mzizi-feedback.css",
+    "n2-primitives/skeleton.rs n2-primitives/badge.rs n2-primitives/progress.rs n2-primitives/spinner.rs n2-primitives/empty.rs n3-brand/mzizi-empty-state.rs n3-brand/mzizi-alert-banner.rs n3-brand/mzizi-notification-item.rs n2-primitives/sonner.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    [],
+  ],
+  [
+    "mzizi-discover.css",
+    "n3-brand/discover-hero.rs n3-brand/discover-category-chip.rs n3-brand/discover-category-chips.rs n3-brand/discover-card.rs n3-brand/discover-search.rs n3-brand/discover-section.rs n3-brand/discover-result-grid.rs n3-brand/discover-meta-list.rs n3-brand/discover-detail-hero.rs n3-brand/discover-detail-actions.rs",
+    [
+      "category-chip-link",
+      "discover-card-app",
+      "discover-search-submit",
+      "discover-section-all",
+      "detail-actions-link",
+      "detail-actions-share-link",
+    ],
+  ],
+  [
+    "mzizi-layout.css",
+    "n2-primitives/card.rs n2-primitives/separator.rs n2-primitives/lazy-section.rs n3-brand/mzizi-cover-wash-header.rs n3-brand/site-mineral-strip.rs n3-brand/app-brand-mark.rs n7-shell/docs-shell.rs",
+    [],
+  ],
+  [
+    "mzizi-overlays.css",
+    "n2-primitives/dialog.rs n2-primitives/sheet.rs n2-primitives/drawer.rs n3-brand/mzizi-action-sheet.rs n2-primitives/popover.rs n2-primitives/dropdown-menu.rs n2-primitives/tooltip.rs n7-shell/app-quick-search.rs",
+    [
+      "dialog-close",
+      "sheet-close",
+      "drawer-close",
+      "action-sheet-item",
+      "quick-search",
+    ],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
@@ -326,8 +419,13 @@ describe.each([
     expect(
       [...css.matchAll(/var\((--[\w-]+)/g)]
         .map((v) => v[1]!)
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => !TOKENS.has(v) && v !== "--strip-room"),
+        // Set by the mineral strip where a page has one, or by the sheet itself, not by the app.
+        .filter(
+          (v) =>
+            !TOKENS.has(v) &&
+            !["--strip-room", "--cover"].includes(v!) &&
+            !sets(css, v),
+        ),
     ).toEqual([]);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -335,7 +433,8 @@ describe.each([
   test("its own controls are 45px or more", () => {
     for (const slot of controls) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        // A part that shares its name with a build that has classes is drawn inside a layer.
+        `(?:^|\\n) *(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\],?(?: \\{|\\n)([^}]*)`,
       ).exec(css)![1]!;
       expect(
         Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
@@ -353,6 +452,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     "n7-shell/app-shell.astro",
     "n7-shell/app-account-panel.astro",
     "n7-shell/app-tab-nav.astro",
+    "n7-shell/app-tab-nav.rs",
     "n7-shell/app-notice.astro",
     "n7-shell/mzizi-update-prompt.astro",
     "n3-brand/app-brand-mark.astro",
@@ -377,7 +477,15 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!)),
     ];
     // its own, AppShell's, and the mineral strip's
-    const own = ["--shell-accent", "--app-sidebar-w", "--strip-room"];
+    const own = [
+      "--shell-accent",
+      "--app-sidebar-w",
+      "--strip-room",
+      "--row-start",
+      "--row-end",
+      "--tab-row",
+      "--tab-room",
+    ];
     const tokens7 = used
       .filter((v) => !v.startsWith("--color-") && !own.includes(v))
       .sort();
@@ -404,7 +512,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       ["tab-nav-item", "min-height"],
     ]) {
       const body = new RegExp(
-        `(?:^|\\n)\\[data-slot="${slot}"\\] \\{([^}]*)`,
+        `(?:^|\\n)(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\] \\{([^}]*)`,
       ).exec(css)![1]!;
       // A height may be capped in pixels, so that larger text does not grow it: min(3.125rem, 50px) is 50px at most.
       const [, rem, px] = new RegExp(
@@ -417,11 +525,12 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
     }
   });
 
-  test("the version line inherits 14px foreground text and wraps long tags", () => {
+  test("the version line inherits foreground text of 14px or more and wraps long tags", () => {
     const card = css
       .split('[data-slot="mzizi-update-prompt"][data-look="shell"] {')[1]!
       .split("&[")[0]!;
-    expect(card).toContain("font-size: 0.875rem;");
+    const size = Number(/font-size: ([\d.]+)rem;/.exec(card)?.[1]) * 16;
+    expect(size).toBeGreaterThanOrEqual(14);
     expect(card).toContain("color: var(--foreground);");
     expect(css).toContain(
       '[data-slot="update-prompt-body"] { margin-top: 0.3125rem; overflow-wrap: anywhere; }',
@@ -502,9 +611,7 @@ describe("mzizi-shell.css draws the Astro header, phone menu, update prompt and 
       "mzizi-bottom-nav.tsx",
       "mzizi-update-prompt.tsx",
     ])
-      expect(
-        readFileSync(registryFile(f), "utf8"),
-      ).not.toContain("data-look");
+      expect(readFileSync(registryFile(f), "utf8")).not.toContain("data-look");
   });
 });
 
@@ -609,7 +716,13 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-payment",
     "mzizi-map",
     "mzizi-events",
+    "mzizi-discover",
+    "mzizi-layout",
+    "mzizi-overlays",
     "mzizi-status",
+    "mzizi-actions",
+    "mzizi-forms",
+    "mzizi-feedback",
   ])(
     "%s.css lists every token it reads, and tokens.css defines each",
     (name) => {
@@ -617,8 +730,10 @@ describe("the tokens a page's stylesheet needs", () => {
       const used = [
         ...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1])),
       ]
-        // Set by the mineral strip where a page has one, not by the app.
-        .filter((v) => v !== "--strip-room")
+        // Set by the mineral strip where a page has one, or by the sheet itself, not by the app.
+        .filter(
+          (v) => !["--strip-room", "--cover"].includes(v!) && !sets(css, v!),
+        )
         .sort();
       const list = css.slice(
         css.indexOf("Tokens an app must define"),
@@ -628,6 +743,38 @@ describe("the tokens a page's stylesheet needs", () => {
         used,
       );
       for (const token of used) expect(tokens, token).toContain(`${token}:`);
+    },
+  );
+});
+
+describe("a row of tabs", () => {
+  const sheets = ["mzizi-navigation", "mzizi-profile", "mzizi-shell"].map(
+    (name) => [name, readFileSync(path.join(DIR, `${name}.css`), "utf8")],
+  );
+  const ASKS = [
+    "(prefers-reduced-motion: no-preference)",
+    "(forced-colors: none)",
+    "(not (prefers-contrast: more))",
+    "(min-width: calc((1rem - 28px) * 9999))",
+  ];
+
+  test.each(sheets)(
+    "%s: it wraps unless every ask and the script allow one row, and only that row fades",
+    (_, css) => {
+      const rows = css!.split('&[data-row="scroll"] {');
+      expect(rows.length).toBeGreaterThan(1);
+      for (const [i, after] of rows.slice(1).entries()) {
+        const before = rows[i]!;
+        const asked = before.slice(before.lastIndexOf("@media"));
+        for (const ask of ASKS) expect(asked).toContain(ask);
+        expect(asked).toContain("@supports (animation-timeline: scroll())");
+        expect(after.slice(0, after.indexOf("}"))).toMatch(
+          /--tab-row: nowrap;\s+animation: tab-row auto linear both;\s+animation-timeline: scroll\(self inline\);/,
+        );
+      }
+      expect(css!.split("--tab-row: nowrap;").length).toBe(rows.length);
+      expect(css!.split("animation: tab-row").length).toBe(rows.length);
+      expect(css!.split("flex-wrap: var(--tab-row);").length).toBe(rows.length);
     },
   );
 });

@@ -1,0 +1,225 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/action-sheet",
+  "title": "ActionSheet",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What can be done with one thing, such as a listing, a post or a person: share it, save it, report it. At the bottom of a phone, in the middle of a wider screen, with a way out. It needs no script.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-action-sheet",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ActionSheet.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-action-sheet",
+      "identity": "contract"
+    },
+    "related": ["mzizi-action-sheet"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page, with no space."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What the actions are about. It is also the sheet's name for a screen reader."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The title is read and not shown."
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false,
+      "description": "What the button that opens it says. Without it, another button opens it."
+    },
+    {
+      "name": "actions",
+      "type": "Item[]",
+      "required": true,
+      "description": "The actions. Item is `{ label: string; href?: string; action?: string; form?: string; note?: string; icon?: string; shortcut?: string; checked?: boolean; disabled?: boolean; destructive?: boolean }`."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": "Cancel",
+      "description": "What the way out says."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "default": "Nothing to do here",
+      "description": "What it says when there is nothing to do."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Each item is a link, a button the app listens for (`data-action`), or a button that sends a form, so a server can answer it with no script.",
+    "Choosing one closes the list and gives the focus back.",
+    "An address that would run a script is never drawn as a link: the item is a button that can't be pressed.",
+    "A press on its button opens it. A browser that knows `command` opens a real modal, with the page behind it out of reach; an older one opens the same box as a popover.",
+    "Escape, a press outside or the way out closes it.",
+    "It carries no class: `styles/pattern/mzizi-overlays.css` draws it, and `mzizi-theme.css` draws its buttons."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "post-7",
+        "title": "Maize seed, 10 kg",
+        "trigger": "More",
+        "actions": [
+          {
+            "label": "Share",
+            "action": "share",
+            "icon": "share"
+          },
+          {
+            "label": "Open the seller's page",
+            "href": "/sellers/3"
+          },
+          {
+            "label": "Report",
+            "form": "report-7",
+            "destructive": true
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "Nothing to do.",
+      "props": {
+        "id": "post-8",
+        "title": "Maize seed",
+        "actions": []
+      }
+    },
+    "language": {
+      "description": "Another language, and a title that is only read.",
+      "props": {
+        "id": "post-9",
+        "title": "Mbeu yechibage",
+        "hideTitle": true,
+        "cancelLabel": "Kanzura",
+        "actions": [
+          {
+            "label": "Govera",
+            "action": "share"
+          }
+        ]
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["dialog", "list"],
+    "keyboard": [
+      "Enter or Space on the button opens it.",
+      "Tab and Shift+Tab stay inside it where it is a modal.",
+      "Escape closes it."
+    ],
+    "focus": [
+      "It starts on the first action.",
+      "The `--ring` outline on every control."
+    ],
+    "aria": [
+      "aria-labelledby is the title, shown or not.",
+      "The actions are a list, so a screen reader says how many there are."
+    ],
+    "wcag": ["2.1.1", "2.4.3", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--destructive-text",
+      "--elevation-lg",
+      "--elevation-soft",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--r-dialog",
+      "--r-md",
+      "--ring",
+      "--scrim"
+    ],
+    "brandOverlay": "Nothing: it is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything. Without `command` the same button opens it as a popover."
+  },
+  "responsive": [
+    "The whole width of a phone, clear of its own bar.",
+    "From 48rem, 21rem wide in the middle of the screen."
+  ],
+  "contract": "contract\n  slot is \"mzizi-action-sheet\"\n  uses action-sheet-content\n  uses action-sheet-item\n  when default shows h2 \"Maize seed, 10 kg\"\n  when default shows button \"Share\"\n  when default shows a \"Open the seller's page\"\n  when default shows button \"Cancel\"\n  when empty shows p \"Nothing to do here\"\n  when language shows button \"Kanzura\"\nend",
+  "checks": [
+    {
+      "say": "One box, named by its title.",
+      "select": "dialog[aria-labelledby=\"post-7-title\"] > h2[id=\"post-7-title\"]",
+      "count": 1
+    },
+    {
+      "say": "Every action is in the list.",
+      "select": "ul > li > [data-slot=\"action-sheet-item\"]",
+      "count": 3
+    },
+    {
+      "say": "An action says what it does, and closes the sheet.",
+      "select": "button[data-action=\"share\"]",
+      "attr": {
+        "command": "close",
+        "commandfor": "post-7",
+        "popovertargetaction": "hide"
+      }
+    },
+    {
+      "say": "A form can be sent with no script.",
+      "select": "button[type=\"submit\"][form=\"report-7\"]",
+      "attr": {
+        "data-variant": "destructive"
+      }
+    },
+    {
+      "say": "The way out is last.",
+      "state": "*",
+      "select": "dialog > button[command=\"close\"]:last-child",
+      "count": 1
+    },
+    {
+      "say": "Nothing to do, no list.",
+      "state": "empty",
+      "select": "ul",
+      "absent": true
+    },
+    {
+      "say": "A hidden title is still there to be read.",
+      "state": "language",
+      "select": "h2[data-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name is built on Radix and keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

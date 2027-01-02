@@ -77,14 +77,11 @@
       "accordion": ["holds"],
       "app-card": ["holds"],
       "bento-grid": ["holds"],
-      "card": ["holds", "failed"],
       "carousel": ["holds"],
       "collapsible": ["holds"],
       "horizontal-scroll": ["holds", "failed"],
       "infinite-scroll": ["holds", "failed"],
-      "lazy-section": ["holds", "failed"],
       "masonry-grid": ["holds"],
-      "mzizi-cover-wash-header": ["failed"],
       "mzizi-side-panel": ["holds"],
       "pull-to-refresh": ["holds", "failed"],
       "resizable": ["holds"],
@@ -94,13 +91,8 @@
     "overlays": {
       "alert-dialog": ["holds"],
       "bottom-sheet": ["holds"],
-      "dialog": ["holds"],
-      "drawer": ["holds"],
       "hover-card": ["holds"],
-      "mzizi-action-sheet": ["empty"],
-      "mzizi-command-palette": ["failed"],
-      "popover": ["holds"],
-      "sheet": ["holds"]
+      "mzizi-command-palette": ["failed"]
     },
     "navigation": {
       "app-tab-nav": ["empty"],

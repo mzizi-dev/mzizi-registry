@@ -1,0 +1,37 @@
+---
+/**
+ * FilterBar. A row of chips that narrows a list. It is a form that gets a page, so a filtered list
+ * has an address, and it works with no script.
+ *
+ * The markup is the Rust build's own (`filter-bar.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-actions.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** What they filter. */
+  legend: string;
+  /** The name they share in the address. */
+  name: string;
+  /** The chips, in order. `count` is how many there are of it. */
+  options: { value: string; label: string; count?: number; icon?: IconName; disabled?: boolean }[];
+  /** What is on. */
+  value?: string | string[];
+  /** One of them, or any of them. */
+  type?: "single" | "multiple";
+  /** The page it filters. This one, unless it is given. */
+  action?: string;
+  /** What else is in the address and stays there. */
+  keep?: Record<string, string>;
+  /** Where the list is with no filter. Drawn while one is on. */
+  clearHref?: string;
+  /** What the filters found, in words: "12 events". A screen reader hears it when it changes. */
+  found?: string;
+  /** The words on "All", on the button and on the link, for another language. */
+  labels?: { all?: string; apply?: string; clear?: string };
+}
+const html = draw("filter-bar", Astro.props);
+---
+
+<Fragment set:html={html} />

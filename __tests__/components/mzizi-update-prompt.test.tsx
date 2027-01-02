@@ -57,7 +57,8 @@ describe("MziziUpdatePrompt", () => {
     );
     const line = view.status()!.querySelector("p + p")!;
     expect(line.textContent).toBe("Version 0.25.0 is ready. You have 0.24.1.");
-    expect(line.classList.contains("text-sm")).toBe(true);
+    // 14px is the floor for a line of text.
+    expect(line.className).toMatch(/(^|\s)text-(sm|caption|base|body)(\s|$)/);
     expect(line.classList.contains("text-foreground")).toBe(true);
     view.rerender(<MziziUpdatePrompt visible version="0.26.0" />);
     expect(line.textContent).toBe("Version 0.26.0 is ready. Refresh to get the latest improvements.");

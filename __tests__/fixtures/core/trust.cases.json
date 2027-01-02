@@ -1,0 +1,735 @@
+{
+  "$comment": "Questions and answers for the rules under the verified badge. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "default",
+      "input": { "props": { "tier": "government" } },
+      "output": {
+        "view": {
+          "tier": "government",
+          "rung": 3,
+          "trust": "0.3",
+          "marks": [
+            {
+              "name": "Government Verified",
+              "spoken": "Government Verified",
+              "icon": "shield-check",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "community",
+      "input": { "props": { "tier": "community" } },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Verified",
+              "spoken": "Community Verified",
+              "icon": "users",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "otp",
+      "input": { "props": { "tier": "otp" } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "licensed",
+      "input": { "props": { "tier": "licensed" } },
+      "output": {
+        "view": {
+          "tier": "licensed",
+          "rung": 4,
+          "trust": "0.5",
+          "marks": [
+            {
+              "name": "Licensed Professional",
+              "spoken": "Licensed Professional",
+              "icon": "award",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the cumulative score in the name, for a trust audit",
+      "input": { "props": { "tier": "otp", "showScore": true } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified · Trust 0.2",
+              "spoken": "Contact Verified · Trust 0.2",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the app's own words for the tier",
+      "input": { "props": { "tier": "licensed", "label": "Registered nurse" } },
+      "output": {
+        "view": {
+          "tier": "licensed",
+          "rung": 4,
+          "trust": "0.5",
+          "marks": [
+            {
+              "name": "Registered nurse",
+              "spoken": "Registered nurse",
+              "icon": "award",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a short title and a fuller accessible name",
+      "input": {
+        "props": {
+          "tier": "government",
+          "label": "ID checked",
+          "ariaLabel": "Identity checked by government ID",
+          "showScore": true
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "government",
+          "rung": 3,
+          "trust": "0.3",
+          "marks": [
+            {
+              "name": "ID checked · Trust 0.3",
+              "spoken": "Identity checked by government ID",
+              "icon": "shield-check",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "suspended",
+      "input": { "props": { "tier": "otp", "status": "suspended" } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Account Suspended",
+              "spoken": "Account Suspended",
+              "icon": "ban",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "ancestral",
+      "input": { "props": { "tier": "otp", "status": "verified_ancestral" } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified — Memorial",
+              "spoken": "Contact Verified — Memorial",
+              "icon": "flower",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "tier 0: nothing is rendered",
+      "input": { "props": { "tier": "unverified" } },
+      "output": {
+        "view": { "tier": "unverified", "rung": 0, "trust": "0", "marks": [] }
+      }
+    },
+    {
+      "say": "the trust model: documents checked alone",
+      "input": { "props": { "assurance": "documented" } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Documents Checked",
+              "spoken": "Documents Checked",
+              "icon": "file",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a tuck shop: contact verified and vouched for by its street, as two badges in a named group",
+      "input": {
+        "props": { "assurance": "otp", "attestations": ["community"] }
+      },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            },
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a registered firm: government verified with business and domain; a revoked attestation is dropped",
+      "input": {
+        "props": {
+          "assurance": "government",
+          "attestations": [
+            "business",
+            { "type": "domain", "revokedAt": null },
+            { "type": "community", "revokedAt": "2026-09-01T00:00:00Z" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "government",
+          "rung": 3,
+          "trust": "0.3",
+          "marks": [
+            {
+              "name": "Government Verified",
+              "spoken": "Government Verified",
+              "icon": "shield-check",
+              "attestation": null,
+              "origin": null
+            },
+            {
+              "name": "Registered Business",
+              "spoken": "Registered Business",
+              "icon": "building",
+              "attestation": "business",
+              "origin": null
+            },
+            {
+              "name": "Domain Verified",
+              "spoken": "Domain Verified",
+              "icon": "globe",
+              "attestation": "domain",
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "no level proven, community attested: one community badge, no level badge",
+      "input": {
+        "props": { "assurance": "none", "attestations": ["community"] }
+      },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "no level and nothing attested: nothing is rendered",
+      "input": { "props": { "assurance": "none" } },
+      "output": {
+        "view": { "tier": "unverified", "rung": 0, "trust": "0", "marks": [] }
+      }
+    },
+    {
+      "say": "a community attestation imported from openstreetmap, checked on 14 march 2026",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [
+            {
+              "type": "community",
+              "source": "osm",
+              "sourceRef": "node/4815162342",
+              "checkedAt": "2026-03-14"
+            }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": "via OpenStreetMap · checked 14 Mar 2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "from openstreetmap with no check date: no date is shown",
+      "input": {
+        "props": {
+          "assurance": "otp",
+          "attestations": [{ "type": "community", "source": "osm" }]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            },
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": "via OpenStreetMap"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a source the registry does not name: its id is shown as given",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [
+            {
+              "type": "community",
+              "source": "street-survey",
+              "checkedAt": "2026-03-14T09:30:00Z"
+            }
+          ],
+          "locale": "en-US"
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": "via street-survey · checked Mar 14, 2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a level this does not know is the older ladder's",
+      "input": { "props": { "assurance": "biometric", "tier": "otp" } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the same word twice counts once, and the first one's origin stays",
+      "input": {
+        "props": {
+          "assurance": "otp",
+          "attestations": [
+            { "type": "business", "source": "register" },
+            { "type": "business", "source": "other" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            },
+            {
+              "name": "Registered Business",
+              "spoken": "Registered Business",
+              "icon": "building",
+              "attestation": "business",
+              "origin": "via register"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a word this does not know is left out",
+      "input": {
+        "props": {
+          "assurance": "otp",
+          "attestations": ["celebrity", null, 7, { "type": "bank" }]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "words beside the older ladder are not shown",
+      "input": { "props": { "tier": "otp", "attestations": ["community"] } },
+      "output": {
+        "view": {
+          "tier": "otp",
+          "rung": 2,
+          "trust": "0.2",
+          "marks": [
+            {
+              "name": "Contact Verified",
+              "spoken": "Contact Verified",
+              "icon": "phone",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a day that does not exist is no day",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [{ "type": "domain", "checkedAt": "2026-02-30" }]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "unverified",
+          "rung": 0,
+          "trust": "0",
+          "marks": [
+            {
+              "name": "Domain Verified",
+              "spoken": "Domain Verified",
+              "icon": "globe",
+              "attestation": "domain",
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a moment is the day in UTC",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [
+            { "type": "domain", "checkedAt": "2026-01-01T01:30:00+02:00" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "unverified",
+          "rung": 0,
+          "trust": "0",
+          "marks": [
+            {
+              "name": "Domain Verified",
+              "spoken": "Domain Verified",
+              "icon": "globe",
+              "attestation": "domain",
+              "origin": "checked 31 Dec 2025"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "and the day after",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [
+            { "type": "domain", "checkedAt": "2028-02-28T23:30:00-0200" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "unverified",
+          "rung": 0,
+          "trust": "0",
+          "marks": [
+            {
+              "name": "Domain Verified",
+              "spoken": "Domain Verified",
+              "icon": "globe",
+              "attestation": "domain",
+              "origin": "checked 29 Feb 2028"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a moment that is not one",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [{ "type": "domain", "checkedAt": "2026-01-01T1" }]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "unverified",
+          "rung": 0,
+          "trust": "0",
+          "marks": [
+            {
+              "name": "Domain Verified",
+              "spoken": "Domain Verified",
+              "icon": "globe",
+              "attestation": "domain",
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "the app's own name for a source, and its own words",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "via": "kubva",
+          "checked": "yakatariswa",
+          "locale": "sn",
+          "sourceNames": [{ "id": "osm", "name": "OSM Zimbabwe" }],
+          "attestations": [
+            { "type": "community", "source": "osm", "checkedAt": "2026-09-04" }
+          ]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": "kubva OSM Zimbabwe · yakatariswa 2026-09-04"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "September as it is written in British English",
+      "input": {
+        "props": {
+          "assurance": "none",
+          "attestations": [{ "type": "community", "checkedAt": "2026-09-04" }]
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "community",
+          "rung": 1,
+          "trust": "0.1",
+          "marks": [
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": "checked 4 Sept 2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a suspended account is one badge, whatever it holds",
+      "input": {
+        "props": {
+          "assurance": "government",
+          "attestations": ["business"],
+          "status": "suspended"
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "government",
+          "rung": 3,
+          "trust": "0.3",
+          "marks": [
+            {
+              "name": "Account Suspended",
+              "spoken": "Account Suspended",
+              "icon": "ban",
+              "attestation": null,
+              "origin": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "say": "a memorial keeps the words of others",
+      "input": {
+        "props": {
+          "assurance": "licensed",
+          "attestations": ["community"],
+          "status": "presumed_ancestral"
+        }
+      },
+      "output": {
+        "view": {
+          "tier": "licensed",
+          "rung": 4,
+          "trust": "0.5",
+          "marks": [
+            {
+              "name": "Licensed Professional — Memorial",
+              "spoken": "Licensed Professional — Memorial",
+              "icon": "flower",
+              "attestation": null,
+              "origin": null
+            },
+            {
+              "name": "Community Vouched",
+              "spoken": "Community Vouched",
+              "icon": "users",
+              "attestation": "community",
+              "origin": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

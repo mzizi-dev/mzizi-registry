@@ -14,7 +14,8 @@
  * So the document for a name is derived from its source, never restated in
  * `registry.json`: its flat imports are its `registryDependencies` (absolute
  * `/v1/astro/` URLs, never bare names), its bare imports its npm `dependencies`, and its
- * `./assets/` imports ship as base64 files beside it.
+ * `./assets/` imports ship as base64 files beside it, and the stylesheet it names in its
+ * comment (`styles/pattern/<sheet>.css`) is a dependency that installs into `src/styles/mzizi/`.
  *
  * mzizi-dev/mzizi-api-gateway bundles this module at its pinned registry commit.
  */
@@ -30,7 +31,7 @@ export const ASTRO_ROUTE = "https://api.mzizi.dev/v1/astro"
 export interface AstroFile {
   /** Where the file lives in this registry. */
   path: string
-  type: "registry:astro" | "registry:lib" | "registry:asset"
+  type: "registry:astro" | "registry:lib" | "registry:asset" | "registry:file"
   /** Where it installs, relative to the project root. */
   target: string
   content: string
@@ -41,11 +42,44 @@ export interface AstroFile {
 export interface AstroDocument {
   $schema: string
   name: string
-  type: "registry:astro" | "registry:lib"
+  type: "registry:astro" | "registry:lib" | "registry:file"
   target: "astro"
   dependencies: string[]
   registryDependencies: string[]
   files: AstroFile[]
+}
+
+/** Where a stylesheet installs in an Astro project, relative to the project root. */
+export const ASTRO_STYLES_DIR = "src/styles/mzizi"
+
+/** A part with no class of its own names the stylesheet that draws it in its comment. */
+const SHEET = /styles\/pattern\/([a-z0-9-]+)\.css/g
+
+/** The registry item that installs `styles/pattern/<sheet>.css` (scripts/generate-sets.mjs). */
+const sheetItem = (sheet: string) =>
+  `${sheet === "tokens" || sheet === "floor" ? `mzizi-${sheet}` : sheet}-styles`
+
+/** The document for a stylesheet item, or null when `name` is not one. */
+function sheetDocument(name: string): AstroDocument | null {
+  const content = name.endsWith("-styles") ? readComponentSourceFor(name, "css") : null
+  if (content === null) return null
+  const sheet = name.replace(/-styles$/, "").replace(/^mzizi-(tokens|floor)$/, "$1")
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name,
+    type: "registry:file",
+    target: "astro",
+    dependencies: [],
+    registryDependencies: sheet === "tokens" || sheet === "mzizi-tailwind" ? [] : [`${ASTRO_ROUTE}/mzizi-tokens-styles`],
+    files: [
+      {
+        path: `components/registry/${componentTargets(name).css}`,
+        type: "registry:file",
+        target: `${ASTRO_STYLES_DIR}/${sheet}.css`,
+        content,
+      },
+    ],
+  }
 }
 
 const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
@@ -53,12 +87,10 @@ const FLAT = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/
 const ASSET = /^\.\/assets\/([A-Za-z0-9._-]+)(?:\?url)?$/
 const SPECIFIERS = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g
 
-/** A line of a doc comment: an import in an example there is not the file's own. */
-const DOC_LINE = /^[ \t]*\*.*$/gm
-
-/** Every import specifier in a source file, in order, once each. */
+/** Every import specifier in a source file, in order, once each. An import in a comment is an example, not one. */
 export function importSpecifiers(source: string): string[] {
-  return [...new Set([...source.replace(DOC_LINE, "").matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
+  const code = source.replace(/^\s*\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "")
+  return [...new Set([...code.matchAll(SPECIFIERS)].map((m) => m[1] ?? ""))]
 }
 
 /** The npm package a bare specifier names (`@scope/pkg/sub` → `@scope/pkg`). */
@@ -106,7 +138,22 @@ export function astroSource(
 
 /** True when `/v1/astro/{name}` answers 200. */
 export function hasAstro(name: string): boolean {
-  return astroSource(name) !== null
+  return astroSource(name) !== null || sheetDocument(name) !== null
+}
+
+/** The image an `./assets/<file>` import names, installed beside the component in `dir`. */
+export function assetFile(name: string, spec: string, dir: string): AstroFile | null {
+  const file = ASSET.exec(spec)?.[1]
+  if (!file) return null
+  const content = (ASSETS as Record<string, string>)[`assets/${file}`]
+  if (content === undefined) throw new Error(`${name}: imports ${spec}, which is not in components/registry/assets/`)
+  return {
+    path: `components/registry/assets/${file}`,
+    type: "registry:asset",
+    target: `${dir}/assets/${file}`,
+    content,
+    encoding: "base64",
+  }
 }
 
 /**
@@ -117,7 +164,7 @@ export function hasAstro(name: string): boolean {
  */
 export function astroDocument(name: string): AstroDocument | null {
   const found = astroSource(name)
-  if (!found) return null
+  if (!found) return sheetDocument(name)
   const targets = componentTargets(name)
   const path = `components/registry/${targets[found.ext]}`
   const files: AstroFile[] = [
@@ -131,18 +178,9 @@ export function astroDocument(name: string): AstroDocument | null {
   const deps = new Set<string>()
   const registryDeps: string[] = []
   for (const spec of importSpecifiers(found.source)) {
-    const asset = ASSET.exec(spec)
+    const asset = assetFile(name, spec, ASTRO_INSTALL_DIR)
     if (asset) {
-      const key = `assets/${asset[1]}`
-      const content = (ASSETS as Record<string, string>)[key]
-      if (content === undefined) throw new Error(`${name}: imports ${spec}, which is not at components/registry/${key}`)
-      files.push({
-        path: `components/registry/${key}`,
-        type: "registry:asset",
-        target: `${ASTRO_INSTALL_DIR}/assets/${asset[1]}`,
-        content,
-        encoding: "base64",
-      })
+      files.push(asset)
       continue
     }
     const flat = FLAT.exec(spec)
@@ -158,6 +196,10 @@ export function astroDocument(name: string): AstroDocument | null {
     }
     const pkg = packageOf(spec)
     if (pkg !== "astro") deps.add(pkg)
+  }
+  for (const [, sheet] of found.source.matchAll(SHEET)) {
+    const url = `${ASTRO_ROUTE}/${sheetItem(sheet ?? "")}`
+    if (!registryDeps.includes(url)) registryDeps.push(url)
   }
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",

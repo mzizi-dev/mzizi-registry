@@ -1,0 +1,256 @@
+{
+  "$comment": "What the Rust core answers for the card deck (mzizi-rs/crates/mzizi-core/src/layout/deck.rs). Rust, Node, Swift and Kotlin are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core.",
+  "cases": [
+    {
+      "say": "it starts on the first card",
+      "input": { "props": { "count": 5 } },
+      "output": {
+        "view": {
+          "at": "1 of 5",
+          "cards": [
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true },
+            { "place": "turned", "away": true }
+          ]
+        },
+        "state": { "front": 0 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the next one comes to the front, and the one before it has turned",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 0 },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "at": "2 of 5",
+          "cards": [
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true }
+          ]
+        },
+        "state": { "front": 1 },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "it goes round at the end",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 4 },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "at": "1 of 5",
+          "cards": [
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true },
+            { "place": "turned", "away": true }
+          ]
+        },
+        "state": { "front": 0 },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "and at the start",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 0 },
+        "action": { "do": "back" }
+      },
+      "output": {
+        "view": {
+          "at": "5 of 5",
+          "cards": [
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true },
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false }
+          ]
+        },
+        "state": { "front": 4 },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "a swipe to the left brings the next one",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 1 },
+        "action": { "do": "swipe", "value": -40 }
+      },
+      "output": {
+        "view": {
+          "at": "3 of 5",
+          "cards": [
+            { "place": "waiting", "away": true },
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true }
+          ]
+        },
+        "state": { "front": 2 },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "a swipe to the right brings the one before",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 1 },
+        "action": { "do": "swipe", "value": 93 }
+      },
+      "output": {
+        "view": {
+          "at": "1 of 5",
+          "cards": [
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true },
+            { "place": "turned", "away": true }
+          ]
+        },
+        "state": { "front": 0 },
+        "event": "changed",
+        "say": null
+      }
+    },
+    {
+      "say": "a short swipe brings nothing",
+      "input": {
+        "props": { "count": 5 },
+        "state": { "front": 1 },
+        "action": { "do": "swipe", "value": 39 }
+      },
+      "output": {
+        "view": {
+          "at": "2 of 5",
+          "cards": [
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false },
+            { "place": "next", "away": true },
+            { "place": "after", "away": true },
+            { "place": "waiting", "away": true }
+          ]
+        },
+        "state": { "front": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "two cards, and neither is turned",
+      "input": { "props": { "count": 2 }, "state": { "front": 1 } },
+      "output": {
+        "view": {
+          "at": "2 of 2",
+          "cards": [
+            { "place": "next", "away": true },
+            { "place": "front", "away": false }
+          ]
+        },
+        "state": { "front": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "one card",
+      "input": { "props": { "count": 1 }, "action": { "do": "next" } },
+      "output": {
+        "view": {
+          "at": "1 of 1",
+          "cards": [{ "place": "front", "away": false }]
+        },
+        "state": { "front": 0 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "no card at all",
+      "input": { "props": { "count": 0 } },
+      "output": {
+        "view": { "at": "1 of 0", "cards": [] },
+        "state": { "front": 0 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "another language",
+      "input": {
+        "props": { "count": 3, "words": "{at} pa {of}" },
+        "state": { "front": 2 }
+      },
+      "output": {
+        "view": {
+          "at": "3 pa 3",
+          "cards": [
+            { "place": "next", "away": true },
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false }
+          ]
+        },
+        "state": { "front": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a state from a longer deck is brought inside this one",
+      "input": { "props": { "count": 3 }, "state": { "front": 7 } },
+      "output": {
+        "view": {
+          "at": "2 of 3",
+          "cards": [
+            { "place": "turned", "away": true },
+            { "place": "front", "away": false },
+            { "place": "next", "away": true }
+          ]
+        },
+        "state": { "front": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a deck needs its count",
+      "input": { "props": {} },
+      "output": { "error": "count is missing" }
+    },
+    {
+      "say": "a press it does not know",
+      "input": { "props": { "count": 5 }, "action": { "do": "jump" } },
+      "output": { "error": "nothing here does \"jump\"" }
+    },
+    {
+      "say": "a swipe of no length",
+      "input": {
+        "props": { "count": 5 },
+        "action": { "do": "swipe", "value": "far" }
+      },
+      "output": { "error": "how far the swipe went is not a whole number" }
+    }
+  ]
+}
