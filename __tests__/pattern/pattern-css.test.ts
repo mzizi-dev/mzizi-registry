@@ -375,7 +375,7 @@ describe.each([
   ],
   [
     "mzizi-data.css",
-    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n2-primitives/table.rs n2-primitives/app-data-table.rs n2-primitives/app-detail-panel.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["chart-figures"],
   ],
   [
@@ -386,7 +386,7 @@ describe.each([
   ],
   [
     "mzizi-forms.css",
-    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n2-primitives/app-form-field.rs n2-primitives/app-form-layout.rs n2-primitives/alert.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
     ["calendar-day"],
   ],
   [

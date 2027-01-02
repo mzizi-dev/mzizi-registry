@@ -1,4 +1,4 @@
-//! The parts of the Layout, Overlays and Site families, drawn from the states their contracts declare.
+//! The parts of the Layout, Overlays and Site families, and those a console is built with, drawn from the states their contracts declare.
 //!
 //! They are asked for as an Astro or a React app asks for them: by name, with the contract's own props
 //! as JSON, through `mzizi_roots::draw`. So what holds here holds there. `contracts.rs` holds the
@@ -10,6 +10,10 @@ use serde_json::{Value, json};
 /// The registry builds [`render`] draws.
 pub const RENDERED: &[&str] = &[
     "app-brand-mark",
+    "app-data-table",
+    "app-detail-panel",
+    "app-form-field",
+    "app-form-layout",
     "app-page-header",
     "app-quick-search",
     "card-deck",

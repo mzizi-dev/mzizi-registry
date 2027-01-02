@@ -13,12 +13,14 @@ interface Props {
   title: string;
   description?: string;
   error?: string | null;
+  /** The words above the error. */
+  errorTitle?: string;
   action?: string;
   /** "multipart/form-data" for a form with a file field. */
   enctype?: "multipart/form-data";
   id?: string;
 }
-const { title, description, error, action, enctype, id = "form" } = Astro.props;
+const { title, description, error, errorTitle = "Not saved", action, enctype, id = "form" } = Astro.props;
 ---
 
 <section aria-labelledby={`${id}-title`} class="@container" data-slot="form-layout">
@@ -30,7 +32,7 @@ const { title, description, error, action, enctype, id = "form" } = Astro.props;
     <form method="post" action={action} enctype={enctype} class="grid gap-4 px-4 py-4" novalidate>
       {
         error && (
-          <Alert variant="destructive" title="Not saved">
+          <Alert variant="destructive" title={errorTitle}>
             {error}
           </Alert>
         )

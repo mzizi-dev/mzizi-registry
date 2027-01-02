@@ -891,6 +891,41 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "actions",
       "type": "Record<string, RowAction[]>",
       "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "SectionErrorState",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "words",
+      "type": "DataTableWords",
+      "required": false
     }
   ],
   "app-detail-panel": [
@@ -925,6 +960,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "SectionErrorState",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "emptyTitle",
       "type": "string",
       "required": false
@@ -932,6 +987,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "emptyMessage",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "words",
+      "type": "DetailPanelWords",
       "required": false
     },
     {
@@ -1031,6 +1091,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "empty",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "values",
       "type": "readonly string[]",
       "required": false
@@ -1101,6 +1166,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "requiredLabel",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "readonly",
       "type": "boolean",
       "required": false
@@ -1135,6 +1205,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "error",
       "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "errorTitle",
+      "type": "string",
       "required": false
     },
     {
