@@ -292,7 +292,7 @@ describe.each([
   ],
   [
     "mzizi-workspace.css",
-    "n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
+    "n3-brand/kanban-board.rs n3-brand/mzizi-task-item.rs n2-primitives/mzizi-search-field.tsx n3-brand/mzizi-task-item.tsx n3-brand/mzizi-task-column.tsx n3-brand/mzizi-plugin-item.tsx n2-primitives/mzizi-side-panel.tsx n2-primitives/mzizi-action-menu.tsx n2-primitives/mzizi-icon-picker.tsx n2-primitives/mzizi-copy-button.tsx n7-shell/app-shell.tsx",
     [
       "search-field",
       "search-field-input",
@@ -368,7 +368,7 @@ describe.each([
   ],
   [
     "mzizi-data.css",
-    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    "n2-primitives/table.rs n2-primitives/app-data-table.rs n2-primitives/app-detail-panel.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["chart-figures"],
   ],
   [
@@ -379,7 +379,7 @@ describe.each([
   ],
   [
     "mzizi-forms.css",
-    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
+    "n2-primitives/input.rs n2-primitives/label.rs n2-primitives/select.rs n2-primitives/textarea.rs n2-primitives/checkbox.rs n2-primitives/switch.rs n2-primitives/radio-group.rs n2-primitives/rating.rs n2-primitives/filter-bar.rs n2-primitives/calendar.rs n2-primitives/app-form-field.rs n2-primitives/app-form-layout.rs n2-primitives/alert.rs n3-brand/mzizi-calendar.rs n3-brand/mzizi-create-listing.rs ../../mzizi-rs/crates/mzizi-roots/src/parts.rs",
     ["calendar-day"],
   ],
   [
@@ -414,6 +414,31 @@ describe.each([
       "action-sheet-item",
       "quick-search",
     ],
+  ],
+  [
+    "mzizi-site.css",
+    "n3-brand/site-section-header.rs n3-brand/site-breadcrumb.rs n3-brand/discover-breadcrumb.rs n3-brand/site-social-icon.rs",
+    [],
+  ],
+  [
+    "mzizi-records.css",
+    "n3-brand/task-board.rs n3-brand/mzizi-job-card.rs n6-pages/job-board-page.rs n6-pages/console-dashboard-page.rs ../../mzizi-rs/crates/mzizi-roots/src/record.rs",
+    [],
+  ],
+  [
+    "mzizi-work.css",
+    "n3-brand/task-board.rs n3-brand/todo-item.rs n3-brand/time-tracker.rs n3-brand/note-card.rs n3-brand/note-editor.rs n3-brand/assignee-picker.rs n3-brand/mzizi-job-card.rs n3-brand/mzizi-application-tracker.rs n3-brand/mzizi-lesson-card.rs n3-brand/mzizi-phrase-card.rs n6-pages/job-board-page.rs n6-pages/learning-page.rs ../../mzizi-rs/crates/mzizi-roots/src/record.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["assignee-now", "assignee-option"],
+  ],
+  [
+    "mzizi-health.css",
+    "n3-brand/appointment-card.rs n3-brand/vitals-display.rs n3-brand/health-record-summary.rs n3-brand/medication-reminder.rs n3-brand/mzizi-health-dashboard.rs n3-brand/symptom-checker.rs n3-brand/telemedicine-widget.rs n6-pages/health-dashboard-page.rs ../../mzizi-rs/crates/mzizi-roots/src/record.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["symptom-choice"],
+  ],
+  [
+    "mzizi-developer.css",
+    "n3-brand/code-block.rs n3-brand/code-tabs.rs n3-brand/code-editor.rs n3-brand/api-key-display.rs n3-brand/api-usage-meter.rs n3-brand/audit-log-entry.rs n3-brand/deployment-status-card.rs n3-brand/endpoint-card.rs n3-brand/env-editor.rs n3-brand/feature-flag-toggle.rs n3-brand/json-viewer.rs n3-brand/log-viewer.rs n3-brand/node-status-card.rs n3-brand/schema-viewer.rs n3-brand/service-health-card.rs n3-brand/webhook-card.rs n6-pages/api-explorer-page.rs n6-pages/console-dashboard-page.rs n6-pages/infrastructure-page.rs n6-pages/logs-page.rs ../../mzizi-rs/crates/mzizi-roots/src/record.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["code-head", "flag-switch", "log-choice", "endpoint-link"],
   ],
 ])("%s draws its components", (sheet, components, controls) => {
   const css = read(sheet);
@@ -748,6 +773,11 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-discover",
     "mzizi-layout",
     "mzizi-overlays",
+    "mzizi-site",
+    "mzizi-records",
+    "mzizi-work",
+    "mzizi-health",
+    "mzizi-developer",
     "mzizi-status",
     "mzizi-actions",
     "mzizi-forms",

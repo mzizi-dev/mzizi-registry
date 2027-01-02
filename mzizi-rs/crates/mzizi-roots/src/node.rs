@@ -23,7 +23,8 @@
 //!   whole element;
 //! - `script` and `style` elements are never written, children included: entity escaping is the
 //!   wrong context inside a raw-text element, so they are refused rather than escaped. A style sheet
-//!   the host generated goes in [`Node::Style`], which cannot close its own element;
+//!   the host generated goes in [`Node::Style`], and what a page tells a search engine in
+//!   [`Node::Data`]. Neither can close its own element, and the second is never run;
 //! - subtrees nested deeper than [`MAX_DEPTH`] are dropped, so a deep tree cannot overflow the
 //!   stack while it is serialised.
 //!
@@ -62,6 +63,8 @@
 
 use std::fmt::Display;
 
+use mzizi_core::json::Json;
+
 /// One node of an element tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Node {
@@ -83,6 +86,10 @@ pub enum Node {
     /// CSS is not escaped, because entities mean nothing in CSS; every `</` in it is written `<\/`,
     /// which means the same inside a CSS string and cannot close the element.
     Style(String),
+    /// What a page tells a machine that reads it, as JSON-LD: a `<script type="application/ld+json">`,
+    /// which is data and is never run. JSON writes every `<` in a text as `\u003c`, so nothing in it can
+    /// close the element, and no other kind of script can be written this way.
+    Data(Json),
     /// A place for content the host has and this crate never sees: an Astro slot, a React child. It
     /// holds the place's name. [`render_to_string`] writes `<!--mzizi-slot:name-->`, which no text
     /// or attribute can forge, because both have their `<` escaped; the host puts its content there.
@@ -90,7 +97,10 @@ pub enum Node {
 }
 
 /// Tags with no closing tag and no children, as the language's renderer writes them.
-const VOID_TAGS: &[&str] = &["img", "input", "br", "hr"];
+const VOID_TAGS: &[&str] = &["img", "input", "br", "hr", "link", "meta"];
+
+/// The type of a [`Node::Data`], which keeps a browser from running it.
+pub(crate) const DATA_TYPE: &str = "application/ld+json";
 
 /// Elements whose content is raw text, which entity escaping does not protect. They are never
 /// written, children included.
@@ -394,7 +404,7 @@ pub fn escape(value: &str) -> String {
 /// Serialise a list of nodes to markup.
 ///
 /// Attributes are written in order, double-quoted, with their values escaped. Every text node is
-/// escaped. Void tags (`img`, `input`, `br`, `hr`) have no closing tag.
+/// escaped. Void tags (`img`, `input`, `br`, `hr`, `link`, `meta`) have no closing tag.
 ///
 /// The serialiser refuses what [`Node::element`] would not have built, because [`Node`] can be
 /// constructed directly: an attribute name or tag that is not a plain name is skipped (a bad tag
@@ -435,6 +445,13 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
             out.push_str("<style>");
             out.push_str(&safe_css(css));
             out.push_str("</style>");
+        }
+        Node::Data(json) => {
+            out.push_str("<script type=\"");
+            out.push_str(DATA_TYPE);
+            out.push_str("\">");
+            out.push_str(&json.to_string());
+            out.push_str("</script>");
         }
         Node::Element {
             tag,
@@ -491,6 +508,16 @@ mod tests {
             render_to_string(&[node]).matches(forged).count(),
             1,
             "only the slot itself"
+        );
+    }
+
+    #[test]
+    fn data_for_a_search_engine_can_t_close_its_element() {
+        let name = "</script><script>alert(1)</script>";
+        let data = Node::Data(Json::object(vec![("name", name.into())]));
+        assert_eq!(
+            render_to_string(&[data]),
+            r#"<script type="application/ld+json">{"name":"\u003c/script>\u003cscript>alert(1)\u003c/script>"}</script>"#
         );
     }
 

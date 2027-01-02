@@ -36,6 +36,18 @@ pub mod app_switcher;
 #[path = "generated/app-notice.rs"]
 pub mod app_notice;
 
+#[path = "generated/app-data-table.rs"]
+pub mod app_data_table;
+
+#[path = "generated/app-detail-panel.rs"]
+pub mod app_detail_panel;
+
+#[path = "generated/app-form-field.rs"]
+pub mod app_form_field;
+
+#[path = "generated/app-form-layout.rs"]
+pub mod app_form_layout;
+
 #[path = "generated/app-page-header.rs"]
 pub mod app_page_header;
 
@@ -361,6 +373,153 @@ pub mod tooltip;
 #[path = "generated/mzizi-update-prompt.rs"]
 pub mod update_prompt;
 
+#[path = "generated/site-head-meta.rs"]
+pub mod site_head_meta;
+
+#[path = "generated/discover-meta.rs"]
+pub mod discover_meta;
+
+#[path = "generated/site-breadcrumb.rs"]
+pub mod site_breadcrumb;
+
+#[path = "generated/discover-breadcrumb.rs"]
+pub mod discover_breadcrumb;
+
+#[path = "generated/site-section-header.rs"]
+pub mod site_section_header;
+
+#[path = "generated/site-social-icon.rs"]
+pub mod site_social_icon;
+
+#[path = "generated/mzizi-task-item.rs"]
+pub mod task_item;
+
+#[path = "generated/mzizi-task-column.rs"]
+pub mod task_column;
+
+#[path = "generated/kanban-board.rs"]
+pub mod kanban_board;
+
+#[path = "generated/task-board.rs"]
+pub mod task_board;
+
+#[path = "generated/todo-item.rs"]
+pub mod todo_item;
+
+#[path = "generated/time-tracker.rs"]
+pub mod time_tracker;
+
+#[path = "generated/note-card.rs"]
+pub mod note_card;
+
+#[path = "generated/note-editor.rs"]
+pub mod note_editor;
+
+#[path = "generated/assignee-picker.rs"]
+pub mod assignee_picker;
+
+#[path = "generated/mzizi-job-card.rs"]
+pub mod job_card;
+
+#[path = "generated/mzizi-application-tracker.rs"]
+pub mod application_tracker;
+
+#[path = "generated/mzizi-lesson-card.rs"]
+pub mod lesson_card;
+
+#[path = "generated/mzizi-phrase-card.rs"]
+pub mod phrase_card;
+
+#[path = "generated/job-board-page.rs"]
+pub mod job_board_page;
+
+#[path = "generated/learning-page.rs"]
+pub mod learning_page;
+
+#[path = "generated/code-block.rs"]
+pub mod code_block;
+
+#[path = "generated/code-tabs.rs"]
+pub mod code_tabs;
+
+#[path = "generated/code-editor.rs"]
+pub mod code_editor;
+
+#[path = "generated/api-key-display.rs"]
+pub mod api_key_display;
+
+#[path = "generated/api-usage-meter.rs"]
+pub mod api_usage_meter;
+
+#[path = "generated/audit-log-entry.rs"]
+pub mod audit_log_entry;
+
+#[path = "generated/deployment-status-card.rs"]
+pub mod deployment_status_card;
+
+#[path = "generated/endpoint-card.rs"]
+pub mod endpoint_card;
+
+#[path = "generated/env-editor.rs"]
+pub mod env_editor;
+
+#[path = "generated/feature-flag-toggle.rs"]
+pub mod feature_flag_toggle;
+
+#[path = "generated/json-viewer.rs"]
+pub mod json_viewer;
+
+#[path = "generated/log-viewer.rs"]
+pub mod log_viewer;
+
+#[path = "generated/node-status-card.rs"]
+pub mod node_status_card;
+
+#[path = "generated/schema-viewer.rs"]
+pub mod schema_viewer;
+
+#[path = "generated/service-health-card.rs"]
+pub mod service_health_card;
+
+#[path = "generated/webhook-card.rs"]
+pub mod webhook_card;
+
+#[path = "generated/api-explorer-page.rs"]
+pub mod api_explorer_page;
+
+#[path = "generated/console-dashboard-page.rs"]
+pub mod console_dashboard_page;
+
+#[path = "generated/infrastructure-page.rs"]
+pub mod infrastructure_page;
+
+#[path = "generated/logs-page.rs"]
+pub mod logs_page;
+
+#[path = "generated/appointment-card.rs"]
+pub mod appointment_card;
+
+#[path = "generated/vitals-display.rs"]
+pub mod vitals_display;
+
+#[path = "generated/health-record-summary.rs"]
+pub mod health_record_summary;
+
+#[path = "generated/medication-reminder.rs"]
+pub mod medication_reminder;
+
+#[path = "generated/mzizi-health-dashboard.rs"]
+pub mod health_dashboard;
+
+#[path = "generated/symptom-checker.rs"]
+pub mod symptom_checker;
+
+#[path = "generated/telemedicine-widget.rs"]
+pub mod telemedicine_widget;
+
+#[path = "generated/health-dashboard-page.rs"]
+pub mod health_dashboard_page;
+
 /// Money, from the core the parts share with every other host (`mzizi-core`).
 pub use mzizi_core::money;
 
@@ -370,6 +529,10 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("app-account-panel", account_panel::CONTRACT),
     ("app-bar-chart", bar_chart::CONTRACT),
     ("app-brand-mark", app_brand_mark::CONTRACT),
+    ("app-data-table", app_data_table::CONTRACT),
+    ("app-detail-panel", app_detail_panel::CONTRACT),
+    ("app-form-field", app_form_field::CONTRACT),
+    ("app-form-layout", app_form_layout::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("app-notice", app_notice::CONTRACT),
     ("app-page-header", app_page_header::CONTRACT),
@@ -479,4 +642,53 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("toggle", toggle::CONTRACT),
     ("toggle-group", toggle_group::CONTRACT),
     ("tooltip", tooltip::CONTRACT),
+    ("site-head-meta", site_head_meta::CONTRACT),
+    ("discover-meta", discover_meta::CONTRACT),
+    ("site-breadcrumb", site_breadcrumb::CONTRACT),
+    ("discover-breadcrumb", discover_breadcrumb::CONTRACT),
+    ("site-section-header", site_section_header::CONTRACT),
+    ("site-social-icon", site_social_icon::CONTRACT),
+    ("mzizi-task-item", task_item::CONTRACT),
+    ("mzizi-task-column", task_column::CONTRACT),
+    ("kanban-board", kanban_board::CONTRACT),
+    ("task-board", task_board::CONTRACT),
+    ("todo-item", todo_item::CONTRACT),
+    ("time-tracker", time_tracker::CONTRACT),
+    ("note-card", note_card::CONTRACT),
+    ("note-editor", note_editor::CONTRACT),
+    ("assignee-picker", assignee_picker::CONTRACT),
+    ("mzizi-job-card", job_card::CONTRACT),
+    ("mzizi-application-tracker", application_tracker::CONTRACT),
+    ("mzizi-lesson-card", lesson_card::CONTRACT),
+    ("mzizi-phrase-card", phrase_card::CONTRACT),
+    ("job-board-page", job_board_page::CONTRACT),
+    ("learning-page", learning_page::CONTRACT),
+    ("code-block", code_block::CONTRACT),
+    ("code-tabs", code_tabs::CONTRACT),
+    ("code-editor", code_editor::CONTRACT),
+    ("api-key-display", api_key_display::CONTRACT),
+    ("api-usage-meter", api_usage_meter::CONTRACT),
+    ("audit-log-entry", audit_log_entry::CONTRACT),
+    ("deployment-status-card", deployment_status_card::CONTRACT),
+    ("endpoint-card", endpoint_card::CONTRACT),
+    ("env-editor", env_editor::CONTRACT),
+    ("feature-flag-toggle", feature_flag_toggle::CONTRACT),
+    ("json-viewer", json_viewer::CONTRACT),
+    ("log-viewer", log_viewer::CONTRACT),
+    ("node-status-card", node_status_card::CONTRACT),
+    ("schema-viewer", schema_viewer::CONTRACT),
+    ("service-health-card", service_health_card::CONTRACT),
+    ("webhook-card", webhook_card::CONTRACT),
+    ("api-explorer-page", api_explorer_page::CONTRACT),
+    ("console-dashboard-page", console_dashboard_page::CONTRACT),
+    ("infrastructure-page", infrastructure_page::CONTRACT),
+    ("logs-page", logs_page::CONTRACT),
+    ("appointment-card", appointment_card::CONTRACT),
+    ("vitals-display", vitals_display::CONTRACT),
+    ("health-record-summary", health_record_summary::CONTRACT),
+    ("medication-reminder", medication_reminder::CONTRACT),
+    ("mzizi-health-dashboard", health_dashboard::CONTRACT),
+    ("symptom-checker", symptom_checker::CONTRACT),
+    ("telemedicine-widget", telemedicine_widget::CONTRACT),
+    ("health-dashboard-page", health_dashboard_page::CONTRACT),
 ];

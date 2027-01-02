@@ -12,12 +12,27 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ### Added — the first 12 parts written in the Mzizi language (2027-01-02)
 
-Refs #973, mzizi-dev/mzizi#153. A Mzizi component can now be Mzizi all the way down. These draw from their `.mz` in every host that drew their Rust build: `checkbox`, `input`, `label`, `mzizi-registration-card`, `progress`, `separator`, `skeleton`, `spinner`, `switch`, `textarea`, `toggle` and `toggle-group`. Their names, their props and what they draw are as they were.
+Refs #973, mzizi-dev/mzizi#153. A Mzizi component can now be Mzizi all the way down. These draw from their `.mz` in every host that drew their Rust build: `checkbox`, `input`, `label`, `mzizi-registration-card`, `progress`, `separator`, `skeleton`, `spinner`, `switch`, `textarea`, `toggle` and `toggle-group`. Their names and what they draw are as they were, and so are the props of a page.
 
 - **`mzizi-written`** is a new crate with what the language makes of them. `mzizi-roots` uses it, and nobody who uses a part needs the language. `pnpm mz:build` writes it, and CI holds it to the `.mz` files.
 - **The ticket card's rules are in the same file as its markup.** A page loads `mzizi-core-tickets.wasm` for it, 15 KB over the wire, where it loaded the rules of the whole events family. Pass `coreSrc` that file where an app passes its own address. Swift and Kotlin still call the rules in `mzizi-core`, and one list of cases holds both.
 - **`mzizi-core.ts`** answers a picture that does not come (`data-on-error`), and a part inside another answers for itself.
+- **In Rust**, four of them take some props under another name or type: `toggle`'s `value` is a text; `toggle-group` has `type` and `orientation`, as on a page, for `multiple` and `vertical`; `textarea`'s `rows` and `maxlength` are `i64`; and the ticket card's words are fields of its own, where they were in `Labels`. None of the four was in a released `mzizi-roots`. `progress` and `separator` were, and theirs are as they were.
 - `input.mz` and `label.mz` replace two that drew another size and that nothing used.
+
+### Added — work, health, developer and page head parts, built once in Rust (2027-01-02)
+
+Refs #978, #973. 49 parts that had only a React or an Astro build are written once in Rust, and Astro draws the new ones from that same build. The React versions stay as they are.
+
+- **Site:** `site-head-meta`, `discover-meta`, `site-breadcrumb`, `discover-breadcrumb`, `site-section-header` and `site-social-icon`. A page drawn in Rust can now write its own title, description, sharing picture and structured data.
+- **Work and learning:** `kanban-board`, `task-board`, `mzizi-task-item`, `mzizi-task-column`, `todo-item`, `time-tracker`, `note-card`, `note-editor`, `assignee-picker`, `mzizi-job-card`, `mzizi-application-tracker`, `mzizi-lesson-card`, `mzizi-phrase-card`, `job-board-page` and `learning-page`. A card on a board is moved by a press, so it works by keyboard and with no script. A wage is shown in its own currency, or in that of the `country` it is paid in; with neither, none is guessed.
+- **Health:** `appointment-card`, `vitals-display`, `health-record-summary`, `medication-reminder`, `mzizi-health-dashboard`, `symptom-checker`, `telemedicine-widget` and `health-dashboard-page`. Nothing is claimed that the app did not give: a reading is called fine only where the app says so, and a record nobody asked about says "Not known" and never "None".
+- **Developer:** `code-block`, `code-tabs`, `code-editor`, `api-key-display`, `api-usage-meter`, `audit-log-entry`, `deployment-status-card`, `endpoint-card`, `env-editor`, `feature-flag-toggle`, `json-viewer`, `log-viewer`, `node-status-card`, `schema-viewer`, `service-health-card`, `webhook-card`, `api-explorer-page`, `console-dashboard-page`, `infrastructure-page` and `logs-page`. A saved secret is never written back into the page, and a log is filtered with no script.
+- **Each has its own failed, missing and loading version**, with words an app can change, and a list says so when it is empty.
+- **Five stylesheets**, each an item to install: `mzizi-site-styles`, `mzizi-records-styles`, `mzizi-work-styles`, `mzizi-health-styles` and `mzizi-developer-styles`. A card is soft, with an edge only where the device asks for one. Nothing is under 45px to press on a phone, and nothing is squeezed at 320px.
+- **`mzizi-core`** has the rules behind them in three features, `work`, `health` and `developer`: what a clock, a visit and a job application can do next, and how near a limit is.
+- **`mzizi-roots`:** a node for structured data (`Node::Data`), and a contract is held to every element a part draws at its root, not only the first.
+- **Fixed: a part brings every sheet it needs.** `styles::for_parts` gave a part its own sheet and not those of the parts it is made of, so an event card in a Rust app came without the look of its picture, its facts and its pills. The list is now read from what each part draws with.
 
 ### Added — a price is shown in its country's own currency, and Zimbabwe is US dollars (2027-01-02, #950)
 
@@ -429,6 +444,18 @@ Refs #973. Owner, 2027-01-02: the hero depends on the app, and all three looks s
 - **Words get the width.** The layout follows the hero's own width and not the window's, and on the smallest phone a long name is drawn a step smaller, so it is not broken in the middle of a word.
 - **Load `mzizi-discover.css` once** for `discover-detail-hero` too. Its Astro and React builds carry no class any more.
 - **Breaking, in Rust:** the `RenderProps` of both have new fields (`..RenderProps::default()` takes them), and the eyebrow and the title stand in a `discover-hero-head` or `detail-hero-head` of their own.
+
+### Added — four parts of a console have a Rust build (2027-01-02, #401)
+
+Refs #401. All four keep their names and their contracts, and a Rust, an Astro and a React app can ask for them by name. They are plain links and forms, and need no script.
+
+- **`app-form-field`** (contract 1.4.0): a question with its control, its hint and its error, for all seven controls. Two new words in every build: `requiredLabel`, which was always "(required)", and `empty`, which a select or a group says where there is nothing to choose from.
+- **`app-form-layout`** (contract 1.2.0): a form in a soft card. Two fields stand beside each other where each has 17.5rem, at any size of text, and one under the other on a phone, where the buttons share the width. `errorTitle` is the words above the error.
+- **`app-data-table`** (contract 1.3.0): rows with their cells, a person's picture, a status and what can be done with each. A row becomes a card where its columns have no room, by the room the table has and not the size of the screen, so a table in a narrow column folds too. A screen reader still hears a table. In every build, one menu of a row is open at a time, and it is out of the way when the keyboard goes on to the next row.
+- **`app-detail-panel`** (contract 1.1.0): one record in a soft card. Each name stands beside its value, or above it where there is less room. The full record can be reached and scrolled from the keyboard, in every build.
+- **New in every build of both:** `loading`, `state` with `label` and `retryHref`, and `emptyTitle` with `emptyMessage`. With nothing to show, while it is on its way and when it didn't come, the part keeps its name and its frame and says so, where it drew an empty frame before. `words` holds the few words that are not the app's data. An app that copied the React or Astro build gets `app-state-message` and `section-error` with it when it installs it again.
+- **`section-error`** has `insteadOf`, which gives those words to a part that draws a list or a record. `mzizi_roots::kit::Instead` is the same in Rust.
+- **`styles/pattern/mzizi-forms.css`** draws the form parts, and `mzizi-data.css` the table and the panel. In a form, what is read only has a quiet fill and words at full strength.
 
 ## [4.87.0] - 2027-01-01
 

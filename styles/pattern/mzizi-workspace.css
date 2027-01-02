@@ -4,7 +4,7 @@
  * a menu, the choice of an icon and a colour, and a button that copies.
  *
  * It targets the attributes that mzizi-search-field, mzizi-task-item,
- * mzizi-task-column, mzizi-plugin-item, mzizi-side-panel, mzizi-action-menu,
+ * mzizi-task-column, kanban-board, mzizi-plugin-item, mzizi-side-panel, mzizi-action-menu,
  * mzizi-icon-picker and mzizi-copy-button emit, and reads values only from tokens.css. Load it once
  * in the app's global stylesheet. Those components carry no class of their own,
  * so without this sheet they are plain. A row stands well inside a
@@ -12,12 +12,12 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks; without a popover fill it uses the card's):
- *   --border --border-control --card --destructive --elevation-lg --elevation-soft
- *   --foreground --fs-body --fs-small --mineral-cobalt-text --mineral-gold-text
+ *   --border --border-control --card --destructive --destructive-text --elevation-lg
+ *   --elevation-soft --foreground --fs-body --fs-small --mineral-cobalt-text --mineral-gold-text
  *   --mineral-malachite-text --mineral-tanzanite-text
  *   --mineral-terracotta-text --muted --muted-foreground --popover --primary
  *   --radius-unit --ring --scrim --secondary --space-control-gap
- *   --status-success-text --status-warning-text
+ *   --status-info-text --status-success-text --status-warning-text
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The search box ───────────────────────────────────────────────────────── */
@@ -97,6 +97,7 @@
   line-height: 1.5;
   &[data-look="card"] {
     align-items: flex-start;
+    min-height: 0;
     padding: 0.875rem;
     border-radius: calc(var(--radius-unit) * 2);
     background-color: var(--card);
@@ -146,6 +147,7 @@
   text-decoration-line: none;
   overflow-wrap: anywhere;
   [data-look="card"] > & { justify-content: flex-start; }
+  [data-look="card"] > &:not(a) { min-height: 0; }
 }
 a[data-slot="task-text"] {
   border-radius: var(--radius-unit);
@@ -178,6 +180,13 @@ a[data-slot="task-text"] {
   color: var(--muted-foreground);
   font-size: var(--fs-small);
   & > span + span::before { content: "· "; content: "· " / ""; }
+}
+/* The word says how soon. The colour only repeats it. */
+[data-slot="task-priority"] {
+  font-weight: 600;
+  &[data-tone="info"] { color: var(--status-info-text); }
+  &[data-tone="warning"] { color: var(--status-warning-text); }
+  &[data-tone="bad"] { color: var(--destructive-text); }
 }
 [data-slot="task-state"] {
   :is([data-state="needs-input"], [data-state="review"], [data-state="failed"]) > [data-slot="task-text"] & { color: var(--foreground); font-weight: 600; }
@@ -253,6 +262,27 @@ a[data-slot="task-text"] {
   margin: 0;
   padding: 0; /* mzizi-spacing-exempt: the cards carry the inset */
   list-style: none;
+}
+/* A card of a board is moved by a press, with no script: the button opens the columns it can go to. */
+[data-slot="kanban-board"] { min-width: 0; color: var(--foreground); font-size: var(--fs-body); line-height: 1.5; &[data-loading] { display: grid; gap: 0.875rem; } }
+[data-slot="kanban-move"] {
+  min-width: 0;
+  & > summary {
+    display: grid;
+    place-items: center;
+    width: 2.8125rem;
+    height: 2.8125rem;
+    border-radius: 50%;
+    color: var(--muted-foreground);
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    & > svg { width: 1.3125rem; height: 1.3125rem; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    @media (hover: hover) { &:hover { background-color: var(--secondary); color: var(--foreground); } }
+  }
+  &[open] { flex-basis: 100%; & > summary { margin-inline-start: auto; } }
+  & > form { display: flex; flex-wrap: wrap; gap: 0.5625rem; margin: 0; padding-block-start: 0.4375rem; & > [data-slot="button"] { max-width: 100%; } } /* mzizi-spacing-exempt: right under what opens it */
 }
 [data-slot="task-column-empty"] {
   margin: 0;

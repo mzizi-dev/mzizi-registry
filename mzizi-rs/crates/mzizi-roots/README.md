@@ -53,7 +53,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`&#38;` `&#60;` `&#62;` `&#34;` `&#39;`). It is the node shape of the Mzizi language's renderer
   (`compiler/src/render.rs` in `mzizi-dev/mzizi`), so a component written in Rust and one compiled
   from `.mz` produce the same tree.
-- **`components`**: the primitives, and the parts that stand alone. alert, app-money, app-notice,
+- **`components`**: the primitives, and the parts that stand alone. alert, app-data-table,
+  app-detail-panel, app-form-field, app-form-layout, app-money, app-notice,
   app-state-message (`state_message`), avatar, badge, button, calendar, card, chart, checkbox,
   device-code, docs-shell, empty, filter-bar, input, label, map-zoom, markdown-renderer,
   mzizi-alert-banner (`alert_banner`), mzizi-calendar, mzizi-chat-message (`chat_message`),
@@ -110,6 +111,13 @@ browser's own dialog or popover and needs no script; `styles/pattern/mzizi-overl
 `styles/pattern/mzizi-layout.css` draws `card`, `separator`, `lazy_section`, `cover_wash_header`,
 `site_mineral_strip` and `app_brand_mark`, `mzizi-discover.css` the Discover parts, and `card-deck.css`
 the `card_deck`, whose rules are `mzizi-core-layout.wasm`.
+
+The parts of work and learning, of health and of what developers use are in `mzizi-work.css`, `mzizi-health.css`
+and `mzizi-developer.css`, each over `mzizi-records.css`, which has their shared frame. Every one of them is a
+form or a link where something can be done, so it works before any script runs, and every one has a version
+for data that is on its way, is missing or failed. `site_section_header`, `site_breadcrumb`,
+`discover_breadcrumb` and `site_social_icon` are in `mzizi-site.css`; `site_head_meta` and `discover_meta`
+write what belongs in a page's `<head>`.
 
 A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup
 (`draw::draw`). The registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
@@ -183,8 +191,8 @@ for failure in case.failures() {
 ## Buttons, fields and messages
 
 The buttons, fields and messages are drawn by three sheets: `mzizi-actions.css` (`toggle`, `toggle-group`, the chips of
-`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars and
-`mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
+`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars,
+`app-form-field`, `app-form-layout` and `mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
 `mzizi-notification-item` and `sonner`). With `tailwind` off, `mzizi-forms.css` draws `input` and `label` too, and
 `mzizi-feedback.css` draws `skeleton`. `mzizi-shell.css` draws `app-notice` and `mzizi-update-prompt`. Load them beside
 `mzizi-theme.css`, which draws the buttons in them. Only `calendar`

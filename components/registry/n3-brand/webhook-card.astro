@@ -1,0 +1,42 @@
+---
+/**
+ * WebhookCard — An address that is told when something happens: which things, whether
+ * it is on, and when it was last told.
+ *
+ * The markup is the Rust build's own (`webhook-card.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/webhook-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The address that is told. */
+  url: string;
+  /** What it is told of. Every one is shown. */
+  events?: string[];
+  /** Whether it is on. */
+  status?: "unsaid" | "active" | "inactive";
+  /** When it was last told, in short words. */
+  lastTriggered?: string;
+  /** Its own page. */
+  href?: string;
+  /** What it says where it is told of nothing. */
+  emptyTitle?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `events` ("Events"), `last` ("Last told {when}"), `unsaid` (""), `active` ("On"), `inactive` ("Off"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("webhook-card", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -50,6 +50,8 @@ interface FormFieldProps {
     "text" | "email" | "tel" | "url" | "search" | "number" | "date" | "file";
   as?: "input" | "textarea" | "select" | "checkbox" | "switch" | "radio-group" | "checkbox-group";
   options?: FieldOption[];
+  /** Said in place of the choices of a select or a group that has none. */
+  empty?: string;
   /** The choices ticked, in a checkbox group. */
   values?: readonly string[];
   /** How many columns a group's choices take where there is room. */
@@ -66,6 +68,8 @@ interface FormFieldProps {
   hint?: string;
   error?: string | null;
   required?: boolean;
+  /** The words beside the label of a required field. */
+  requiredLabel?: string;
   readonly?: boolean;
   autocomplete?: string;
   maxlength?: number;
@@ -79,6 +83,7 @@ function FormField({
   type = "text",
   as = "input",
   options = [],
+  empty = "Nothing to choose from yet.",
   values = [],
   columns = 1,
   checked = false,
@@ -93,6 +98,7 @@ function FormField({
   hint,
   error,
   required = false,
+  requiredLabel = "(required)",
   readonly = false,
   autocomplete,
   maxlength,
@@ -108,8 +114,9 @@ function FormField({
   const toggle = as === "checkbox" || as === "switch";
   const group = as === "radio-group" || as === "checkbox-group";
   const many = as === "checkbox-group";
+  const none = options.length === 0;
   const requiredMark = required && (
-    <span className="text-muted-foreground"> (required)</span>
+    <span className="text-muted-foreground">{` ${requiredLabel}`}</span>
   );
   return (
     <div
@@ -156,6 +163,7 @@ function FormField({
             )}
             data-slot="choices"
           >
+            {none && <p data-slot="field-empty" className="text-body-sm text-muted-foreground">{empty}</p>}
             {options.map((o) => (
               <label key={o.value} className={cn(appChoiceRowClasses, o.hint && "items-start py-2")}>
                 <input
@@ -210,11 +218,12 @@ function FormField({
           name={name}
           defaultValue={value ?? ""}
           required={required}
-          disabled={readonly}
+          disabled={readonly || (none && emptyOption === undefined)}
           aria-describedby={describedBy}
           aria-invalid={invalid}
         >
           {emptyOption !== undefined && <option value="">{emptyOption}</option>}
+          {none && emptyOption === undefined && <option value="">{empty}</option>}
           {options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}

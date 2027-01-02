@@ -1,0 +1,47 @@
+---
+/**
+ * LogsPage — The page of a log: a search, which lines to see, whether new ones come in
+ * by themselves, and the lines.
+ *
+ * The markup is the Rust build's own (`logs-page.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/logs-page.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** The kinds of line there are to choose from: `debug`, `info`, `warn`, `error`, `fatal`. */
+  levels?: string[];
+  /** The kind that is shown, or `all`. */
+  activeLevel?: string;
+  /** Where a choice leads. `{level}` is the kind. */
+  levelHref?: string;
+  /** New lines come in by themselves. Nothing is said of it where it is not given. */
+  streaming?: boolean;
+  /** The page's `<h1>`. */
+  title?: string;
+  /** One line about it. */
+  description?: string;
+  /** The shell round it has the page's `<main>` already. */
+  inShell?: boolean;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `all` ("All"), `levels` ("Which lines to show"), `live` ("Live"), `paused` ("Paused"), `pause` ("Pause"), `resume` ("Resume"), `debug` ("Debug"), `info` ("Info"), `warn` ("Warning"), `error` ("Error"), `fatal` ("Fatal"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const slots = await filled(Astro.slots, ["search", "timeRange", "default", "actions"]);
+const html = draw("logs-page", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

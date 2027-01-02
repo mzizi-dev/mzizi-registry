@@ -1,0 +1,266 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/schema-viewer",
+  "title": "SchemaViewer",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What some data has to look like: each field, its type, whether it is needed, what it can be and what it is for.",
+  "implementations": {
+    "astro": {
+      "registry": "schema-viewer",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/SchemaViewer.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "schema-viewer",
+      "identity": "contract"
+    },
+    "related": ["schema-viewer"]
+  },
+  "props": [
+    {
+      "name": "schema",
+      "type": "object",
+      "required": true,
+      "description": "The JSON Schema."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No fields",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "It says nothing of what the data holds.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `required` (\"needed\"), `values` (\"One of: {values}\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A field that holds others is the browser's own disclosure, so it needs no script.",
+    "Whether a field is needed is a word, and no star stands for it.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "A farm",
+        "schema": {
+          "type": "object",
+          "description": "A farm and its fields.",
+          "required": ["name"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "What it is called."
+            },
+            "kind": {
+              "type": "string",
+              "enum": ["crops", "cattle", "mixed"]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["hectares"],
+                "properties": {
+                  "hectares": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "empty": {
+      "description": "It says nothing of any field.",
+      "props": {
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "schema": {
+          "type": "object",
+          "required": ["zita"],
+          "properties": {
+            "zita": {
+              "type": "string"
+            }
+          }
+        },
+        "words": {
+          "required": "inodiwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "list"],
+    "keyboard": ["Enter or Space opens and closes a field that holds others."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--ring`. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"schema-viewer\"\n  when default shows code \"name\"\n  when default shows span \"string\"\n  when default shows span \"needed\"\n  when default shows p \"What it is called.\"\n  when default shows p \"One of: crops, cattle, mixed\"\n  when default shows span \"object[]\"\n  when empty shows h3 \"No fields\"\n  when language shows span \"inodiwa\"\nend",
+  "checks": [
+    {
+      "say": "Each field is in the list.",
+      "select": "[data-slot=\"schema-field\"]",
+      "count": 4
+    },
+    {
+      "say": "A field that holds others opens.",
+      "select": "details[open] [data-slot=\"schema-field\"]",
+      "count": 1,
+      "text": "hectares"
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"schema-viewer\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The schema"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"schema-viewer\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The schema"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"schema-viewer\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

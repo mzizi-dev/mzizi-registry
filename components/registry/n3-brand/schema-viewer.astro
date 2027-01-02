@@ -1,0 +1,34 @@
+---
+/**
+ * SchemaViewer — What some data has to look like: each field, its type, whether it is
+ * needed, what it can be and what it is for.
+ *
+ * The markup is the Rust build's own (`schema-viewer.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/schema-viewer.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The JSON Schema. */
+  schema: object;
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `required` ("needed"), `values` ("One of: {values}"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("schema-viewer", Astro.props);
+---
+
+<Fragment set:html={html} />

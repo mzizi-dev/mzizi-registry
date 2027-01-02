@@ -1,0 +1,36 @@
+---
+/**
+ * ApiKeyDisplay — A key to an API: what it is for, its last four characters, and the
+ * whole of it behind one press.
+ *
+ * The markup is the Rust build's own (`api-key-display.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/api-key-display.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page. */
+  id?: string;
+  /** The key. All of it is in the page, so give it only to a page that may show it. */
+  apiKey: string;
+  /** What it is for. */
+  name?: string;
+  /** A line for what to know of it, such as that it is shown once. */
+  warning?: string;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `show` ("Show"), `hide` ("Hide"), `endsIn` ("A key that ends in {last}"), `hidden` ("A key"), `copy` ("Copy the key"), `copied` ("Copied"), `copyRefused` ("Selected. Copy it with your keyboard."), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("api-key-display", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -199,3 +199,10 @@ fn takes(wanted: &str) -> bool {
         || wanted.starts_with("aria-"))
         || wanted.starts_with("data-");
 }
+
+impl Default for Props {
+    /// As `defaults`, with what an app has to give left empty.
+    fn default() -> Self {
+        defaults()
+    }
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/symptom-checker",
+  "title": "SymptomChecker",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Where somebody writes down what they feel, for whoever will see them: where, what, how bad it is and for how long. It gives no opinion of its own.",
+  "implementations": {
+    "astro": {
+      "registry": "symptom-checker",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/SymptomChecker.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "symptom-checker",
+      "identity": "contract"
+    },
+    "related": ["symptom-checker"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "symptoms",
+      "description": "Unique on the page."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "What do you feel?",
+      "description": "What it is called."
+    },
+    {
+      "name": "symptoms",
+      "type": "{ region: \"head\" | \"chest\" | \"abdomen\" | \"limbs\" | \"back\" | \"skin\" | \"general\"; description: string; severity: 1 | 2 | 3 | 4 | 5; duration?: string }[]",
+      "required": false,
+      "default": [],
+      "description": "What they said so far."
+    },
+    {
+      "name": "urgent",
+      "type": "string",
+      "required": false,
+      "default": "If it is an emergency, don't wait for this. Call for help now.",
+      "description": "What to do in an emergency. It stands first."
+    },
+    {
+      "name": "urgentNumber",
+      "type": "string",
+      "required": false,
+      "description": "The number to call, for a link that calls it."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `told` (\"What you said\"), `bad` (\"{n} of 5\"), `remove` (\"Take away: {what}\"), `takeAway` (\"Take away\"), `where` (\"Where is it?\"), `what` (\"What is it like?\"), `howBad` (\"How bad is it?\"), `mild` (\"hardly\"), `worst` (\"the worst\"), `howLong` (\"For how long?\"), `howLongHint` (\"two days\"), `add` (\"Add this\"), `send` (\"Send it\"), `opinion` (\"It gives no opinion of its own. Whoever sees you reads what you wrote.\"), `head` (\"Head or neck\"), `chest` (\"Chest\"), `abdomen` (\"Belly\"), `limbs` (\"Arms or legs\"), `back` (\"Back\"), `skin` (\"Skin\"), `general` (\"All over\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It says what to do in an emergency before anything else, and with `urgentNumber` the number can be called with one press.",
+    "It never says what somebody has, nor how serious it is: that is for whoever will see them.",
+    "Nothing is sent before the person sends it.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "action": "/visits/5/symptoms",
+        "urgentNumber": "112",
+        "symptoms": [
+          {
+            "region": "chest",
+            "description": "A tight feeling when I climb stairs",
+            "severity": 3,
+            "duration": "two days"
+          }
+        ]
+      }
+    },
+    "new": {
+      "description": "Nothing said yet: there is nothing to send.",
+      "props": {
+        "action": "/visits/5/symptoms"
+      }
+    },
+    "read-only": {
+      "description": "For whoever will see them: it can be read.",
+      "props": {
+        "symptoms": [
+          {
+            "region": "skin",
+            "description": "A rash on one arm",
+            "severity": 2
+          }
+        ]
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Uri kunzwa sei?",
+        "action": "/visits/5/symptoms",
+        "words": {
+          "head": "Musoro",
+          "add": "Wedzera"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "radio", "textbox", "list", "heading"],
+    "keyboard": [
+      "The arrow keys choose where and how bad. Tab moves to the next question."
+    ],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.1", "2.5.8", "3.3.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["gold"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything. Adding one draws the page again."
+  },
+  "responsive": ["Every question has the whole width of a phone."],
+  "contract": "contract\n  slot is \"symptom-checker\"\n  when default shows h2 \"What do you feel?\"\n  when default shows p \"If it is an emergency\"\n  when default shows a \"112\"\n  when default shows li \"A tight feeling when I climb stairs\"\n  when default shows label \"Chest\"\n  when default shows button \"Add this\"\n  when default shows button \"Send it\"\n  when default shows p \"It gives no opinion\"\n  when language shows label \"Musoro\"\n  when language shows button \"Wedzera\"\nend",
+  "checks": [
+    {
+      "say": "What to do in an emergency stands before everything that can be filled in.",
+      "state": "new",
+      "select": "form > h2 + p[data-slot=\"symptom-urgent\"]",
+      "count": 1
+    },
+    {
+      "say": "The number can be called with one press.",
+      "select": "a[href=\"tel:112\"]",
+      "count": 1
+    },
+    {
+      "say": "Where is one choice of seven, with a name.",
+      "select": "fieldset[data-slot=\"symptom-where\"] input[type=\"radio\"][name=\"region\"]",
+      "count": 7
+    },
+    {
+      "say": "How bad is one of five.",
+      "select": "input[type=\"radio\"][name=\"severity\"]",
+      "count": 5
+    },
+    {
+      "say": "The words have a label.",
+      "select": "label[for=\"symptoms-description\"]",
+      "count": 1
+    },
+    {
+      "say": "What was said can be taken away, by name.",
+      "select": "button[name=\"remove\"][value=\"0\"][aria-label=\"Take away: A tight feeling when I climb stairs\"]",
+      "count": 1
+    },
+    {
+      "say": "With nothing said there is nothing to send.",
+      "state": "new",
+      "select": "button[value=\"send\"]",
+      "absent": true
+    },
+    {
+      "say": "What can only be read has nothing to fill in.",
+      "state": "read-only",
+      "select": "input, textarea, button",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"symptom-checker\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This form"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"symptom-checker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This form"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"symptom-checker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

@@ -889,6 +889,10 @@
    ".mb-8{margin-bottom:2.0625rem}"
   ],
   [
+   "mb-12",
+   ".mb-12{margin-bottom:calc(var(--spacing) * 12)}"
+  ],
+  [
    "mb-[calc(env(safe-area-inset-bottom,0px)+0.5625rem)]",
    ".mb-\\[calc\\(env\\(safe-area-inset-bottom\\,0px\\)\\+0\\.5625rem\\)\\]{margin-bottom:calc(env(safe-area-inset-bottom,0px) + .5625rem)}"
   ],

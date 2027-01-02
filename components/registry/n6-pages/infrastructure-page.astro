@@ -1,0 +1,41 @@
+---
+/**
+ * InfrastructurePage — The page that says how everything an organization runs is doing:
+ * first in one sentence, then each service.
+ *
+ * The markup is the Rust build's own (`infrastructure-page.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/infrastructure-page.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** The services, as `service-health-card` takes them. */
+  services?: { name: string; status: "operational" | "degraded" | "outage" | "maintenance"; href?: string; uptime?: string; latency?: number; message?: string }[];
+  /** The page's `<h1>`. */
+  title?: string;
+  /** One line about it. */
+  description?: string;
+  /** The shell round it has the page's `<main>` already. */
+  inShell?: boolean;
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `allWell` ("Everything works"), `someWrong` ("{n} of {all} need a look"), `services` ("Services"), `incidents` ("Incidents"), `resources` ("Resources"), `deployments` ("Deployments"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const slots = await filled(Astro.slots, ["incidents", "resources", "deployments", "default", "actions"]);
+const html = draw("infrastructure-page", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

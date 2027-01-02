@@ -1,0 +1,89 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-site.css: the Mzizi look of the small parts every page of a website has: the
+ * words at the top of a page or of a band, the trail to the page, and the links to an
+ * organization's profiles elsewhere.
+ *
+ * It targets the attributes that site-section-header, site-breadcrumb,
+ * discover-breadcrumb and site-social-icon emit in Rust, and reads values only from
+ * tokens.css. Load it once.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --font-family-serif --foreground --fs-body --fs-display --fs-h1 --fs-h2 --fs-h3
+ *   --fs-small --muted-foreground --r-full --ring --size-control-icon --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The top of a page or a band ──────────────────────────────────────────── */
+
+[data-slot="section-header"] {
+  max-width: 42rem;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  & > * { margin: 0; }
+  & a { color: inherit; text-underline-offset: 0.1875rem; }
+  & a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &[data-align="center"] { margin-inline: auto; text-align: center; }
+}
+[data-slot="section-eyebrow"] {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-slot="section-title"] {
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.3; /* mzizi-spacing-exempt: a heading, not body text */
+  text-wrap: balance;
+  &[data-size="display"] { font-size: var(--fs-display); line-height: 1.2; } /* mzizi-spacing-exempt: a heading, not body text */
+  &[data-size="h1"] { font-size: var(--fs-h1); }
+  &[data-size="h3"] { font-size: var(--fs-h3); }
+}
+[data-slot="section-eyebrow"] + [data-slot="section-title"] { margin-block-start: 0.4375rem; }
+[data-slot="section-lead"] {
+  margin-block-start: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ── The trail ────────────────────────────────────────────────────────────── */
+
+/* A long name wraps under the trail, so the way back is never cut off. */
+:is([data-slot="breadcrumb"], [data-slot="discover-breadcrumb"]) {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & > ol { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5625rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: a line of links */
+  & li { display: inline-flex; align-items: center; gap: 0.5625rem; min-width: 0; }
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-floor);
+    color: inherit;
+    text-decoration: none;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (hover: hover) { &:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.1875rem; } }
+  }
+  & [aria-current="page"] { color: var(--foreground); }
+}
+
+/* ── A profile elsewhere ──────────────────────────────────────────────────── */
+
+[data-slot="social-icon"] {
+  position: relative;
+  display: inline-grid;
+  box-sizing: border-box;
+  place-items: center;
+  width: var(--size-control-icon);
+  height: var(--size-control-icon);
+  border-radius: var(--r-full);
+  color: var(--muted-foreground);
+  /* The region a finger can reach is larger than the circle. */
+  &::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--target-floor)); height: max(100%, var(--target-floor)); translate: -50% -50%; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); } }
+}

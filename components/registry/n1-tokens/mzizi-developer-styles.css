@@ -1,0 +1,400 @@
+/* GENERATED from styles/pattern/mzizi-developer.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-developer.css: the Mzizi look of what people who build need: code, a key, an
+ * endpoint, settings, a flag, data, a schema, logs, and the pages that hold them.
+ *
+ * It targets the attributes that code-block, code-tabs, code-editor, api-key-display,
+ * api-usage-meter, audit-log-entry, deployment-status-card, endpoint-card, env-editor,
+ * feature-flag-toggle, json-viewer, log-viewer, node-status-card, schema-viewer,
+ * service-health-card, webhook-card, api-explorer-page, console-dashboard-page,
+ * infrastructure-page and logs-page emit in Rust, and reads values only from
+ * tokens.css. Load it once, after mzizi-records.css. Nothing in it moves.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --card --destructive-text
+ *   --font-family-mono --foreground --fs-body --fs-code --fs-small --input
+ *   --mineral-cobalt-text --mineral-malachite-text --mineral-tanzanite-text
+ *   --muted-foreground --primary --primary-foreground --r-full --r-md --r-sm --r-xs
+ *   --radius-unit --ring --size-field --status-danger-container
+ *   --status-danger-on-container --status-info-container --status-info-on-container
+ *   --status-success-container --status-success-on-container
+ *   --status-warning-container --status-warning-on-container --status-warning-text
+ *   --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Code ──────────────────────────────────────────────────────────────────── */
+
+[data-slot="code-block"]:not([data-loading]):has(> [data-slot="code-lines"]),
+[data-slot="code-editor"]:not([data-loading]):has(> [data-slot="code-write"]) { gap: 0; padding: 0; overflow: hidden; } /* mzizi-spacing-exempt: its head and its code carry the inset, so the code has the whole width */
+[data-slot="code-head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: the words of one line */
+  min-width: 0;
+  min-height: 2.8125rem;
+  padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: a bar with a height of its own */
+  & > [data-slot="mzizi-copy-button"] { margin-inline-start: auto; }
+}
+[data-slot="code-file"] { min-width: 0; font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+[data-slot="code-lines"] {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 0.875rem;
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-code);
+  line-height: 1.5;
+  tab-size: 2;
+  overflow-wrap: normal;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  & > code { display: block; width: max-content; min-width: 100%; font: inherit; counter-reset: line; }
+}
+/* The number is drawn, and not written, so it is not copied with the code. */
+[data-numbers] [data-slot="code-line"]::before,
+[data-slot="code-gutter"] > span::before {
+  counter-increment: line;
+  content: counter(line);
+  content: counter(line) / "";
+  display: inline-block;
+  min-width: 1.3125rem;
+  margin-inline-end: 0.875rem;
+  color: var(--muted-foreground);
+  text-align: end;
+  user-select: none;
+}
+[data-slot="code-tabs"] { min-width: 0; &[data-loading] { display: grid; gap: 0.875rem; } }
+[data-slot="code-write"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+[data-slot="code-gutter"] { display: block; padding-block: 0.875rem; padding-inline-start: 0.4375rem; counter-reset: line; & > span { display: block; } } /* mzizi-spacing-exempt: a column of numbers */
+[data-slot="code-field"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.875rem;
+  padding-inline-start: 0; /* mzizi-spacing-exempt: the numbers beside it carry the inset */
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  scrollbar-width: thin;
+  resize: none;
+  tab-size: 2;
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+}
+[data-slot="code-editor"] > :is([data-slot="part-error"], [data-slot="record-note"]) { padding: 0.5625rem 0.875rem; } /* mzizi-spacing-exempt: a line under the code */
+
+/* ── A key and what was used ───────────────────────────────────────────────── */
+
+[data-slot="api-key"] {
+  min-width: 0;
+  & > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: the words of one line, which has a height of its own */
+    min-height: 2.8125rem;
+    border-radius: var(--radius-unit);
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  & code { font-family: var(--font-family-mono); font-size: var(--fs-code); }
+  &[open] :is([data-slot="api-key-show"], [data-slot="api-key-hidden"]), &:not([open]) [data-slot="api-key-hide"] { display: none; }
+}
+:is([data-slot="api-key-show"], [data-slot="api-key-hide"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  & > svg { width: 1.0625rem; height: 1.0625rem; }
+  [data-slot="api-key"] > summary:hover > & { text-decoration-line: underline; text-underline-offset: 0.1875rem; }
+}
+[data-slot="api-key-whole"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  padding: 0.875rem;
+  border-radius: var(--r-md);
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  & > code { flex: 1 1 10.5rem; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+}
+[data-slot="usage-shown"] { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+[data-slot="audit-what"] { margin: 0; & > strong { font-weight: 600; } & > code { font-family: var(--font-family-mono); font-size: var(--fs-code); } }
+
+/* ── An endpoint ───────────────────────────────────────────────────────────── */
+
+[data-slot="method"] {
+  display: inline-block;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 4.375rem;
+  padding: 0.1875rem 0.5625rem; /* mzizi-spacing-exempt: a pill */
+  border-radius: var(--r-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-code);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  &[data-tone="info"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  &[data-tone="good"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  &[data-tone="warning"] { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  &[data-tone="bad"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+[data-slot="endpoint-at"] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4375rem 0.875rem; min-width: 0; }
+:is([data-slot="endpoint-path"], [data-slot="webhook-url"], [data-slot="flag-name"]) {
+  flex: 1 1 8.75rem;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-deprecated] [data-slot="endpoint-path"] { color: var(--muted-foreground); text-decoration-line: line-through; }
+
+/* ── Settings and flags ────────────────────────────────────────────────────── */
+
+[data-slot="env-editor"] { container: env-editor / inline-size; }
+[data-slot="env-rows"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: the card round it carries the inset */
+/* On a narrow card the name has its own line and its value the next, so neither is cut. */
+[data-slot="env-row"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4375rem 0.5625rem;
+  min-width: 0;
+  & > [data-slot="env-field"] { grid-column: 1; }
+  & > [data-slot="button"] { grid-row: 1; grid-column: 2; }
+  &:not(:has(> [data-slot="button"])) { grid-template-columns: minmax(0, 1fr); }
+}
+@container env-editor (min-width: 35rem) {
+  [data-slot="env-row"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 2.8125rem;
+    & > [data-slot="env-field"] { grid-column: auto; }
+    & > [data-slot="button"] { grid-column: 3; }
+    &:not(:has(> [data-slot="button"])) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 2.8125rem; }
+  }
+}
+:is([data-slot="env-field"], [data-slot="flag-percent"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-field);
+  margin: 0;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-full);
+  background-color: var(--input);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:read-only { border-color: var(--border); background-color: transparent; }
+}
+[data-slot="env-field"] { font-family: var(--font-family-mono); }
+[data-slot="env-new"] { min-width: 0; margin: 0; padding: 0; border: 0; & > legend { margin-block-end: 0.4375rem; } } /* mzizi-spacing-exempt: the card round it carries the inset */
+[data-slot="flag-places"] { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: the card round it carries the inset */
+[data-slot="flag-place"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  min-height: 2.8125rem;
+  min-width: 0;
+  & > span:first-child { min-width: 0; }
+  & > form { flex-shrink: 0; margin: 0; }
+}
+[data-slot="flag-switch"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: it has a height of its own */
+  border: 0;
+  border-radius: var(--radius-unit);
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="flag-track"] {
+  position: relative;
+  order: 1;
+  box-sizing: border-box;
+  width: 2.625rem;
+  height: 1.5rem;
+  border: 2px solid var(--border-control);
+  border-radius: var(--r-full);
+  background-color: var(--card);
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.1875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-block: auto;
+    border-radius: 50%;
+    background-color: var(--border-control);
+  }
+  [aria-checked="true"] > & {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    &::before { inset-inline: auto 0.1875rem; background-color: var(--primary-foreground); }
+  }
+  @media (forced-colors: active) { &::before { background-color: CanvasText; } }
+}
+[data-slot="flag-rollout"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.875rem;
+  margin: 0;
+  & > label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5625rem; }
+}
+[data-slot="flag-percent"] { width: 6.125rem; }
+
+/* ── Data and a schema ─────────────────────────────────────────────────────── */
+
+:is([data-slot="json-viewer"], [data-slot="schema-viewer"]) {
+  & ul { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: the card round it carries the inset */
+  & ul ul { padding-inline-start: 1.3125rem; }
+  & summary {
+    min-height: var(--target-floor);
+    border-radius: var(--r-xs);
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+}
+[data-slot="json-viewer"] > ul {
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-code);
+  & li { min-width: 0; padding-block: 0.1875rem; } /* mzizi-spacing-exempt: a line of data */
+  & summary { align-content: center; }
+}
+[data-slot="json-key"] { font-weight: 600; }
+[data-slot="json-count"] { color: var(--muted-foreground); }
+/* What kind of value it is can be read from it as well: words stand in quotes. */
+[data-slot="json-value"] {
+  &[data-kind="text"] { color: var(--mineral-malachite-text); }
+  &[data-kind="number"] { color: var(--mineral-cobalt-text); }
+  &[data-kind="boolean"] { color: var(--mineral-tanzanite-text); }
+  &[data-kind="null"] { color: var(--muted-foreground); }
+}
+[data-slot="schema-field"] { min-width: 0; padding-block: 0.5625rem; & + & { border-block-start: 1px solid var(--border); } } /* mzizi-spacing-exempt: a line of a list */
+summary[data-slot="schema-line"] { align-content: center; }
+[data-slot="schema-key"] { font-family: var(--font-family-mono); font-size: var(--fs-code); font-weight: 600; }
+[data-slot="schema-type"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="schema-needed"] { font-size: var(--fs-small); font-weight: 600; }
+
+/* ── Logs ──────────────────────────────────────────────────────────────────── */
+
+[data-slot="log-choices"] { display: flex; flex-wrap: wrap; gap: 0.5625rem; min-width: 0; margin: 0; padding: 0; border: 0; list-style: none; } /* mzizi-spacing-exempt: each choice carries its own inset */
+[data-slot="log-choice"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  text-decoration-line: none;
+  cursor: pointer;
+  & > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  &:is(:focus-visible, :has(:focus-visible)) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:is([aria-current], :has(:checked)) { background-color: var(--foreground); box-shadow: none; color: var(--background); font-weight: 500; }
+  @media (forced-colors: active) { outline: 1px solid; &:is([aria-current], :has(:checked)) { outline-width: 3px; } }
+}
+@media (min-width: 64rem) and (pointer: fine) { [data-slot="log-choice"] { min-height: 2.0625rem; } }
+[data-slot="log-count"] { font-variant-numeric: tabular-nums; }
+[data-slot="log-lines"] {
+  overflow-y: auto;
+  max-height: 70dvh;
+  scrollbar-width: thin;
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-code);
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  & > ol { margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: the card round it carries the inset */
+}
+/* The time and the level are one line, and the message has the whole width under them on a phone. */
+[data-slot="log-viewer"]:not([data-loading]) { container: log-viewer / inline-size; }
+[data-slot="log-line"] {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.875rem;
+  padding-block: 0.4375rem; /* mzizi-spacing-exempt: a line of a log */
+  & + & { border-block-start: 1px solid var(--border); }
+}
+[data-slot="log-time"] { flex-shrink: 0; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+[data-slot="log-level"] {
+  flex-shrink: 0;
+  min-width: 4.375rem;
+  color: var(--muted-foreground);
+  [data-level="warn"] > & { color: var(--status-warning-text); font-weight: 600; }
+  [data-level="error"] > & { color: var(--destructive-text); font-weight: 600; }
+}
+[data-slot="log-message"] { flex: 1 1 100%; min-width: 0; }
+@container log-viewer (min-width: 42rem) { [data-slot="log-message"] { flex: 1 1 0; } }
+[data-slot="log-viewer"]:has([value="debug"]:checked) [data-slot="log-line"]:not([data-level="debug"]),
+[data-slot="log-viewer"]:has([value="info"]:checked) [data-slot="log-line"]:not([data-level="info"]),
+[data-slot="log-viewer"]:has([value="warn"]:checked) [data-slot="log-line"]:not([data-level="warn"]),
+[data-slot="log-viewer"]:has([value="error"]:checked) [data-slot="log-line"]:not([data-level="error"]) { display: none; }
+
+/* ── The pages ─────────────────────────────────────────────────────────────── */
+
+[data-slot="endpoint-list"] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.4375rem; min-width: 0; & > ul { margin: 0; padding: 0; list-style: none; } } /* mzizi-spacing-exempt: each link carries its own inset */
+[data-slot="endpoint-link"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1875rem 0.5625rem; /* mzizi-spacing-exempt: the words of one line, which has a height of its own */
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  padding: 0.4375rem 0.5625rem; /* mzizi-spacing-exempt: a line of a list of links */
+  border-radius: var(--r-md);
+  color: inherit;
+  text-decoration-line: none;
+  & > code { flex: 1 1 7rem; min-width: 0; font-family: var(--font-family-mono); font-size: var(--fs-code); overflow-wrap: anywhere; }
+  &[aria-current] { background-color: color-mix(in oklab, var(--foreground) 7%, transparent); font-weight: 600; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 7%, transparent); } }
+  @media (forced-colors: active) { &[aria-current] { outline: 2px solid; } }
+}
+[data-slot="explorer-body"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; min-width: 0; }
+[data-slot="explorer-parts"] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.75rem; min-width: 0; }
+@container record-page (min-width: 56rem) { [data-slot="explorer-body"] { grid-template-columns: 19.25rem minmax(0, 1fr); } }
+[data-slot="infrastructure-now"] { & > [data-slot="record-state"] { font-size: var(--fs-body); } }
+/* The page has its own choice of lines, so the viewer in it drops its one. */
+[data-slot="log-tools"]:has([data-slot="log-choices"]) ~ * [data-slot="log-choices"], [data-slot="log-tools"]:has([data-slot="log-choices"]) ~ [data-slot="log-viewer"] [data-slot="log-choices"] { display: none; }
+[data-slot="log-tools"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem; min-width: 0; & > * { min-width: 0; } }
+[data-slot="log-search"] { flex: 1 1 17.5rem; }
+[data-slot="log-live"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5625rem 0.875rem; }

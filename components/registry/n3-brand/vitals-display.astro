@@ -1,0 +1,42 @@
+---
+/**
+ * VitalsDisplay — What was measured of somebody's body: each with its number, its unit
+ * and, where it is known, whether it is as it should be.
+ *
+ * The markup is the Rust build's own (`vitals-display.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/vitals-display.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-health.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What was measured. `status` is for the app to give: it is never worked out from the number. */
+  vitals: { label: string; value: number | string; unit?: string; status?: "normal" | "warning" | "critical"; trend?: "up" | "down" | "stable" }[];
+  /** What it is called. */
+  title?: string;
+  /** When it was measured, in short words. */
+  lastUpdated?: string;
+  /** How the reader writes a number. */
+  locale?: string;
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `updated` ("Measured {when}"), `normal` ("As it should be"), `warning` ("Have it looked at"), `critical` ("Get help now"), `up` ("Going up"), `down` ("Going down"), `stable` ("Steady"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("vitals-display", Astro.props);
+---
+
+<Fragment set:html={html} />

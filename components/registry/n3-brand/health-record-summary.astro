@@ -1,0 +1,49 @@
+---
+/**
+ * HealthRecordSummary — The few things of somebody's health record that whoever helps
+ * them has to know first: what they can't take, what they live with, what they take and
+ * when they were last seen.
+ *
+ * The markup is the Rust build's own (`health-record-summary.rs`): this file only puts
+ * it in the page, and has none of its own. What it does, and what each slot is for, is
+ * in `contracts/ui/health-record-summary.contract.json`. It carries no class: the look
+ * is in `styles/pattern/mzizi-health.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it is called. */
+  title?: string;
+  /** What they can't take. It comes first. Without it, it says that it is not known, and never that there are none. */
+  allergies?: string[];
+  /** Somebody asked, and there are none. */
+  noAllergies?: boolean;
+  /** What they live with. */
+  conditions?: string[];
+  /** How many medicines they take. */
+  activePrescriptions?: number;
+  /** When they were last seen, in short words. */
+  lastVisit?: string;
+  /** The record is kept encrypted. Say so only where it is. */
+  encrypted?: boolean;
+  /** Where the record is kept, in words of the app's own. */
+  storage?: string;
+  /** The whole record. */
+  href?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `allergies` ("Allergies"), `notKnown` ("Not known"), `none` ("None"), `conditions` ("Lives with"), `prescriptions` ("Medicines"), `lastVisit` ("Last seen"), `encrypted` ("Encrypted"), `open` ("Open the record"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("health-record-summary", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -221,3 +221,10 @@ fn plain(value_here: &str) -> String {
     // @mz textarea.mz:2:11
     return r#safe.clone();
 }
+
+impl Default for Props {
+    /// As `defaults`, with what an app has to give left empty.
+    fn default() -> Self {
+        defaults("")
+    }
+}

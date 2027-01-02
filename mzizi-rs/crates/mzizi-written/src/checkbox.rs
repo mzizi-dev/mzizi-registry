@@ -240,3 +240,10 @@ fn plain(value_here: &str) -> String {
     // @mz checkbox.mz:2:11
     return r#safe.clone();
 }
+
+impl Default for Props {
+    /// As `defaults`, with what an app has to give left empty.
+    fn default() -> Self {
+        defaults("", "")
+    }
+}

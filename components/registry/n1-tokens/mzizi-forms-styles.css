@@ -1,8 +1,8 @@
 /* GENERATED from styles/pattern/mzizi-forms.css by `pnpm sets:generate`. Edit that file. */
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-forms.css: the Mzizi look of a form: fields, boxes to tick, switches,
- * answers to choose, stars, a month of days, a filter bar and the page a person
- * makes something on.
+ * answers to choose, a question with its control, a form in a card, stars, a month
+ * of days, a filter bar and the page a person makes something on.
  *
  * It targets the attributes those parts emit, and reads values only from tokens.css.
  * Load it once in the app's global stylesheet, beside mzizi-theme.css, which draws
@@ -18,9 +18,9 @@
  *   --background --border --border-control --card --destructive --destructive-text
  *   --elevation-soft --foreground --fs-body --fs-body-lg --fs-h5 --fs-small --input
  *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
- *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta --muted-foreground
+ *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta --muted --muted-foreground
  *   --primary --primary-foreground --r-full --r-lg --r-sm --r-xs --ring --secondary
- *   --size-field --size-field-sm --space-card --space-control-gap --space-field-x
+ *   --size-control --size-field --size-field-sm --space-card --space-control-gap --space-field-x
  *   --space-label-gap --status-warning --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -28,6 +28,7 @@
 
 input[data-slot="input"]:not([class]),
 textarea[data-slot="textarea"]:not([class]),
+select[data-slot="select"]:not([class]),
 [data-slot="select-control"] {
   box-sizing: border-box;
   width: 100%;
@@ -45,7 +46,27 @@ textarea[data-slot="textarea"]:not([class]),
   &::placeholder { color: var(--muted-foreground); opacity: 1; }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
+  &[readonly] { background-color: var(--muted); }
   &[aria-invalid="true"] { border-color: var(--destructive); box-shadow: inset 0 0 0 1px var(--destructive); }
+}
+input[data-slot="input"][type="file"]:not([class]) {
+  padding-block: 0.5625rem;
+  padding-inline-start: 0.5625rem; /* mzizi-spacing-exempt: the button in it is as far from the side as from the top */
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  &::file-selector-button {
+    min-height: 1.75rem;
+    margin-inline: 0 0.5625rem;
+    padding: 0 0.875rem; /* mzizi-spacing-exempt: a word in the middle of a pill with a height of its own */
+    border: 0;
+    border-radius: var(--r-full);
+    background-color: var(--secondary);
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 500;
+    cursor: inherit;
+  }
 }
 textarea[data-slot="textarea"]:not([class]) {
   display: block;
@@ -56,13 +77,15 @@ textarea[data-slot="textarea"]:not([class]) {
   max-height: 60dvh;
   resize: vertical;
 }
-label[data-slot="label"]:not([class]) {
+label[data-slot="label"]:not([class]),
+legend[data-slot="label"]:not([class]) {
   color: var(--foreground);
   font-size: var(--fs-small);
   font-weight: 500;
   line-height: 1.5;
 }
-div[data-slot="select"] {
+div[data-slot="select"],
+[data-slot="field-select"] {
   position: relative;
   display: grid;
   min-width: 0;
@@ -77,7 +100,8 @@ div[data-slot="select"] {
     pointer-events: none;
   }
 }
-[data-slot="select-control"] {
+[data-slot="select-control"],
+select[data-slot="select"]:not([class]) {
   appearance: none;
   padding-inline-end: calc(var(--space-field-x) * 2 + 0.5625rem);
   text-overflow: ellipsis;
@@ -116,23 +140,26 @@ div[data-slot="checkbox"] > p { padding-inline-start: 1.875rem; }
   cursor: pointer;
   &:has(:disabled) { color: var(--muted-foreground); cursor: not-allowed; }
   &:has(> [data-hidden]) { justify-content: center; min-width: var(--target-floor); width: fit-content; }
-  & > input {
-    flex-shrink: 0;
-    box-sizing: border-box;
-    margin: 0;
-    border: 2px solid var(--border-control);
-    background-color: var(--card);
-    color: var(--primary-foreground);
-    appearance: none;
-    cursor: inherit;
-    &:checked { border-color: var(--primary); background-color: var(--primary); }
-    &[aria-invalid="true"] { border-color: var(--destructive); }
-    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-    &:disabled { opacity: 0.5; }
-    @media (forced-colors: active) { appearance: auto; }
-  }
 }
-[data-slot="checkbox-line"] > input {
+[data-slot="checkbox-line"] > input,
+[data-slot="switch-line"] > input,
+[data-choice] > input {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: 2px solid var(--border-control);
+  background-color: var(--card);
+  color: var(--primary-foreground);
+  appearance: none;
+  cursor: inherit;
+  &:checked { border-color: var(--primary); background-color: var(--primary); }
+  &[aria-invalid="true"] { border-color: var(--destructive); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:disabled { opacity: 0.5; }
+  @media (forced-colors: active) { appearance: auto; }
+}
+[data-slot="checkbox-line"] > input,
+[data-choice] > [data-slot="checkbox"] {
   display: grid;
   place-items: center;
   width: 1.3125rem;
@@ -147,7 +174,8 @@ div[data-slot="checkbox"] > p { padding-inline-start: 1.875rem; }
 [data-slot="switch-label"] { min-width: 0; overflow-wrap: anywhere; }
 [data-slot="checkbox-mixed"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="switch-label"] { flex: 1; }
-[data-slot="switch-line"] > input {
+[data-slot="switch-line"] > input,
+[data-choice] > [data-slot="switch"] {
   position: relative;
   width: 2.625rem;
   height: 1.5rem;
@@ -171,6 +199,7 @@ div[data-slot="checkbox"] > p { padding-inline-start: 1.875rem; }
 /* ── Answers to choose from ───────────────────────────────────────────────── */
 
 fieldset[data-slot="radio-group"],
+fieldset[data-slot="checkbox-group"],
 fieldset[data-slot="rating"],
 fieldset[data-slot="calendar"],
 [data-slot="create-covers"] {
@@ -197,7 +226,8 @@ fieldset[data-slot="calendar"],
   gap: 0.4375rem;
   [data-orientation="horizontal"] > & { display: flex; flex-wrap: wrap; gap: 0.4375rem 1.3125rem; }
 }
-[data-slot="radio-item"] {
+[data-slot="radio-item"],
+label[data-choice] {
   display: flex;
   align-items: flex-start;
   gap: 0.5625rem;
@@ -208,30 +238,120 @@ fieldset[data-slot="calendar"],
   cursor: pointer;
   &:has(:disabled) { color: var(--muted-foreground); cursor: not-allowed; }
   & > svg { flex-shrink: 0; width: 1.3125rem; height: 1lh; }
-  & > input {
-    flex-shrink: 0;
-    box-sizing: border-box;
-    width: 1.3125rem;
-    height: 1.3125rem;
-    margin: calc((1lh - 1.3125rem) / 2) 0 0;
-    font: inherit;
-    border: 2px solid var(--border-control);
-    border-radius: var(--r-full);
-    background-color: var(--card);
-    appearance: none;
-    cursor: inherit;
-    &:checked { border-color: var(--primary); background: radial-gradient(var(--primary) 0 0.3125rem, var(--card) 0.375rem); }
-    [data-invalid] & { border-color: var(--destructive); }
-    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-    &:disabled { opacity: 0.5; }
-    @media (forced-colors: active) { appearance: auto; }
-  }
+}
+[data-slot="radio-item"] > input,
+[data-choice] > [data-slot="radio"] {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 1.3125rem;
+  height: 1.3125rem;
+  margin: calc((1lh - 1.3125rem) / 2) 0 0;
+  font: inherit;
+  border: 2px solid var(--border-control);
+  border-radius: var(--r-full);
+  background-color: var(--card);
+  appearance: none;
+  cursor: inherit;
+  &:checked { border-color: var(--primary); background: radial-gradient(var(--primary) 0 0.3125rem, var(--card) 0.375rem); }
+  [data-invalid] &, &[aria-invalid="true"] { border-color: var(--destructive); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:disabled { opacity: 0.5; }
+  @media (forced-colors: active) { appearance: auto; }
 }
 [data-slot="radio-text"] { min-width: 0; overflow-wrap: anywhere; }
 [data-slot="radio-label"],
 [data-slot="radio-note"] { display: block; }
 [data-slot="radio-note"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="radio-empty"] { margin: 0; color: var(--muted-foreground); }
+
+/* ── A question with its control ──────────────────────────────────────────── */
+
+[data-slot="form-field"]:not([class]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-label-gap);
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & > fieldset { grid-template-columns: minmax(0, 1fr); }
+  & legend { padding: 0 0 0.1875rem; } /* mzizi-spacing-exempt: a name over a group with no edge */
+  /* What cannot be changed can still be read. */
+  & :is(select, [data-choice] > input):disabled { opacity: 1; }
+  & select:disabled { background-color: var(--muted); color: var(--foreground); cursor: default; }
+  & [data-choice] > :disabled:checked { border-color: var(--muted-foreground); background-color: var(--muted-foreground); color: var(--card); }
+  & [data-choice] > [data-slot="radio"]:disabled:checked { background: radial-gradient(var(--muted-foreground) 0 0.3125rem, var(--card) 0.375rem); }
+}
+[data-slot="field-required"] { color: var(--muted-foreground); font-weight: 400; }
+[data-slot="field-empty"] { margin: 0; color: var(--muted-foreground); }
+label[data-choice]:not([class]) {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  & > [type="checkbox"] { margin-block-start: calc((1lh - 1.3125rem) / 2); font: inherit; }
+  & > [data-slot="switch"] { margin-block-start: calc((1lh - 1.5rem) / 2); }
+  & > span { min-width: 0; }
+}
+[data-slot="choice-hint"] { display: block; color: var(--muted-foreground); font-size: var(--fs-small); }
+/* As many columns as were asked for, and fewer where the words would have no room. */
+[data-slot="choices"]:not([class]) {
+  display: grid;
+  gap: 0.4375rem 1.3125rem;
+  &[data-columns="2"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(12.25rem, (100% - 1.3125rem) / 2)), 1fr)); }
+  &[data-columns="3"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(12.25rem, (100% - 2.625rem) / 3)), 1fr)); }
+}
+
+/* ── A form in a card ─────────────────────────────────────────────────────── */
+
+[data-slot="form-layout"]:not([class]) {
+  container: mzizi-form / inline-size;
+  display: grid;
+  gap: 1.3125rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-card);
+  border-radius: var(--r-lg);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3125rem; min-width: 0; margin: 0; }
+  & > form > [data-slot="alert"] {
+    display: grid;
+    gap: 0.1875rem; /* mzizi-spacing-exempt: a title and its own line */
+    padding: 0.875rem;
+    border-radius: var(--r-lg);
+    background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+    @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  }
+  & [data-slot="alert-title"] { color: var(--destructive-text); font-weight: 600; }
+}
+[data-slot="form-head"] { display: grid; gap: 0.1875rem; min-width: 0; } /* mzizi-spacing-exempt: a title and its own line */
+[data-slot="form-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+[data-slot="form-description"] { max-width: 42rem; margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); }
+/* Two beside each other where each has room for its words, at any size of text. */
+[data-slot="form-fields"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17.5rem, (100% - 1.3125rem) / 2)), 1fr));
+  gap: 1.3125rem;
+  min-width: 0;
+  & > [data-wide] { grid-column: 1 / -1; }
+}
+[data-slot="form-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem;
+  /* On a phone the buttons share the width of the form. */
+  @container mzizi-form (max-width: 26.25rem) {
+    & > * { flex: 1 1 8.75rem; min-width: 0; max-width: 100%; }
+    & > [data-slot="button"] { height: auto; min-height: var(--size-control); padding-block: 0.4375rem; white-space: normal; } /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+  }
+}
 
 /* ── Stars ────────────────────────────────────────────────────────────────── */
 

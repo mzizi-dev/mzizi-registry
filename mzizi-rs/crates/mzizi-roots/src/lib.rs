@@ -57,6 +57,7 @@ pub mod event;
 pub mod kit;
 pub mod node;
 mod parts;
+pub mod record;
 pub mod styles;
 mod written;
 

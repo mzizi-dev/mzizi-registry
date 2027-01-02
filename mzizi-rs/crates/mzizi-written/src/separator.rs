@@ -134,3 +134,10 @@ fn plain(value: &str) -> String {
     // @mz separator.mz:2:11
     return r#safe.clone();
 }
+
+impl Default for Props {
+    /// As `defaults`, with what an app has to give left empty.
+    fn default() -> Self {
+        defaults()
+    }
+}

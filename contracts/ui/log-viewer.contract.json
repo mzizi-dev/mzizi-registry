@@ -1,0 +1,313 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/log-viewer",
+  "title": "LogViewer",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The lines a program wrote, each with its time and how much it matters, and a choice of which to see.",
+  "implementations": {
+    "astro": {
+      "registry": "log-viewer",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/LogViewer.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "log-viewer",
+      "identity": "contract"
+    },
+    "related": ["log-viewer"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "log",
+      "description": "Unique on the page."
+    },
+    {
+      "name": "entries",
+      "type": "{ level: \"debug\" | \"info\" | \"warn\" | \"error\"; message: string; timestamp: string }[]",
+      "required": true,
+      "description": "The lines, in their order."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No lines yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "What the program writes shows up here.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `all` (\"All\"), `levels` (\"Which lines to show\"), `debug` (\"Debug\"), `info` (\"Info\"), `warn` (\"Warning\"), `error` (\"Error\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The choice is made by the style sheet, so it needs no script: a line that is not chosen is not shown and not read out.",
+    "Only the kinds that are there can be chosen, each with how many there are.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "api",
+        "entries": [
+          {
+            "level": "info",
+            "message": "Started on port 8787",
+            "timestamp": "09:12:01"
+          },
+          {
+            "level": "debug",
+            "message": "Cache warm: 214 places",
+            "timestamp": "09:12:02"
+          },
+          {
+            "level": "warn",
+            "message": "Slow answer from the map service: 1,240 ms",
+            "timestamp": "09:14:30"
+          },
+          {
+            "level": "error",
+            "message": "No answer from the map service after 3 tries",
+            "timestamp": "09:14:41"
+          }
+        ]
+      }
+    },
+    "same": {
+      "description": "All lines matter as much: there is nothing to choose.",
+      "props": {
+        "id": "b",
+        "entries": [
+          {
+            "level": "info",
+            "message": "<b>Done</b>",
+            "timestamp": "09:20:00"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No lines.",
+      "props": {
+        "entries": []
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "c",
+        "entries": [
+          {
+            "level": "info",
+            "message": "Yatanga",
+            "timestamp": "09:12"
+          },
+          {
+            "level": "error",
+            "message": "Yakundikana",
+            "timestamp": "09:13"
+          }
+        ],
+        "words": {
+          "all": "Zvose",
+          "error": "Kukanganisa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "radio", "region", "list"],
+    "keyboard": [
+      "The arrow keys choose which lines to see. Tab reaches the lines, and the arrow keys scroll them."
+    ],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10", "2.1.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: which lines are chosen.",
+    "statusColours": ["cobalt", "gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "A long line wraps under its time, so nothing scrolls sideways."
+  ],
+  "contract": "contract\n  slot is \"log-viewer\"\n  when default shows span \"Started on port 8787\"\n  when default shows label \"All\"\n  when default shows label \"Error\"\n  when empty shows h3 \"No lines yet\"\n  when language shows label \"Zvose\"\nend",
+  "checks": [
+    {
+      "say": "Which to see is one choice, with a name.",
+      "select": "fieldset > legend",
+      "count": 1
+    },
+    {
+      "say": "All of them at first, then each kind that is there.",
+      "select": "input[type=\"radio\"][name=\"api-level\"]",
+      "count": 5
+    },
+    {
+      "say": "All is chosen.",
+      "select": "input[value=\"all\"][checked]",
+      "count": 1
+    },
+    {
+      "say": "How much a line matters is a word.",
+      "select": "li[data-level=\"error\"] > [data-slot=\"log-level\"]",
+      "count": 1,
+      "text": "Error"
+    },
+    {
+      "say": "The lines can be scrolled with the keyboard.",
+      "select": "[role=\"region\"][tabindex=\"0\"]",
+      "count": 1
+    },
+    {
+      "say": "With one kind there is no choice.",
+      "state": "same",
+      "select": "fieldset",
+      "absent": true
+    },
+    {
+      "say": "Markup in a line is never run.",
+      "state": "same",
+      "select": "b",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"log-viewer\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Log"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"log-viewer\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Log"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"log-viewer\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

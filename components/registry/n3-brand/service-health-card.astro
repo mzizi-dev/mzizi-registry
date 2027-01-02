@@ -1,0 +1,44 @@
+---
+/**
+ * ServiceHealthCard — One service in a list: how it is doing in a word, how much of the
+ * time it answers and how fast.
+ *
+ * The markup is the Rust build's own (`service-health-card.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/service-health-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The service. */
+  name: string;
+  /** How it is doing. It is always a word. */
+  status?: "unknown" | "operational" | "degraded" | "outage" | "maintenance";
+  /** Its own page. */
+  href?: string;
+  /** How much of the time it answered, as words: "99.98%". */
+  uptime?: string;
+  /** How long an answer takes, in milliseconds. */
+  latency?: number;
+  /** What is going on. */
+  message?: string;
+  /** How the reader writes a number. */
+  locale?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `uptime` ("Uptime"), `latency` ("Answers in"), `unknown` ("Not known"), `operational` ("Working"), `degraded` ("Slow or failing"), `outage` ("Not working"), `maintenance` ("Being worked on"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("service-health-card", Astro.props);
+---
+
+<Fragment set:html={html} />
