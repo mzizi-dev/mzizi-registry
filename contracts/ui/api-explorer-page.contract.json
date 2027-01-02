@@ -1,0 +1,283 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/api-explorer-page",
+  "title": "ApiExplorerPage",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The page where an API is tried: the list of what it can be asked, what to send, and what came back.",
+  "implementations": {
+    "astro": {
+      "registry": "api-explorer-page",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ApiExplorerPage.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "api-explorer-page",
+      "identity": "contract"
+    },
+    "related": ["api-explorer-page"]
+  },
+  "props": [
+    {
+      "name": "endpoints",
+      "type": "{ method: \"GET\" | \"POST\" | \"PUT\" | \"PATCH\" | \"DELETE\"; path: string; href: string; current?: boolean }[]",
+      "required": false,
+      "default": [],
+      "description": "What it can be asked. `current` is the one that is open."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "API explorer",
+      "description": "The page's `<h1>`."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line about it."
+    },
+    {
+      "name": "inShell",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The shell round it has the page's `<main>` already."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `endpoints` (\"Endpoints\"), `noEndpoints` (\"Nothing to ask yet\"), `signIn` (\"Sign in\"), `request` (\"Request\"), `response` (\"Response\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [
+    {
+      "name": "auth",
+      "description": "How the reader signs in."
+    },
+    {
+      "name": "request",
+      "description": "What to send."
+    },
+    {
+      "name": "response",
+      "description": "What came back."
+    },
+    {
+      "name": "default",
+      "description": "More."
+    },
+    {
+      "name": "actions",
+      "description": "What can be done, beside the heading."
+    }
+  ],
+  "behaviour": [
+    "Each thing it can be asked has its own address, so it can be sent to somebody.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Farms API",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/v1/farms",
+            "href": "/try/farms",
+            "current": true
+          },
+          {
+            "method": "POST",
+            "path": "/v1/farms",
+            "href": "/try/new-farm"
+          }
+        ]
+      },
+      "slots": {
+        "auth": "<p id='a'>Signed in</p>",
+        "request": "<p id='q'>No fields</p>",
+        "response": "<p id='r'>200 OK</p>"
+      }
+    },
+    "bare": {
+      "description": "Nothing to ask yet.",
+      "props": {}
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "API",
+        "words": {
+          "endpoints": "Zvinobvunzwa",
+          "noEndpoints": "Hapana"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["main", "navigation", "region", "heading"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": ["aria-current=\"page\" is on the one that is open."],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["cobalt", "malachite", "gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "The list stands over the rest on a phone, and beside it from 64rem."
+  ],
+  "contract": "contract\n  slot is \"api-explorer-page\"\n  when default shows h1 \"Farms API\"\n  when default shows h2 \"Endpoints\"\n  when default shows h2 \"Request\"\n  when default shows h2 \"Response\"\n  when bare shows h1 \"API explorer\"\n  when bare shows p \"Nothing to ask yet\"\n  when language shows h2 \"Zvinobvunzwa\"\nend",
+  "checks": [
+    {
+      "say": "What it can be asked is a named list of links.",
+      "select": "nav[aria-label=\"Endpoints\"] li > a",
+      "count": 2
+    },
+    {
+      "say": "The one that is open is marked.",
+      "select": "a[aria-current=\"page\"][href=\"/try/farms\"]",
+      "count": 1
+    },
+    {
+      "say": "Each part has its name.",
+      "select": "section[aria-label=\"Request\"] #q",
+      "count": 1
+    },
+    {
+      "say": "A part with nothing in it is not there.",
+      "state": "bare",
+      "select": "section",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"api-explorer-page\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This API"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"api-explorer-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This API"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"api-explorer-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

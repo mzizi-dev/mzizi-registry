@@ -1,0 +1,292 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/code-editor",
+  "title": "CodeEditor",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A small field to write code in, such as a query or a setting, with numbers for its lines. It is a text field, so it works everywhere.",
+  "implementations": {
+    "astro": {
+      "registry": "code-editor",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CodeEditor.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "code-editor",
+      "identity": "contract"
+    },
+    "related": ["code-editor"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "editor",
+      "description": "Unique on the page."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "code",
+      "description": "What it is called in the form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "The code."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "description": "The language it is in, in words."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "What the empty field says."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "A line under it."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with it."
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It can be read and not changed."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "default": 7,
+      "description": "How many lines it shows at least."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Tab leaves the field, as in every other one, so nobody is held in it.",
+    "A long line scrolls inside the field.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "query",
+        "name": "query",
+        "label": "Query",
+        "value": "select name\nfrom farms",
+        "language": "SQL",
+        "hint": "It reads and never changes anything."
+      }
+    },
+    "wrong": {
+      "description": "Something is wrong with it.",
+      "props": {
+        "id": "query",
+        "label": "Query",
+        "value": "selct",
+        "error": "There is no word \"selct\". Did you mean \"select\"?"
+      }
+    },
+    "empty": {
+      "description": "Nothing written yet.",
+      "props": {
+        "id": "q2",
+        "label": "Query",
+        "placeholder": "select …"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "q3",
+        "label": "Mubvunzo"
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["textbox"],
+    "keyboard": ["It is a text field. Tab leaves it."],
+    "focus": ["The whole field shows the focus."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.2", "3.3.1", "3.3.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--ring`. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"code-editor\"\n  when default shows label \"Query\"\n  when default shows textarea \"select name\"\n  when default shows p \"It reads and never changes anything.\"\n  when wrong shows p \"Did you mean\"\nend",
+  "checks": [
+    {
+      "say": "The field has its label.",
+      "select": "label[for=\"query\"]",
+      "count": 1
+    },
+    {
+      "say": "It is never corrected as if it were a letter.",
+      "select": "textarea[spellcheck=\"false\"][autocapitalize=\"off\"]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong belongs to the field.",
+      "state": "wrong",
+      "select": "textarea[aria-invalid=\"true\"][aria-describedby=\"query-told\"]",
+      "count": 1
+    },
+    {
+      "say": "The numbers are for the eye only.",
+      "select": "[data-slot=\"code-gutter\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"code-editor\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Code"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"code-editor\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Code"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"code-editor\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "It colors no words of the language, and a new line gets its number once the page is drawn again where there are more lines than `rows`.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

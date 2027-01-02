@@ -1,0 +1,42 @@
+---
+/**
+ * SymptomChecker — Where somebody writes down what they feel, for whoever will see
+ * them: where, what, how bad it is and for how long. It gives no opinion of its own.
+ *
+ * The markup is the Rust build's own (`symptom-checker.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/symptom-checker.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-health.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page. */
+  id?: string;
+  /** What it is called. */
+  title?: string;
+  /** What they said so far. */
+  symptoms?: { region: "head" | "chest" | "abdomen" | "limbs" | "back" | "skin" | "general"; description: string; severity: 1 | 2 | 3 | 4 | 5; duration?: string }[];
+  /** What to do in an emergency. It stands first. */
+  urgent?: string;
+  /** The number to call, for a link that calls it. */
+  urgentNumber?: string;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `told` ("What you said"), `bad` ("{n} of 5"), `remove` ("Take away: {what}"), `takeAway` ("Take away"), `where` ("Where is it?"), `what` ("What is it like?"), `howBad` ("How bad is it?"), `mild` ("hardly"), `worst` ("the worst"), `howLong` ("For how long?"), `howLongHint` ("two days"), `add` ("Add this"), `send` ("Send it"), `opinion` ("It gives no opinion of its own. Whoever sees you reads what you wrote."), `head` ("Head or neck"), `chest` ("Chest"), `abdomen` ("Belly"), `limbs` ("Arms or legs"), `back` ("Back"), `skin` ("Skin"), `general` ("All over"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("symptom-checker", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -13,8 +13,14 @@
       "export": "@bundu/ui/SectionHeader.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "site-section-header", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "site-section-header",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "site-section-header",
+      "identity": "contract"
+    },
     "related": ["page-header", "discover-section", "site-section"]
   },
   "props": [
@@ -119,15 +125,19 @@
     },
     "rich": {
       "description": "Heading and lead from the slots, at h3.",
-      "props": { "as": "h3" },
+      "props": {
+        "as": "h3"
+      },
       "slots": {
-        "title": "<span class='text-primary'>Open</span> by default",
+        "title": "<em>Open</em> by default",
         "description": "Read the <a href='/charter'>charter</a>."
       }
     },
     "bare": {
       "description": "A title only: no eyebrow, no lead.",
-      "props": { "title": "Our partners" }
+      "props": {
+        "title": "Our partners"
+      }
     }
   },
   "accessibility": {
@@ -163,7 +173,9 @@
     {
       "say": "The heading defaults to an h2 at text-h2.",
       "select": "h2",
-      "attr": { "class": "font-serif text-h2 text-foreground text-balance" }
+      "attr": {
+        "class": "font-serif text-h2 text-foreground text-balance"
+      }
     },
     {
       "say": "The eyebrow.",
@@ -174,7 +186,9 @@
     {
       "say": "The lead.",
       "select": "p.text-muted-foreground",
-      "attr": { "class": "mt-4 text-body text-muted-foreground text-pretty" }
+      "attr": {
+        "class": "mt-4 text-body text-muted-foreground text-pretty"
+      }
     },
     {
       "say": "The visual size is decoupled from the level.",
@@ -188,7 +202,9 @@
       "say": "A centred eyebrow is centred and tinted.",
       "state": "centered",
       "select": "p.eyebrow",
-      "attr": { "class": "eyebrow justify-center text-primary" }
+      "attr": {
+        "class": "eyebrow justify-center text-primary"
+      }
     },
     {
       "say": "No description, no lead.",
@@ -199,7 +215,7 @@
     {
       "say": "The rich heading renders its markup.",
       "state": "rich",
-      "select": "h3.text-h3 span.text-primary",
+      "select": "h3.text-h3 em",
       "count": 1
     },
     {

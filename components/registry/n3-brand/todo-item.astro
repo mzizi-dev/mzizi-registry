@@ -1,0 +1,42 @@
+---
+/**
+ * TodoItem — One thing to do in a list: a box to tick, what it is, how soon it has to
+ * be done and when it is due.
+ *
+ * The markup is the Rust build's own (`todo-item.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/todo-item.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What is to be done. */
+  title: string;
+  /** It is done. */
+  completed?: boolean;
+  /** How soon it has to be done. Shown where it is more than `low`. */
+  priority?: "low" | "medium" | "high";
+  /** When it is due, in short words. */
+  dueDate?: string;
+  /** Its own page. */
+  href?: string;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `done` ("Done"), `todo` ("To do"), `low` ("Low"), `medium` ("Medium"), `high` ("High"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("todo-item", Astro.props);
+---
+
+<Fragment set:html={html} />

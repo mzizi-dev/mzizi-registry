@@ -1,0 +1,50 @@
+---
+/**
+ * NodeStatusCard — A machine that somebody runs for a network: whether it is there, how
+ * long it has been, how many it talks to and how full it is.
+ *
+ * The markup is the Rust build's own (`node-status-card.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/node-status-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it is called in the network. */
+  nodeId: string;
+  /** What kind of machine it is. */
+  type?: "consumer" | "business" | "infrastructure";
+  /** Whether it is there. It is always a word. */
+  status?: "offline" | "syncing" | "online";
+  /** Its own page. */
+  href?: string;
+  /** How much of the time it was there, out of 100. */
+  uptime?: number | string;
+  /** How many others it talks to. */
+  peerCount?: number;
+  /** How much of its room is used, in GB. */
+  storageUsedGB?: number | string;
+  /** How much room it has, in GB. */
+  storageTotalGB?: number | string;
+  /** What it has earned so far. */
+  nhcEarned?: number | string;
+  /** How the reader writes a number. */
+  locale?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `uptime` ("Uptime"), `peers` ("Peers"), `earned` ("Earned so far"), `storage` ("Storage"), `storageUsed` ("{used} of {total} GB"), `consumer` ("Home"), `business` ("Business"), `infrastructure` ("Infrastructure"), `offline` ("Offline"), `syncing` ("Catching up"), `online` ("Online"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("node-status-card", Astro.props);
+---
+
+<Fragment set:html={html} />
