@@ -50,6 +50,12 @@ pub mod json;
 #[path = "generated/money.rs"]
 pub mod money;
 
+pub mod number;
+
+pub mod price;
+
+#[cfg(feature = "data")]
+pub mod data;
 #[cfg(feature = "forms")]
 pub mod date;
 #[cfg(any(feature = "account", feature = "navigation"))]

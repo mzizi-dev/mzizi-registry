@@ -1,8 +1,8 @@
 //! Just enough JSON to cross from one language to another.
 //!
 //! It is here so the crate depends on nothing and a page downloads little: the whole module is a
-//! few kilobytes compiled. Numbers are integers, because nothing a part knows is a fraction: money
-//! is in minor units and the rest are counts.
+//! few kilobytes compiled. A number is whole, or an exact [`Decimal`]: money is in minor units and
+//! most of the rest are counts, and a rating of 4.3 is 4.3 and not the nearest binary fraction.
 
 use alloc::borrow::ToOwned;
 use alloc::string::String;
@@ -10,6 +10,7 @@ use alloc::vec::Vec;
 use core::fmt;
 
 use crate::Error;
+use crate::number::Decimal;
 
 /// A JSON value.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -20,6 +21,8 @@ pub enum Json {
     Bool(bool),
     /// A whole number.
     Int(i64),
+    /// A number with something after its point.
+    Decimal(Decimal),
     /// A string.
     Text(String),
     /// A list.
@@ -127,6 +130,16 @@ impl Json {
         }
     }
 
+    /// The number, whole or not, where it is one.
+    #[must_use]
+    pub const fn decimal(&self) -> Option<Decimal> {
+        match self {
+            Self::Int(n) => Some(Decimal::new(*n, 0)),
+            Self::Decimal(d) => Some(*d),
+            _ => None,
+        }
+    }
+
     /// Whether it is `true`.
     #[must_use]
     pub const fn is_true(&self) -> bool {
@@ -205,6 +218,7 @@ impl Json {
             Self::Bool(true) => out.push_str("true"),
             Self::Bool(false) => out.push_str("false"),
             Self::Int(n) => out.push_str(&digits(*n)),
+            Self::Decimal(d) => out.push_str(&d.value()),
             Self::Text(text) => write_text(out, text),
             Self::List(items) => {
                 out.push('[');
@@ -375,15 +389,38 @@ impl Reader<'_> {
                 .and_then(|n| n.checked_sub(i64::from(digit - b'0')));
             self.at += 1;
         }
+        let whole = self.at > digits;
+        // What comes after the point. Digits past what fits are past what anybody reads.
+        let mut places = 0;
+        if whole && self.take(b'.') {
+            let point = self.at;
+            while let Some(digit @ b'0'..=b'9') = self.peek() {
+                let longer = n
+                    .and_then(|n| n.checked_mul(10))
+                    .and_then(|n| n.checked_sub(i64::from(digit - b'0')));
+                if places < 18 && longer.is_some() && self.at - point == usize::from(places) {
+                    n = longer;
+                    places += 1;
+                }
+                self.at += 1;
+            }
+            if self.at == point {
+                n = None;
+            }
+        }
         if !minus {
             n = n.and_then(i64::checked_neg);
         }
-        let whole = self.at > digits && !matches!(self.peek(), Some(b'.' | b'e' | b'E'));
-        match n.filter(|_| whole) {
-            Some(n) => Ok(Json::Int(n)),
+        match n.filter(|_| whole && !matches!(self.peek(), Some(b'e' | b'E'))) {
+            Some(n) => Ok(match Decimal::new(n, places).trimmed() {
+                Decimal {
+                    units, places: 0, ..
+                } => Json::Int(units),
+                decimal => Json::Decimal(decimal),
+            }),
             None => {
                 self.at = from;
-                self.wrong("not a whole number")
+                self.wrong("not a number a part can take")
             }
         }
     }

@@ -291,6 +291,34 @@ Refs #988.
 - **`mzizi-message-box`** is one row while nothing is typed. With a microphone in `end`, the send button shows once there is something to send, so the words keep their room on a 320px phone. Attachments and notes keep the two rows.
 - **`cn()` keeps Mzizi's own text sizes.** `text-body`, `text-body-sm`, `text-caption` and the heading sizes were removed when a text colour came after them in one call, so the words took the size around them. It touched `react-tabs`, `react-tooltip`, `app-data-table`, `app-tier-status` and `discover-card`, and any app that passes one of these sizes with a colour.
 
+### Added — seventeen parts for events, places, selling, data, posts and people are built once, in Rust (2027-01-01, #978)
+
+Refs #978, #973. Astro and React server pages draw these with the same Rust a Rust app uses, and none of them needs a script: `mzizi-rsvp-button`, `mzizi-ticket-card`, `mzizi-programme-item`, `mzizi-place-card`, `mzizi-listing-card`, `mzizi-group-card`, `mzizi-review-card`, `mzizi-content-composer`, `mzizi-leaderboard-row`, `mzizi-timeline`, `stats-card`, `table`, `qr-code`, `app-bar-chart`, `avatar`, `mzizi-avatar-stack` and `mzizi-meta-tile`.
+
+- **Sixteen contracts** in `contracts/ui/`, and `app/bar-chart` 1.3.0 names its Rust build. Each of the sixteen has an `.astro` file that only asks the Rust for its markup. The React builds, and the Astro build of the bar chart, are as they were.
+- **Words keep their width.** What stands at the end of a row goes under the words before it would squeeze them, a card answers to its own width and not the window's, and on a small phone a picture stands beside the first two lines only. A name wraps, and is cut after two lines only where the card links to its page. A table of more than three columns becomes one card for each row where the columns have no room.
+- **A price is always an amount in minor units and a currency**, written for the reader's language. There is no default currency.
+- **Three stylesheets** in `styles/pattern/`: `mzizi-parts.css` (what the others share), `mzizi-cards.css` and `mzizi-data.css`. `mzizi-events.css` has the event parts.
+- **`mzizi-core`** has `number` (a decimal held exactly, so 20.1 is 20.1), `price`, `events::rsvp`, and a `data` feature with the rules of a bar chart and of the days of a timeline.
+- **`mzizi_roots::kit`** is what these parts share: a picture, a face, an icon with a fact, a name that is the card's one link. `qr-code` draws the same squares as `qr-code.ts`.
+- **The number of people is written once.** `mzizi-avatar-stack` and `mzizi-group-card` draw no `99+` beside a total that is written out.
+- **A picture that does not load leaves the letters of the name.** They lie under it in `avatar`, with no script, and the dot on an avatar always has words.
+- **Breaking, in Rust:** `avatar`, `mzizi-avatar-stack` and `mzizi-meta-tile` write no class and no inline style now, and take the props their contracts name. `avatar_variants` and the avatar's `image`, `fallback`, `badge` and `group_count` are gone: `avatar::node` draws the first three from `name`, `src` and `status`, and `avatar::group` the last. The stack and the tile moved from `mzizi_roots::brand::mzizi_avatar_stack` and `mzizi_meta_tile` to `mzizi_roots::components::avatar_stack` and `meta_tile`, which `brand` still re-exports, and the tile has no `tint`.
+- `mzizi-roots` always brings the `qrcode` encoder now, which has no dependency of its own.
+
+### Changed — eleven older Astro parts are drawn by their Rust builds, and a button that is off can be read (2027-01-01, #978)
+
+Refs #978, #973. Owner, 2027-01-01: one build for each part. No app in the organisation installs the Astro build of these eleven: `device-code`, `map-zoom`, `markdown-renderer`, `mzizi-map-sheet`, `mzizi-timeline-scrubber`, `order-summary`, `payment-method-picker`, `payment-receipt`, `payment-status`, `safe-area-frame` and `status-badge`. Each `.astro` file now only asks the Rust for its markup, and the three that change as you look (the device code, the map sheet and the time slider) keep their own small script. The React builds are as they were.
+
+- **Load their stylesheets once** in the app's global stylesheet: `mzizi-device-code.css`, `mzizi-markdown.css`, `mzizi-parts.css` (`status-badge` and `safe-area-frame`), `mzizi-payment.css` and `mzizi-map.css`. These eleven carry no class any more.
+- **A button that is off can be read.** "No places left" was the whole button at half strength. It is now ordinary words on a quiet grey, in light and dark.
+- **`status-badge` reads as a word** (contract 2.0.0, in React too): "Stable" and "Deprecated" in ordinary letters, not in capitals, and with no line through the last.
+- **A picture that does not load leaves an icon**, on the cards for a place, something for sale, a circle and a day. A small face shows one letter, so it is not cut.
+- **On a 320px phone** the map's time slider gives the time a row of its own, and a table in somebody's writing wraps its words.
+- **`markdown-renderer`:** a code block and a wide table can be reached and scrolled from the keyboard, in React too.
+- **An amount in Astro** is written for English, Shona and Ndebele readers. Any other language shows the code and spaces, as in `EUR 1 234.50`, where the browser's own rules were used before.
+- **Breaking, in Rust:** `device_code::RenderProps::new` takes the time now, its own QR code is gone for `qr_code`, and `status_badge_variants` and `STATUS_BADGE_STATUSES` are gone. `device_code` no longer needs the `ui` feature, which is empty and stays so that nothing that names it breaks.
+
 ### Added — the form parts of a console have a Rust build (2027-01-02, #401)
 
 Refs #401. Both keep their names and their contracts, and a Rust, an Astro and a React app can ask for them by name. They are plain forms that post, and need no script.

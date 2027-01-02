@@ -9,10 +9,11 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --border --border-control --card --destructive-text --elevation-soft --foreground
- *   --fs-body --fs-body-lg --fs-small --input --muted-foreground --primary
- *   --radius-unit --ring --size-field --space-card --space-control-between
- *   --space-control-gap --space-field-x --space-label-gap
+ *   --border --border-control --card --destructive-text --elevation-soft
+ *   --font-family-mono --foreground --fs-body --fs-body-lg --fs-small --input
+ *   --muted-foreground --primary --radius-unit --ring --size-control-lg --size-field
+ *   --space-card --space-card-stack --space-control-between --space-control-gap
+ *   --space-field-x --space-label-gap --status-success-text
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The card ─────────────────────────────────────────────────────────────── */
@@ -152,3 +153,124 @@
 }
 [data-slot="registration-total-amount"] { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 [data-slot="mzizi-registration-card"] > [data-slot="button"] { width: 100%; }
+
+/* ── A reply to an invitation ─────────────────────────────────────────────── */
+
+[data-slot="mzizi-rsvp-button"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-between);
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & > p { margin: 0; }
+  & > [data-slot="button"] { width: 100%; height: auto; min-height: var(--size-control-lg); padding-block: 0.4375rem; white-space: normal; text-wrap: balance; }
+}
+[data-slot="rsvp-status"] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.4375rem;
+  font-weight: 500;
+  & > svg { flex-shrink: 0; width: 1.3125rem; height: 1.5em; color: var(--muted-foreground); }
+  [data-status="confirmed"] > & > svg { color: var(--status-success-text); }
+}
+[data-slot="rsvp-left"] { color: var(--muted-foreground); font-size: var(--fs-small); text-align: center; }
+
+/* ── A ticket somebody has ────────────────────────────────────────────────── */
+
+[data-slot="mzizi-ticket-card"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-card);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & p { margin: 0; }
+}
+/* The word for its state goes above the title before it takes the title's room. */
+[data-slot="ticket-event"] { display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 0.4375rem 0.875rem; }
+[data-slot="ticket-words"] { display: flex; flex: 1 1 14rem; flex-direction: column; gap: var(--space-card-stack); min-width: 0; }
+[data-slot="ticket-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+/* A ticket is shown at a door, so it says the whole name. */
+[data-slot="ticket-title"][data-slot] { display: block; }
+[data-slot="ticket-facts"] { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.875rem; color: var(--muted-foreground); font-size: var(--fs-small); }
+/* The line it would be torn along. */
+[data-slot="ticket-entry"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.3125rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px dashed var(--border);
+  & > [data-slot="qr-code"] { flex: 0 1 10.5rem; width: 10.5rem; }
+}
+[data-slot="ticket-about"] { display: flex; flex: 1 1 9rem; flex-direction: column; gap: var(--space-card-stack); min-width: 0; }
+[data-slot="ticket-tier"] { font-weight: 600; }
+:is([data-slot="ticket-holder"], [data-slot="ticket-price"]) { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="ticket-code"] { font-family: var(--font-family-mono); font-size: var(--fs-body); font-weight: 500; }
+
+/* ── What is on an event's programme ──────────────────────────────────────── */
+
+[data-slot="mzizi-programme-item"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-stack);
+  min-width: 0;
+  padding-block-end: 1.3125rem;
+  padding-inline-start: 1.75rem;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  list-style: none;
+  overflow-wrap: anywhere;
+  & p { margin: 0; }
+  /* A dot for this one, and a line to the next. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.4375rem;
+    inset-inline-start: 0.1875rem;
+    box-sizing: border-box;
+    width: 0.6875rem;
+    height: 0.6875rem;
+    border: 2px solid var(--muted-foreground);
+    border-radius: 50%;
+  }
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: 1.5rem 0;
+    inset-inline-start: 0.5rem;
+    width: 1px;
+    background-color: var(--border);
+  }
+  &:last-child { padding-block-end: 0; /* mzizi-spacing-exempt: the last of a list, and the card under it carries the inset */ }
+  &[aria-current]::before { border-color: var(--primary); background-color: var(--primary); }
+}
+[data-slot="programme-when"] { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.875rem; color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="programme-time"] { font-weight: 500; font-variant-numeric: tabular-nums; }
+[data-slot="programme-now"] { color: var(--foreground); font-weight: 600; }
+[data-slot="programme-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+[data-slot="programme-speaker"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-card-stack) 0.4375rem;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.5em; }
+}
+[data-slot="programme-about"] { color: var(--muted-foreground); font-size: var(--fs-small); }

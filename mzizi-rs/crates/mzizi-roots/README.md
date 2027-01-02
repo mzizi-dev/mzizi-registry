@@ -38,7 +38,7 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
 | Feature    | What it adds                                                                            | Default |
 | ---------- | --------------------------------------------------------------------------------------- | ------- |
 | (none)     | `node`, `event` and `components`: the element tree and the primitives                   | always  |
-| `ui`       | `components::device_code`, which brings the `qrcode` encoder                            | yes     |
+| `ui`       | the primitives under their older name, `mzizi_roots::ui`                                | yes     |
 | `brand`    | the brand components, `mzizi_roots::brand`                                              | yes     |
 | `shell`    | the app shell, `mzizi_roots::shell`, which brings `regex`                               | yes     |
 | `tailwind` | the components' own Tailwind classes                                                    | yes     |
@@ -64,19 +64,24 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`update_prompt`), order-summary, payment-method-picker, payment-receipt, payment-status,
   progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
   set), skeleton, sonner, spinner, status-badge, switch, textarea, theme-toggle, toggle and
-  toggle-group. Navigation: app-shell, app-side-nav (`side_nav`), app-switcher,
+  toggle-group. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
+  `mzizi-`, avatar-stack, content-composer, group-card, leaderboard-row, listing-card, meta-tile, place-card, programme-item, review-card,
+  rsvp-button, ticket-card and timeline.
+  Navigation: app-shell, app-side-nav (`side_nav`), app-switcher,
   app-tab-nav (`tab_nav`), app-pagination (`pagination`), mzizi-header (`header`), mzizi-search-view
   (`search_view`) and tabs. Account: app-account-panel (`account_panel`), mzizi-profile-card,
   mzizi-profile-tabs, mzizi-profile-page-layout, mzizi-profile-parts, mzizi-badge-display,
   mzizi-verified-badge, mzizi-settings-group, mzizi-settings-row and settings-layout, each under its
   name without `mzizi-`. What can go wrong: mzizi-connection-notice (`connection_notice`) and
   mzizi-error-page (`error_page`).
+- **`kit`**: what a part is put together from: a picture, a face, an icon with a fact, a button that sends a form, and
+  a name that is the one link of a whole card. Use it before you write one.
 - **`styles`**: the stylesheets that draw the components, the same files a React or Astro app gets, built
   with Lightning CSS. `styles::for_set("payments")` is one sheet for a whole set, and
   `styles::for_parts(&["map-zoom"])` for what you use. Serve it as `text/css`, or leave it out and bring
   your own look.
-- **`brand`**: avatar stack, cover header, escalation card, gauge card, hero stat, meta tile, stats
-  row, success screen, suitability card and user card.
+- **`brand`**: cover header, escalation card, gauge card, hero stat, stats row, success screen,
+  suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
   runtime, notification centre, persistent player, route guard, theme provider, toast provider and
   update prompt. The header, the side
@@ -89,14 +94,15 @@ Every component carries the hooks a stylesheet keys off: `data-slot`, `data-vari
 it**.
 
 These also write Tailwind classes over Mzizi's CSS custom properties, the same classes as their React
-builds, while the `tailwind` feature is on: avatar, device-code, input, label, skeleton, status-badge,
+builds, while the `tailwind` feature is on: input, label, skeleton,
 every brand component and every shell component. An app with no Tailwind gets a plain rule for each of
 those classes from `styles`. Turn the feature off and they write no class at all, so you can style them
 from `tokens.css` with your own rules.
 
 The others in `components` never write a class. Their look is a plain stylesheet built on the tokens: `button`
 in `styles/pattern/mzizi-theme.css`, the pay page in `mzizi-payment.css`, what lies on a map
-in `mzizi-map.css` and `docs-shell` in `docs-shell.css`.
+in `mzizi-map.css`, `docs-shell` in `docs-shell.css`, and the parts for events, places, selling, data and posts in
+`mzizi-events.css`, `mzizi-cards.css` and `mzizi-data.css`, each over `mzizi-parts.css`.
 
 What opens over a page (`dialog`, `sheet`, `drawer`, `action_sheet`, `popover`, `dropdown_menu`) is the
 browser's own dialog or popover and needs no script; `styles/pattern/mzizi-overlays.css` draws them and

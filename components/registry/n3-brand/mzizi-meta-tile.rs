@@ -1,202 +1,145 @@
-//! MZIZI META TILE — N3 brand, Mzizi Roots. A Mzizi Roots component.
+//! META TILE — N3 brand, Mzizi Roots.
 //!
-//! The Rust sibling of `mzizi-meta-tile.tsx`: the When / Where unit — a rounded-square chip
-//! (an icon tile or a month/day date chip) beside a bold primary line and a muted secondary
-//! line. Same `data-slot`, same classes, same chip tint.
+//! The one build of `contracts/ui/meta-tile.contract.json`: when or where, as a small square with an icon or
+//! a day in it, beside a line in bold and a quieter one. Its words take the width: what the app adds at
+//! the end goes under them where there is no room beside them.
 //!
-//! Purely presentational, like the `.tsx`: no harness, no motion, no state. It renders the
-//! same markup under server-side rendering as in a browser.
+//! Unstyled: `styles/pattern/mzizi-data.css` draws it.
 //!
-//! # The icon is an element, not a component type
-//!
-//! The `.tsx` takes `icon` as a React component type and renders it at `size-5` with
-//! `strokeWidth={2.2}`. Rust has no Lucide dependency and should not grow one for a slot, so
-//! [`MziziMetaTileProps::icon`] is a [`Node`]: the host passes the icon it already has,
-//! sized as it likes. The chip still tints it through `color`.
+//! Mzizi next, once the language has: option types; calls from Rust.
 
-use crate::node::{Node, el, render_to_string};
+use mzizi_core::Error;
+use mzizi_core::json::digits;
 
-/// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
-/// evaluates every clause against this component's server-rendered markup and fails on any
-/// clause it cannot evaluate.
-pub const CONTRACT: &str = r#"contract
-  slot is "mzizi-meta-tile"
-  tint uses "--primary"
-  when date shows span "Sep"
-end"#;
+use crate::draw::Given;
+use crate::kit::{icon, part, words};
+use crate::node::{Node, render_to_string};
 
-/// The default chip tint: the app's brand accent, falling back to the primary token.
-pub const DEFAULT_TINT: &str = "var(--primary)";
-
-const CHIP_SURFACE: &str = "color-mix(in srgb, var(--primary) 12%, transparent)";
-const CHIP_BORDER: &str = "color-mix(in srgb, var(--primary) 18%, transparent)";
-
-/// A month-over-day date chip.
-#[derive(Clone, Debug, PartialEq)]
-pub struct MetaDate {
-    /// Month name; only the first three characters are shown.
-    pub month: String,
-    /// Day of the month, as the host wants it written.
-    pub day: String,
+/// What is in the square.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Chip {
+    /// There is no square.
+    #[default]
+    None,
+    /// One of Mzizi's icons, by its name.
+    Icon(String),
+    /// A day, under the first three letters of its month.
+    Day {
+        /// The month, as the app writes it.
+        month: String,
+        /// The day of it.
+        day: String,
+    },
 }
 
-/// The first three characters of a month name, matching the `.tsx`'s `month.slice(0, 3)`.
-///
-/// Character-based rather than byte-based, so a non-ASCII month name is never split inside a
-/// code point.
-#[must_use]
-pub fn month_abbrev(month: &str) -> String {
+/// The props a render takes.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct RenderProps {
+    /// What is in the square.
+    pub chip: Chip,
+    /// A few words over the line in bold.
+    pub caption: Option<String>,
+    /// The line in bold.
+    pub primary: String,
+    /// The quieter line under it.
+    pub secondary: Option<String>,
+    /// What the app adds at the end, such as a button.
+    pub trailing: Option<Node>,
+}
+
+/// The first three letters, and never a part of one.
+fn short(month: &str) -> String {
     month.chars().take(3).collect()
 }
 
-/// Props of this component.
-#[derive(Debug, Clone, PartialEq)]
-pub struct MziziMetaTileProps {
-    /// Icon chip content. Ignored when `date` is set, as in the `.tsx`.
-    pub icon: Option<Node>,
-    /// Date chip — month abbreviation over the day numeral.
-    pub date: Option<MetaDate>,
-    /// Small caption above the primary line.
-    pub caption: Option<String>,
-    /// Bold primary line.
-    pub primary: String,
-    /// Muted secondary line.
-    pub secondary: Option<String>,
-    /// Accent tint for the chip glyph or date numeral.
-    pub tint: String,
-    /// Trailing action, right-aligned.
-    pub trailing: Option<Node>,
-    /// Extra classes, appended last.
-    pub class: String,
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// `primary` is missing, or a `date` has no `month` or `day`.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let date = given.props.get("date");
+    let day = date.get("day");
+    let day = day
+        .text()
+        .map(str::to_owned)
+        .or_else(|| day.int().map(digits));
+    let chip = match (date.get("month").text(), day) {
+        (Some(month), Some(day)) => Chip::Day {
+            month: short(month),
+            day,
+        },
+        (None, None) => given.some("icon").map_or(Chip::None, Chip::Icon),
+        _ => return Err(Error::new("date needs a month and a day")),
+    };
+    Ok(RenderProps {
+        chip,
+        caption: given.some("caption"),
+        primary: given.need("primary")?,
+        secondary: given.some("secondary"),
+        trailing: given.slot("trailing"),
+    })
 }
 
-impl MziziMetaTileProps {
-    /// With what it cannot do without; the rest is at its default.
-    #[must_use]
-    pub fn new(primary: impl Into<String>) -> Self {
-        Self {
-            primary: primary.into(),
-            icon: None,
-            date: None,
-            caption: None,
-            secondary: None,
-            tint: DEFAULT_TINT.to_string(),
-            trailing: None,
-            class: String::new(),
-        }
-    }
-}
-
-/// A date or icon chip paired with a primary and secondary line.
+/// The tile as a node tree.
 #[must_use]
-pub fn node(props: &MziziMetaTileProps) -> Node {
-    let chip_background = if props.date.is_some() {
-        "transparent"
-    } else {
-        CHIP_SURFACE
+pub fn node(props: &RenderProps) -> Node {
+    let chip = match &props.chip {
+        Chip::None => None,
+        Chip::Icon(name) => Some(("icon", vec![icon(name)])),
+        Chip::Day { month, day } => Some((
+            "day",
+            vec![
+                words("span", "meta-month", month),
+                words("span", "meta-day", day),
+            ],
+        )),
     };
-    let primary_class = if props.caption.is_some() {
-        "truncate text-[17px] leading-normal font-semibold \
-        text-foreground mt-1"
-    } else {
-        "truncate text-[17px] leading-normal font-semibold \
-        text-foreground"
-    };
-    Node::from(
-        el("div")
-            .attr("data-slot", "mzizi-meta-tile")
-            .class("flex items-center gap-3")
-            .extra_class(&props.class)
-            .child(
-                el("div")
-                    .class(
-                        "flex size-12 shrink-0 flex-col items-center \
-                        justify-center rounded-[var(--radius-md,12px)] border",
-                    )
-                    .attr(
-                        "style",
-                        format_args!(
-                            "border-color: {CHIP_BORDER}; background-color: \
-                            {chip_background};"
-                        ),
-                    )
-                    .attr("aria-hidden", "true")
-                    .child(if let Some(date) = &props.date {
-                        Node::fragment(vec![
-                            Node::from(
-                                el("span")
-                                    .class(
-                                        "text-sm leading-normal font-semibold tracking-wide \
-                                        text-muted-foreground uppercase",
-                                    )
-                                    .child(month_abbrev(&date.month)),
-                            ),
-                            Node::from(
-                                el("span")
-                                    .class("mt-0.5 text-xl leading-none font-bold")
-                                    .attr("style", format_args!("color: {};", props.tint))
-                                    .text(&date.day),
-                            ),
-                        ])
-                    } else if let Some(icon) = &props.icon {
-                        Node::from(
-                            el("span")
-                                .attr("style", format_args!("color: {};", props.tint))
-                                .child(icon),
-                        )
-                    } else {
-                        Node::empty()
-                    }),
+    let mut children: Vec<Node> = chip
+        .map(|(kind, inside)| {
+            Node::element(
+                "span",
+                &[
+                    ("data-slot", "meta-chip"),
+                    ("data-kind", kind),
+                    ("aria-hidden", "true"),
+                ],
+                inside,
             )
-            .child(
-                el("div")
-                    .class("min-w-0 flex-1")
-                    .child(props.caption.as_ref().map(|caption| {
-                        el("div")
-                            .class("text-sm leading-normal font-medium text-muted-foreground")
-                            .text(caption)
-                    }))
-                    .child(el("div").class(primary_class).text(&props.primary))
-                    .child(props.secondary.as_ref().map(|secondary| {
-                        el("div")
-                            .class("mt-0.5 truncate text-sm text-muted-foreground")
-                            .text(secondary)
-                    })),
-            )
-            .child(
-                props
-                    .trailing
-                    .as_ref()
-                    .map(|trailing| el("div").class("shrink-0").child(trailing)),
-            ),
-    )
+        })
+        .into_iter()
+        .collect();
+    children.push(part(
+        "div",
+        "meta-words",
+        [
+            ("meta-caption", props.caption.as_deref()),
+            ("meta-primary", Some(props.primary.as_str())),
+            ("meta-secondary", props.secondary.as_deref()),
+        ]
+        .into_iter()
+        .filter_map(|(slot, text)| Some(words("p", slot, text?)))
+        .collect(),
+    ));
+    if let Some(trailing) = &props.trailing {
+        children.push(part("div", "meta-trailing", vec![trailing.clone()]));
+    }
+    part("div", "mzizi-meta-tile", children)
 }
 
 /// Render it to an HTML string.
 #[must_use]
-pub fn render(props: &MziziMetaTileProps) -> String {
+pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn month_is_cut_to_three_characters() {
-        assert_eq!(month_abbrev("September"), "Sep");
-        assert_eq!(month_abbrev("Mei"), "Mei");
-        assert_eq!(month_abbrev("Ma"), "Ma");
-    }
-
-    #[test]
-    fn month_abbreviation_never_splits_a_code_point() {
-        assert_eq!(month_abbrev("Février"), "Fév");
-    }
-
-    #[test]
-    fn default_tint_is_the_main_colour() {
-        assert_eq!(DEFAULT_TINT, "var(--primary)");
-    }
-}
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/meta-tile.contract.json`, the one contract its builds share: edit the contract file, never this
+/// copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "mzizi-meta-tile"
+  when default shows p "Harare Gardens"
+  when date shows span "Sep"
+  when date shows span "27"
+  when date shows p "When"
+end"#;

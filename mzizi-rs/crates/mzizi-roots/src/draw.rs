@@ -10,19 +10,25 @@
 
 use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
+use mzizi_core::money::Currency;
+use mzizi_core::price::{self, Price};
 
 use crate::components::{
     account_panel, action_sheet, alert_banner, app_brand_mark, app_form_field, app_form_layout,
-    app_notice, app_page_header, app_quick_search, app_shell, app_switcher, badge, badge_display,
-    button, calendar, card, card_deck, checkbox, connection_notice, cover_wash_header,
-    create_listing, dialog, discover_card, discover_category_chip, discover_category_chips,
-    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
-    discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, empty,
-    empty_state, error_page, filter_bar, header, input, label, lazy_section, mzizi_calendar,
-    notification_item, pagination, popover, profile_card, profile_page_layout, profile_parts,
-    profile_tabs, progress, radio_group, rating, registration_card, search_view, select, separator,
-    settings_group, settings_layout, settings_row, sheet, side_nav, site_mineral_strip, skeleton,
-    sonner, spinner, state_message, switch, tab_nav, tabs, textarea, theme_toggle, toggle,
+    app_notice, app_page_header, app_quick_search, app_shell, app_switcher, avatar, avatar_stack,
+    badge, badge_display, bar_chart, button, calendar, card, card_deck, checkbox,
+    connection_notice, content_composer, cover_wash_header, create_listing, device_code, dialog,
+    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
+    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
+    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar,
+    group_card, header, input, label, lazy_section, leaderboard_row, listing_card, map_sheet,
+    map_zoom, markdown_renderer, meta_tile, mzizi_calendar, notification_item, order_summary,
+    pagination, payment_method_picker, payment_receipt, payment_status, place_card, popover,
+    profile_card, profile_page_layout, profile_parts, profile_tabs, programme_item, progress,
+    qr_code, radio_group, rating, registration_card, review_card, rsvp_button, safe_area_frame,
+    search_view, select, separator, settings_group, settings_layout, settings_row, sheet, side_nav,
+    site_mineral_strip, skeleton, sonner, spinner, state_message, stats_card, status_badge, switch,
+    tab_nav, table, tabs, textarea, theme_toggle, ticket_card, timeline, timeline_scrubber, toggle,
     toggle_group, tooltip, update_prompt, verified_badge,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
@@ -55,19 +61,126 @@ impl Given<'_> {
         self.slot(slot).into_iter().collect()
     }
 
-    /// A text prop that the part can't be drawn without.
+    /// A text prop, or the part's own where it is not given.
+    #[must_use]
+    pub fn or(&self, name: &str, own: &str) -> String {
+        self.text(name).unwrap_or_else(|| own.to_owned())
+    }
+
+    /// A text prop that has something in it.
+    #[must_use]
+    pub fn some(&self, name: &str) -> Option<String> {
+        self.text(name).filter(|t| !t.is_empty())
+    }
+
+    /// A text prop the part can't do without.
     ///
     /// # Errors
     ///
-    /// It is not given.
+    /// It is missing, or there is nothing in it.
     pub fn need(&self, name: &str) -> Result<String, Error> {
-        need(self.props, name)
+        self.some(name)
+            .ok_or_else(|| Error::new(format!("{name} is missing")))
+    }
+
+    /// The same host, reading one thing in a list of its props.
+    #[must_use]
+    pub const fn reading<'b>(&'b self, props: &'b Json) -> Given<'b> {
+        Given {
+            props,
+            slots: self.slots,
+        }
+    }
+
+    /// A figure: a number as a reader of `locale` writes it, or words the host wrote.
+    #[must_use]
+    pub fn figure(&self, name: &str, locale: &str) -> Option<String> {
+        let given = self.props.get(name);
+        given
+            .decimal()
+            .map(|n| n.format(locale))
+            .or_else(|| self.some(name))
+    }
+
+    /// Whether a prop is `true`, or nothing where it is not said.
+    #[must_use]
+    pub fn maybe(&self, name: &str) -> Option<bool> {
+        match self.props.get(name) {
+            Json::Bool(b) => Some(*b),
+            _ => None,
+        }
+    }
+
+    /// What a screen reader says of a rating, with how many people gave one where that is known.
+    #[must_use]
+    pub fn score_words(&self) -> String {
+        if *self.props.get("reviewCount") == Json::Null {
+            self.word("rating", "{rating} out of 5")
+        } else {
+            self.word("ratingCount", "{rating} out of 5, from {n} reviews")
+        }
     }
 
     /// Whether a prop is `true`.
     #[must_use]
     pub fn flag(&self, name: &str) -> bool {
         self.props.get(name).is_true()
+    }
+
+    /// An amount in the currency's smallest unit. What is taken off is under 0.
+    ///
+    /// # Errors
+    ///
+    /// It is missing, or not a whole number.
+    pub fn minor(&self, name: &str) -> Result<i64, Error> {
+        self.props.get(name).int().ok_or_else(|| {
+            Error::new(format!(
+                "{name} is not a whole number: it counts the currency's smallest unit"
+            ))
+        })
+    }
+
+    /// The currency of every amount in the part.
+    ///
+    /// # Errors
+    ///
+    /// It is missing, or not an ISO 4217 code.
+    pub fn currency(&self) -> Result<Currency, Error> {
+        price::currency(self.props)?
+            .ok_or_else(|| Error::new("currency is missing. There is no default."))
+    }
+
+    /// The level of the part's heading, or `own` where it is not given.
+    ///
+    /// # Errors
+    ///
+    /// It is not a whole number.
+    pub fn level(&self, own: u8) -> Result<u8, Error> {
+        Ok(self
+            .count("headingLevel")?
+            .map_or(own, |n| u8::try_from(n).unwrap_or(6)))
+    }
+
+    /// One of the part's own words, in the reader's language where the host gives it in `words`.
+    #[must_use]
+    pub fn word(&self, name: &str, own: &str) -> String {
+        self.props
+            .get("words")
+            .get(name)
+            .text()
+            .unwrap_or(own)
+            .to_owned()
+    }
+
+    /// The price of what the part shows, and the currency and locale it is written in.
+    ///
+    /// # Errors
+    ///
+    /// It is an amount with no currency, or under zero.
+    pub fn price(&self) -> Result<Option<String>, Error> {
+        let price = Price::read(self.props, price::currency(self.props)?)?;
+        let locale = self.text("locale").unwrap_or_default();
+        Ok(price.map(|p| p.say(&locale, &self.word("free", "Free"))))
     }
 
     /// A small count, such as a number of columns or the level of a heading. 0 where it is not given.
@@ -224,6 +337,12 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
+    ("app-account-panel", |g| {
+        Ok(account_panel::node(&account_panel::read(g)?))
+    }),
+    ("app-bar-chart", |g| {
+        Ok(bar_chart::node(&bar_chart::read(g)?))
+    }),
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
     }),
@@ -239,18 +358,31 @@ pub const PARTS: &[(&str, Part)] = &[
     ("app-page-header", |g| {
         Ok(app_page_header::node(&app_page_header::read(g)?))
     }),
+    ("app-pagination", |g| {
+        Ok(pagination::node(&pagination::read(g)?))
+    }),
     ("app-quick-search", |g| {
         Ok(app_quick_search::node(&app_quick_search::read(g)?))
     }),
+    ("app-shell", |g| Ok(app_shell::node(&app_shell::read(g)?))),
+    ("app-side-nav", |g| Ok(side_nav::node(&side_nav::read(g)?))),
     ("app-state-message", |g| {
         Ok(state_message::node(&state_message::read(g)?))
     }),
+    ("app-switcher", |g| {
+        Ok(app_switcher::node(&app_switcher::read(g)?))
+    }),
+    ("app-tab-nav", |g| Ok(tab_nav::node(&tab_nav::read(g)?))),
+    ("avatar", |g| Ok(avatar::node(&avatar::read(g)?))),
     ("badge", |g| Ok(badge::node(&badge::read(g)?))),
     ("button", |g| Ok(button::node(&button::read(g)?))),
     ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
     ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
     ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
+    ("device-code", |g| {
+        Ok(device_code::node(&device_code::read(g)?))
+    }),
     ("dialog", |g| Ok(dialog::node(&dialog::read(g)?))),
     ("discover-card", |g| {
         Ok(discover_card::node(&discover_card::read(g)?))
@@ -301,14 +433,30 @@ pub const PARTS: &[(&str, Part)] = &[
     ("lazy-section", |g| {
         Ok(lazy_section::node(&lazy_section::read(g)?))
     }),
+    ("map-zoom", |g| Ok(map_zoom::node(&map_zoom::read(g)?))),
+    ("markdown-renderer", |g| {
+        Ok(markdown_renderer::node(&markdown_renderer::read(g)?))
+    }),
     ("mzizi-action-sheet", |g| {
         Ok(action_sheet::node(&action_sheet::read(g)?))
     }),
     ("mzizi-alert-banner", |g| {
         Ok(alert_banner::node(&alert_banner::read(g)?))
     }),
+    ("mzizi-avatar-stack", |g| {
+        Ok(avatar_stack::node(&avatar_stack::read(g)?))
+    }),
+    ("mzizi-badge-display", |g| {
+        Ok(badge_display::node(&badge_display::read(g)?))
+    }),
     ("mzizi-calendar", |g| {
         Ok(mzizi_calendar::node(&mzizi_calendar::read(g)?))
+    }),
+    ("mzizi-connection-notice", |g| {
+        Ok(connection_notice::node(&connection_notice::read(g)?))
+    }),
+    ("mzizi-content-composer", |g| {
+        Ok(content_composer::node(&content_composer::read(g)?))
     }),
     ("mzizi-cover-wash-header", |g| {
         Ok(cover_wash_header::node(&cover_wash_header::read(g)?))
@@ -319,37 +467,31 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-empty-state", |g| {
         Ok(empty_state::node(&empty_state::read(g)?))
     }),
-    ("mzizi-notification-item", |g| {
-        Ok(notification_item::node(&notification_item::read(g)?))
-    }),
-    ("mzizi-registration-card", |g| {
-        Ok(registration_card::node(&registration_card::read(g)?))
-    }),
-    ("mzizi-update-prompt", |g| {
-        Ok(update_prompt::node(&update_prompt::read(g)?))
-    }),
-    ("app-account-panel", |g| {
-        Ok(account_panel::node(&account_panel::read(g)?))
-    }),
-    ("app-pagination", |g| {
-        Ok(pagination::node(&pagination::read(g)?))
-    }),
-    ("app-shell", |g| Ok(app_shell::node(&app_shell::read(g)?))),
-    ("app-side-nav", |g| Ok(side_nav::node(&side_nav::read(g)?))),
-    ("app-switcher", |g| {
-        Ok(app_switcher::node(&app_switcher::read(g)?))
-    }),
-    ("app-tab-nav", |g| Ok(tab_nav::node(&tab_nav::read(g)?))),
-    ("mzizi-badge-display", |g| {
-        Ok(badge_display::node(&badge_display::read(g)?))
-    }),
-    ("mzizi-connection-notice", |g| {
-        Ok(connection_notice::node(&connection_notice::read(g)?))
-    }),
     ("mzizi-error-page", |g| {
         Ok(error_page::node(&error_page::read(g)?))
     }),
+    ("mzizi-group-card", |g| {
+        Ok(group_card::node(&group_card::read(g)?))
+    }),
     ("mzizi-header", |g| Ok(header::node(&header::read(g)?))),
+    ("mzizi-leaderboard-row", |g| {
+        Ok(leaderboard_row::node(&leaderboard_row::read(g)?))
+    }),
+    ("mzizi-listing-card", |g| {
+        Ok(listing_card::node(&listing_card::read(g)?))
+    }),
+    ("mzizi-map-sheet", |g| {
+        Ok(map_sheet::node(&map_sheet::read(g)?))
+    }),
+    ("mzizi-meta-tile", |g| {
+        Ok(meta_tile::node(&meta_tile::read(g)?))
+    }),
+    ("mzizi-notification-item", |g| {
+        Ok(notification_item::node(&notification_item::read(g)?))
+    }),
+    ("mzizi-place-card", |g| {
+        Ok(place_card::node(&place_card::read(g)?))
+    }),
     ("mzizi-profile-card", |g| {
         Ok(profile_card::node(&profile_card::read(g)?))
     }),
@@ -362,6 +504,18 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-profile-tabs", |g| {
         Ok(profile_tabs::node(&profile_tabs::read(g)?))
     }),
+    ("mzizi-programme-item", |g| {
+        Ok(programme_item::node(&programme_item::read(g)?))
+    }),
+    ("mzizi-registration-card", |g| {
+        Ok(registration_card::node(&registration_card::read(g)?))
+    }),
+    ("mzizi-review-card", |g| {
+        Ok(review_card::node(&review_card::read(g)?))
+    }),
+    ("mzizi-rsvp-button", |g| {
+        Ok(rsvp_button::node(&rsvp_button::read(g)?))
+    }),
     ("mzizi-search-view", |g| {
         Ok(search_view::node(&search_view::read(g)?))
     }),
@@ -371,21 +525,50 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-settings-row", |g| {
         Ok(settings_row::node(&settings_row::read(g)?))
     }),
+    ("mzizi-ticket-card", |g| {
+        Ok(ticket_card::node(&ticket_card::read(g)?))
+    }),
+    ("mzizi-timeline", |g| {
+        Ok(timeline::node(&timeline::read(g)?))
+    }),
+    ("mzizi-timeline-scrubber", |g| {
+        Ok(timeline_scrubber::node(&timeline_scrubber::read(g)?))
+    }),
+    ("mzizi-update-prompt", |g| {
+        Ok(update_prompt::node(&update_prompt::read(g)?))
+    }),
     ("mzizi-verified-badge", |g| {
         Ok(verified_badge::node(&verified_badge::read(g)?))
     }),
-    ("settings-layout", |g| {
-        Ok(settings_layout::node(&settings_layout::read(g)?))
+    ("order-summary", |g| {
+        Ok(order_summary::node(&order_summary::read(g)?))
     }),
-    ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
+    ("payment-method-picker", |g| {
+        Ok(payment_method_picker::node(&payment_method_picker::read(
+            g,
+        )?))
+    }),
+    ("payment-receipt", |g| {
+        Ok(payment_receipt::node(&payment_receipt::read(g)?))
+    }),
+    ("payment-status", |g| {
+        Ok(payment_status::node(&payment_status::read(g)?))
+    }),
     ("popover", |g| Ok(popover::node(&popover::read(g)?))),
     ("progress", |g| Ok(progress::node(&progress::read(g)?))),
+    ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
     ("radio-group", |g| {
         Ok(radio_group::node(&radio_group::read(g)?))
     }),
     ("rating", |g| Ok(rating::node(&rating::read(g)?))),
+    ("safe-area-frame", |g| {
+        Ok(safe_area_frame::node(&safe_area_frame::read(g)?))
+    }),
     ("select", |g| Ok(select::node(&select::read(g)?))),
     ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("settings-layout", |g| {
+        Ok(settings_layout::node(&settings_layout::read(g)?))
+    }),
     ("sheet", |g| Ok(sheet::node(&sheet::read(g)?))),
     ("site-mineral-strip", |g| {
         Ok(site_mineral_strip::node(&site_mineral_strip::read(g)?))
@@ -393,7 +576,15 @@ pub const PARTS: &[(&str, Part)] = &[
     ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
     ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
     ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
+    ("stats-card", |g| {
+        Ok(stats_card::node(&stats_card::read(g)?))
+    }),
+    ("status-badge", |g| {
+        Ok(status_badge::node(&status_badge::read(g)?))
+    }),
     ("switch", |g| Ok(switch::node(&switch::read(g)?))),
+    ("table", |g| Ok(table::node(&table::read(g)?))),
+    ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
     ("textarea", |g| Ok(textarea::node(&textarea::read(g)?))),
     ("theme-toggle", |g| {
         Ok(theme_toggle::node(&theme_toggle::read(g)?))

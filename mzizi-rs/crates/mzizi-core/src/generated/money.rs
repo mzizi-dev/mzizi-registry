@@ -146,9 +146,18 @@ fn symbol(locale: &str, code: &str) -> Option<&'static str> {
     Some(own)
 }
 
+/// What a reader of `locale` expects between groups of three, and before what is after the point.
+pub(crate) fn separators(locale: &str) -> (&'static str, &'static str) {
+    match LOCALES.iter().find(|l| l.eq_ignore_ascii_case(locale)) {
+        Some(&"en-ZA") => (NBSP, ","),
+        Some(_) => (",", "."),
+        None => (THIN, "."),
+    }
+}
+
 /// A number's figures. `to_string` does the same and brings all of `core::fmt` with it, which is more
 /// than the rest of this file in what a page downloads.
-fn figures(n: u64) -> String {
+pub(crate) fn figures(n: u64) -> String {
     let mut out = if n < 10 {
         String::new()
     } else {
@@ -159,7 +168,7 @@ fn figures(n: u64) -> String {
 }
 
 /// The figures in groups of three.
-fn grouped(major: &str, separator: &str) -> String {
+pub(crate) fn grouped(major: &str, separator: &str) -> String {
     let mut out = String::with_capacity(major.len() * 2);
     for (i, c) in major.chars().enumerate() {
         if i > 0 && (major.len() - i) % 3 == 0 {
@@ -207,11 +216,7 @@ impl Money {
     #[must_use]
     pub fn format(&self, locale: &str, display: CurrencyDisplay) -> String {
         let known = LOCALES.iter().find(|l| l.eq_ignore_ascii_case(locale));
-        let (group, point) = match known {
-            Some(&"en-ZA") => (NBSP, ","),
-            Some(_) => (",", "."),
-            None => (THIN, "."),
-        };
+        let (group, point) = separators(locale);
         let mark = known
             .filter(|_| display == CurrencyDisplay::Symbol)
             .and_then(|l| symbol(l, self.currency.code()))

@@ -18,15 +18,9 @@ use alloc::vec::Vec;
 use crate::Error;
 use crate::json::{Json, count, digits, fill};
 use crate::money::{Currency, CurrencyDisplay, Money};
+use crate::price;
 
-/// What one costs.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Price {
-    /// An amount. Zero is free.
-    Amount(Money),
-    /// Words in place of an amount.
-    Words(String),
-}
+pub use crate::price::Price;
 
 /// One kind of ticket.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -423,22 +417,8 @@ fn required(value: &Json, name: &str) -> Result<String, Error> {
 
 fn tier(value: &Json, currency: Option<Currency>) -> Result<Tier, Error> {
     let id = required(value.get("id"), "a tier's id")?;
-    let price = match (value.get("priceMinor"), value.get("priceText").text()) {
-        (Json::Int(minor), _) if *minor < 0 => {
-            return Err(Error::new(["tier \"", &id, "\" costs less than nothing"].concat()));
-        }
-        (Json::Int(minor), _) => Price::Amount(Money::new(
-            *minor,
-            // Nothing is free in any currency, so a free ticket needs none.
-            currency
-                .or_else(|| (*minor == 0).then(|| Currency::parse("XXX")).flatten())
-                .ok_or_else(|| {
-                    Error::new("currency is missing. Pass the currency the amount is in; there is no default.")
-                })?,
-        )),
-        (_, Some(words)) => Price::Words(words.to_owned()),
-        _ => return Err(Error::new(["tier \"", &id, "\" has no price"].concat())),
-    };
+    let price = Price::read(value, currency)?
+        .ok_or_else(|| Error::new(["tier \"", &id, "\" has no price"].concat()))?;
     Ok(Tier {
         name: required(value.get("name"), "a tier's name")?,
         price,
@@ -459,19 +439,7 @@ fn tier(value: &Json, currency: Option<Currency>) -> Result<Tier, Error> {
 ///
 /// What is missing or wrong, for a developer.
 pub fn props(value: &Json) -> Result<Props, Error> {
-    let currency = match value.get("currency").text() {
-        None => None,
-        Some(code) => Some(Currency::parse(code).ok_or_else(|| {
-            Error::new(
-                [
-                    "\"",
-                    code,
-                    "\" is not an ISO 4217 currency code (three capital letters)",
-                ]
-                .concat(),
-            )
-        })?),
-    };
+    let currency = price::currency(value)?;
     let words = Words::default();
     let given = value.get("words");
     let word = |name: &str, default: String| given.get(name).text().map_or(default, str::to_owned);

@@ -17,9 +17,14 @@
 //! reader's time zone.
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::money::Currency;
 use super::order_summary::{self, OrderLine, heading};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// One more fact on a receipt, such as who was paid or how.
@@ -69,6 +74,40 @@ pub struct RenderProps {
 }
 
 /// One row of facts.
+/// The props, as a host that is not Rust gives them. Its `actions` slot is what a person can do next.
+///
+/// # Errors
+///
+/// What the receipt is of, when it was paid, a line, the total, the currency or the locale is missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let details = given.props.get("details").list().iter();
+    Ok(RenderProps {
+        title: given.need("title")?,
+        reference: given.need("reference")?,
+        reference_label: given.or("referenceLabel", "Reference"),
+        date: given.need("date")?,
+        date_text: given.need("dateText")?,
+        date_label: given.or("dateLabel", "Date"),
+        details: details
+            .map(|d| {
+                Ok(ReceiptDetail {
+                    label: given.reading(d).need("label")?,
+                    value: given.reading(d).need("value")?,
+                })
+            })
+            .collect::<Result<_, Error>>()?,
+        lines_title: given.some("linesTitle"),
+        lines: order_summary::lines(given)?,
+        total_minor: given.minor("totalMinor")?,
+        total_label: given.or("totalLabel", "Total"),
+        currency: given.currency()?,
+        locale: given.need("locale")?,
+        id: given.or("id", "payment-receipt"),
+        heading_level: given.level(2)?,
+        actions: given.slot("actions").into_iter().collect(),
+    })
+}
+
 fn fact(label: &str, value: Node) -> Node {
     Node::element(
         "div",
