@@ -9,15 +9,15 @@ and what the app should hear, comes out.
 
 ## One feature for each family
 
-| Feature      | What is in it                                                                                                                         |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `account`    | `account::person`: a name, its initials, who can see a profile, and the interests chosen. `account::theme`: the theme button          |
-| `data`       | `data::bars`: a bar chart. `data::days`: what is on, day by day                                                                       |
-| `events`     | `events::registration`: the ticket card (`mzizi-registration-card`). `events::rsvp`: an answer to an invitation                       |
-| `feedback`   | `feedback::toasts` (`sonner`), `feedback::notification` (`mzizi-notification-item`)                                                   |
-| `forms`      | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)                                                          |
-| `layout`     | `layout::deck`: a deck of cards to swipe through (`card-deck`)                                                                        |
-| `navigation` | `navigation::places`: the current place, groups, search. `navigation::pagination`: page numbers. `navigation::tabs`: where a key goes |
+| Feature      | What is in it                                                                                                                                                                                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`    | `account::person`: a name, its initials, who can see a profile, and the interests chosen. `account::theme`: the theme button. `account::interests`, `account::device`, `account::address` and `account::handover`: the shared list, device names, areas and a sign-in handed over |
+| `data`       | `data::bars`: a bar chart. `data::days`: what is on, day by day                                                                                                                                                                                                                   |
+| `events`     | `events::registration`: the ticket card (`mzizi-registration-card`). `events::rsvp`: an answer to an invitation                                                                                                                                                                   |
+| `feedback`   | `feedback::toasts` (`sonner`), `feedback::notification` (`mzizi-notification-item`)                                                                                                                                                                                               |
+| `forms`      | `forms::calendar` (`calendar`, `mzizi-calendar`), `forms::rating` (`rating`)                                                                                                                                                                                                      |
+| `layout`     | `layout::deck`: a deck of cards to swipe through (`card-deck`)                                                                                                                                                                                                                    |
+| `navigation` | `navigation::places`: the current place, groups, search. `navigation::pagination`: page numbers. `navigation::tabs`: where a key goes                                                                                                                                             |
 
 `money`, `price`, `number` and `json` are always in.
 

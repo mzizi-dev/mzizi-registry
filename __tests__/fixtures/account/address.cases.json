@@ -1,0 +1,51 @@
+{
+  "$comment": "Questions and answers for the area an address is in, which is all a map is ever asked. The Rust core and the TypeScript are both held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test account, and read the answer before keeping it.",
+  "cases": [
+    {
+      "say": "the street without its number, then the suburb and town",
+      "input": "12 Samora Machel Avenue, Avondale, Harare",
+      "output": ["Samora Machel Avenue, Avondale, Harare", "Avondale, Harare"]
+    },
+    {
+      "say": "lines do as well as commas",
+      "input": "Flat 4B\n7 Baines Avenue\nHarare",
+      "output": ["Flat, Baines Avenue, Harare", "Baines Avenue, Harare"]
+    },
+    {
+      "say": "a word with a number in it goes whole",
+      "input": "Stand 1234A, Chitungwiza, Zimbabwe",
+      "output": ["Stand, Chitungwiza, Zimbabwe", "Chitungwiza, Zimbabwe"]
+    },
+    {
+      "say": "numbers in other scripts are numbers",
+      "input": "१२ MG Road, Pune",
+      "output": ["MG Road, Pune", "Pune"]
+    },
+    {
+      "say": "spare spaces and empty parts go",
+      "input": "  9   Jason   Moyo Ave ,, Bulawayo , ",
+      "output": ["Jason Moyo Ave, Bulawayo", "Bulawayo"]
+    },
+    {
+      "say": "where only the town has a name, it is said once",
+      "input": "10, Mutare",
+      "output": ["Mutare"]
+    },
+    {
+      "say": "one line gives nothing: there is no telling the area from the house",
+      "input": "12 Samora Machel Avenue Harare",
+      "output": []
+    },
+    {
+      "say": "nothing but numbers gives nothing",
+      "input": "12, 34",
+      "output": []
+    },
+    {
+      "say": "an area of two letters is too short to ask for",
+      "input": "5, Oz",
+      "output": []
+    },
+    { "say": "nothing was typed", "input": "", "output": [] }
+  ]
+}
