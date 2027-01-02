@@ -1,8 +1,9 @@
 //! MONEY — N2 library, Mzizi Roots.
 //!
 //! The Rust sibling of `money.ts`: an amount in integer minor units plus an ISO 4217 code, written
-//! for a reader's locale. There is no default currency and no default locale: the caller passes
-//! both. A [`Currency`] can only be three capital letters, so a [`Money`] is never malformed and
+//! for a reader's locale. Nothing guesses a currency: the caller passes it, or the country the amount
+//! is priced in ([`Currency::of_country`], where Zimbabwe is US dollars). An amount that has its own
+//! keeps it, and nothing is converted. A [`Currency`] can only be three capital letters, so a [`Money`] is never malformed and
 //! formatting it cannot fail.
 //!
 //! # Which locales it knows
@@ -50,7 +51,63 @@ const DIGITS: &[(&str, u32)] = &[
     ("XPF", 0),
 ];
 
+/// The currency prices are set in, by country: a code, then the countries that use it, in ISO 3166's
+/// two letters. From Unicode's CLDR 49, with two choices of our own. **Zimbabwe is US dollars**,
+/// which is how prices are shown there (owner, 2027-01-02); CLDR puts ZWG first. Lesotho is its own
+/// loti and not the rand beside it. `money.ts` has the same text, and a test holds the two together.
+const COUNTRIES: &str = "AEDAE AFNAF ALLAL AMDAM AOAAO ARSAR AUDAUCCCXHMKINFNRTV AWGAW AZNAZ BAMBA BBDBB BDTBD BHDBH BIFBI BMDBM \
+    BNDBN BOBBO BRLBR BSDBS BTNBT BWPBW BYNBY BZDBZ CADCA CDFCD CHFCHLI CLPCL CNYCN COPCO CRCCR CUPCU CVECV \
+    CZKCZ DJFDJ DKKDKFOGL DOPDO DZDDZ EGPEG ERNER ETBET \
+    EURADATAXBEBGBLCYDEEAEEESEUFIFRGFGPGRHRICIEITLTLULVMCMEMFMQMTNLPMPTRESISKSMTFVAXKYT FJDFJ FKPFK \
+    GBPGBGGGSIMJETA GELGE GHSGH GIPGI GMDGM GNFGN GTQGT GYDGY HKDHK HNLHN HTGHT HUFHU IDRID ILSILPS INRIN \
+    IQDIQ IRRIR ISKIS JMDJM JODJO JPYJP KESKE KGSKG KHRKH KMFKM KPWKP KRWKR KWDKW KYDKY KZTKZ LAKLA LBPLB \
+    LKRLK LRDLR LSLLS LYDLY MADEHMA MDLMD MGAMG MKDMK MMKMM MNTMN MOPMO MRUMR MURMU MVRMV MWKMW MXNMX MYRMY \
+    MZNMZ NADNA NGNNG NIONI NOKBVNOSJ NPRNP NZDCKNUNZPNTK OMROM PABPA PENPE PGKPG PHPPH PKRPK PLNPL PYGPY \
+    QARQA RONRO RSDRS RUBRU RWFRW SARSA SBDSB SCRSC SDGSD SEKSE SGDSG SHPACSH SLESL SOSSO SRDSR SSPSS STNST \
+    SYPSY SZLSZ THBTH TJSTJ TMTTM TNDTN TOPTO TRYTR TTDTT TWDTW TZSTZ UAHUA UGXUG \
+    USDASBQDGECFMGUIOMHMPPRPWSVTCTLUMUSVGVIZW UYUUY UZSUZ VESVE VNDVN VUVVU WSTWS XAFCFCGCMGAGQTD \
+    XCDAGAIDMGDKNLCMSVC XCGCWSX XOFBFBJCIGWMLNESNTG XPFNCPFWF YERYE ZARZA ZMWZM";
+
+/// A country's two letters, in capitals, or nothing where they are not two letters.
+fn two(country: &str) -> Option<[u8; 2]> {
+    let bytes: [u8; 2] = country.trim().as_bytes().try_into().ok()?;
+    bytes
+        .iter()
+        .all(u8::is_ascii_alphabetic)
+        .then(|| bytes.map(|b| b.to_ascii_uppercase()))
+}
+
+/// The locale with the country in it where it names none: `en` in Zimbabwe is `en-ZW`. One that
+/// names a country keeps it.
+#[must_use]
+pub fn locale_in(locale: &str, country: &str) -> String {
+    let named = locale.split('-').enumerate().any(|(i, part)| {
+        let region = part.len() == 2 && part.bytes().all(|b| b.is_ascii_alphabetic())
+            || part.len() == 3 && part.bytes().all(|b| b.is_ascii_digit());
+        part.len() == 1 || i > 0 && region
+    });
+    let region = two(country).filter(|_| Currency::of_country(country).is_some());
+    let mut out = String::from(locale);
+    if let (false, false, Some(region)) = (locale.is_empty(), named, region) {
+        out.push('-');
+        out.extend(region.iter().map(|b| *b as char));
+    }
+    out
+}
+
 impl Currency {
+    /// The currency prices are set in in a country (`ZW` is `USD`), or `None` for letters that are
+    /// no country. An amount that has its own currency keeps it: this is for one that has none.
+    #[must_use]
+    pub fn of_country(country: &str) -> Option<Self> {
+        let country = two(country)?;
+        COUNTRIES.split(' ').find_map(|row| {
+            let (code, countries) = row.split_at(3);
+            let used = countries.as_bytes().chunks(2).any(|c| c == country);
+            used.then(|| Self::parse(code)).flatten()
+        })
+    }
+
     /// The currency a code names, or `None` when it is not three capital letters.
     #[must_use]
     pub fn parse(code: &str) -> Option<Self> {
@@ -100,8 +157,8 @@ pub enum CurrencyDisplay {
 /// The locales this module writes the way `Intl` does. A region it does not list, and any other
 /// language, takes the form that reads the same everywhere.
 pub const LOCALES: &[&str] = &[
-    "en", "en-BW", "en-GB", "en-GH", "en-KE", "en-MW", "en-NG", "en-RW", "en-TZ", "en-UG", "en-US",
-    "en-ZA", "en-ZM", "en-ZW", "nd", "nd-ZW", "sn", "sn-ZW",
+    "en", "en-BW", "en-GB", "en-GH", "en-KE", "en-MW", "en-NG", "en-RW", "en-SG", "en-TZ", "en-UG",
+    "en-US", "en-ZA", "en-ZM", "en-ZW", "nd", "nd-ZW", "sn", "sn-ZW",
 ];
 
 /// A space that does not break, between a currency's letters and the figures.
@@ -120,6 +177,7 @@ fn symbol(locale: &str, code: &str) -> Option<&'static str> {
         ("en-MW", "MWK") => "MK",
         ("en-NG", "NGN") => "₦",
         ("en-RW", "RWF") => "RF",
+        ("en-SG", "SGD") => "$",
         ("en-TZ", "TZS") => "TSh",
         ("en-UG", "UGX") => "USh",
         ("en-ZA", "ZAR") => "R",

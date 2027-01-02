@@ -408,6 +408,7 @@
       "group": "products",
       "description": "Who a person is: sign-in, profile, settings, teams, trust, badges and first steps in an app.",
       "components": [
+        "address-areas",
         "admin-page",
         "ancestry-memorial",
         "app-account-menu",
@@ -417,6 +418,7 @@
         "contrast-mode-toggle",
         "device-code",
         "device-code-format",
+        "device-info",
         "individual-profile-page",
         "invite-link",
         "language-switcher",
@@ -462,6 +464,7 @@
         "profile",
         "session-list",
         "settings-layout",
+        "shared-interests",
         "signup-01",
         "signup-02",
         "signup-03",
@@ -470,6 +473,8 @@
         "team-management-page",
         "text-size-adjuster",
         "theme-toggle",
+        "use-picks",
+        "use-tab-address",
         "user-management-row",
         "verification-page",
         "verification-review-card"
@@ -579,6 +584,7 @@
         "escrow-status",
         "exchange-rate",
         "gas-estimator",
+        "invoice",
         "invoice-row",
         "marketplace-page",
         "mobile-money-selector",
@@ -605,16 +611,19 @@
         "payment-receipt",
         "payment-status",
         "payments",
+        "plan-picker",
         "price-display",
         "pricing-card",
         "revenue-dashboard-widget",
         "send-money-flow",
         "split-bill",
         "subscription-card",
+        "subscription-status",
         "token-balance-card",
         "token-row",
         "transaction-history-page",
         "transaction-receipt",
+        "usage-meter",
         "wallet-card",
         "wallet-connect-button",
         "wallet-page"
@@ -905,6 +914,7 @@
       "group": "platform",
       "description": "Helpers that run on a server: cookies, sealed values, redirects and headers.",
       "components": [
+        "server-account-handover",
         "server-base64url",
         "server-cookies",
         "server-flash",
@@ -985,10 +995,5 @@
       ]
     }
   ],
-  "upcoming": {
-    "invoice": "commerce",
-    "plan-picker": "commerce",
-    "subscription-status": "commerce",
-    "usage-meter": "commerce"
-  }
+  "upcoming": {}
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
@@ -32,7 +33,10 @@ interface MziziRoutePlannerProps {
   duration?: string
   distance?: string
   fare?: string
+  /** The currency's code. With `fare`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   departureTime?: string
   arrivalTime?: string
   onBook?: () => void
@@ -73,7 +77,8 @@ function Route({
   duration,
   distance,
   fare,
-  currency = "ZWL",
+  currency,
+  country,
   departureTime,
   arrivalTime,
   onBook,
@@ -179,7 +184,7 @@ function Route({
             <p className="text-sm font-bold text-primary">
               {new Intl.NumberFormat(undefined, {
                 style: "currency",
-                currency: currency || "USD",
+                currency: requireCurrency(currency, "mzizi-route-planner", "currency", country),
               }).format(Number(fare) || 0)}
             </p>
             <p className="text-sm text-muted-foreground">est. fare</p>

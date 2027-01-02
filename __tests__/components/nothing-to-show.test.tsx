@@ -159,7 +159,7 @@ describe("money and bookings: nothing is claimed that isn't known", () => {
     expect(box.textContent).toContain("It isn't known yet whether the money was sent.")
     draw(<PaymentPage step="processing" state="failed" />)
     expect(box.textContent).not.toContain("Processing")
-    draw(<PaymentPage step="complete" amount={4} />)
+    draw(<PaymentPage step="complete" amount={4} currency="USD" />)
     expect(box.textContent).toContain("Payment Sent")
   })
   it.each(["failed", "missing"] as const)(
@@ -339,7 +339,7 @@ describe("while the list is on its way, nothing says that it is empty", () => {
     expect(box.textContent).toContain(words)
   })
   it("a wallet with a total is not an empty one", () => {
-    const { box } = mount(<TokenBalanceCard tokens={[]} totalFiatValue={120} />)
+    const { box } = mount(<TokenBalanceCard tokens={[]} totalFiatValue={120} fiatCurrency="USD" />)
     expect(box.textContent).not.toContain("Nothing in this wallet")
   })
 })
@@ -350,6 +350,7 @@ describe("the failed version stands where the part stood", () => {
       type="receive"
       description="Rent"
       amount={4}
+      currency="USD"
       timestamp="2027-01-02T09:00"
       className="mt-2"
       {...props}

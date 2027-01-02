@@ -16,6 +16,7 @@ import {
   Check,
   X,
 } from "@/lib/icons"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
@@ -52,7 +53,10 @@ interface MziziTransactionRowProps {
   onRetry?: () => void
   type: TransactionType
   amount: number
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   counterparty?: string
   description?: string
   status?: TransactionStatus
@@ -97,7 +101,8 @@ function Transaction({
   loading = false,
   type,
   amount,
-  currency = "MIT",
+  currency,
+  country,
   counterparty,
   description,
   status = "completed",
@@ -189,7 +194,7 @@ function Transaction({
       </div>
       <span className={cn("text-sm font-semibold tabular-nums")} style={{ color: tc.color }}>
         {tc.sign}
-        {amount.toLocaleString()} {currency}
+        {amount.toLocaleString()} {requireCurrency(currency, "mzizi-transaction-row", "currency", country)}
       </span>
     </div>
   )

@@ -23,11 +23,11 @@
     {
       "name": "app/bottom-nav",
       "title": "BottomNav",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "file": "app/bottom-nav.contract.json",
       "astro": "mzizi-bottom-nav",
       "tsx": null,
-      "rs": null
+      "rs": "mzizi-bottom-nav"
     },
     {
       "name": "app/update-prompt",
@@ -167,7 +167,7 @@
     {
       "name": "app/plan-summary",
       "title": "PlanSummary",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/plan-summary.contract.json",
       "astro": "app-plan-summary",
       "tsx": "app-plan-summary",
@@ -356,7 +356,7 @@
     {
       "name": "app/money",
       "title": "Money",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "file": "app/money.contract.json",
       "astro": "app-money",
       "tsx": "app-money",
@@ -500,7 +500,7 @@
     {
       "name": "discover/discover-hero",
       "title": "DiscoverHero",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "file": "discover/discover-hero.contract.json",
       "astro": "discover-hero",
       "tsx": "discover-hero",
@@ -599,7 +599,7 @@
     {
       "name": "discover/detail-hero",
       "title": "DetailHero",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/detail-hero.contract.json",
       "astro": "discover-detail-hero",
       "tsx": "discover-detail-hero",
@@ -887,7 +887,7 @@
     {
       "name": "ui/order-summary",
       "title": "OrderSummary",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "file": "ui/order-summary.contract.json",
       "astro": "order-summary",
       "tsx": "order-summary",
@@ -914,16 +914,61 @@
     {
       "name": "ui/payment-receipt",
       "title": "PaymentReceipt",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "file": "ui/payment-receipt.contract.json",
       "astro": "payment-receipt",
       "tsx": "payment-receipt",
       "rs": "payment-receipt"
     },
     {
+      "name": "ui/payment-method-card",
+      "title": "PaymentMethodCard",
+      "version": "1.0.0",
+      "file": "ui/payment-method-card.contract.json",
+      "astro": "payment-method-card",
+      "tsx": "payment-method-card",
+      "rs": "payment-method-card"
+    },
+    {
+      "name": "ui/subscription-status",
+      "title": "SubscriptionStatus",
+      "version": "1.0.0",
+      "file": "ui/subscription-status.contract.json",
+      "astro": "subscription-status",
+      "tsx": "subscription-status",
+      "rs": "subscription-status"
+    },
+    {
+      "name": "ui/invoice",
+      "title": "Invoice",
+      "version": "1.0.0",
+      "file": "ui/invoice.contract.json",
+      "astro": "invoice",
+      "tsx": "invoice",
+      "rs": "invoice"
+    },
+    {
+      "name": "ui/plan-picker",
+      "title": "PlanPicker",
+      "version": "1.0.0",
+      "file": "ui/plan-picker.contract.json",
+      "astro": "plan-picker",
+      "tsx": "plan-picker",
+      "rs": "plan-picker"
+    },
+    {
+      "name": "ui/usage-meter",
+      "title": "UsageMeter",
+      "version": "1.0.0",
+      "file": "ui/usage-meter.contract.json",
+      "astro": "usage-meter",
+      "tsx": "usage-meter",
+      "rs": "usage-meter"
+    },
+    {
       "name": "ui/registration-card",
       "title": "RegistrationCard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/registration-card.contract.json",
       "astro": "mzizi-registration-card",
       "tsx": null,
@@ -1013,7 +1058,7 @@
     {
       "name": "ui/rsvp-button",
       "title": "RsvpButton",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/rsvp-button.contract.json",
       "astro": "mzizi-rsvp-button",
       "tsx": null,
@@ -1022,7 +1067,7 @@
     {
       "name": "ui/ticket-card",
       "title": "TicketCard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/ticket-card.contract.json",
       "astro": "mzizi-ticket-card",
       "tsx": null,
@@ -1049,7 +1094,7 @@
     {
       "name": "ui/listing-card",
       "title": "ListingCard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/listing-card.contract.json",
       "astro": "mzizi-listing-card",
       "tsx": null,
@@ -1450,6 +1495,15 @@
       "astro": "app-switcher",
       "tsx": null,
       "rs": "app-switcher"
+    },
+    {
+      "name": "app/footer",
+      "title": "MziziFooter",
+      "version": "1.0.0",
+      "file": "app/footer.contract.json",
+      "astro": "mzizi-footer",
+      "tsx": null,
+      "rs": "mzizi-footer"
     },
     {
       "name": "app/profile-parts",

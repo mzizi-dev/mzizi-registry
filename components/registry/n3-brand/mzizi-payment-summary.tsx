@@ -1,16 +1,17 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { CreditCard, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI PAYMENT SUMMARY — Universal Brand Component (Pre-Wired)
+   PAYMENT SUMMARY — Brand Component (Pre-Wired)
    
-   The branded checkout/payment confirmation used ecosystem-wide.
-   Multi-currency, MIT token support, escrow indicator.
+   The branded checkout and payment confirmation, in the currency the
+   app passes, with an escrow indicator.
    Dynamic mineral accent via --brand-accent.
    ✅ HARNESS  ✅ TOKENS  ✅ STRICT MINERAL RULES  ✅ TOUCH 45px+
    ═══════════════════════════════════════════════════════════════ */
@@ -35,8 +36,10 @@ interface MziziPaymentSummaryProps {
   items: LineItem[]
   /** Total amount */
   total: string
-  /** Currency code */
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   /** Payment method label */
   paymentMethod?: string
   /** Whether payment is escrow-backed */
@@ -79,7 +82,8 @@ function Summary({
   subtitle,
   items,
   total,
-  currency = "USD",
+  currency,
+  country,
   paymentMethod,
   escrow,
   confirmLabel = "Pay Now",
@@ -189,7 +193,7 @@ function Summary({
         <span className="text-lg font-bold text-foreground">
           {new Intl.NumberFormat(undefined, {
             style: "currency",
-            currency: currency || "USD",
+            currency: requireCurrency(currency, "mzizi-payment-summary", "currency", country),
           }).format(Number(total) || 0)}
         </span>
       </div>

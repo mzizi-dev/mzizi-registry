@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Download } from "@/lib/icons"
 
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { placeOf } from "@/lib/section-error"
@@ -24,7 +25,10 @@ type InvoiceRowProps = {
   id: string
   date: string
   amount: number
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   status: "paid" | "pending" | "overdue"
   onDownload?: () => void
 } & React.ComponentProps<"div">
@@ -60,14 +64,13 @@ function Invoice({
   id,
   date,
   amount,
-  currency = "USD",
+  currency: given,
+  country,
   status,
   onDownload,
   className,
   ...props
 }: Omit<InvoiceRowProps, "state" | "onRetry">) {
-  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
-
   if (loading)
     return (
       <div
@@ -81,6 +84,9 @@ function Invoice({
         <div className="h-3 w-1/2 rounded bg-muted" />
       </div>
     )
+
+  const currency = requireCurrency(given, "invoice-row", "currency", country)
+  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (
     <div

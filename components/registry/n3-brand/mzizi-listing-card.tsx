@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
@@ -66,7 +67,10 @@ interface MziziListingCardProps extends VariantProps<typeof listingCardVariants>
   image?: string
   meta?: MukokoListingMeta[]
   price?: string | number
+  /** An ISO 4217 code. Required with a numeric `price` other than 0: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   trailing?: React.ReactNode
   href?: string
   heroGradient?: [string, string]
@@ -106,7 +110,8 @@ function Listing({
   image,
   meta,
   price,
-  currency = "USD",
+  currency,
+  country,
   trailing,
   href,
   heroGradient,
@@ -136,7 +141,12 @@ function Listing({
 
   const formattedPrice =
     typeof price === "number"
-      ? new Intl.NumberFormat(undefined, { style: "currency", currency }).format(price)
+      ? price === 0
+        ? "Free"
+        : new Intl.NumberFormat(undefined, {
+            style: "currency",
+            currency: requireCurrency(currency, "mzizi-listing-card", "currency", country),
+          }).format(price)
       : price
 
   const content = (

@@ -774,7 +774,7 @@
   --status-danger-text: var(--mineral-terracotta-text);
   --status-premium: var(--mineral-tanzanite);
   --status-premium-container: var(--mineral-tanzanite-container);
-  --status-premium-on-container: #2e004d; /* var(--mineral-tanzanite-on-container), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
+  --status-premium-on-container: var(--mineral-tanzanite-on-container);
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
   --status-neutral-container: #e5e4e1;
@@ -806,7 +806,7 @@
   --assurance-otp-text: var(--mineral-cobalt-text);
   --assurance-documented: #283593; /* var(--mineral-sodalite), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
   --assurance-documented-container: var(--mineral-sodalite-container);
-  --assurance-documented-on-container: #141a5c; /* var(--mineral-sodalite-on-container), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
+  --assurance-documented-on-container: var(--mineral-sodalite-on-container);
   --assurance-documented-text: var(--mineral-sodalite-text);
   --assurance-government: var(--mineral-gold);
   --assurance-government-container: var(--mineral-gold-container);
@@ -814,7 +814,7 @@
   --assurance-government-text: var(--mineral-gold-text);
   --assurance-licensed: var(--mineral-tanzanite);
   --assurance-licensed-container: var(--mineral-tanzanite-container);
-  --assurance-licensed-on-container: #2e004d; /* var(--mineral-tanzanite-on-container), measured; a literal because the dark theme is derived (see ALIAS CHAINS in the header) */
+  --assurance-licensed-on-container: var(--mineral-tanzanite-on-container);
   --assurance-licensed-text: var(--mineral-tanzanite-text);
   --attestation-community: var(--mineral-terracotta);
   --attestation-community-container: var(--mineral-terracotta-container);
@@ -1120,7 +1120,7 @@
   /* tanzanite — Identity. Premium, creativity, connection */
   --mineral-tanzanite: #b388ff;
   --mineral-tanzanite-container: #1a0033;
-  --mineral-tanzanite-on-container: #e1bee7; /* APCA Lc -73.3 on the container */
+  --mineral-tanzanite-on-container: #e3c2e8; /* APCA Lc -75.2 on the container */
   --mineral-tanzanite-aa: #dcc8ff; /* #B388FF measures -50 — APCA Silver on #0E0D0C. derived — canon darkHex toward #FFFFFF */
   --mineral-tanzanite-text: #dcc8ff; /* APCA Lc -78.4 on --base. #B388FF measures -50 as text on #0E0D0C; the dark -aa value, already text on base-dark */
   --mineral-tanzanite-light: #4b0082; /* tanzanite's light-mode value, fixed across themes */
@@ -1148,7 +1148,7 @@
   /* sodalite — Intelligence. Intelligence, depth, reasoning */
   --mineral-sodalite: #3d5afe;
   --mineral-sodalite-container: #0d1442;
-  --mineral-sodalite-on-container: #c5cae9; /* APCA Lc -73.9 on the container */
+  --mineral-sodalite-on-container: #c7ccea; /* APCA Lc -75 on the container */
   --mineral-sodalite-aa: #c6cfff; /* #3D5AFE measures -26.9 — APCA Silver on #0E0D0C. shamwari-ai/docs/style.css:32 */
   --mineral-sodalite-text: #c6cfff; /* APCA Lc -78.5 on --base. #3D5AFE measures -26.9 as text on #0E0D0C; the dark -aa value, already text on base-dark */
   --mineral-sodalite-light: #283593; /* sodalite's light-mode value, fixed across themes */
@@ -1341,7 +1341,7 @@
   --status-danger-text: var(--mineral-terracotta-text);
   --status-premium: var(--mineral-tanzanite);
   --status-premium-container: var(--mineral-tanzanite-container);
-  --status-premium-on-container: #e3c2e8; /* derived: #E1BEE7 measures Lc 73.3 against status-premium-container; walked toward #FFFFFF to Lc 75 and 7:1 */
+  --status-premium-on-container: var(--mineral-tanzanite-on-container);
   --status-premium-text: var(--mineral-tanzanite-text);
   --status-neutral: var(--neutral);
   --status-neutral-container: #2e2c29;
@@ -1373,7 +1373,7 @@
   --assurance-otp-text: var(--mineral-cobalt-text);
   --assurance-documented: #4e69fe; /* derived: #3D5AFE measures Lc 25.4 against base / surface / card; walked toward #FFFFFF to Lc 30 and 3:1 */
   --assurance-documented-container: var(--mineral-sodalite-container);
-  --assurance-documented-on-container: #c7ccea; /* derived: #C5CAE9 measures Lc 73.9 against assurance-documented-container; walked toward #FFFFFF to Lc 75 and 7:1 */
+  --assurance-documented-on-container: var(--mineral-sodalite-on-container);
   --assurance-documented-text: var(--mineral-sodalite-text);
   --assurance-government: var(--mineral-gold);
   --assurance-government-container: var(--mineral-gold-container);
@@ -1381,7 +1381,7 @@
   --assurance-government-text: var(--mineral-gold-text);
   --assurance-licensed: var(--mineral-tanzanite);
   --assurance-licensed-container: var(--mineral-tanzanite-container);
-  --assurance-licensed-on-container: #e3c2e8; /* derived: #E1BEE7 measures Lc 73.3 against assurance-licensed-container; walked toward #FFFFFF to Lc 75 and 7:1 */
+  --assurance-licensed-on-container: var(--mineral-tanzanite-on-container);
   --assurance-licensed-text: var(--mineral-tanzanite-text);
   --attestation-community: var(--mineral-terracotta);
   --attestation-community-container: var(--mineral-terracotta-container);

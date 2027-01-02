@@ -1,0 +1,301 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/footer",
+  "title": "MziziFooter",
+  "version": "1.0.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "The foot of every Mukoko app: the row of apps to move between, the app's own links, the shared Ecosystem links, and the company line.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-footer",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MziziFooter.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-footer",
+      "identity": "contract"
+    },
+    "related": ["app-shell", "app-switcher"]
+  },
+  "props": [
+    {
+      "name": "appName",
+      "type": "string",
+      "required": true,
+      "description": "The app's name, as it is written."
+    },
+    {
+      "name": "currentApp",
+      "type": "string",
+      "required": false,
+      "description": "The id or the name of the app this is. It is marked in the row of apps, and is not a link."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "required": false,
+      "description": "One line about the app."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false,
+      "default": "/",
+      "description": "Where its name leads."
+    },
+    {
+      "name": "sections",
+      "type": "{ title: string; links: { label: string; href: string; external?: boolean }[] }[]",
+      "required": false,
+      "description": "The app's own columns. Three fit beside its name and Ecosystem on a desktop. One with no links is left out."
+    },
+    {
+      "name": "apps",
+      "type": "{ id: string; name: string; href: string; icon: string; tone?: string }[]",
+      "required": false,
+      "description": "The apps in the row. Everyone's Bundu apps unless given; with none there is no row."
+    },
+    {
+      "name": "memberOf",
+      "type": "string[]",
+      "required": false,
+      "description": "The ids of the invited apps this person belongs to."
+    },
+    {
+      "name": "year",
+      "type": "number",
+      "required": false,
+      "description": "The year in the company line. The Astro build gives this year; the Rust one leaves it out unless it is given."
+    },
+    {
+      "name": "searchKeys",
+      "type": "string",
+      "required": false,
+      "default": "Ctrl+K",
+      "description": "The search shortcut's keys, where the keyboard help names `{search}`."
+    },
+    {
+      "name": "labels",
+      "type": "{ apps?, here?, ecosystem?, openMukoko?, standards?, newTab?, keyboard?, legal?: string }",
+      "required": false,
+      "description": "The texts in the reader's language, English for each one left out. `keyboard` takes `{tab}`, `{shiftTab}`, `{enter}` and `{search}`; `legal` takes `{year}`, `{app}` and `{mukoko}`."
+    }
+  ],
+  "slots": [
+    {
+      "name": "logo",
+      "description": "The app's mark, beside its name."
+    },
+    {
+      "name": "languages",
+      "description": "The languages, for an app in more than one."
+    },
+    {
+      "name": "controls",
+      "description": "The theme button."
+    },
+    {
+      "name": "notice",
+      "description": "A line under them, such as that a text was translated by machine."
+    },
+    {
+      "name": "credits",
+      "description": "What the app owes its sources. A licence asks for it, so it is never left out to save room."
+    }
+  ],
+  "behaviour": [
+    "The apps, in one press each: the one a person is in is marked in words, and is no link.",
+    "The Ecosystem column is the same under every app, and comes last.",
+    "A link to another site opens in a new tab, and says so.",
+    "The list of apps is `mzizi_core::navigation::apps`, the one the switcher shows.",
+    "It carries no class: `styles/pattern/mzizi-navigation.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "appName": "Mukoko Weather",
+        "currentApp": "weather",
+        "tagline": "The weather where you are, and where you are going.",
+        "year": 2027,
+        "sections": [
+          {
+            "title": "Weather",
+            "links": [
+              {
+                "label": "Forecast",
+                "href": "/"
+              },
+              {
+                "label": "Warnings",
+                "href": "/warnings"
+              }
+            ]
+          },
+          {
+            "title": "Help",
+            "links": [
+              {
+                "label": "Questions and answers",
+                "href": "/help"
+              },
+              {
+                "label": "Service status",
+                "href": "https://status.mukoko.com",
+                "external": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "full": {
+      "description": "With everything an app can add.",
+      "props": {
+        "appName": "Mukoko Kweli",
+        "currentApp": "Mukoko Kweli",
+        "year": 2027,
+        "memberOf": ["bundu-family"],
+        "searchKeys": "⌘K",
+        "labels": {
+          "keyboard": "Press {search} to search, or {tab} to move on."
+        }
+      },
+      "slots": {
+        "logo": "<span data-slot='brand-mark'></span>",
+        "languages": "<p>English</p>",
+        "controls": "<button type='button'>Theme</button>",
+        "notice": "<p>Translated by machine.</p>",
+        "credits": "<p>Map data from OpenStreetMap.</p>"
+      }
+    },
+    "localised": {
+      "props": {
+        "appName": "Mukoko Weather",
+        "currentApp": "weather",
+        "labels": {
+          "apps": "Maapp eMukoko",
+          "here": "Uri pano",
+          "newTab": "inovhura patebhu itsva"
+        },
+        "year": 2027
+      }
+    },
+    "plain": {
+      "description": "An app that is not one of the row, and wants no row.",
+      "props": {
+        "appName": "Zimbabwe Travel Information",
+        "apps": [],
+        "homeHref": "/home",
+        "year": 2027
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["contentinfo", "navigation"],
+    "keyboard": ["Tab reaches each app and each link in order."],
+    "focus": ["`--ring` focus ring on each link."],
+    "aria": [
+      "Each group is a navigation named by its heading.",
+      "aria-current=\"true\" on the app this is, which also says so in words.",
+      "The pictures are hidden."
+    ],
+    "wcag": ["1.4.1", "1.4.10", "2.1.1", "2.4.7", "2.5.8", "3.2.5"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--radius-unit",
+      "--ring",
+      "--space-page-x",
+      "--space-page-x-wide"
+    ],
+    "brandOverlay": "None: each app keeps its own tone in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "On a phone the apps stand two in a row, and the links in one column or two, by the room there is. With larger text each goes to one.",
+    "From 40rem the apps stand three in a row, and from 72rem all six. The links take four columns from 48rem, and five from 72rem.",
+    "The keyboard help shows from 48rem."
+  ],
+  "contract": "contract\n  slot is \"mzizi-footer\"\n  uses foot-apps\n  uses foot-links\n  when default shows a \"Forecast\"\n  when localised shows nav \"Maapp eMukoko\"\nend",
+  "checks": [
+    {
+      "say": "The app a person is in is marked once.",
+      "select": "[data-slot=\"foot-app\"][aria-current=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "It is no link.",
+      "select": "a[aria-current]",
+      "absent": true
+    },
+    {
+      "say": "It says so in words.",
+      "select": "[data-slot=\"foot-app-here\"]",
+      "count": 1,
+      "text": "You are here"
+    },
+    {
+      "say": "The others are links.",
+      "select": "a[data-slot=\"foot-app\"][href]",
+      "count": 5
+    },
+    {
+      "say": "An invited app is in the row of someone who belongs to it.",
+      "state": "full",
+      "select": "a[href=\"https://home.bundu.family\"]",
+      "count": 1
+    },
+    {
+      "say": "A link of the app's own stays in the tab.",
+      "select": "a[href=\"/warnings\"]:not([target])",
+      "count": 1
+    },
+    {
+      "say": "A link to another site says that it opens in a new tab.",
+      "select": "a[href=\"https://status.mukoko.com\"][target=\"_blank\"] [data-slot=\"foot-said\"]",
+      "count": 1,
+      "text": "(opens in a new tab)"
+    },
+    {
+      "say": "The Ecosystem column is under every app.",
+      "state": "*",
+      "select": "nav[aria-label=\"Ecosystem\"]",
+      "count": 1
+    },
+    {
+      "say": "The credits are there.",
+      "state": "full",
+      "select": "[data-slot=\"foot-credits\"]",
+      "count": 1
+    },
+    {
+      "say": "With no apps there is no row.",
+      "state": "plain",
+      "select": "[data-slot=\"foot-apps\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup.",
+    "The marks of Mukoko's accounts elsewhere are in the React build only."
+  ]
+}

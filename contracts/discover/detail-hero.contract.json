@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/detail-hero",
   "title": "DetailHero",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 3,
   "kind": "pattern",
-  "summary": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media.",
+  "summary": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media in one of three looks. It has a version for while the item is read, and for an item that could not be read or is not there.",
   "implementations": {
     "astro": {
       "registry": "discover-detail-hero",
@@ -21,14 +21,14 @@
       "registry": "discover-detail-hero",
       "identity": "contract"
     },
-    "related": ["discover-hero", "mzizi-detail-page"]
+    "related": ["discover-hero", "mzizi-cover-wash-header", "mzizi-detail-page"]
   },
   "props": [
     {
       "name": "title",
       "type": "string",
-      "required": true,
-      "description": "The item's name: the page's only <h1>."
+      "required": false,
+      "description": "The item's name: the page's only <h1>. Without one, an item that isn't loading is `missing`, so the page always has a heading. With a `state`, what it says in place of the usual words."
     },
     {
       "name": "eyebrow",
@@ -40,7 +40,15 @@
       "name": "lead",
       "type": "string",
       "required": false,
-      "description": "One or two sentences."
+      "description": "One or two sentences. With a `state`, what to do next, in place of the usual words."
+    },
+    {
+      "name": "look",
+      "type": "\"words\" | \"side\" | \"cover\"",
+      "required": false,
+      "default": "words",
+      "values": ["words", "side", "cover"],
+      "description": "How the words and the picture stand together. `words`: the words on a panel of the app's colour, with the picture after them; for the page of one thing people decide on, and for a console. `side`: a small picture, a date or an icon, with the words beside it; for a page that leads to others. `cover`: the picture first, as wide as the page, with the words on a sheet over its foot; for an app whose every item has a good photo. An app picks one and keeps it."
     },
     {
       "name": "image",
@@ -72,6 +80,33 @@
       "type": "string",
       "required": false,
       "description": "Venue, town or region."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The item is being read. Holds the room of the name, and of the picture in `side` and `cover`, so nothing moves when they come."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "description": "What a person who hears the page is told meanwhile; \"<label> is loading\" when left out."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "The item could not be read, or is not there. The heading says which, and the picture, the eyebrow and when and where are left out."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "This page",
+      "description": "What the item is called where it can't be named, e.g. \"This event\"."
     }
   ],
   "slots": [
@@ -83,20 +118,27 @@
     {
       "name": "actions",
       "expects": "DetailActions",
-      "description": "Under the lead: \"Open in Mukoko\" and the other actions."
+      "description": "Under the lead: \"Open in Mukoko\" and the other actions. With a `state`, the way out: \"Try again\", or the list the item came from."
     },
     {
       "name": "media",
-      "expects": "An <img>, <svg>, <picture> or a map",
-      "description": "Replaces `image`, e.g. a weather figure or a map."
+      "expects": "A <time>, an icon, an <svg>, a <picture> or a map",
+      "description": "Replaces `image`, e.g. a weather figure or a map. In `side` it is a tile: a date is `<time datetime><span>Sat</span><strong>16</strong><span>Jan</span></time>`, an icon is one <svg>."
     }
   ],
   "behaviour": [
     "The title is the page's only <h1>; the hero is a <header> in <main> (no banner landmark).",
     "When and where (`dateLabel`, `place`) are a list under the title, each with a decorative icon; the time is a <time datetime>.",
     "The image is the item's own: eager (it is likely the largest paint), sized 1200×675 at 16:9, decorative by default (`imageAlt` \"\").",
-    "With an image or media the hero is two columns from 64rem, text first, and exposes `data-media=\"true\"`; without, one column.",
-    "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself (`empty:hidden`)."
+    "Which look: `words` unless one of the others fits. `side` where the page leads to others and the picture is small or there is none (what's on today, a home page, a place). `cover` only where every item has a good photo of its own (news). An app keeps to one look for each kind of page, so people know where the name is.",
+    "A picture that an app does not have is never drawn in its place. Without `image` or `media` every look is `words`, and `data-look` says so. In `side` an app gives `media` a date or an icon instead.",
+    "The words and the picture are in the markup in the order they are seen, so a screen reader and the Tab key meet them in that order too.",
+    "A picture that never comes leaves a quiet panel of the app's colour in its room, with no broken-picture sign, and the words stay where they are.",
+    "What an app puts in `media` is held: when it fails, its own room says so, and the words and the actions stay up. In Rust the app holds it with `section_error_boundary::hold`.",
+    "`loading` keeps the <h1> in the page from the start, with words for a person who hears it, and sets aria-busy. The bars are still where the reader asks for less motion.",
+    "`state` is the page's heading too, and it is announced. The error's own words are never shown: say what still works, and put the way out in `actions`.",
+    "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself.",
+    "It carries no class of its own: `styles/pattern/mzizi-discover.css` draws every build."
   ],
   "states": {
     "default": {
@@ -145,16 +187,79 @@
         "dateLabel": "{{when}}",
         "place": "{{venue}}"
       }
+    },
+    "side": {
+      "description": "An event with no photo: its date beside its name.",
+      "props": {
+        "look": "side",
+        "eyebrow": "Saturday, 18:00",
+        "title": "Mbira night at the Book Café",
+        "place": "Book Café, Harare"
+      },
+      "slots": {
+        "media": "<time datetime='2027-01-16'><span>Sat</span><strong>16</strong><span>Jan</span></time>"
+      }
+    },
+    "cover": {
+      "description": "An article whose picture comes first.",
+      "props": {
+        "look": "cover",
+        "eyebrow": "New this morning",
+        "title": "Harare's farmers' market doubles in size",
+        "lead": "The Saturday market now has 84 stalls.",
+        "image": "https://images.example/market.jpg"
+      },
+      "slots": {
+        "actions": "<a href='/save'>Save</a>"
+      }
+    },
+    "no-picture": {
+      "description": "The cover was asked for, and the article has no picture: the words, on their panel.",
+      "props": {
+        "look": "cover",
+        "eyebrow": "New this morning",
+        "title": "New library opens in Mbare this week"
+      }
+    },
+    "loading": {
+      "description": "The item is being read.",
+      "props": {
+        "look": "cover",
+        "loading": true,
+        "label": "This event"
+      }
+    },
+    "failed": {
+      "description": "The item could not be read.",
+      "props": {
+        "state": "failed",
+        "label": "This event",
+        "look": "cover",
+        "image": "https://images.example/jacaranda.jpg"
+      },
+      "slots": {
+        "breadcrumb": "<nav aria-label='Breadcrumb'><ol><li><a href='/'>Events</a></li></ol></nav>",
+        "actions": "<a href='/events/jacaranda'>Try again</a>"
+      }
+    },
+    "missing": {
+      "description": "The item is not there, in the app's own words.",
+      "props": {
+        "state": "missing",
+        "title": "Chiitiko ichi hachiwanikwe",
+        "lead": "Chingave chakapera."
+      }
     }
   },
   "accessibility": {
-    "roles": ["heading", "list", "img"],
+    "roles": ["heading", "list", "img", "alert"],
     "keyboard": [
       "Through the breadcrumb, then the actions; the hero has no stops of its own."
     ],
     "focus": ["Its slots' links show the `--ring` focus outline."],
     "aria": [
-      "One <h1>; the when-and-where icons are aria-hidden (the text says it); the image is decorative unless `imageAlt` says more."
+      "One <h1>; the when-and-where icons are aria-hidden (the text says it); the image is decorative unless `imageAlt` says more.",
+      "While it loads the header is aria-busy and the <h1> says so; a failed or missing item is a role=\"alert\"."
     ],
     "wcag": ["1.1.1", "1.3.1", "2.4.6", "1.4.10"]
   },
@@ -163,11 +268,18 @@
     "tokens": [
       "--background",
       "--foreground",
-      "--border",
-      "--muted",
-      "--muted-foreground"
+      "--card",
+      "--primary",
+      "--border-control",
+      "--muted-foreground",
+      "--elevation-soft",
+      "--fs-h1",
+      "--fs-h2",
+      "--fs-body",
+      "--fs-body-lg",
+      "--font-family-serif"
     ],
-    "brandOverlay": "None of its own: the eyebrow and the slots' actions carry the brand.",
+    "brandOverlay": "The panel under the words, the eyebrow and a date or icon tile mix `--primary` into the card and the text, so they follow the brand overlay. The slots' actions carry their own.",
     "statusColours": []
   },
   "noJs": {
@@ -175,11 +287,12 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "One column on phones: text, then the image or media at full width.",
-    "From 64rem, with media, two columns, text first; the title balances its lines and text keeps the prose measure.",
-    "Padding grows from 48rem."
+    "The layout follows the hero's own width, not the screen's: everything is one column under 42rem, except that in `side` the eyebrow, the title and when and where stand beside the picture.",
+    "From 42rem the picture stands beside the words in `words` and `side`. In `cover` the actions stand at the right of the words from 56rem.",
+    "On a phone `cover` meets the edges of the page.",
+    "The title balances its lines and text keeps the prose measure."
   ],
-  "contract": "contract\n  slot is \"detail-hero\"\n  uses icon\n  uses detail-hero-when\n  uses detail-hero-media\n  when default shows h1 \"Jacaranda Music Festival\"\n  when default shows time \"Sat 24 Oct, 18:00\"\n  when default shows a \"Open in Mukoko\"\n  when article shows h1 \"Rains arrive early in Mashonaland\"\n  when media shows span \"1,490 m above sea level\"\n  when template shows h1 \"{{name}}\"\nend",
+  "contract": "contract\n  slot is \"detail-hero\"\n  uses icon\n  uses detail-hero-when\n  uses detail-hero-media\n  when default shows h1 \"Jacaranda Music Festival\"\n  when default shows time \"Sat 24 Oct, 18:00\"\n  when default shows a \"Open in Mukoko\"\n  when article shows h1 \"Rains arrive early in Mashonaland\"\n  when media shows span \"1,490 m above sea level\"\n  when template shows h1 \"{{name}}\"\n  when side shows strong \"16\"\n  when cover shows a \"Save\"\n  when no-picture shows h1 \"New library opens in Mbare this week\"\n  when loading shows h1 \"This event is loading\"\n  when failed shows h1 \"This event couldn't load\"\n  when failed shows a \"Try again\"\n  when missing shows h1 \"Chiitiko ichi hachiwanikwe\"\nend",
   "checks": [
     {
       "say": "One h1.",
@@ -217,7 +330,7 @@
       }
     },
     {
-      "say": "With media, two columns.",
+      "say": "With a picture, it says so.",
       "select": "[data-slot=\"detail-hero\"]",
       "attr": {
         "data-media": "true"
@@ -229,7 +342,7 @@
       "count": 1
     },
     {
-      "say": "No image, one column.",
+      "say": "No image, and it says so.",
       "state": "article",
       "select": "[data-slot=\"detail-hero\"]",
       "attr": {
@@ -255,10 +368,75 @@
       "count": 1
     },
     {
-      "say": "Empty text hides itself.",
+      "say": "The eyebrow and the lead have slots of their own, so empty ones hide themselves.",
       "state": "template",
-      "select": ".empty\\:hidden",
-      "min": 4
+      "select": "p[data-slot=\"detail-hero-eyebrow\"], p[data-slot=\"detail-hero-lead\"]",
+      "count": 2
+    },
+    {
+      "say": "Words first unless another look is asked for.",
+      "select": "[data-slot=\"detail-hero\"]",
+      "attr": {
+        "data-look": "words"
+      }
+    },
+    {
+      "say": "No picture, no cover.",
+      "state": "no-picture",
+      "select": "[data-slot=\"detail-hero\"]",
+      "attr": {
+        "data-look": "words",
+        "data-media": "false"
+      }
+    },
+    {
+      "say": "Nothing is drawn in place of a picture that an app doesn't have.",
+      "state": "no-picture",
+      "select": "[data-slot=\"detail-hero-media\"]",
+      "absent": true
+    },
+    {
+      "say": "The picture on top comes first in the markup too.",
+      "state": "cover",
+      "select": "[data-slot=\"detail-hero-media\"] + [data-slot=\"detail-hero-words\"]",
+      "count": 1
+    },
+    {
+      "say": "What stands beside the words comes first in the markup too.",
+      "state": "side",
+      "select": "[data-slot=\"detail-hero-media\"] + [data-slot=\"detail-hero-words\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads it is busy.",
+      "state": "loading",
+      "select": "[data-slot=\"detail-hero\"][aria-busy=\"true\"][data-loading=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "The room of the picture is there before it is.",
+      "state": "loading",
+      "select": "[data-slot=\"detail-hero-media\"]:empty",
+      "count": 1
+    },
+    {
+      "say": "A failed item is announced.",
+      "state": "failed",
+      "select": "[data-slot=\"detail-hero\"][data-state=\"failed\"] [role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "A failed item has no picture of something that isn't there.",
+      "state": "failed",
+      "select": "[data-slot=\"detail-hero-media\"]",
+      "absent": true
+    },
+    {
+      "say": "An item that isn't there says so in the app's own words.",
+      "state": "missing",
+      "select": "[data-slot=\"detail-hero-lead\"]",
+      "count": 1,
+      "text": "Chingave chakapera."
     }
   ]
 }

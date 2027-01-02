@@ -4345,10 +4345,6 @@
    ".py-8{padding-block:2.0625rem}"
   ],
   [
-   "py-10",
-   ".py-10{padding-block:2.5625rem}"
-  ],
-  [
    "py-11",
    ".py-11{padding-block:2.8125rem}"
   ],
@@ -9309,10 +9305,6 @@
    "@media (min-width:48rem){.md\\:py-2{padding-block:.5625rem}}"
   ],
   [
-   "md:py-14",
-   "@media (min-width:48rem){.md\\:py-14{padding-block:calc(var(--spacing) * 14)}}"
-  ],
-  [
    "md:py-16",
    "@media (min-width:48rem){.md\\:py-16{padding-block:4.125rem}}"
   ],
@@ -9447,14 +9439,6 @@
   [
    "lg:flex-row",
    "@media (min-width:64rem){.lg\\:flex-row{flex-direction:row}}"
-  ],
-  [
-   "lg:items-center",
-   "@media (min-width:64rem){.lg\\:items-center{align-items:center}}"
-  ],
-  [
-   "lg:gap-12",
-   "@media (min-width:64rem){.lg\\:gap-12{gap:calc(var(--spacing) * 12)}}"
   ],
   [
    "lg:gap-14",

@@ -1,0 +1,36 @@
+---
+/**
+ * UsageMeter — how much of something a plan includes has been used: messages,
+ * members, storage. The words are the app's ("4 of 5 members"), so any unit and
+ * any language work, and the bar is the browser's own <meter>. When the limit is
+ * close, reached or passed it says so in words, not in colour alone.
+ *
+ * With no `max` there is no limit, so there is no bar: only the words.
+ *
+ * The markup is the Rust build's own (`usage-meter.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once. Slot `actions`: what a person
+ * can do about it.
+ */
+import { draw, filled } from "./mzizi-part";
+import type { UsageState } from "./payment-parts";
+
+interface Props {
+  /** What is measured. */
+  label: string;
+  /** How much is used, in any unit. */
+  value: number;
+  /** The limit, in the same unit. Without it there is none. */
+  max?: number;
+  /** The amount in words, in the reader's language ("4 of 5 members"). */
+  text: string;
+  /** More about it, such as when it starts again. */
+  note?: string;
+  /** The words for a limit that is close, reached or passed. Without them, English. */
+  words?: Partial<Record<UsageState, string>>;
+  /** The id the label's is built from. Each meter on a page needs its own. */
+  id: string;
+}
+const html = draw("usage-meter", Astro.props, await filled(Astro.slots, ["actions"]));
+---
+
+<Fragment set:html={html} />

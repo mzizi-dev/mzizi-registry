@@ -27,6 +27,8 @@ interface Props {
   priceText?: string;
   /** The ISO 4217 code of the amount. Required where it is not free: there is no default. */
   currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
   /** Whose way of writing numbers and money, such as "en-ZW". */
   locale?: string;
   /** Whose it is. */

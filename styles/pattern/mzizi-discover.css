@@ -10,56 +10,222 @@
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --border-control --card --card-foreground
- *   --elevation-soft --font-family-sans --font-family-serif --foreground --fs-body
- *   --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-h2 --fs-h3 --fs-h4
- *   --fs-h5 --fs-small --fw-h1 --fw-h2 --hero-text --input --lh-h1 --lh-h2 --lh-h3
- *   --lh-h5 --muted --muted-foreground --popover --primary --primary-foreground
- *   --r-card --r-full --r-md --ring --secondary --space-card --space-card-dense
- *   --space-card-gap --space-chip-x --space-control-between --space-control-gap
- *   --space-control-x --space-control-x-dense --space-field-x --space-page-x
- *   --space-page-x-lg --space-page-x-wide --space-page-x-xl --space-section
- *   --status-danger-container --status-danger-on-container --status-info-container
- *   --status-info-on-container --status-success-container
- *   --status-success-on-container --status-warning-container
- *   --status-warning-on-container --target-floor
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground
+ *   --fs-body --fs-body-lg --fs-display --fs-display-sm --fs-h1 --fs-h2 --fs-h3
+ *   --fs-h4 --fs-h5 --fs-small --fw-h1 --fw-h2 --hero-text --input --lh-h1
+ *   --lh-h2 --lh-h3 --lh-h5 --muted --muted-foreground --popover --primary
+ *   --primary-foreground --r-card --r-full --r-md --r-xl --r-xs --ring
+ *   --secondary --space-card --space-card-dense --space-card-gap --space-chip-x
+ *   --space-control-between --space-control-gap --space-control-x
+ *   --space-control-x-dense --space-field-x --space-page-x --space-page-x-lg
+ *   --space-page-x-wide --space-page-x-xl --space-section
+ *   --status-danger-container --status-danger-on-container
+ *   --status-info-container --status-info-on-container
+ *   --status-success-container --status-success-on-container
+ *   --status-warning-container --status-warning-on-container --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
-/* ── The top of the page ──────────────────────────────────────────────────── */
+/* ── The top of the page, and of one item's page ──────────────────────────────
+ * One hero with three looks. Each app picks one (contracts/discover/discover-hero):
+ *   words  the words on a panel of the app's colour, with the picture after them;
+ *   side   a small picture, a date or an icon, with the words beside it;
+ *   cover  the picture first, as wide as the page, with the words on a sheet over its foot.
+ * The words keep their own room: how they stand follows the width of the hero, not of the screen. */
 
-[data-slot="discover-hero"] {
-  border-block-end: 1px solid var(--border);
-  background:
-    radial-gradient(ellipse 70% 60% at 100% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 70%),
-    var(--background);
-  color: var(--foreground);
-  @media (prefers-contrast: more) { background: var(--background); }
-}
-[data-slot="discover-hero-body"] {
+:is([data-slot="discover-hero"], [data-slot="detail-hero"]) {
+  --hero-edge: var(--space-page-x);
+  --hero-top: 1.3125rem;
+  --hero-tint: color-mix(in oklab, var(--primary) 10%, var(--card));
+  /* The app's colour, dark enough to read on its own tint. */
+  --hero-ink: color-mix(in oklab, var(--primary) 80%, var(--foreground));
+  position: relative;
+  /* What a menu or the search opens lies over the page below it. */
+  z-index: 1;
   box-sizing: border-box;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding: 3.0625rem var(--space-page-x);
-  /* The side is under the words on a phone, so the hero closes up and both fit on one screen. */
-  &:has(> [data-slot="discover-hero-aside"]) { display: grid; gap: 1.3125rem; padding-block: 1.3125rem; }
-  @media (min-width: 40rem) { padding-inline: var(--space-page-x-wide); }
-  @media (min-width: 48rem) { &:not(:has(> [data-slot="discover-hero-aside"])) { padding-block: 4.375rem; } }
-  @media (min-width: 64rem) {
-    padding-inline: var(--space-page-x-lg);
-    &:has(> [data-slot="discover-hero-aside"]) {
-      grid-template-columns: minmax(0, 1fr) 24rem;
-      align-items: center;
-      gap: 3.0625rem;
-      padding-block: 4.375rem;
+  container-type: inline-size;
+  padding: var(--hero-top) var(--hero-edge);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-sans);
+  @media (min-width: 40rem) { --hero-edge: var(--space-page-x-wide); --hero-top: 1.75rem; }
+  @media (min-width: 64rem) { --hero-edge: var(--space-page-x-lg); --hero-top: 2.1875rem; }
+  @media (min-width: 80rem) { --hero-edge: var(--space-page-x-xl); }
+  @media (prefers-contrast: more) { --hero-tint: var(--card); --hero-ink: var(--foreground); }
+}
+/* As wide as the words of the bands under it. */
+:is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]) { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 74.75rem; margin-inline: auto; }
+:is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"], [data-slot="discover-hero-head"], [data-slot="detail-hero-head"], [data-slot="discover-hero-aside"]) { min-width: 0; }
+:is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background-color: var(--hero-tint);
+  @media (forced-colors: active) { border: 1px solid; }
+  &:is(img) {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    /* Over the browser's own sign for a picture that never came. */
+    &::before { content: ""; position: absolute; inset: 0; background-color: inherit; }
+  }
+  /* A server that fills the page may have no picture. */
+  &[src=""] { display: none; }
+}
+
+/* Words first. */
+[data-look="words"] {
+  & > :is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]):not(:has(> [data-slot="discover-hero-aside"])),
+  & > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) > [data-slot="discover-hero-words"] {
+    border-radius: var(--r-xl);
+    background-color: var(--hero-tint);
+    @media (prefers-contrast: more) { box-shadow: 0 0 0 1px var(--border-control); }
+    @media (forced-colors: active) { border: 1px solid; }
+  }
+  & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 1.3125rem;
+    @container (min-width: 42rem) { padding: 2.1875rem; }
+  }
+  & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+    min-height: 11.8125rem;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--r-xl);
+    border-end-end-radius: var(--r-xl);
+    background-color: color-mix(in oklab, var(--primary) 15%, var(--card));
+    &:is(img) { height: 11.8125rem; }
+  }
+  @container (min-width: 42rem) {
+    & > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) { column-gap: 1.3125rem; }
+    & > :is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]):has(> :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]):not([src=""])) { grid-template-columns: minmax(0, 1fr) 42%; }
+    & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+      min-height: 18.375rem;
+      border-start-start-radius: 0;
+      border-start-end-radius: var(--r-xl);
+      border-end-start-radius: 0;
+      border-end-end-radius: var(--r-xl);
+      /* As high as the words beside it, and never higher for its own sake. */
+      &:is(img) { height: 100%; contain: size; }
     }
   }
-  @media (min-width: 80rem) { padding-inline: var(--space-page-x-xl); }
 }
-@media (min-width: 48rem) {
-  [data-slot="discover-hero"][data-size="home"] > [data-slot="discover-hero-body"]:not(:has(> [data-slot="discover-hero-aside"])) { padding-block: 6.125rem; }
+@container (min-width: 42rem) {
+  [data-slot="discover-hero"][data-size="home"][data-look="words"] > * > [data-slot="discover-hero-words"] { padding-block: 4.375rem; }
 }
-[data-slot="discover-hero-words"],
-[data-slot="discover-hero-aside"] { min-width: 0; }
+
+/* Side by side. On a phone the name stands beside the picture, and the rest has the whole width. */
+[data-look="side"] {
+  & > :is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]) { grid-template-columns: auto minmax(0, 1fr); }
+  & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+    grid-area: 2 / 1;
+    justify-items: center;
+    width: 7rem;
+    height: 8.3125rem;
+    margin-inline-end: 1.0625rem;
+    color: var(--hero-ink);
+    /* A date: its day, its number, its month. Or an icon. */
+    & time { display: grid; justify-items: center; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+    & time > strong { font-family: var(--font-family-serif); font-size: var(--fs-display-sm); font-weight: 600; line-height: 1.2; } /* mzizi-spacing-exempt: one large number, not body text */
+    & > svg { width: 3.5rem; height: 3.5rem; }
+    /* What is wider than the tile, such as a part that failed, keeps its words inside it. */
+    & > [role="alert"] { align-self: stretch; overflow: auto; font-size: var(--fs-small); }
+  }
+  & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
+    display: contents;
+    & > * { grid-column: 1 / -1; grid-row: 3; }
+    & > :is([data-slot="discover-hero-crumbs"], [data-slot="detail-hero-crumbs"]) { grid-row: 1; }
+    & > :is([data-slot="discover-hero-head"], [data-slot="detail-hero-head"]) { grid-area: 2 / 2; align-self: center; }
+    & > :is([data-slot="discover-hero-lead"], [data-slot="detail-hero-lead"]) { grid-row: 4; }
+    & > [data-slot="discover-hero-search"] { grid-row: 5; }
+    & > :is([data-slot="discover-hero-actions"], [data-slot="detail-hero-actions"]) { grid-row: 6; }
+  }
+  /* No row gap: a row that is not there takes no room, so each part keeps its own margin. */
+  & > * > [data-slot="discover-hero-aside"] { grid-column: 1 / -1; grid-row: 7; margin-block-start: 1.3125rem; }
+  @container (min-width: 42rem) {
+    & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+      grid-area: 1 / 1;
+      align-self: center;
+      width: 13.5625rem;
+      height: 13.5625rem;
+      margin-inline-end: 1.75rem;
+      & time { font-size: var(--fs-h4); }
+      & time > strong { font-size: var(--fs-display); }
+      & > svg { width: 5.25rem; height: 5.25rem; }
+    }
+    & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) { display: block; grid-area: 1 / 2; align-self: center; }
+    & > * > [data-slot="discover-hero-aside"] { grid-row: 2; }
+  }
+}
+
+/* The picture on top. On a phone it meets the edges of the page. */
+[data-look="cover"] {
+  & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+    min-height: 12.25rem;
+    margin-block-start: calc(-1 * var(--hero-top));
+    margin-inline: calc(-1 * var(--hero-edge));
+    border-radius: 0;
+    /* A wide cut of a photo keeps what is above its middle, where faces are. */
+    &:is(img) { width: calc(100% + 2 * var(--hero-edge)); height: 12.25rem; object-position: 50% 25%; }
+  }
+  & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
+    position: relative;
+    margin-inline: calc(-1 * var(--hero-edge));
+    padding: 1.3125rem var(--hero-edge) 0; /* mzizi-spacing-exempt: the hero around it has the inset below */
+    border-start-start-radius: var(--r-xl);
+    border-start-end-radius: var(--r-xl);
+    background-color: var(--background);
+    :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]):not([src=""]) + & { margin-block-start: -1.3125rem; } /* mzizi-spacing-exempt: the rounded corners lie over the picture, which holds no text */
+  }
+  @container (min-width: 42rem) {
+    & > :is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]):not(:has(> [data-slot="discover-hero-aside"])) { border-radius: var(--r-xl); background-color: var(--card); box-shadow: var(--elevation-soft); @media (forced-colors: active) { border: 1px solid; } }
+    & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
+      min-height: 15.75rem;
+      margin: 0;
+      border-start-start-radius: var(--r-xl);
+      border-start-end-radius: var(--r-xl);
+      &:is(img) { width: 100%; height: 15.75rem; }
+    }
+    & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
+      margin: 0;
+      padding: 1.75rem;
+      border-radius: 0;
+      background-color: transparent;
+      :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]):not([src=""]) + & { margin-block-start: 0; }
+    }
+  }
+  /* Where the words have room to spare, what can be done stands at their right. */
+  @container (min-width: 56rem) {
+    & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(40%);
+      column-gap: 1.75rem;
+      & > * { grid-column: 1; }
+      & > :is([data-slot="discover-hero-actions"], [data-slot="detail-hero-actions"]) { grid-area: 1 / 2 / span 6; align-self: end; margin-block-start: 0; }
+    }
+  }
+}
+
+/* One more thing to look at: under the words on a phone, so both fit on one screen, and beside them on a laptop. */
+[data-look]:not([data-look="side"]) > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) { row-gap: 1.3125rem; }
+[data-look="words"] > * > [data-slot="discover-hero-aside"] { grid-column: 1 / -1; }
+[data-look="words"] > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) > [data-slot="discover-hero-media"] { border-radius: var(--r-xl); }
+@container (min-width: 56rem) {
+  [data-slot="discover-hero"][data-look="words"] > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 1.3125rem 2.1875rem;
+    & > [data-slot="discover-hero-words"] { grid-row: 1; }
+    & > [data-slot="discover-hero-media"] { grid-area: 2 / 1 / auto / -1; &:is(img) { height: 15.75rem; contain: none; } }
+    & > [data-slot="discover-hero-aside"] { grid-area: 1 / 2; align-self: center; }
+  }
+}
 
 [data-slot="discover-hero-crumbs"] {
   margin-block-end: 0.5625rem;
@@ -87,15 +253,16 @@
     &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   }
 }
-[data-slot="discover-hero-eyebrow"] {
+[data-slot="detail-hero-crumbs"] { margin-block-end: 0.875rem; }
+:is([data-slot="discover-hero-eyebrow"], [data-slot="detail-hero-eyebrow"]) {
   margin: 0;
-  margin-block-end: 0.875rem;
-  color: var(--muted-foreground);
-  font-size: var(--fs-small);
+  margin-block-end: 0.4375rem;
+  color: var(--hero-ink);
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.5;
 }
-[data-slot="discover-hero-title"] {
+:is([data-slot="discover-hero-title"], [data-slot="detail-hero-title"]) {
   max-width: 56rem;
   margin: 0;
   font-family: var(--font-family-serif);
@@ -103,13 +270,23 @@
   font-weight: var(--fw-h1);
   line-height: var(--lh-h1);
   overflow-wrap: break-word;
+  hyphens: auto;
   text-wrap: balance;
+  /* On the smallest phone a long name needs the room more than the size. */
+  @container (max-width: 21rem) { font-size: var(--fs-h2); line-height: var(--lh-h2); }
 }
-@media (min-width: 48rem) {
+/* Beside a picture on a phone there is less of it still. */
+[data-look="side"] :is([data-slot="discover-hero-title"], [data-slot="detail-hero-title"]) {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  @container (max-width: 21rem) { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  @container (min-width: 42rem) { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+}
+@container (min-width: 42rem) {
   [data-slot="discover-hero"][data-size="home"] [data-slot="discover-hero-title"] { font-size: var(--fs-display); }
-  [data-slot="discover-hero"][data-size="home"]:has([data-slot="discover-hero-aside"]) [data-slot="discover-hero-title"] { font-size: var(--fs-display-sm); }
+  [data-slot="discover-hero"][data-size="home"]:has([data-slot="discover-hero-aside"], [data-slot="discover-hero-media"]) [data-slot="discover-hero-title"] { font-size: var(--fs-display-sm); }
 }
-[data-slot="discover-hero-lead"] {
+:is([data-slot="discover-hero-lead"], [data-slot="detail-hero-lead"]) {
   max-width: 42rem;
   margin: 0;
   margin-block-start: 0.875rem;
@@ -118,7 +295,23 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
+[data-slot="detail-hero-when"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem 1.3125rem;
+  margin: 0;
+  margin-block-start: 0.875rem;
+  padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  & > li { display: inline-flex; align-items: center; gap: 0.5625rem; min-width: 0; }
+  & > li:has(:is(time, span):empty) { display: none; }
+  & svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; color: var(--muted-foreground); }
+}
 [data-slot="discover-hero-search"] { margin-block-start: 1.3125rem; }
+[data-slot="detail-hero-actions"] { margin-block-start: 1.3125rem; }
 [data-slot="discover-hero-actions"] {
   display: flex;
   flex-wrap: wrap;
@@ -127,10 +320,20 @@
   margin-block-start: 1.3125rem;
 }
 [data-slot="discover-hero-count"] { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); line-height: 1.5; }
-/* A server that fills the page may fill a text with nothing. */
-[data-slot="discover-hero-eyebrow"]:empty,
-[data-slot="discover-hero-lead"]:empty,
-[data-slot="discover-hero-count"]:empty { display: none; }
+/* A server that fills the page may fill a text with nothing. Only the hero's own: a card beside it keeps its room. */
+:is([data-slot="discover-hero-eyebrow"], [data-slot="detail-hero-eyebrow"], [data-slot="discover-hero-lead"], [data-slot="detail-hero-lead"], [data-slot="discover-hero-count"]):empty { display: none; }
+/* While the item is read: its name, and when and where it is. */
+[data-slot="detail-hero-skeleton"] {
+  display: grid;
+  gap: 0.875rem;
+  &::before, &::after { content: ""; border-radius: var(--r-xs); background-color: color-mix(in oklab, var(--primary) 20%, var(--card)); }
+  &::before { width: 80%; height: 2.1875rem; }
+  &::after { width: 50%; height: 1.0625rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="detail-hero"][data-loading] :is([data-slot="detail-hero-skeleton"], [data-slot="detail-hero-media"]) { animation: hero-wait 1.8s ease-in-out infinite alternate; }
+}
+@keyframes hero-wait { to { opacity: 0.6; } }
 
 /* ── The categories ───────────────────────────────────────────────────────── */
 
@@ -205,8 +408,7 @@
     white-space: nowrap;
   }
   [data-slot="discover-card-eyebrow"],
-  [data-slot="discover-section-eyebrow"],
-  [data-slot="detail-hero-eyebrow"] {
+  [data-slot="discover-section-eyebrow"] {
     margin: 0;
     color: var(--muted-foreground);
     font-size: var(--fs-small);
@@ -218,7 +420,6 @@
     [data-slot="discover-card"],
     [data-slot="discover-section"],
     [data-slot="result-grid"],
-    [data-slot="detail-hero"],
     [data-slot="open-in-app"]
   ) :is(p, li, span, time):empty { display: none; }
   [data-slot="discover-card-facts"] > :empty { display: flex; }
@@ -410,7 +611,6 @@
     flex-wrap: wrap;
     gap: 0.4375rem 0.875rem;
     margin: 0;
-    margin-block-start: auto;
     padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
     color: var(--muted-foreground);
     font-size: var(--fs-small);
@@ -421,7 +621,6 @@
   [data-slot="discover-card-facts"] {
     display: grid;
     gap: 0.4375rem;
-    margin-block-start: auto;
     color: var(--foreground);
     font-size: var(--fs-small);
     line-height: 1.5;
@@ -452,6 +651,25 @@
     @media (min-width: 40rem) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
   [data-slot="discover-search"] > [data-slot="discover-search-submit"] { flex: 1 0 auto; @media (min-width: 40rem) { flex: none; } }
+  [data-slot="discover-search-submit"] > svg { display: block; flex: none; width: 1.3125rem; height: 1.3125rem; }
+  @media (min-width: 40rem) { [data-slot="discover-search-submit"] > svg { display: none; } }
+  /* On a phone the button is an icon at the end of the field, so the field has the whole line. */
+  @media (width < 40rem) {
+    [data-slot="discover-search"]:has(> [data-slot="discover-search-submit"] > svg) {
+      position: relative;
+      & > [data-slot="discover-search-field"] { padding-inline-end: 3.0625rem; }
+      & > [data-slot="discover-search-submit"] {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        width: 2.8125rem;
+        padding: 0; /* mzizi-spacing-exempt: a round button that holds one icon */
+        border-color: transparent;
+        background-color: transparent;
+        & > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      }
+    }
+  }
   [data-slot="discover-search-field"] {
     /* It takes the room there is; the button takes the whole line once it is under it. */
     flex: 999 1 14rem;
@@ -608,74 +826,6 @@
         &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
       }
     }
-  }
-}
-
-/* ── The top of one item's page ───────────────────────────────────────────── */
-
-@layer components {
-  [data-slot="detail-hero"] { border-block-end: 1px solid var(--border); background-color: var(--background); color: var(--foreground); }
-  [data-slot="detail-hero-body"] {
-    display: grid;
-    gap: 1.3125rem;
-    box-sizing: border-box;
-    max-width: 80rem;
-    margin-inline: auto;
-    padding: 1.3125rem var(--space-page-x) 2.1875rem;
-    @media (min-width: 40rem) { padding-inline: var(--space-page-x-wide); }
-    @media (min-width: 48rem) { padding-block: 3.0625rem; }
-    @media (min-width: 64rem) { padding-inline: var(--space-page-x-lg); }
-    @media (min-width: 80rem) { padding-inline: var(--space-page-x-xl); }
-  }
-  @media (min-width: 64rem) {
-    [data-slot="detail-hero"][data-media="true"] > [data-slot="detail-hero-body"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 3.0625rem; }
-  }
-  [data-slot="detail-hero-words"] { min-width: 0; }
-  [data-slot="detail-hero-crumbs"] { margin-block-end: 0.875rem; }
-  [data-slot="detail-hero-eyebrow"] { margin-block-end: 0.4375rem; }
-  [data-slot="detail-hero-title"] {
-    max-width: 56rem;
-    margin: 0;
-    font-family: var(--font-family-serif);
-    font-size: var(--fs-h1);
-    font-weight: var(--fw-h1);
-    line-height: var(--lh-h1);
-    overflow-wrap: break-word;
-    text-wrap: balance;
-  }
-  [data-slot="detail-hero-when"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4375rem 1.3125rem;
-    margin: 0;
-    margin-block-start: 0.875rem;
-    padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
-    font-size: var(--fs-body);
-    font-weight: 600;
-    line-height: 1.5;
-    list-style: none;
-    & > li { display: inline-flex; align-items: center; gap: 0.5625rem; min-width: 0; }
-    & > li:has(:is(time, span):empty) { display: none; }
-    & svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; color: var(--muted-foreground); }
-  }
-  [data-slot="detail-hero-lead"] {
-    max-width: 42rem;
-    margin: 0;
-    margin-block-start: 0.875rem;
-    color: var(--muted-foreground);
-    font-size: var(--fs-body-lg);
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  [data-slot="detail-hero-actions"] { margin-block-start: 1.3125rem; }
-  [data-slot="detail-hero-media"] {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    border-radius: var(--r-card);
-    background-color: var(--muted);
-    &:is(img) { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   }
 }
 

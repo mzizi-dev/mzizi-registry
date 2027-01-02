@@ -1,4 +1,5 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { EmptyState } from "@/components/ui/app-empty-state"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
@@ -10,7 +11,10 @@ interface FareSegment {
 
 interface FareCalculatorProps extends React.ComponentProps<"div"> {
   segments: FareSegment[]
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   discount?: { label: string; amount: number }
   total?: number
   /** The list is still on its way: it doesn't say yet that there is nothing in it. */
@@ -26,7 +30,8 @@ interface FareCalculatorProps extends React.ComponentProps<"div"> {
 
 function FareCalculator({
   segments,
-  currency = "MXT",
+  currency: currencyProp,
+  country,
   discount,
   total,
   loading = false,
@@ -77,6 +82,9 @@ function FareCalculator({
         )}
       </div>
     )
+
+  // Asked for only where a sum is drawn: a fare that failed has none.
+  const currency = requireCurrency(currencyProp, "fare-calculator", "currency", country)
 
   return (
     <div

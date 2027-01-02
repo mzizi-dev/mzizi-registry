@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface PayoutEntry {
@@ -12,7 +13,10 @@ interface PayoutEntry {
 interface RevenueDashboardWidgetProps extends React.ComponentProps<"div"> {
   totalEarnings: number
   periodLabel?: string
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   platformFee?: number
   creatorShare?: number
   nextPayoutDate?: string
@@ -23,7 +27,8 @@ interface RevenueDashboardWidgetProps extends React.ComponentProps<"div"> {
 function RevenueDashboardWidget({
   totalEarnings,
   periodLabel = "This month",
-  currency = "MXT",
+  currency: currencyProp,
+  country,
   platformFee,
   creatorShare,
   nextPayoutDate,
@@ -32,6 +37,7 @@ function RevenueDashboardWidget({
   className,
   ...props
 }: RevenueDashboardWidgetProps) {
+  const currency = requireCurrency(currencyProp, "revenue-dashboard-widget", "currency", country)
   return (
     <div
       data-slot="revenue-dashboard-widget"

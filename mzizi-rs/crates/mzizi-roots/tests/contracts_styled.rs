@@ -281,7 +281,7 @@ fn a_declared_rust_build_in_a_crate_with_no_suite_fails() {
 #[should_panic(expected = "no Rust suite evaluates it")]
 fn a_declared_rust_build_no_suite_evaluates_fails() {
     // Another shell item is not automatically covered by the prompt suite.
-    suite_for("app/x", "mzizi-bottom-nav");
+    suite_for("app/x", "mzizi-command-palette");
 }
 
 #[test]

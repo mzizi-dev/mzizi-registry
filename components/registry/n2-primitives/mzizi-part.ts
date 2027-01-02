@@ -19,6 +19,9 @@ export type Drawn =
   | [tag: string, attributes: Record<string, string>, children: Drawn[]]
   | { all: Drawn[] };
 
+/** The country the app sells in, where it said so (`setAppCountry` in `money`). A price with no currency takes that country's. */
+const country = () => (globalThis as { [key: symbol]: unknown })[Symbol.for("mzizi.country")];
+
 /**
  * A part as HTML. `slots` holds the HTML of each slot the page filled: the part says
  * where it goes, and only the part can, because every `<` in a text or an attribute
@@ -32,6 +35,7 @@ export function draw(
   const { html } = call<{ html: string }>(parts, part, {
     props,
     slots: Object.keys(slots),
+    country: country(),
   });
   return html.replace(
     /<!--mzizi-slot:([a-zA-Z0-9_-]+)-->/g,
@@ -45,7 +49,12 @@ export function drawTree(
   props: object,
   slots: string[] = [],
 ): Drawn {
-  return call<{ tree: Drawn }>(parts, part, { as: "tree", props, slots }).tree;
+  return call<{ tree: Drawn }>(parts, part, {
+    as: "tree",
+    props,
+    slots,
+    country: country(),
+  }).tree;
 }
 
 /**

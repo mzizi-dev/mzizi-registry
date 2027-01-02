@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { amountText, readAmount } from "@/lib/money"
+import { amountText, readAmount, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { Check } from "@/lib/icons"
 
@@ -22,7 +22,10 @@ interface SendMoneyFlowProps extends React.ComponentProps<"div"> {
   onSelectRecipient?: (recipient: Recipient) => void
   amount?: number
   onAmountChange?: (amount: number) => void
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   fee?: number
   onConfirm?: () => void
   onCancel?: () => void
@@ -37,7 +40,8 @@ function SendMoneyFlow({
   onSelectRecipient,
   amount = 0,
   onAmountChange,
-  currency = "MXT",
+  currency: currencyProp,
+  country,
   fee = 0,
   onConfirm,
   onCancel,
@@ -45,6 +49,7 @@ function SendMoneyFlow({
   className,
   ...props
 }: SendMoneyFlowProps) {
+  const currency = requireCurrency(currencyProp, "send-money-flow", "currency", country)
   const [typed, setTyped] = React.useState<string>()
   return (
     <div

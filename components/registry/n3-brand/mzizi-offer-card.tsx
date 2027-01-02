@@ -7,6 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { ShoppingBag, MessageCircle, Shield } from "@/lib/icons"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
@@ -21,7 +22,10 @@ interface MziziOfferCardProps {
   image?: string
   price: number
   originalPrice?: number
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   sellerName?: string
   sellerVerified?: boolean
   category?: string
@@ -59,7 +63,8 @@ function Offer({
   image,
   price,
   originalPrice,
-  currency = "USD",
+  currency: given,
+  country,
   sellerName,
   sellerVerified,
   category,
@@ -99,6 +104,7 @@ function Offer({
       </div>
     )
 
+  const currency = requireCurrency(given, "mzizi-offer-card", "currency", country)
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
   const hasDiscount = originalPrice != null && originalPrice > price
   const discountPercent = hasDiscount ? Math.round((1 - price / originalPrice!) * 100) : 0

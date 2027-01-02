@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/discover-hero",
   "title": "DiscoverHero",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "node": 3,
   "kind": "pattern",
-  "summary": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions, and one thing to look at beside them. Larger on the home page.",
+  "summary": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions, with a picture in one of three looks and one more thing to look at beside them. Larger on the home page.",
   "implementations": {
     "astro": {
       "registry": "discover-hero",
@@ -21,7 +21,7 @@
       "registry": "discover-hero",
       "identity": "contract"
     },
-    "related": []
+    "related": ["discover-detail-hero", "mzizi-cover-wash-header"]
   },
   "props": [
     {
@@ -62,6 +62,27 @@
       "default": "page",
       "values": ["home", "page"],
       "description": "`home` is larger (display title on wide screens)."
+    },
+    {
+      "name": "look",
+      "type": "\"words\" | \"side\" | \"cover\"",
+      "required": false,
+      "default": "words",
+      "values": ["words", "side", "cover"],
+      "description": "How the words and the picture stand together. `words`: the words on a panel of the app's colour, with the picture after them; for the page of one thing people decide on, and for a console. `side`: a small picture, a date or an icon, with the words beside it; for a page that leads to others. `cover`: the picture first, as wide as the page, with the words on a sheet over its foot; for an app whose every item has a good photo. An app picks one and keeps it."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "A picture's address, 16:9; replaced by the `media` slot."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "Alt text when the picture says something the title does not."
     }
   ],
   "slots": [
@@ -86,15 +107,25 @@
       "description": "The hero's actions, e.g. \"Create a circle\"."
     },
     {
+      "name": "media",
+      "expects": "A <time>, an icon or a map",
+      "description": "In place of `image`. In `side` it is a tile: a date is `<time datetime><span>Sat</span><strong>16</strong><span>Jan</span></time>`, an icon is one <svg>."
+    },
+    {
       "name": "aside",
       "expects": "CardDeck, or one DiscoverCard",
-      "description": "Beside the words from 64rem and under them on a phone."
+      "description": "Beside the words where there is room for both, and under them on a phone."
     }
   ],
   "behaviour": [
     "The title is the page's only <h1>.",
     "Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\".",
-    "The background is a wash of the app's colour, light enough that text keeps its contrast. It goes where the reader asks for more contrast or forced colours.",
+    "The page's own background, in every look. In `words` the words stand on a panel of the app's colour, light enough that they keep their contrast; where the reader asks for more contrast it is a plain card with an edge.",
+    "Which look: `words` unless one of the others fits. `side` where the page leads to others and the picture is small or there is none (what's on today, a home page, a place). `cover` only where every item has a good photo of its own (news). An app keeps to one look for each kind of page, so people know where the name is.",
+    "A picture that an app does not have is never drawn in its place. Without `image` or `media` every look is `words`, and `data-look` says so. In `side` an app gives `media` a date or an icon instead.",
+    "The words and the picture are in the markup in the order they are seen, so a screen reader and the Tab key meet them in that order too.",
+    "A picture that never comes leaves a quiet panel of the app's colour in its room, with no broken-picture sign, and the words stay where they are.",
+    "What an app puts in `media` or `aside` is held: when it fails, its own room says so, and the words and the actions stay up. In Rust the app holds it with `section_error_boundary::hold`.",
     "With `aside` the hero closes up on a phone, so the words and the first card fit on one screen.",
     "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker).",
     "It carries no class of its own: `styles/pattern/mzizi-discover.css` draws every build."
@@ -152,6 +183,36 @@
         "search": "<form role='search' action='/search'></form>",
         "aside": "<p>Jacaranda Music Festival</p>"
       }
+    },
+    "side": {
+      "description": "A page that leads to others, with a date beside its words.",
+      "props": {
+        "look": "side",
+        "eyebrow": "Today, 18:00",
+        "title": "Mbira night at the Book Café",
+        "lead": "Bring a friend. The first set is free."
+      },
+      "slots": {
+        "media": "<time datetime='2027-01-16'><span>Sat</span><strong>16</strong><span>Jan</span></time>",
+        "actions": "<a href='/events/mbira-night'>See the evening</a>"
+      }
+    },
+    "cover": {
+      "description": "A page whose picture comes first.",
+      "props": {
+        "look": "cover",
+        "eyebrow": "New this morning",
+        "title": "Harare's farmers' market doubles in size",
+        "image": "https://images.example/market.jpg"
+      }
+    },
+    "no-picture": {
+      "description": "The cover was asked for, and there is no picture: the words, on their panel.",
+      "props": {
+        "look": "cover",
+        "eyebrow": "New this morning",
+        "title": "New library opens in Mbare this week"
+      }
     }
   },
   "accessibility": {
@@ -170,18 +231,22 @@
     "tokens": [
       "--background",
       "--foreground",
-      "--border",
+      "--card",
       "--primary",
+      "--border-control",
       "--muted-foreground",
       "--ring",
+      "--elevation-soft",
       "--fs-display",
       "--fs-display-sm",
       "--fs-h1",
+      "--fs-h2",
+      "--fs-body",
       "--fs-body-lg",
       "--fs-small",
       "--font-family-serif"
     ],
-    "brandOverlay": "The wash mixes `--primary` into the background, so it follows the brand overlay. Nothing else is brand-coloured.",
+    "brandOverlay": "The panel under the words, the eyebrow and a date or icon tile mix `--primary` into the card and the text, so they follow the brand overlay. Nothing else is brand-coloured.",
     "statusColours": []
   },
   "noJs": {
@@ -190,10 +255,13 @@
   },
   "responsive": [
     "Text is capped at the prose measure; the title balances its lines.",
-    "Padding grows from 48rem; on the home page the title steps up to the display size, or the smaller display size with an `aside`.",
-    "One column to 64rem, then the words and `aside` side by side."
+    "The layout follows the hero's own width, not the screen's: everything is one column under 42rem, except that in `side` the eyebrow and the title stand beside the picture.",
+    "From 42rem the picture stands beside the words in `words` and `side`. In `cover` the actions stand at the right of the words from 56rem.",
+    "On a phone `cover` meets the edges of the page.",
+    "With `aside`, two columns from 56rem; under that it comes after the words.",
+    "On the home page the title steps up to the display size, or the smaller display size with a picture or an `aside`."
   ],
-  "contract": "contract\n  slot is \"discover-hero\"\n  when default shows h1 \"Find your people. Keep them close.\"\n  when default shows p \"1,204 circles on Mukoko\"\n  when page shows a \"Circles\"\n  when template shows h1 \"{{heading}}\"\n  when template shows p \"{{eyebrow}}\"\n  when aside shows h1 \"What's on in\"\n  when aside shows h1 \"Harare\"\n  when aside shows div \"Jacaranda Music Festival\"\nend",
+  "contract": "contract\n  slot is \"discover-hero\"\n  when default shows h1 \"Find your people. Keep them close.\"\n  when default shows p \"1,204 circles on Mukoko\"\n  when page shows a \"Circles\"\n  when template shows h1 \"{{heading}}\"\n  when template shows p \"{{eyebrow}}\"\n  when aside shows h1 \"What's on in\"\n  when aside shows h1 \"Harare\"\n  when aside shows div \"Jacaranda Music Festival\"\n  when side shows h1 \"Mbira night at the Book Café\"\n  when side shows strong \"16\"\n  when cover shows h1 \"Harare's farmers' market doubles in size\"\n  when no-picture shows h1 \"New library opens in Mbare this week\"\nend",
   "checks": [
     {
       "say": "One h1.",
@@ -260,7 +328,7 @@
     {
       "say": "What it opens is beside the heading, not in it.",
       "state": "aside",
-      "select": "[data-slot=\"discover-hero-words\"] > [popover]",
+      "select": "[data-slot=\"discover-hero-after\"] > [popover]",
       "count": 1
     },
     {
@@ -273,6 +341,52 @@
       "say": "Nothing beside the words unless it is given.",
       "select": "[data-slot=\"discover-hero-aside\"]",
       "absent": true
+    },
+    {
+      "say": "Words first unless another look is asked for.",
+      "select": "[data-slot=\"discover-hero\"]",
+      "attr": {
+        "data-look": "words"
+      }
+    },
+    {
+      "say": "No picture, no cover.",
+      "state": "no-picture",
+      "select": "[data-slot=\"discover-hero\"]",
+      "attr": {
+        "data-look": "words",
+        "data-media": "false"
+      }
+    },
+    {
+      "say": "Nothing is drawn in place of a picture that an app doesn't have.",
+      "state": "no-picture",
+      "select": "[data-slot=\"discover-hero-media\"]",
+      "absent": true
+    },
+    {
+      "say": "The picture on top comes first in the markup too.",
+      "state": "cover",
+      "select": "[data-slot=\"discover-hero-media\"] + [data-slot=\"discover-hero-words\"]",
+      "count": 1
+    },
+    {
+      "say": "What stands beside the words comes first in the markup too.",
+      "state": "side",
+      "select": "[data-slot=\"discover-hero-media\"] + [data-slot=\"discover-hero-words\"]",
+      "count": 1
+    },
+    {
+      "say": "The picture is decorative, eager and sized.",
+      "state": "cover",
+      "select": "img[data-slot=\"discover-hero-media\"]",
+      "count": 1,
+      "attr": {
+        "alt": "",
+        "width": "1200",
+        "height": "675",
+        "loading": false
+      }
     }
   ]
 }

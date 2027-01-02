@@ -1,0 +1,42 @@
+---
+/**
+ * PlanPicker — which plan a person wants: each with its name, who it is for, its
+ * price and what it includes. It is a <fieldset> of radio buttons, to stand
+ * inside the app's own <form>, so it works with no script: the form sends the
+ * plan's id. None is chosen unless the app says so, and none is pushed: a word
+ * beside a plan ("Your plan") is the app's.
+ *
+ * Prices are integers in the minor unit of one currency, which the app passes
+ * with the locale: there is no default for either.
+ *
+ * The markup is the Rust build's own (`plan-picker.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { PlanInterval, PlanOption } from "./payment-parts";
+
+interface Props {
+  /** The question it asks. */
+  legend: string;
+  plans: PlanOption[];
+  /** An ISO 4217 code for every price. Or pass `country`: there is no default. */
+  currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
+  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
+  locale: string;
+  /** The plan's name in the form. */
+  name?: string;
+  /** The id of the plan that is chosen already. None is, unless it is given. */
+  selected?: string;
+  /** What is wrong with the choice. */
+  error?: string;
+  /** The words after a price ("per month"), in the reader's language. */
+  per?: Partial<Record<PlanInterval, string>>;
+  /** The id the parts' are built from. */
+  id?: string;
+}
+const html = draw("plan-picker", Astro.props);
+---
+
+<Fragment set:html={html} />

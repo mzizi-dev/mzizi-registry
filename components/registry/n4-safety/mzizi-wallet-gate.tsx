@@ -7,14 +7,23 @@ import { Wallet } from "@/lib/icons";
 
 type WalletStatus =
   "disconnected" | "connecting" | "connected" | "wrong-network";
-type TokenType = "MIT" | "MXT" | "NST" | "NHC";
+
+/** The token the gate asks for, in the app's own words. */
+interface RequiredToken {
+  label: string;
+  description?: string;
+  /** A CSS colour for the description. */
+  color?: string;
+}
 
 interface MziziWalletGateProps {
   children: React.ReactNode;
   walletStatus: WalletStatus;
-  requiredToken?: TokenType;
+  requiredToken?: RequiredToken;
   requiredBalance?: number;
   currentBalance?: number;
+  /** The networks the app works on, named for a person on the wrong one. */
+  networks?: string[];
   onConnect?: () => void;
   fallback?: React.ReactNode;
   loading?: boolean;
@@ -25,38 +34,13 @@ interface MziziWalletGateProps {
   className?: string;
 }
 
-const TOKEN_INFO: Record<
-  TokenType,
-  { label: string; color: string; desc: string }
-> = {
-  MIT: {
-    label: "MIT (Identity)",
-    color: "var(--primary)",
-    desc: "Soulbound identity token — non-transferable",
-  },
-  MXT: {
-    label: "MXT (Exchange)",
-    color: "var(--status-warning)",
-    desc: "Transferable token for transactions",
-  },
-  NST: {
-    label: "NST (Storage)",
-    color: "var(--primary)",
-    desc: "Storage allocation token",
-  },
-  NHC: {
-    label: "NHC (Utility)",
-    color: "var(--primary)",
-    desc: "Network utility token",
-  },
-};
-
 export function MziziWalletGate({
   children,
   walletStatus,
   requiredToken,
   requiredBalance = 0,
   currentBalance = 0,
+  networks,
   onConnect,
   fallback,
   loading = false,
@@ -111,7 +95,6 @@ export function MziziWalletGate({
     return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>;
   if (fallback) return <>{fallback}</>;
 
-  const tokenInfo = requiredToken ? TOKEN_INFO[requiredToken] : null;
   const isBalanceIssue =
     walletStatus === "connected" &&
     requiredToken &&
@@ -146,16 +129,18 @@ export function MziziWalletGate({
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
           {walletStatus === "wrong-network"
-            ? "Please switch to the Nyuchi Network or Polygon."
-            : isBalanceIssue && tokenInfo
-              ? `Requires ${requiredBalance} ${tokenInfo.label}. You have ${currentBalance}.`
+            ? networks?.length
+              ? `Please switch to ${networks.join(" or ")}.`
+              : "Please switch to a network this app supports."
+            : isBalanceIssue
+              ? `Requires ${requiredBalance} ${requiredToken.label}. You have ${currentBalance}.`
               : walletStatus === "connecting"
                 ? "Waiting for wallet approval..."
                 : "Connect your wallet to access Web3 features."}
         </p>
-        {tokenInfo && !isBalanceIssue && (
-          <p className="mt-1 text-xs" style={{ color: tokenInfo.color }}>
-            {tokenInfo.desc}
+        {requiredToken?.description && !isBalanceIssue && (
+          <p className="mt-1 text-xs" style={{ color: requiredToken.color }}>
+            {requiredToken.description}
           </p>
         )}
       </div>
@@ -174,4 +159,4 @@ export function MziziWalletGate({
     </div>
   );
 }
-export type { WalletStatus, TokenType, MziziWalletGateProps };
+export type { WalletStatus, RequiredToken, MziziWalletGateProps };

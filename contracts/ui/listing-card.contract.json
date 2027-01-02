@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/listing-card",
   "title": "ListingCard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "One thing in a list of things to read, go to, rent or buy. Its title is the link, and the whole card is the link's target. No words lie on a picture.",
@@ -78,7 +78,13 @@
       "name": "currency",
       "type": "string",
       "required": false,
-      "description": "The ISO 4217 code of the amount. Required where it is not free: there is no default."
+      "description": "The ISO 4217 code of the amount. Required where it is not free, or `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -192,6 +198,30 @@
         "words": {
           "free": "Mahara"
         }
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Tractor, 75 hp",
+        "description": "With a driver, by the day.",
+        "category": "Farm machines",
+        "image": "/tractor.webp",
+        "meta": [
+          {
+            "label": "Place",
+            "value": "Marondera",
+            "icon": "map-pin"
+          },
+          {
+            "label": "Seats",
+            "value": "1"
+          }
+        ],
+        "priceMinor": 12000,
+        "country": "ZW",
+        "locale": "en",
+        "href": "/listings/1"
       }
     }
   },

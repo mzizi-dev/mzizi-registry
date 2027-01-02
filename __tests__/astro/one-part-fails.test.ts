@@ -32,6 +32,7 @@ const fixture = (name: string) =>
 const AppShell = fixture("app-shell");
 const DiscoverShell = fixture("discover-shell");
 const ProfilePage = fixture("profile-page");
+const Heroes = fixture("heroes");
 
 const SHELLS: [
   name: string,
@@ -40,6 +41,13 @@ const SHELLS: [
   places: string[],
   stays: string[],
 ][] = [
+  [
+    "the top of a page",
+    Heroes,
+    {},
+    ["date", "aside", "map"],
+    ["Today in Harare", "Mbira night", 'id="list-action"', 'id="item-action"'],
+  ],
   [
     "app-shell with its top bar",
     AppShell,

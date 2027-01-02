@@ -152,13 +152,23 @@ pub fn node(props: &RenderProps) -> Node {
     if let Some(id) = given(&props.title_id) {
         title.push(("id", id));
     }
-    let mut line = vec![Node::element(
+    text.push(Node::element(
         "h1",
         &title,
         vec![Node::text(props.title.as_str())],
-    )];
+    ));
+    if !props.actions.is_empty() {
+        text.push(part("div", "page-header-actions", props.actions.clone()));
+    }
+    if let Some(words) = given(&props.description) {
+        text.push(part(
+            "p",
+            "page-header-description",
+            vec![Node::text(words)],
+        ));
+    }
     if let Some(href) = given(&props.docs_href) {
-        line.push(Node::element(
+        text.push(Node::element(
             "a",
             &[("href", href), ("data-slot", "docs-pill")],
             vec![
@@ -171,19 +181,7 @@ pub fn node(props: &RenderProps) -> Node {
             ],
         ));
     }
-    text.push(Node::element("div", &[], line));
-    if let Some(words) = given(&props.description) {
-        text.push(part(
-            "p",
-            "page-header-description",
-            vec![Node::text(words)],
-        ));
-    }
-    let mut inside = vec![part("div", "page-header-text", text)];
-    if !props.actions.is_empty() {
-        inside.push(part("div", "page-header-actions", props.actions.clone()));
-    }
-    Node::element("header", &[("data-slot", "page-header")], inside)
+    Node::element("header", &[("data-slot", "page-header")], text)
 }
 
 /// Render the header to an HTML string.

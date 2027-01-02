@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { EmptyState } from "@/components/ui/app-empty-state"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
+   PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
 
    Inline payment authorization rendered in the AI client. Selects a
    payment handler (rail) and authorizes an AP2 Payment Mandate — no
@@ -25,7 +26,9 @@ export interface PaymentHandlerOption {
 export interface MziziPaymentMandateCardProps {
   summary: string
   amount: number
-  currency: string
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   intentMandateId?: string
   cartMandateId?: string
   handlers: PaymentHandlerOption[]
@@ -46,7 +49,8 @@ export interface MziziPaymentMandateCardProps {
 export function MziziPaymentMandateCard({
   summary,
   amount,
-  currency,
+  currency: given,
+  country,
   intentMandateId,
   cartMandateId,
   handlers,
@@ -67,6 +71,7 @@ export function MziziPaymentMandateCard({
     (picked === undefined ? handlers[0] : handlers.find((h) => h.id === picked))?.id ?? ""
   const [pending, setPending] = React.useState(false)
   const failed = loading ? undefined : state
+  const currency = requireCurrency(given, "mzizi-payment-mandate-card", "currency", country)
   const fmt = new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount)
 
   async function authorize() {
@@ -136,7 +141,7 @@ export function MziziPaymentMandateCard({
                 <span className="font-medium">{h.label}</span>
                 <input
                   type="radio"
-                  name="nyuchi-payment-handler"
+                  name="payment-handler"
                   value={h.id}
                   checked={active}
                   onChange={() => setPicked(h.id)}

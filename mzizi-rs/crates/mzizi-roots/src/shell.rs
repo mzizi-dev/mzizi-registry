@@ -17,14 +17,12 @@ pub use crate::components::update_prompt as mzizi_update_prompt;
 #[path = "generated/mzizi-deep-link-handler.rs"]
 pub mod mzizi_deep_link_handler;
 
-#[path = "generated/mzizi-bottom-nav.rs"]
-pub mod mzizi_bottom_nav;
+pub use crate::components::bottom_nav as mzizi_bottom_nav;
 
 #[path = "generated/mzizi-command-palette.rs"]
 pub mod mzizi_command_palette;
 
-#[path = "generated/mzizi-footer.rs"]
-pub mod mzizi_footer;
+pub use crate::components::footer as mzizi_footer;
 
 #[path = "generated/mzizi-mini-app-runtime.rs"]
 pub mod mzizi_mini_app_runtime;

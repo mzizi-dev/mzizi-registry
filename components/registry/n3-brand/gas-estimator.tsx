@@ -1,23 +1,35 @@
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface GasEstimatorProps extends React.ComponentProps<"div"> {
-  estimatedNhc: number
+  /** The estimated fee, in `feeUnit`. */
+  estimatedFee: number
+  /** The symbol of what the fee is paid in. Or pass `country`: there is no default. */
+  feeUnit: string
   fiatEquivalent?: string
+  /** An ISO 4217 code. Required with `fiatEquivalent`: there is no default. */
   fiatCurrency?: string
-  isMitHolder?: boolean
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
+  /** Whether this person pays a fixed fee. */
+  isStaticPrice?: boolean
+  /** The fixed fee, in `feeUnit`. */
   staticPrice?: number
 }
 
 function GasEstimator({
-  estimatedNhc,
+  estimatedFee,
+  feeUnit,
   fiatEquivalent,
-  fiatCurrency = "USD",
-  isMitHolder = false,
+  fiatCurrency,
+  country,
+  isStaticPrice = false,
   staticPrice,
   className,
   ...props
 }: GasEstimatorProps) {
+  const unit = requireCurrency(feeUnit, "gas-estimator", "feeUnit")
   return (
     <div
       data-slot="gas-estimator"
@@ -31,18 +43,18 @@ function GasEstimator({
     >
       <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground">Est. fee</span>
-        <span className="font-medium tabular-nums">{estimatedNhc.toFixed(4)} NHC</span>
+        <span className="font-medium tabular-nums">{estimatedFee.toFixed(4)} {unit}</span>
         {fiatEquivalent && (
           <span className="text-xs text-muted-foreground">
-            (~{fiatEquivalent} {fiatCurrency})
+            (~{fiatEquivalent} {requireCurrency(fiatCurrency, "gas-estimator", "fiatCurrency", country)})
           </span>
         )}
       </div>
       {/* `staticPrice` was destructured and never rendered: the badge announced
           that a static price applies without ever saying what it is. */}
-      {isMitHolder && (
+      {isStaticPrice && (
         <span className="rounded-full bg-status-warning-container px-2 py-0.5 text-sm font-medium text-status-warning-on-container">
-          {staticPrice !== undefined ? `Static ${staticPrice.toFixed(4)} NHC` : "Static price"}
+          {staticPrice !== undefined ? `Static ${staticPrice.toFixed(4)} ${unit}` : "Static price"}
         </span>
       )}
     </div>
