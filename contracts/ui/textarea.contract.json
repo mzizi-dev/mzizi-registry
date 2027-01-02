@@ -1,0 +1,203 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/textarea",
+  "title": "Textarea",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Room for more than one line of writing. It grows with what is written, where the browser can.",
+  "implementations": {
+    "astro": {
+      "registry": "textarea",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Textarea.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "textarea",
+      "identity": "contract"
+    },
+    "related": ["input", "rich-text-editor", "mention-input"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Its id, for the label."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Its name in the form. The id, unless it is given."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "What is written already."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "How many lines it starts with."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "An example of an answer. Never the only name it has."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Its name, where no <label> names it."
+    },
+    {
+      "name": "maxlength",
+      "type": "number",
+      "required": false,
+      "description": "The most that can be written."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The form is not sent without it."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be changed."
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It can be read and copied, not changed."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "What is written is wrong."
+    },
+    {
+      "name": "describedBy",
+      "type": "string",
+      "required": false,
+      "description": "The ids of its hint and of what is wrong."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The browser's own <textarea>, in the look of `input`.",
+    "What is written is text, whatever is in it.",
+    "Where the browser can't grow it, a person can drag it taller.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "about",
+        "label": "About the event"
+      }
+    },
+    "filled": {
+      "props": {
+        "id": "about",
+        "label": "About the event",
+        "value": "Mbira & dance\n</textarea><b>all night</b>",
+        "rows": 5,
+        "maxlength": 500
+      }
+    },
+    "error": {
+      "props": {
+        "id": "about",
+        "label": "Nezve chiitiko",
+        "invalid": true,
+        "required": true,
+        "describedBy": "about-error",
+        "placeholder": "Nyora pano"
+      }
+    },
+    "readonly": {
+      "props": {
+        "id": "about",
+        "label": "About the event",
+        "value": "Mbira and dance",
+        "readonly": true
+      }
+    },
+    "disabled": {
+      "props": {
+        "id": "about",
+        "label": "About the event",
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["textbox, multiline"],
+    "keyboard": ["The browser's own."],
+    "focus": ["`--ring` focus ring."],
+    "aria": ["Named by a <label> with `for`, or by `label`."],
+    "wcag": ["1.3.1", "1.4.11", "1.4.12", "2.1.1", "3.3.1", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--input",
+      "--border-control",
+      "--foreground",
+      "--muted-foreground",
+      "--destructive",
+      "--ring"
+    ],
+    "brandOverlay": "The focus ring follows the brand's `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["Fills its container."],
+  "contract": "contract\n  slot is \"textarea\"\n  label is \"About the event\"\nend",
+  "checks": [
+    {
+      "say": "It starts with three lines.",
+      "select": "textarea[rows=\"3\"]",
+      "count": 1
+    },
+    {
+      "say": "What is written stays text.",
+      "state": "filled",
+      "select": "b",
+      "absent": true
+    },
+    {
+      "say": "The limit is the browser's own.",
+      "state": "filled",
+      "select": "textarea[maxlength=\"500\"]",
+      "count": 1,
+      "text": "</textarea>"
+    },
+    {
+      "say": "A wrong answer is said, and tied to its words.",
+      "state": "error",
+      "select": "textarea[aria-invalid=\"true\"][aria-describedby=\"about-error\"][required]",
+      "count": 1
+    }
+  ]
+}

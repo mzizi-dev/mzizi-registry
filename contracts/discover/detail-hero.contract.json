@@ -2,8 +2,8 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/detail-hero",
   "title": "DetailHero",
-  "version": "1.0.0",
-  "node": 6,
+  "version": "1.1.0",
+  "node": 3,
   "kind": "pattern",
   "summary": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media.",
   "implementations": {
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/discover/DetailHero.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "discover-detail-hero", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "discover-detail-hero",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "discover-detail-hero",
+      "identity": "contract"
+    },
     "related": ["discover-hero", "mzizi-detail-page"]
   },
   "props": [
@@ -185,7 +191,9 @@
       "say": "The time is machine-readable.",
       "select": "time",
       "count": 1,
-      "attr": { "datetime": "2026-10-24T18:00:00+02:00" }
+      "attr": {
+        "datetime": "2026-10-24T18:00:00+02:00"
+      }
     },
     {
       "say": "When and where.",
@@ -201,12 +209,19 @@
       "say": "The image is decorative, eager and sized.",
       "select": "img[data-slot=\"detail-hero-media\"]",
       "count": 1,
-      "attr": { "alt": "", "width": "1200", "height": "675", "loading": false }
+      "attr": {
+        "alt": "",
+        "width": "1200",
+        "height": "675",
+        "loading": false
+      }
     },
     {
       "say": "With media, two columns.",
       "select": "[data-slot=\"detail-hero\"]",
-      "attr": { "data-media": "true" }
+      "attr": {
+        "data-media": "true"
+      }
     },
     {
       "say": "The breadcrumb sits above the title.",
@@ -217,7 +232,9 @@
       "say": "No image, one column.",
       "state": "article",
       "select": "[data-slot=\"detail-hero\"]",
-      "attr": { "data-media": "false" }
+      "attr": {
+        "data-media": "false"
+      }
     },
     {
       "say": "No image, no media.",

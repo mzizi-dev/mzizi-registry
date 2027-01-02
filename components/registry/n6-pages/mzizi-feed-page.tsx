@@ -2,6 +2,8 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { Plus, Search } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI FEED PAGE — Layer 6 Page Orchestrator
@@ -16,7 +18,7 @@ import { cn } from "@/lib/utils"
    L2 Primitives: filter-bar, infinite-scroll, pull-to-refresh
    L1 Tokens: --brand-accent, responsive breakpoints
    
-   ✅ HARNESS  ✅ TOKENS  ✅ RESPONSIVE  ✅ ERROR BOUNDARIES
+   ✅ HARNESS  ✅ TOKENS  ✅ RESPONSIVE  ✅ ERROR BOUNDARIES: one for each item
    ═══════════════════════════════════════════════════════════════ */
 
 interface FilterConfig {
@@ -103,13 +105,13 @@ export function MziziFeedPage<T>({
             {onSearch && (
               <div className="relative">
                 <span className="absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted-foreground">
-                  🔍
+                  <Search className="size-4" aria-hidden="true" />
                 </span>
                 <input
                   type="text"
                   placeholder={`Search ${title.toLowerCase()}...`}
                   onChange={(e) => onSearch(e.target.value)}
-                  className="h-12 w-full rounded-full border border-border bg-muted pr-4 pl-11 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]"
+                  className="h-12 w-full rounded-full border border-border bg-muted pr-4 pl-11 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-primary"
                 />
               </div>
             )}
@@ -136,7 +138,7 @@ export function MziziFeedPage<T>({
         )}
 
         {/* Injected children (announcements, banners) */}
-        {children}
+        <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
 
         {/* Feed content */}
         {loading ? (
@@ -150,11 +152,27 @@ export function MziziFeedPage<T>({
           </div>
         ) : items.length > 0 ? (
           <div className="space-y-3">
-            {items.map((item, i) => renderItem(item, i))}
+            {items.map((item, i) => {
+              let row: React.ReactNode | (() => React.ReactNode)
+              try {
+                row = renderItem(item, i)
+              } catch {
+                // Drawn again inside its boundary, which catches it. The other rows stay.
+                row = () => renderItem(item, i)
+              }
+              // The row's own key keeps its place in the list, as it does without a boundary.
+              const own = React.isValidElement(row) ? row.key : null
+              const key = own ?? (item as { id?: React.Key } | null | undefined)?.id ?? i
+              return (
+                <SectionErrorBoundary key={key} section="This item" size="inline" resetKey={item}>
+                  {row}
+                </SectionErrorBoundary>
+              )
+            })}
             {hasMore && onLoadMore && (
               <button
                 onClick={onLoadMore}
-                className="flex h-12 w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Load more
               </button>
@@ -163,7 +181,7 @@ export function MziziFeedPage<T>({
         ) : (
           <div className="flex flex-col items-center py-16 text-center">
             {emptyIcon && (
-              <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))]/10 text-2xl">
+              <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10 text-2xl">
                 {emptyIcon}
               </div>
             )}
@@ -174,7 +192,7 @@ export function MziziFeedPage<T>({
             {onCreateAction && (
               <button
                 onClick={onCreateAction}
-                className="mt-6 h-12 rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] px-6 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80"
+                className="mt-6 h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
               >
                 {createLabel}
               </button>
@@ -188,9 +206,9 @@ export function MziziFeedPage<T>({
         <button
           onClick={onCreateAction}
           aria-label={createLabel}
-          className="fixed right-5 bottom-24 z-40 flex size-14 items-center justify-center rounded-full bg-[var(--brand-accent,var(--status-success,var(--color-malachite,#64FFDA)))] text-[var(--brand-accent-foreground,#0A0A0A)] shadow-lg transition-opacity hover:opacity-80 md:hidden"
+          className="fixed right-5 bottom-24 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-opacity hover:opacity-80 md:hidden"
         >
-          <span className="text-xl font-bold">+</span>
+          <Plus className="size-5" aria-hidden="true" />
         </button>
       )}
     </div>

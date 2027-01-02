@@ -3,7 +3,7 @@
   "name": "app/form-layout",
   "title": "FormLayout",
   "version": "1.1.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "A titled form card: fields in two columns from the container's xl and one below, actions at the foot, a form-level error as an alert. Posts to itself (Post/Redirect/Get).",
   "implementations": {

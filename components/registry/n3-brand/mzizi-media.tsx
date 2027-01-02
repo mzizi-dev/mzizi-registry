@@ -191,7 +191,7 @@ export function MziziImageGallery({
             key={i}
             onClick={() => onImageTap?.(i)}
             className={cn(
-              "relative overflow-hidden bg-muted",
+              "relative overflow-hidden bg-secondary",
               count === 1
                 ? "aspect-video"
                 : count === 3 && i === 0
@@ -202,7 +202,7 @@ export function MziziImageGallery({
             <img
               src={img.src}
               alt={img.alt || ""}
-              className="size-full object-cover transition-transform hover:scale-105"
+              className="size-full object-cover"
             />
             {isLast && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/50">
@@ -245,7 +245,7 @@ export function MziziReaderMode({
   const [theme, setTheme] = React.useState<ReaderTheme>("dark")
   const [showControls, setShowControls] = React.useState(false)
 
-  const themeBg = { dark: "var(--muted,#050504)", light: "#FAFAF8", sepia: "#F4ECD8" }
+  const themeBg = { dark: "#1A1A1A", light: "#FAFAF8", sepia: "#F4ECD8" }
   const themeText = { dark: "#E0E0E0", light: "#1A1A1A", sepia: "#5B4636" }
 
   return (
@@ -257,7 +257,7 @@ export function MziziReaderMode({
       {/* Toolbar */}
       <div
         className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 backdrop-blur-xl"
-        style={{ backgroundColor: `${themeBg[theme]}CC` }}
+        style={{ backgroundColor: `color-mix(in srgb, ${themeBg[theme]} 80%, transparent)` }}
       >
         <button onClick={onClose} className="p-1">
           <X className="size-5" />
@@ -271,7 +271,7 @@ export function MziziReaderMode({
           )}
           <button
             onClick={() => setShowControls(!showControls)}
-            className="rounded-full p-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="rounded-full p-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Type className="size-4" />
           </button>
@@ -281,10 +281,10 @@ export function MziziReaderMode({
       {/* Reading controls panel */}
       {showControls && (
         <div
-          className="mx-5 mb-4 flex items-center justify-between rounded-[var(--radius-card,14px)] p-3"
+          className="mx-5 mb-4 flex items-center justify-between rounded-[var(--radius-card,14px)] p-3.5"
           style={{
             backgroundColor:
-              theme === "dark" ? "var(--card,#100F0E)" : theme === "light" ? "#F0F0F0" : "#EDE3CC",
+              theme === "dark" ? "var(--card)" : theme === "light" ? "#F0F0F0" : "#EDE3CC",
           }}
         >
           <div className="flex items-center gap-2">
@@ -303,7 +303,7 @@ export function MziziReaderMode({
                 onClick={() => setTheme(t)}
                 className={cn(
                   "size-7 rounded-full border-2",
-                  theme === t ? "border-[var(--color-malachite)]" : "border-transparent"
+                  theme === t ? "border-primary" : "border-transparent"
                 )}
                 style={{ backgroundColor: themeBg[t] }}
               />
@@ -329,7 +329,7 @@ export function MziziReaderMode({
         <div
           className="mt-8 font-serif"
           style={{ fontSize, lineHeight }}
-          dangerouslySetInnerHTML={{ __html: sanitize(content) }}
+          dangerouslySetInnerHTML={{ __html: sanitize(content) /* nosemgrep (DOMPurify, above) */ }}
         />
       </article>
     </div>
@@ -422,12 +422,12 @@ export function MziziMediaMessage({
           className
         )}
       >
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)]/10">
-          <Mic className="size-5 text-[var(--color-primary)]" />
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <Mic className="size-5 text-primary" />
         </div>
         <div className="flex-1">
           <div className="h-1 w-full rounded-full bg-foreground/10">
-            <div className="h-full w-1/3 rounded-full bg-[var(--color-primary)]" />
+            <div className="h-full w-1/3 rounded-full bg-primary" />
           </div>
         </div>
         {duration && <span className="text-xs text-muted-foreground">{duration}</span>}
@@ -445,8 +445,8 @@ export function MziziMediaMessage({
         className
       )}
     >
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)] bg-[var(--color-cobalt)]/10">
-        <Icon className="size-5 text-cobalt-text" />
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-primary/10">
+        <Icon className="size-5 text-primary" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium text-foreground">
@@ -497,11 +497,11 @@ export function MziziStoryRing({
           width: ringSize,
           height: ringSize,
           background: hasUnseen
-            ? "linear-gradient(135deg, var(--color-malachite,#64FFDA), var(--color-cobalt,#00B0FF), var(--color-tanzanite,#B388FF), var(--color-gold,#FFD740))"
-            : "var(--color-border, #2A2A2A)",
+            ? "linear-gradient(135deg, var(--color-malachite), var(--color-cobalt), var(--color-tanzanite), var(--color-gold))"
+            : "var(--border)",
         }}
       >
-        <div className="size-full overflow-hidden rounded-full bg-[var(--color-background)] p-[2px]">
+        <div className="size-full overflow-hidden rounded-full bg-background p-[2px]">
           <div className="flex size-full items-center justify-center overflow-hidden rounded-full bg-muted">
             {avatar ? (
               <img src={avatar} alt="" className="size-full object-cover" />

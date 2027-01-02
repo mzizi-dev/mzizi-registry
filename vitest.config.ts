@@ -55,13 +55,15 @@ const registryLibAliases = REGISTRY_UI_ROOTS.flatMap((root) =>
 )
 
 /** `@/hooks/<name>` for a registry hook with no copy under the repo's own `hooks/`, as tsconfig.json has it. */
-const HOOKS_ROOT = path.resolve(__dirname, "components/registry/n2-primitives")
-const registryHookAliases = readdirSync(HOOKS_ROOT)
-  .filter((file) => /^use-.*\.ts$/.test(file) && !existsSync(path.resolve(__dirname, "hooks", file)))
-  .map((file) => ({
-    find: `@/hooks/${file.replace(/\.ts$/, "")}`,
-    replacement: path.resolve(HOOKS_ROOT, file),
-  }))
+const NODES_ROOT = path.resolve(__dirname, "components/registry")
+const registryHookAliases = readdirSync(NODES_ROOT).flatMap((node) =>
+  readdirSync(path.resolve(NODES_ROOT, node))
+    .filter((file) => /^use-.*\.ts$/.test(file) && !existsSync(path.resolve(__dirname, "hooks", file)))
+    .map((file) => ({
+      find: `@/hooks/${file.replace(/\.ts$/, "")}`,
+      replacement: path.resolve(NODES_ROOT, node, file),
+    }))
+)
 
 /**
  * A registry component imports a brand asset as `./assets/<file>`, the way it installs
@@ -73,7 +75,16 @@ const registryAssets = {
   name: "mzizi-registry-assets",
   enforce: "pre" as const,
   resolveId(source: string, importer?: string) {
-    if (!importer || !source.startsWith("./assets/") || !importer.startsWith(REGISTRY_DIR)) return null
+    if (!importer || !source.startsWith("./") || !importer.startsWith(REGISTRY_DIR)) return null
+    if (!source.startsWith("./assets/")) {
+      // A framework-free module imports its neighbour by the place it installs to, `lib/<file>.ts`.
+      if (existsSync(path.resolve(path.dirname(importer), `${source}.ts`))) return null
+      return (
+        registryLibAliases.find((alias) => alias.find === `@/lib/${source.slice(2)}`)?.replacement ??
+        [path.resolve(__dirname, "lib", `${source.slice(2)}.ts`)].find((file) => existsSync(file)) ??
+        null
+      )
+    }
     const file = path.join(REGISTRY_DIR, source.slice(2))
     return existsSync(file) ? file : null
   },

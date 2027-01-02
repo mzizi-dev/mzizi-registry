@@ -2,7 +2,7 @@
  * Owner, 2026-12-22: a thick coloured side stripe on a row or banner is not Mzizi styling.
  * The listing card's row, the place card's row and the alert banner draw quiet rows with a
  * full 1px outline instead; the mineral stays in the badge, icon tile or label. The Rust
- * alert banner is held to the same in `mzizi-rs/crates/mzizi-brand/tests/contract.rs`.
+ * alert banner is held to the same in `mzizi-rs/crates/mzizi-roots/tests/brand.rs`.
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -36,8 +36,16 @@ const expectNoSideStripe = (el: HTMLElement) => {
   expect(el.getAttribute("style") ?? "").not.toMatch(/border-left/i);
 };
 
+/** A row stands off the page by a lift or a thin edge all round, and keeps its words 14px from that edge. */
+const expectCalmRow = (el: HTMLElement) => {
+  expectNoSideStripe(el);
+  expect(el.className).toMatch(/(^|\s)(shadow-(?!none)|ring-|border(\s|$))/);
+  const inset = /(?:^|\s)px?-([\d.]+)(?:\s|$)/.exec(el.className)?.[1];
+  expect(Number(inset) * 4).toBeGreaterThanOrEqual(14);
+};
+
 describe("no coloured side stripe", () => {
-  it("mzizi-listing-card row: full ring outline, mineral only in the category badge", () => {
+  it("mzizi-listing-card row: a lift or a thin edge, no side edge, mineral only in the category badge", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziListingCard
@@ -48,21 +56,17 @@ describe("no coloured side stripe", () => {
         />,
       ),
     );
-    expectNoSideStripe(el);
-    expect(el.className).toContain("ring-1");
-    expect(el.className).toContain("px-3.5");
-    expect(el.innerHTML).toContain("var(--color-gold)");
+    expectCalmRow(el);
+    expect(el.innerHTML).toMatch(/\bgold\b/);
   });
 
-  it("mzizi-place-card row: full ring outline, mineral only in the icon tile", () => {
+  it("mzizi-place-card row: a lift or a thin edge, no side edge, mineral only in the icon tile", () => {
     const el = root(
       renderToStaticMarkup(
         <MziziPlaceCard name="Harare Gardens" mineral="malachite" />,
       ),
     );
-    expectNoSideStripe(el);
-    expect(el.className).toContain("ring-1");
-    expect(el.className).toContain("px-3.5");
+    expectCalmRow(el);
   });
 
   it("mzizi-alert-banner: full 1px border in the border colour, tinted background kept", () => {

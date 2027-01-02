@@ -1,0 +1,138 @@
+/* GENERATED from styles/pattern/card-deck.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * card-deck.css: the Mzizi look of a deck of cards to swipe through.
+ *
+ * It targets the attributes that card-deck emits, and reads values only from
+ * tokens.css. Load it once in the app's global stylesheet. Without it the cards
+ * are a plain column, all of them on show.
+ *
+ * Before the Rust build's rules are in the page, and where they never come, no card
+ * has a `data-place` and the deck is a row that scrolls sideways.
+ *
+ * The front card leans on nothing: the ones behind it show past its right edge,
+ * so it is plain that there are more. The deck keeps room for them.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --easing-standard --elevation-md --foreground
+ *   --fs-body --fs-small --motion-standard --r-card --ring --secondary
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="card-deck-stack"] {
+  display: grid;
+  /* A finger that goes up or down still scrolls the page. */
+  &[data-many] {
+    /* How much of the cards behind is in view. A phone gives the room to the front card's words. */
+    --deck-edge: 0.4375rem;
+    @media (min-width: 40rem) { --deck-edge: 9%; }
+    /* There they stand in the page's own edge, so the front card is as wide as what is around it. */
+    @media (width < 40rem) { margin-right: calc(-1 * var(--deck-edge)); } /* mzizi-spacing-exempt: takes back the room for the cards behind */
+    padding-right: var(--deck-edge); /* mzizi-spacing-exempt: room for the cards behind, not an inset of text */
+    touch-action: pan-y;
+    user-select: none;
+  }
+  /* A row, with the front card where it will lie in the deck. */
+  &[data-many]:not(:has(> [data-place])) {
+    display: flex;
+    gap: 0.875rem;
+    margin-block: -1.3125rem; /* mzizi-spacing-exempt: takes back the room that the shadow is given inside */
+    padding: 1.3125rem 0; /* mzizi-spacing-exempt: room for the cards' shadow in a box that scrolls */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    touch-action: auto;
+    user-select: auto;
+    & > [data-slot="card-deck-card"] { flex: none; width: calc(100% - var(--deck-edge)); scroll-snap-align: start; }
+  }
+}
+
+/* The buttons are on their way: their room is kept, so nothing moves when they come. */
+[data-slot="card-deck"][data-core]:has(> [data-slot="card-deck-nav"][hidden]) {
+  & > [data-slot="card-deck-nav"] { display: none; }
+  & > [data-slot="card-deck-stack"] { scrollbar-width: none; }
+  &::after { content: ""; display: block; height: 3rem; margin-top: 1.0625rem; }
+  @media (scripting: none) { &::after { display: none; } }
+}
+[data-slot="card-deck-empty"] { margin: 0; color: var(--foreground); font-size: var(--fs-body); line-height: 1.5; }
+
+/* Every card lies in the same cell. `data-place` says how far back it is. */
+[data-slot="card-deck-card"] {
+  display: flex;
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: var(--r-card);
+  box-shadow: var(--elevation-md);
+  transition: transform var(--motion-standard) var(--easing-standard), opacity var(--motion-standard) var(--easing-standard);
+  & > * { flex: 1; }
+  &[data-place="front"] { z-index: 3; }
+  /* On a phone 3px and 7px of them stand out at the side. */
+  &[data-place="next"] { z-index: 2; transform: translateX(calc(2.5% + 0.1875rem)) scale(0.95); }
+  &[data-place="after"] { z-index: 1; transform: translateX(calc(5% + 0.4375rem)) scale(0.9); }
+  &[data-place="waiting"] { transform: translateX(calc(5% + 0.4375rem)) scale(0.9); opacity: 0; }
+  @media (min-width: 40rem) {
+    &[data-place="next"] { transform: translateX(7%) scale(0.95); }
+    &:is([data-place="after"], [data-place="waiting"]) { transform: translateX(14%) scale(0.9); }
+  }
+  &[data-place="turned"] { z-index: 4; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
+}
+
+/* The card is under the finger, so it doesn't lag behind it. */
+:is([data-slot="card-deck-stack"][data-dragging], [data-slot="card-deck"][data-dragging] > [data-slot="card-deck-stack"]) > [data-slot="card-deck-card"] { transition: none; }
+
+[data-slot="card-deck-nav"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.0625rem;
+}
+
+[data-slot="card-deck-turn"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  min-height: 3rem;
+  padding: 0; /* mzizi-spacing-exempt: an icon-only control, no text to inset */
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  /* A swipe can start here: on a phone the buttons are on the picture. */
+  touch-action: pan-y;
+  user-select: none;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+  &:hover { background-color: var(--secondary); }
+  &:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+}
+
+[data-slot="card-deck-count"] {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone the buttons stand on the picture, when the cards have one on top
+   (`data-media="top"`). So they are in view with the card, however short the
+   screen is or whatever bar an app has at its foot. */
+@media (max-width: 39.99rem) {
+  [data-slot="card-deck"]:has([data-media="top"]) {
+    position: relative;
+    container-type: inline-size;
+    & > [data-slot="card-deck-nav"] { margin-top: 0.75rem; }
+    & [data-slot="card-deck-turn"] {
+      position: absolute;
+      z-index: 5;
+      /* Halfway down a 16:9 picture as wide as the front card. */
+      top: calc(100cqi * 9 / 32 - 1.5rem);
+      left: 0.5625rem;
+    }
+    & [data-slot="card-deck-turn"]:last-of-type { right: 0.5625rem; left: auto; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="card-deck-card"] { transition: none; }
+}

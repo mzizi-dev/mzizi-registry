@@ -3,7 +3,7 @@
 //! `cargo check` proves `mzizi-otel.rs` compiles. It cannot prove the thing that
 //! matters: that `mzizi-otel.rs` and `mzizi-otel.ts` produce the SAME OTLP.
 //!
-//! That failure mode is worse here than in N2. A Dioxus button that disagrees
+//! That failure mode is worse here than in N2. A Rust button that disagrees
 //! with its React sibling renders visibly wrong. A malformed or drifted OTLP body
 //! fails **silently** — the collector returns 200 and drops the span, or accepts
 //! it under a different attribute name, and the first anyone knows is a dashboard
@@ -3066,15 +3066,6 @@ fn the_status_labels_and_colour_variables_match_the_tsx() {
             status.as_str()
         );
     }
-    // The VALUE is not asserted, and must not be: the .tsx pairs each variable
-    // with a raw hex fallback (#22C55E and friends), which is a design value
-    // defined outside N1 — §7.4 forbids it, and copying it here would put the
-    // same wrong value in a second place. The fix is a token.
-    assert!(
-        ts.contains("#22C55E"),
-        "when the hex fallbacks become tokens, this assertion is the reminder \
-         that this comment needs deleting too"
-    );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

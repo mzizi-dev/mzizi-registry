@@ -1,0 +1,43 @@
+---
+/**
+ * BadgeDisplay — the badges a person has earned, and the ones still to earn. A locked badge says
+ * so in words, and how rare one is stands under its name, never in its colour alone.
+ *
+ * The markup is the Rust build's own (`mzizi-badge-display.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-profile.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  badges?: {
+    name: string;
+    description?: string;
+    icon?: string;
+    rarity?: "common" | "uncommon" | "rare" | "legendary";
+    locked?: boolean;
+  }[];
+  /** A card for each, or a row of small pictures for the top of a profile. */
+  layout?: "grid" | "strip";
+  /** The most to draw. The rest are counted. */
+  max?: number;
+  /** Where all of them are. Makes the count a link. */
+  moreHref?: string;
+  /** They are not here yet. */
+  loading?: boolean;
+  /** They could not be read. */
+  failed?: boolean;
+  /** Where "Try again" goes. */
+  retryHref?: string;
+  /** The part's own words, for another language. `{n}` is filled in. */
+  words?: Partial<
+    Record<
+      | "label" | "locked" | "common" | "uncommon" | "rare" | "legendary"
+      | "more" | "empty" | "loading" | "failed" | "retry",
+      string
+    >
+  >;
+}
+const html = draw("mzizi-badge-display", Astro.props);
+---
+
+<Fragment set:html={html} />

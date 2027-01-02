@@ -44,20 +44,20 @@ function RoleSelector({
             className={cn(
               "flex items-start gap-3 rounded-[var(--radius-xl,17px)] p-4 text-left ring-1 transition-all",
               isSelected
-                ? "bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]/5 ring-2 ring-[var(--color-primary,var(--color-cobalt,#00B0FF))]"
-                : "bg-card ring-foreground/10 hover:bg-muted/50"
+                ? "bg-primary/5 ring-2 ring-primary"
+                : "bg-card ring-border hover:bg-secondary"
             )}
           >
             <div
               className={cn(
                 "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
                 isSelected
-                  ? "border-[var(--color-primary,var(--color-cobalt,#00B0FF))]"
+                  ? "border-primary"
                   : "border-border"
               )}
             >
               {isSelected && (
-                <div className="size-2 rounded-full bg-[var(--color-primary,var(--color-cobalt,#00B0FF))]" />
+                <div className="size-2 rounded-full bg-primary" />
               )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-2">

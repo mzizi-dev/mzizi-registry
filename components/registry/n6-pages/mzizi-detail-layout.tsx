@@ -7,6 +7,7 @@
 import * as React from "react"
 import { ArrowLeft, Heart, Share2 } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Separator } from "@/components/ui/separator"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -166,8 +167,8 @@ export function DetailLayout({
                   <HeroButton onClick={onLike} label={liked ? "Unlike" : "Like"}>
                     <Heart
                       className="size-5"
-                      color={liked ? "var(--status-error, #FF5252)" : "#fff"}
-                      fill={liked ? "var(--status-error, #FF5252)" : "none"}
+                      color={liked ? "var(--destructive)" : "#fff"}
+                      fill={liked ? "var(--destructive)" : "none"}
                     />
                   </HeroButton>
                 )}
@@ -224,19 +225,29 @@ export function DetailLayout({
       {/* ═══ BODY ════════════════════════════════════════════ */}
       <div className={cn("flex flex-col gap-8 px-[min(var(--space-page-x,1.3125rem),21px)] py-4 sm:px-6", aside && "lg:flex-row")}>
         <div className="min-w-0 flex-1">
-          {metadata && <div className="flex flex-wrap items-center gap-3">{metadata}</div>}
+          {metadata && (
+            <div className="flex flex-wrap items-center gap-3">
+              <SectionErrorBoundary section="Details" size="inline">{metadata}</SectionErrorBoundary>
+            </div>
+          )}
           {actions && (
             <>
-              <div className="mt-4 flex flex-wrap items-center gap-2">{actions}</div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <SectionErrorBoundary section="Actions" size="inline">{actions}</SectionErrorBoundary>
+              </div>
               <Separator className="my-6" />
             </>
           )}
           {!actions && metadata && <Separator className="my-6" />}
-          <div>{children}</div>
+          <div>
+            <PageErrorBoundary>{children}</PageErrorBoundary>
+          </div>
         </div>
         {aside && (
           <aside className="w-full shrink-0 lg:w-72">
-            <div className="sticky top-20 space-y-4">{aside}</div>
+            <div className="sticky top-20 space-y-4">
+              <SectionErrorBoundary section="This part">{aside}</SectionErrorBoundary>
+            </div>
           </aside>
         )}
       </div>
@@ -250,7 +261,7 @@ export function DetailLayout({
             "bg-gradient-to-t from-background via-background/95 to-transparent"
           )}
         >
-          {bottomCta}
+          <SectionErrorBoundary section="Actions" size="inline">{bottomCta}</SectionErrorBoundary>
         </div>
       )}
     </article>

@@ -12,19 +12,19 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
 import { CurrencyInput } from "@/components/registry/n2-primitives/currency-input"
-import { EscrowStatus } from "@/components/registry/n2-primitives/escrow-status"
-import { FareCalculator } from "@/components/registry/n2-primitives/fare-calculator"
-import { GasEstimator } from "@/components/registry/n2-primitives/gas-estimator"
-import { MobileMoneySelector } from "@/components/registry/n2-primitives/mobile-money-selector"
-import { RevenueDashboardWidget } from "@/components/registry/n2-primitives/revenue-dashboard-widget"
-import { RouteCard } from "@/components/registry/n2-primitives/route-card"
-import { SendMoneyFlow } from "@/components/registry/n2-primitives/send-money-flow"
-import { SplitBill } from "@/components/registry/n2-primitives/split-bill"
-import { TokenBalanceCard } from "@/components/registry/n2-primitives/token-balance-card"
-import { TokenRow } from "@/components/registry/n2-primitives/token-row"
-import { TransactionReceipt } from "@/components/registry/n2-primitives/transaction-receipt"
-import { VehicleCard } from "@/components/registry/n2-primitives/vehicle-card"
-import { WalletCard } from "@/components/registry/n2-primitives/wallet-card"
+import { EscrowStatus } from "@/components/registry/n3-brand/escrow-status"
+import { FareCalculator } from "@/components/registry/n3-brand/fare-calculator"
+import { GasEstimator } from "@/components/registry/n3-brand/gas-estimator"
+import { MobileMoneySelector } from "@/components/registry/n3-brand/mobile-money-selector"
+import { RevenueDashboardWidget } from "@/components/registry/n3-brand/revenue-dashboard-widget"
+import { RouteCard } from "@/components/registry/n3-brand/route-card"
+import { SendMoneyFlow } from "@/components/registry/n3-brand/send-money-flow"
+import { SplitBill } from "@/components/registry/n3-brand/split-bill"
+import { TokenBalanceCard } from "@/components/registry/n3-brand/token-balance-card"
+import { TokenRow } from "@/components/registry/n3-brand/token-row"
+import { TransactionReceipt } from "@/components/registry/n3-brand/transaction-receipt"
+import { VehicleCard } from "@/components/registry/n3-brand/vehicle-card"
+import { WalletCard } from "@/components/registry/n3-brand/wallet-card"
 import { MziziBalanceDisplay } from "@/components/registry/n3-brand/mzizi-balance-display"
 import { MziziJobCard } from "@/components/registry/n3-brand/mzizi-job-card"
 import { MziziListingCard } from "@/components/registry/n3-brand/mzizi-listing-card"
@@ -58,7 +58,7 @@ const code = (f: string) =>
  * `pod-storage-meter` show one network's node and storage; `ai-safety` checks what an
  * assistant says about paying in Zimbabwe. #569 lists the first two as left.
  */
-const NAMES_ONE = new Set(["n2-primitives/node-status-card.tsx", "n2-primitives/pod-storage-meter.tsx", "n4-safety/ai-safety.tsx"])
+const NAMES_ONE = new Set(["n3-brand/node-status-card.tsx", "n3-brand/pod-storage-meter.tsx", "n4-safety/ai-safety.tsx"])
 
 describe("every component file", () => {
   it("defaults no currency", () => {

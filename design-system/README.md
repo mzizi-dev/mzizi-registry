@@ -1,5 +1,9 @@
 Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, Mukoko Events and every mini-app. It is warm paper, ink-dark type and the colours of the continent's minerals, with every control shaped as a pill. The philosophy is Ubuntu: _Ndiri nekuti tiri_ — I am because we are.
 
+## Accessibility wins
+
+**Accessibility wins every time** (owner, 2027-01-01). Where calm, a brand colour or a mini app's colour conflicts with a contrast figure or the Bundu floor, accessibility decides. Body text is 7:1, other text 4.5:1, a control's edge and a focus ring 3:1, and a quiet button's fill is 1.25:1 or more from whatever it lies on, in light and dark.
+
 ## Content fundamentals
 
 **Voice.** Speak like a knowledgeable friend, not a corporation. Use simple, clear language, active voice and direct address ("you"). Be warm and encouraging, never condescending. Write for technical and non-technical readers at once, and explain any jargon you use.
@@ -17,30 +21,52 @@ Mzizi is the root system beneath the Bundu ecosystem: Mukoko, Nyuchi, Shamwari, 
 ### Surfaces
 
 - The page is `background`, a warm grey (`#f3f2ee` / `#1b1a17`) covered in the **engineering dot grid**: 1px dots in `dot-color` at the 24px `dot-pitch`, fixed to the viewport. The grid only shows between opaque surfaces.
-- Content sits on `card` (white in light; darker than the page in dark). A menu uses `popover`, a step above the card it opens over, and modals and sheets use `overlay` over a `scrim`. A quiet button is `secondary` with a `border-control` edge, never the card's own colour.
-- Inset areas (tab lists, metadata rows) use `muted`.
+- **Layers: use the part and say nothing. Each part knows its own layer, and a card in a card steps up by itself.** Name a layer only to override it.
+
+  | Layer  | Fill                                | Light     | Dark      | What goes there                           |
+  | ------ | ----------------------------------- | --------- | --------- | ----------------------------------------- |
+  | Page   | `background`                        | `#f3f3f1` | `#0e0d0c` | The body, set by the stylesheet           |
+  | Card   | `card`                              | `#ffffff` | `#1e1d1a` | A card, a list or a table on the page     |
+  | Nested | automatic, a 7% tint of the text    | one step  | one step  | A card in a card, a menu or a dark dialog |
+  | Menu   | `popover`                           | `#eeeeec` | `#2e2c29` | Menus, toasts and palettes                |
+  | Dialog | `background`, and `overlay` in dark | `#f3f3f1` | `#23221f` | Dialogs and sheets, over a `scrim`        |
+
+  In dark, each layer up is lighter. Never draw a card darker than its page. Example: an orders page is `background`, its list is a `Card`, and a delivery card inside the list is another `Card`, with no class on either: white then a light grey in light, and two steps lighter than the page in dark.
+
+- A quiet button is `secondary` with a `border-control` edge, never `muted` and never the card's own colour. Both are measured from the layer under it, a card in a card included.
+- Initials, a photo still loading, a chip and a progress track use `muted`: 9% of the text colour over the layer it lies on, so it never looks like a hole in dark. A row of choices in one box (tabs, a segmented control) is `muted`, `input` in dark, and the chosen one is `card`, `secondary` in dark.
 - For elevation-aware layouts, use the rungs: `pitch` → `void` → `surface` → `container` → `raised`.
-- Borders are hairlines: `border` is 6% ink. Cards use a ring of `foreground` at 10%. **Separate surfaces with borders, not shadows.** The `elevation-*` tokens are only for things that float above the page: menus, sheets, toasts and dialogs.
+- Borders are hairlines: `border` is 6% ink. **A card is soft: no edge, a slight lift (`elevation-soft`).** When a device asks for more contrast or less transparency, or forces its own colours, the lift becomes a hairline all the way round by itself. Ask for the hairline (`edge="line"`) where a card needs it. Choose one look for a screen. A card may take a palette colour for its whole edge only where it has to be told apart (`tone`), never by default.
+- Every `elevation-*` token above `elevation-soft` is only for things that float above the page (menus, sheets, the phone bar). Never make a shadow from `foreground`: in dark it glows.
+- Under a pointer, a row or a quiet button takes a 6% tint of `foreground`, a part with its own fill takes `secondary`, and a card's edge goes to `border-control`. Nothing lifts or zooms. Never use `muted` for a hover: it is the same fill as a part that isn't pressed.
+- **A side edge is banned**: no card, alert, quote, row or menu item has a line on one side, coloured or not. Show the colour as a dot, an icon or a tint, with words.
 - Listing rows, place rows and the alert banner have the same 1px outline on all four sides, not a thick coloured stripe down one side. The mineral or the severity shows in the badge, the icon tile, the label or a soft fill.
 
 ### Ink and accent
 
-- `primary` is ink: near-black in light, near-white in dark. The default button, checked controls and active states use it. This makes the UI ink-first, with colour reserved for meaning.
-- `brand-accent` is the one saturated brand fill per product. The registry default is gold (`#7a5c00` / `#ffd740`), with `brand-accent-foreground` on top. Each product sets it to its own ecosystem mineral (see below).
+- `primary` is the product's own colour: the main button, the chosen item, the unread mark and checked controls. The registry default is Mzizi's hematite, and each product sets it to its own ecosystem mineral (see below).
+- `brand-accent` is a second brand colour for accent fills and the page wash, with `brand-accent-foreground` on top. It follows `primary` unless a product names one. Mukoko Circles does.
 - Status: `success` (malachite), `warning` (amber), `destructive` (error), `info` (cobalt), `neutral`, `offline`, `syncing`. Destructive actions use a 10% `destructive` tint with `destructive` text, never a solid red block. Always pair a status colour with a word or icon.
+- **Every part takes its colours from these roles, so one setting recolours an app.** The main action, the chosen item and the unread mark use `primary`. Something that means a state uses its status: a pill is `status-success-container` with `status-success-on-container`, a word alone is `status-success-text`, a dot is `status-success`. A chart uses `chart-1` to `chart-7`. Name a palette colour only when the colour itself is the message, such as a transport line or a card's `tone`. Text on a tint of `primary` is `foreground`. Example: an approve button is `bg-primary text-primary-foreground` in every app, and Mukoko Events makes it malachite by setting `primary` once.
 
-### Ecosystem minerals
+### Ecosystem colours
 
-Every product in the ecosystem owns one mineral, which becomes its `brand-accent`. The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`. As of this writing:
+The canon is the `ecosystem` list in `lib/tokens/brand.source.ts`, with `appFamilies` beside it (owner decisions, 2027-01-01).
 
-- `copper`: Bundu.
-- `gold`: Nyuchi and every Nyuchi brand (Nyuchi Learning, Bushtrade, places, transport, wallet).
-- `tanzanite`: Mukoko, bytes, pulse.
-- `sodalite`: Shamwari.
-- `malachite`: Mukoko Events, Kweli, campfire, novels, health.
-- `cobalt`: lingo, planner, news, weather.
-- `terracotta`: circles.
-- `hematite`: Mzizi.
+- **Brands** wear one colour: Bundu `copper`, Nyuchi `gold`, Mukoko `tanzanite`, Shamwari `sodalite`, Mzizi `hematite`, Bundu Family `baobab`.
+- **Most apps wear the brand above them.** Every Nyuchi app is gold and most Bundu apps are copper. A supportive Mukoko app (Kweli, and Pulse and Places until the owner says otherwise) is tanzanite. A new app needs no colour: set `data-brand` to the brand above it.
+- **Mukoko's own apps come in app families.** Apps that do related work share one colour, and each wears a close shade of it:
+
+| App family               | Colour and its job      | Apps                                                                                    |
+| ------------------------ | ----------------------- | --------------------------------------------------------------------------------------- |
+| Communications           | `terracotta`, community | Circles `terracotta`, Campfire `ember`                                                  |
+| Business and places      | `gold`, value           | Bushtrade `gold`, Wallet `savanna`, Transport `gold` towards `savanna`, Jobs `kalahari` |
+| Productivity             | `protea`, time          | Planner `protea`, Calendar `protea` towards `ember`, Artifacts `protea` towards `dusk`  |
+| Media and learning       | `cobalt`, knowledge     | News `cobalt`, Lingo `storm`, Novels `indigo`, Bytes `cobalt` towards `dusk`            |
+| Gatherings and wellbeing | `malachite`, growth     | Mukoko Events `malachite`, Weather `river`, Health `fern`                               |
+
+- **Tell two apps apart by name and icon**, never by shade alone.
+- **Shared parts** (tasks, projects, chat) wear `shared`, a readable hematite, in every app and brand. Put `data-shared-part` on the part; its icons, counts and actions follow.
 
 `nhimbe` survives only as a deprecated alias of Mukoko Events. Never use it in new work.
 
@@ -51,8 +77,8 @@ There are three groups of seven, and each colour works in both themes.
 - **Seven Minerals** are functional roles. Each comes with `-container` and `-on-container` tokens for chips and callouts:
   `cobalt` (Knowledge — links, CTAs), `tanzanite` (Identity — brand, social), `malachite` (Growth — success), `gold` (Value — rewards), `terracotta` (Community), `sodalite` (Intelligence — AI and Shamwari surfaces), `copper` (Stewardship — the Bundu commons).
   The minerals fall into two families: **deep-earth** (cobalt, tanzanite, malachite, sodalite) and **hand** (gold, terracotta, copper).
-- **Seven Heritage** tones set the atmosphere, not UI state: `indigo`, `savanna`, `baobab`, `sunset`, `river`, `hematite`, `kalahari`. Use them for mini-app moods and cover washes.
-- **Experimental Seven** is a computed heptagon of hues offset by 17°: `ember`, `acacia`, `fern`, `lagoon`, `storm`, `dusk`, `protea`. Each has `-container`, `-on` and `-ui` tiers. Use `-ui` only for non-text marks. These colours are for newsroom and exploratory surfaces only.
+- **Seven Heritage** tones set the atmosphere, not UI state: `indigo`, `savanna`, `baobab`, `sunset`, `river`, `hematite`, `kalahari`. Use them for app shades, mini-app moods and cover washes.
+- **Experimental Seven** is a computed heptagon of hues offset by 17°: `ember`, `acacia`, `fern`, `lagoon`, `storm`, `dusk`, `protea`. Each has `-container`, `-on` and `-ui` tiers. Use `-ui` only for non-text marks. They are in full use (owner decision, 2027-01-01): as app shades, and in charts and newsroom pieces.
 - To set text in a mineral, put `<m>-on-container` on `<m>-container`. Every one of those pairs clears 9:1. Four raw pairs miss 4.5:1 on `card`: `copper` and `sunset` in light (4.44:1), `kalahari` in light (2.0:1) and `sodalite` in dark (3.7:1). Their token notes spell out the limits.
 - Charts use `chart-1`…`chart-5`: tanzanite, cobalt, malachite, gold, terracotta.
 

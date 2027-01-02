@@ -24,32 +24,32 @@ const statusDisplay: Record<
   none: {
     label: "RSVP",
     icon: Ticket,
-    bg: "bg-[var(--brand-accent,var(--color-malachite))]",
-    fg: "text-[color:var(--brand-accent-foreground,var(--color-background,var(--muted)))]",
+    bg: "bg-primary",
+    fg: "text-primary-foreground",
   },
   pending: {
     label: "Pending",
     icon: Clock,
-    bg: "bg-[color-mix(in_srgb,var(--status-warning,var(--warning))_15%,transparent)]",
-    fg: "text-[color:var(--status-warning,var(--warning))]",
+    bg: "bg-[color-mix(in_srgb,var(--status-warning)_15%,transparent)]",
+    fg: "text-status-warning-text",
   },
   confirmed: {
     label: "Confirmed",
     icon: Check,
-    bg: "bg-[color-mix(in_srgb,var(--status-success,var(--success))_15%,transparent)]",
-    fg: "text-[color:var(--status-success,var(--success))]",
+    bg: "bg-[color-mix(in_srgb,var(--status-success)_15%,transparent)]",
+    fg: "text-status-success-text",
   },
   waitlisted: {
     label: "Waitlisted",
     icon: Users,
     bg: "bg-[color-mix(in_srgb,var(--color-tanzanite)_15%,transparent)]",
-    fg: "text-[color:var(--color-tanzanite)]",
+    fg: "text-tanzanite-text",
   },
   declined: {
     label: "Declined",
     icon: X,
-    bg: "bg-[color-mix(in_srgb,var(--status-error,var(--error))_15%,transparent)]",
-    fg: "text-[color:var(--status-error,var(--error))]",
+    bg: "bg-[color-mix(in_srgb,var(--destructive)_15%,transparent)]",
+    fg: "text-destructive-text",
   },
 }
 

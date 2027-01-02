@@ -145,7 +145,7 @@ const primaryRank = (ext) => {
  * rule are written in Tailwind terms and the Rust sibling carries the identical class
  * strings, so running them twice would double every finding without catching anything new.
  * The Rust side is gated by `cargo check`, `clippy -D warnings` and the contract tests in
- * `mzizi-rs/crates/mzizi-ui/tests/contract.rs`, which compare it back to the TypeScript.
+ * `mzizi-rs/crates/mzizi-roots/tests/`, which compare it back to the TypeScript.
  *
  * Two files with one name in DIFFERENT node directories is still an error — the component's
  * node would be ambiguous, and a node decides what may import what.
@@ -287,7 +287,10 @@ function main() {
     // not cssVars — `mzizi-base` deliberately has none, pulling N1 through
     // registryDependencies so the tokens are defined in exactly one place.
     const isConfigItem = item.type === "registry:base" || item.type === "registry:style"
-    const isDataItem = Boolean(item.cssVars || item.css || isConfigItem)
+    // A set (lib/sets.json) installs its parts and nothing of its own.
+    const isSet = item.meta?.collection === "sets"
+    if (isSet && !item.registryDependencies?.length) err(n, "is a set with no parts — it installs nothing")
+    const isDataItem = Boolean(item.cssVars || item.css || isConfigItem || isSet)
     const hasFiles = Array.isArray(item.files) && item.files.length > 0
 
     // A base that carries no config writes a DEFAULT components.json — the project ends up
@@ -553,7 +556,8 @@ function main() {
       //
       // This is an error, not a warning: the failure mode is invisible, so a
       // warning would be read past exactly like the original was.
-      for (const line of src.split("\n")) {
+      // A `.json` item is data with patterns in it, and nothing draws it.
+      for (const line of onDisk.rel.endsWith(".json") ? [] : src.split("\n")) {
         for (const tok of line.split(/\s+/)) {
           const opened = (tok.match(/\[/g) ?? []).length
           const closed = (tok.match(/\]/g) ?? []).length
@@ -601,8 +605,8 @@ function main() {
     for (const spec of specifiersOf(text)) {
       if (FRAMEWORK.test(spec)) {
         err(name, `${astro} imports ${spec}: no framework under Astro — the Astro target is pure Astro`)
-      } else if (/^\.\/assets\/[A-Za-z0-9._-]+$/.test(spec)) {
-        if (!existsSync(join(REGISTRY_DIR, spec))) err(name, `${astro} imports ${spec}, which is not in components/registry/assets/`)
+      } else if (/^\.\/assets\/[A-Za-z0-9._-]+(?:\?url)?$/.test(spec)) {
+        if (!existsSync(join(REGISTRY_DIR, spec.replace(/\?url$/, "")))) err(name, `${astro} imports ${spec}, which is not in components/registry/assets/`)
       } else if (spec.startsWith(".")) {
         const m = /^\.\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.astro|\.js|\.ts)?$/.exec(spec)
         if (!m) err(name, `${astro} imports ${spec}: not a flat registry import (./<name>, ./<name>.astro, ./assets/<file>)`)

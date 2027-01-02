@@ -1,13 +1,13 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/plan-picker.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/plan-picker.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! PLAN PICKER — N2 primitive, Mzizi Roots.
+//! PLAN PICKER — N3 primitive, Mzizi Roots.
 //!
 //! The Rust build of `contracts/ui/plan-picker.contract.json`, beside `plan-picker.astro` and
 //! `plan-picker.tsx`: which plan a person wants, each with its name, who it is for, its price and

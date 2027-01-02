@@ -3,7 +3,7 @@
   "name": "app/message-box",
   "title": "MessageBox",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "Where a message is written: a box that grows with what is typed, a row of tools, and one round button that sends, or stops an answer that is being written.",
   "implementations": {
@@ -179,7 +179,8 @@
     "without": "It sends as a form: only Enter to send is missing."
   },
   "responsive": [
-    "It grows to 40% of the screen, then scrolls. The tools wrap on a narrow screen."
+    "It grows to 40% of the screen, then scrolls. The tools wrap on a narrow screen.",
+    "While nothing is typed it is one row: the tools, the words, the buttons. With a microphone in `end`, the send button shows once there is something to send. It needs a `placeholder` to know that nothing is typed."
   ],
   "contract": "contract\n  slot is \"mzizi-message-box\"\n  when default shows label \"Message Shamwari\"\n  uses message-box-text\nend",
   "checks": [

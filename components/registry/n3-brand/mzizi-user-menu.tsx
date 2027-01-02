@@ -83,7 +83,7 @@ function UserMenu({
           role="menu"
           aria-label="User menu"
           className={cn(
-            "flex min-h-[48px] items-center gap-2 rounded-lg p-1.5 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+            "flex min-h-[48px] items-center gap-2 rounded-lg p-1.5 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             className
           )}
         >
@@ -92,7 +92,7 @@ function UserMenu({
             <AvatarFallback className="text-xs">{getInitials(name)}</AvatarFallback>
           </Avatar>
           <div className="hidden flex-col sm:flex">
-            <span className="text-sm leading-none font-medium">{name}</span>
+            <span className="text-sm leading-normal font-medium">{name}</span>
             {email && <span className="text-xs text-muted-foreground">{email}</span>}
           </div>
           <ChevronsUpDown className="ml-auto hidden size-4 text-muted-foreground sm:block" />
@@ -101,8 +101,8 @@ function UserMenu({
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-2">
-            <p className="text-sm leading-none font-medium">{name}</p>
-            {email && <p className="text-xs leading-none text-muted-foreground">{email}</p>}
+            <p className="text-sm leading-normal font-medium">{name}</p>
+            {email && <p className="text-xs leading-normal text-muted-foreground">{email}</p>}
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

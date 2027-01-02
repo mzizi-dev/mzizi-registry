@@ -7,8 +7,10 @@
 #     emits the CSS custom properties, the Swift file and the Kotlin file. It is
 #     not a Rust re-authoring of the palette; it is one more emitter, which is the
 #     whole claim N1 makes.
-#   * `mzizi-ui` — N2. Dioxus primitives. A Dioxus `Button` and the React `Button`
-#     share a contract and a token set, not a source file.
+#   * `mzizi-roots` — N2, N3 and N7. The components, on Mzizi's own runtime with no UI
+#     framework (#710). A Rust `Button` and the React `Button` share a contract and a
+#     token set, not a source file. `mzizi-ui`, `mzizi-brand` and `mzizi-shell` are the
+#     names these had before, and re-export it.
 #
 # WHY THIS CRATE EXISTS BEFORE THE COMPONENTS DO.
 #
@@ -36,6 +38,8 @@
 resolver = "3"
 members = [
   "crates/mzizi-tokens",
+  "crates/mzizi-core",
+  "crates/mzizi-core-host",
   "crates/mzizi-ui",
   "crates/mzizi-brand",
   "crates/mzizi-assurance",
@@ -52,11 +56,10 @@ members = [
   "crates/mzizi-data",
   "crates/mzizi-mongodb",
   "crates/mzizi-css",
-  "crates/mzizi-beta",
 ]
 
 [workspace.package]
-version = "0.28.0"
+version = "0.29.0"
 edition = "2024"
 rust-version = "1.85"
 license = "Apache-2.0"
@@ -69,3 +72,12 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+
+# What a page downloads: as small as it goes.
+[profile.page]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

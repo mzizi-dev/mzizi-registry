@@ -12,51 +12,18 @@ import { describe, expect, it, beforeEach } from "vitest"
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 
-/**
- * Extension preference, identical to `PRIMARY_EXTENSIONS` in
- * `lib/registry-source.ts` and `lib/registry.ts`.
- */
-const PRIMARY_EXTENSIONS = [".tsx", ".ts", ".jsx", ".js"]
-
-/**
- * Resolve a component's PRIMARY file — the one `readComponentSource` is
- * specified to return.
- *
- * This used to take the first `readdir` hit for the name, on the assumption that
- * a component has one file. That assumption died with the Rust build-out: a
- * component is one name with several target implementations (§8.9), so
- * `mzizi-seo` is now `mzizi-seo.ts` AND `mzizi-seo.rs`, and `find` returned
- * whichever the filesystem happened to list first. The suite then compared the
- * `.rs` against the `.ts` the reader correctly served, and failed on the reader
- * being right.
- *
- * Ranking here rather than picking one extension keeps the assertion honest —
- * "the bytes the route serves are the bytes in the repo" — while resolving the
- * same file the reader documents itself as resolving. Every component that gains
- * a `.rs` sibling from here on would otherwise break this test in turn.
- */
-function fileOnDisk(nodeDir: string, name: string): string {
-  const dir = join(process.cwd(), "components/registry", nodeDir)
-  const candidates = readdirSync(dir).filter((f) => f.replace(/\.[^.]+$/, "") === name)
-  if (candidates.length === 0) throw new Error(`no file for "${name}" in ${nodeDir}`)
-  const rank = (f: string) => {
-    const i = PRIMARY_EXTENSIONS.indexOf(f.slice(f.lastIndexOf(".")).toLowerCase())
-    return i === -1 ? PRIMARY_EXTENSIONS.length : i
-  }
-  const primary = candidates.sort((a, b) => rank(a) - rank(b))[0]
-  return readFileSync(join(dir, primary), "utf8")
-}
 import {
   componentsOnDisk,
   readComponentSource,
   resetRegistrySourceCache,
 } from "@/lib/registry-source"
+import { registryFile } from "../helpers/registry-file"
 
 beforeEach(() => resetRegistrySourceCache())
 
 describe("readComponentSource", () => {
   it("returns the file's real bytes, not a rendering of them", () => {
-    expect(readComponentSource("mzizi-seo")).toBe(fileOnDisk("n11-discovery", "mzizi-seo"))
+    expect(readComponentSource("mzizi-seo")).toBe(readFileSync(registryFile("mzizi-seo.ts"), "utf8"))
   })
 
   it("finds a component without being told its node", () => {
@@ -136,6 +103,8 @@ describe("multi-language components", () => {
         // A raster brand asset is listed, not served: it waits on a vector master
         // (validate-registry warns that it is not installable). Asserted below.
         if (dir.name === "assets" && /\.(png|jpe?g|gif|webp|avif)$/i.test(entry)) continue
+        // Built from Rust, and installed beside the part that imports it (lib/astro.ts).
+        if (dir.name === "assets" && entry.endsWith(".wasm")) continue
         const name = entry.replace(/\.[^.]+$/, "")
         if (!indexed.has(name)) missing.push(`${dir.name}/${entry}`)
       }

@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/state-message",
   "title": "StateMessage",
-  "version": "1.1.0",
-  "node": 6,
+  "version": "1.2.0",
+  "node": 2,
   "kind": "pattern",
-  "summary": "The empty, error, not-configured, unavailable and loading states every section needs, so no page invents its own wording or colours.",
+  "summary": "The empty, error, not found, not-configured, unavailable and loading states every section needs, so no page invents its own wording or colours.",
   "implementations": {
     "astro": {
       "registry": "app-state-message",
@@ -17,7 +17,10 @@
       "registry": "app-state-message",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-state-message",
+      "identity": "contract"
+    },
     "related": [
       "mzizi-error-screen",
       "mzizi-empty-screen",
@@ -27,9 +30,16 @@
   "props": [
     {
       "name": "kind",
-      "type": "\"empty\" | \"error\" | \"unconfigured\" | \"unavailable\" | \"loading\"",
+      "type": "\"empty\" | \"error\" | \"missing\" | \"unconfigured\" | \"unavailable\" | \"loading\"",
       "required": true,
-      "values": ["empty", "error", "unconfigured", "unavailable", "loading"],
+      "values": [
+        "empty",
+        "error",
+        "missing",
+        "unconfigured",
+        "unavailable",
+        "loading"
+      ],
       "description": "Which state."
     },
     {
@@ -76,7 +86,8 @@
   ],
   "behaviour": [
     "empty → an EmptyState card (\"Nothing here yet\").",
-    "error → a destructive Alert (\"Something went wrong\").",
+    "error → an Alert (\"This couldn't load\"), in quiet ink: a part that failed is not an alarm.",
+    "missing → the same Alert (\"This isn't here\"), for a request that worked and found nothing.",
     "unconfigured → a warning Alert (\"Not configured\"), for an API 503.",
     "unavailable → a warning Alert (\"Temporarily unavailable\").",
     "loading → a polite status region with skeleton rows and a visually hidden \"Loading\"."
@@ -91,6 +102,12 @@
       "props": {
         "kind": "error",
         "message": "Try again."
+      }
+    },
+    "missing": {
+      "props": {
+        "kind": "missing",
+        "message": "It may have been taken down."
       }
     },
     "unconfigured": {
@@ -114,6 +131,31 @@
         "kind": "error",
         "look": "plain"
       }
+    },
+    "actions": {
+      "props": {
+        "kind": "empty",
+        "title": "No keys yet",
+        "message": "A key lets an app read your data.",
+        "level": 3
+      },
+      "slots": {
+        "default": "<a href='/keys/new' data-slot='button' data-variant='default' data-size='default'>Make a key</a>"
+      }
+    },
+    "localised": {
+      "props": {
+        "kind": "unavailable",
+        "title": "Hazvisi kushanda parizvino",
+        "message": "Edza zvakare munguva pfupi."
+      }
+    },
+    "escaped-text": {
+      "props": {
+        "kind": "error",
+        "title": "A <b>bold</b> title",
+        "message": "Tom & \"Jerry\" isn't <i>here</i>"
+      }
     }
   },
   "accessibility": {
@@ -133,8 +175,7 @@
       "--muted-foreground",
       "--ring",
       "--card",
-      "--card-foreground",
-      "--destructive"
+      "--card-foreground"
     ],
     "brandOverlay": "None. Warnings are gold containers as a status colour, the same in every brand.",
     "statusColours": ["gold"]
@@ -144,7 +185,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": ["Fills its container."],
-  "contract": "contract\n  slot is \"state-empty\"\n  when error role is \"alert\"\n  when error slot is \"alert\"\n  when unconfigured role is \"alert\"\n  when unavailable role is \"alert\"\n  when loading role is \"status\"\n  when loading slot is \"state-loading\"\n  uses empty-state\nend",
+  "contract": "contract\n  slot is \"state-empty\"\n  when error role is \"alert\"\n  when error slot is \"alert\"\n  when missing role is \"alert\"\n  when unconfigured role is \"alert\"\n  when unavailable role is \"alert\"\n  when loading role is \"status\"\n  when missing slot is \"alert\"\n  when unconfigured slot is \"alert\"\n  when unavailable slot is \"alert\"\n  when plain slot is \"alert\"\n  when localised slot is \"alert\"\n  when escaped-text slot is \"alert\"\n  when loading slot is \"state-loading\"\n  uses empty-state\nend",
   "checks": [
     {
       "say": "Default titles.",
@@ -157,7 +198,7 @@
       "state": "error",
       "select": "[data-slot=\"alert-title\"]",
       "count": 1,
-      "text": "Something went wrong"
+      "text": "This couldn't load"
     },
     {
       "say": "The alert names its state.",
@@ -182,6 +223,19 @@
       "state": "plain",
       "select": "[role=\"alert\"][data-look=\"plain\"]",
       "count": 1
+    },
+    {
+      "say": "Not found says so, and is not an error.",
+      "state": "missing",
+      "select": "[role=\"alert\"][data-state=\"missing\"]",
+      "count": 1
+    },
+    {
+      "say": "What a person can do stands under the words.",
+      "state": "actions",
+      "select": "[data-slot=\"empty-state-actions\"] a",
+      "count": 1,
+      "text": "Make a key"
     }
   ]
 }

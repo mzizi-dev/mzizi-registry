@@ -16,10 +16,10 @@ const statusConfig: Record<
   TicketStatus,
   { label: string; color: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
 > = {
-  valid: { label: "Valid", color: "var(--status-success, #64FFDA)", icon: Check },
-  used: { label: "Used", color: "var(--status-neutral, #6B6B66)", icon: Check },
-  cancelled: { label: "Cancelled", color: "var(--status-error, #FF5252)", icon: X },
-  transferred: { label: "Transferred", color: "var(--color-cobalt,#00B0FF)", icon: ArrowRightLeft },
+  valid: { label: "Valid", color: "var(--status-success)", icon: Check },
+  used: { label: "Used", color: "var(--status-neutral)", icon: Check },
+  cancelled: { label: "Cancelled", color: "var(--destructive)", icon: X },
+  transferred: { label: "Transferred", color: "var(--status-info)", icon: ArrowRightLeft },
 }
 
 interface MziziTicketCardProps {
@@ -74,7 +74,7 @@ function MziziTicketCard({
         data-portal="https://mzizi.dev/components/mzizi-ticket-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="h-24 rounded-[var(--radius-md,12px)] bg-muted" />
         <div className="h-3.5 w-2/3 rounded bg-muted" />
@@ -85,10 +85,10 @@ function MziziTicketCard({
   const sc = statusConfig[status]
   const StatusIcon = sc.icon
   const mineralColors: Record<string, string> = {
-    malachite: "var(--color-malachite,#64FFDA)",
-    cobalt: "var(--color-cobalt,#00B0FF)",
-    gold: "var(--color-gold,#FFD740)",
-    tanzanite: "var(--color-tanzanite,#B388FF)",
+    malachite: "var(--color-malachite)",
+    cobalt: "var(--color-cobalt)",
+    gold: "var(--color-gold)",
+    tanzanite: "var(--color-tanzanite)",
     terracotta: "var(--color-terracotta)",
   }
   const accent = mineralColors[mineral]
@@ -101,9 +101,9 @@ function MziziTicketCard({
       data-status={status}
       onClick={onTap}
       className={cn(
-        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
         onTap &&
-          "cursor-pointer transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "cursor-pointer transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >
@@ -143,7 +143,7 @@ function MziziTicketCard({
       <div className="flex items-center gap-4 px-4 py-3">
         {/* QR placeholder */}
         <div
-          className="flex size-16 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]"
+          className="flex size-16 shrink-0 items-center justify-center rounded-sm"
           style={{ backgroundColor: `color-mix(in srgb, ${accent} 10%, transparent)` }}
         >
           <QrCode

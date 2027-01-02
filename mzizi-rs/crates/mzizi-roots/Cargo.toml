@@ -1,6 +1,6 @@
 [package]
 name = "mzizi-roots"
-description = "Mzizi Roots, the UI side: the Dioxus-free element-tree runtime and its unstyled components, and one dependency for the Dioxus components still in mzizi-ui, mzizi-brand and mzizi-shell, each behind a feature."
+description = "Mzizi Roots, the UI side: Mzizi's own element-tree runtime, its Rust components (primitives, brand, app shell) rendered to HTML with no UI framework, and a small browser client."
 readme = "README.md"
 keywords = ["ui", "components", "design-system", "ssr", "mzizi"]
 categories = ["gui", "web-programming"]
@@ -11,35 +11,75 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 
+[package.metadata.docs.rs]
+all-features = true
+targets = ["wasm32-unknown-unknown", "x86_64-unknown-linux-gnu"]
+default-target = "wasm32-unknown-unknown"
+
 [lints]
 workspace = true
 
-# The core (`node`, `components`) needs one dependency, `url`, and no Dioxus. The features below
-# re-export the node crates' Dioxus components, which stay the ones `/v1/rs/{name}` names until
-# they move here.
 [dependencies]
-# `url` is the core's one dependency: `markdown-renderer` shows a link's host the way the WHATWG URL
-# parser serialises it (see the registry source). The same pin as `mzizi-ui` had.
+# `markdown-renderer` shows a link's host the way the WHATWG URL parser serialises it (see the
+# registry source).
 url = "2.5.4"
-mzizi-tokens = { path = "../mzizi-tokens", version = "0.28.0" }
-mzizi-ui = { path = "../mzizi-ui", version = "0.28.0", optional = true }
-mzizi-brand = { path = "../mzizi-brand", version = "0.28.0", optional = true }
-mzizi-shell = { path = "../mzizi-shell", version = "0.28.0", optional = true }
+# What sits under the parts and is not drawing: money, and the rules of each family.
+mzizi-core = { path = "../mzizi-core", version = "0.29.0", default-features = false, features = ["account", "events", "feedback", "forms", "layout", "navigation", "resilience"] }
+# The rules for a failed part (`section_error`): logic only, with no dependency of its own.
+mzizi-resilience = { path = "../mzizi-resilience", version = "0.29.0" }
+mzizi-tokens = { path = "../mzizi-tokens", version = "0.29.0" }
+# `device-code` draws its QR code on the device, never through a network service. The encoder only:
+# default features off, so no `image`, `svg` or `pic` renderers come along (the component draws its
+# own SVG), and the crate brings in no dependencies of its own.
+qrcode = { version = "0.14", default-features = false, optional = true }
+# `mzizi-deep-link-handler` matches a URL against a table of routes.
+regex = { version = "1", optional = true }
 
 [features]
-# Everything by default: the common case is an app that wants the whole design system.
-# `default-features = false` plus the features you need trims it; `mzizi-tokens` is always in.
-default = ["ui", "brand", "shell"]
-# N2 primitives (Dioxus).
-ui = ["dep:mzizi-ui"]
-# N3 brand components (Dioxus).
-brand = ["dep:mzizi-brand"]
-# N7 app shell (Dioxus, plus `regex` for deep links).
-shell = ["dep:mzizi-shell"]
+# The whole design system, looking as Mzizi draws it. `default-features = false` keeps the element
+# tree and the N2 primitives; add the parts you need.
+default = ["ui", "brand", "shell", "tailwind"]
+# The device pairing code, the one N2 primitive with a dependency of its own (the QR encoder).
+ui = ["dep:qrcode", "dep:js-sys"]
+# N3 brand components.
+brand = []
+# N7 app shell (`regex`, for deep links).
+shell = ["dep:regex"]
+# Components write their own Tailwind classes. Without it they carry attributes only, for a project
+# that styles them from tokens.css.
+tailwind = []
+# The browser side: takes over a page the server wrote and answers to its events. `web-sys` and
+# `wasm-bindgen` come only with the wasm32-unknown-unknown target.
+client = ["dep:wasm-bindgen", "dep:web-sys"]
+# Holds any renderer's HTML to a component's `CONTRACT`. For tests.
+contract = []
+
+# `device-code` reads the clock when the app passes no `now`. `std::time::SystemTime::now()`
+# panics on wasm32-unknown-unknown, so there it reads the browser's clock instead.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+js-sys = { version = "0.3", optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+web-sys = { version = "0.3", optional = true, features = [
+  "Document",
+  "Element",
+  "Event",
+  "EventTarget",
+  "HtmlElement",
+  "HtmlInputElement",
+  "HtmlOptionElement",
+  "HtmlSelectElement",
+  "HtmlTextAreaElement",
+  "Node",
+  "NodeList",
+  "Text",
+] }
 
 [dev-dependencies]
-# Test-only: `tests/contracts.rs` includes the shared contract evaluator (`mzizi-rs/contract-eval/`),
-# which renders Dioxus builds with `dioxus-ssr`. The core itself does not use Dioxus.
-dioxus = { version = "0.7", default-features = false, features = ["macro", "html"] }
-dioxus-ssr = "0.7"
+# The suites use `contract` whatever features they run with.
+mzizi-roots = { path = ".", default-features = false, features = ["contract"] }
 serde_json = "1"
+
+# `tests/browser.rs` runs in a real browser: see the "Rust in a browser" job in ci.yml.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies]
+wasm-bindgen-test = "0.3"
+web-sys = { version = "0.3", features = ["EventInit", "HtmlFormElement", "Window"] }

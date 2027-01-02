@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/markdown-renderer.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/markdown-renderer.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -2880,7 +2880,7 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, blocks_nodes(&blocks, props.heading_base))
 }
 
-/// Render Markdown to an HTML string, with no Dioxus and no WASM.
+/// Render Markdown to an HTML string.
 ///
 /// The text is parsed by [`markdown_blocks`], and every text node and attribute value is escaped
 /// by the runtime. A link address is kept only when [`safe_link`] allows it.

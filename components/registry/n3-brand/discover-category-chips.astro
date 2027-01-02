@@ -1,0 +1,49 @@
+---
+/**
+ * CategoryChips — the row of category links on a Discover page, as a named
+ * navigation landmark. Chips wrap onto new lines; the page never scrolls
+ * sideways. Pass `items`, or CategoryChip fragments in the default slot
+ * (for server-filled shells), or both: items render first. With no chip at
+ * all it renders nothing, so there is never a landmark with nothing in it.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-discover.css`,
+ * which an app loads once.
+ *
+ * Mzizi Discover Standard (contracts/discover/category-chips).
+ */
+import CategoryChip from "./discover-category-chip.astro";
+import type { IconName } from "./site-icons";
+
+interface Chip {
+  href: string;
+  label: string;
+  icon?: IconName;
+  count?: string | number;
+  countLabel?: string;
+  current?: boolean | string;
+}
+interface Props {
+  /** The landmark's name, e.g. "Categories". */
+  label: string;
+  items?: Chip[];
+  /** An "All" chip first, linking here. */
+  allHref?: string;
+  allLabel?: string;
+  /** Whether "All" is the current view. */
+  allCurrent?: boolean | string;
+}
+const { label, items = [], allHref, allLabel = "All", allCurrent } = Astro.props;
+const any = items.length > 0 || Boolean(allHref) || Astro.slots.has("default");
+---
+
+{
+  any && (
+    <nav aria-label={label} data-slot="category-chips">
+      <ul data-slot="category-chips-list" role="list">
+        {allHref && <CategoryChip href={allHref} label={allLabel} current={allCurrent} />}
+        {items.map((c) => <CategoryChip href={c.href} label={c.label} icon={c.icon} count={c.count} countLabel={c.countLabel} current={c.current} />)}
+        <slot />
+      </ul>
+    </nav>
+  )
+}

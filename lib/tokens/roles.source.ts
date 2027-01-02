@@ -361,7 +361,7 @@ export const CAPTION_EXCEPTIONS: Readonly<Record<string, number>> = {
  * A component with NO known layer (`COMPONENT_LAYERS` has no entry) is held to `BUNDU_FLOOR.spacing.insetPx` (14) and
  * `gapPx` (7): today's floors, so enforcement is never weaker than before. The checker reads each class's own
  * value; `label` is the owner's floor for a label and its field, which the markup check cannot see and is not enforced
- * by it. `contracts/runner.ts` and mzizi-rs/contract-eval hold copies, pinned by `__tests__/spacing-floor.test.ts`.
+ * by it. `contracts/runner.ts` and mzizi-roots' contract module hold copies, pinned by `__tests__/spacing-floor.test.ts`.
  */
 export type SpacingLayer =
   "pills" | "chips" | "controls" | "cards" | "containers" | "layout";
@@ -448,6 +448,16 @@ const CARD_FILL: ThemedValue = {
 const ON_CARD_FILL: ThemedValue = {
   light: { background: "container" },
   dark: { background: "raised" },
+};
+/**
+ * A quiet button has to be told from whatever it lies on, the page as well as a card, so it is two steps
+ * from a card, not one (owner, 2027-01-01: "the card and button are the same color", and "Accessibility
+ * wins everytime"). No rung is that far up with its label at Lc 75, so both are values: 1.25:1 or more on
+ * the page and on a card, in both themes.
+ */
+const QUIET_BUTTON_FILL: ThemedValue = {
+  light: { literal: "#DBDAD7" },
+  dark: { literal: "#373532" },
 };
 /** Where the quieter text tiers stand as well: a menu. */
 const ON_PAGE_OR_MENU = [...ON_PAGE, "popover"] as const;
@@ -1091,6 +1101,27 @@ export const ROLES: readonly Role[] = [
     block: "roles",
   },
 
+  {
+    name: "shared",
+    group: "identity",
+    kind: "fill",
+    required: true,
+    description:
+      "The parts every app shares (tasks, projects, chat): one colour in every app and brand. Put `data-shared-part` on the part and its actions, icons and counts take it. Hematite, the substrate, in the tier whose label clears 7:1, so it needs no exception.",
+    default: { family: "hematite", tier: "text" },
+    block: "roles",
+  },
+  {
+    name: "shared-foreground",
+    group: "identity",
+    kind: "text",
+    required: true,
+    description: "Text and icons on `shared`.",
+    contrast: { against: ["shared"], min: BODY },
+    default: onWhiteOrInk,
+    block: "roles",
+  },
+
   // ── Surfaces: the ladder, as today ──
   ...LADDER_NAMES.map((name): Role => ({
     name,
@@ -1325,7 +1356,7 @@ export const ROLES: readonly Role[] = [
     kind: "fill",
     required: true,
     description: "A quiet button's fill, on the page or on a card.",
-    default: ON_CARD_FILL,
+    default: QUIET_BUTTON_FILL,
     block: "shadcn",
   },
   {

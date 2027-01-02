@@ -1,4 +1,4 @@
-//! `components/registry/n2-primitives/money.rs` against the case list the TypeScript suite runs too
+//! `components/registry/n3-brand/money.rs` against the case list the TypeScript suite runs too
 //! (`__tests__/fixtures/money.cases.json`), and what the types refuse.
 
 use mzizi_roots::components::money::{Currency, CurrencyDisplay, LOCALES, Money};

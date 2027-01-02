@@ -1,0 +1,30 @@
+---
+/**
+ * Drawer — a short task at the bottom of a phone, where a thumb reaches it.
+ *
+ * The markup is the Rust build's own (`drawer.rs`): this file only puts it in the page,
+ * and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/drawer.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-overlays.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page, with no space. The title's id and the description's are made from it. */
+  id: string;
+  /** What it is about. It is also its name for a screen reader. */
+  title: string;
+  /** The title is read and not shown. */
+  hideTitle?: boolean;
+  /** One line under the title. */
+  description?: string;
+  /** What the button that opens it says. Without it, another button opens it. */
+  trigger?: string;
+  /** What its close button is called. Empty for no such button: then the footer needs one. */
+  closeLabel?: string;
+}
+const slots = await filled(Astro.slots, ["default", "footer"]);
+const html = draw("drawer", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

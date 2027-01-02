@@ -39,12 +39,13 @@ const POSITION_CLASSES = {
   "bottom-center": "bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2",
 }
 
-const TYPE_STYLES: Record<string, string> = {
-  default: "border-border",
-  success: "border-l-4 border-l-[var(--status-success,#64FFDA)]",
-  error: "border-l-4 border-l-[var(--status-error,#FF5252)]",
-  warning: "border-l-4 border-l-[var(--status-warning,#FFD740)]",
-  info: "border-l-4 border-l-[var(--status-info,#00B0FF)]",
+/** The dot before the title. A plain toast has none. */
+const TYPE_DOT: Record<string, string> = {
+  default: "",
+  success: "bg-status-success",
+  error: "bg-destructive",
+  warning: "bg-status-warning",
+  info: "bg-status-info",
 }
 
 export function MziziToastProvider({
@@ -96,14 +97,20 @@ export function MziziToastProvider({
           <div
             key={toast.id}
             role="alert"
-            className={cn(
-              "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-popover p-4 shadow-lg",
-              TYPE_STYLES[toast.type || "default"]
-            )}
+            data-type={toast.type || "default"}
+            className="pointer-events-auto rounded-[var(--radius-lg,14px)] border border-border bg-popover p-4 shadow-lg"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-sm font-medium">{toast.title}</p>
+                <p className="flex items-center gap-2 text-sm font-medium">
+                  {TYPE_DOT[toast.type || "default"] && (
+                    <span
+                      aria-hidden="true"
+                      className={cn("size-2 shrink-0 rounded-full", TYPE_DOT[toast.type || "default"])}
+                    />
+                  )}
+                  {toast.title}
+                </p>
                 {toast.message && (
                   <p className="mt-0.5 text-xs text-muted-foreground">{toast.message}</p>
                 )}

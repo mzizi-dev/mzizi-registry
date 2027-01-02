@@ -1,0 +1,64 @@
+---
+/**
+ * ProfileParts — what goes inside the tabs of the profile and settings pages: the theme, the
+ * devices, the organizations, the interests, the activities, an address, the list of apps, and the
+ * one screen after a first sign-in. `part` says which.
+ *
+ * What a person can change is a form, so it needs no script. What could not be read says so, and
+ * never "none".
+ *
+ * The markup is the Rust build's own (`mzizi-profile-parts.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-profile.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  part: "theme" | "devices" | "organizations" | "interests" | "activities" | "address" | "apps" | "welcome";
+  /** Where its form goes. With none, nothing in it can be changed. */
+  action?: string;
+  /** What came of the last change, in words. */
+  said?: { kind: "saved" | "failed"; text: string };
+  /** Its things are not here yet. */
+  loading?: boolean;
+  /** They could not be read. */
+  failed?: boolean;
+  /** Where "Try again" goes. */
+  retryHref?: string;
+  devices?: { id: string; name: string; detail?: string; current?: boolean; icon?: string }[];
+  organizations?: { name: string; role: string; allows?: string; logo?: string; href?: string }[];
+  /** Every interest, with its activities where `part` is "activities". */
+  list?: { id: string; label: string; activities?: { id: string; label: string }[] }[];
+  /** The ids of the interests chosen, where `part` is "activities". */
+  interests?: string[];
+  /** The ids of the ones chosen. */
+  chosen?: string[];
+  /** Nobody is signed in: where to do it, and the line beside it. */
+  signIn?: { href: string; text?: string };
+  /** Where another interest is added. */
+  addHref?: string;
+  /** What an address is called: "Home address". */
+  label?: string;
+  /** The theme chosen, or the address as it is now. */
+  value?: string;
+  /** Who can see an address, in the app's words. */
+  description?: string;
+  /** The apps. The ones of the shared list, unless they are given. */
+  apps?: { id: string; name: string; href: string; icon: string; tone?: string }[];
+  /** The ids of the invited apps this person belongs to. */
+  memberOf?: string[];
+  /** The id of the app this is. */
+  current?: string;
+  /** A name and a picture, filled in where they are known. */
+  name?: string;
+  photo?: string;
+  /** Ask for a picture. Never on a TV. */
+  asksPhoto?: boolean;
+  /** The words, for another language, by the names in `mzizi-profile-words`. */
+  words?: Record<string, string>;
+  /** What the ids start with, one of its own on the page. */
+  id?: string;
+}
+const html = draw("mzizi-profile-parts", Astro.props);
+---
+
+<Fragment set:html={html} />

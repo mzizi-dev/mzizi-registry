@@ -3,7 +3,7 @@
   "name": "ui/subscription-status",
   "title": "SubscriptionStatus",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "How a person's plan is doing, in words and a picture: on trial, active, a payment due, on hold, cancelled, ended, or not checked, which is never shown as ended. With the date that matters next.",
   "implementations": {

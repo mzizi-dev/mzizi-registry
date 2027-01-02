@@ -81,7 +81,7 @@ function ColorPicker({ value = "#0047AB", onChange, className }: ColorPickerProp
               aria-label={name}
               onClick={() => selectColor(presetHex)}
               className={cn(
-                "size-7 rounded-[var(--radius-md,12px)] border-2 transition-all hover:scale-110",
+                "size-7 rounded-[var(--radius-md,12px)] border-2 transition-all",
                 hex === presetHex ? "border-ring ring-[2px] ring-ring/50" : "border-transparent"
               )}
               style={{ backgroundColor: presetHex }}
@@ -97,7 +97,7 @@ function ColorPicker({ value = "#0047AB", onChange, className }: ColorPickerProp
               aria-label={presetHex}
               onClick={() => selectColor(presetHex)}
               className={cn(
-                "size-7 rounded-[var(--radius-md,12px)] border-2 transition-all hover:scale-110",
+                "size-7 rounded-[var(--radius-md,12px)] border-2 transition-all",
                 hex === presetHex ? "border-ring ring-[2px] ring-ring/50" : "border-border/50"
               )}
               style={{ backgroundColor: presetHex }}

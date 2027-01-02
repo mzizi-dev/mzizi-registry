@@ -14,26 +14,26 @@ import { Check, CircleAlert, RefreshCw, WifiOff, X, type LucideIcon } from "@/li
 
 type ConnectionStatus = "online" | "offline" | "cached" | "syncing"
 
-const STATUS_CONFIG: Record<ConnectionStatus, { label: string; color: string; icon: LucideIcon }> =
+const STATUS_CONFIG: Record<ConnectionStatus, { label: string; tone: string; icon: LucideIcon }> =
   {
     online: {
       label: "Connected",
-      color: "var(--connection-online, #22C55E)",
+      tone: "bg-status-success-container text-status-success-on-container",
       icon: Check,
     },
     offline: {
       label: "You are offline",
-      color: "var(--connection-offline, #EF4444)",
+      tone: "bg-destructive-container text-destructive-text",
       icon: WifiOff,
     },
     cached: {
       label: "Showing saved data",
-      color: "var(--connection-cached, #F59E0B)",
+      tone: "bg-status-warning-container text-status-warning-on-container",
       icon: CircleAlert,
     },
     syncing: {
       label: "Reconnecting...",
-      color: "var(--connection-syncing, #3B82F6)",
+      tone: "bg-status-info-container text-status-info-on-container",
       icon: RefreshCw,
     },
   }
@@ -97,17 +97,18 @@ export function OfflineBanner({
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-black",
+        "fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium",
+        config.tone,
         className
       )}
-      style={{ ...animStyle, backgroundColor: config.color }}
+      style={animStyle}
     >
       <config.icon className={status === "syncing" ? "animate-spin" : ""} size={16} />
       <span>{config.label}</span>
       <button
         onClick={() => setDismissed(true)}
         aria-label="Dismiss"
-        className="ml-2 flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full p-1 transition-colors hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        className="ml-2 flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full p-1 transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
       >
         <X size={14} />
       </button>

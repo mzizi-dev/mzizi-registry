@@ -76,7 +76,7 @@ function MziziConversationRow({
       className={cn(
         "flex items-center gap-3 px-4 py-3 transition-colors",
         onClick &&
-          "cursor-pointer hover:bg-foreground/[0.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "cursor-pointer hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >
@@ -90,7 +90,7 @@ function MziziConversationRow({
           )}
         </div>
         {isOnline && (
-          <div className="absolute right-0 bottom-0 size-3 rounded-full bg-[var(--status-success,#4ADE80)] ring-2 ring-card" />
+          <div className="absolute right-0 bottom-0 size-3 rounded-full bg-status-success ring-2 ring-card" />
         )}
       </div>
       {/* Content */}
@@ -108,7 +108,7 @@ function MziziConversationRow({
             <span
               className={cn(
                 "shrink-0 text-sm",
-                hasUnread ? "font-semibold text-malachite-text" : "text-muted-foreground"
+                hasUnread ? "font-semibold text-primary" : "text-muted-foreground"
               )}
             >
               {lastMessageTime}
@@ -128,7 +128,7 @@ function MziziConversationRow({
               </span>
             )}
             {hasUnread && (
-              <span className="ml-auto flex h-6 min-w-6 px-1 shrink-0 items-center justify-center rounded-full bg-[var(--color-malachite)] text-sm font-bold text-background leading-none">
+              <span className="ml-auto flex h-6 min-w-6 px-1 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground leading-none">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}

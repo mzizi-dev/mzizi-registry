@@ -12,6 +12,9 @@ name: Publish crates
 # why this job runs the whole Rust gate again, on the exact commit it publishes,
 # rather than trusting that CI passed on the pull request.
 #
+# A version is complete once it is tagged. A crate added after that waits for the next
+# version, so merging a new crate never releases it: only a version bump does.
+#
 # The one secret it needs is CARGO_REGISTRY_TOKEN, a crates.io API token with the
 # publish-new and publish-update scopes. A run that has something to publish and
 # no token fails loudly; a run with nothing to publish does not need one.
@@ -142,14 +145,15 @@ jobs:
           manifest=mzizi-rs/Cargo.toml
           agent="mzizi-registry publish-crates workflow (https://github.com/mzizi-dev/mzizi-registry)"
 
-          # Dependencies first. mzizi-ui depends on mzizi-tokens; mzizi-mongodb on mzizi-data and
-          # mzizi-harness; the other node crates stand alone (mzizi-activitypub, mzizi-harness and
-          # mzizi-data are not node crates). The two umbrellas re-export node crates, so they go last.
-          # mzizi-resilience (N5) and mzizi-chaos-engine (N8) have no workspace dependencies.
+          # Dependencies first. mzizi-roots draws with the rules in mzizi-core and mzizi-resilience and
+          # the values in mzizi-tokens; mzizi-ui, mzizi-brand, mzizi-shell and mzizi-docs depend on
+          # mzizi-roots; mzizi-mongodb on mzizi-data and mzizi-harness. mzizi-roots-server re-exports
+          # node crates, so it goes last. `__tests__/publish-order.test.ts` holds this list to the
+          # Cargo.toml files on every pull request.
           order=(
-            mzizi-tokens mzizi-ui mzizi-brand mzizi-shell
-            mzizi-assurance mzizi-resilience mzizi-chaos-engine mzizi-fundi mzizi-docs mzizi-discovery
-            mzizi-activitypub mzizi-harness mzizi-data mzizi-mongodb mzizi-roots mzizi-roots-server
+            mzizi-tokens mzizi-core mzizi-resilience mzizi-roots mzizi-ui mzizi-brand mzizi-shell
+            mzizi-assurance mzizi-chaos-engine mzizi-fundi mzizi-docs mzizi-discovery
+            mzizi-activitypub mzizi-harness mzizi-data mzizi-mongodb mzizi-roots-server
           )
 
           metadata=$(cargo metadata --manifest-path "$manifest" --no-deps --format-version 1)
@@ -171,7 +175,7 @@ jobs:
           position() { printf '%s\n' "${order[@]}" | grep -nx "$1" | cut -d: -f1; }
           for crate in "${order[@]}"; do
             for dep in $(jq -r --arg n "$crate" \
-              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null) | .name' <<<"$metadata"); do
+              '.packages[] | select(.name == $n) | .dependencies[] | select(.path != null and .name != $n) | .name' <<<"$metadata"); do
               if [ "$(position "$dep")" -ge "$(position "$crate")" ]; then
                 echo "::error::$crate depends on $dep, which the publish order puts after it."
                 exit 1
@@ -190,6 +194,13 @@ jobs:
             if [ "$status" != "404" ]; then
               echo "::error::crates.io answered $status for $crate@$version; not publishing blind."
               exit 1
+            fi
+
+            # A tagged version was released whole. A crate that is not in it came later, and a
+            # crate name is permanent, so it is not created between two releases.
+            if git rev-parse --verify --quiet "refs/tags/mzizi-rs-v$version" >/dev/null; then
+              echo "$crate is new since mzizi-rs-v$version; it is published with the next version."
+              continue
             fi
 
             if [ "$DRY_RUN" = "true" ]; then

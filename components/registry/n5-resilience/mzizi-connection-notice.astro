@@ -1,0 +1,63 @@
+---
+/**
+ * ConnectionNotice — says that the device is offline, that the page is a saved
+ * copy, or that changes wait to be sent. It never covers the page's own
+ * controls: it stands at the foot of the screen, above the phone menu, and a
+ * person can close it.
+ *
+ * Without `state` it watches the browser's connection: hidden until the
+ * connection drops, then a line that says so, and five seconds of "You're back
+ * online". With `state` the app says what it knows, and it shows with no script.
+ *
+ * The script is a file of the app's own origin, so a CSP of `script-src
+ * 'self'` holds. It carries no class: the look is in
+ * `styles/pattern/mzizi-status.css`, which an app loads once.
+ */
+import Icon from "./site-icon.astro";
+import { CONNECTION_WORDS, type ConnectionState } from "./mzizi-status-words";
+
+interface Props {
+  /** What the app knows. Without it, the notice watches the browser's connection. */
+  state?: ConnectionState;
+  /** Its words, in place of the state's own. */
+  message?: string;
+  /** Said for five seconds when the connection is back. */
+  onlineMessage?: string;
+  closeLabel?: string;
+}
+const {
+  state,
+  message,
+  onlineMessage = CONNECTION_WORDS.online.message,
+  closeLabel = "Close",
+} = Astro.props;
+const words = CONNECTION_WORDS[state ?? "offline"];
+const said = message ?? words.message;
+---
+
+<div
+  role="status"
+  data-slot="connection-notice"
+  data-state={state ?? "watching"}
+  data-offline={state ? undefined : said}
+  data-online={state ? undefined : onlineMessage}
+>
+  <p data-slot="connection-notice-line" hidden={!state}>
+    <span data-slot="connection-notice-picture"><Icon name={words.icon} /></span>
+    {!state && (
+      <span data-slot="connection-notice-picture" data-online="true" hidden>
+        <Icon name={CONNECTION_WORDS.online.icon} />
+      </span>
+    )}
+    <span data-slot="connection-notice-text">{state ? said : ""}</span>
+    <button type="button" aria-label={closeLabel} data-slot="connection-notice-close" hidden>
+      <Icon name="close" />
+    </button>
+  </p>
+</div>
+
+<script>
+  import { setupConnectionNotices } from "./shell-parts";
+  setupConnectionNotices();
+  document.addEventListener("astro:page-load", setupConnectionNotices);
+</script>

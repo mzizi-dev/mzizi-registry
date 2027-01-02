@@ -73,7 +73,7 @@ export function MziziEmptyState({
       {icon && (
         <div
           className={cn(
-            "flex items-center justify-center rounded-full bg-[var(--brand-accent,var(--color-malachite,#64FFDA))]/10",
+            "flex items-center justify-center rounded-full bg-primary/10",
             compact ? "mb-3 size-12 text-xl" : "mb-4 size-16 text-2xl"
           )}
         >
@@ -83,7 +83,7 @@ export function MziziEmptyState({
 
       <h3
         className={cn("font-semibold text-foreground", compact ? "text-sm" : "text-base")}
-        style={{ fontFamily: "var(--font-serif)" }}
+        style={compact ? undefined : { fontFamily: "var(--font-serif)" }}
       >
         {title}
       </h3>
@@ -104,7 +104,7 @@ export function MziziEmptyState({
           {onAction && actionLabel && (
             <button
               onClick={onAction}
-              className="h-12 rounded-full bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] px-6 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {actionLabel}
             </button>
@@ -112,7 +112,7 @@ export function MziziEmptyState({
           {onSecondary && secondaryLabel && (
             <button
               onClick={onSecondary}
-              className="h-12 rounded-full border border-border bg-muted px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="h-12 rounded-full border border-border bg-secondary px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {secondaryLabel}
             </button>

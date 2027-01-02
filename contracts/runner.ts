@@ -11,7 +11,7 @@
  *
  * - `contract`: the `contract … end` block, in the clause grammar of
  *   mzizi-dev/mzizi design/RFC-0006, the subset that applies to rendered
- *   markup (the same subset mzizi-brand's tests/contract.rs evaluates on
+ *   markup (the same subset mzizi-roots' contract module evaluates on
  *   the Rust crates' rendered output):
  *     slot | role | label | class | portal  <predicate>   (root element)
  *     <element> "<text>" min_height <n>                   (every state)
@@ -187,7 +187,7 @@ export function heightOf(classes: string, prefix = ""): number | null {
  * The size roles' heights in px, `[coarse pointer, desktop density]`, by utility suffix
  * (`h-control` is `--spacing-control`). A copy of `lib/tokens/roles.source.ts` (the roles'
  * defaults and `DESKTOP_SIZES`) so this file stays free of imports; `__tests__/density.test.ts`
- * fails when the two disagree, and mzizi-rs/contract-eval holds the same table.
+ * fails when the two disagree, and mzizi-roots' contract module holds the same table.
  */
 export const ROLE_HEIGHTS: Readonly<Record<string, readonly [number, number]>> =
   {
@@ -206,7 +206,7 @@ export const ROLE_HEIGHTS: Readonly<Record<string, readonly [number, number]>> =
 /**
  * THE BUNDU FLOOR, as the runner holds it (owner ruling 2026-11-02): a copy of `BUNDU_FLOOR` in
  * `lib/tokens/roles.source.ts`, kept here so this file stays free of imports; `__tests__/density.test.ts`
- * fails when the two disagree, and mzizi-rs/contract-eval holds the same numbers.
+ * fails when the two disagree, and mzizi-roots' contract module holds the same numbers.
  * The floor has two pointer tiers (owner ruling 2026-11-12, #660): `HIT_AREA_PX` is the hit region every
  * interactive control keeps on touch (a coarse pointer); `HIT_AREA_FINE_PX` is the one it keeps on a desktop (a
  * fine pointer with hover), where the drawn box is the hit region; `VISIBLE_FINE_MIN_PX` (28px) is the smallest any
@@ -288,7 +288,7 @@ export function hitRegion(
 
 /**
  * What a density row's control violates of the Bundu floor, as sentences (none for a row the runner cannot read:
- * `fine` null). `evaluateDensity` and mzizi-rs/contract-eval's `hit_violations` return the same list for the same
+ * `fine` null). `evaluateDensity` and mzizi-roots' contract module's `hit_violations` return the same list for the same
  * markup; `contracts/hit-region-cases.json` is the shared table both are tested against.
  */
 export function hitViolations(
@@ -327,7 +327,7 @@ const fail = (say: string): Outcome => ({ ok: false, say });
 
 /**
  * A value predicate's verdict, in the shape of `holds` in
- * mzizi-rs/contract-eval/contract_eval.rs (`Result<bool, String>`): it held,
+ * mzizi-rs/crates/mzizi-roots/src/contract.rs (`Result<bool, String>`): it held,
  * it did not, or the runner cannot evaluate it. "Cannot evaluate" is its own
  * variant, not a flag on a failure, so `not` can only negate a verdict and
  * never turns an unevaluable predicate into a pass.
@@ -338,7 +338,7 @@ const cannot = (why: string): Verdict => ({ unevaluable: why });
 
 /**
  * Split a predicate into words and quoted strings, the way `tokens` in
- * contract_eval.rs splits a clause: a quoted string is one token, quotes
+ * mzizi-roots' contract.rs splits a clause: a quoted string is one token, quotes
  * kept; a quote left open runs to the end and is not closed, so it does not
  * count as quoted.
  */
@@ -383,7 +383,7 @@ function oneQuoted(name: string, operands: string[]): string | Verdict {
 /**
  * Evaluate a value predicate against an attribute value. The grammar and
  * every verdict, malformed operands included, match `holds` in
- * contract_eval.rs; `__tests__/contracts/fixtures/predicates.json` holds both
+ * mzizi-roots' contract.rs; `__tests__/contracts/fixtures/predicates.json` holds both
  * runners to the same cases.
  */
 export function evaluatePredicate(value: string, pred: string): Verdict {
@@ -532,7 +532,7 @@ function evaluateClause(clause: string, rendered: Rendered): Outcome {
     const name = ROOT_ATTR[subject ?? ""] ?? "";
     const value = root(html).attribs[name];
     const what = `${subject} (state "${state}")`;
-    // An attribute the root does not carry is unevaluable, as in contract_eval.rs.
+    // An attribute the root does not carry is unevaluable, as in mzizi-roots' contract.rs.
     if (value === undefined)
       return fail(
         `${what}: \`${pred}\` is not evaluable (the root has no ${name})`,
@@ -676,7 +676,7 @@ export function evaluateDensity(
 /**
  * THE SPACING FLOOR, as the runner holds it (owner, 2026-11-04, #617; the least layer, owner 2026-11-19): a copy of `BUNDU_FLOOR.spacing` in
  * `lib/tokens/roles.source.ts`, kept here so this file stays free of imports; `__tests__/spacing-floor.test.ts`
- * fails when the two disagree, and mzizi-rs/contract-eval holds the same numbers.
+ * fails when the two disagree, and mzizi-roots' contract module holds the same numbers.
  */
 export const INSET_FLOOR_PX = 14;
 export const GAP_FLOOR_PX = 7;
@@ -872,7 +872,7 @@ function childrenAreControls(el: Element): boolean {
  *   block axis, as the 28px drawn and 45px hit floors do for a control); and a
  *   negative margin on a text container, which pulls its text past its edge;
  * - leading: a tight `leading-*` on body copy (`p`, `li`, `dd`, `blockquote`, `figcaption`, `td`, `th`).
- * `evaluateSpacing` and mzizi-rs/contract-eval's `spacing_violations` return the same list for the same markup;
+ * `evaluateSpacing` and mzizi-roots' contract module's `spacing_violations` return the same list for the same markup;
  * `contracts/spacing-cases.json` is the shared table both are tested against.
  */
 export function spacingViolations(el: Element, layer?: SpacingLayer): string[] {
@@ -1116,10 +1116,15 @@ export function declaredProps(source: string): string[] | null {
   );
 }
 
-/** The slot names an .astro file renders (`default` for the unnamed slot). */
+/** The slot names an .astro file renders (`default` for the unnamed slot), as an element or by `Astro.slots.render`. */
 export function declaredSlots(source: string): string[] {
   const names = new Set<string>();
   for (const m of source.matchAll(/<slot(?:\s+name="([^"]+)")?\s*\/?>/g))
     names.add(m[1] ?? "default");
+  for (const m of source.matchAll(/Astro\.slots\.render\("([^"]+)"/g))
+    names.add(m[1] ?? "default");
+  // A file that only hands its slots to the Rust build lists them (mzizi-part.ts).
+  for (const m of source.matchAll(/filled\(Astro\.slots, \[([^\]]*)\]/g))
+    for (const name of m[1]!.matchAll(/"([^"]+)"/g)) names.add(name[1]!);
   return [...names].sort();
 }

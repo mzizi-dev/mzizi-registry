@@ -1,0 +1,235 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/checkbox",
+  "title": "Checkbox",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A box to tick, with its words beside it. It is the browser's own checkbox, drawn in Mzizi's look.",
+  "implementations": {
+    "astro": {
+      "registry": "checkbox",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Checkbox.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "checkbox",
+      "identity": "contract"
+    },
+    "related": ["switch", "toggle", "checklist", "radio-group"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What ticking it says."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Its name in the form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": "on",
+      "description": "What is sent when it is ticked."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is ticked."
+    },
+    {
+      "name": "mixed",
+      "type": "string",
+      "required": false,
+      "description": "Some of what it stands for is ticked, in words: \"Some guests\". It is drawn with a dash and said after its name; the first press ticks it."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The name is for a screen reader only, such as a box at the start of a table row."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "A line under it that says what it is for, or how to answer."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with the answer, in words."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The form is not sent until it is ticked."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be changed."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "The id the parts' are built from. The name, unless it is given."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <label> round the box and its words, so a press on the words ticks it.",
+    "`error` is drawn under the control, marks it `aria-invalid` and is tied to it with `aria-describedby`, after the hint.",
+    "The box has an edge of 3:1 or more from what it lies on, ticked or not.",
+    "It carries no class of its own: `styles/pattern/mzizi-forms.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Send me a reminder",
+        "name": "remind"
+      }
+    },
+    "checked": {
+      "props": {
+        "label": "Send me a reminder",
+        "name": "remind",
+        "checked": true,
+        "hint": "One message, the day before."
+      }
+    },
+    "error": {
+      "props": {
+        "label": "I have read the house rules",
+        "name": "rules",
+        "required": true,
+        "error": "Tick this to go on.",
+        "hint": "They are on the event page."
+      }
+    },
+    "row": {
+      "props": {
+        "label": "Choose Tariro Moyo",
+        "name": "guest",
+        "value": "g-12",
+        "hideLabel": true,
+        "id": "guest-12"
+      }
+    },
+    "mixed": {
+      "props": {
+        "label": "All guests",
+        "name": "all",
+        "mixed": "12 of 30 ticked"
+      }
+    },
+    "disabled": {
+      "props": {
+        "label": "Ndiyeuchidze",
+        "name": "remind",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["checkbox, named by its words"],
+    "keyboard": ["Tab reaches it; Space ticks it."],
+    "focus": ["`--ring` focus ring round the box."],
+    "aria": ["`aria-describedby` names the hint and what is wrong."],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.3",
+      "2.5.8",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--border-control",
+      "--card",
+      "--destructive",
+      "--destructive-text",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "brandOverlay": "A ticked box is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["The words wrap beside the box."],
+  "contract": "contract\n  slot is \"checkbox\"\n  when default shows span \"Send me a reminder\"\n  when error shows p \"Tick this to go on.\"\nend",
+  "checks": [
+    {
+      "say": "It is the browser's own checkbox, in its own label.",
+      "state": "*",
+      "select": "label > input[type=\"checkbox\"]",
+      "count": 1
+    },
+    {
+      "say": "Ticked is the browser's own.",
+      "state": "checked",
+      "select": "input[checked]",
+      "count": 1
+    },
+    {
+      "say": "The hint is tied to it.",
+      "state": "checked",
+      "select": "input[aria-describedby=\"remind-hint\"]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong is tied to it too, after the hint.",
+      "state": "error",
+      "select": "input[aria-describedby=\"rules-hint rules-error\"][aria-invalid=\"true\"][required]",
+      "count": 1
+    },
+    {
+      "say": "In a row its name is hidden, and there.",
+      "state": "row",
+      "select": "[data-slot=\"checkbox-label\"][data-hidden]",
+      "count": 1,
+      "text": "Choose Tariro Moyo"
+    },
+    {
+      "say": "Some of them is said.",
+      "state": "mixed",
+      "select": "input[data-mixed]",
+      "count": 1
+    },
+    {
+      "say": "In words.",
+      "state": "mixed",
+      "select": "[data-slot=\"checkbox-mixed\"]",
+      "count": 1,
+      "text": "12 of 30 ticked"
+    }
+  ]
+}

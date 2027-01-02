@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { Calendar, MapPin, Users } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI COVER-WASH HEADER — 4.2.0 cover-wash signature.
@@ -29,10 +30,10 @@ import { cn } from "@/lib/utils"
 type Mineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 const mineralColors: Record<Mineral, string> = {
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
-  malachite: "var(--color-malachite,#64FFDA)",
-  gold: "var(--color-gold,#FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -59,6 +60,12 @@ interface MziziCoverWashHeaderProps {
   location?: string
   host?: string
   loading?: boolean
+  /** What it is called where it couldn't be drawn: "<label> couldn't load" (default "This page's header"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for what is in it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** CTA slot — actions, right/bottom aligned. */
   children?: React.ReactNode
   className?: string
@@ -77,6 +84,9 @@ function MziziCoverWashHeader({
   location,
   host,
   loading = false,
+  label = "This page's header",
+  state,
+  onRetry,
   children,
   className,
 }: MziziCoverWashHeaderProps) {
@@ -93,7 +103,7 @@ function MziziCoverWashHeader({
 
   const accentColor = inheritWash
     ? "var(--event-primary)"
-    : (accent ?? (mineral ? mineralColors[mineral] : "var(--brand-accent, var(--color-primary))"))
+    : (accent ?? (mineral ? mineralColors[mineral] : "var(--primary)"))
   const wash = `color-mix(in srgb, ${accentColor} 8%, var(--surface))`
   const fallbackGradient = `linear-gradient(135deg, color-mix(in srgb, ${accentColor} 40%, transparent), color-mix(in srgb, ${accentColor} 12%, transparent))`
 
@@ -121,6 +131,18 @@ function MziziCoverWashHeader({
           <div className="h-7 w-2/3 animate-pulse rounded bg-muted" />
           <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
         </div>
+      </header>
+    )
+  }
+
+  if (state) {
+    return (
+      <header
+        data-slot="mzizi-cover-wash-header"
+        data-state={state}
+        className={cn("overflow-hidden rounded-[var(--radius-card,14px)] border", className)}
+      >
+        <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry} />
       </header>
     )
   }
@@ -165,7 +187,7 @@ function MziziCoverWashHeader({
           <div className="min-w-0">
             {kicker && (
               <div
-                className="mb-1 text-sm leading-none font-semibold tracking-wide uppercase"
+                className="mb-1 text-sm leading-normal font-semibold tracking-wide uppercase"
                 style={{ color: "color-mix(in srgb, var(--event-primary) 65%, white)" }}
               >
                 {kicker}
@@ -178,7 +200,7 @@ function MziziCoverWashHeader({
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-1 max-w-prose text-[15px] leading-snug text-white/85">{subtitle}</p>
+              <p className="mt-1 max-w-prose text-[15px] leading-normal text-white/85">{subtitle}</p>
             )}
           </div>
 
@@ -206,7 +228,11 @@ function MziziCoverWashHeader({
                   )}
                 </div>
               )}
-              {children && <div className="ml-auto shrink-0">{children}</div>}
+              {children && <div className="ml-auto shrink-0">
+                  <SectionErrorBoundary section="This part" size="inline">
+                    {children}
+                  </SectionErrorBoundary>
+                </div>}
             </div>
           )}
         </div>

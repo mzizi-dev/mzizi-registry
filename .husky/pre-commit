@@ -22,4 +22,14 @@ pnpm typecheck
 echo "  -> Security audit"
 pnpm audit --audit-level=moderate --ignore-registry-errors
 
+# 4. Secrets and Semgrep on the staged files, with the hooks every mzizi-dev repo
+#    shares (.pre-commit-config.yaml). Husky owns the Git hook here, so do not run
+#    `pre-commit install`; having pre-commit on the machine is enough.
+echo "  -> Secrets and Semgrep on staged files"
+if command -v pre-commit >/dev/null 2>&1; then
+  pre-commit run
+else
+  echo "     pre-commit is not installed (uv tool install pre-commit); CI still scans."
+fi
+
 echo "All pre-commit checks passed."

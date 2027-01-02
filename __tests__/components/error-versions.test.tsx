@@ -1,0 +1,126 @@
+/**
+ * The versions of a part for when things go wrong, by part. Add yours to PARTS: the same
+ * checks run on each. How to write them is in docs/error-versions.md.
+ */
+import * as React from "react"
+import { act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
+import { ActivityFeed } from "@/components/registry/n2-primitives/activity-feed"
+import { ChartContainer } from "@/components/registry/n2-primitives/chart"
+import { MobileMoneySelector } from "@/components/registry/n3-brand/mobile-money-selector"
+import { log } from "@/lib/observability"
+import { onSectionError } from "@/lib/section-error"
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+interface Versions {
+  /** What the part is called by default: "<name> couldn't load". */
+  name: string
+  /** The request went wrong. */
+  failed?: (props: { state: "failed" | "missing"; onRetry?: () => void }) => React.ReactNode
+  /** The list has nothing in it, and the title it then shows. */
+  empty?: { title: string; draw: () => React.ReactNode }
+  /** Something the app gave it throws, or a record has something missing. */
+  broken?: () => React.ReactNode
+}
+
+const Broken = (): React.ReactNode => {
+  throw new Error("connect postgres://admin@10.0.0.4")
+}
+
+const PARTS: Record<string, Versions> = {
+  "activity-feed": {
+    name: "Activity",
+    failed: (props) => <ActivityFeed items={[]} {...props} />,
+    empty: { title: "No activity yet", draw: () => <ActivityFeed items={[]} /> },
+    broken: () => <ActivityFeed items={[null as never]} />,
+  },
+  chart: {
+    name: "Chart",
+    failed: (props) => (
+      <ChartContainer config={{}} {...props}>
+        <p />
+      </ChartContainer>
+    ),
+    broken: () => (
+      <ChartContainer config={null as never}>
+        <Broken />
+      </ChartContainer>
+    ),
+  },
+  "mobile-money-selector": {
+    name: "Mobile money",
+    empty: { title: "No mobile money here yet", draw: () => <MobileMoneySelector providers={[]} /> },
+  },
+}
+
+const mounted: Root[] = []
+let reports: string[]
+let stop: () => void
+
+function render(ui: React.ReactNode) {
+  const box = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(box, { onCaughtError: () => {} })
+  mounted.push(root)
+  act(() => root.render(ui))
+  return box
+}
+beforeEach(() => {
+  reports = []
+  stop = onSectionError(({ section }) => reports.push(section))
+  vi.spyOn(log, "error").mockImplementation(() => {})
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  )
+})
+afterEach(() => {
+  stop()
+  for (const root of mounted.splice(0)) act(() => root.unmount())
+  document.body.innerHTML = ""
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+describe.each(Object.entries(PARTS))("%s", (_part, { name, failed, empty, broken }) => {
+  if (failed) {
+    it("says that it couldn't load, and asks again", () => {
+      const onRetry = vi.fn()
+      const box = render(failed({ state: "failed", onRetry }))
+      expect(box.querySelector('[role="alert"]')?.textContent).toContain(`${name} couldn't load`)
+      act(() => box.querySelector<HTMLElement>('[data-slot="section-error-boundary"] button')?.click())
+      expect(onRetry).toHaveBeenCalledOnce()
+    })
+    it("says that it can't be found, with nothing to try", () => {
+      const box = render(failed({ state: "missing", onRetry: () => {} }))
+      expect(box.textContent).toContain(`${name} can't be found`)
+      expect(box.querySelector('[data-slot="section-error-boundary"] button')).toBeNull()
+    })
+  }
+  if (empty) {
+    it("says what belongs there when there is nothing", () => {
+      const box = render(empty.draw())
+      expect(box.querySelector('[data-slot="empty-state-title"]')?.textContent).toBe(empty.title)
+      expect(box.querySelector('[data-slot="section-error-boundary"]')).toBeNull()
+    })
+  }
+  if (broken) {
+    it("holds what fails in it, and reports it", () => {
+      const box = render(
+        <>
+          {broken()}
+          <p id="beside" />
+        </>
+      )
+      expect(box.querySelector("#beside")).not.toBeNull()
+      expect(reports).toEqual([name])
+      expect(box.textContent).not.toContain("postgres")
+    })
+  }
+})

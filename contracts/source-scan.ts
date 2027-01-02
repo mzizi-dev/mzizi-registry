@@ -30,7 +30,7 @@
  * There is no Rust scan: no Rust parser is available from TypeScript, and a
  * hand-written tokenizer kept missing forms. Every contract-declared `.rs` is
  * rendered in every state and held by `Case::check` in
- * `mzizi-rs/contract-eval/` instead, and `mzizi-ui`'s `contracts_json.rs`
+ * `mzizi-rs/crates/mzizi-roots/src/contract.rs` instead, and `contracts_styled.rs` in `mzizi-roots`
  * fails when a declared `.rs` is missing or no crate's suite evaluates it.
  *
  * Not synced to @bundu/ui: only `runner.ts` is, so its runner copy needs no

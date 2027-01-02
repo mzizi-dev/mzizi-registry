@@ -3,7 +3,7 @@
   "name": "ui/payment-method-card",
   "title": "PaymentMethodCard",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "A way to pay that a person has saved: its name, enough of its number to know it by, what is wrong with it if anything, and whether it is the one used first. It names no provider and has no place for a whole card or account number.",
   "implementations": {

@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/discover-hero",
   "title": "DiscoverHero",
-  "version": "1.0.0",
-  "node": 6,
+  "version": "2.0.0",
+  "node": 3,
   "kind": "pattern",
-  "summary": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions. Larger on the home page.",
+  "summary": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions, and one thing to look at beside them. Larger on the home page.",
   "implementations": {
     "astro": {
       "registry": "discover-hero",
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/discover/DiscoverHero.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "discover-hero", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "discover-hero",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "discover-hero",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [
@@ -60,6 +66,16 @@
   ],
   "slots": [
     {
+      "name": "title-end",
+      "expects": "A menu",
+      "description": "Inside the <h1>, after the title: a menu that is part of the sentence, e.g. the city in \"What's on in Harare\"."
+    },
+    {
+      "name": "after-title",
+      "expects": "What the menu opens",
+      "description": "Between the title and the lead: a panel the heading's menu opens, which a heading cannot contain."
+    },
+    {
       "name": "search",
       "expects": "DiscoverSearch",
       "description": "The search box."
@@ -68,13 +84,20 @@
       "name": "actions",
       "expects": "Links styled as buttons, or OpenInApp",
       "description": "The hero's actions, e.g. \"Create a circle\"."
+    },
+    {
+      "name": "aside",
+      "expects": "CardDeck, or one DiscoverCard",
+      "description": "Beside the words from 64rem and under them on a phone."
     }
   ],
   "behaviour": [
     "The title is the page's only <h1>.",
     "Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\".",
-    "The background is the brand wash (`gradient-showcase`).",
-    "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself (`empty:hidden`), so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)."
+    "The background is a wash of the app's colour, light enough that text keeps its contrast. It goes where the reader asks for more contrast or forced colours.",
+    "With `aside` the hero closes up on a phone, so the words and the first card fit on one screen.",
+    "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker).",
+    "It carries no class of its own: `styles/pattern/mzizi-discover.css` draws every build."
   ],
   "states": {
     "default": {
@@ -114,11 +137,28 @@
         "lead": "{{lead}}",
         "count": "{{total}}"
       }
+    },
+    "aside": {
+      "description": "A home page with a menu in its heading and a card beside its words.",
+      "props": {
+        "size": "home",
+        "eyebrow": "Mauya. Welcome.",
+        "title": "What's on in",
+        "lead": "Find one, send it to your people, and go together."
+      },
+      "slots": {
+        "title-end": "<button type='button' popovertarget='cities'>Harare</button>",
+        "after-title": "<div id='cities' popover='auto'>Bulawayo</div>",
+        "search": "<form role='search' action='/search'></form>",
+        "aside": "<p>Jacaranda Music Festival</p>"
+      }
     }
   },
   "accessibility": {
     "roles": ["heading", "navigation"],
-    "keyboard": ["Through the breadcrumb links, then the slots."],
+    "keyboard": [
+      "Through the breadcrumb links, then the slots in the order they are read: the heading's menu, the search, the actions, the side."
+    ],
     "focus": ["Links show the `--ring` focus outline."],
     "aria": [
       "Breadcrumb nav is labelled \"Breadcrumb\"; the current crumb has aria-current=\"page\"; the separators are aria-hidden."
@@ -132,9 +172,16 @@
       "--foreground",
       "--border",
       "--primary",
-      "--muted-foreground"
+      "--muted-foreground",
+      "--ring",
+      "--fs-display",
+      "--fs-display-sm",
+      "--fs-h1",
+      "--fs-body-lg",
+      "--fs-small",
+      "--font-family-serif"
     ],
-    "brandOverlay": "The wash (`gradient-showcase`) mixes `--primary` into the background, so it follows the brand overlay. Nothing else is brand-coloured.",
+    "brandOverlay": "The wash mixes `--primary` into the background, so it follows the brand overlay. Nothing else is brand-coloured.",
     "statusColours": []
   },
   "noJs": {
@@ -143,9 +190,10 @@
   },
   "responsive": [
     "Text is capped at the prose measure; the title balances its lines.",
-    "Padding grows from 48rem; on the home page the title steps up to the display size."
+    "Padding grows from 48rem; on the home page the title steps up to the display size, or the smaller display size with an `aside`.",
+    "One column to 64rem, then the words and `aside` side by side."
   ],
-  "contract": "contract\n  slot is \"discover-hero\"\n  when default shows h1 \"Find your people. Keep them close.\"\n  when default shows p \"1,204 circles on Mukoko\"\n  when page shows a \"Circles\"\n  when template shows h1 \"{{heading}}\"\n  when template shows p \"{{eyebrow}}\"\nend",
+  "contract": "contract\n  slot is \"discover-hero\"\n  when default shows h1 \"Find your people. Keep them close.\"\n  when default shows p \"1,204 circles on Mukoko\"\n  when page shows a \"Circles\"\n  when template shows h1 \"{{heading}}\"\n  when template shows p \"{{eyebrow}}\"\n  when aside shows h1 \"What's on in\"\n  when aside shows h1 \"Harare\"\n  when aside shows div \"Jacaranda Music Festival\"\nend",
   "checks": [
     {
       "say": "One h1.",
@@ -179,10 +227,52 @@
       "text": "Running"
     },
     {
-      "say": "Empty text hides itself.",
+      "say": "The eyebrow has its own slot, so an empty one hides itself.",
       "state": "template",
-      "select": "p.empty\\:hidden",
-      "min": 3
+      "select": "p[data-slot=\"discover-hero-eyebrow\"]",
+      "count": 1
+    },
+    {
+      "say": "The lead has its own slot, so an empty one hides itself.",
+      "state": "template",
+      "select": "p[data-slot=\"discover-hero-lead\"]",
+      "count": 1
+    },
+    {
+      "say": "The count has its own slot, so an empty one hides itself.",
+      "state": "template",
+      "select": "p[data-slot=\"discover-hero-count\"]",
+      "count": 1
+    },
+    {
+      "say": "The heading's menu is in the heading.",
+      "state": "aside",
+      "select": "h1 button",
+      "count": 1,
+      "text": "Harare"
+    },
+    {
+      "say": "What it opens is not.",
+      "state": "aside",
+      "select": "h1 [popover]",
+      "absent": true
+    },
+    {
+      "say": "What it opens is beside the heading, not in it.",
+      "state": "aside",
+      "select": "[data-slot=\"discover-hero-words\"] > [popover]",
+      "count": 1
+    },
+    {
+      "say": "The side is a column of its own.",
+      "state": "aside",
+      "select": "[data-slot=\"discover-hero-body\"] > [data-slot=\"discover-hero-aside\"]",
+      "count": 1
+    },
+    {
+      "say": "Nothing beside the words unless it is given.",
+      "select": "[data-slot=\"discover-hero-aside\"]",
+      "absent": true
     }
   ]
 }

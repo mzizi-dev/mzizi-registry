@@ -1,0 +1,33 @@
+---
+/**
+ * Popover — a little more about one thing, beside the button that opens it, with the
+ * page still in reach.
+ *
+ * The markup is the Rust build's own (`popover.rs`): this file only puts it in the page,
+ * and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/popover.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-overlays.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page, with no space. */
+  id: string;
+  /** What the button that opens it says. */
+  trigger: string;
+  /** What it is about. It is also its name for a screen reader. */
+  title: string;
+  /** The title is read and not shown. */
+  hideTitle?: boolean;
+  /** One line under the title. */
+  description?: string;
+  /** The side of its button that it opens on, where there is room. */
+  side?: "bottom" | "top" | "right" | "left";
+  /** Which edge of its button it keeps to. */
+  align?: "center" | "start" | "end";
+}
+const slots = await filled(Astro.slots, ["default"]);
+const html = draw("popover", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

@@ -2,20 +2,39 @@
  * mzizi-profile.css: the Mzizi look of a person's own Profile and Settings pages.
  *
  * It targets the attributes that mzizi-profile-card, mzizi-profile-tabs,
- * mzizi-profile-parts, mzizi-settings-group and mzizi-settings-row emit, and
- * reads values only from tokens.css. Load it once in the app's global
- * stylesheet, beside mzizi-theme.css (the button's look). Those components
- * carry no class of their own, so without this sheet they are plain.
+ * mzizi-profile-parts, mzizi-settings-group, mzizi-settings-row,
+ * mzizi-verified-badge, and the Rust builds of mzizi-badge-display and
+ * settings-layout emit, and reads values only from tokens.css. Load it once in
+ * the app's global stylesheet, beside mzizi-theme.css (the button's look).
+ * Those components carry no class of their own, so without this sheet they are
+ * plain.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --border --border-control --card --destructive
- *   --font-family-serif --foreground --fs-body --fs-small --heritage-baobab
- *   --mineral-cobalt-light --mineral-copper-light --mineral-gold-light
- *   --mineral-malachite-light --mineral-sodalite-light
+ *   --assurance-documented-container --assurance-documented-on-container
+ *   --assurance-government-container --assurance-government-on-container
+ *   --assurance-licensed-container --assurance-licensed-on-container
+ *   --assurance-none-container --assurance-none-on-container
+ *   --assurance-otp-container --assurance-otp-on-container
+ *   --attestation-business-container --attestation-business-on-container
+ *   --attestation-community-container --attestation-community-on-container
+ *   --attestation-domain-container --attestation-domain-on-container
+ *   --background --border --border-control --card --destructive --destructive-text --elevation-md
+ *   --elevation-soft --exp-storm --font-family-serif --foreground --fs-body --fs-small
+ *   --heritage-baobab --heritage-river --input --mineral-cobalt-light --mineral-copper-light
+ *   --mineral-gold-light --mineral-malachite-light --mineral-sodalite-light
  *   --mineral-tanzanite-light --mineral-terracotta-light --muted
  *   --muted-foreground --primary --primary-foreground --radius-unit --ring
- *   --space-card-dense --space-control-gap
+ *   --secondary --space-card-dense --space-control-gap
+ *   --status-danger-container --status-danger-on-container
+ *   --status-info-container --status-info-on-container
+ *   --status-success-container --status-success-on-container
+ *   --status-warning-container --status-warning-on-container
+ *   --tier-community-container --tier-community-on-container
+ *   --tier-government-container --tier-government-on-container
+ *   --tier-licensed-container --tier-licensed-on-container
+ *   --tier-otp-container --tier-otp-on-container --tier-unverified-container
+ *   --tier-unverified-on-container
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── Shared ───────────────────────────────────────────────────────────────── */
@@ -79,13 +98,16 @@
 }
 
 [data-slot="profile-loading"],
+/* One failed version, the same as the search view's: what went wrong, and the way to try again. */
 [data-slot="profile-failed"] {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: var(--space-card-dense);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem;
   font-size: var(--fs-body);
+  & > p { flex: 1 1 14rem; margin: 0; color: var(--destructive-text); font-weight: 500; }
+  [data-slot="settings-group-card"]:not([data-rows]) & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
 }
 [data-slot="profile-bone"] {
   width: 11rem;
@@ -129,7 +151,8 @@
   overflow: hidden;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
 
   & h1 {
     min-width: 0;
@@ -140,7 +163,7 @@
     overflow-wrap: anywhere;
   }
   & [data-slot="profile-loading"],
-  & [data-slot="profile-failed"] { align-items: center; padding: 0; } /* mzizi-spacing-exempt: the card's body carries the inset */
+  & [data-slot="profile-failed"] { flex-direction: column; flex-wrap: nowrap; align-items: center; padding: 0; & > p { flex: none; } } /* mzizi-spacing-exempt: the card's body carries the inset */
 }
 
 [data-slot="profile-band"] {
@@ -201,6 +224,7 @@
   min-width: 0;
 }
 
+[data-slot="profile-card-name"] { flex-wrap: wrap; } /* the name first, and its marks under it where they don't fit */
 [data-slot="profile-card-name"],
 [data-slot="profile-card-detail"] {
   display: flex;
@@ -215,8 +239,9 @@
   & > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 }
 
-/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. */
-[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: 2.8125rem; }
+/* The pencil hangs off the name, so the name itself stays centred, in room kept on both sides. In a narrow card the room
+   before the name goes to the name, so a short one is not broken over two lines. */
+[data-slot="profile-card-name"]:has(> [data-slot="profile-card-pencil"]) { padding-inline: clamp(0rem, 100% - 17rem, 2.8125rem) 2.8125rem; }
 [data-slot="profile-card-pencil"] {
   display: flex;
   flex-shrink: 0;
@@ -259,7 +284,7 @@
   border: 0;
   border-radius: 9999px;
   background-color: var(--background);
-  box-shadow: 0 3px 7px color-mix(in oklab, var(--foreground) 20%, transparent);
+  box-shadow: var(--elevation-md);
   color: var(--foreground);
   font-size: var(--fs-small);
   font-weight: 600;
@@ -274,7 +299,7 @@
   [data-slot="profile-card-pencil"]:hover,
   [data-slot="profile-section-back"]:hover,
   [data-slot="profile-tab"][data-state="inactive"]:hover,
-  a[data-slot="profile-row"]:hover { background-color: var(--muted); }
+  a[data-slot="profile-row"]:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
 }
 
 /* The settings view: the same card, shorter. */
@@ -331,21 +356,54 @@
 [data-slot="profile-tab-list"] {
   display: flex;
   gap: 0; /* mzizi-spacing-exempt: the tabs share the bar's line, and each carries its own inset */
+  box-shadow: inset 0 -1px var(--border);
+}
+/* One row where the names don't fit: it scrolls sideways in its own box, never the page, and only the side that holds
+   more fades. `setupTabRows` allows it with `data-row="scroll"`, and keeps the chosen tab and the one with the focus
+   clear of the fade. Without it the row wraps, so nothing is out of sight. It also wraps where the device asks for
+   more contrast, forced colours or less motion, where the text is at 175% or more (the sum is under zero until a rem
+   is 28px), and where a browser can't tell which side has more. */
+@property --row-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --row-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tab-row {
+  0%, 2% { --row-start: 0px; --row-end: 1.75rem; } /* 2%: a browser may stop a pixel short of an end */
+  10% { --row-start: 1.75rem; }
+  90% { --row-end: 1.75rem; }
+  98%, 100% { --row-start: 1.75rem; --row-end: 0px; }
+}
+[data-slot="profile-tab-list"] {
+  --tab-row: wrap;
+  --tab-room: 0px;
+  flex-wrap: var(--tab-row);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.75rem;
   scrollbar-width: none;
-  border-bottom: 1px solid var(--border);
+  mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+  &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+    @supports (animation-timeline: scroll()) {
+      &[data-row="scroll"] {
+        --tab-row: nowrap;
+        animation: tab-row auto linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+  }
 }
 
 [data-slot="profile-tab"] {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   min-height: 3.0625rem;
-  padding-inline: 0.3125rem; /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar, so four show on a small phone */
+  padding-inline: max(0.5625rem, 0.5625rem + var(--tab-room)); /* mzizi-spacing-exempt: the least room; the tabs share the rest of the bar */
   border: 0;
   border-bottom: 3px solid transparent;
   background-color: transparent;
   color: var(--foreground);
+  font-family: inherit;
   font-size: var(--fs-small);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: var(--tab-row);
   cursor: pointer;
   &[data-state="active"] {
     border-bottom-color: var(--primary);
@@ -455,11 +513,20 @@ a[data-slot="profile-tab"] {
   padding: 1.0625rem;
   border-radius: calc(var(--radius-unit) * 2);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   &[data-rows] {
     overflow: hidden;
     padding: 0; /* mzizi-spacing-exempt: the rows carry the inset */
-    & > * + * { border-top: 1px solid var(--border); }
+    /* The line starts where the words do and stops at the inset, so a list reads as one card. */
+    & > * { position: relative; }
+    & > * + *::before {
+      content: "";
+      position: absolute;
+      inset: 0 0.875rem auto;
+      border-top: 1px solid var(--border);
+    }
+    & > * + [data-slot="mzizi-settings-row"]:has(> [data-slot="settings-row-icon"])::before { inset-inline-start: 3.0625rem; }
   }
 }
 
@@ -467,7 +534,7 @@ a[data-slot="profile-tab"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5625rem 0.75rem;
+  gap: 0.5625rem 0.875rem;
   min-height: 3.9375rem;
   padding: 0.5625rem 0.875rem;
   color: var(--foreground);
@@ -481,7 +548,7 @@ a[data-slot="mzizi-settings-row"] {
   flex-wrap: nowrap;
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   @media (hover: hover) {
-    &:hover { background-color: var(--muted); }
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); }
   }
 }
 [data-slot="settings-row-icon"] {
@@ -490,13 +557,13 @@ a[data-slot="mzizi-settings-row"] {
 }
 [data-slot="settings-row-text"] {
   display: flex;
-  flex: 1 1 9rem;
+  flex: 1 1 12.5rem; /* with less room than this for the words, the control goes under them */
   flex-direction: column;
-  gap: 0.4375rem;
+  gap: 0.125rem; /* mzizi-spacing-exempt: a name and the line under it, one thing to read */
   min-width: 0;
   overflow-wrap: anywhere;
 }
-[data-slot="settings-row-label"] { font-weight: 500; }
+[data-slot="settings-row-label"] { font-weight: 600; }
 [data-slot="settings-row-description"] { color: var(--muted-foreground); font-size: var(--fs-small); }
 [data-slot="settings-row-note"] { color: var(--foreground); font-size: var(--fs-small); font-weight: 500; }
 [data-slot="settings-row-control"] {
@@ -512,7 +579,15 @@ a[data-slot="mzizi-settings-row"] {
 [data-slot="device-list"],
 [data-slot="organization-list"],
 [data-slot="app-list"] {
-  & > li + li { border-top: 1px solid var(--border); }
+  /* As in a settings group: the line stops at the inset, and starts where the words do after an icon. */
+  & > li { position: relative; }
+  & > li + li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.875rem auto;
+    border-top: 1px solid var(--border);
+  }
+  & > li + li:has([data-slot="profile-row-icon"])::before { inset-inline-start: 2.9375rem; }
   & + [data-slot="save-status"] { padding: 0.5625rem 0.875rem; }
 }
 
@@ -542,11 +617,28 @@ a[data-slot="mzizi-settings-row"] {
   overflow-wrap: anywhere;
 }
 
+[data-slot="profile-row-text"] > span:first-child { font-weight: 600; }
+/* Two lines of a name, and the place it leads to has the rest. */
+a[data-slot="profile-row"] > [data-slot="profile-row-text"] > span:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* With less room than this for the words, the button goes under them and takes the whole line. */
+[data-slot="device-list"] > [data-slot="profile-row"] { gap: 0.5625rem; }
+[data-slot="profile-row"]:has(> button) {
+  flex-wrap: wrap;
+  & > [data-slot="profile-row-text"] { flex: 999 1 12.5rem; }
+  & > button { flex: 1 0 auto; }
+}
+
 [data-slot="theme-choice"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-control-gap);
   padding: 0.875rem;
+  [data-slot="settings-group-card"]:not([data-rows]) > & { padding: 0; } /* mzizi-spacing-exempt: the card carries the inset */
 }
 [data-slot="theme-choice-option"] {
   position: relative;
@@ -624,8 +716,9 @@ a[data-slot="mzizi-settings-row"] {
   padding-inline: 0.875rem;
   border: 1px solid var(--border-control);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
+  font-family: inherit;
   font-size: var(--fs-body);
   cursor: pointer;
   &[aria-pressed="true"] {
@@ -639,8 +732,7 @@ a[data-slot="mzizi-settings-row"] {
 
 /* The buttons beside the chips are the chips' size and shape, whatever the app's own button looks like. */
 [data-slot="interest-picker"],
-[data-slot="activity-picker"],
-[data-slot="profile-failed"] {
+[data-slot="activity-picker"] {
   & :is(button, a):not([data-slot="profile-chip"]) {
     display: inline-flex;
     align-items: center;
@@ -651,7 +743,7 @@ a[data-slot="mzizi-settings-row"] {
     padding: 0.4375rem 0.875rem;
     border: 1px solid var(--border-control);
     border-radius: 9999px;
-    background-color: var(--background);
+    background-color: transparent;
     box-shadow: none;
     color: var(--foreground);
     font-family: inherit;
@@ -663,7 +755,7 @@ a[data-slot="mzizi-settings-row"] {
     text-transform: none;
     & > svg { width: 1.0625rem; height: 1.0625rem; }
     @media (hover: hover) {
-      &:hover { background-color: var(--muted); }
+      &:hover { background-color: var(--secondary); }
     }
   }
 }
@@ -687,6 +779,9 @@ a[data-slot="mzizi-settings-row"] {
   &[data-mineral="sodalite"] { background-color: var(--mineral-sodalite-light); }
   &[data-mineral="copper"] { background-color: var(--mineral-copper-light); }
   &[data-mineral="baobab"] { background-color: var(--heritage-baobab); }
+  /* These two are pale in dark, so what is on them turns with the theme. */
+  &[data-mineral="river"] { background-color: var(--heritage-river); color: var(--card); }
+  &[data-mineral="storm"] { background-color: var(--exp-storm); color: var(--card); }
 }
 
 [data-slot="welcome-step"] {
@@ -699,7 +794,8 @@ a[data-slot="mzizi-settings-row"] {
   padding: 1.3125rem;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
   font-size: var(--fs-body);
   & h1 {
     font-family: var(--font-family-serif);
@@ -720,3 +816,299 @@ a[data-slot="mzizi-settings-row"] {
   gap: 0.4375rem;
   & > label { font-weight: 600; }
 }
+[data-slot="welcome-step-photo"] {
+  display: flex;
+  justify-content: center;
+  & > input:focus-visible + label { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+/* A field of a form drawn with no component of its own: the size and the line of the app's other fields. */
+[data-slot="address-form"] > [data-slot="input"],
+[data-slot="welcome-step-field"] > [data-slot="input"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8125rem;
+  margin: 0;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--input, var(--card));
+  color: var(--foreground);
+  font: inherit;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:read-only { border-color: var(--border); background-color: transparent; }
+}
+
+/* The part as a server draws it: what it stands in lays it out. */
+[data-slot="mzizi-profile-parts"] { display: contents; }
+[data-slot="profile-form"] { margin: 0; }
+[data-slot="profile-form"] > [data-slot="profile-actions"] { padding: 0 0.875rem 0.875rem; } /* mzizi-spacing-exempt: the choices above carry the gap */
+[data-slot="profile-tab-empty"] { margin: 0; padding: 0.875rem; color: var(--muted-foreground); font-size: var(--fs-body); line-height: 1.5; }
+
+/* ── The verified badge ───────────────────────────────────────────────────── */
+
+[data-slot="mzizi-verified-badge-group"] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.1875rem; } /* mzizi-spacing-exempt: marks beside a name, not controls */
+[data-slot="mzizi-verified-badge"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  vertical-align: middle;
+  background-color: var(--tier-unverified-container);
+  color: var(--tier-unverified-on-container);
+  & > svg { display: block; width: 70%; height: 70%; }
+  &[data-size="sm"] { width: 0.875rem; height: 0.875rem; }
+  &[data-size="lg"] { width: 1.5rem; height: 1.5rem; }
+  &[data-size="xl"] { width: 2.0625rem; height: 2.0625rem; }
+  &[data-tier="community"] { background-color: var(--tier-community-container); color: var(--tier-community-on-container); }
+  &[data-tier="otp"] { background-color: var(--tier-otp-container); color: var(--tier-otp-on-container); }
+  &[data-tier="government"] { background-color: var(--tier-government-container); color: var(--tier-government-on-container); }
+  &[data-tier="licensed"] { background-color: var(--tier-licensed-container); color: var(--tier-licensed-on-container); }
+  /* The level says more than the tier, so it comes after it. */
+  &[data-assurance="none"] { background-color: var(--assurance-none-container); color: var(--assurance-none-on-container); }
+  &[data-assurance="otp"] { background-color: var(--assurance-otp-container); color: var(--assurance-otp-on-container); }
+  &[data-assurance="documented"] { background-color: var(--assurance-documented-container); color: var(--assurance-documented-on-container); }
+  &[data-assurance="government"] { background-color: var(--assurance-government-container); color: var(--assurance-government-on-container); }
+  &[data-assurance="licensed"] { background-color: var(--assurance-licensed-container); color: var(--assurance-licensed-on-container); }
+  &[data-attestation="community"] { background-color: var(--attestation-community-container); color: var(--attestation-community-on-container); }
+  &[data-attestation="business"] { background-color: var(--attestation-business-container); color: var(--attestation-business-on-container); }
+  &[data-attestation="domain"] { background-color: var(--attestation-domain-container); color: var(--attestation-domain-on-container); }
+  /* A suspended account is never in the colour it had. */
+  &[data-status="suspended"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  &[data-loading] { background-color: var(--muted); }
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+}
+
+/* ── Badges ───────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-badge-display"] {
+  container: badges / inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+/* One card, or the card it is in already. Each badge is a row, and the rows stand in columns where there is room. */
+[data-slot="badge-list"],
+[data-slot="badge-loading"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20.125rem, 100%), 1fr));
+  column-gap: 1.75rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the card it is in carries the inset */
+  list-style: none;
+}
+[data-slot="badge-list"] {
+  overflow: hidden; /* the line over the first row */
+  padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: each badge carries the rest of the height */
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+}
+[data-slot="settings-group-card"] [data-slot="badge-list"] {
+  padding: 0; /* mzizi-spacing-exempt: the card carries the inset */
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  @media (forced-colors: active) { outline: 0; }
+}
+[data-slot="badge-loading"] { row-gap: 0.5625rem; }
+[data-slot="badge-item"],
+[data-slot="badge-more"] {
+  box-sizing: border-box;
+  min-height: 3.9375rem;
+  margin-top: -1px; /* mzizi-spacing-exempt: one line between two rows, and none over the first */
+  border-top: 1px solid var(--border);
+}
+[data-slot="badge-bone"] { min-height: 3.9375rem; border-radius: calc(var(--radius-unit) * 2); background-color: var(--muted); }
+[data-slot="badge-item"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 0.875rem;
+  padding-block: 0.5625rem;
+  overflow-wrap: anywhere;
+}
+[data-slot="badge-item-picture"] {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 9999px;
+  background-color: var(--muted);
+  color: var(--foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  /* Not earned yet: an empty place for it, never paler words. */
+  [data-locked] > & { background-color: transparent; box-shadow: inset 0 0 0 1px var(--border-control); }
+}
+[data-slot="badge-item"]:not([data-locked]) {
+  &[data-rarity="uncommon"] > [data-slot="badge-item-picture"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  &[data-rarity="rare"] > [data-slot="badge-item-picture"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  &[data-rarity="legendary"] > [data-slot="badge-item-picture"] { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+}
+[data-slot="badge-item-name"] { grid-area: 1 / 2; font-weight: 600; }
+[data-slot="badge-item-line"] { grid-area: 2 / 2 / auto / span 2; }
+[data-slot="badge-item-state"] { grid-area: 1 / 3; }
+[data-slot="badge-item-line"],
+[data-slot="badge-item-state"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="badge-more"] {
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  & > a {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 2.8125rem;
+    padding-inline: 0.875rem;
+    border-radius: inherit;
+    color: var(--foreground);
+    text-decoration: none;
+    @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+}
+/* In the narrowest place how rare it is goes under the words. */
+@container badges (width < 18rem) {
+  [data-slot="badge-item-picture"] { grid-row: 1 / span 3; }
+  [data-slot="badge-item-name"] { grid-column: 2 / span 2; }
+  [data-slot="badge-item-state"] { grid-area: 3 / 2 / auto / span 2; }
+}
+/* A row of small pictures. The names are still there for a screen reader. */
+[data-slot="mzizi-badge-display"][data-layout="strip"] {
+  & > [data-slot="badge-list"],
+  & > [data-slot="badge-loading"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5625rem;
+    overflow: visible;
+    padding: 0; /* mzizi-spacing-exempt: pictures on the page itself */
+    background-color: transparent;
+    box-shadow: none;
+    @media (forced-colors: active) { outline: 0; }
+  }
+  & [data-slot="badge-item"] { position: relative; display: block; }
+  & :is([data-slot="badge-item"], [data-slot="badge-more"], [data-slot="badge-bone"]) {
+    min-width: 2.8125rem;
+    min-height: 2.8125rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: a round picture with no words to inset */
+    border: 0;
+    border-radius: 9999px;
+  }
+  & [data-slot="badge-more"] { background-color: var(--muted); }
+  & [data-slot="badge-item-picture"] { width: 2.8125rem; height: 2.8125rem; }
+  & :is([data-slot="badge-item-name"], [data-slot="badge-item-state"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── Settings beside their menu ───────────────────────────────────────────── */
+
+/* The React build of settings-layout carries its own classes and its `data-phone-layout`; this is the one with none. */
+[data-slot="settings-layout"]:not([data-portal]) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3125rem;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  & > [data-slot="settings-layout-content"] { flex: 1; min-width: 0; }
+  @media (min-width: 48rem) {
+    flex-direction: row;
+    & > [data-slot="settings-layout-sidebar"] { flex: 0 0 14rem; min-width: 0; }
+  }
+}
+/* In any build: a finger's height, and a mouse's on a desktop. */
+[data-slot="settings-nav-item"] { min-height: 2.8125rem; }
+@media (pointer: fine) {
+  [data-slot="settings-nav-item"] { min-height: 2.0625rem; }
+}
+[data-slot="settings-layout"]:not([data-portal]) [data-slot="settings-nav"] {
+  display: flex;
+  gap: 0.5625rem;
+  & ul { display: flex; flex-wrap: wrap; gap: 0.1875rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: a row of links, each with its own inset */
+  & [data-slot="settings-nav-group-label"] { margin: 0; padding: 0.4375rem 0.875rem; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 600; }
+  & [data-slot="settings-nav-item"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    padding-inline: 0.875rem;
+    border-radius: calc(var(--radius-unit) * 2);
+    color: inherit;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    &[aria-disabled] { color: var(--muted-foreground); }
+    & > small { font-size: var(--fs-small); font-weight: 400; }
+    & > svg { display: block; flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; }
+    @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+    &[aria-current="page"] { background-color: var(--muted); font-weight: 600; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  }
+  @media (max-width: 47.999rem) {
+    /* On a phone the items are one row of tabs, and the groups are named for a screen reader only. */
+    gap: 0; /* mzizi-spacing-exempt: the items share the row's line, and each carries its own inset */
+    box-shadow: inset 0 -1px var(--border);
+    & > div,
+    & ul { display: contents; }
+    & [data-slot="settings-nav-group-label"] { position: absolute; width: 1px; height: 1px; overflow: hidden; padding: 0; clip-path: inset(50%); white-space: nowrap; } /* mzizi-spacing-exempt: not shown */
+    & li { display: flex; }
+    & [data-slot="settings-nav-item"] {
+      min-height: 3.0625rem;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      padding-inline: max(0.5625rem, 0.875rem + var(--tab-room));
+      font-size: var(--fs-small);
+      white-space: var(--tab-row);
+      & > svg { display: none; } /* the words alone, so that more of the row shows */
+      &[aria-current="page"] { border-bottom-color: var(--primary); background-color: transparent; color: color-mix(in oklab, var(--primary) 85%, var(--foreground)); }
+    }
+  }
+  @media (min-width: 48rem) {
+    flex-direction: column;
+    gap: 0.875rem;
+    & ul { flex-direction: column; }
+  }
+}
+@media (max-width: 47.999rem) {
+  [data-slot="settings-layout"]:not([data-portal]) [data-slot="settings-nav"] {
+    --tab-row: wrap;
+    --tab-room: 0px;
+    flex-wrap: var(--tab-row);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1.75rem;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent);
+    &:dir(rtl) { mask-image: linear-gradient(to left, transparent, black var(--row-start), black calc(100% - var(--row-end)), transparent); }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) and (min-width: calc((1rem - 28px) * 9999)) {
+      @supports (animation-timeline: scroll()) {
+        &[data-row="scroll"] {
+          --tab-row: nowrap;
+          animation: tab-row auto linear both;
+          animation-timeline: scroll(self inline);
+        }
+      }
+    }
+  }
+}
+[data-slot="settings-nav-empty"] { margin: 0; padding: 0.4375rem 0.875rem; color: var(--muted-foreground); }

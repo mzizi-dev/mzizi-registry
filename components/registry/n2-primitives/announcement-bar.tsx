@@ -11,9 +11,9 @@ const announcementBarVariants = cva(
   {
     variants: {
       variant: {
-        info: "bg-mineral-cobalt/10 text-mineral-cobalt dark:bg-mineral-cobalt/20",
-        success: "bg-mineral-malachite/10 text-mineral-malachite dark:bg-mineral-malachite/20",
-        warning: "bg-mineral-gold/10 text-mineral-gold dark:bg-mineral-gold/20",
+        info: "bg-status-info/10 text-status-info-text dark:bg-status-info/20",
+        success: "bg-status-success/10 text-status-success-text dark:bg-status-success/20",
+        warning: "bg-status-warning/10 text-status-warning-text dark:bg-status-warning/20",
       },
     },
     defaultVariants: {

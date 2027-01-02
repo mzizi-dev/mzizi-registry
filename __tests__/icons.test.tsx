@@ -12,7 +12,7 @@ import * as lucide from "lucide-react"
 import { describe, expect, it } from "vitest"
 import * as icons from "@/lib/icons"
 import { ICON_EXPORTS } from "@/lib/icon-names.source"
-import { ICON_PATHS } from "@/components/registry/n2-primitives/site-icons"
+import { ICON_PATHS } from "@/components/registry/n1-tokens/site-icons"
 
 const ROOT = join(__dirname, "..")
 const REGISTRY = join(ROOT, "components/registry")

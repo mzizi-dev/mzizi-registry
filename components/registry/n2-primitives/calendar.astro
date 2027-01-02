@@ -1,0 +1,59 @@
+---
+/**
+ * Calendar. A month to choose a day from, in a form. Each day is a radio button, so the form sends
+ * it with no script.
+ *
+ * The markup is the Rust build's own (`calendar.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads once.
+ */
+import coreSrc from "./assets/mzizi-core-forms.wasm?url";
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What the day is for. */
+  legend?: string;
+  /** Its name in the form. */
+  name?: string;
+  /** The day chosen already. */
+  chosen?: string;
+  /** Today where the person is: "2027-01-31". The calendar has no clock. */
+  today?: string;
+  /** The month shown: "2027-01". The chosen day's, or today's, unless it is given. */
+  month?: string;
+  /** The first day that can be chosen. */
+  first?: string;
+  /** The last day that can be chosen. */
+  last?: string;
+  /** Days that cannot be chosen. */
+  closed?: string[];
+  /** The day a week starts on. Sunday is 0. */
+  weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** A line under it that says what it is for, or how to answer. */
+  hint?: string;
+  /** What is wrong with the answer, in words. */
+  error?: string;
+  /** The form is not sent without a day. */
+  required?: boolean;
+  /** Nothing can be changed. */
+  disabled?: boolean;
+  /**
+   * The names of the months and days and what is said of a day, for another language.
+   * `calendarWords(locale)` makes them on a server.
+   */
+  words?: { months?: string[]; weekdays?: string[]; weekdaysShort?: string[]; title?: string; day?: string; today?: string; mark?: string; marks?: string };
+  /** The names of the buttons that turn the month, for another language. */
+  labels?: { previous?: string; next?: string };
+  /** The id the parts' are built from. The name, unless it is given. */
+  id?: string;
+}
+const html = draw("calendar", { ...Astro.props, coreSrc });
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupCore } from "./mzizi-core";
+
+  setupCore();
+  document.addEventListener("astro:page-load", setupCore);
+</script>

@@ -3,7 +3,7 @@
   "name": "ui/invoice",
   "title": "Invoice",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "What is owed, to whom, for what and by when: its number, its state in a word, its dates, who it is from and to, the lines and the total, and what is still to pay. It prints.",
   "implementations": {

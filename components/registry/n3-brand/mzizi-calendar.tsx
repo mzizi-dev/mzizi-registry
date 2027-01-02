@@ -29,7 +29,7 @@ import { cn } from "@/lib/utils"
    - 7px inner radius for day cells
    - Compact square day cells (aspect-ratio:1) — the 4.2.0 change,
      replacing the fixed-height rows
-   - Mineral (var(--color-malachite,#64FFDA) default) for today/selected
+   - Mineral (var(--primary) default) for today/selected
    - 4px mineral-colored dots for event indicators
    - Day headers in 11px uppercase Noto Sans
    ═══════════════════════════════════════════════════════════════ */
@@ -37,10 +37,10 @@ import { cn } from "@/lib/utils"
 type Mineral = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
 const mineralColorMap: Record<Mineral, string> = {
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
-  malachite: "var(--color-malachite,#64FFDA)",
-  gold: "var(--color-gold,#FFD740)",
+  cobalt: "var(--color-cobalt)",
+  tanzanite: "var(--color-tanzanite)",
+  malachite: "var(--color-malachite)",
+  gold: "var(--color-gold)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -117,7 +117,7 @@ function MziziCalendar({
         aria-busy="true"
         role="application"
         aria-label="Calendar"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex justify-between">
           <div className="h-4 w-24 rounded bg-muted" />
@@ -182,7 +182,7 @@ function MziziCalendar({
           type="button"
           onClick={handlePrev}
           aria-label="Previous month"
-          className="p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+          className="p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -191,7 +191,7 @@ function MziziCalendar({
           type="button"
           onClick={handleNext}
           aria-label="Next month"
-          className="p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+          className="p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -210,7 +210,7 @@ function MziziCalendar({
       </div>
 
       {/* Calendar grid */}
-      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 ring-1 ring-foreground/10">
+      <div className="rounded-[var(--radius-card,14px)] bg-card p-2 shadow-soft">
         <div className="grid grid-cols-7 gap-[2px]">
           {/* Empty cells for offset */}
           {Array.from({ length: firstDay }).map((_, i) => (
@@ -233,8 +233,8 @@ function MziziCalendar({
             /* Dominant mineral for the dot (first event mineral) */
             const dotMineral: Mineral = dayEvents[0]?.mineral || "malachite"
             const dotColor =
-              isToday || isSelected
-                ? "var(--color-background, var(--muted,#050504))"
+              isSelected
+                ? "var(--primary-foreground)"
                 : mineralColorMap[dotMineral]
 
             return (
@@ -246,16 +246,16 @@ function MziziCalendar({
                 aria-label={`${monthLabel} ${day}${hasEvents ? `, ${dayEvents.length} event${dayEvents.length === 1 ? "" : "s"}` : ""}`}
                 className={cn(
                   // 4.2.0: compact square cells (aspect-ratio:1).
-                  "flex aspect-square flex-col items-center justify-center rounded-[var(--radius-inner,7px)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
-                  isSelected && "bg-[var(--color-malachite)]",
-                  isToday && !isSelected && "bg-[var(--color-malachite)]/20"
+                  "flex aspect-square flex-col items-center justify-center rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  isSelected && "bg-primary",
+                  isToday && !isSelected && "bg-primary/20"
                 )}
               >
                 <span
                   className={cn(
                     "text-sm",
-                    isSelected && "font-semibold text-background",
-                    isToday && !isSelected && "font-semibold text-malachite-text",
+                    isSelected && "font-semibold text-primary-foreground",
+                    isToday && !isSelected && "font-semibold text-foreground",
                     !isToday && !isSelected && "text-foreground"
                   )}
                 >

@@ -17,6 +17,9 @@
 //! The card is the most composed primitive in the system. A consumer composes `header`, `title`,
 //! `content` and the other slots, and every slot is a `data-slot` element a stylesheet can target.
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// Card density, written as `data-size`.
@@ -30,6 +33,9 @@ pub enum CardSize {
 }
 
 impl CardSize {
+    /// Both sizes.
+    pub const ALL: &[Self] = &[Self::Default, Self::Sm];
+
     /// The `data-size` value.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -40,11 +46,43 @@ impl CardSize {
     }
 }
 
+/// A card's edge, written as `data-edge`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum CardEdge {
+    /// No line, a slight lift. It becomes a hairline when a device asks for more contrast.
+    #[default]
+    Lift,
+    /// A hairline all the way round.
+    Line,
+    /// The hairline with the slight lift.
+    LineLift,
+}
+
+impl CardEdge {
+    /// Every edge.
+    pub const ALL: &[Self] = &[Self::Lift, Self::Line, Self::LineLift];
+
+    /// The `data-edge` value.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Line => "line",
+            Self::LineLift => "line-lift",
+            Self::Lift => "lift",
+        }
+    }
+}
+
 /// The props a card render takes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct RenderProps {
     /// Density.
     pub size: CardSize,
+    /// The edge: a slight lift with no line, a hairline, or both.
+    pub edge: CardEdge,
+    /// A palette family (`cobalt`, `baobab`, `ember`…) for the whole hairline, as `data-tone`.
+    /// Empty, as it should be on most cards, writes none.
+    pub tone: String,
     /// Render the built-in skeleton instead of the children.
     pub loading: bool,
     /// Extra classes, passed through as the `class` attribute when not empty.
@@ -69,6 +107,22 @@ fn slot(name: &'static str, class: &str, children: Vec<Node>) -> Node {
         attrs.push(("class", class));
     }
     Node::element("div", &attrs, children)
+}
+
+/// The props, as a host that is not Rust gives them. Its `default` slot is the card's content.
+///
+/// # Errors
+///
+/// `size` or `edge` is not one a card has.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        size: given.one_of("size", CardSize::ALL, CardSize::slug)?,
+        edge: given.one_of("edge", CardEdge::ALL, CardEdge::slug)?,
+        tone: given.text("tone").unwrap_or_default(),
+        loading: given.props.get("loading").is_true(),
+        class: given.text("class").unwrap_or_default(),
+        children: given.slot("default").into_iter().collect(),
+    })
 }
 
 /// The card as a node tree.
@@ -96,14 +150,21 @@ pub fn node(props: &RenderProps) -> Node {
             .collect();
         return Node::element("div", &attrs, bars);
     }
-    let mut attrs = vec![("data-slot", "card"), ("data-size", props.size.slug())];
+    let mut attrs = vec![
+        ("data-slot", "card"),
+        ("data-size", props.size.slug()),
+        ("data-edge", props.edge.slug()),
+    ];
+    if !props.tone.is_empty() {
+        attrs.push(("data-tone", props.tone.as_str()));
+    }
     if !props.class.is_empty() {
         attrs.push(("class", props.class.as_str()));
     }
     Node::element("div", &attrs, props.children.clone())
 }
 
-/// Render a card to an HTML string, with no Dioxus and no WASM.
+/// Render a card to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

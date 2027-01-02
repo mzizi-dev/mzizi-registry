@@ -1,13 +1,13 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/invoice.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/invoice.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! INVOICE — N2 primitive, Mzizi Roots.
+//! INVOICE — N3 primitive, Mzizi Roots.
 //!
 //! The Rust build of `contracts/ui/invoice.contract.json`, beside `invoice.astro` and `invoice.tsx`:
 //! what is owed, to whom, for what and by when. Its number, its state in a word, its dates, who it

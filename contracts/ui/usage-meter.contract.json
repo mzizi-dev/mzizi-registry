@@ -3,7 +3,7 @@
   "name": "ui/usage-meter",
   "title": "UsageMeter",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "How much of something a plan includes has been used, in the app's words and the browser's own <meter>. A limit that is close, reached or passed is said in words. With no limit there is no bar.",
   "implementations": {

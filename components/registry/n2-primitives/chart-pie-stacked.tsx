@@ -23,12 +23,12 @@ const innerData = [
 
 const config = {
   value: { label: "Output" },
-  farming: { label: "Farming", color: "var(--color-cobalt, #00B0FF)" },
-  mining: { label: "Mining", color: "var(--color-tanzanite, #B388FF)" },
-  tourism: { label: "Tourism", color: "var(--color-malachite, #64FFDA)" },
-  east: { label: "East Africa", color: "var(--color-gold, #FFD740)" },
-  west: { label: "West Africa", color: "var(--color-terracotta)" },
-  south: { label: "Southern Africa", color: "var(--color-cobalt, #00B0FF)" },
+  farming: { label: "Farming", color: "var(--chart-1)" },
+  mining: { label: "Mining", color: "var(--chart-2)" },
+  tourism: { label: "Tourism", color: "var(--chart-3)" },
+  east: { label: "East Africa", color: "var(--chart-4)" },
+  west: { label: "West Africa", color: "var(--chart-5)" },
+  south: { label: "Southern Africa", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 export function ChartPieStacked({ loading = false }: { loading?: boolean } = {}) {

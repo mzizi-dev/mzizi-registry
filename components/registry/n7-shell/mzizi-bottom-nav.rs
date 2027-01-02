@@ -1,4 +1,4 @@
-//! MZIZI BOTTOM NAV — N7 shell, Dioxus.
+//! MZIZI BOTTOM NAV — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-bottom-nav.tsx`: up to five places in one pill, each an equal share of
 //! it, with an optional round button beside it (`aside`) or center FAB, sharing its contract — same `data-slot`, same active-state detection, same look.
@@ -6,7 +6,8 @@
 //! An icon is its path on Mzizi's 24px grid, as `mzizi_roots::components::site_icons::icon_path`
 //! gives it, so this crate carries no icon set of its own.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// Bottom-nav item. `is_fab` marks the raised center action button.
 ///
@@ -44,8 +45,8 @@ pub fn is_active(item: &BottomNavItem, active_id: Option<&str>, pathname: &str) 
 
 const FAB: &str = "flex size-[53px] shrink-0 cursor-pointer items-center justify-center \
      self-center rounded-full \
-     bg-[var(--brand-accent,var(--color-primary,#00B0FF))] \
-     shadow-[0_4px_20px_var(--brand-accent-glow,rgba(100,255,218,0.3))] \
+     bg-primary \
+     shadow-lg \
      transition-transform active:scale-95 focus-visible:outline-2 \
      focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -71,7 +72,7 @@ const STRIP: &str = "before:absolute before:-top-2 before:bottom-[calc(-1rem-env
 /// The pill: up to five places, a 5px inset round the current one; neither grows with text.
 // spacing-floor: exception the pill's inset, under its 5px floor at no size.
 const PILL: &str = "@container/bottom-nav flex min-w-0 flex-auto items-stretch rounded-full border \
-     border-border bg-card p-[min(0.3125rem,5px)] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border-border bg-card p-[min(0.3125rem,5px)] shadow-[var(--elevation-lg)]";
 
 /// Each item's share of the pill: it starts as wide as one (the `::before`, from [`share`]) and all
 /// give way together when a long name needs a little more, so none runs past the pill.
@@ -109,11 +110,11 @@ const DOCKED_SHARED: &str = "gap-[var(--space-pill-gap-dense,3px)] [&>a]:flex-1 
 /// only; its name stays in the link for a screen reader.
 // spacing-floor: exception the round button's icon is centred in it, which is the room round it.
 const ASIDE: &str = "flex-none !p-0 w-[calc(max(min(3.5rem,56px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] max-[359.98px]:w-[calc(max(min(3.0625rem,49px),min(1.5rem,32px)+1rem+9px)+2*min(0.3125rem,5px)+2px)] \
-     border border-border bg-card shadow-[0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+     border border-border bg-card shadow-[var(--elevation-lg)]";
 
 /// An item set apart, when it is the current page: a muted disc inside the same 5px inset as the pill's.
 const ASIDE_CURRENT: &str =
-    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),0_8px_24px_-10px_rgb(0_0_0/0.25)]";
+    "shadow-[inset_0_0_0_min(0.3125rem,5px)_var(--card),var(--elevation-lg)]";
 
 /// The names are 12px, under Mzizi's 14px minimum: the one exception, `CAPTION_EXCEPTIONS` in
 /// `lib/tokens/roles.source.ts` (owner, 2026-12-25).
@@ -129,7 +130,10 @@ const NAME: &str = "mt-[3px] w-max max-w-full truncate";
 /// The current item's name: the accent with a little of the text colour, 4.5:1 on its tint in
 /// every brand.
 const CURRENT_NAME: &str = "mt-[3px] w-max max-w-full truncate \
-     text-[color-mix(in_oklab,var(--brand-accent,var(--color-primary,#00B0FF))_70%,var(--foreground))]";
+     text-[color-mix(in_oklab,var(--primary)_70%,var(--foreground))]";
+
+/// The short bar over the current place, on the docked menu only.
+const CURRENT_BAR: &str = "absolute -top-[9px] h-[3px] w-7 rounded-full bg-primary";
 
 /// Where the menu sits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -159,7 +163,7 @@ pub fn item_class(variant: BottomNavVariant, active: bool) -> String {
         ""
     };
     let colour = if active {
-        "text-[var(--brand-accent,var(--color-primary,#00B0FF))]"
+        "text-primary"
     } else {
         "text-muted-foreground"
     };
@@ -176,24 +180,41 @@ pub fn icon_for(item: &BottomNavItem, active: bool) -> Option<&str> {
 }
 
 /// One glyph: a stroke in the colour of the words round it, 1.75 wide unless `class` says otherwise.
-fn glyph(path: &str, class: &str) -> Element {
-    rsx! {
-        svg {
-            "viewBox": "0 0 24 24",
-            "fill": "none",
-            "stroke": "currentColor",
-            "stroke-width": "1.75",
-            "stroke-linecap": "round",
-            "stroke-linejoin": "round",
-            "aria-hidden": "true",
-            class: "{class}",
-            path { "d": "{path}" }
-        }
+fn glyph(path: &str, class: &str) -> Node {
+    Node::from(
+        el("svg")
+            .attr("viewBox", "0 0 24 24")
+            .attr("fill", "none")
+            .attr("stroke", "currentColor")
+            .attr("stroke-width", "1.75")
+            .attr("stroke-linecap", "round")
+            .attr("stroke-linejoin", "round")
+            .attr("aria-hidden", "true")
+            .class(class)
+            .child(el("path").attr("d", path)),
+    )
+}
+
+/// What a person can do on the menu, beyond following a link. The markup names each one: see [`crate::event`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// The centre button was pressed: the item's id.
+    Fab(String),
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "fab" => Self::Fab(event.arg.to_owned()),
+            _ => return None,
+        })
     }
 }
 
-/// Props for [`MziziBottomNav`].
-#[derive(Props, Clone, PartialEq)]
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziBottomNavProps {
     /// The nav items to render, including at most one FAB.
     pub items: Vec<BottomNavItem>,
@@ -202,37 +223,43 @@ pub struct MziziBottomNavProps {
     /// The current route, used for active detection when `active_id` is absent.
     pub pathname: String,
     /// The menu's accessible name.
-    #[props(default = "Main menu".to_owned())]
     pub label: String,
     /// The docked bar or the floating island.
-    #[props(default)]
     pub variant: BottomNavVariant,
     /// Print each item's label; without it the label is still the item's accessible name.
-    #[props(default = true)]
     pub show_labels: bool,
     /// Floating only: the page's own controls, between the first item and the rest.
-    #[props(default)]
-    pub middle: Option<Element>,
-    /// Fired when the center FAB is pressed.
-    #[props(default)]
-    pub on_fab_click: EventHandler<()>,
+    pub middle: Option<Node>,
 }
 
-/// The page's own controls, or nothing.
-fn middle_slot(middle: Option<Element>) -> Element {
-    rsx! {
-        if let Some(middle) = middle {
-            div {
-                "data-slot": "mzizi-bottom-nav-middle",
-                class: "flex min-w-0 flex-1 items-center justify-center gap-2",
-                {middle}
-            }
+impl MziziBottomNavProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(items: Vec<BottomNavItem>, pathname: impl Into<String>) -> Self {
+        Self {
+            items,
+            pathname: pathname.into(),
+            active_id: None,
+            label: "Main menu".to_owned(),
+            variant: BottomNavVariant::default(),
+            show_labels: true,
+            middle: None,
         }
     }
 }
 
+/// The page's own controls, or nothing.
+fn middle_slot(middle: Option<&Node>) -> Node {
+    Node::from(middle.map(|middle| {
+        el("div")
+            .attr("data-slot", "mzizi-bottom-nav-middle")
+            .class("flex min-w-0 flex-1 items-center justify-center gap-2")
+            .child(middle)
+    }))
+}
+
 /// One place: its link, icon and name. One set apart shows its icon only.
-fn place(item: &BottomNavItem, active: bool, props: &MziziBottomNavProps, aside: bool) -> Element {
+fn place(item: &BottomNavItem, active: bool, props: &MziziBottomNavProps, aside: bool) -> Node {
     let floating = props.variant == BottomNavVariant::Floating;
     let mut class = item_class(props.variant, active);
     if aside {
@@ -246,33 +273,27 @@ fn place(item: &BottomNavItem, active: bool, props: &MziziBottomNavProps, aside:
         (false, true) => CURRENT_NAME,
         (false, false) => NAME,
     };
-    rsx! {
-        a {
-            key: "{item.id}",
-            href: "{item.href}",
-            "aria-current": if active { Some("page") } else { None },
-            "aria-label": if props.show_labels { None } else { Some(item.label.clone()) },
-            "data-aside": if aside { Some("") } else { None },
-            class: "{class}",
-            if active && !floating {
-                span {
-                    "aria-hidden": "true",
-                    class: "absolute -top-[9px] h-[3px] w-7 rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))]"
-                }
-            }
-            if let Some(path) = icon_for(item, active) {
-                {glyph(path, "size-[min(1.5rem,32px)] shrink-0")}
-            }
-            if props.show_labels || aside {
-                span { class: name, "{item.label}" }
-            }
-        }
-    }
+    Node::from(
+        el("a")
+            .attr("href", &item.href)
+            .attr_opt("aria-current", active.then_some("page"))
+            .attr_opt("aria-label", (!props.show_labels).then_some(&item.label))
+            .flag("data-aside", aside)
+            .class(class)
+            .child(
+                (active && !floating)
+                    .then(|| el("span").attr("aria-hidden", "true").class(CURRENT_BAR)),
+            )
+            .child(
+                icon_for(item, active).map(|path| glyph(path, "size-[min(1.5rem,32px)] shrink-0")),
+            )
+            .child((props.show_labels || aside).then(|| el("span").class(name).text(&item.label))),
+    )
 }
 
 /// Fixed bottom navigation with an optional centre FAB, docked or floating.
-#[component]
-pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziBottomNavProps) -> Node {
     let floating = props.variant == BottomNavVariant::Floating;
     let has_middle = floating && props.middle.is_some();
     // An item set apart stands outside the pill, to its right.
@@ -294,56 +315,58 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
         .filter(|(index, _)| Some(*index) != apart)
         .map(|(index, item)| {
             let middle = if index == 1 && floating {
-                middle_slot(props.middle.clone())
+                middle_slot(props.middle.as_ref())
             } else {
-                VNode::empty()
+                Node::empty()
             };
             let slot = if item.is_fab {
-                rsx! {
-                    button {
-                        key: "{item.id}",
-                        r#type: "button",
-                        "aria-label": "{item.label}",
-                        class: "{fab}",
-                        onclick: move |_| props.on_fab_click.call(()),
-                        {glyph(PLUS, "size-[27px] text-background stroke-[2.5]")}
-                    }
-                }
+                Node::from(
+                    el("button")
+                        .attr("type", "button")
+                        .attr("aria-label", &item.label)
+                        .class(&fab)
+                        .on("click", "fab")
+                        .arg(&item.id)
+                        .child(glyph(PLUS, "size-[27px] text-background stroke-[2.5]")),
+                )
             } else {
                 place(
                     item,
                     is_active(item, props.active_id.as_deref(), &props.pathname),
-                    &props,
+                    props,
                     false,
                 )
             };
-            rsx! { {middle} {slot} }
-        });
+            Node::fragment(vec![middle, slot])
+        })
+        .collect::<Vec<_>>();
     let trailing_middle = if props.items.len() < 2 && floating {
-        middle_slot(props.middle.clone())
+        middle_slot(props.middle.as_ref())
     } else {
-        VNode::empty()
+        Node::empty()
     };
     let aside = apart.map(|index| {
         let item = &props.items[index];
         place(
             item,
             is_active(item, props.active_id.as_deref(), &props.pathname),
-            &props,
+            props,
             true,
         )
     });
     if !floating {
-        return rsx! {
-            nav {
-                "data-slot": "mzizi-bottom-nav",
-                "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
-                "data-variant": "docked",
-                "aria-label": "{props.label}",
-                class: "{NAV} {DOCKED} {DOCKED_SHARED}",
-                {places}
-            }
-        };
+        return Node::from(
+            el("nav")
+                .attr("data-slot", "mzizi-bottom-nav")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-bottom-nav",
+                )
+                .attr("data-variant", "docked")
+                .attr("aria-label", &props.label)
+                .class(format_args!("{NAV} {DOCKED} {DOCKED_SHARED}"))
+                .child(places),
+        );
     }
     let widths = if has_middle {
         BESIDE_MIDDLE.to_owned()
@@ -355,20 +378,31 @@ pub fn MziziBottomNav(props: MziziBottomNavProps) -> Element {
         };
         format!("{SHARED} {} {large}", share(in_pill))
     };
-    rsx! {
-        nav {
-            "data-slot": "mzizi-bottom-nav",
-            "data-portal": "https://mzizi.dev/components/mzizi-bottom-nav",
-            "data-variant": "floating",
-            "aria-label": "{props.label}",
-            class: "{NAV} {FLOATING} {STRIP}",
-            div { "data-slot": "mzizi-bottom-nav-group", class: "{PILL} {widths}",
-                {places}
-                {trailing_middle}
-            }
-            {aside}
-        }
-    }
+    Node::from(
+        el("nav")
+            .attr("data-slot", "mzizi-bottom-nav")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-bottom-nav",
+            )
+            .attr("data-variant", "floating")
+            .attr("aria-label", &props.label)
+            .class(format_args!("{NAV} {FLOATING} {STRIP}"))
+            .child(
+                el("div")
+                    .attr("data-slot", "mzizi-bottom-nav-group")
+                    .class(format_args!("{PILL} {widths}"))
+                    .child(places)
+                    .child(trailing_middle),
+            )
+            .child(aside),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziBottomNavProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

@@ -2,7 +2,8 @@
 /**
  * Card — the registry primitive (`contracts/ui/card`), pure Astro: the card surface
  * with the classes of `card.tsx` and `card.rs`, `size` default or sm, and a built-in
- * `loading` skeleton. The parts (header, title, description, action, content, footer)
+ * `loading` skeleton. `edge` is a slight lift with no line (default), a hairline, or both, and `tone`
+ * gives the whole hairline a palette colour. The parts (header, title, description, action, content, footer)
  * are the React and Rust builds' sub-components; here they are markup in the slot. The
  * Dashboard Standard card is `./app-card.astro`.
  */
@@ -10,10 +11,47 @@ import { cn } from "./ui-utils";
 
 interface Props {
   size?: "default" | "sm";
+  /** `lift` (the default): no line, a slight lift, which becomes a hairline
+   * when a device asks for more contrast. `line`: a hairline all the way round. `line-lift`: both. */
+  edge?: "lift" | "line" | "line-lift";
+  /** A palette colour for the whole hairline. Only where a card has to be told apart. */
+  tone?: keyof typeof cardTones;
   loading?: boolean;
   class?: string;
 }
-const { size = "default", loading = false, class: extra } = Astro.props;
+/* Complete literal class strings, so Tailwind generates every one. */
+const cardTones = {
+  cobalt: "[--card-tone:var(--color-cobalt)]",
+  tanzanite: "[--card-tone:var(--color-tanzanite)]",
+  malachite: "[--card-tone:var(--color-malachite)]",
+  gold: "[--card-tone:var(--color-gold)]",
+  terracotta: "[--card-tone:var(--color-terracotta)]",
+  sodalite: "[--card-tone:var(--color-sodalite)]",
+  copper: "[--card-tone:var(--color-copper)]",
+  indigo: "[--card-tone:var(--color-indigo)]",
+  savanna: "[--card-tone:var(--color-savanna)]",
+  baobab: "[--card-tone:var(--color-baobab)]",
+  sunset: "[--card-tone:var(--color-sunset)]",
+  river: "[--card-tone:var(--color-river)]",
+  hematite: "[--card-tone:var(--color-hematite)]",
+  kalahari: "[--card-tone:var(--color-kalahari)]",
+  ember: "[--card-tone:var(--exp-ember-ui)]",
+  acacia: "[--card-tone:var(--exp-acacia-ui)]",
+  fern: "[--card-tone:var(--exp-fern-ui)]",
+  lagoon: "[--card-tone:var(--exp-lagoon-ui)]",
+  storm: "[--card-tone:var(--exp-storm-ui)]",
+  dusk: "[--card-tone:var(--exp-dusk-ui)]",
+  protea: "[--card-tone:var(--exp-protea-ui)]",
+} as const;
+const { size = "default", edge = "lift", tone, loading = false, class: extra } = Astro.props;
+const cardEdges = {
+  lift: "shadow-soft",
+  line: "ring-1 ring-border",
+  "line-lift": "ring-1 ring-border shadow-soft",
+} as const;
+/** The palette colour is mixed into the edge, so it stays as quiet as the plain one. */
+const toned = "ring-1 ring-[color-mix(in_oklab,var(--card-tone)_60%,var(--border))]";
+const surface = cn(cardEdges[edge], tone && [toned, cardTones[tone]]);
 ---
 
 {
@@ -23,7 +61,8 @@ const { size = "default", loading = false, class: extra } = Astro.props;
       data-portal="https://mzizi.dev/components/card"
       data-loading
       class={cn(
-        "group/card flex animate-pulse flex-col gap-4 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm ring-1 ring-foreground/10",
+        "group/card flex animate-pulse flex-col gap-4 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm",
+        surface,
         size === "sm" && "gap-3 p-4",
         extra,
       )}
@@ -36,8 +75,11 @@ const { size = "default", loading = false, class: extra } = Astro.props;
     <div
       data-slot="card"
       data-size={size}
+      data-edge={edge}
+      data-tone={tone}
       class={cn(
-        "group/card flex flex-col gap-6 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card py-6 text-sm text-card-foreground ring-1 ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-[var(--radius-md,12px)] *:[img:last-child]:rounded-b-[var(--radius-md,12px)]",
+        "group/card flex flex-col gap-6 overflow-hidden rounded-[var(--radius-lg,14px)] bg-card py-6 text-sm text-card-foreground has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-[var(--radius-md,12px)] *:[img:last-child]:rounded-b-[var(--radius-md,12px)]",
+        surface,
         extra,
       )}
     >

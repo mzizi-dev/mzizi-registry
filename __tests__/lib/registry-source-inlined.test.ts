@@ -28,8 +28,8 @@ describe("registry source is served from the generated artifact", () => {
       const dirPath = join(ROOT, dir)
       if (!statSync(dirPath).isDirectory()) continue
       for (const f of readdirSync(dirPath)) {
-        // Raster brand assets are deliberately not inlined (generate-registry-source.mjs).
-        if (/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf)$/i.test(f)) continue
+        // Raster brand assets and a built core are deliberately not inlined (generate-registry-source.mjs).
+        if (/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf|wasm)$/i.test(f)) continue
         if (statSync(join(dirPath, f)).isFile()) onDisk.push(`${dir}/${f}`)
       }
     }
@@ -73,12 +73,12 @@ describe("registry source is served from the generated artifact", () => {
     // /api/v1/rs/{name} must not pretend a Rust version exists.
     expect(readComponentSourceFor("data-table", "rs")).toBeNull()
     // …and must serve it where one does.
-    expect(readComponentSourceFor("button", "rs")).toMatch(/Dioxus|dioxus/)
+    expect(readComponentSourceFor("button", "rs")).toMatch(/pub fn render\(props: &RenderProps\) -> String/)
   })
 
   it("serves React, not Rust, as a component's primary source", () => {
     // `button` ships button.tsx and button.rs. `.rs` sorts before `.tsx`, so a
-    // lost extension preference would hand a shadcn consumer Dioxus.
+    // lost extension preference would hand a shadcn consumer Rust.
     expect(readComponentSource("button")).toMatch(
       /^["']use client["']|import \* as React|from "react"/m
     )

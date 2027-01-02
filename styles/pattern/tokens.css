@@ -107,6 +107,10 @@
   --exp-protea-ui: #d34998;
   --exp-protea-aa: #932464;
   --exp-protea-text: #8f2361;
+  --shade-bytes: #4340ac;
+  --shade-transport: #74572f;
+  --shade-calendar: #8d314e;
+  --shade-artifacts: #872b80;
   --pitch: #fafafa;
   --void: #f8f8f7;
   --base: #f3f3f1;
@@ -156,7 +160,7 @@
   --card-foreground: var(--text-primary);
   --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: #e5e4e1;
+  --secondary: #dbdad7;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
@@ -172,6 +176,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #ffffff;
   --surface-qr: #ffffff;
   --on-surface-qr: #0e0d0c;
   --status-success: var(--mineral-malachite);
@@ -378,11 +384,13 @@
   --r-input: var(--r-field);
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
-  --elevation-md: 0 5px 12px rgba(0, 0, 0, 0.2);
-  --elevation-lg: 0 9px 24px rgba(0, 0, 0, 0.25);
-  --elevation-xl: 0 21px 60px rgba(0, 0, 0, 0.4);
-  --elevation-2xl: 0 27px 51px -12px rgba(0, 0, 0, 0.25);
+  --elevation-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --elevation-soft:
+    0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05);
+  --elevation-md: 0 3px 9px rgba(20, 20, 19, 0.08);
+  --elevation-lg: 0 5px 21px rgba(20, 20, 19, 0.1);
+  --elevation-xl: 0 9px 35px rgba(20, 20, 19, 0.12);
+  --elevation-2xl: 0 21px 49px -12px rgba(20, 20, 19, 0.18);
   --elevation-inner: inset 0 2px 5px rgba(20, 20, 19, 0.06);
   --elevation-focus-ring: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
   --touch-target-lg: 45px;
@@ -564,6 +572,10 @@
   --exp-protea-ui: #ca3188;
   --exp-protea-aa: #f1c4dd;
   --exp-protea-text: #f1c4dd;
+  --shade-bytes: #add5fa;
+  --shade-transport: #f5d364;
+  --shade-calendar: #f0c6d0;
+  --shade-artifacts: #eac6e5;
   --pitch: #050505;
   --void: #080807;
   --base: #0e0d0c;
@@ -577,7 +589,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   );
-  --muted: #050504;
+  --muted: #2d2b27;
   --text-primary: #e5e5e3;
   --text-secondary: #d3d3d1;
   --text-tertiary: #babab8;
@@ -613,7 +625,7 @@
   --card-foreground: var(--text-primary);
   --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: #2e2c29;
+  --secondary: #373532;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba;
   --destructive-foreground: #0e0d0c;
@@ -629,6 +641,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #0e0d0c;
   --status-success: var(--mineral-malachite);
   --status-success-container: var(--mineral-malachite-container);
   --status-success-on-container: var(--mineral-malachite-on-container);
@@ -731,6 +745,14 @@
   --destructive-text: #f4c2bf;
   --status-error: var(--destructive);
   --border-control: #807f7d;
+  --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elevation-soft: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3);
+  --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
+  --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
+  --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
+  --elevation-2xl: 0 21px 49px -12px rgba(0, 0, 0, 0.6);
+  --elevation-inner: inset 0 2px 5px rgba(0, 0, 0, 0.3);
   --border: #393734;
   --input: #100f0e;
 }
@@ -841,6 +863,10 @@
     --exp-protea-ui: #ca3188;
     --exp-protea-aa: #f1c4dd;
     --exp-protea-text: #f1c4dd;
+    --shade-bytes: #add5fa;
+    --shade-transport: #f5d364;
+    --shade-calendar: #f0c6d0;
+    --shade-artifacts: #eac6e5;
     --pitch: #050505;
     --void: #080807;
     --base: #0e0d0c;
@@ -854,7 +880,7 @@
     var(--surface) 88%,
     var(--brand-accent)
   );
-    --muted: #050504;
+    --muted: #2d2b27;
     --text-primary: #e5e5e3;
     --text-secondary: #d3d3d1;
     --text-tertiary: #babab8;
@@ -890,7 +916,7 @@
     --card-foreground: var(--text-primary);
     --popover: #2e2c29;
     --popover-foreground: var(--text-primary);
-    --secondary: #2e2c29;
+    --secondary: #373532;
     --secondary-foreground: var(--text-primary);
     --destructive: #f3bdba;
     --destructive-foreground: #0e0d0c;
@@ -906,6 +932,8 @@
     --sidebar-ring: var(--ring);
     --app-accent: var(--brand-accent);
     --app-accent-foreground: var(--brand-accent-foreground);
+    --shared: var(--heritage-hematite-text);
+    --shared-foreground: #0e0d0c;
     --status-success: var(--mineral-malachite);
     --status-success-container: var(--mineral-malachite-container);
     --status-success-on-container: var(--mineral-malachite-on-container);
@@ -1008,6 +1036,14 @@
     --destructive-text: #f4c2bf;
     --status-error: var(--destructive);
     --border-control: #807f7d;
+    --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --elevation-soft: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3);
+    --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
+    --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
+    --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
+    --elevation-2xl: 0 21px 49px -12px rgba(0, 0, 0, 0.6);
+    --elevation-inner: inset 0 2px 5px rgba(0, 0, 0, 0.3);
     --border: #393734;
     --input: #100f0e;
   }
@@ -1044,5 +1080,17 @@
     --fs-h4: 1.125rem;
     --fs-body-lg: 1.0625rem;
     --fs-body: 0.9375rem;
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root, [data-theme="dark"], :root:not([data-theme]) {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+@media (prefers-contrast: more) {
+  :root, [data-theme="dark"], :root:not([data-theme]) {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
   }
 }

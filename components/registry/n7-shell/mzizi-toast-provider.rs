@@ -1,4 +1,4 @@
-//! NYUCHI TOAST PROVIDER — N7 shell, Dioxus.
+//! NYUCHI TOAST PROVIDER — N7 shell, Mzizi Roots.
 //!
 //! The Rust sibling of `mzizi-toast-provider.tsx`: a toast queue with position and cap,
 //! sharing its contract — same `data-slot`, same position/type class maps.
@@ -16,7 +16,8 @@
 //! (`Date.now().toString(36) + Math.random()...` in the `.tsx`) — pushing ID generation to the
 //! host keeps the queue logic pure and deterministic to test.
 
-use dioxus::prelude::*;
+use crate::event::Event;
+use crate::node::{Node, el, render_to_string};
 
 /// Visual/semantic category of a toast.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -60,15 +61,21 @@ pub fn position_class(position: ToastPosition) -> &'static str {
     }
 }
 
-/// Tailwind accent classes for a [`ToastKind`].
-pub fn type_style_class(kind: ToastKind) -> &'static str {
+/// The colour of the dot before the title, for a [`ToastKind`]. A plain toast has none.
+pub fn type_dot_class(kind: ToastKind) -> Option<&'static str> {
     match kind {
-        ToastKind::Default => "border-border",
-        ToastKind::Success => "border-l-4 border-l-[var(--status-success,#64FFDA)]",
-        ToastKind::Error => "border-l-4 border-l-[var(--status-error,#FF5252)]",
-        ToastKind::Warning => "border-l-4 border-l-[var(--status-warning,#FFD740)]",
-        ToastKind::Info => "border-l-4 border-l-[var(--status-info,#00B0FF)]",
+        ToastKind::Default => None,
+        ToastKind::Success => Some("bg-status-success"),
+        ToastKind::Error => Some("bg-destructive"),
+        ToastKind::Warning => Some("bg-status-warning"),
+        ToastKind::Info => Some("bg-status-info"),
     }
+}
+
+/// The edge of a toast. Every kind has the same one now: the kind shows in [`type_dot_class`].
+#[deprecated(note = "every toast has the same edge; the kind shows as a dot, see type_dot_class")]
+pub fn type_style_class(_kind: ToastKind) -> &'static str {
+    "border-border"
 }
 
 /// A single toast in the queue.
@@ -104,60 +111,123 @@ pub fn dismiss(existing: &[ToastItem], id: &str) -> Vec<ToastItem> {
     existing.iter().filter(|t| t.id != id).cloned().collect()
 }
 
-/// Props for [`MziziToastProvider`].
-#[derive(Props, Clone, PartialEq)]
+/// What a person can do on a toast. The markup names each one: see [`crate::event`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// A toast was dismissed: its id.
+    Dismiss(String),
+}
+
+impl Action {
+    /// The action an event names, or `None` when it is not one of these.
+    #[must_use]
+    pub fn read(event: &Event<'_>) -> Option<Self> {
+        Some(match event.action {
+            "dismiss" => Self::Dismiss(event.arg.to_owned()),
+            _ => return None,
+        })
+    }
+}
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziToastProviderProps {
     /// Where the toast stack is anchored.
-    #[props(default = ToastPosition::BottomRight)]
     pub position: ToastPosition,
     /// The current toast queue, controlled by the host.
     pub toasts: Vec<ToastItem>,
-    /// Fired with a toast's `id` when it is dismissed.
-    #[props(default)]
-    pub on_dismiss: EventHandler<String>,
     /// The subtree this provider wraps.
-    pub children: Element,
+    pub children: Vec<Node>,
+}
+
+impl MziziToastProviderProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(toasts: Vec<ToastItem>) -> Self {
+        Self {
+            toasts,
+            position: ToastPosition::BottomRight,
+            children: Vec::new(),
+        }
+    }
 }
 
 /// Renders children plus a positioned toast stack.
-#[component]
-pub fn MziziToastProvider(props: MziziToastProviderProps) -> Element {
-    rsx! {
-        {props.children.clone()}
-        div {
-            "data-slot": "mzizi-toast-provider",
-            "data-portal": "https://mzizi.dev/components/mzizi-toast-provider",
-            "aria-live": "polite",
-            "aria-atomic": "false",
-            class: "pointer-events-none fixed z-50 flex w-full max-w-sm flex-col gap-2 {position_class(props.position)}",
-            for toast in props.toasts.iter() {
-                div {
-                    key: "{toast.id}",
-                    role: "alert",
-                    class: "pointer-events-auto rounded-[var(--radius-lg,14px)] border bg-popover p-4 shadow-lg {type_style_class(toast.kind)}",
-                    div { class: "flex items-start justify-between gap-2",
-                        div { class: "min-w-0",
-                            p { class: "text-sm font-medium", "{toast.title}" }
-                            if let Some(message) = &toast.message {
-                                p { class: "mt-0.5 text-xs text-muted-foreground", "{message}" }
-                            }
-                        }
-                        if toast.dismissible {
-                            button {
-                                "aria-label": "Dismiss",
-                                class: "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                                onclick: {
-                                    let id = toast.id.clone();
-                                    move |_| props.on_dismiss.call(id.clone())
-                                },
-                                "\u{2715}"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+#[must_use]
+pub fn node(props: &MziziToastProviderProps) -> Node {
+    Node::fragment(vec![
+        Node::from(&props.children),
+        Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-toast-provider")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-toast-provider",
+                )
+                .attr("aria-live", "polite")
+                .attr("aria-atomic", "false")
+                .class(format_args!(
+                    "pointer-events-none fixed z-50 flex w-full max-w-sm \
+                    flex-col gap-2 {}",
+                    position_class(props.position)
+                ))
+                .child(Node::each(props.toasts.iter(), |toast| {
+                    el("div")
+                        .attr("role", "alert")
+                        .class(
+                            "pointer-events-auto rounded-[var(--radius-lg,14px)] \
+                            border border-border bg-popover p-4 shadow-lg",
+                        )
+                        .child(
+                            el("div")
+                                .class("flex items-start justify-between gap-2")
+                                .child(
+                                    el("div")
+                                        .class("min-w-0")
+                                        .child(
+                                            el("p")
+                                                .class(
+                                                    "flex items-center gap-2 text-sm font-medium",
+                                                )
+                                                .child(type_dot_class(toast.kind).map(|dot| {
+                                                    el("span").attr("aria-hidden", "true").class(
+                                                        format_args!(
+                                                            "size-2 shrink-0 rounded-full {dot}"
+                                                        ),
+                                                    )
+                                                }))
+                                                .text(&toast.title),
+                                        )
+                                        .child(toast.message.as_ref().map(|message| {
+                                            el("p")
+                                                .class("mt-0.5 text-xs text-muted-foreground")
+                                                .text(message)
+                                        })),
+                                )
+                                .child(toast.dismissible.then(|| {
+                                    el("button")
+                                        .attr("aria-label", "Dismiss")
+                                        .class(
+                                            "flex min-h-[48px] min-w-[48px] shrink-0 items-center \
+                                            justify-center text-muted-foreground \
+                                            hover:text-foreground focus-visible:outline-2 \
+                                            focus-visible:outline-offset-2 \
+                                            focus-visible:outline-primary",
+                                        )
+                                        .on("click", "dismiss")
+                                        .arg(&toast.id)
+                                        .text("\u{2715}")
+                                })),
+                        )
+                })),
+        ),
+    ])
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziToastProviderProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

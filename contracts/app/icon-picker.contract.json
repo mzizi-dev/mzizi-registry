@@ -3,7 +3,7 @@
   "name": "app/icon-picker",
   "title": "IconPicker",
   "version": "1.0.0",
-  "node": 6,
+  "node": 2,
   "kind": "pattern",
   "summary": "Choosing the picture and the colour of something a person names, such as a channel: two sets of radio buttons that post with their form.",
   "implementations": {

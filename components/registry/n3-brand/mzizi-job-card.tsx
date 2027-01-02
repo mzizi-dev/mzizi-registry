@@ -3,6 +3,7 @@
 import * as React from "react"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, MapPin } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -70,7 +71,7 @@ export function MziziJobCard({
         data-portal="https://mzizi.dev/components/mzizi-job-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] border-l-2 border-l-muted bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
@@ -92,7 +93,7 @@ export function MziziJobCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] border border-l-2 border-border border-l-[var(--color-gold,#FFD740)] bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
@@ -108,25 +109,34 @@ export function MziziJobCard({
         <div className="min-w-0 flex-1">
           <h3
             className="text-sm font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-serif)" }}
           >
             {title}
           </h3>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>{company}</span>
-            {companyVerified && <span className="text-[var(--color-gold-text,#FFD740)]">✓</span>}
+            {companyVerified && (
+              <span className="text-status-warning-text">
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
+              </span>
+            )}
           </div>
         </div>
         {matchScore != null && (
-          <div className="shrink-0 rounded-full bg-[var(--color-gold,#FFD740)]/10 px-2 py-0.5 text-sm font-bold text-[var(--color-gold-text,#FFD740)]">
+          <div className="shrink-0 rounded-full bg-status-warning-container px-2 py-0.5 text-sm font-bold text-status-warning-on-container">
             {matchScore}% match
           </div>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        {location && <span>📍 {location}</span>}
+        {location && (
+          <span className="inline-flex items-center gap-2">
+            <MapPin className="size-4 shrink-0" aria-hidden="true" />
+            {location}
+          </span>
+        )}
         {remote && (
-          <span className="rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
+          <span className="rounded-full bg-status-info-container px-1.5 py-0.5 text-status-info-on-container">
             Remote
           </span>
         )}
@@ -161,7 +171,7 @@ export function MziziJobCard({
                 e.stopPropagation()
                 onSave()
               }}
-              className="h-control-lg pointer-coarse:h-touch-min rounded-full border border-border bg-muted px-4 text-sm font-medium text-foreground hover:opacity-80"
+              className="h-control-lg pointer-coarse:h-touch-min rounded-full border border-border bg-secondary px-4 text-sm font-medium text-foreground hover:opacity-80"
             >
               Save
             </button>
@@ -172,7 +182,7 @@ export function MziziJobCard({
                 e.stopPropagation()
                 onApply()
               }}
-              className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-[var(--color-gold,#FFD740)] px-4 text-sm font-medium text-[var(--brand-accent-foreground,#0A0A0A)] hover:opacity-80"
+              className="h-control-lg pointer-coarse:h-touch-min rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-80"
             >
               Apply
             </button>

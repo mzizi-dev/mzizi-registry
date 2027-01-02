@@ -1,13 +1,13 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/usage-meter.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/usage-meter.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! USAGE METER — N2 primitive, Mzizi Roots.
+//! USAGE METER — N3 primitive, Mzizi Roots.
 //!
 //! The Rust build of `contracts/ui/usage-meter.contract.json`, beside `usage-meter.astro` and
 //! `usage-meter.tsx`: how much of something a plan includes has been used. The words are the app's

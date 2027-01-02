@@ -1,0 +1,44 @@
+---
+/**
+ * CategoryChip — one category link in a CategoryChips row: a pill with the
+ * name and, optionally, an icon before it and how many items it holds. A link,
+ * never a button: every category is a URL. The chosen one wears the app's own
+ * colour.
+ *
+ * Renders its own `<li>`, so an app that fills page shells on the server
+ * (circles.mukoko.com's Rust Worker) can repeat it as a fragment with
+ * `{{placeholders}}`: every prop is a plain string, and `current` may be
+ * the string "page" or "false" so the server can set it.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-discover.css`,
+ * which an app loads once.
+ *
+ * Mzizi Discover Standard (contracts/discover/category-chip).
+ */
+import Icon from "./site-icon.astro";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  href: string;
+  label: string;
+  /** A glyph from the design system's set, before the name; decorative. */
+  icon?: IconName;
+  /** How many items, e.g. 12 or "1,204". Empty text hides itself. */
+  count?: string | number;
+  /** The count as it is read aloud, e.g. "12 events". Without it, `count` is read. */
+  countLabel?: string;
+  /** The current category: true (or "page") sets aria-current="page". */
+  current?: boolean | string;
+}
+const { href, label, icon, count, countLabel, current } = Astro.props;
+const ariaCurrent = current === true ? "page" : current === false || current === undefined ? undefined : current;
+---
+
+<li data-slot="category-chip">
+  <a href={href} aria-current={ariaCurrent} data-slot="category-chip-link">
+    {icon !== undefined && <Icon name={icon} />}
+    <span data-slot="category-chip-label">{label}</span>
+    {count !== undefined && <span data-slot="category-chip-count" aria-hidden={countLabel ? "true" : undefined}>{count}</span>}
+    {countLabel && <span data-slot="category-chip-said">{countLabel}</span>}
+  </a>
+</li>

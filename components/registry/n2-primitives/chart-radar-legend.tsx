@@ -21,8 +21,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  harare: { label: "Harare", color: "var(--color-cobalt, #00B0FF)" },
-  nairobi: { label: "Nairobi", color: "var(--color-tanzanite, #B388FF)" },
+  harare: { label: "Harare", color: "var(--chart-1)" },
+  nairobi: { label: "Nairobi", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
 export function ChartRadarLegend({ loading = false }: { loading?: boolean } = {}) {

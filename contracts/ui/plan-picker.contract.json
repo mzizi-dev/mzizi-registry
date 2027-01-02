@@ -3,7 +3,7 @@
   "name": "ui/plan-picker",
   "title": "PlanPicker",
   "version": "1.0.0",
-  "node": 2,
+  "node": 3,
   "kind": "primitive",
   "summary": "Which plan a person wants: each with its name, who it is for, its price and what it includes, as radio buttons in the app's own form. A plain form control with no script. It chooses and pushes no plan, and has no default currency.",
   "implementations": {

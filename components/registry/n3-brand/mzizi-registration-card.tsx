@@ -77,7 +77,7 @@ function MziziRegistrationCard({
   helper,
   ctaLabel,
   onSubmit,
-  accent = "var(--brand-accent, var(--color-primary))",
+  accent = "var(--primary)",
   loading = false,
   disabled = false,
   className,
@@ -156,7 +156,7 @@ function MziziRegistrationCard({
           <Ticket className="size-4" strokeWidth={2.2} />
         </span>
         <div className="min-w-0">
-          <div className="text-[17px] leading-none font-semibold text-foreground">{label}</div>
+          <div className="text-[17px] leading-normal font-semibold text-foreground">{label}</div>
           {helper && <div className="mt-1 text-sm text-muted-foreground">{helper}</div>}
         </div>
       </div>
@@ -186,9 +186,9 @@ function MziziRegistrationCard({
               }
               className={cn(
                 "flex min-h-[48px] items-center justify-between gap-3 rounded-[var(--radius-md,12px)] border px-3.5 py-2.5 text-left transition-colors",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 "disabled:cursor-not-allowed disabled:opacity-55",
-                !isSelected && "border-border hover:bg-muted/50"
+                !isSelected && "border-border hover:bg-foreground/6"
               )}
             >
               <span className="min-w-0">
@@ -226,7 +226,7 @@ function MziziRegistrationCard({
             aria-label="Decrease quantity"
             onClick={() => setQuantity(qty - 1)}
             disabled={disabled || qty <= min}
-            className="inline-flex size-12 items-center justify-center rounded-full border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-40"
+            className="inline-flex size-12 items-center justify-center rounded-full border transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40"
           >
             <Minus className="size-4" aria-hidden />
           </button>
@@ -238,7 +238,7 @@ function MziziRegistrationCard({
             aria-label="Increase quantity"
             onClick={() => setQuantity(qty + 1)}
             disabled={disabled || qty >= max}
-            className="inline-flex size-12 items-center justify-center rounded-full border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-40"
+            className="inline-flex size-12 items-center justify-center rounded-full border transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40"
           >
             <Plus className="size-4" aria-hidden />
           </button>
@@ -250,10 +250,10 @@ function MziziRegistrationCard({
         type="button"
         onClick={() => onSubmit?.({ tierId: selected, quantity: qty })}
         disabled={disabled || loading || selected === null}
-        className="flex h-[53px] min-h-[48px] w-full items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-50"
+        className="flex h-[53px] min-h-[48px] w-full items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50"
         style={{
           backgroundColor: accent,
-          color: "var(--brand-accent-foreground, var(--primary-foreground, #fff))",
+          color: "var(--primary-foreground)",
         }}
       >
         {loading && <Loader2 className="size-5 animate-spin" aria-hidden />}

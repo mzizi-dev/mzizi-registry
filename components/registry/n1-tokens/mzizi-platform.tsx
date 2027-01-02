@@ -120,7 +120,7 @@ export function MziziInstallPrompt({
       data-slot="mzizi-install-prompt"
       data-portal="https://mzizi.dev/components/mzizi-install-prompt"
       className={cn(
-        "fixed inset-x-4 bottom-4 z-50 flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-4 shadow-lg ring-1 ring-foreground/10",
+        "fixed inset-x-4 bottom-4 z-50 flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-popover p-4 shadow-lg ring-1 ring-foreground/10",
         className
       )}
     >
@@ -187,7 +187,7 @@ export function MziziShareSheet({ title, text, url, onClose, className }: MziziS
     <div
       data-slot="mzizi-share-sheet"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-5 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-5 shadow-soft",
         className
       )}
     >

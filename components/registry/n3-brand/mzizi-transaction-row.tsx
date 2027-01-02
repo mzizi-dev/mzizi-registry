@@ -26,21 +26,21 @@ const typeConfig: Record<
   TransactionType,
   { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; color: string; sign: string }
 > = {
-  send: { icon: ArrowUpRight, color: "var(--status-error, #FF5252)", sign: "-" },
-  receive: { icon: ArrowDownLeft, color: "var(--status-success, #64FFDA)", sign: "+" },
-  purchase: { icon: ShoppingBag, color: "var(--color-cobalt,#00B0FF)", sign: "-" },
-  reward: { icon: Gift, color: "var(--color-gold,#FFD740)", sign: "+" },
-  swap: { icon: Repeat, color: "var(--color-tanzanite,#B388FF)", sign: "" },
+  send: { icon: ArrowUpRight, color: "var(--destructive)", sign: "-" },
+  receive: { icon: ArrowDownLeft, color: "var(--status-success)", sign: "+" },
+  purchase: { icon: ShoppingBag, color: "var(--color-cobalt)", sign: "-" },
+  reward: { icon: Gift, color: "var(--color-gold)", sign: "+" },
+  swap: { icon: Repeat, color: "var(--color-tanzanite)", sign: "" },
 }
 
 const statusConfig: Record<
   TransactionStatus,
   { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; color: string }
 > = {
-  pending: { icon: Clock, color: "var(--status-warning, #FFD740)" },
-  completed: { icon: Check, color: "var(--status-success, #64FFDA)" },
-  failed: { icon: X, color: "var(--status-error, #FF5252)" },
-  cancelled: { icon: X, color: "var(--status-neutral, #6B6B66)" },
+  pending: { icon: Clock, color: "var(--status-warning)" },
+  completed: { icon: Check, color: "var(--status-success)" },
+  failed: { icon: X, color: "var(--destructive)" },
+  cancelled: { icon: X, color: "var(--status-neutral)" },
 }
 
 interface MziziTransactionRowProps {
@@ -128,7 +128,7 @@ function MziziTransactionRow({
       className={cn(
         "flex items-center gap-3 px-4 py-3",
         onClick &&
-          "cursor-pointer transition-colors hover:bg-foreground/[0.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+          "cursor-pointer transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >

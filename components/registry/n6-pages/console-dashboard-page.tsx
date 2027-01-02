@@ -69,7 +69,7 @@ export function ConsoleDashboardPage({
               <button
                 key={i}
                 onClick={a.onClick}
-                className="min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+                className="min-h-[48px] rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {a.label}
               </button>
@@ -85,7 +85,7 @@ export function ConsoleDashboardPage({
           {projects.map((p) => (
             <div
               key={p.name}
-              className="rounded-[var(--radius-lg,14px)] border border-border bg-card p-4"
+              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">{p.name}</span>
@@ -94,11 +94,11 @@ export function ConsoleDashboardPage({
                   style={{
                     backgroundColor:
                       p.status === "active"
-                        ? "var(--health-operational, var(--status-success, var(--color-malachite, #64FFDA)))"
+                        ? "var(--status-success)"
                         : p.status === "error"
-                          ? "var(--health-outage, var(--destructive, #FF5252))"
+                          ? "var(--destructive)"
                           : p.status === "deploying"
-                            ? "var(--health-maintenance, var(--status-info, var(--color-cobalt, #00B0FF)))"
+                            ? "var(--status-info)"
                             : "var(--color-muted-foreground)",
                   }}
                 />

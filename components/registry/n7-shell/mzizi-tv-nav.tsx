@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { landingIn, moveFocus } from "@/hooks/use-remote-navigation"
 import { PanelLeft } from "@/lib/icons"
 
@@ -268,7 +269,13 @@ export function MziziTvNav({
           if (!event.currentTarget.contains(event.relatedTarget)) changeSidebar(false)
         }}
       >
-        {sidebarHeader && <div data-slot="tv-nav-sidebar-header">{sidebarHeader}</div>}
+        {sidebarHeader && (
+          <div data-slot="tv-nav-sidebar-header">
+            <SectionErrorBoundary section="Sidebar header" fallback={null}>
+              {sidebarHeader}
+            </SectionErrorBoundary>
+          </div>
+        )}
         <ul>
           {sidebarItems.map((item) => (
             <li key={item.id} data-remote-row="">
@@ -278,7 +285,7 @@ export function MziziTvNav({
         </ul>
       </nav>
       <div ref={screen} data-slot="tv-nav-screen">
-        {children}
+        <PageErrorBoundary resetKey={activeId}>{children}</PageErrorBoundary>
       </div>
       <nav ref={bar} aria-label="Main" data-slot="tv-nav-bar">
         {/* Shows that there is more to the left. */}

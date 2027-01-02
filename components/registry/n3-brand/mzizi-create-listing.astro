@@ -1,0 +1,53 @@
+---
+/**
+ * CreateListing. The page a person makes something on: an event, a group, a listing. A bar to leave
+ * by, a cover, the fields the app puts in it, and one button at the bottom.
+ *
+ * The markup is the Rust build's own (`mzizi-create-listing.rs`): this file only puts it in the
+ * page. It carries no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads
+ * once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What is being made. */
+  title: string;
+  /** Where leaving goes. */
+  cancelHref: string;
+  /** The words on it. */
+  cancelLabel?: string;
+  /**
+   * The covers to choose from. Each is a palette colour by name. None is offered unless it is
+   * given.
+   */
+  covers?: { value: string; label: string; tone: string }[];
+  /** The one chosen. */
+  cover?: string;
+  /** The question above them. */
+  coverLegend?: string;
+  /** A photo can be added in place of a cover. */
+  photo?: boolean;
+  /** The words on that. */
+  photoLabel?: string;
+  /** The words on the button. */
+  submit?: string;
+  /** It was sent and the answer is not here yet. */
+  sending?: boolean;
+  /** The words on the button while it is. */
+  sendingLabel?: string;
+  /** It cannot be sent. */
+  disabled?: boolean;
+  /** What went wrong, in words. What was written stays. */
+  error?: string;
+  /** Where the form goes. An address that is not a web address is left out. */
+  action?: string;
+  /** The id the parts' are built from. */
+  id?: string;
+}
+const slots = Astro.slots.has("default")
+  ? { default: await Astro.slots.render("default") }
+  : undefined;
+const html = draw("mzizi-create-listing", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

@@ -1,6 +1,6 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/payment-receipt.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/payment-receipt.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
@@ -147,7 +147,7 @@ pub fn node(props: &RenderProps) -> Node {
     )
 }
 
-/// Render a receipt to an HTML string, with no Dioxus and no WASM.
+/// Render a receipt to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])

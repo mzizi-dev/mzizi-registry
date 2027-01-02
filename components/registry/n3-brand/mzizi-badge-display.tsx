@@ -21,10 +21,10 @@ interface BadgeItem {
 }
 
 const rarityColors = {
-  common: "var(--status-neutral, #6B6B66)",
-  uncommon: "var(--color-cobalt,#00B0FF)",
-  rare: "var(--color-tanzanite,#B388FF)",
-  legendary: "var(--color-gold,#FFD740)",
+  common: "var(--status-neutral)",
+  uncommon: "var(--color-cobalt)",
+  rare: "var(--color-tanzanite)",
+  legendary: "var(--color-gold)",
 }
 
 interface MziziBadgeDisplayProps {
@@ -120,7 +120,7 @@ function MziziBadgeDisplay({
           <div
             key={b.id}
             className={cn(
-              "flex flex-col items-center gap-2 rounded-[var(--radius-card,14px)] bg-card p-3 text-center ring-1 ring-foreground/10",
+              "flex flex-col items-center gap-2 rounded-[var(--radius-card,14px)] bg-card p-3.5 text-center shadow-soft",
               b.locked && "opacity-30"
             )}
           >

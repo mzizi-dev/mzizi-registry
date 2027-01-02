@@ -4,7 +4,13 @@
 //! `data-orientation` values Radix uses, and the same decorative and semantic roles. This build is
 //! unstyled: no class names. A stylesheet sizes the rule from `data-orientation`. A `class` passed
 //! in is a pass-through, written last, as given.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// Which axis the separator runs along.
@@ -18,6 +24,9 @@ pub enum SeparatorOrientation {
 }
 
 impl SeparatorOrientation {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Horizontal, Self::Vertical];
+
     /// The `data-orientation` value, matching Radix's own attribute name and values.
     #[must_use]
     pub const fn slug(self) -> &'static str {
@@ -49,6 +58,23 @@ impl Default for RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// A separator has no such orientation.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        orientation: given.one_of(
+            "orientation",
+            SeparatorOrientation::ALL,
+            SeparatorOrientation::slug,
+        )?,
+        decorative: !matches!(given.props.get("decorative"), Json::Bool(false)),
+        class: given.text("class").unwrap_or_default(),
+    })
+}
+
 /// The separator as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
@@ -73,8 +99,17 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element("div", &attrs, vec![])
 }
 
-/// Render a separator to an HTML string, with no Dioxus and no WASM.
+/// Render a separator to an HTML string.
 #[must_use]
 pub fn render(props: &RenderProps) -> String {
     render_to_string(&[node(props)])
 }
+
+/// The contract this build implements, copied by `pnpm contracts:sync` from
+/// `contracts/ui/separator.contract.json`: edit the contract file, never this copy.
+pub const CONTRACT: &str = r#"contract
+  slot is "separator"
+  role is "none"
+  when section role is "separator"
+  when vertical role is "none"
+end"#;

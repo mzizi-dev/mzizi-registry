@@ -73,7 +73,7 @@ export function AnalyticsDashboardPage({
           {exportAction && (
             <button
               onClick={exportAction}
-              className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+              className="min-h-[48px] rounded-[var(--radius-lg,14px)] border border-border px-4 text-sm font-medium transition-colors hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Export
             </button>
@@ -85,7 +85,7 @@ export function AnalyticsDashboardPage({
           {kpis.map((kpi, i) => (
             <div
               key={i}
-              className="rounded-[var(--radius-lg,14px)] border border-border bg-card p-4"
+              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
             >
               <p className="text-xs text-muted-foreground">{kpi.label}</p>
               <p className="mt-1 text-2xl font-bold">
@@ -96,8 +96,8 @@ export function AnalyticsDashboardPage({
                   className={cn(
                     "mt-0.5 text-xs font-medium",
                     kpi.change >= 0
-                      ? "text-[var(--status-success,var(--color-malachite,#64FFDA))]"
-                      : "text-[var(--status-error,var(--destructive,#FF5252))]"
+                      ? "text-status-success-text"
+                      : "text-destructive-text"
                   )}
                 >
                   {kpi.change >= 0 ? "+" : ""}

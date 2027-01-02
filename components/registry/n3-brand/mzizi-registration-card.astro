@@ -1,0 +1,72 @@
+---
+/**
+ * RegistrationCard — the tickets of an event, how many, and the button that sends
+ * it. It is a <form>: with no script a person chooses, types a number and sends it,
+ * and the server answers. Nothing in it is then out of date, because it shows each
+ * ticket's price and no total.
+ *
+ * With the script it also steps the number up and down, keeps it inside what is
+ * left of the ticket chosen, says the total and reads each change out. The rules
+ * for all of that are in Rust (`mzizi-rs/crates/mzizi-core`, `events::registration`),
+ * the same ones the Rust, Swift and Kotlin builds use; `mzizi-core` fetches them
+ * once the page is quiet.
+ *
+ * The app hears `mzizi:changed` and `mzizi:send` from it, each with `{ tier,
+ * quantity }`. Where the app answers `mzizi:send` with preventDefault, it sends the
+ * registration itself and the form stays where it is.
+ *
+ * The markup is the Rust build's own (`mzizi-registration-card.rs`): this file only
+ * puts it in the page. It carries no class: the look is in `styles/pattern/mzizi-events.css`, which an
+ * app loads once.
+ */
+import coreSrc from "./assets/mzizi-core-events.wasm?url";
+import { draw } from "./mzizi-part";
+import type { RegistrationLabels, RegistrationTier, RegistrationWords } from "./registration-parts";
+
+interface Props {
+  tiers: RegistrationTier[];
+  /** The ISO 4217 code of the prices. Required where one is not free: there is no default. */
+  currency?: string;
+  /** Whose way of writing money: "en-ZW". */
+  locale?: string;
+  /** The id of the ticket chosen already. The first that can be had, unless it is given. */
+  selected?: string;
+  /** How many already. */
+  quantity?: number;
+  /** The fewest a person can take. */
+  min?: number;
+  /** The most a person can take, before what is left is counted. */
+  max?: number;
+  /** What the card is called. */
+  title?: string;
+  /** A line under it. */
+  helper?: string;
+  /** What is wrong, from the server. */
+  error?: string;
+  /** Nothing can be changed. */
+  disabled?: boolean;
+  /** It was sent and the answer is not here yet. */
+  sending?: boolean;
+  /** The words that depend on what is chosen, for another language. */
+  words?: Partial<RegistrationWords>;
+  /** The names of the fields and buttons, for another language. */
+  labels?: Partial<RegistrationLabels>;
+  /** Where the form goes. */
+  action?: string;
+  method?: "get" | "post";
+  /** The level of the title's heading. */
+  headingLevel?: 2 | 3 | 4;
+  /** The id the parts' are built from. */
+  id?: string;
+}
+const html = draw("mzizi-registration-card", { ...Astro.props, coreSrc });
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupCore } from "./mzizi-core";
+
+  setupCore();
+  document.addEventListener("astro:page-load", setupCore);
+</script>

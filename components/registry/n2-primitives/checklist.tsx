@@ -47,7 +47,7 @@ function Checklist({
       <div className="flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-[var(--status-success,var(--color-malachite,#64FFDA))] transition-all duration-300"
+            className="h-full rounded-full bg-status-success transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -59,7 +59,7 @@ function Checklist({
         {items.map((item) => (
           <label
             key={item.id}
-            className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-lg,14px)] px-2 py-1.5 transition-colors hover:bg-muted/50"
+            className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-lg,14px)] px-2 py-1.5 transition-colors hover:bg-foreground/6"
           >
             <input
               type="checkbox"
@@ -110,7 +110,7 @@ function Checklist({
             type="button"
             onClick={handleAdd}
             disabled={!newText.trim()}
-            className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+            className="flex size-8 items-center justify-center rounded-[var(--radius-lg,14px)] text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground disabled:opacity-50"
             aria-label="Add item"
           >
             <Plus className="size-4" />

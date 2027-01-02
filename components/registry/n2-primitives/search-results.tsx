@@ -88,7 +88,7 @@ function SearchResults() {
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors ${
                 activeCategory === cat
-                  ? "border-cobalt/30 bg-cobalt/10 font-medium text-cobalt-text"
+                  ? "border-primary/30 bg-primary/10 font-medium text-foreground"
                   : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground"
               }`}
             >
@@ -149,7 +149,7 @@ function SearchResults() {
           {results.map((result) => (
             <article key={result.title} className="group">
               <a href={result.href} className="block space-y-2">
-                <h3 className="text-base font-medium text-foreground group-hover:text-cobalt-text">
+                <h3 className="text-base font-medium text-foreground group-hover:text-primary">
                   {result.title}
                 </h3>
                 <p className="line-clamp-2 text-sm text-muted-foreground">{result.excerpt}</p>

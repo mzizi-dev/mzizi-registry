@@ -117,10 +117,10 @@ function fromInteractiveDescendant(e: React.SyntheticEvent<HTMLElement>): boolea
 }
 
 const mineralColors: Record<string, string> = {
-  malachite: "var(--color-malachite,#64FFDA)",
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  gold: "var(--color-gold,#FFD740)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
+  malachite: "var(--color-malachite)",
+  cobalt: "var(--color-cobalt)",
+  gold: "var(--color-gold)",
+  tanzanite: "var(--color-tanzanite)",
   terracotta: "var(--color-terracotta)",
 }
 
@@ -178,7 +178,7 @@ function MziziPlaceCard({
         data-portal={PORTAL}
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
@@ -248,12 +248,12 @@ function MziziPlaceCard({
   }
 
   const focusRing =
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   const openFlag =
     openNow != null ? (
       <span
         style={{
-          color: openNow ? "var(--status-success, #4ADE80)" : "var(--status-error, #F87171)",
+          color: openNow ? "var(--status-success)" : "var(--destructive)",
         }}
       >
         {openNow ? "Open" : "Closed"}
@@ -274,8 +274,8 @@ function MziziPlaceCard({
     return render(
       cn(
         focusRing,
-        "block overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
-        interactive && "cursor-pointer transition-shadow hover:shadow-md"
+        "block overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
+        interactive && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border"
       ),
       animStyle,
       <>
@@ -301,7 +301,7 @@ function MziziPlaceCard({
             {rating != null && (
               <span className="flex items-center gap-2">
                 <Star
-                  className="size-3 fill-[var(--color-gold)] text-gold-text"
+                  className="size-3 fill-gold text-gold-text"
                   aria-hidden="true"
                 />
                 {rating.toFixed(1)}
@@ -319,19 +319,19 @@ function MziziPlaceCard({
   return render(
     cn(
       focusRing,
-      "block rounded-[var(--radius-card,14px)] bg-card px-3.5 py-3 ring-1 ring-foreground/10",
-      interactive && "cursor-pointer transition-shadow hover:shadow-md"
+      "block rounded-[var(--radius-card,14px)] bg-card px-3.5 py-3 shadow-soft",
+      interactive && "cursor-pointer transition-shadow hover:ring-1 hover:ring-border"
     ),
     undefined,
     <>
       <div className="flex items-center gap-3">
         {image ? (
-          <div className="size-12 shrink-0 overflow-hidden rounded-[var(--radius-inner,7px)] bg-muted">
+          <div className="size-12 shrink-0 overflow-hidden rounded-sm bg-muted">
             <img src={image} alt="" {...imageLoading} className="size-full object-cover" />
           </div>
         ) : (
           <div
-            className="flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-inner,7px)]"
+            className="flex size-12 shrink-0 items-center justify-center rounded-sm"
             style={{ backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)` }}
           >
             <MapPin className="size-5" style={{ color: accent }} aria-hidden="true" />
@@ -366,7 +366,7 @@ function MziziPlaceCard({
           {rating != null && (
             <span className="flex items-center gap-2 text-xs font-semibold text-foreground">
               <Star
-                className="size-3 fill-[var(--color-gold)] text-gold-text"
+                className="size-3 fill-gold text-gold-text"
                 aria-hidden="true"
               />
               {rating.toFixed(1)}

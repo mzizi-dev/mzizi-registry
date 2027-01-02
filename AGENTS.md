@@ -18,7 +18,7 @@ operates it. It is **not** Mzizi-the-language (`mzizi-dev/mzizi`) — that's a d
 research project that happens to share the org and a name fragment.
 
 `contracts/` holds a versioned, machine-readable contract for each `@bundu/ui` app
-component of the Mzizi Dashboard Standard: 57 in `contracts/app/`, in the format
+component of the Mzizi Dashboard Standard: 60 in `contracts/app/`, in the format
 `contracts/schema/component-contract.schema.json` defines, listed in `contracts/index.json`,
 with the coverage table in [`contracts/README.md`](./contracts/README.md) and the reference
 at [docs.mzizi.dev/registry/contracts](https://docs.mzizi.dev/registry/contracts). Change a
@@ -28,7 +28,7 @@ keeps the index and the coverage table honest.
 **One contract per component, whatever the language** (owner, 2026-10-05; #427). The contract
 file is the only place a component's clauses, checks and density are written, and every format
 is held to it. A `.rs` whose `identity` is `contract` is rendered in every state and evaluated
-in full by `mzizi-rs/crates/mzizi-ui/tests/contracts_json.rs`; its `pub const CONTRACT` is a
+in full by `mzizi-rs/crates/mzizi-roots/tests/contracts.rs` (with `contracts_styled.rs` for the classes); its `pub const CONTRACT` is a
 copy written by `pnpm contracts:sync` (never edit it by hand; `pnpm contracts:sync:check` fails
 CI on drift). A new component, or a new format of one, starts from its contract.
 
@@ -40,22 +40,22 @@ Local checks use **Vite+** (`vp`), as the org CI does: `vp run test` runs the te
 
 This registry is the single source of every component in every format. The order is Mzizi first,
 then TypeScript, with native builds (Swift, Kotlin) where they exist (owner, 2026-11-04): `.mz` (the Mzizi
-language, from the owner's work in progress), `.rs` (Mzizi Roots; its Rust UI framework is being replaced by
-Mzizi's own render path, #635), `.tsx` (React) and `.astro` (pure Astro). `mz add` (the Mzizi CLI, 0.14.1) serves every type (owner direction, not yet built).
+language, from the owner's work in progress), `.rs` (Mzizi Roots, on
+Mzizi's own runtime), `.tsx` (React) and `.astro` (pure Astro). `mz add` (the Mzizi CLI, 0.14.1) serves every type (owner direction, not yet built).
 One component has one name and one contract; each format is a
 sibling file `components/registry/n<N>-*/<name>.<ext>`. **Do not create, edit or move `.mz`
 files or `mz`-language directories here**: they are being built elsewhere and land as their
 own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
-`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source that the shadcn CLI
-installs: the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
-`.tsx` beside it is server code (`n8-assurance` to `n11-discovery`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
+`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source (the Rust one
+where a part is only in Rust, as `docs-shell` is): the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
+`.tsx` beside it is server code (such as `n8-assurance`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
 built in React yet (`docs-shell`).
 
 **No third-party Rust UI framework (Dioxus, Leptos, Yew) and no Svelte, anywhere** (owner, 2026-10-20 and 2026-11-04:
-"dioxus is out!!!"). Mzizi's Rust components use Mzizi's own render path (`render(props) -> String`,
-`docs/roots/RFC-roots-renderer.md`). `mzizi-roots` holds that path and has no Dioxus: its `node` module is the
-element tree and serialiser, and `components` holds the components that render through it, unstyled (#710).
-Other crates still carry the framework until their components move (#635, #710). The guards that refuse Svelte imports stay.
+"dioxus is out!!!"). Every Rust component runs on Mzizi's own runtime, `mzizi-roots` (#710): `node` is the element tree and
+serialiser, `render(&props) -> String` and `node(&props) -> Node` draw a component, a control names its action in the
+markup and the module's `Action::read` says what it means, and the `client` feature runs that in a browser. CI fails
+when any crate depends on Dioxus. The guards that refuse Svelte imports stay.
 
 **Astro is the default web UI; other stacks get the same component** (owner, 2026-10-05: "Astro
 is our default web ui but other may not use Astro"). Mzizi's own sites and apps are built in
@@ -71,6 +71,28 @@ and must be the same component, not a fallback or a different design:
   exports `toast()` and sets `window.toast`, as `toaster.astro`'s script does.
 - Never leave a non-Astro build as a different component under the same name. Bring it to the
   contract, or say in the contract's `gaps` why it can't be brought there yet.
+
+**One Mzizi component for each part, and no copy of it** (owner, 2027-01-01: "if the Rust option works fully by itself, I
+would drop the Astro version"; "if we can't build it in our own, we build it in Rust with a note to say once the language has
+caught up to switch it"). A new part is built once, in Rust, and every other host asks for it:
+
+- **Its rules**, where it has any (a limit, a total, a choice that changes what else can be done), go in
+  `mzizi-rs/crates/mzizi-core`, in its family: plain data in, what to show and what the app should hear out, with no browser
+  and no HTML in them, so Swift and Kotlin use the same ones. Its README says how to add one.
+- **Its markup** is the `.rs` beside it, in `mzizi-roots`. `read` takes the props by the names the contract gives them, and
+  the part has a line in `PARTS` (`mzizi-rs/crates/mzizi-roots/src/draw.rs`), which is how another host finds it.
+- **In Astro** it is an `.astro` of a few lines with no markup in it: the types of its props, and `draw(...)` from
+  `mzizi-part.ts`. Copy `mzizi-registration-card.astro`.
+- **In React** it is `<MziziPart name="…" props={…}>` from `mzizi-part-react.tsx`, in a server component. A component marked
+  "use client" can't draw one yet, so a React build that such components use stays.
+- **The note to switch it** is the last line of the file's opening comment: `//! Mzizi next, once the language has: …`, with
+  what the language still lacks for this part (mzizi-dev/mzizi#153). It takes the names
+  that `lib/mzizi-next.json` has, with a semicolon
+  between them, and a test reads every one. `pnpm mzizi:next` lists the parts still to
+  switch and what each waits for; when the language gains something, its release goes in that file and no note changes.
+- `pnpm core:build` builds what a server draws with and what a page loads. It fails where a family is heavier than
+  `scripts/build-core.mjs` allows.
+- The Astro builds that are here already stay until the owner says which go.
 
 - **Astro (#397).** A `.astro` is pure Astro: no React or any framework under it, no client
   JavaScript unless its contract allows one enhancement script. Registry `.astro` files and
@@ -101,10 +123,9 @@ to the wrong file:
 
 - `mzizi-ui/` at the repo root — a small Cloudflare Worker (`src/index.ts`) that proxies
   `ui.mzizi.dev`, one of two domain-proxy Workers in this repo alongside `mzizi-plus/`.
-- `mzizi-rs/crates/mzizi-ui` — the **Rust component crate** (N2 on the helix; its Dioxus components
-  are moving onto `mzizi-roots`, #710, see `docs/roots/RFC-roots-renderer.md`), a
-  genuinely different codebase that happens to share the name because both serve node N2's
-  viewable surface, one in TypeScript/React and one in Rust.
+- `mzizi-rs/crates/mzizi-ui` — the first name of the **Rust primitives**. The components are in
+  `mzizi-rs/crates/mzizi-roots` (#710) and this crate re-exports them, as `mzizi-brand` and
+  `mzizi-shell` do for theirs.
 
 If an instruction says "mzizi-ui" without a path, ask which one before touching either.
 
@@ -114,10 +135,10 @@ If an instruction says "mzizi-ui" without a path, ask which one before touching 
 each Worker below configures it for a different subdomain and a different subset of the
 DNA-helix's 8 nodes / 5 rungs:
 
-| Worker        | Subdomain        | Nodes served                                                                                       |
-| ------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
-| `mzizi-ui/`   | `ui.mzizi.dev`   | N1 tokens, N2 primitives, N3 brand, N6 pages, N7 shell — the viewable strand — and N13 identity    |
-| `mzizi-plus/` | `plus.mzizi.dev` | N4 safety, N5 resilience, N8 assurance, N9 fundi, N10 documentation, N11 discovery — the toolchain |
+| Worker        | Subdomain        | Nodes served                                                                 |
+| ------------- | ---------------- | ---------------------------------------------------------------------------- |
+| `mzizi-ui/`   | `ui.mzizi.dev`   | N1 tokens, N2 primitives, N3 brand, N6 pages, N7 shell — the viewable strand |
+| `mzizi-plus/` | `plus.mzizi.dev` | N4 safety, N5 resilience, N8 assurance — the toolchain                       |
 
 `api.mzizi.dev` is not one of them: the `mzizi-api/` Worker that was generated from the
 removed `app/api/` routes was replaced by `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`)

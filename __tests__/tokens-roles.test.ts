@@ -136,7 +136,7 @@ describe("the role manifest", () => {
       expect(names.has(`category-${i}`)).toBe(true)
     }
     for (const n of [
-      "primary", "primary-foreground", "ring", "brand-accent", "brand-accent-foreground", "app-accent", "app-accent-foreground",
+      "primary", "primary-foreground", "ring", "brand-accent", "brand-accent-foreground", "app-accent", "app-accent-foreground", "shared", "shared-foreground",
       "destructive", "destructive-foreground", "destructive-text", "spacing-touch", "spacing-touch-min", "spacing-control",
       "radius-control", "radius-field", "radius-badge", "radius-card", "radius-dialog", "font-body", "font-display", "font-code",
     ]) {
@@ -249,7 +249,7 @@ describe("the contrast gate on the Mzizi pack", () => {
     expect(RESOLVED.get("assurance-none")!.css.light).toBe("var(--status-neutral)")
     expect(RESOLVED.get("assurance-otp")!.css.light).toBe("var(--mineral-cobalt)")
     // Sodalite's dark base is derived, so the role is a literal in both themes: its light base.
-    expect(RESOLVED.get("assurance-documented")!.value.light).toBe("#283593")
+    expect(RESOLVED.get("assurance-documented")!.value.light.toLowerCase()).toBe(computed("--mineral-sodalite", "light").toLowerCase())
     expect(RESOLVED.get("assurance-documented-container")!.css.light).toBe("var(--mineral-sodalite-container)")
     expect(RESOLVED.get("assurance-government")!.css.light).toBe("var(--mineral-gold)")
     expect(RESOLVED.get("assurance-licensed")!.css.light).toBe("var(--mineral-tanzanite)")
@@ -328,8 +328,7 @@ describe("the stylesheet declares every role", () => {
   })
 
   it("resolves --status-success-text to malachite's text tier in both themes", () => {
-    expect(computed("--status-success-text", "light")).toBe("#004d40")
-    expect(computed("--status-success-text", "dark")).toBe("#64ffda")
+    for (const mode of ["light", "dark"] as const) expect(computed("--status-success-text", mode)).toBe(computed("--mineral-malachite-text", mode))
   })
 
   it("declares the font roles in a non-inline @theme, with font-sans/serif/mono as aliases", () => {

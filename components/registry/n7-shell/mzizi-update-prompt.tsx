@@ -26,12 +26,27 @@ interface MziziUpdatePromptProps {
   size?: "default" | "compact"
   onUpdate?: () => void
   onDismiss?: () => void
+  /** Every word on it, for another language. `{version}` and `{currentVersion}` are filled in. */
+  labels?: Partial<typeof WORDS>
   className?: string
+}
+
+const WORDS = {
+  title: "Update available",
+  critical: "Critical update required",
+  ready: "Version {version} is ready.",
+  both: "Version {version} is ready. You have {currentVersion}.",
+  unknown: "A new version is ready.",
+  refresh: "Refresh to get the latest improvements.",
+  required: "This update is required to continue.",
+  short: "Version {version}",
+  update: "Update",
+  later: "Later",
 }
 
 const ENTRANCE = "motion-safe:animate-[nyuchi-fade-slide-up_200ms_ease-out_both]"
 const POSITION =
-  "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-card shadow-2xl"
+  "fixed right-4 bottom-20 max-md:bottom-[calc(6.125rem+env(safe-area-inset-bottom,0px))] left-4 z-50 mx-auto border border-border bg-popover shadow-2xl"
 const SURFACE = {
   default: "max-w-sm rounded-[var(--radius-xl,17px)] p-4",
   compact: "flex w-fit items-center gap-3 rounded-[var(--radius-xl,17px)] py-1.5 pr-1.5 pl-4",
@@ -48,6 +63,7 @@ export function MziziUpdatePrompt({
   size = "default",
   onUpdate,
   onDismiss,
+  labels,
   className,
 }: MziziUpdatePromptProps) {
   const { log } = useMziziHarness("update-prompt")
@@ -63,14 +79,17 @@ export function MziziUpdatePrompt({
     if (visible && isCritical) updateRef.current?.focus()
   }, [visible, isCritical])
 
-  const ready = version ? `Version ${version} is ready.` : "A new version is ready."
-  const next = isCritical
-    ? "This update is required to continue."
-    : "Refresh to get the latest improvements."
-
-  const body = version && currentVersion
-    ? `${ready} You have ${currentVersion}.${isCritical ? ` ${next}` : ""}`
-    : compact ? `Version ${version}` : `${ready} ${next}`
+  const say = { ...WORDS, ...labels }
+  const next = isCritical ? say.required : say.refresh
+  const line = !version
+    ? `${say.unknown} ${next}`
+    : currentVersion
+      ? `${say.both}${isCritical ? ` ${next}` : ""}`
+      : compact ? say.short : `${say.ready} ${next}`
+  // Replaced once, so a text inside a version never becomes a second place.
+  const body = line.replace(/\{(version|currentVersion)\}/g, (_, key) =>
+    (key === "version" ? version : currentVersion) ?? ""
+  )
 
   return (
     <div
@@ -91,7 +110,7 @@ export function MziziUpdatePrompt({
         {visible && (
           <>
             <p id={`${id}-title`} className="text-sm font-semibold">
-              {isCritical ? "Critical update required" : "Update available"}
+              {isCritical ? say.critical : say.title}
             </p>
             {(version || !compact) && (
               <p
@@ -112,7 +131,7 @@ export function MziziUpdatePrompt({
             onClick={onUpdate}
             className={cn(UPDATE, compact ? "min-h-[45px] px-3" : "min-h-[48px] flex-1")}
           >
-            Update
+            {say.update}
           </button>
           {!isCritical && onDismiss && (
             <button
@@ -121,11 +140,11 @@ export function MziziUpdatePrompt({
               className={cn(
                 DISMISS,
                 compact
-                  ? "min-h-[45px] px-3 hover:bg-muted"
-                  : "min-h-[48px] bg-muted px-4 hover:bg-muted/80"
+                  ? "min-h-[45px] px-3 hover:bg-foreground/6"
+                  : "min-h-[48px] bg-secondary px-4 hover:bg-secondary/80"
               )}
             >
-              Later
+              {say.later}
             </button>
           )}
         </div>

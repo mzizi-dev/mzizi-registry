@@ -2,8 +2,8 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/result-grid",
   "title": "ResultGrid",
-  "version": "1.1.0",
-  "node": 6,
+  "version": "1.2.0",
+  "node": 3,
   "kind": "pattern",
   "summary": "The results of a Discover page: a polite status line, the cards, the empty state, the error state and \"load more\". The results, the empty state and the error state are all in the markup; `state` picks one with CSS, so a server-filled shell needs no template logic.",
   "implementations": {
@@ -17,7 +17,10 @@
       "registry": "discover-result-grid",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-result-grid",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [
@@ -162,7 +165,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "Grid: one column on phones, two from 40rem, then `columns` from 64rem.",
+    "Grid: up to `columns` columns, as many as its own room holds at 300px or more each, and one on a phone.",
     "Rail: 18rem cards in one row that scrolls inside itself with snap points."
   ],
   "contract": "contract\n  slot is \"result-grid\"\n  uses discover-card\n  when default shows a \"More circles\"\n  when empty shows h2 \"No circles here yet.\"\n  when error shows p \"We couldn't load circles just now.\"\n  when template slot is \"result-grid\"\nend",

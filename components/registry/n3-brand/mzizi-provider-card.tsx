@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { BadgeCheck, Star, User, Video } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -64,7 +65,7 @@ export function MziziProviderCard({
         data-portal="https://mzizi.dev/components/mzizi-provider-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
       >
         <div className="flex gap-3">
           <div className="size-12 shrink-0 rounded-full bg-muted" />
@@ -79,9 +80,9 @@ export function MziziProviderCard({
   const tierMineral = [
     "muted-foreground",
     "var(--color-terracotta)",
-    "var(--color-cobalt,#00B0FF)",
-    "var(--color-gold,#FFD740)",
-    "var(--color-tanzanite,#B388FF)",
+    "var(--color-cobalt)",
+    "var(--color-gold)",
+    "var(--color-tanzanite)",
   ]
   return (
     <div
@@ -90,35 +91,42 @@ export function MziziProviderCard({
       role="article"
       onClick={onClick}
       className={cn(
-        "rounded-[var(--radius-lg,14px)] border border-border bg-card p-4 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
+        "rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         onClick && "cursor-pointer",
         className
       )}
     >
       <div className="flex items-start gap-3">
         <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-lg">
-          {avatarUrl ? <img src={avatarUrl} alt={name} className="size-full object-cover" /> : "👨‍⚕️"}
+          {avatarUrl ? <img src={avatarUrl} alt={name} className="size-full object-cover" /> : <User className="size-5" aria-hidden="true" />}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h3 className="truncate text-sm font-semibold text-foreground">{name}</h3>
             {verified && (
-              <span className="text-xs" style={{ color: tierMineral[verificationTier] }}>
-                ✓
+              <span className="shrink-0" style={{ color: tierMineral[verificationTier] }}>
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified</span>
               </span>
             )}
           </div>
           <p className="text-sm text-muted-foreground">{specialty}</p>
           <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
             {rating && (
-              <span className="font-medium" style={{ color: "var(--color-gold,#FFD740)" }}>
-                ★ {rating}
+              <span
+                className="inline-flex items-center gap-2 font-medium"
+                style={{ color: "var(--color-gold)" }}
+              >
+                <Star className="size-4 fill-current" aria-hidden="true" />
+                <span className="sr-only">Rating</span>
+                {rating}
                 {reviewCount ? ` (${reviewCount})` : ""}
               </span>
             )}
             {telemedicine && (
-              <span className="rounded-full bg-[var(--color-cobalt,#00B0FF)]/10 px-1.5 py-0.5 text-[var(--color-cobalt-text,#00B0FF)]">
-                📹 Tele
+              <span className="inline-flex items-center gap-2 rounded-full bg-status-info-container px-1.5 py-0.5 text-status-info-on-container">
+                <Video className="size-4" aria-hidden="true" />
+                Tele
               </span>
             )}
             {location && <span>{location}</span>}
@@ -141,8 +149,8 @@ export function MziziProviderCard({
               className={cn(
                 "h-control-lg pointer-coarse:h-touch-min rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80",
                 available
-                  ? "bg-[var(--brand-accent,var(--color-malachite,#64FFDA))] text-[var(--brand-accent-foreground,#0A0A0A)]"
-                  : "bg-muted text-muted-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary text-muted-foreground"
               )}
             >
               {available ? "Book" : "Unavailable"}

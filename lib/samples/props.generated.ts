@@ -18,6 +18,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "items",
       "type": "ActivityFeedItem[]",
       "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "address-code": [
@@ -655,6 +680,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "value",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLElement>",
       "required": false
     }
   ],
@@ -1504,11 +1539,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     }
   ],
   "app-state-message": [
-    {
-      "name": "kind",
-      "type": "\"empty\" | \"error\" | \"unconfigured\" | \"unavailable\" | \"loading\"",
-      "required": true
-    },
     {
       "name": "title",
       "type": "string",
@@ -2471,8 +2501,33 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "edge",
+      "type": "CardEdge",
+      "required": false
+    },
+    {
+      "name": "tone",
+      "type": "CardTone",
+      "required": false
+    },
+    {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -4202,6 +4257,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "dialog": [
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "showCloseButton",
       "type": "boolean",
       "required": false
@@ -4385,8 +4445,18 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "icon",
+      "type": "IconName",
+      "required": false
+    },
+    {
       "name": "count",
       "type": "string | number",
+      "required": false
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
       "required": false
     },
     {
@@ -4424,6 +4494,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "allCurrent",
       "type": "boolean | string",
+      "required": false
+    },
+    {
+      "name": "linkComponent",
+      "type": "CategoryChipProps[\"linkComponent\"]",
       "required": false
     }
   ],
@@ -4558,12 +4633,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "titleEnd",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "afterTitle",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
       "name": "search",
       "type": "ReactNode",
       "required": false
     },
     {
       "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "aside",
       "type": "ReactNode",
       "required": false
     }
@@ -4923,6 +5013,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "footer",
       "type": "ReactNode",
+      "required": false
+    }
+  ],
+  "drawer": [
+    {
+      "name": "label",
+      "type": "string",
       "required": false
     }
   ],
@@ -6077,6 +6174,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "learning-page": [
@@ -6866,6 +6973,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "phonePlaceholder",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "moderation-queue-item": [
@@ -7013,6 +7130,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "actions",
       "type": "ActionItem[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-alert-banner": [
@@ -7619,6 +7746,28 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "mzizi-connection-notice": [
+    {
+      "name": "state",
+      "type": "ConnectionState",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "onlineMessage",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false
+    }
+  ],
   "mzizi-connectivity-bar": [
     {
       "name": "state",
@@ -7910,6 +8059,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -8468,6 +8632,43 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "compact",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-error-page": [
+    {
+      "name": "code",
+      "type": "ErrorPageCode",
+      "required": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "homeLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
       "required": false
     }
   ],
@@ -10225,6 +10426,23 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    }
+  ],
+  "mzizi-part-react": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "props",
+      "type": "object",
+      "required": false
+    },
+    {
+      "name": "slots",
+      "type": "Record<string, ReactNode>",
       "required": false
     }
   ],
@@ -12172,6 +12390,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "description",
+      "type": "string | null",
+      "required": false
+    },
+    {
+      "name": "attention",
+      "type": "TaskAttention | null",
+      "required": false
+    },
+    {
       "name": "state",
       "type": "TaskState",
       "required": true
@@ -12666,6 +12894,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onDismiss",
       "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof WORDS>",
       "required": false
     }
   ],
@@ -13805,6 +14038,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "popover": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    }
+  ],
   "preset-picker": [
     {
       "name": "groups",
@@ -14680,19 +14920,14 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   ],
   "section-error-boundary": [
     {
-      "name": "section",
-      "type": "string",
+      "name": "error",
+      "type": "unknown",
       "required": true
     },
     {
-      "name": "fallback",
-      "type": "ReactNode",
-      "required": false
-    },
-    {
-      "name": "onError",
-      "type": "(error: Error, section: string) => void",
-      "required": false
+      "name": "retry",
+      "type": "() => void",
+      "required": true
     }
   ],
   "section-header": [
@@ -14939,6 +15174,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     }
   ],
   "sheet": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
     {
       "name": "side",
       "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",

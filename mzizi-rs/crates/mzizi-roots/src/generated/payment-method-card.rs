@@ -1,13 +1,13 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/payment-method-card.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/payment-method-card.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! PAYMENT METHOD CARD — N2 primitive, Mzizi Roots.
+//! PAYMENT METHOD CARD — N3 primitive, Mzizi Roots.
 //!
 //! The Rust build of `contracts/ui/payment-method-card.contract.json`, beside
 //! `payment-method-card.astro` and `payment-method-card.tsx`: a way to pay that a person has saved.

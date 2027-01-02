@@ -13,34 +13,34 @@ type Severity = "low" | "moderate" | "high" | "severe" | "extreme" | "cold"
 
 const severityColors: Record<Severity, { bg: string; text: string; dot: string }> = {
   low: {
-    bg: "bg-[var(--severity-low,#22C55E)]/10",
-    text: "text-[var(--severity-low,#22C55E)]",
-    dot: "bg-[var(--severity-low,#22C55E)]",
+    bg: "bg-status-success/10",
+    text: "text-status-success-text",
+    dot: "bg-status-success",
   },
   moderate: {
-    bg: "bg-[var(--severity-moderate,#F59E0B)]/10",
-    text: "text-[var(--severity-moderate,#F59E0B)]",
-    dot: "bg-[var(--severity-moderate,#F59E0B)]",
+    bg: "bg-status-warning/10",
+    text: "text-status-warning-text",
+    dot: "bg-status-warning",
   },
   high: {
-    bg: "bg-[var(--severity-high,#FF7043)]/10",
-    text: "text-orange-400",
-    dot: "bg-[var(--severity-high,#FF7043)]",
+    bg: "bg-status-danger/10",
+    text: "text-destructive-text",
+    dot: "bg-status-danger",
   },
   severe: {
-    bg: "bg-[var(--severity-extreme,#FF5252)]/10",
-    text: "text-red-400",
-    dot: "bg-[var(--severity-severe,#EF5350)]",
+    bg: "bg-destructive/10",
+    text: "text-destructive-text",
+    dot: "bg-destructive",
   },
   extreme: {
-    bg: "bg-[var(--severity-extreme,#B71C1C)]/15",
-    text: "text-red-300",
-    dot: "bg-[var(--severity-severe,#EF5350)]",
+    bg: "bg-destructive/15",
+    text: "text-destructive-text",
+    dot: "bg-destructive",
   },
   cold: {
-    bg: "bg-[var(--color-cobalt,#00B0FF)]/10",
-    text: "text-[var(--color-cobalt-text,#00B0FF)]",
-    dot: "bg-[var(--color-cobalt,#00B0FF)]",
+    bg: "bg-status-info/10",
+    text: "text-status-info-text",
+    dot: "bg-status-info",
   },
 }
 

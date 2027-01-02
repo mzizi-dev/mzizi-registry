@@ -65,8 +65,8 @@ function Login05() {
           <div className="grid grid-cols-2 gap-4">
             {features.map((f) => (
               <div key={f.label} className="flex items-start gap-3 rounded-xl bg-muted/50 p-4">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-cobalt/10">
-                  <f.icon className="size-4 text-cobalt-text" />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                  <f.icon className="size-4 text-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">{f.label}</p>
@@ -102,7 +102,7 @@ function Login05() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="login05-password">Password</Label>
-                <a href="#" className="text-xs text-cobalt-text hover:underline">
+                <a href="#" className="text-xs text-primary hover:underline">
                   Forgot?
                 </a>
               </div>

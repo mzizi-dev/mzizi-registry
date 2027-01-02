@@ -1,6 +1,7 @@
 import * as React from "react"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { Check } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
 
 interface SubscriptionGateProps extends React.ComponentProps<"div"> {
@@ -81,7 +82,7 @@ function SubscriptionGate({
           <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
             {features.map((f, i) => (
               <li key={i} className="flex items-center gap-2">
-                <span className="text-[var(--status-success,#22C55E)]">✓</span>
+                <Check className="size-4 shrink-0 text-status-success-text" aria-hidden="true" />
                 {f}
               </li>
             ))}
@@ -90,7 +91,7 @@ function SubscriptionGate({
         {onSubscribe && (
           <button
             onClick={onSubscribe}
-            className="mt-4 h-12 rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="mt-4 h-12 rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {tierName ? `Subscribe to ${tierName}` : "Subscribe"}
           </button>

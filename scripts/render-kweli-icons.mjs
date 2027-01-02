@@ -3,7 +3,7 @@
  * Render Kweli's app-icon PNGs from the kweli mark (#543): the PWA pair (192, 512), a maskable
  * 512 and the 180px Apple touch icon, into components/registry/assets/.
  *
- * The mark is `kweli-mark-light.svg`'s two paths (a shield with a tick, malachite #004D40), read
+ * The mark is `kweli-mark-light.svg`'s two paths (a shield with a tick, tanzanite #4B0082), read
  * from that file, never redrawn. Each icon is the mark centred on an opaque white plate (the
  * canon's `#FFFFFF`): an app icon must be opaque (iOS fills transparency with black) and the
  * light-surface mark is the one drawn for a light ground.

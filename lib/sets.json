@@ -1,0 +1,123 @@
+{
+  "$comment": "The sets `mz add <set>` installs, and the sets @bundu/ui and @bundu/identity are built from. This is the only list: `pnpm sets:generate` writes registry.json from it and bundu-sdk reads it at its registry pin. A part is a registry item name; what it depends on comes with it. Order is the order a person reads them in.",
+  "shell": {
+    "title": "Shell",
+    "description": "The frame round an app: the Bundu header, the sidebar, the phone menu, the footer, the account panel, and what shows when the app is offline, has an update or fails.",
+    "family": "navigation",
+    "node": 7,
+    "nodeLabel": "shell",
+    "package": "@bundu/ui/sets/shell",
+    "useCases": [
+      "A new app's first screen",
+      "Bringing an app's header and menu up to date"
+    ],
+    "parts": [
+      "mzizi-header",
+      "app-shell",
+      "app-side-nav",
+      "mzizi-sidebar",
+      "mzizi-bottom-nav",
+      "mzizi-footer",
+      "app-account-panel",
+      "app-tab-nav",
+      "app-switcher",
+      "theme-toggle",
+      "app-notice",
+      "mzizi-update-prompt",
+      "mzizi-connection-notice",
+      "mzizi-error-page"
+    ]
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "A person's own Profile and Settings pages: the card with the band of hexagons, the tabs, and the rows and groups inside them.",
+    "family": "account",
+    "node": 3,
+    "nodeLabel": "identity",
+    "package": "@bundu/identity",
+    "useCases": ["A profile page", "A settings page"],
+    "parts": [
+      "mzizi-profile-page-layout",
+      "mzizi-profile-card",
+      "mzizi-profile-tabs",
+      "mzizi-profile-parts",
+      "mzizi-profile-words",
+      "mzizi-settings-group",
+      "mzizi-settings-row",
+      "settings-layout"
+    ]
+  },
+  "chat": {
+    "title": "Chat",
+    "description": "A conversation between people or with an assistant: the list of conversations, a message with its receipt, and the box it is written in.",
+    "family": "chat",
+    "node": 3,
+    "nodeLabel": "pages",
+    "package": "@bundu/ui/sets/chat",
+    "useCases": ["Messages between people", "A conversation with an assistant"],
+    "parts": [
+      "mzizi-chat-message",
+      "mzizi-message-box",
+      "mzizi-pick-list",
+      "mzizi-conversation-row",
+      "typing-indicator",
+      "mzizi-copy-button"
+    ]
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Tasks as a list or a board: the task, its column, the search box above them, and the menu and panel that open from one.",
+    "family": "work",
+    "node": 3,
+    "nodeLabel": "pages",
+    "package": "@bundu/ui/sets/tasks",
+    "useCases": ["A to-do list", "A team's board"],
+    "parts": [
+      "mzizi-task-item",
+      "mzizi-task-column",
+      "mzizi-search-field",
+      "mzizi-side-panel",
+      "mzizi-action-menu",
+      "mzizi-icon-picker",
+      "app-empty-state"
+    ]
+  },
+  "payments": {
+    "title": "Payments",
+    "description": "Paying for something, from what it costs to the receipt: the order, the ways to pay, how the payment is going, and what a person keeps.",
+    "family": "commerce",
+    "node": 3,
+    "nodeLabel": "pages",
+    "package": "@bundu/ui/sets/payments",
+    "useCases": ["A checkout", "A payment's own page"],
+    "parts": [
+      "order-summary",
+      "payment-method-picker",
+      "payment-status",
+      "payment-receipt",
+      "app-money"
+    ]
+  },
+  "events": {
+    "title": "Events",
+    "description": "Finding an event or a place and saying you will be there: search and categories, the results, one event's page, the RSVP button and the ticket.",
+    "family": "events",
+    "node": 3,
+    "nodeLabel": "pages",
+    "package": "@bundu/ui/sets/events",
+    "useCases": ["A list of events", "One event's page", "A person's ticket"],
+    "parts": [
+      "discover-search",
+      "discover-category-chips",
+      "discover-section",
+      "discover-result-grid",
+      "discover-card",
+      "discover-detail-hero",
+      "discover-meta-list",
+      "discover-detail-actions",
+      "mzizi-place-card",
+      "mzizi-rsvp-button",
+      "mzizi-ticket-card"
+    ]
+  }
+}

@@ -34,7 +34,7 @@ function BatchActionBar({
       role="toolbar"
       aria-label={`${selectedCount} items selected`}
       className={cn(
-        "flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 shadow-lg",
+        "flex items-center gap-3 rounded-full border border-border bg-popover px-4 py-2 shadow-lg",
         className
       )}
       {...props}
@@ -52,8 +52,8 @@ function BatchActionBar({
             className={cn(
               "h-8 rounded-full px-3 text-xs font-medium transition-colors",
               action.variant === "destructive"
-                ? "bg-destructive/10 text-destructive hover:bg-destructive/20"
-                : "bg-primary/10 text-primary hover:bg-primary/20"
+                ? "bg-destructive-container text-destructive-text hover:bg-destructive/20"
+                : "bg-primary/10 text-foreground hover:bg-primary/20"
             )}
           >
             {action.icon && <span className="mr-1">{action.icon}</span>}

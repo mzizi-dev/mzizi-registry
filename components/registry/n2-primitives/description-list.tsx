@@ -31,7 +31,7 @@ function CopyableDetail({ detail }: { detail: React.ReactNode }) {
         aria-label="Copy value"
       >
         {copied ? (
-          <Check className="size-3 text-[var(--status-success,var(--color-malachite,#64FFDA))]" />
+          <Check className="size-3 text-status-success-text" />
         ) : (
           <Copy className="size-3" />
         )}

@@ -1,4 +1,4 @@
-//! MZIZI GAUGE CARD — N3 brand, Dioxus. A Mzizi Roots component.
+//! MZIZI GAUGE CARD — N3 brand, Mzizi Roots. A Mzizi Roots component.
 //!
 //! The Rust sibling of `mzizi-gauge-card.tsx`: a 270° radial arc gauge with a value, a label
 //! and a line of context — the pattern from mukoko weather's metric cards. Same `data-slot`,
@@ -22,10 +22,10 @@
 //! view too, so the link from rendered markup back to the registry page does not depend on
 //! whether the data has arrived.
 
-use dioxus::prelude::*;
+use crate::node::{Node, el, render_to_string};
 
 /// The component's contract, in the clause grammar of the Mzizi language's `contract … end`
-/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). `mzizi-brand`'s contract suite
+/// block (mzizi-dev/mzizi `design/RFC-0006-contracts.md`). The crate's contract suite
 /// evaluates every clause against this component's server-rendered markup and fails on any
 /// clause it cannot evaluate.
 pub const CONTRACT: &str = r#"contract
@@ -73,10 +73,10 @@ impl GaugeMineral {
     #[must_use]
     pub const fn stroke(self) -> &'static str {
         match self {
-            Self::Cobalt => "var(--color-cobalt, #00B0FF)",
-            Self::Tanzanite => "var(--color-tanzanite, #B388FF)",
-            Self::Malachite => "var(--color-malachite, #64FFDA)",
-            Self::Gold => "var(--color-gold, #FFD740)",
+            Self::Cobalt => "var(--color-cobalt)",
+            Self::Tanzanite => "var(--color-tanzanite)",
+            Self::Malachite => "var(--color-malachite)",
+            Self::Gold => "var(--color-gold)",
             Self::Terracotta => "var(--color-terracotta)",
         }
     }
@@ -122,132 +122,181 @@ pub fn entrance_style(prefers_reduced_motion: bool) -> &'static str {
     }
 }
 
-/// Props for [`MziziGaugeCard`].
-#[derive(Props, Clone, PartialEq)]
+const ROOT: &str = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center shadow-soft transition-shadow hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+/// Props of this component.
+#[derive(Debug, Clone, PartialEq)]
 pub struct MziziGaugeCardProps {
     /// Renders the skeleton instead of the gauge.
-    #[props(default)]
     pub loading: bool,
     /// Icon before the label.
-    #[props(default)]
-    pub icon: Option<Element>,
+    pub icon: Option<Node>,
     /// What is measured, e.g. "UV index".
-    #[props(into)]
     pub label: String,
     /// The value in the middle of the arc, e.g. "7".
-    #[props(into)]
     pub value: String,
     /// How full the arc is, 0–100.
     pub percent: f64,
     /// Line of context under the label, e.g. "High".
-    #[props(default)]
     pub context: Option<String>,
     /// Classes for the context line; defaults to muted.
-    #[props(default)]
     pub context_class: Option<String>,
     /// A stroke colour that overrides `mineral`.
-    #[props(default)]
     pub stroke_color: Option<String>,
     /// The stroke mineral.
-    #[props(default)]
     pub mineral: GaugeMineral,
     /// Replaces the harness's `motion.prefersReduced`.
-    #[props(default)]
     pub prefers_reduced_motion: bool,
     /// Extra classes, appended last.
-    #[props(default)]
     pub class: String,
 }
 
+impl MziziGaugeCardProps {
+    /// With what it cannot do without; the rest is at its default.
+    #[must_use]
+    pub fn new(label: impl Into<String>, value: impl Into<String>, percent: f64) -> Self {
+        Self {
+            label: label.into(),
+            value: value.into(),
+            percent,
+            loading: false,
+            icon: None,
+            context: None,
+            context_class: None,
+            stroke_color: None,
+            mineral: GaugeMineral::default(),
+            prefers_reduced_motion: false,
+            class: String::new(),
+        }
+    }
+}
+
 /// A radial arc gauge card.
-#[component]
-pub fn MziziGaugeCard(props: MziziGaugeCardProps) -> Element {
+#[must_use]
+pub fn node(props: &MziziGaugeCardProps) -> Node {
     if props.loading {
-        return rsx! {
-            div {
-                "data-slot": "mzizi-gauge-card",
-                "data-portal": "https://mzizi.dev/components/mzizi-gauge-card",
-                "data-loading": "",
-                role: "article",
-                class: "flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 ring-1 ring-foreground/10",
-                div { class: "size-16 rounded-full bg-muted" }
-                div { class: "h-3 w-16 rounded bg-muted" }
-                div { class: "h-2.5 w-24 rounded bg-muted" }
-            }
-        };
+        return Node::from(
+            el("div")
+                .attr("data-slot", "mzizi-gauge-card")
+                .attr(
+                    "data-portal",
+                    "https://mzizi.dev/components/mzizi-gauge-card",
+                )
+                .attr("data-loading", "")
+                .attr("role", "article")
+                .class(
+                    "flex animate-pulse flex-col items-center gap-3 \
+                    rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
+                )
+                .child(el("div").class("size-16 rounded-full bg-muted"))
+                .child(el("div").class("h-3 w-16 rounded bg-muted"))
+                .child(el("div").class("h-2.5 w-24 rounded bg-muted")),
+        );
     }
     let color = props
         .stroke_color
-        .clone()
-        .unwrap_or_else(|| props.mineral.stroke().to_owned());
+        .as_deref()
+        .unwrap_or_else(|| props.mineral.stroke());
     let now = clamp_percent(props.percent).round();
-    let base = "flex flex-col items-center gap-2 rounded-[var(--radius-lg,14px)] bg-card p-4 text-center ring-1 ring-foreground/10 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]";
-    let root = if props.class.is_empty() {
-        base.to_owned()
+    let context_class = if props.context_class.is_some() {
+        "mt-1 text-sm"
     } else {
-        format!("{base} {}", props.class)
+        "mt-1 text-sm text-muted-foreground"
     };
-    let context_class = props
-        .context_class
-        .clone()
-        .unwrap_or_else(|| "text-muted-foreground".to_owned());
-    rsx! {
-        div {
-            "data-slot": "mzizi-gauge-card",
-            "data-portal": "https://mzizi.dev/components/mzizi-gauge-card",
-            "data-mineral": props.mineral.slug(),
-            role: "article",
-            style: entrance_style(props.prefers_reduced_motion),
-            class: "{root}",
-            div {
-                class: "relative flex shrink-0 items-center justify-center",
-                role: "meter",
-                "aria-valuenow": "{now}",
-                "aria-valuemin": "0",
-                "aria-valuemax": "100",
-                "aria-label": "{props.value}",
-                svg { width: "72", height: "72", view_box: "0 0 64 64", class: "overflow-visible", "aria-hidden": "true",
-                    circle {
-                        cx: "32",
-                        cy: "32",
-                        r: "{ARC_R}",
-                        fill: "none",
-                        class: "stroke-muted-foreground/15",
-                        stroke_width: "5",
-                        stroke_linecap: "round",
-                        stroke_dasharray: "{ARC_LEN} {ARC_C}",
-                        transform: "rotate(135 32 32)",
-                    }
-                    circle {
-                        cx: "32",
-                        cy: "32",
-                        r: "{ARC_R}",
-                        fill: "none",
-                        style: "stroke: {color};",
-                        class: "transition-all duration-500",
-                        stroke_width: "5",
-                        stroke_linecap: "round",
-                        stroke_dasharray: arc_dash(props.percent),
-                        transform: "rotate(135 32 32)",
-                    }
-                }
-                span { class: "absolute inset-0 flex items-center justify-center text-base font-bold text-foreground",
-                    "{props.value}"
-                }
-            }
-            div { class: "min-w-0",
-                div { class: "flex items-center justify-center gap-2",
-                    if let Some(icon) = &props.icon {
-                        span { class: "text-muted-foreground", "aria-hidden": "true", {icon} }
-                    }
-                    p { class: "text-sm font-medium text-muted-foreground", "{props.label}" }
-                }
-                if let Some(context) = &props.context {
-                    p { class: "mt-1 text-sm {context_class}", "{context}" }
-                }
-            }
-        }
-    }
+    Node::from(
+        el("div")
+            .attr("data-slot", "mzizi-gauge-card")
+            .attr(
+                "data-portal",
+                "https://mzizi.dev/components/mzizi-gauge-card",
+            )
+            .attr("data-mineral", props.mineral.slug())
+            .attr("role", "article")
+            .attr("style", entrance_style(props.prefers_reduced_motion))
+            .class(ROOT)
+            .extra_class(&props.class)
+            .child(
+                el("div")
+                    .class("relative flex shrink-0 items-center justify-center")
+                    .attr("role", "meter")
+                    .attr("aria-valuenow", now)
+                    .attr("aria-valuemin", "0")
+                    .attr("aria-valuemax", "100")
+                    .attr("aria-label", &props.value)
+                    .child(
+                        el("svg")
+                            .attr("width", "72")
+                            .attr("height", "72")
+                            .attr("viewBox", "0 0 64 64")
+                            .class("overflow-visible")
+                            .attr("aria-hidden", "true")
+                            .child(
+                                el("circle")
+                                    .attr("cx", "32")
+                                    .attr("cy", "32")
+                                    .attr("r", ARC_R)
+                                    .attr("fill", "none")
+                                    .class("stroke-muted-foreground/15")
+                                    .attr("stroke-width", "5")
+                                    .attr("stroke-linecap", "round")
+                                    .attr("stroke-dasharray", format_args!("{ARC_LEN} {ARC_C}"))
+                                    .attr("transform", "rotate(135 32 32)"),
+                            )
+                            .child(
+                                el("circle")
+                                    .attr("cx", "32")
+                                    .attr("cy", "32")
+                                    .attr("r", ARC_R)
+                                    .attr("fill", "none")
+                                    .attr("style", format_args!("stroke: {color};"))
+                                    .class("transition-all duration-500")
+                                    .attr("stroke-width", "5")
+                                    .attr("stroke-linecap", "round")
+                                    .attr("stroke-dasharray", arc_dash(props.percent))
+                                    .attr("transform", "rotate(135 32 32)"),
+                            ),
+                    )
+                    .child(
+                        el("span")
+                            .class(
+                                "absolute inset-0 flex items-center justify-center \
+                                text-base font-bold text-foreground",
+                            )
+                            .text(&props.value),
+                    ),
+            )
+            .child(
+                el("div")
+                    .class("min-w-0")
+                    .child(
+                        el("div")
+                            .class("flex items-center justify-center gap-2")
+                            .child(props.icon.as_ref().map(|icon| {
+                                el("span")
+                                    .class("text-muted-foreground")
+                                    .attr("aria-hidden", "true")
+                                    .child(icon)
+                            }))
+                            .child(
+                                el("p")
+                                    .class("text-sm font-medium text-muted-foreground")
+                                    .text(&props.label),
+                            ),
+                    )
+                    .child(props.context.as_ref().map(|context| {
+                        el("p")
+                            .class(context_class)
+                            .extra_class(props.context_class.as_deref().unwrap_or_default())
+                            .text(context)
+                    })),
+            ),
+    )
+}
+
+/// Render it to an HTML string.
+#[must_use]
+pub fn render(props: &MziziGaugeCardProps) -> String {
+    render_to_string(&[node(props)])
 }
 
 #[cfg(test)]

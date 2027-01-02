@@ -55,8 +55,8 @@ export interface BunduApp {
   name: string
   href: string
   icon: LucideIcon
-  /** The palette tone behind its icon: the brand's own mineral. */
-  tone: "cobalt" | "tanzanite" | "malachite" | "terracotta" | "baobab"
+  /** The palette tone of its icon: the colour its brand has in the brand data. */
+  tone: "cobalt" | "tanzanite" | "malachite" | "gold" | "baobab" | "river" | "storm"
   /** "invited" for an app people join only when they are asked in. */
   audience: "everyone" | "invited"
 }
@@ -67,7 +67,7 @@ export const BUNDU_APPS: readonly BunduApp[] = [
     name: "Mukoko News",
     href: "https://news.mukoko.com",
     icon: NewspaperIcon,
-    tone: "tanzanite",
+    tone: "cobalt",
     audience: "everyone",
   },
   {
@@ -75,7 +75,7 @@ export const BUNDU_APPS: readonly BunduApp[] = [
     name: "Mukoko Weather",
     href: "https://weather.mukoko.com",
     icon: CloudSunIcon,
-    tone: "cobalt",
+    tone: "river",
     audience: "everyone",
   },
   {
@@ -91,7 +91,7 @@ export const BUNDU_APPS: readonly BunduApp[] = [
     name: "Mukoko Kweli",
     href: "https://kweli.mukoko.com",
     icon: ShieldCheckIcon,
-    tone: "malachite",
+    tone: "tanzanite",
     audience: "everyone",
   },
   {
@@ -99,7 +99,7 @@ export const BUNDU_APPS: readonly BunduApp[] = [
     name: "Mukoko Lingo",
     href: "https://lingo.mukoko.com",
     icon: BookOpenIcon,
-    tone: "cobalt",
+    tone: "storm",
     audience: "everyone",
   },
   {
@@ -107,7 +107,7 @@ export const BUNDU_APPS: readonly BunduApp[] = [
     name: "BushTrade",
     href: "https://www.bushtrade.co.zw",
     icon: ShoppingBagIcon,
-    tone: "terracotta",
+    tone: "gold",
     audience: "everyone",
   },
   {
@@ -224,15 +224,6 @@ const INLINE_LINK = cn(
 
 const HEADING =
   "font-sans text-[0.875rem] leading-[1.5] font-semibold tracking-widest text-muted-foreground uppercase"
-
-/** Whole class names, so that Tailwind finds them. */
-const TONES: Record<BunduApp["tone"], string> = {
-  cobalt: "text-(--color-cobalt)",
-  tanzanite: "text-(--color-tanzanite)",
-  malachite: "text-(--color-malachite)",
-  terracotta: "text-(--color-terracotta)",
-  baobab: "text-(--color-baobab)",
-}
 
 /** `{name}` in a text becomes what `parts` holds for it. */
 function fill(text: string, parts: Record<string, React.ReactNode>) {
@@ -368,7 +359,8 @@ export function MziziFooter({
                 <>
                   <Icon
                     aria-hidden="true"
-                    className={cn("size-[24px] shrink-0", TONES[app.tone])}
+                    className="size-[24px] shrink-0"
+                    style={{ color: `var(--color-${app.tone})` }}
                   />
                   <span className="min-w-0">
                     <span className={cn("block font-medium text-foreground", TEXT)}>
@@ -395,7 +387,7 @@ export function MziziFooter({
                     <a
                       href={app.href}
                       data-app={app.id}
-                      className={cn(tile, "border-border transition-colors hover:bg-muted", FOCUS)}
+                      className={cn(tile, "border-border transition-colors hover:bg-foreground/6", FOCUS)}
                     >
                       {inner}
                     </a>

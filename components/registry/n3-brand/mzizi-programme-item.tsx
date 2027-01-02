@@ -25,10 +25,10 @@ interface MziziProgrammeItemProps {
 }
 
 const mineralColors: Record<string, string> = {
-  malachite: "var(--color-malachite,#64FFDA)",
-  cobalt: "var(--color-cobalt,#00B0FF)",
-  gold: "var(--color-gold,#FFD740)",
-  tanzanite: "var(--color-tanzanite,#B388FF)",
+  malachite: "var(--color-malachite)",
+  cobalt: "var(--color-cobalt)",
+  gold: "var(--color-gold)",
+  tanzanite: "var(--color-tanzanite)",
   terracotta: "var(--color-terracotta)",
 }
 

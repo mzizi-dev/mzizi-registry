@@ -3,7 +3,7 @@
   "name": "app/chat-message",
   "title": "ChatMessage",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "One message in a chat, between people or with an assistant: who wrote it in words, what it says, when, how it is doing, and room for attachments and actions.",
   "implementations": {
@@ -17,7 +17,10 @@
       "registry": "mzizi-chat-message",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-chat-message",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [
@@ -204,7 +207,7 @@
     {
       "say": "Its files are shown.",
       "state": "other",
-      "select": "[data-slot=\"message-attachments\"] #f",
+      "select": "[data-slot=\"message-attachments\"] [id=\"f\"]",
       "count": 1
     },
     {
@@ -217,7 +220,7 @@
     {
       "say": "An answer has its actions.",
       "state": "answer",
-      "select": "[data-slot=\"message-actions\"] #c",
+      "select": "[data-slot=\"message-actions\"] [id=\"c\"]",
       "count": 1
     }
   ]

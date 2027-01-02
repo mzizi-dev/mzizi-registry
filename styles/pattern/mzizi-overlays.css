@@ -1,0 +1,441 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-overlays.css: the Mzizi look of what opens over a page: a dialog, a sheet,
+ * a drawer, an action sheet, a popover, a menu and a tooltip.
+ *
+ * It targets the attributes that their Rust builds emit, and reads values only from
+ * tokens.css. Load it once in the app's global stylesheet, beside mzizi-theme.css,
+ * which draws their buttons. The React builds share some of these names and bring
+ * their own look, so every rule here starts at something only a Rust build has.
+ * Nothing is loaded.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --destructive-text --elevation-lg
+ *   --elevation-soft --font-family-sans --font-family-serif --foreground --fs-body
+ *   --fs-h3 --fs-h5 --fs-small --lh-h3 --lh-h5 --muted-foreground --popover
+ *   --popover-foreground --r-base --r-dialog --r-full --r-md --ring --scrim
+ *   --size-control
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="dialog"],
+[data-slot="sheet"],
+[data-slot="drawer"],
+[data-slot="mzizi-action-sheet"],
+[data-slot="popover"],
+[data-slot="dropdown-menu"] { display: contents; }
+
+/* ── A box over the page ──────────────────────────────────────────────────── */
+
+dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="drawer-content"], [data-slot="action-sheet-content"]) {
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0; /* mzizi-spacing-exempt: each part carries its own inset, so the middle can scroll to the edge */
+  overflow: hidden;
+  border: 0;
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-family-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+  /* The soft one turns into a thin edge where the device asks for more contrast. */
+  box-shadow: var(--elevation-soft), var(--elevation-lg);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  &::backdrop { background-color: var(--scrim); }
+  &[open] { display: flex; }
+  &:popover-open { display: flex; }
+
+  & :is([data-slot="dialog-header"], [data-slot="sheet-header"], [data-slot="drawer-header"]) {
+    display: grid;
+    flex: none;
+    gap: 0.4375rem;
+    padding: 1.3125rem 1.0625rem 0; /* mzizi-spacing-exempt: what is under it brings its own inset */
+    /* The name is clear of the close button, and what is under it has the whole width. */
+    &:not(:last-child):has(~ button:last-child) > :first-child { padding-inline-end: 2.8125rem; }
+    &:has(> [data-hidden]:only-child) { padding-block-start: 0; } /* mzizi-spacing-exempt: nothing in it is shown */
+  }
+  & :is([data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="drawer-title"]) {
+    margin: 0;
+    font-family: var(--font-family-serif);
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: var(--lh-h3);
+    text-wrap: balance;
+  }
+  & :is([data-slot="dialog-description"], [data-slot="sheet-description"], [data-slot="drawer-description"]) {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--fs-body);
+  }
+  & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1.0625rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    & > :first-child { margin-block-start: 0; }
+    & > :last-child { margin-block-end: 0; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  }
+  /* The way on is the last one: under a thumb on a phone, at the end of the row on a desktop. */
+  & :is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) {
+    display: flex;
+    flex: none;
+    flex-direction: column-reverse;
+    gap: 0.5625rem;
+    margin-block-start: auto;
+    padding: 1.0625rem;
+    @media (min-width: 40rem) { flex-flow: row wrap; justify-content: flex-end; }
+  }
+  & :is([data-slot="dialog-body"], [data-slot="sheet-body"], [data-slot="drawer-body"]) + :is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) { padding-block-start: 0; } /* mzizi-spacing-exempt: the body above it brings its own inset */
+  [data-slot="dialog-close"],
+  [data-slot="sheet-close"],
+  [data-slot="drawer-close"] {
+    position: absolute;
+    inset-block-start: 0.5625rem;
+    inset-inline-end: 0.5625rem;
+    display: grid;
+    place-items: center;
+    min-width: 2.8125rem;
+    min-height: 2.8125rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: one icon in the middle of a 45px box */
+    border: 0;
+    border-radius: var(--r-full);
+    background: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); } }
+  }
+  & [data-hidden] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 40rem) {
+    & :is([data-slot="dialog-header"], [data-slot="sheet-header"]) { padding: 1.75rem 1.75rem 0; } /* mzizi-spacing-exempt: what is under it brings its own inset */
+    & :is([data-slot="dialog-body"], [data-slot="sheet-body"]) { padding: 1.3125rem 1.75rem 1.75rem; }
+    & :is([data-slot="dialog-footer"], [data-slot="sheet-footer"]) { padding: 1.3125rem 1.75rem 1.75rem; }
+  }
+}
+
+/* In the middle of the screen. */
+dialog[data-slot="dialog-content"] {
+  /* A phone's width goes to what is in it. */
+  width: calc(100% - 1.3125rem);
+  max-width: 28rem;
+  height: fit-content;
+  max-height: 85dvh;
+  border-radius: var(--r-dialog);
+}
+
+/* Against an edge of the screen. */
+dialog[data-slot="sheet-content"] {
+  width: calc(100% - 2.1875rem);
+  max-width: 24rem;
+  height: 100dvh;
+  max-height: none;
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); /* mzizi-spacing-exempt: the phone's own edge; each part carries its own inset */
+  &[data-side="right"] { inset: 0 0 0 auto; margin: 0; border-start-start-radius: var(--r-dialog); border-end-start-radius: var(--r-dialog); }
+  &[data-side="left"] { inset: 0 auto 0 0; margin: 0; border-start-end-radius: var(--r-dialog); border-end-end-radius: var(--r-dialog); }
+  &:dir(rtl)[data-side="right"] { inset: 0 auto 0 0; }
+  &:dir(rtl)[data-side="left"] { inset: 0 0 0 auto; }
+  &:is([data-side="top"], [data-side="bottom"]) { width: 100%; max-width: none; height: fit-content; max-height: 85dvh; margin: 0; }
+  &[data-side="top"] { inset: 0 0 auto; border-radius: 0 0 var(--r-dialog) var(--r-dialog); }
+  &[data-side="bottom"] { inset: auto 0 0; border-radius: var(--r-dialog) var(--r-dialog) 0 0; }
+}
+
+/* At the bottom of a phone. */
+dialog:is([data-slot="drawer-content"], [data-slot="action-sheet-content"]) {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 35rem;
+  height: fit-content;
+  max-height: 85dvh;
+  margin: 0 auto;
+  padding-block-end: env(safe-area-inset-bottom, 0px); /* mzizi-spacing-exempt: the phone's own edge; each part carries its own inset */
+  border-radius: var(--r-dialog) var(--r-dialog) 0 0;
+}
+dialog[data-slot="action-sheet-content"] {
+  gap: 0.4375rem;
+  padding: 0.5625rem 0.5625rem calc(0.5625rem + env(safe-area-inset-bottom, 0px)); /* mzizi-spacing-exempt: each action carries its own inset */
+  @media (min-width: 48rem) { inset: 0; max-width: 21rem; margin: auto; padding-bottom: 0.5625rem; border-radius: var(--r-dialog); /* mzizi-spacing-exempt: each action carries its own inset */ }
+  & > [data-slot="button"] { flex: none; }
+}
+[data-slot="action-sheet-title"] {
+  margin: 0;
+  padding: 0.5625rem 0.875rem 0; /* mzizi-spacing-exempt: in line with the words of the actions */
+  color: var(--muted-foreground);
+  font: 600 var(--fs-small)/1.5 var(--font-family-sans);
+}
+[data-slot="action-sheet-list"] {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers; each action carries its own inset */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+/* A label is never cut. A button wider than its place goes on to a second line, as when a person sets
+   large text. Outside the layer, because the button's own look is; not for a build that brings classes. */
+:is([data-slot="dialog-footer"], [data-slot="sheet-footer"], [data-slot="drawer-footer"]) > [data-slot="button"]:not([class], [data-size^="icon"]) {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--size-control);
+  padding-block: 0.4375rem; /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+  white-space: normal;
+}
+
+/* ── A box beside its button ──────────────────────────────────────────────── */
+
+[popover]:is([data-slot="popover-content"], [data-slot="dropdown-menu-content"]) {
+  box-sizing: border-box;
+  flex-direction: column;
+  max-width: calc(100% - 1.3125rem);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--r-base);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-family-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+  box-shadow: var(--elevation-soft), var(--elevation-lg);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  &:popover-open { display: flex; }
+}
+/* A quiet fill and a button step up from the box they lie in, so neither is lost in dark. A card does so in its own sheet. */
+@layer components {
+  :where(dialog:is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="drawer-content"], [data-slot="action-sheet-content"]), [popover]:is([data-slot="popover-content"], [data-slot="dropdown-menu-content"])) {
+    --muted: color-mix(in oklab, var(--foreground) 9%, var(--popover));
+    --secondary: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+    --border-control: color-mix(in oklab, var(--foreground) 62%, var(--popover));
+  }
+}
+/* In the middle of the screen, until the browser can tie it to its button. */
+[data-slot="popover-content"][popover] {
+  gap: 0.875rem;
+  width: 20.25rem;
+  max-height: 85dvh;
+  padding: 1.3125rem;
+}
+[data-slot="popover-content"][popover] {
+  [data-slot="popover-header"] { display: grid; gap: 0.4375rem; &:has(> [data-hidden]:only-child) { position: absolute; } }
+  [data-slot="popover-title"] { margin: 0; font-family: var(--font-family-serif); font-size: var(--fs-h5); font-weight: 600; line-height: var(--lh-h5); }
+  [data-slot="popover-description"] { margin: 0; color: var(--muted-foreground); }
+  [data-slot="popover-body"] { & > :first-child { margin-block-start: 0; } & > :last-child { margin-block-end: 0; } }
+  [data-hidden] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@supports (position-area: block-end) {
+  [data-slot="popover-content"][popover] {
+    inset: auto;
+    margin: 0.4375rem; /* mzizi-spacing-exempt: the room between a button and its own box */
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    &[data-side="bottom"] { position-area: block-end; &[data-align="start"] { position-area: block-end span-inline-end; margin-inline: 0; } &[data-align="end"] { position-area: block-end span-inline-start; margin-inline: 0; } }
+    &[data-side="top"] { position-area: block-start; &[data-align="start"] { position-area: block-start span-inline-end; margin-inline: 0; } &[data-align="end"] { position-area: block-start span-inline-start; margin-inline: 0; } }
+    &[data-side="right"] { position-area: inline-end; position-try-fallbacks: flip-inline, block-end, block-start; }
+    &[data-side="left"] { position-area: inline-start; position-try-fallbacks: flip-inline, block-end, block-start; }
+  }
+}
+
+/* A menu is at the bottom of a phone, and under its button on a wider screen. */
+[data-slot="dropdown-menu-content"][popover] {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0.4375rem 0.4375rem calc(0.4375rem + env(safe-area-inset-bottom, 0px)); /* mzizi-spacing-exempt: each item carries its own inset */
+  border-radius: var(--r-dialog) var(--r-dialog) 0 0;
+  &::backdrop { background-color: var(--scrim); }
+}
+@supports (position-area: block-end) {
+  @media (min-width: 48rem) {
+    [data-slot="dropdown-menu-content"][popover] {
+      inset: auto;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      width: max-content;
+      min-width: 12rem;
+      max-width: 21rem;
+      max-height: 24rem;
+      margin-block: 0.3125rem; /* mzizi-spacing-exempt: a hair of room between a button and its own list */
+      padding-bottom: 0.4375rem; /* mzizi-spacing-exempt: each item carries its own inset */
+      border-radius: var(--r-base);
+      &::backdrop { display: none; }
+    }
+  }
+}
+[popover] [data-slot="dropdown-menu-group"] {
+  display: grid;
+  &:not(:first-child) { margin-block-start: 0.4375rem; padding-block-start: 0.4375rem; border-block-start: 1px solid var(--border); /* mzizi-spacing-exempt: a line between two groups of items */ }
+}
+[popover] [data-slot="dropdown-menu-label"] {
+  padding: 0.5625rem 0.875rem 0.3125rem; /* mzizi-spacing-exempt: in line with the words of the items */
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+[popover] [data-slot="dropdown-menu-empty"],
+[data-slot="action-sheet-empty"] {
+  margin: 0;
+  padding: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* ── One thing to do ──────────────────────────────────────────────────────── */
+
+[popover] [data-slot="dropdown-menu-item"],
+[data-slot="action-sheet-item"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: 2.8125rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.4375rem 0.875rem;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration-line: none;
+  cursor: pointer;
+  & > svg { display: block; flex: none; width: 1.3125rem; height: 1.3125rem; }
+  &[data-variant="destructive"] { color: var(--destructive-text); }
+  &:disabled { color: var(--muted-foreground); cursor: default; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (hover: hover) { &:not(:disabled):hover { background-color: color-mix(in oklab, currentcolor 8%, transparent); } }
+}
+@media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
+  [popover] [data-slot="dropdown-menu-item"] { min-height: 2.25rem; }
+}
+[data-slot="dropdown-menu-text"],
+[data-slot="action-sheet-text"] { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+[data-slot="dropdown-menu-note"],
+[data-slot="action-sheet-note"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+[popover] [data-slot="dropdown-menu-shortcut"],
+[data-slot="action-sheet-shortcut"] {
+  flex: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: var(--fs-small);
+  /* A phone has no such keys. */
+  @media (pointer: coarse) or (width < 40rem) { display: none; }
+}
+
+/* ── A few words about a control ──────────────────────────────────────────── */
+
+[data-slot="tooltip"] { position: relative; display: inline-flex; max-width: 100%; }
+[data-slot="tooltip"] > [data-slot="tooltip-content"] {
+  position: absolute;
+  z-index: 50;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(20.25rem, 100vw - 1.3125rem);
+  padding: 0.4375rem 0.75rem; /* mzizi-spacing-exempt: one short line of words */
+  border-radius: var(--r-md);
+  background-color: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-family-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  opacity: 0;
+  @media (forced-colors: active) { outline: 1px solid; }
+  /* The mouse can cross to the words without losing them. */
+  &::before { content: ""; position: absolute; inset: -0.5625rem; z-index: -1; }
+}
+[data-slot="tooltip"]:not([data-quiet]) {
+  &:has(:focus-visible) > [data-slot="tooltip-content"] { visibility: visible; opacity: 1; }
+  @media (hover: hover) {
+    &:hover > [data-slot="tooltip-content"] { visibility: visible; opacity: 1; transition: opacity 100ms ease-out 300ms, visibility 0s 300ms; }
+  }
+}
+[data-slot="tooltip"][data-side="top"] > [data-slot="tooltip-content"] { inset-block-end: calc(100% + 0.4375rem); inset-inline-start: 50%; transform: translateX(-50%); &:dir(rtl) { transform: translateX(50%); } }
+[data-slot="tooltip"][data-side="bottom"] > [data-slot="tooltip-content"] { inset-block-start: calc(100% + 0.4375rem); inset-inline-start: 50%; transform: translateX(-50%); &:dir(rtl) { transform: translateX(50%); } }
+[data-slot="tooltip"][data-side="right"] > [data-slot="tooltip-content"] { inset-block-start: 50%; inset-inline-start: calc(100% + 0.4375rem); transform: translateY(-50%); }
+[data-slot="tooltip"][data-side="left"] > [data-slot="tooltip-content"] { inset-block-start: 50%; inset-inline-end: calc(100% + 0.4375rem); transform: translateY(-50%); }
+/* Where the browser can, the words turn to the side with room and stay on the screen. */
+@supports (anchor-scope: --mzizi-tooltip) {
+  [data-slot="tooltip"] { position: static; anchor-name: --mzizi-tooltip; anchor-scope: --mzizi-tooltip; }
+  [data-slot="tooltip"][data-side] > [data-slot="tooltip-content"] {
+    position: fixed;
+    inset: auto;
+    margin: 0.4375rem;
+    transform: none;
+    position-anchor: --mzizi-tooltip;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+  [data-slot="tooltip"][data-side="top"] > [data-slot="tooltip-content"] { position-area: block-start; }
+  [data-slot="tooltip"][data-side="bottom"] > [data-slot="tooltip-content"] { position-area: block-end; }
+  [data-slot="tooltip"][data-side="right"] > [data-slot="tooltip-content"] { position-area: inline-end; }
+  [data-slot="tooltip"][data-side="left"] > [data-slot="tooltip-content"] { position-area: inline-start; }
+}
+
+/* ── The button that opens a command palette ──────────────────────────────── */
+
+@layer components {
+  [data-slot="quick-search"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.8125rem;
+    margin: 0;
+    padding: 0.3125rem 0.875rem;
+    border: 0;
+    border-radius: var(--r-full);
+    background-color: var(--background);
+    color: var(--muted-foreground);
+    font-family: var(--font-family-sans);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--border-control);
+    @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+    & > svg { flex: none; width: 1.3125rem; height: 1.3125rem; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (hover: hover) { &:hover { color: var(--foreground); } }
+  }
+  [data-qs-text] { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  /* The keys are for a keyboard: a phone gives their room to the words. */
+  [data-qs-kbd] { display: none; flex: none; color: inherit; font: inherit; }
+  @media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
+    [data-slot="quick-search"] { min-height: 2.25rem; }
+    [data-qs-kbd] { display: inline; }
+  }
+}
+
+/* ── Opening ──────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-slot="dialog-content"] { animation: overlay-in 180ms ease-out; }
+  [popover]:is([data-slot="popover-content"], [data-slot="dropdown-menu-content"]) { animation: overlay-in 120ms ease-out; }
+  dialog:is([data-slot="drawer-content"], [data-slot="action-sheet-content"]),
+  dialog[data-slot="sheet-content"][data-side="bottom"] { animation: overlay-up 200ms ease-out; }
+  dialog[data-slot="sheet-content"][data-side="top"] { animation: overlay-down 200ms ease-out; }
+  dialog[data-slot="sheet-content"]:is([data-side="right"], [data-side="left"]) { animation: overlay-side 200ms ease-out; }
+}
+@keyframes overlay-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes overlay-up { from { opacity: 0; transform: translateY(35px); } }
+@keyframes overlay-down { from { opacity: 0; transform: translateY(-35px); } }
+@keyframes overlay-side { from { opacity: 0; } }

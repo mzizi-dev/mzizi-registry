@@ -1,16 +1,20 @@
 //! The registry's contracts, evaluated on the Mzizi Roots builds in `mzizi_roots::components`.
 //!
-//! Every contract that declares a `.rs` build whose file is in `mzizi-roots` (listed in
-//! `mzizi-rs/crate-for-file.json`) is evaluated here, with the shared evaluator in
-//! `mzizi-rs/contract-eval/`. Each state the contract declares is rendered with `render`, then
+//! Every contract that declares a `.rs` build with no class of its own (`common/unstyled.rs`) is
+//! evaluated here, with the shared evaluator in
+//! `mzizi-rs/crates/mzizi-roots/src/contract.rs`. Each state the contract declares is rendered with `render`, then
 //! every clause, check and the CSP rule is held to the markup.
 //!
-//! One rule differs from the styled builds, and it is the owner's (#708): a Roots build carries no
-//! class names, so a clause or check that asserts a class cannot hold here. Those are dropped
+//! The builds that write their own Tailwind classes are in `contracts_styled.rs`.
+//!
+//! One rule differs from those, and it is the owner's (#708): an unstyled build carries no class
+//! names, so a clause or check that asserts a class cannot hold here. Those are dropped
 //! before evaluation: a `class contains` clause, and a check whose selector names a class. The
 //! styled builds (`.tsx`, `.astro`) keep them in the same contract file. The rule that replaces
 //! them is `components::no_default_build_writes_a_class_attribute`, in `tests/components.rs`.
-//! Density rows measure class-declared sizes, so they are not evaluated here either.
+//! A `min_height` clause and a density row measure class-declared sizes, so they are not evaluated
+//! here either: the sizes of a Roots build are in its pattern sheet, and
+//! `__tests__/pattern/pattern-css.test.ts` measures them there.
 //!
 //! A clause this suite cannot evaluate fails (RFC-0006, FM-12).
 
@@ -18,18 +22,31 @@ use std::cell::RefCell;
 use std::fs;
 use std::path::PathBuf;
 
-use mzizi_roots::components::{alert, badge, card, markdown_renderer, safe_area_frame, site_icon};
+use mzizi_roots::components::{
+    alert, badge, card, chat_message, markdown_renderer, safe_area_frame, section_error_boundary,
+    site_icon,
+};
 use mzizi_roots::node::Node;
 use serde_json::Value;
 
+#[path = "common/asked.rs"]
+mod asked;
+#[path = "common/events.rs"]
+mod events;
+#[path = "common/families.rs"]
+mod families;
+#[path = "common/family.rs"]
+mod family;
 #[path = "common/map.rs"]
 mod map;
 #[path = "common/payment.rs"]
 mod payment;
 
-#[path = "../../../contract-eval/contract_eval.rs"]
-mod contract_eval;
-use contract_eval::{Case, Rendered, select};
+#[path = "common/unstyled.rs"]
+mod unstyled_builds;
+use unstyled_builds::UNSTYLED;
+
+use mzizi_roots::contract::{Case, Rendered, dress, select, sheet_min_heights};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -71,8 +88,10 @@ const RENDERED: &[&str] = &[
     "alert",
     "badge",
     "card",
+    "mzizi-chat-message",
     "markdown-renderer",
     "safe-area-frame",
+    "section-error-boundary",
     "site-icon",
 ];
 
@@ -105,10 +124,50 @@ fn render_state(registry: &str) -> String {
                 Some("sm") => card::CardSize::Sm,
                 _ => card::CardSize::Default,
             },
+            edge: match prop("edge").as_deref() {
+                Some("line-lift") => card::CardEdge::LineLift,
+                Some("line") => card::CardEdge::Line,
+                _ => card::CardEdge::Lift,
+            },
+            tone: prop("tone").unwrap_or_default(),
             loading: flag("loading"),
             class: class(),
             children: slot_children(),
         }),
+        "mzizi-chat-message" => {
+            use chat_message::{MessageFrom, MessageReceipt, RenderProps};
+            let from = match prop("from").as_deref() {
+                Some("me") => MessageFrom::Me,
+                Some("other") => MessageFrom::Other,
+                Some("assistant") => MessageFrom::Assistant,
+                _ => panic!("unknown speaker in contract"),
+            };
+            let mut props = RenderProps::new(from, prop("name").unwrap(), slot_children());
+            props.show_name = STATE.with(|s| s.borrow()["props"]["showName"].as_bool());
+            props.receipt = prop("receipt")
+                .as_deref()
+                .and_then(MessageReceipt::from_slug);
+            props.receipt_label = prop("receiptLabel");
+            props.time = prop("time");
+            props.datetime = prop("datetime");
+            props.message = prop("message");
+            if from == MessageFrom::Other {
+                props.attachments = vec![Node::element(
+                    "a",
+                    &[("href", "/f"), ("id", "f")],
+                    vec![Node::text("Photo")],
+                )];
+            }
+            if from == MessageFrom::Assistant {
+                props.children = vec![Node::element("p", &[], vec![Node::text("In November.")])];
+                props.actions = vec![Node::element(
+                    "button",
+                    &[("type", "button"), ("id", "c")],
+                    vec![Node::text("Copy")],
+                )];
+            }
+            chat_message::render(&props)
+        }
         "markdown-renderer" => {
             let heading_base = STATE.with(|s| s.borrow()["props"]["headingBase"].as_u64());
             markdown_renderer::render(&markdown_renderer::RenderProps {
@@ -147,6 +206,36 @@ fn render_state(registry: &str) -> String {
                 class: class(),
             })
         }
+        "section-error-boundary" => {
+            use section_error_boundary::{RenderProps, Size, State, hold};
+            let mut props = RenderProps::new(prop("section").unwrap());
+            if prop("size").as_deref() == Some("inline") {
+                props.size = Size::Inline;
+            }
+            props.plain = prop("look").as_deref() == Some("plain");
+            if let Some(level) = STATE.with(|s| s.borrow()["props"]["level"].as_u64()) {
+                props.level = u8::try_from(level).unwrap();
+            }
+            props.title = prop("title");
+            props.message = prop("message");
+            if let Some(label) = prop("retryLabel") {
+                props.retry_label = label;
+            }
+            if let Some(href) = prop("retryHref") {
+                props.retry_href = href;
+            }
+            let part = match prop("state").as_deref() {
+                Some("failed") => Err(State::Failed),
+                Some("missing") => Err(State::Missing),
+                None => Ok(Node::element(
+                    "p",
+                    &[("id", "part")],
+                    vec![Node::text("Three events this week")],
+                )),
+                Some(other) => panic!("unknown state `{other}`"),
+            };
+            mzizi_roots::node::render_to_string(&[hold(&props, part, |state| *state)])
+        }
         "site-icon" => site_icon::render(&site_icon::RenderProps {
             name: prop("name").expect("site-icon: name"),
             title: prop("title"),
@@ -154,7 +243,12 @@ fn render_state(registry: &str) -> String {
         }),
         other => STATE
             .with(|s| {
-                payment::render(other, &s.borrow()).or_else(|| map::render(other, &s.borrow()))
+                payment::render(other, &s.borrow())
+                    .or_else(|| map::render(other, &s.borrow()))
+                    .or_else(|| events::render(other, &s.borrow()))
+                    .or_else(|| families::render(other, &s.borrow()))
+                    .or_else(|| family::render(other, &s.borrow()))
+                    .or_else(|| asked::render(other, &s.borrow()))
             })
             .unwrap_or_else(|| panic!("no Roots renderer for `{other}.rs`")),
     }
@@ -164,16 +258,18 @@ fn leak(s: &str) -> &'static str {
     Box::leak(s.to_owned().into_boxed_str())
 }
 
-/// The contract text with its class clauses removed: `class contains …` on a `when` or a bare line.
+/// The contract text without the clauses that read a class: `class contains …`, on a `when` or a
+/// bare line, and `min_height`.
 fn unstyled(contract: &str) -> String {
     contract
         .lines()
-        .filter(|line| !line.contains("class contains"))
+        .filter(|line| !line.contains("class contains") && !line.contains("\" min_height "))
         .collect::<Vec<_>>()
         .join("\n")
 }
 
-/// Whether a selector names a class, outside its quoted values (`a[href="https://x.y"]` does not).
+/// Whether a selector names a class, as `.x` or as `[class*="x"]`, outside its quoted values
+/// (`a[href="https://x.y"]` does not).
 fn names_a_class(selector: &str) -> bool {
     let mut unquoted = String::new();
     let mut quoted = false;
@@ -184,7 +280,7 @@ fn names_a_class(selector: &str) -> bool {
             _ => {}
         }
     }
-    unquoted.contains('.')
+    unquoted.contains('.') || unquoted.contains("[class")
 }
 
 fn state_names(contract: &Value, which: Option<&str>) -> Vec<String> {
@@ -257,26 +353,6 @@ fn run_check(name: &str, contract: &Value, case: &Case, check: &Value) {
     }
 }
 
-/// The Roots builds: the `.rs` files `mzizi-rs/crate-for-file.json` places in `mzizi-roots`.
-fn roots_registry_names() -> Vec<String> {
-    let map: Value = serde_json::from_str(
-        &fs::read_to_string(repo().join("mzizi-rs/crate-for-file.json")).unwrap(),
-    )
-    .unwrap();
-    map.as_object()
-        .unwrap()
-        .iter()
-        .filter(|(_, krate)| krate.as_str() == Some("mzizi-roots"))
-        .map(|(path, _)| {
-            path.rsplit('/')
-                .next()
-                .unwrap()
-                .trim_end_matches(".rs")
-                .to_owned()
-        })
-        .collect()
-}
-
 /// Every contract file (`contracts/<family>/<name>.contract.json`).
 fn contract_files() -> Vec<Value> {
     let mut out = Vec::new();
@@ -296,15 +372,29 @@ fn contract_files() -> Vec<Value> {
     out
 }
 
-/// Every contract that declares a Roots build, with its registry name.
+/// The heights the pattern sheets give, which a Roots build is drawn with.
+fn sheet_heights() -> Vec<(String, u32)> {
+    let mut sheets: Vec<PathBuf> = fs::read_dir(repo().join("styles/pattern"))
+        .unwrap()
+        .filter_map(Result::ok)
+        .map(|f| f.path())
+        .filter(|f| f.extension().is_some_and(|e| e == "css"))
+        .collect();
+    sheets.sort();
+    sheets
+        .iter()
+        .flat_map(|f| sheet_min_heights(&fs::read_to_string(f).unwrap()))
+        .collect()
+}
+
+/// Every contract that declares an unstyled build, with its registry name.
 fn roots_contracts() -> Vec<(String, Value)> {
-    let roots = roots_registry_names();
     contract_files()
         .into_iter()
         .filter_map(|c| {
             let registry = c["implementations"]["rs"]["registry"].as_str()?.to_owned();
-            roots
-                .contains(&registry)
+            UNSTYLED
+                .contains(&registry.as_str())
                 .then(|| (c["name"].as_str().unwrap().to_owned(), c))
         })
         .collect()
@@ -324,7 +414,11 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
         assert!(
             RENDERED.contains(&registry)
                 || payment::RENDERED.contains(&registry)
-                || map::RENDERED.contains(&registry),
+                || map::RENDERED.contains(&registry)
+                || events::RENDERED.contains(&registry)
+                || families::RENDERED.iter().any(|(name, _)| *name == registry)
+                || family::RENDERED.iter().any(|(name, _)| *name == registry)
+                || asked::RENDERED.contains(&registry),
             "{name}: `{registry}.rs` has no Roots renderer"
         );
         assert!(
@@ -334,23 +428,47 @@ fn every_roots_build_a_contract_declares_has_a_renderer_and_a_contract() {
     }
 }
 
+/// Whether the contract itself says that the component draws nothing of its own in a state: a check
+/// that its own `data-slot` is absent there. Every other state has to carry that slot.
+fn draws_nothing_of_its_own(contract: &Value, state: &str) -> bool {
+    let name = contract["name"].as_str().unwrap();
+    let slot = format!("[data-slot=\"{}\"]", name.rsplit('/').next().unwrap());
+    contract["checks"].as_array().unwrap().iter().any(|check| {
+        check["state"] == state && check["absent"] == true && check["select"] == slot.as_str()
+    })
+}
+
 #[test]
 fn every_roots_build_keeps_its_contract_in_every_state() {
+    let heights = sheet_heights();
+    let drawn = |html: &str| {
+        let mut rendered = Rendered::from_html(html);
+        dress(&mut rendered, &heights);
+        rendered
+    };
     for (name, c) in roots_contracts() {
         let registry = c["implementations"]["rs"]["registry"]
             .as_str()
             .unwrap()
             .to_owned();
-        let states = c["states"]
-            .as_object()
-            .unwrap()
-            .iter()
-            .map(|(state, body)| {
-                STATE.with(|s| *s.borrow_mut() = body.clone());
-                (leak(state), Rendered::from_html(&render_state(&registry)))
-            })
-            .collect();
-        let case = Case {
+        let mut states = Vec::new();
+        // The part draws something, such as the page's own words, but not itself.
+        let mut bare = Vec::new();
+        // A state that draws nothing has no root to hold a clause to. It is held to its own
+        // checks, which must all say that something is absent.
+        let mut nothing = Vec::new();
+        for (state, body) in c["states"].as_object().unwrap() {
+            STATE.with(|s| *s.borrow_mut() = body.clone());
+            let html = render_state(&registry);
+            if html.is_empty() {
+                nothing.push(state.clone());
+            } else if draws_nothing_of_its_own(&c, state) {
+                bare.push((leak(state), drawn(&html)));
+            } else {
+                states.push((leak(state), drawn(&html)));
+            }
+        }
+        let mut case = Case {
             name: leak(&name),
             contract: leak(&unstyled(c["contract"].as_str().unwrap())),
             states,
@@ -359,8 +477,46 @@ fn every_roots_build_keeps_its_contract_in_every_state() {
             allowed_styles: &[],
         };
         case.check();
-        for check in c["checks"].as_array().unwrap() {
-            run_check(&name, &c, &case, check);
+        case.states.extend(bare);
+        let checks = c["checks"].as_array().unwrap();
+        for state in &nothing {
+            let own: Vec<_> = checks.iter().filter(|k| k["state"] == **state).collect();
+            assert!(
+                !own.is_empty() && own.iter().all(|k| k["absent"] == true),
+                "{name} [{state}]: draws nothing, which no check of that state says"
+            );
         }
+        for check in checks {
+            if !nothing.iter().any(|state| check["state"] == **state) {
+                run_check(&name, &c, &case, check);
+            }
+        }
+    }
+}
+
+#[test]
+fn the_selectors_a_contract_uses_are_read() {
+    let page = Rendered::from_html(
+        r#"<div id="p"><h3>A</h3><p>one</p><p class="x:y">two</p><ul><li><a href="tel:1">b</a></li><li><a href="/c">c</a></li></ul></div>"#,
+    );
+    for (selector, count) in [
+        ("p, li", 4),
+        ("*", 9),
+        ("h3 ~ p", 2),
+        ("h3 + p", 1),
+        ("p + p", 1),
+        ("li:first-child > a[href^=\"tel:\"]", 1),
+        ("li:nth-child(2) a", 1),
+        ("div > ul > li:last-child", 1),
+        ("a:not([href^=\"tel:\"])", 1),
+        (":is(h3, p):first-child", 1),
+        ("#p a[href*=\":\"]", 1),
+        (".x\\:y", 1),
+        ("ul p", 0),
+    ] {
+        assert_eq!(select(&page, selector).unwrap().len(), count, "{selector}");
+    }
+    for selector in ["", "p >", "> p", "p,", "p:hover", "p > > a", "a[href"] {
+        assert!(select(&page, selector).is_err(), "{selector}");
     }
 }

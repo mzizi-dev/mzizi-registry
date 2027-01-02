@@ -55,3 +55,9 @@ CLAUDE.md
 
 # macOS Finder metadata
 .DS_Store
+
+# The Kotlin and Swift doors to mzizi-core (native/)
+/native/kotlin/.gradle/
+/native/kotlin/.kotlin/
+/native/kotlin/build/
+/native/swift/.build/

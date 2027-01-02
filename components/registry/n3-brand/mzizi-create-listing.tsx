@@ -30,11 +30,11 @@ import { cn } from "@/lib/utils"
 
 /* ── Predefined gradient themes (Seven African Minerals) ────── */
 const MINERAL_GRADIENTS: [string, string][] = [
-  ["var(--color-malachite-light,#004D40)", "#00695C"], // Malachite
-  ["var(--color-tanzanite-light,#4B0082)", "#6A1B9A"], // Tanzanite
-  ["var(--color-gold-light,#5D4037)", "#795548"], // Gold (earth)
+  ["var(--color-malachite-light)", "#00695C"], // Malachite
+  ["var(--color-tanzanite-light)", "#6A1B9A"], // Tanzanite
+  ["var(--color-gold-light)", "#795548"], // Gold (earth)
   ["var(--color-terracotta-light)", "var(--color-terracotta)"], // Terracotta
-  ["var(--color-cobalt-light,#0047AB)", "#1565C0"], // Cobalt
+  ["var(--color-cobalt-light)", "#1565C0"], // Cobalt
 ]
 
 /* ── Cover Theme Picker ─────────────────────────────────────── */
@@ -71,7 +71,7 @@ function CoverThemePicker({
       data-slot="cover-theme-picker"
       data-portal="https://mzizi.dev/components/cover-theme-picker"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >
@@ -82,7 +82,7 @@ function CoverThemePicker({
       {/* Gradient preview area */}
       <div
         onClick={onImageTap}
-        className="relative mb-3 cursor-pointer overflow-hidden rounded-[var(--radius-inner,7px)] px-6 py-11 text-center"
+        className="relative mb-3 cursor-pointer overflow-hidden rounded-sm px-6 py-11 text-center"
         style={{
           background: `linear-gradient(135deg, ${activeGradient[0]}, ${activeGradient[1]})`,
         }}
@@ -117,8 +117,8 @@ function CoverThemePicker({
             onClick={() => onSelect(i)}
             aria-label={`Theme ${i + 1}`}
             className={cn(
-              "flex size-8 min-h-[48px] items-center justify-center rounded-[var(--radius-inner,7px)] border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]",
-              selected === i ? "border-[var(--color-malachite)]" : "border-transparent"
+              "flex size-8 min-h-[48px] items-center justify-center rounded-sm border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              selected === i ? "border-primary" : "border-transparent"
             )}
             style={{
               background: `linear-gradient(135deg, ${g[0]}, ${g[1]})`,
@@ -143,7 +143,7 @@ function FormSection({ children, className }: FormSectionProps) {
     <div
       data-slot="form-section"
       className={cn(
-        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-[var(--radius-card,14px)] bg-card shadow-soft",
         className
       )}
     >
@@ -208,7 +208,7 @@ function FormTextArea({
     <div
       data-slot="form-textarea"
       className={cn(
-        "rounded-[var(--radius-card,14px)] bg-card p-4 ring-1 ring-foreground/10",
+        "rounded-[var(--radius-card,14px)] bg-card p-4 shadow-soft",
         className
       )}
     >
@@ -262,7 +262,7 @@ function PublishBar({
           disabled={disabled || loading}
           className={cn(
             "flex h-[53px] flex-1 items-center justify-center gap-2",
-            "rounded-full bg-[var(--color-malachite)] text-[17px] font-semibold text-background",
+            "rounded-full bg-primary text-[17px] font-semibold text-primary-foreground",
             "transition-opacity disabled:opacity-50"
           )}
         >

@@ -1,13 +1,13 @@
 // GENERATED — DO NOT EDIT.
 //
-// Copied verbatim from components/registry/n2-primitives/subscription-status.rs by scripts/generate-rust-components.mjs.
+// Copied verbatim from components/registry/n3-brand/subscription-status.rs by scripts/generate-rust-components.mjs.
 // That file is the one a human edits; this is the copy `cargo package` can ship,
 // because a tarball only carries files under the crate root.
 //
 // Regenerate with `pnpm rust:generate`. CI runs `pnpm rust:generate:check`,
 // which fails if this copy and its source have drifted.
 
-//! SUBSCRIPTION STATUS — N2 primitive, Mzizi Roots.
+//! SUBSCRIPTION STATUS — N3 primitive, Mzizi Roots.
 //!
 //! The Rust build of `contracts/ui/subscription-status.contract.json`, beside
 //! `subscription-status.astro` and `subscription-status.tsx`: how a person's plan is doing, in words

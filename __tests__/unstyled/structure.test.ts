@@ -17,7 +17,11 @@ function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (SOURCE_EXTENSIONS.some((ext) => name.endsWith(ext)))
+    // A `-styles.css` is a stylesheet (a copy of styles/pattern/, scripts/generate-sets.mjs), not a part.
+    else if (
+      SOURCE_EXTENSIONS.some((ext) => name.endsWith(ext)) &&
+      !name.endsWith("-styles.css")
+    )
       out.push(full);
   }
   return out;
@@ -71,7 +75,7 @@ describe("unstyled components pass the structure gate", () => {
     "components/registry/n2-primitives/button.rs",
     "components/registry/n2-primitives/aspect-ratio.tsx",
     "components/registry/n2-primitives/collapsible.tsx",
-    "components/registry/n2-primitives/direction.tsx",
+    "components/registry/n1-tokens/direction.tsx",
     "components/registry/n2-primitives/alert.rs",
     "components/registry/n2-primitives/badge.rs",
     "components/registry/n2-primitives/card.rs",
@@ -79,8 +83,8 @@ describe("unstyled components pass the structure gate", () => {
     "components/registry/n2-primitives/progress.rs",
     "components/registry/n2-primitives/separator.rs",
     "components/registry/n7-shell/docs-shell.rs",
-    "components/registry/n6-pages/discover-meta.tsx",
-    "components/registry/n6-pages/discover-meta.astro",
+    "components/registry/n3-brand/discover-meta.tsx",
+    "components/registry/n3-brand/discover-meta.astro",
     "components/registry/n4-safety/ai-safety.tsx",
     "components/registry/n8-assurance/mzizi-chaos.tsx",
   ];

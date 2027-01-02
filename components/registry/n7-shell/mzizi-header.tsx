@@ -9,6 +9,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar"
 import { MineralStrip } from "@/components/ui/site-mineral-strip"
 import { ChevronLeft, ExternalLink, Search, User } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    MZIZI HEADER — N7 shell: the Bundu header
@@ -47,6 +48,8 @@ export interface HeaderAction {
   label?: string
   /** Marks the button for the page being shown. */
   active?: boolean
+  /** Left out under 48rem: a phone has it as the round button beside its menu, and the name keeps its line. */
+  wide?: boolean
 }
 
 /** The icon group, always in this order. Leave out what the product does not have. */
@@ -76,6 +79,8 @@ export interface PillAction {
   href?: string
   /** Marks the button for the page being shown. */
   active?: boolean
+  /** Left out under 48rem, where a phone has it beside its menu. */
+  wide?: boolean
   avatarUrl?: string
   unread?: number
 }
@@ -155,7 +160,7 @@ function IconGroup({
   return (
     <div
       data-slot="mzizi-header-icons"
-      className="flex shrink-0 items-center gap-[3px] rounded-full bg-[var(--brand-accent,var(--color-primary,#00B0FF))] p-[3px]"
+      className="flex shrink-0 items-center gap-[3px] rounded-full bg-primary p-[3px]"
     >
       {actions.map((action) => {
         const Icon = action.icon
@@ -167,6 +172,7 @@ function IconGroup({
             "relative flex size-[45px] cursor-pointer items-center justify-center rounded-full text-background transition-colors",
             // Plain icons on one capsule: only the current one, or the one under a pointer, is filled.
             action.active ? "bg-background/25" : "hover:bg-background/20",
+            action.wide && "max-md:hidden",
             CAPSULE_FOCUS
           ),
         }
@@ -185,7 +191,7 @@ function IconGroup({
               <span
                 aria-hidden="true"
                 data-slot="mzizi-header-unread"
-                className="absolute top-[7px] right-[7px] size-[11px] rounded-full border-2 border-[var(--brand-accent,var(--color-primary,#00B0FF))] bg-background"
+                className="absolute top-[7px] right-[7px] size-[11px] rounded-full border-2 border-primary bg-background"
               />
             )}
           </>
@@ -266,7 +272,7 @@ export function MziziHeader({
                 aria-label="Go back"
                 className={cn(
                   // spacing-floor: exception a round button with no text; the margin lines its icon up with the page's edge.
-                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
+                  "-ml-2 flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
                   FOCUS
                 )}
               >
@@ -296,7 +302,9 @@ export function MziziHeader({
                 data-slot="mzizi-header-logo"
                 className="flex shrink-0 items-center [&>img]:h-[33px] [&>img]:w-auto [&>svg]:h-[33px] [&>svg]:w-auto"
               >
-                {logo ?? <BrandMark brand={brand} size={33} loading="eager" decorative={!!name} />}
+                <SectionErrorBoundary section="Mark" fallback={null}>
+                  {logo ?? <BrandMark brand={brand} size={33} loading="eager" decorative={!!name} />}
+                </SectionErrorBoundary>
               </span>
               {name && (
                 <span
@@ -331,7 +339,7 @@ export function MziziHeader({
                       "inline-flex min-h-[45px] items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors md:pointer-fine:min-h-[33px]",
                       active
                         ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
                       FOCUS
                     )}
                   >
@@ -349,7 +357,7 @@ export function MziziHeader({
           )}
 
           <div className="flex shrink-0 items-center justify-end gap-2 md:flex-1">
-            {actions}
+            <SectionErrorBoundary section="Actions" size="inline">{actions}</SectionErrorBoundary>
             {(themeToggle ?? group.length === 0) && <ThemeToggle />}
             {group.length > 0 && <IconGroup actions={group} linkAs={AppLink} />}
           </div>

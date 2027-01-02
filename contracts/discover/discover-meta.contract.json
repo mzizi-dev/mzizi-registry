@@ -3,7 +3,7 @@
   "name": "discover/discover-meta",
   "title": "DiscoverMeta",
   "version": "1.0.0",
-  "node": 6,
+  "node": 3,
   "kind": "pattern",
   "summary": "The <head> tags of every Discover page: title, description, robots, canonical, Open Graph, the X card and JSON-LD, so search engines and link previews read every Mukoko service the same way.",
   "implementations": {
@@ -85,7 +85,7 @@
       "name": "jsonLd",
       "type": "string | Record<string, unknown>",
       "required": false,
-      "description": "JSON-LD: an object (serialised, `<` escaped) or a JSON string written verbatim (a server-filled `{{{json_ld}}}`)."
+      "description": "JSON-LD: an object, or a string of JSON such as a server-filled `{{{json_ld}}}`. `<` is escaped in both."
     }
   ],
   "slots": [],

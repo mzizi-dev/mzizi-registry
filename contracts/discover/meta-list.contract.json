@@ -2,8 +2,8 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "discover/meta-list",
   "title": "MetaList",
-  "version": "1.1.0",
-  "node": 6,
+  "version": "1.2.0",
+  "node": 3,
   "kind": "pattern",
   "summary": "The facts of one item on its Discover page (when, where, price, organiser): a <dl> of label and value rows, each with an optional icon, link or machine-readable time, in responsive columns.",
   "implementations": {
@@ -17,7 +17,10 @@
       "registry": "discover-meta-list",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-meta-list",
+      "identity": "contract"
+    },
     "related": ["discover-card", "detail-panel"]
   },
   "props": [

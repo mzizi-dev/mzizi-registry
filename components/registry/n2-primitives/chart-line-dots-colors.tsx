@@ -19,8 +19,8 @@ const DEFAULT_DATA = [
 ]
 
 const config = {
-  harare: { label: "Harare", color: "var(--color-cobalt, #00B0FF)" },
-  nairobi: { label: "Nairobi", color: "var(--color-malachite, #64FFDA)" },
+  harare: { label: "Harare", color: "var(--chart-1)" },
+  nairobi: { label: "Nairobi", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 export function ChartLineDotsColors({ loading = false }: { loading?: boolean } = {}) {

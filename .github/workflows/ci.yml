@@ -32,14 +32,20 @@ permissions:
 # required check names per workflow.
 
 jobs:
+  # A pull request may not add a dependency with a known high or critical
+  # advisory. Shared across mzizi-dev; it compares lockfiles and installs nothing.
+  dependencies:
+    name: dependencies
+    uses: mzizi-dev/.github/.github/workflows/reusable-dependencies.yml@6da98c8f76e1341ca59293626bb884130f5090bb # v0.31.0
+
   audit:
     name: Security Audit
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -56,8 +62,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -159,7 +165,11 @@ jobs:
           pnpm openapi:generate:check
           pnpm node-map:generate:check
           pnpm rust:generate:check
+          pnpm core:build:check
           pnpm pattern:generate:check
+          pnpm sets:generate:check
+          pnpm updates:generate:check
+          pnpm classes:generate:check
           pnpm py:generate:check
           pnpm changelog:generate:check
 
@@ -182,10 +192,10 @@ jobs:
     # cannot catch a Rust button that compiles perfectly and renders markup the shared
     # stylesheet does not style.
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install the Rust toolchain
         run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: mzizi-rs
       - name: Format
@@ -196,6 +206,19 @@ jobs:
         run: cargo clippy --manifest-path mzizi-rs/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Contract tests against the TypeScript siblings
         run: cargo test --manifest-path mzizi-rs/Cargo.toml --workspace
+      # The same components with the parts a default build leaves out, and without the Tailwind
+      # classes it puts in (#702).
+      - name: Mzizi Roots with its other features
+        run: |
+          cargo test --manifest-path mzizi-rs/Cargo.toml -p mzizi-roots --all-features
+          cargo test --manifest-path mzizi-rs/Cargo.toml -p mzizi-roots --no-default-features --features ui,brand,shell,client
+      # The components run on Mzizi's own runtime (#710), so no crate brings a UI framework back in.
+      - name: No crate depends on Dioxus
+        run: |
+          if grep -n '^name = "dioxus' mzizi-rs/Cargo.lock; then
+            echo "::error::A crate depends on Dioxus. Components are functions to an element tree: see mzizi-rs/crates/mzizi-roots."
+            exit 1
+          fi
       # The pattern stylesheets (issue #708): styles/pattern/dist is the Lightning CSS build of
       # floor.css and mzizi-theme.css. It fails when a committed bundle has drifted from its source.
       - name: Pattern stylesheets are built
@@ -208,14 +231,40 @@ jobs:
       # `crates/*/src/generated/` is the committed copy that fixed it; this step is
       # what stops the next `#[path]` up and out of the crate from merging.
       #
-      # `--workspace` rather than one `-p` run per crate: `mzizi-ui` has a path dependency
-      # on `mzizi-tokens`, and until a release of it is on crates.io, packaging `mzizi-ui`
+      # `--workspace` rather than one `-p` run per crate: `mzizi-roots` has a path dependency
+      # on `mzizi-tokens`, and until a release of it is on crates.io, packaging `mzizi-roots`
       # alone cannot resolve. `--workspace` packages the siblings together and verifies
       # against them. `publish-crates.yml` re-runs this gate before it uploads anything.
       #
       # NEVER add `--no-verify`. The verify build is the whole assertion.
       - name: Package every crate
         run: cargo package --manifest-path mzizi-rs/Cargo.toml --workspace
+
+  rust-browser:
+    name: Rust in a browser
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # `mzizi_roots::client` takes over a page and answers to its events. Only a browser can say
+    # whether it does, so `tests/browser.rs` runs in the Chrome the runner has.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mzizi-rs
+      # The runner speaks one version of the bindings: the one the tests are built with.
+      - name: Install the browser test runner
+        run: |
+          version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p}' mzizi-rs/Cargo.lock)
+          cargo install wasm-bindgen-cli --version "$version" --locked
+      - name: Tests in Chrome
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+        run: |
+          export CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver"
+          cargo test --manifest-path mzizi-rs/Cargo.toml --target wasm32-unknown-unknown -p mzizi-roots --features client --test browser
 
   python:
     name: Python (${{ matrix.python }})
@@ -261,7 +310,7 @@ jobs:
     # contract evaluated with `mz contract`. `mz` is the released CLI, @nyuchi/mzizi-cli at the
     # version in `scripts/mz-pin`, so a language change reaches this registry only by moving the pin.
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -269,6 +318,10 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/mz" --ignore-scripts --no-audit --no-fund "@nyuchi/mzizi-cli@$(cat scripts/mz-pin)"
       - name: mz check and mz contract on every registry .mz
         run: MZ="$RUNNER_TEMP/mz/node_modules/.bin/mz" node scripts/check-mz.mjs
+      # The shared stylesheets held to the spacing floor. It ran only on beta.mzizi.dev, against a
+      # released registry, so a line under the floor was found after it shipped.
+      - name: mz floor on the pattern stylesheets
+        run: '"$RUNNER_TEMP/mz/node_modules/.bin/mz" floor styles/pattern'
 
   lint:
     name: Lint
@@ -276,8 +329,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -303,8 +356,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -321,8 +374,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22

@@ -11,8 +11,8 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { OrderSummary } from "@/components/registry/n2-primitives/order-summary"
-import { PaymentMethodCard } from "@/components/registry/n2-primitives/payment-method-card"
+import { OrderSummary } from "@/components/registry/n3-brand/order-summary"
+import { PaymentMethodCard } from "@/components/registry/n3-brand/payment-method-card"
 import {
   INVOICE_STATES,
   PAYMENT_STATES,
@@ -23,22 +23,22 @@ import {
   paymentState,
   subscriptionState,
   usageState,
-} from "@/components/registry/n2-primitives/payment-parts"
+} from "@/components/registry/n3-brand/payment-parts"
 
 import CASES from "../fixtures/money.cases.json"
-import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n2-primitives/money"
+import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n3-brand/money"
 
 const ROOT = path.resolve(__dirname, "../..")
 const FILES = [
-  "components/registry/n2-primitives/money.ts",
-  "components/registry/n2-primitives/app-money.astro",
-  "components/registry/n2-primitives/app-money.tsx",
-  "components/registry/n6-pages/app-plan-summary.astro",
-  "components/registry/n6-pages/app-plan-summary.tsx",
-  "components/registry/n2-primitives/money.rs",
-  "components/registry/n2-primitives/payment-parts.ts",
+  "components/registry/n3-brand/money.ts",
+  "components/registry/n3-brand/app-money.astro",
+  "components/registry/n3-brand/app-money.tsx",
+  "components/registry/n3-brand/app-plan-summary.astro",
+  "components/registry/n3-brand/app-plan-summary.tsx",
+  "components/registry/n3-brand/money.rs",
+  "components/registry/n3-brand/payment-parts.ts",
   ...["order-summary", "payment-method-picker", "payment-status", "payment-receipt", "payment-method-card", "subscription-status", "invoice", "plan-picker", "usage-meter"].flatMap((name) =>
-    ["astro", "tsx", "rs"].map((ext) => `components/registry/n2-primitives/${name}.${ext}`),
+    ["astro", "tsx", "rs"].map((ext) => `components/registry/n3-brand/${name}.${ext}`),
   ),
 ]
 /** Comments explain the rule, so they are stripped before the scan. */
@@ -104,14 +104,14 @@ describe("a payment's state", () => {
   })
 
   it("has the picture and the words the Rust build has", () => {
-    const rust = readFileSync(path.join(ROOT, "components/registry/n2-primitives/payment-status.rs"), "utf8")
+    const rust = readFileSync(path.join(ROOT, "components/registry/n3-brand/payment-status.rs"), "utf8")
     for (const { icon, title, message } of Object.values(PAYMENT_STATES))
       for (const word of [icon, title, message]) expect(rust).toContain(`"${word}"`)
   })
 })
 
 describe("a plan's states", () => {
-  const rust = (name: string) => readFileSync(path.join(ROOT, `components/registry/n2-primitives/${name}.rs`), "utf8")
+  const rust = (name: string) => readFileSync(path.join(ROOT, `components/registry/n3-brand/${name}.rs`), "utf8")
 
   it("is not checked when its word is not a state, and never ended", () => {
     for (const word of ["", "incomplete", "EXPIRED", "none", "toString", "__proto__"]) expect(subscriptionState(word), word).toBe("unconfirmed")
@@ -154,7 +154,7 @@ describe("OrderSummary's deprecated props", () => {
     const html = renderToStaticMarkup(
       createElement(OrderSummary, { items: [{ label: "Ticket", amount: 12.5 }], total: 12.5, currency: "USD", className: "mine" }),
     )
-    expect(html).toMatch(/^<div data-slot="order-summary" data-portal="[^"]+" class="flex flex-col gap-3 mine">/)
+    expect(html).toMatch(/^<div data-slot="order-summary" data-portal="[^"]+" class="[^"]* mine">/)
     expect(html.match(/12\.50/g)).toHaveLength(2)
   })
 })

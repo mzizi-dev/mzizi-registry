@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { AlertCircle, AlertTriangle, Eye, X, Zap } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI ALERT BANNER — Brand Component (Pre-Wired)
@@ -24,23 +25,25 @@ interface MziziWeatherAlertProps {
   className?: string
 }
 
+/* The tint and the label come from one status role each. The label reads its text tier, so it is readable at
+   caption size in both themes. */
 const severityConfig = {
   watch: {
-    mineral: "var(--severity-cold, #3B82F6)",
-    bg: "var(--color-cobalt,#00B0FF)",
-    icon: "👁",
+    text: "text-status-info-text",
+    tint: "var(--status-info)",
+    icon: Eye,
     label: "Watch",
   },
   moderate: {
-    mineral: "var(--severity-high,var(--color-terracotta))",
-    bg: "var(--color-terracotta)",
-    icon: "⚠️",
+    text: "text-status-warning-text",
+    tint: "var(--status-warning)",
+    icon: AlertTriangle,
     label: "Moderate",
   },
   severe: {
-    mineral: "var(--severity-severe, #EF4444)",
-    bg: "var(--color-gold,#FFD740)",
-    icon: "🚨",
+    text: "text-destructive-text",
+    tint: "var(--destructive)",
+    icon: AlertCircle,
     label: "Severe",
   },
 } as const
@@ -59,6 +62,7 @@ export function MziziWeatherAlert({
   className,
 }: MziziWeatherAlertProps) {
   const config = severityConfig[severity]
+  const SeverityIcon = config.icon
   return (
     <div
       data-slot="mzizi-alert-banner"
@@ -66,15 +70,17 @@ export function MziziWeatherAlert({
       role="alert"
       className={cn("space-y-2 rounded-[var(--radius-lg,14px)] border border-border p-4", className)}
       style={{
-        backgroundColor: `color-mix(in srgb, ${config.bg} 8%, var(--card))`,
+        backgroundColor: `color-mix(in srgb, ${config.tint} 8%, var(--card))`,
       }}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span>{config.icon}</span>
+          <SeverityIcon
+            className={cn("size-4 shrink-0", config.text)}
+            aria-hidden="true"
+          />
           <span
-            className="text-xs font-bold tracking-wider uppercase"
-            style={{ color: config.mineral }}
+            className={cn("text-xs font-bold tracking-wider uppercase", config.text)}
           >
             {config.label} — {type}
           </span>
@@ -82,16 +88,15 @@ export function MziziWeatherAlert({
         {onDismiss && (
           <button
             onClick={onDismiss}
-            className="min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00B0FF)]"
+            className="min-h-[48px] text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label="Dismiss"
           >
-            ✕
+            <X className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>
       <p
         className="text-sm font-semibold text-foreground"
-        style={{ fontFamily: "var(--font-serif)" }}
       >
         {headline}
       </p>
@@ -109,14 +114,16 @@ export function MziziWeatherAlert({
       )}
       {instructions && (
         <div className="rounded-[var(--radius-sm,7px)] bg-muted p-2.5">
-          <p className="text-xs leading-relaxed text-foreground">⚡ {instructions}</p>
+          <p className="flex items-start gap-2 text-xs leading-relaxed text-foreground">
+            <Zap className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{instructions}</span>
+          </p>
         </div>
       )}
       {onDetails && (
         <button
           onClick={onDetails}
-          className="h-control pointer-coarse:h-touch-min rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80"
-          style={{ backgroundColor: config.mineral, color: "var(--foreground, #0A0A0A)" }}
+          className="h-control pointer-coarse:h-touch-min rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
         >
           View Details
         </button>
