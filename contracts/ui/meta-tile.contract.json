@@ -1,0 +1,156 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/meta-tile",
+  "title": "MetaTile",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "When or where: a small square with an icon or a day in it, beside a line in bold and a quieter one.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-meta-tile",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MetaTile.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-meta-tile",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "description": "One of Mzizi's icons, by its name. Not shown where there is a `date`."
+    },
+    {
+      "name": "date",
+      "type": "{ month: string; day: string | number }",
+      "required": false,
+      "description": "A day to show in the square, under the first three letters of its month."
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "required": false,
+      "description": "A few words over the line in bold."
+    },
+    {
+      "name": "primary",
+      "type": "string",
+      "required": true,
+      "description": "The line in bold."
+    },
+    {
+      "name": "secondary",
+      "type": "string",
+      "required": false,
+      "description": "The quieter line under it."
+    }
+  ],
+  "slots": [
+    {
+      "name": "trailing",
+      "expects": "any",
+      "description": "What the app adds at the end, such as a button."
+    }
+  ],
+  "behaviour": [
+    "Its words wrap and are never cut.",
+    "What is in `trailing` goes under the words where there is no room beside them.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A place.",
+      "props": {
+        "icon": "map-pin",
+        "primary": "Harare Gardens",
+        "secondary": "Open until 18:00"
+      }
+    },
+    "date": {
+      "description": "A day.",
+      "props": {
+        "date": {
+          "month": "September",
+          "day": 27
+        },
+        "caption": "When",
+        "primary": "Sunday 27 September, 18:00"
+      }
+    },
+    "trailing": {
+      "description": "With something at the end.",
+      "props": {
+        "icon": "map-pin",
+        "primary": "Reps Theatre",
+        "secondary": "Belgravia, Harare"
+      },
+      "slots": {
+        "trailing": "Directions"
+      }
+    },
+    "plain": {
+      "description": "No square.",
+      "props": {
+        "primary": "Online"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["none: its words are text"],
+    "keyboard": ["What is in `trailing` keeps its own."],
+    "focus": ["None of its own."],
+    "aria": [
+      "The square is hidden. Write the whole day in `primary`, because the square is for the eye."
+    ],
+    "wcag": ["1.1.1", "1.3.1", "1.4.3", "1.4.10"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--foreground",
+      "--fs-body",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["As wide as its column."],
+  "contract": "contract\n  slot is \"mzizi-meta-tile\"\n  when default shows p \"Harare Gardens\"\n  when date shows span \"Sep\"\n  when date shows span \"27\"\n  when date shows p \"When\"\nend",
+  "checks": [
+    {
+      "say": "The square is for the eye.",
+      "state": "date",
+      "select": "[data-slot=\"meta-chip\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "What the app adds is there.",
+      "state": "trailing",
+      "select": "[data-slot=\"meta-trailing\"]",
+      "count": 1
+    },
+    {
+      "say": "With nothing to put in it there is no square.",
+      "state": "plain",
+      "select": "[data-slot=\"meta-chip\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

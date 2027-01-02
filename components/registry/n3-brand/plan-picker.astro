@@ -9,12 +9,11 @@
  * Prices are integers in the minor unit of one currency, which the app passes
  * with the locale: there is no default for either.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
- * an app loads once.
+ * The markup is the Rust build's own (`plan-picker.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
  */
-import Money from "./app-money.astro";
-import { PLAN_PER, type PlanInterval, type PlanOption } from "./payment-parts";
-import Icon from "./site-icon.astro";
+import { draw } from "./mzizi-part";
+import type { PlanInterval, PlanOption } from "./payment-parts";
 
 interface Props {
   /** The question it asks. */
@@ -35,47 +34,7 @@ interface Props {
   /** The id the parts' are built from. */
   id?: string;
 }
-const { legend, plans, currency, locale, name = "plan", selected, error, per = {}, id = "plan" } = Astro.props;
+const html = draw("plan-picker", Astro.props);
 ---
 
-<fieldset data-slot="plan-picker" aria-describedby={error ? `${id}-error` : undefined}>
-  <legend data-slot="plan-picker-legend">{legend}</legend>
-  {error && <p data-slot="payment-error" id={`${id}-error`}>{error}</p>}
-  <div data-slot="plan-picker-list">
-    {
-      plans.map((plan, i) => {
-        const features = plan.features ?? [];
-        return (
-          <div data-slot="plan-option">
-            <label data-slot="plan-option-choice">
-              <input type="radio" name={name} value={plan.id} required checked={plan.id === selected} aria-describedby={features.length ? `${id}-${i}-features` : undefined} />
-              <span data-slot="plan-option-text">
-                <span data-slot="plan-option-label">{plan.label}</span>
-                {plan.tag && <span data-slot="payment-tag">{plan.tag}</span>}
-                {plan.note && <span data-slot="plan-option-note">{plan.note}</span>}
-                {plan.priceText ? (
-                  <span data-slot="plan-option-price">{plan.priceText}</span>
-                ) : plan.amountMinor !== undefined ? (
-                  <span data-slot="plan-option-price">
-                    <Money amountMinor={plan.amountMinor} currency={currency} locale={locale} />
-                    {plan.interval && <span data-slot="plan-option-per">{per[plan.interval] ?? PLAN_PER[plan.interval]}</span>}
-                  </span>
-                ) : null}
-              </span>
-            </label>
-            {features.length > 0 && (
-              <ul data-slot="plan-option-features" id={`${id}-${i}-features`}>
-                {features.map((feature) => (
-                  <li>
-                    <Icon name="check" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        );
-      })
-    }
-  </div>
-</fieldset>
+<Fragment set:html={html} />

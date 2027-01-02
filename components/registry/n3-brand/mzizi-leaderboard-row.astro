@@ -1,0 +1,39 @@
+---
+/**
+ * LeaderboardRow: one person's place and score, as an item of the page's own list, with where they moved
+ * since last time.
+ *
+ * The markup is the Rust build's own (`mzizi-leaderboard-row.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-data.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** It is not here yet: the card shows its lines and is busy. */
+  loading?: boolean;
+  /** Their place, from 1. */
+  position: number;
+  /** Who. */
+  name: string;
+  /** Their picture. */
+  avatar?: string;
+  /** Their score. A number is written the reader's way. */
+  score: number | string;
+  /** Where they moved. */
+  trend?: "up" | "down" | "same";
+  /** How many places. */
+  trendPositions?: number;
+  /** It is the reader. */
+  current?: boolean;
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** The part's own words, for another language. {n} is filled in. */
+  words?: { unit?: string; up?: string; down?: string; same?: string; you?: string; loading?: string };
+}
+const slots: Record<string, string> = {};
+if (Astro.slots.has("badge"))
+  slots.badge = await Astro.slots.render("badge");
+const html = draw("mzizi-leaderboard-row", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

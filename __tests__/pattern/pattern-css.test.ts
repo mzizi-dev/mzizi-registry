@@ -348,8 +348,33 @@ describe.each([
   ],
   [
     "mzizi-events.css",
-    "n3-brand/mzizi-registration-card.rs",
+    "n3-brand/mzizi-registration-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-ticket-card.rs n3-brand/mzizi-programme-item.rs n1-tokens/qr-code.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["registration-tier"],
+  ],
+  [
+    "mzizi-device-code.css",
+    "n3-brand/device-code.rs",
+    [],
+  ],
+  [
+    "mzizi-markdown.css",
+    "n3-brand/markdown-renderer.rs",
+    [],
+  ],
+  [
+    "mzizi-parts.css",
+    "n1-tokens/qr-code.rs n2-primitives/status-badge.rs n3-brand/device-code.rs n3-brand/safe-area-frame.rs n2-primitives/avatar.rs n3-brand/mzizi-avatar-stack.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    [],
+  ],
+  [
+    "mzizi-cards.css",
+    "n3-brand/mzizi-place-card.rs n3-brand/mzizi-listing-card.rs n3-brand/mzizi-group-card.rs n3-brand/mzizi-review-card.rs n3-brand/mzizi-content-composer.rs n2-primitives/avatar.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["composer-text"],
+  ],
+  [
+    "mzizi-data.css",
+    "n2-primitives/table.rs n2-primitives/app-bar-chart.rs n2-primitives/stats-card.rs n3-brand/mzizi-leaderboard-row.rs n3-brand/mzizi-meta-tile.rs n3-brand/mzizi-timeline.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    ["chart-figures"],
   ],
   [
     "mzizi-actions.css",
@@ -436,10 +461,14 @@ describe.each([
         // A part that shares its name with a build that has classes is drawn inside a layer.
         `(?:^|\\n) *(?:\\[[^\\]]*\\] )?\\[data-slot="${slot}"\\],?(?: \\{|\\n)([^}]*)`,
       ).exec(css)![1]!;
-      expect(
-        Number(/min-height: ([\d.]+)rem/.exec(body)![1]) * 16,
-        slot,
-      ).toBeGreaterThanOrEqual(45);
+      // A control's own height, or the token that is one: 45px on touch, less on a mouse.
+      const height = /min-height: (?:([\d.]+)rem|var\((--[\w-]+)\))/.exec(
+        body,
+      )!;
+      const touch = new RegExp(`\\n  ${height[2]}: ([\\d.]+)rem`).exec(tokens);
+      expect(Number(height[1] ?? touch![1]) * 16, slot).toBeGreaterThanOrEqual(
+        45,
+      );
     }
   });
 });
@@ -715,7 +744,12 @@ describe("the tokens a page's stylesheet needs", () => {
     "mzizi-chat",
     "mzizi-payment",
     "mzizi-map",
+    "mzizi-parts",
+    "mzizi-cards",
+    "mzizi-data",
     "mzizi-events",
+    "mzizi-device-code",
+    "mzizi-markdown",
     "mzizi-discover",
     "mzizi-layout",
     "mzizi-overlays",

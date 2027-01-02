@@ -1,0 +1,199 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/programme-item",
+  "title": "ProgrammeItem",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "One thing on an event's programme, as an item of the page's own list: when, what, who and how long. The one that is on now says so.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-programme-item",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ProgrammeItem.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-programme-item",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": true,
+      "description": "When it starts, in words."
+    },
+    {
+      "name": "dateTime",
+      "type": "string",
+      "required": false,
+      "description": "When it starts, for a machine: \"18:00\"."
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "required": false,
+      "description": "How long it is, in words."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What it is."
+    },
+    {
+      "name": "speaker",
+      "type": "string",
+      "required": false,
+      "description": "Who."
+    },
+    {
+      "name": "speakerRole",
+      "type": "string",
+      "required": false,
+      "description": "What they do."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "More about it."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "required": false,
+      "description": "It is on now."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "words",
+      "type": "{ now?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It is an <li>: put it in an <ol>, in order.",
+    "The line between one and the next is drawn by the sheet, so the last needs no telling.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "With everything.",
+      "props": {
+        "time": "18:00",
+        "dateTime": "18:00",
+        "duration": "45 min",
+        "title": "Opening set",
+        "speaker": "Tendai Moyo",
+        "speakerRole": "Saxophone",
+        "description": "Old songs, played new."
+      }
+    },
+    "active": {
+      "description": "It is on now.",
+      "props": {
+        "time": "19:00",
+        "title": "Dinner",
+        "active": true
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "time": "19:00",
+        "title": "Kudya",
+        "active": true,
+        "headingLevel": 4,
+        "words": {
+          "now": "Zviri kuitika"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["listitem", "heading"],
+    "keyboard": ["Nothing in it takes the focus."],
+    "focus": ["None."],
+    "aria": [
+      "The one that is on now is aria-current=\"time\", and says so in words."
+    ],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--space-card-stack"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "One column at every width; the duration wraps under the time where there is no room."
+  ],
+  "contract": "contract\n  slot is \"mzizi-programme-item\"\n  when default shows h3 \"Opening set\"\n  when active shows span \"On now\"\n  when localised shows h4 \"Kudya\"\nend",
+  "checks": [
+    {
+      "say": "It is an item of a list.",
+      "state": "default",
+      "select": "li[data-slot=\"mzizi-programme-item\"]",
+      "count": 1
+    },
+    {
+      "say": "The time can be read by a machine.",
+      "state": "default",
+      "select": "time[datetime=\"18:00\"]",
+      "count": 1
+    },
+    {
+      "say": "The one that is on now is marked.",
+      "state": "active",
+      "select": "li[aria-current=\"time\"]",
+      "count": 1
+    },
+    {
+      "say": "No other is.",
+      "state": "default",
+      "select": "[aria-current]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

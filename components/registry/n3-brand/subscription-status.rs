@@ -8,9 +8,12 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
 
+use mzizi_core::Error;
+
 use super::order_summary::heading;
-use super::payment_method_picker::{given, words};
+use super::payment_method_picker::{set, words};
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// How a subscription is doing.
@@ -165,6 +168,25 @@ impl RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them. Its `actions` slot is what a person can do next.
+///
+/// # Errors
+///
+/// The level of the heading is not a whole number.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        title: given.text("title"),
+        message: given.text("message"),
+        date: given.some("date"),
+        date_text: given.some("dateText"),
+        date_label: given.text("dateLabel"),
+        id: given.or("id", "subscription-status"),
+        heading_level: given.level(2)?,
+        actions: given.content("actions"),
+        ..RenderProps::new(SubscriptionState::from_slug(&given.or("state", "")))
+    })
+}
+
 /// The status as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
@@ -183,7 +205,7 @@ pub fn node(props: &RenderProps) -> Node {
     if !message.is_empty() {
         said.push(words("p", "subscription-status-message", message));
     }
-    if let (Some(date), Some(text)) = (given(&props.date), given(&props.date_text)) {
+    if let (Some(date), Some(text)) = (set(&props.date), set(&props.date_text)) {
         let label = props.date_label.as_deref().unwrap_or(state.date_label());
         let mut line = Vec::new();
         if !label.is_empty() {

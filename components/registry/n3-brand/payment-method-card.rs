@@ -8,7 +8,10 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
 
-use super::payment_method_picker::{given, mark, words};
+use mzizi_core::Error;
+
+use super::payment_method_picker::{mark, set, words};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -52,15 +55,34 @@ impl RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// It has no name.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        detail: given.some("detail"),
+        icon: given.some("icon"),
+        image: given.some("image"),
+        note: given.some("note"),
+        problem: given.some("problem"),
+        is_default: given.flag("isDefault"),
+        default_label: given.or("defaultLabel", "Default"),
+        actions: given.content("actions"),
+        ..RenderProps::new(given.need("label")?)
+    })
+}
+
 /// The card as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let detail = given(&props.detail);
+    let detail = set(&props.detail);
     let name = detail.map_or_else(
         || props.label.clone(),
         |detail| format!("{}, {detail}", props.label),
     );
-    let problem = given(&props.problem);
+    let problem = set(&props.problem);
     let mut attrs = vec![
         ("data-slot", "payment-method-card"),
         ("role", "group"),
@@ -77,7 +99,7 @@ pub fn node(props: &RenderProps) -> Node {
     text.extend(
         [
             ("payment-method-detail", detail),
-            ("payment-method-note", given(&props.note)),
+            ("payment-method-note", set(&props.note)),
             ("payment-method-problem", problem),
         ]
         .into_iter()

@@ -9,11 +9,15 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+
 use super::app_money;
 use super::money::{Currency, CurrencyDisplay, Money};
 use super::order_summary::{self, OrderLine, heading};
-use super::payment_method_picker::{given, words};
+use super::payment_method_picker::{set, words};
 use super::payment_receipt::ReceiptDetail;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// Where an invoice stands.
@@ -185,6 +189,71 @@ impl RenderProps {
     }
 }
 
+/// Who it is from or to, as a host that is not Rust gives them.
+fn party_of(given: Given<'_>, name: &str) -> Result<InvoiceParty, Error> {
+    let party = given.props.get(name);
+    let party = given.reading(party);
+    Ok(InvoiceParty {
+        name: party
+            .some("name")
+            .ok_or_else(|| Error::new(format!("{name} has no name")))?,
+        lines: party.texts("lines"),
+    })
+}
+
+/// The props, as a host that is not Rust gives them. Its `actions` slot is what a person can do next.
+///
+/// # Errors
+///
+/// What it is of, its number, its date, who it is from or to, a line, the total, the currency or the
+/// locale is missing, or an amount is not whole.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let own = RenderProps::new(
+        given.need("number")?,
+        party_of(given, "from")?,
+        party_of(given, "to")?,
+        given.currency()?,
+        given.need("locale")?,
+    );
+    Ok(RenderProps {
+        title: given.need("title")?,
+        state: given
+            .text("state")
+            .and_then(|state| InvoiceState::from_slug(&state)),
+        state_label: given.text("stateLabel"),
+        date: given.need("date")?,
+        date_text: given.need("dateText")?,
+        due: given.some("due"),
+        due_text: given.some("dueText"),
+        details: given.each("details", |d| {
+            Ok(ReceiptDetail {
+                label: d.need("label")?,
+                value: d.need("value")?,
+            })
+        })?,
+        lines: order_summary::lines(given)?,
+        total_minor: given.minor("totalMinor")?,
+        owed_minor: if *given.props.get("owedMinor") == Json::Null {
+            None
+        } else {
+            Some(given.minor("owedMinor")?)
+        },
+        note: given.some("note"),
+        lines_title: given.some("linesTitle"),
+        number_label: given.or("numberLabel", &own.number_label),
+        date_label: given.or("dateLabel", &own.date_label),
+        due_label: given.or("dueLabel", &own.due_label),
+        from_label: given.or("fromLabel", &own.from_label),
+        to_label: given.or("toLabel", &own.to_label),
+        total_label: given.or("totalLabel", &own.total_label),
+        owed_label: given.or("owedLabel", &own.owed_label),
+        id: given.or("id", "invoice"),
+        heading_level: given.level(2)?,
+        actions: given.content("actions"),
+        ..own
+    })
+}
+
 /// A row of a description list.
 fn row(slot: &str, label: &str, value: Vec<Node>) -> Node {
     Node::element(
@@ -244,7 +313,7 @@ pub fn node(props: &RenderProps) -> Node {
             day(&props.date, &props.date_text),
         ),
     ];
-    if let (Some(due), Some(text)) = (given(&props.due), given(&props.due_text)) {
+    if let (Some(due), Some(text)) = (set(&props.due), set(&props.due_text)) {
         facts.push(row("invoice-fact", &props.due_label, day(due, text)));
     }
     facts.extend(
@@ -289,7 +358,7 @@ pub fn node(props: &RenderProps) -> Node {
             vec![row("invoice-owed-row", &props.owed_label, vec![amount])],
         ));
     }
-    if let Some(note) = given(&props.note) {
+    if let Some(note) = set(&props.note) {
         children.push(words("p", "invoice-note", note));
     }
     if !props.actions.is_empty() {

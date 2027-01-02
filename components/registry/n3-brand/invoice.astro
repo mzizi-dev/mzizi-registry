@@ -7,13 +7,12 @@
  * A receipt (`payment-receipt`) says a payment was made; this asks for one. It
  * adds nothing up and knows no tax rule: every line and amount is the app's.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
- * an app loads once. Server-rendered, no script. Slot `actions`: what a person
+ * The markup is the Rust build's own (`invoice.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once. Slot `actions`: what a person
  * can do next, not printed.
  */
-import Money from "./app-money.astro";
-import OrderSummary from "./order-summary.astro";
-import { INVOICE_STATES, headingTag, invoiceState, type InvoiceParty, type InvoiceState, type OrderLine } from "./payment-parts";
+import { draw, filled } from "./mzizi-part";
+import type { InvoiceParty, InvoiceState, OrderLine } from "./payment-parts";
 
 interface Props {
   /** The heading. */
@@ -59,77 +58,7 @@ interface Props {
   id?: string;
   headingLevel?: 2 | 3;
 }
-const {
-  title,
-  number,
-  stateLabel,
-  date,
-  dateText,
-  due,
-  dueText,
-  from,
-  to,
-  details = [],
-  lines,
-  totalMinor,
-  owedMinor,
-  currency,
-  locale,
-  note,
-  linesTitle,
-  numberLabel = "Invoice number",
-  dateLabel = "Date",
-  dueLabel = "Pay by",
-  fromLabel = "From",
-  toLabel = "To",
-  totalLabel,
-  owedLabel = "Still to pay",
-  id = "invoice",
-  headingLevel = 2,
-} = Astro.props;
-const state = invoiceState(Astro.props.state);
-const H = headingTag(headingLevel);
-const parties = [
-  { label: fromLabel, party: from },
-  { label: toLabel, party: to },
-];
+const html = draw("invoice", Astro.props, await filled(Astro.slots, ["actions"]));
 ---
 
-<section data-slot="invoice" data-state={state} aria-labelledby={`${id}-title`}>
-  <div data-slot="invoice-head">
-    <H data-slot="invoice-title" id={`${id}-title`}>{title}</H>
-    {state && <span data-slot="payment-tag">{stateLabel ?? INVOICE_STATES[state]}</span>}
-  </div>
-  <dl data-slot="invoice-facts">
-    <div data-slot="invoice-fact"><dt>{numberLabel}</dt><dd><span data-slot="invoice-number">{number}</span></dd></div>
-    <div data-slot="invoice-fact"><dt>{dateLabel}</dt><dd><time datetime={date}>{dateText}</time></dd></div>
-    {due && dueText && <div data-slot="invoice-fact"><dt>{dueLabel}</dt><dd><time datetime={due}>{dueText}</time></dd></div>}
-    {details.map((d) => <div data-slot="invoice-fact"><dt>{d.label}</dt><dd>{d.value}</dd></div>)}
-  </dl>
-  <dl data-slot="invoice-parties">
-    {
-      parties.map(({ label, party }) => (
-        <div data-slot="invoice-party">
-          <dt>{label}</dt>
-          <dd>
-            <span data-slot="invoice-party-name">{party.name}</span>
-            {(party.lines ?? []).map((line) => <span data-slot="invoice-party-line">{line}</span>)}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-  <OrderSummary title={linesTitle} lines={lines} totalMinor={totalMinor} currency={currency} locale={locale} totalLabel={totalLabel} id={`${id}-lines`} headingLevel={headingLevel === 3 ? 4 : 3} />
-  {
-    owedMinor !== undefined && (
-      <dl data-slot="invoice-owed">
-        <div data-slot="invoice-owed-row">
-          <dt>{owedLabel}</dt>
-          <dd><Money amountMinor={owedMinor} currency={currency} locale={locale} /></dd>
-        </div>
-      </dl>
-    )
-  }
-  {note && <p data-slot="invoice-note">{note}</p>}
-  {Astro.slots.has("actions") && <div data-slot="invoice-actions"><slot name="actions" /></div>}
-</section>
+<Fragment set:html={html} />

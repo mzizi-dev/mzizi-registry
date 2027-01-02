@@ -16,10 +16,14 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
 
+use mzizi_core::Error;
+use mzizi_core::json::Json;
+
 use super::app_money;
 use super::money::{Currency, CurrencyDisplay, Money};
-use super::payment_method_picker::{given, words};
+use super::payment_method_picker::{set, words};
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// How often a price is charged.
@@ -151,8 +155,55 @@ impl RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The question, the currency or the locale is missing, or a plan has no id, no name or an amount
+/// that is not whole.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let plans = given.each("plans", |plan| {
+        Ok(PlanOption {
+            id: plan.need("id")?,
+            label: plan.need("label")?,
+            note: plan.some("note"),
+            tag: plan.some("tag"),
+            amount_minor: if *plan.props.get("amountMinor") == Json::Null {
+                None
+            } else {
+                Some(plan.minor("amountMinor")?)
+            },
+            price_text: plan.some("priceText"),
+            interval: plan
+                .text("interval")
+                .and_then(|i| PlanInterval::from_slug(&i)),
+            features: plan.texts("features"),
+        })
+    })?;
+    let own = PerWords::default();
+    let per = given.of("per");
+    Ok(RenderProps {
+        name: given.or("name", "plan"),
+        selected: given.some("selected"),
+        error: given.some("error"),
+        per: PerWords {
+            day: per.or("day", &own.day),
+            week: per.or("week", &own.week),
+            month: per.or("month", &own.month),
+            year: per.or("year", &own.year),
+        },
+        id: given.or("id", "plan"),
+        ..RenderProps::new(
+            given.need("legend")?,
+            plans,
+            given.currency()?,
+            given.need("locale")?,
+        )
+    })
+}
+
 fn price(props: &RenderProps, plan: &PlanOption) -> Option<Node> {
-    if let Some(text) = given(&plan.price_text) {
+    if let Some(text) = set(&plan.price_text) {
         return Some(words("span", "plan-option-price", text));
     }
     let mut said = vec![app_money::node(&app_money::RenderProps {
@@ -186,10 +237,10 @@ fn option(props: &RenderProps, index: usize, plan: &PlanOption) -> Node {
         input.push(("aria-describedby", features_id.as_str()));
     }
     let mut text = vec![words("span", "plan-option-label", &plan.label)];
-    if let Some(tag) = given(&plan.tag) {
+    if let Some(tag) = set(&plan.tag) {
         text.push(words("span", "payment-tag", tag));
     }
-    if let Some(note) = given(&plan.note) {
+    if let Some(note) = set(&plan.note) {
         text.push(words("span", "plan-option-note", note));
     }
     text.extend(price(props, plan));
@@ -231,7 +282,7 @@ fn option(props: &RenderProps, index: usize, plan: &PlanOption) -> Node {
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
     let error_id = format!("{}-error", props.id);
-    let error = given(&props.error);
+    let error = set(&props.error);
     let mut attrs = vec![("data-slot", "plan-picker")];
     if error.is_some() {
         attrs.push(("aria-describedby", error_id.as_str()));

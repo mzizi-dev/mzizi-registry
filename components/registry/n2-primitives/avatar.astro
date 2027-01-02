@@ -1,0 +1,28 @@
+---
+/**
+ * Avatar: A person, as their picture or as the first letters of their name. The letters lie
+ * under the picture, so one that does not load still says who it is.
+ *
+ * The markup is the Rust build's own (`avatar.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-parts.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** They are not here yet. */
+  loading?: boolean;
+  /** Who it is. */
+  name: string;
+  /** Their picture. An address that is not a web address is left out. */
+  src?: string;
+  /** How large it is: 42, 28 or 56 pixels. */
+  size?: "default" | "sm" | "lg";
+  /** What the dot on it means, such as "Online". Without it there is no dot. */
+  status?: string;
+  /** The name stands beside it, so a screen reader is not told it twice. */
+  decorative?: boolean;
+}
+const html = draw("avatar", Astro.props);
+---
+
+<Fragment set:html={html} />

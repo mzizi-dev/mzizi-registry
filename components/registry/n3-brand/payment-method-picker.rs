@@ -10,9 +10,14 @@
 //! it while such a method is chosen. Without the stylesheet it is simply shown.
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::markdown_renderer::{MarkdownLinks, safe_link};
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// One way to pay.
@@ -94,8 +99,44 @@ impl RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// The question is missing, or a way to pay has no id or no name.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let methods = given.props.get("methods").list().iter();
+    let methods = methods.map(|m| {
+        let m = given.reading(m);
+        Ok(PaymentMethod {
+            id: m.need("id")?,
+            label: m.need("label")?,
+            icon: m.some("icon"),
+            image: m.some("image"),
+            note: m.some("note"),
+            needs_phone: m.flag("needsPhone"),
+        })
+    });
+    let phone = given.reading(given.props.get("phone"));
+    Ok(RenderProps {
+        legend: given.need("legend")?,
+        methods: methods.collect::<Result<_, Error>>()?,
+        name: given.or("name", "method"),
+        selected: given.some("selected"),
+        error: given.some("error"),
+        phone: PhoneField {
+            name: phone.or("name", "phone"),
+            label: phone.or("label", "Phone number"),
+            hint: phone.some("hint"),
+            value: phone.some("value"),
+            error: phone.some("error"),
+        },
+        id: given.or("id", "payment-method"),
+    })
+}
+
 /// A text that is there and not empty.
-pub(super) fn given(text: &Option<String>) -> Option<&str> {
+pub(super) fn set(text: &Option<String>) -> Option<&str> {
     text.as_deref().filter(|t| !t.is_empty())
 }
 
@@ -107,8 +148,8 @@ pub(super) fn words(tag: &'static str, slot: &str, text: &str) -> Node {
 /// The picture of a way to pay: the app's own, or an icon of the set, or none.
 pub(super) fn mark(icon: &Option<String>, image: &Option<String>) -> Option<Node> {
     // An address that is not a web address is never loaded.
-    let image = given(image).and_then(|src| safe_link(src, MarkdownLinks::Safe));
-    let picture = match (&image, given(icon)) {
+    let image = set(image).and_then(|src| safe_link(src, MarkdownLinks::Safe));
+    let picture = match (&image, set(icon)) {
         (Some(image), _) => Node::element(
             "img",
             &[
@@ -149,7 +190,7 @@ fn method(props: &RenderProps, method: &PaymentMethod) -> Node {
 
     children.extend(mark(&method.icon, &method.image));
     let mut text = vec![words("span", "payment-method-label", &method.label)];
-    if let Some(note) = given(&method.note) {
+    if let Some(note) = set(&method.note) {
         text.push(words("span", "payment-method-note", note));
     }
     children.push(Node::element(
@@ -167,7 +208,7 @@ fn phone(props: &RenderProps, always: bool) -> Node {
     let id = format!("{}-phone", props.id);
     let hint_id = format!("{id}-hint");
     let error_id = format!("{id}-error");
-    let (hint, error) = (given(&field.hint), given(&field.error));
+    let (hint, error) = (set(&field.hint), set(&field.error));
     let described = [
         hint.map(|_| hint_id.as_str()),
         error.map(|_| error_id.as_str()),
@@ -199,7 +240,7 @@ fn phone(props: &RenderProps, always: bool) -> Node {
         ("name", field.name.as_str()),
         ("autocomplete", "tel"),
     ];
-    if let Some(value) = given(&field.value) {
+    if let Some(value) = set(&field.value) {
         input.push(("value", value));
     }
     if always {
@@ -233,7 +274,7 @@ fn phone(props: &RenderProps, always: bool) -> Node {
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
     let error_id = format!("{}-error", props.id);
-    let error = given(&props.error);
+    let error = set(&props.error);
     let mut attrs = vec![("data-slot", "payment-method-picker")];
     if error.is_some() {
         attrs.push(("aria-describedby", error_id.as_str()));

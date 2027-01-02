@@ -6,8 +6,13 @@
 //! listens for a press on `[data-zoom="in"]` and `[data-zoom="out"]`.
 //!
 //! Unstyled: `styles/pattern/mzizi-map.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// The props a render takes.
@@ -38,6 +43,22 @@ impl Default for RenderProps {
             class: String::new(),
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// None: each has a word of its own.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        can_zoom_in: given.maybe("canZoomIn").unwrap_or(true),
+        can_zoom_out: given.maybe("canZoomOut").unwrap_or(true),
+        label: given.or("label", "Zoom"),
+        in_label: given.or("inLabel", "Zoom in"),
+        out_label: given.or("outLabel", "Zoom out"),
+        class: given.or("class", ""),
+    })
 }
 
 fn button(way: &str, icon: &str, label: &str, on: bool) -> Node {

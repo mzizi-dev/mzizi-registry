@@ -5,10 +5,10 @@
 component status_badge
 
   enum status_badge_status
-    stable      class "bg-malachite/10 text-malachite-text"                 mineral "malachite"
-    beta        class "bg-cobalt/10 text-cobalt-text"                       mineral "cobalt"
-    alpha       class "bg-gold/10 text-gold-text"                           mineral "gold"
-    deprecated  class "bg-terracotta/10 text-terracotta-text line-through"  mineral "terracotta"
+    stable      class "bg-malachite/10 text-malachite-text"                 mineral "malachite"   label "Stable"
+    beta        class "bg-cobalt/10 text-cobalt-text"                       mineral "cobalt"      label "Beta"
+    alpha       class "bg-gold/10 text-gold-text"                           mineral "gold"        label "Alpha"
+    deprecated  class "bg-terracotta/10 text-terracotta-text"               mineral "terracotta"  label "Deprecated"
   end
 
   prop status: status_badge_status = stable
@@ -19,11 +19,11 @@ component status_badge
       slot = "status-badge"
       portal = "https://mzizi.dev/components/status-badge"
       variant = "outline"
-      class = "inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent bg-input/30 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide whitespace-nowrap uppercase transition-all {status.class}"
+      class = "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent bg-input/30 px-2 py-0.5 text-sm font-medium whitespace-nowrap transition-all {status.class}"
       when label is none
         words
           slot = "status-badge-label"
-          text = "{status}"
+          text = "{status.label}"
         end
       else
         words
@@ -39,7 +39,7 @@ component status_badge
     every status_badge_status class not_empty
     every status_badge_status mineral not_empty
     status_badge_status.stable class contains "malachite"
-    status_badge_status.deprecated class contains "line-through"
+    status_badge_status.deprecated class contains "terracotta"
   end
 
 end component status_badge

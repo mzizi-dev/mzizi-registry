@@ -1,0 +1,41 @@
+---
+/**
+ * ContentComposer: A box to write a post or an answer in, and the button that sends it. A plain form with
+ * the browser's own limits, and no script.
+ *
+ * The markup is the Rust build's own (`mzizi-content-composer.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-cards.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The id the parts' are built from. */
+  id?: string;
+  /** What the empty box says. */
+  placeholder?: string;
+  /** What is written already. */
+  value?: string;
+  /** The most letters it takes. */
+  maxLength?: number;
+  /** Who writes. Their face stands beside the box. */
+  userName?: string;
+  /** Their picture. */
+  avatarUrl?: string;
+  /** It was sent and the answer is not here yet. */
+  sending?: boolean;
+  /** What went wrong, from the server. */
+  error?: string;
+  /** One line and no face, for an answer under something. */
+  compact?: boolean;
+  /** Where the form goes. An address that is not a web address is left out. */
+  action?: string;
+  /** The part's own words, for another language. */
+  words?: { label?: string; submit?: string; sending?: string };
+}
+const slots: Record<string, string> = {};
+if (Astro.slots.has("tools"))
+  slots.tools = await Astro.slots.render("tools");
+const html = draw("mzizi-content-composer", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,43 @@
+---
+/**
+ * RsvpButton: where a person's reply to an event stands, and the one thing they can do about it:
+ * take a place, join the waitlist, or give it up. A plain form with no script. Its rules
+ * are in the Rust core.
+ *
+ * The markup is the Rust build's own (`mzizi-rsvp-button.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-events.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Where the reply stands. */
+  status?: "none" | "pending" | "confirmed" | "waitlisted" | "declined";
+  /** What it costs, as a whole number of the currency's smallest unit (1500 is 15.00). 0 is free. */
+  priceMinor?: number;
+  /** Words in place of an amount, such as "from $5". */
+  priceText?: string;
+  /** The ISO 4217 code of the amount. Required where it is not free: there is no default. */
+  currency?: string;
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** How many places are left, where the app knows. */
+  remaining?: number;
+  /** There is a waitlist to join when no place is left. */
+  waitlist?: boolean;
+  /** The reply was sent and the answer is not here yet. */
+  sending?: boolean;
+  /** Nothing can be changed. */
+  disabled?: boolean;
+  /** What went wrong, from the server. */
+  error?: string;
+  /** Which event it is about. The form sends it as `event`. */
+  event?: string;
+  /** Where the form goes. An address that is not a web address is left out. */
+  action?: string;
+  /** The part's own words, for another language. {n} and {price} are filled in. */
+  words?: { reserve?: string; buy?: string; join?: string; change?: string; cancel?: string; leave?: string; sending?: string; pending?: string; confirmed?: string; waitlisted?: string; declined?: string; left?: string; full?: string };
+}
+const html = draw("mzizi-rsvp-button", Astro.props);
+---
+
+<Fragment set:html={html} />

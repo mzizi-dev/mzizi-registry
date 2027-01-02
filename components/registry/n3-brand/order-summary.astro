@@ -1,16 +1,15 @@
 ---
 /**
- * OrderSummary — what a person pays for, line by line, and the total. The whole
- * order is in one currency, so amounts are integers in its minor unit and two
- * currencies cannot be mixed. It adds nothing up: the total is the one the
- * payment is made for, given by the app.
+ * OrderSummary: what a person pays for, line by line, and the total. The whole order is
+ * in one currency, so amounts are integers in its minor unit and two currencies cannot
+ * be mixed. It adds nothing up: the total is the one the payment is made for, given by
+ * the app.
  *
- * It carries no class of its own: the look is in
- * `styles/pattern/mzizi-payment.css`, which an app loads once. Server-rendered,
- * no script.
+ * The markup is the Rust build's own (`order-summary.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
  */
-import Money from "./app-money.astro";
-import { headingTag, type OrderLine } from "./payment-parts";
+import { draw } from "./mzizi-part";
+import type { OrderLine } from "./payment-parts";
 
 interface Props {
   lines: OrderLine[];
@@ -28,27 +27,7 @@ interface Props {
   id?: string;
   headingLevel?: 2 | 3 | 4;
 }
-const { lines, totalMinor, currency, locale, title, totalLabel = "Total", id = "order-summary", headingLevel = 2 } = Astro.props;
-const H = headingTag(headingLevel);
+const html = draw("order-summary", Astro.props);
 ---
 
-<section data-slot="order-summary" aria-labelledby={title ? `${id}-title` : undefined}>
-  {title && <H data-slot="order-summary-title" id={`${id}-title`}>{title}</H>}
-  <dl data-slot="order-summary-lines">
-    {
-      lines.map((line) => (
-        <div data-slot="order-summary-line" data-kind={line.kind ?? "item"}>
-          <dt>
-            <span data-slot="order-summary-label">{line.label}</span>
-            {line.detail && <span data-slot="order-summary-detail">{line.detail}</span>}
-          </dt>
-          <dd><Money amountMinor={line.amountMinor} currency={currency} locale={locale} /></dd>
-        </div>
-      ))
-    }
-    <div data-slot="order-summary-total">
-      <dt>{totalLabel}</dt>
-      <dd><Money amountMinor={totalMinor} currency={currency} locale={locale} /></dd>
-    </div>
-  </dl>
-</section>
+<Fragment set:html={html} />

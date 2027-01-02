@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/qr-code",
+  "title": "QrCode",
+  "version": "1.0.0",
+  "node": 1,
+  "kind": "primitive",
+  "summary": "A text as a QR code, drawn in one path where the page is made. What it holds goes to no service.",
+  "implementations": {
+    "astro": {
+      "registry": "qr-code",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/QrCode.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "qr-code",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "What it holds."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What a screen reader calls it. Say what it is for, not what is in it."
+    },
+    {
+      "name": "ecc",
+      "type": "\"L\" | \"M\" | \"Q\" | \"H\"",
+      "required": false,
+      "description": "How much of it can be dirty or torn and still be read: 7%, 15%, 25% or 30%. 15% unless it is given.",
+      "values": ["L", "M", "Q", "H"]
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The smallest code that holds the text is drawn, with the white round it that a camera needs.",
+    "It draws the same squares as `qr-code.ts`.",
+    "A text too long for any code draws nothing.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "An address.",
+      "props": {
+        "value": "https://mukoko.com",
+        "label": "QR code for this event"
+      }
+    },
+    "high": {
+      "description": "It can lose a third.",
+      "props": {
+        "value": "HJN-7K2P",
+        "label": "Ticket code",
+        "ecc": "H"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["img"],
+    "keyboard": ["Nothing in it takes the focus."],
+    "focus": ["None."],
+    "aria": [
+      "It is an image with a name. Put what it holds beside it in words, for somebody with no camera."
+    ],
+    "wcag": ["1.1.1", "1.4.11"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": ["--border", "--on-surface-qr", "--radius-unit", "--surface-qr"],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["It fills the width it is given, and is never under 7rem."],
+  "contract": "contract\n  slot is \"qr-code\"\n  role is \"img\"\n  label is \"QR code for this event\"\nend",
+  "checks": [
+    {
+      "say": "It is one path, in the text's own colour.",
+      "state": "*",
+      "select": "svg > path[fill=\"currentColor\"]",
+      "count": 1
+    }
+  ]
+}

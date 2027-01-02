@@ -8,7 +8,10 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
 
-use super::payment_method_picker::{given, words};
+use mzizi_core::Error;
+
+use super::payment_method_picker::{set, words};
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// How close an amount is to its limit.
@@ -134,6 +137,35 @@ impl RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them. Its `actions` slot is what a person can do
+/// about it.
+///
+/// # Errors
+///
+/// What is measured, how much is used or its words are missing.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let number = |name| given.props.get(name).decimal().map(|n| n.near());
+    let value = number("value").ok_or_else(|| Error::new("value is not a number"))?;
+    let own = UsageWords::default();
+    Ok(RenderProps {
+        max: number("max"),
+        note: given.some("note"),
+        words: UsageWords {
+            ok: given.word("ok", &own.ok),
+            near: given.word("near", &own.near),
+            full: given.word("full", &own.full),
+            over: given.word("over", &own.over),
+        },
+        actions: given.content("actions"),
+        ..RenderProps::new(
+            given.need("id")?,
+            given.need("label")?,
+            value,
+            given.need("text")?,
+        )
+    })
+}
+
 /// The meter as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
@@ -179,7 +211,7 @@ pub fn node(props: &RenderProps) -> Node {
     if !said.is_empty() {
         children.push(words("p", "usage-meter-state", said));
     }
-    if let Some(note) = given(&props.note) {
+    if let Some(note) = set(&props.note) {
         children.push(words("p", "usage-meter-note", note));
     }
     if !props.actions.is_empty() {

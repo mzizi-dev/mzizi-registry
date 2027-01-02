@@ -1,21 +1,21 @@
 ---
 /**
- * MapSheet — the sheet that floats over a map's foot: what the map shows, its unit
- * and its scale, always in view; under them the layers to choose from and the
- * app's own rows, such as a TimelineScrubber, which fold away; and last the map's
- * credit, which never does, because a licence asks for it.
+ * MapSheet: the sheet that floats over a map's foot: what the map shows, its unit and
+ * its scale, always in view; under them the layers to choose from and the app's own
+ * rows, such as a TimelineScrubber, which fold away; and last the map's credit, which
+ * never does, because a licence asks for it.
  *
- * It stands in a box with `position: relative` that the map fills, or in
- * `map-page`'s `bottomSheet`. Its button opens and closes it, and so does any
- * other button on the page whose `aria-controls` is `<id>-body`. It tells the app
- * with a `map-sheet-toggle` event (`detail.open`). A layer is a radio button named
- * `name`, so the app listens for `change`.
+ * It stands in a box with `position: relative` that the map fills, or in `map-page`'s
+ * `bottomSheet`. Its button opens and closes it, and so does any other button on the page
+ * whose `aria-controls` is `<id>-body`. It tells the app with a `map-sheet-toggle` event
+ * (`detail.open`). A layer is a radio button named `name`, so the app listens for
+ * `change`. With no script it stays open.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-map.css`, which an app
- * loads once. With no script it stays open.
+ * The markup is the Rust build's own (`mzizi-map-sheet.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-map.css`, which an app loads once.
  */
-import Icon from "./site-icon.astro";
-import { stopOffset, type MapLayer, type MapLegend } from "./map-parts";
+import { draw } from "./mzizi-part";
+import type { MapLayer, MapLegend } from "./map-parts";
 import type { IconName } from "./site-icons";
 
 interface Props {
@@ -39,53 +39,15 @@ interface Props {
   /** The id the parts' are built from. */
   id?: string;
 }
-const { title, unit, icon, legend, layers = [], layer, layersLabel = "Layers", name = "layer", open = true, toggleLabel = "Map controls", id = "map-sheet" } = Astro.props;
-const { stops = [], ticks = [], text } = legend ?? {};
+const slots: Record<string, string> = {};
+if (Astro.slots.has("default"))
+  slots.default = await Astro.slots.render("default");
+if (Astro.slots.has("credit"))
+  slots.credit = await Astro.slots.render("credit");
+const html = draw("mzizi-map-sheet", Astro.props, slots);
 ---
 
-<section data-slot="map-sheet" id={id} aria-labelledby={`${id}-title`} data-state={open ? "open" : "closed"}>
-  <div data-slot="map-sheet-head">
-    {icon && <Icon name={icon} />}
-    <h2 data-slot="map-sheet-title" id={`${id}-title`}>{title}{unit && <Fragment>{" "}<span data-slot="map-sheet-unit">{unit}</span></Fragment>}</h2>
-    <button type="button" data-slot="map-sheet-toggle" aria-label={toggleLabel} aria-expanded={open ? "true" : "false"} aria-controls={`${id}-body`}><Icon name="chevron-down" /></button>
-  </div>
-  {
-    legend && (
-      <div data-slot="map-legend">
-        <svg data-slot="map-legend-scale" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={`${id}-scale`}>
-              {stops.map((s, i) => <stop offset={stopOffset(stops, i)} stop-color={s.color} />)}
-            </linearGradient>
-          </defs>
-          <rect width="100" height="9" fill={`url(#${id}-scale)`} />
-        </svg>
-        <div data-slot="map-legend-ticks" aria-hidden="true">{ticks.map((t) => <span>{t}</span>)}</div>
-        <p data-slot="map-legend-text">{text}</p>
-      </div>
-    )
-  }
-  <div data-slot="map-sheet-body" id={`${id}-body`} hidden={!open}>
-    {
-      layers.length > 0 && (
-        <fieldset data-slot="map-layers">
-          <legend data-slot="map-layers-legend">{layersLabel}</legend>
-          <div data-slot="map-layers-row">
-            {layers.map((l) => (
-              <label data-slot="map-layer">
-                <input type="radio" name={name} value={l.id} checked={l.id === layer} />
-                {l.icon && <Icon name={l.icon} />}
-                <span>{l.label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )
-    }
-    <slot />
-  </div>
-  {Astro.slots.has("credit") && <div data-slot="map-sheet-credit"><slot name="credit" /></div>}
-</section>
+<Fragment set:html={html} />
 
 <script>
   import { setupMapSheets } from "./map-parts";
