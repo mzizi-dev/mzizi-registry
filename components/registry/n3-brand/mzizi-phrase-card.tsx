@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Check, Volume2 } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PHRASE CARD — Brand Component (Pre-Wired)
@@ -16,6 +17,10 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziPhraseCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the phrase didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the phrase again. Without it the failed version has no button. */
+  onRetry?: () => void
   phrase: string
   translation: string
   language: string
@@ -31,8 +36,8 @@ interface MziziPhraseCardProps {
   className?: string
 }
 
-export function MziziPhraseCard({
-  loading = false,
+/** Drawn inside the boundary, so a phrase with something missing takes only the card's own room. */
+function Phrase({
   phrase,
   translation,
   language,
@@ -44,48 +49,9 @@ export function MziziPhraseCard({
   mastered,
   onPlayAudio,
   onPractice,
-  onClick,
-  className,
-}: MziziPhraseCardProps) {
-  const { motion } = useMziziHarness("phrase-card")
-  const animStyle = React.useMemo(
-    () =>
-      motion.prefersReduced
-        ? {}
-        : {
-            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
-          },
-    [motion]
-  )
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-phrase-card"
-        data-portal="https://mzizi.dev/components/mzizi-phrase-card"
-        data-loading
-        role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
-      >
-        <div className="h-5 w-1/2 rounded bg-muted" />
-        <div className="h-3 w-2/3 rounded bg-muted" />
-        <div className="space-y-2 rounded-[var(--radius-sm,7px)] bg-muted p-3">
-          <div className="h-2.5 w-full rounded bg-foreground/5" />
-          <div className="h-2.5 w-1/2 rounded bg-foreground/5" />
-        </div>
-      </div>
-    )
+}: Omit<MziziPhraseCardProps, "loading" | "state" | "onRetry" | "onClick" | "className">) {
   return (
-    <div
-      data-slot="mzizi-phrase-card"
-      style={animStyle}
-      role="article"
-      onClick={onClick}
-      className={cn(
-        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        onClick && "cursor-pointer",
-        className
-      )}
-    >
+    <>
       <div className="space-y-3 p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-2">
@@ -152,6 +118,88 @@ export function MziziPhraseCard({
           )}
         </div>
       </div>
+    </>
+  )
+}
+
+export function MziziPhraseCard({
+  loading = false,
+  state,
+  onRetry,
+  phrase,
+  translation,
+  language,
+  targetLanguage,
+  pronunciation,
+  example,
+  exampleTranslation,
+  category,
+  mastered,
+  onPlayAudio,
+  onPractice,
+  onClick,
+  className,
+}: MziziPhraseCardProps) {
+  const { motion } = useMziziHarness("phrase-card")
+  const animStyle = React.useMemo(
+    () =>
+      motion.prefersReduced
+        ? {}
+        : {
+            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
+          },
+    [motion]
+  )
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-phrase-card"
+        data-portal="https://mzizi.dev/components/mzizi-phrase-card"
+        data-loading
+        role="article"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+      >
+        <div className="h-5 w-1/2 rounded bg-muted" />
+        <div className="h-3 w-2/3 rounded bg-muted" />
+        <div className="space-y-2 rounded-[var(--radius-sm,7px)] bg-muted p-3">
+          <div className="h-2.5 w-full rounded bg-foreground/5" />
+          <div className="h-2.5 w-1/2 rounded bg-foreground/5" />
+        </div>
+      </div>
+    )
+  return (
+    <div
+      data-slot="mzizi-phrase-card"
+      style={animStyle}
+      role="article"
+      onClick={onClick}
+      className={cn(
+        "min-h-[48px] overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        onClick && "cursor-pointer",
+        className
+      )}
+    >
+      <SectionErrorBoundary
+        section={phrase || "This phrase"}
+        look="plain"
+        level={3}
+        state={state}
+        onRetry={onRetry}
+      >
+        <Phrase
+          phrase={phrase}
+          translation={translation}
+          language={language}
+          targetLanguage={targetLanguage}
+          pronunciation={pronunciation}
+          example={example}
+          exampleTranslation={exampleTranslation}
+          category={category}
+          mastered={mastered}
+          onPlayAudio={onPlayAudio}
+          onPractice={onPractice}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

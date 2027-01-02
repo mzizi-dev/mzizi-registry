@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Clock } from "@/lib/icons"
 
 interface MziziRateGateProps {
@@ -12,6 +13,10 @@ interface MziziRateGateProps {
   maxAttempts?: number
   onCooldownEnd?: () => void
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -23,6 +28,8 @@ export function MziziRateGate({
   maxAttempts,
   onCooldownEnd,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziRateGateProps) {
   const { log, motion } = useMziziHarness("rate-gate")
@@ -67,7 +74,21 @@ export function MziziRateGate({
         className="h-24 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
       />
     )
-  if (!isLimited) return <>{children}</>
+
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-rate-gate" className={className}>
+        <SectionErrorBoundary
+          section="The check on how often this is used"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (!isLimited) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
 
   const minutes = Math.floor(remaining / 60)
   const seconds = remaining % 60

@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
         >
           <p className="text-sm font-medium text-foreground">Something went wrong</p>
           <p className="max-w-xs text-center text-xs text-muted-foreground">
-            {this.state.error?.message}
+            The rest of the page still works.
           </p>
           <Button
             variant="outline"

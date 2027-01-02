@@ -14,11 +14,19 @@
  * Text props that may arrive empty from a server-filled shell hide
  * themselves, so a `{{placeholder}}` that fills to "" leaves no gap.
  *
+ * `look` is how the words and the picture stand together: "words" first,
+ * "side" by side, or the picture as the "cover". The `media` slot takes the
+ * picture's place: a date, an icon, a map. Without either every look is the
+ * words. What an app puts in `media` and `aside` is held, so a part that fails
+ * there leaves the heading and the search up.
+ *
  * It carries no class: the look is in `styles/pattern/mzizi-discover.css`,
  * which an app loads once.
  *
  * Mzizi Discover Standard (contracts/discover/discover-hero).
  */
+import SectionErrorBoundary from "./section-error-boundary.astro";
+
 interface Crumb {
   label: string;
   /** Omit on the last crumb: it is the current page. */
@@ -32,13 +40,35 @@ interface Props {
   count?: string;
   crumbs?: Crumb[];
   size?: "home" | "page";
+  /** How the words and the picture stand together (default "words"). */
+  look?: "words" | "side" | "cover";
+  /** The address of a picture, 16:9; replaced by the `media` slot. */
+  image?: string;
+  /** What the picture says that the title does not. */
+  imageAlt?: string;
 }
-const { title, eyebrow, lead, count, crumbs = [], size = "page" } = Astro.props;
+const { title, eyebrow, lead, count, crumbs = [], size = "page", look = "words", image, imageAlt = "" } = Astro.props;
 const hasActions = Astro.slots.has("actions") || count !== undefined;
+const ownMedia = Astro.slots.has("media");
+const hasMedia = ownMedia || !!image;
+const drawn = hasMedia ? look : "words";
+// The picture comes where it is seen, so it is read in that order too.
+const before = drawn !== "words";
+const picture = { src: image, alt: imageAlt, width: "1200", height: "675", decoding: "async", "data-slot": "discover-hero-media" } as const;
 ---
 
-<section data-slot="discover-hero" data-size={size}>
+<section data-slot="discover-hero" data-size={size} data-look={drawn} data-media={hasMedia ? "true" : "false"}>
   <div data-slot="discover-hero-body">
+    {before && !ownMedia && <img {...picture} />}
+    {
+      before && ownMedia && (
+        <div data-slot="discover-hero-media">
+          <SectionErrorBoundary section="This part" look="plain">
+            <slot name="media" />
+          </SectionErrorBoundary>
+        </div>
+      )
+    }
     <div data-slot="discover-hero-words">
       {
         crumbs.length > 0 && (
@@ -54,9 +84,17 @@ const hasActions = Astro.slots.has("actions") || count !== undefined;
           </nav>
         )
       }
-      {eyebrow !== undefined && <p data-slot="discover-hero-eyebrow">{eyebrow}</p>}
-      <h1 data-slot="discover-hero-title">{title} <slot name="title-end" /></h1>
-      <slot name="after-title" />
+      <div data-slot="discover-hero-head">
+        {eyebrow !== undefined && <p data-slot="discover-hero-eyebrow">{eyebrow}</p>}
+        <h1 data-slot="discover-hero-title">{title} <slot name="title-end" /></h1>
+      </div>
+      {
+        Astro.slots.has("after-title") && (
+          <div data-slot="discover-hero-after">
+            <slot name="after-title" />
+          </div>
+        )
+      }
       {lead !== undefined && <p data-slot="discover-hero-lead">{lead}</p>}
       {
         Astro.slots.has("search") && (
@@ -74,10 +112,22 @@ const hasActions = Astro.slots.has("actions") || count !== undefined;
         )
       }
     </div>
+    {!before && !ownMedia && !!image && <img {...picture} />}
+    {
+      !before && ownMedia && (
+        <div data-slot="discover-hero-media">
+          <SectionErrorBoundary section="This part" look="plain">
+            <slot name="media" />
+          </SectionErrorBoundary>
+        </div>
+      )
+    }
     {
       Astro.slots.has("aside") && (
         <div data-slot="discover-hero-aside">
-          <slot name="aside" />
+          <SectionErrorBoundary section="This part" look="plain">
+            <slot name="aside" />
+          </SectionErrorBoundary>
         </div>
       )
     }

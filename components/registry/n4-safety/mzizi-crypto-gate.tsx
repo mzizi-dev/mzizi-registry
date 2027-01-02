@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Lock } from "@/lib/icons"
 
 type CryptoLevel = "quantum-safe" | "classical" | "weak" | "none" | "checking"
@@ -14,6 +15,10 @@ interface MziziCryptoGateProps {
   onUpgrade?: () => void
   fallback?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -60,6 +65,8 @@ export function MziziCryptoGate({
   onUpgrade,
   fallback,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziCryptoGateProps) {
   const { motion } = useMziziHarness("crypto-gate")
@@ -83,11 +90,22 @@ export function MziziCryptoGate({
         className="h-28 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
       />
     )
+
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-crypto-gate" className={className}>
+        <SectionErrorBoundary
+          section="The security check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
   if (LEVEL_ORDER[currentLevel] >= LEVEL_ORDER[requiredLevel]) {
-    if (currentLevel === "classical" && requiredLevel !== "quantum-safe") {
-      return <>{children}</>
-    }
-    return <>{children}</>
+    return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   }
   if (fallback) return <>{fallback}</>
 

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 import { SafeAreaFrame, type SafeInsets } from "@/components/ui/safe-area-frame"
 
@@ -35,6 +36,9 @@ interface PresetPickerProps extends Omit<React.ComponentProps<"div">, "onChange"
   /** Ids included in the batch. */
   included: string[]
   onIncludedChange: (ids: string[]) => void
+  /** What it says when `groups` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 function PresetPicker({
@@ -43,6 +47,8 @@ function PresetPicker({
   onActiveChange,
   included,
   onIncludedChange,
+  emptyTitle = "No sizes yet",
+  emptyMessage,
   className,
   ...props
 }: PresetPickerProps) {
@@ -52,6 +58,9 @@ function PresetPicker({
     )
   return (
     <div data-slot="preset-picker" className={cn("space-y-5", className)} {...props}>
+      {groups.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      )}
       {groups.map((g) => (
         <div key={g.id} data-slot="preset-picker-group">
           <h3 className="text-xs font-semibold tracking-[0.12em] text-foreground/80 uppercase">

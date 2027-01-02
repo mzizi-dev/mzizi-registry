@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/detail-panel",
   "title": "DetailPanel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "pattern",
   "summary": "One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions. Used beside a DataTable and for single-record sections.",
@@ -55,6 +55,19 @@
       "type": "string",
       "required": false,
       "description": "The section's id; also prefixes the heading id."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No details yet",
+      "description": "What it says in place of the list when `items` is empty."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "A line under `emptyTitle`, such as how to add the first one."
     }
   ],
   "slots": [
@@ -71,6 +84,7 @@
   "behaviour": [
     "A <section> labelled by its heading.",
     "Empty values read \"Not set\".",
+    "With no items it says so, and draws no list.",
     "The record is text in a <pre>, never markup."
   ],
   "states": {
@@ -95,6 +109,9 @@
       "slots": {
         "actions": "<a href='/edit'>Edit</a>"
       }
+    },
+    "empty": {
+      "props": { "title": "Tendai", "id": "p1", "items": [] }
     }
   },
   "accessibility": {
@@ -133,7 +150,7 @@
   "responsive": [
     "A container query: label above value when narrow; an 11rem label column from @lg."
   ],
-  "contract": "contract\n  slot is \"detail-panel\"\n  when default shows h2 \"Tendai\"\n  when default shows dd \"Not set\"\n  summary \"Full record\" min_height 45\n  uses card\nend",
+  "contract": "contract\n  slot is \"detail-panel\"\n  when default shows h2 \"Tendai\"\n  when default shows dd \"Not set\"\n  when empty shows h3 \"No details yet\"\n  summary \"Full record\" min_height 45\n  uses card\nend",
   "checks": [
     {
       "say": "Labelled by its heading.",
@@ -144,6 +161,12 @@
       "say": "Each item is a dt/dd pair.",
       "select": "dl dt",
       "count": 2
+    },
+    {
+      "say": "With no items there is no list.",
+      "state": "empty",
+      "select": "dl",
+      "absent": true
     }
   ]
 }

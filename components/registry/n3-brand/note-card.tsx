@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 const toneEdges: Record<string, string> = {
@@ -12,6 +13,8 @@ const toneEdges: Record<string, string> = {
 
 function NoteCard({
   loading = false,
+  state,
+  onRetry,
   title,
   content,
   timestamp,
@@ -21,6 +24,10 @@ function NoteCard({
 }: {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the note didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the note again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   content: string
   timestamp: string
@@ -51,9 +58,17 @@ function NoteCard({
       )}
       {...props}
     >
-      <h4 className="line-clamp-1 text-sm font-medium text-foreground">{title}</h4>
-      <p className="line-clamp-3 text-sm text-muted-foreground">{content}</p>
-      <span className="mt-auto text-xs text-muted-foreground">{timestamp}</span>
+      <SectionErrorBoundary
+        section="This note"
+        look="plain"
+        level={4}
+        state={state}
+        onRetry={onRetry}
+      >
+        <h4 className="line-clamp-1 text-sm font-medium text-foreground">{title}</h4>
+        <p className="line-clamp-3 text-sm text-muted-foreground">{content}</p>
+        <span className="mt-auto text-xs text-muted-foreground">{timestamp}</span>
+      </SectionErrorBoundary>
     </div>
   )
 }

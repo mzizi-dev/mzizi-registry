@@ -1,5 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type LegMode = "bus" | "kombi" | "train" | "taxi" | "walk" | "drive" | "flight"
 
@@ -16,6 +18,15 @@ interface ItineraryLeg {
 interface ItineraryTimelineProps extends React.ComponentProps<"div"> {
   legs: ItineraryLeg[]
   totalDuration?: string
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const modeColors: Record<LegMode, string> = {
@@ -28,7 +39,35 @@ const modeColors: Record<LegMode, string> = {
   flight: "var(--color-tanzanite)",
 }
 
-function ItineraryTimeline({ legs, totalDuration, className, ...props }: ItineraryTimelineProps) {
+function ItineraryTimeline({
+  legs,
+  totalDuration,
+  loading = false,
+  state,
+  onRetry,
+  emptyTitle = "No journey yet",
+  emptyMessage,
+  className,
+  ...props
+}: ItineraryTimelineProps) {
+  const failed = loading ? undefined : state
+  if (failed || (!loading && legs.length === 0))
+    return (
+      <div data-slot="itinerary-timeline" className={className} {...props}>
+        {failed ? (
+          <SectionErrorBoundary
+            section="The journey"
+            look="plain"
+            level={3}
+            state={failed}
+            onRetry={onRetry}
+          />
+        ) : (
+          <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        )}
+      </div>
+    )
+
   return (
     <div
       data-slot="itinerary-timeline"

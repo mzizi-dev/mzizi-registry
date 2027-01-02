@@ -4,8 +4,10 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface ChatConversation {
   id: string
@@ -20,6 +22,15 @@ interface ChatListProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
   /** Render the skeleton instead of the content. */
   loading?: boolean
   conversations: ChatConversation[]
+  /** What this is called where it stands: "<label> couldn't load" (default "Conversations"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `conversations` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the conversations again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when `conversations` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
   activeId?: string
   onSelect?: (id: string) => void
 }
@@ -106,10 +117,46 @@ function ChatListItem({
   )
 }
 
+/** Each conversation is held by itself, so one with something missing leaves the others. */
+function Conversations({
+  conversations,
+  activeId,
+  onSelect,
+  emptyTitle,
+  emptyMessage,
+}: Pick<ChatListProps, "conversations" | "activeId" | "onSelect" | "emptyMessage"> & {
+  emptyTitle: string
+}) {
+  if (conversations.length === 0)
+    return <EmptyState look="plain" icon="inbox" title={emptyTitle} message={emptyMessage} />
+
+  return conversations.map((conversation, i) => (
+    <SectionErrorBoundary
+      key={conversation?.id ?? i}
+      section="This conversation"
+      size="row"
+      resetKey={conversation}
+    >
+      {() => (
+        <ChatListItem
+          conversation={conversation}
+          isActive={activeId === conversation.id}
+          onSelect={onSelect}
+        />
+      )}
+    </SectionErrorBoundary>
+  ))
+}
+
 function ChatList({
   loading = false,
   className,
   conversations,
+  label = "Conversations",
+  state,
+  onRetry,
+  emptyTitle = "No conversations yet",
+  emptyMessage = "Your chats show up here.",
   activeId,
   onSelect,
   ...props
@@ -132,21 +179,22 @@ function ChatList({
   return (
     <div
       data-slot="chat-list"
-      role="list"
-      aria-label="Conversations"
+      role={state || conversations?.length === 0 ? "group" : "list"}
+      aria-label={label}
       className={cn("flex flex-col", className)}
       {...props}
     >
       <ScrollArea className="flex-1">
         <div className="flex flex-col gap-2 p-2">
-          {conversations.map((conversation) => (
-            <ChatListItem
-              key={conversation.id}
-              conversation={conversation}
-              isActive={activeId === conversation.id}
+          <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+            <Conversations
+              conversations={conversations}
+              activeId={activeId}
               onSelect={onSelect}
+              emptyTitle={emptyTitle}
+              emptyMessage={emptyMessage}
             />
-          ))}
+          </SectionErrorBoundary>
         </div>
       </ScrollArea>
     </div>

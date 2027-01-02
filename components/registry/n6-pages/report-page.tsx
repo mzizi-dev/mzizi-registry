@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface ReportPageProps {
   title?: string
   subtitle?: string
@@ -12,6 +13,10 @@ interface ReportPageProps {
   onExport?: () => void
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the report didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function ReportPage({
@@ -24,6 +29,8 @@ export function ReportPage({
   onExport,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: ReportPageProps) {
   const { motion } = useMziziHarness("report-page")
@@ -103,7 +110,11 @@ export function ReportPage({
           </div>
         </div>
       </header>
-      <article className="prose prose-sm max-w-none text-foreground">{children}</article>
+      <SectionErrorBoundary section={title ?? "This report"} state={state} onRetry={onRetry}>
+        <article className="prose prose-sm max-w-none text-foreground">
+          <PageErrorBoundary section={title ?? "This report"} onRetry={onRetry}>{children}</PageErrorBoundary>
+        </article>
+      </SectionErrorBoundary>
     </main>
   )
 }

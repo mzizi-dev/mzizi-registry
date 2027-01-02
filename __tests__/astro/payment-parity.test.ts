@@ -64,6 +64,7 @@ const PARTS = [
   "app-tab-nav",
   "discover-category-chip",
   "discover-category-chips",
+  "discover-detail-hero",
   "discover-hero",
   "mzizi-bottom-nav",
   "mzizi-connection-notice",

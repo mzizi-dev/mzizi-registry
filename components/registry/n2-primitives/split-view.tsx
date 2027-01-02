@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface SplitViewProps extends Omit<React.ComponentProps<"div">, "content"> {
   sidebar: React.ReactNode
@@ -41,11 +42,13 @@ function SplitView({
         style={{ maxWidth: undefined }}
       >
         <div className="md:sticky md:top-0" style={{ width: "100%", maxWidth: sidebarWidth }}>
-          {sidebar}
+          <SectionErrorBoundary section="The side list" look="plain">
+            {sidebar}
+          </SectionErrorBoundary>
         </div>
       </aside>
       <main data-slot="split-view-content" className="min-w-0 flex-1 overflow-y-auto">
-        {content}
+        <PageErrorBoundary section="This part">{content}</PageErrorBoundary>
       </main>
     </div>
   )

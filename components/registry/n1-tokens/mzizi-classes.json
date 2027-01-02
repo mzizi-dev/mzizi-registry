@@ -3121,10 +3121,6 @@
    ".border-destructive{border-color:var(--destructive)}"
   ],
   [
-   "border-destructive/20",
-   ".border-destructive\\/20{border-color:color-mix(in oklab, var(--destructive) 20%, transparent)}"
-  ],
-  [
    "border-destructive/40",
    ".border-destructive\\/40{border-color:color-mix(in oklab, var(--destructive) 40%, transparent)}"
   ],
@@ -4349,10 +4345,6 @@
    ".py-8{padding-block:2.0625rem}"
   ],
   [
-   "py-10",
-   ".py-10{padding-block:2.5625rem}"
-  ],
-  [
    "py-11",
    ".py-11{padding-block:2.8125rem}"
   ],
@@ -4431,6 +4423,10 @@
   [
    "pt-6",
    ".pt-6{padding-top:calc(var(--spacing) * 6)}"
+  ],
+  [
+   "pt-16",
+   ".pt-16{padding-top:4.125rem}"
   ],
   [
    "pt-[33px]",
@@ -9309,10 +9305,6 @@
    "@media (min-width:48rem){.md\\:py-2{padding-block:.5625rem}}"
   ],
   [
-   "md:py-14",
-   "@media (min-width:48rem){.md\\:py-14{padding-block:calc(var(--spacing) * 14)}}"
-  ],
-  [
    "md:py-16",
    "@media (min-width:48rem){.md\\:py-16{padding-block:4.125rem}}"
   ],
@@ -9447,14 +9439,6 @@
   [
    "lg:flex-row",
    "@media (min-width:64rem){.lg\\:flex-row{flex-direction:row}}"
-  ],
-  [
-   "lg:items-center",
-   "@media (min-width:64rem){.lg\\:items-center{align-items:center}}"
-  ],
-  [
-   "lg:gap-12",
-   "@media (min-width:64rem){.lg\\:gap-12{gap:calc(var(--spacing) * 12)}}"
   ],
   [
    "lg:gap-14",
@@ -10467,6 +10451,22 @@
   [
    "[&>.sr-only]:w-auto",
    ".\\[\\&\\>\\.sr-only\\]\\:w-auto>.sr-only{width:auto}"
+  ],
+  [
+   "[&>[data-slot=empty-state]]:col-span-full",
+   ".\\[\\&\\>\\[data-slot\\=empty-state\\]\\]\\:col-span-full>[data-slot=empty-state]{grid-column:1/-1}"
+  ],
+  [
+   "[&>[data-slot=empty-state]]:flex-1",
+   ".\\[\\&\\>\\[data-slot\\=empty-state\\]\\]\\:flex-1>[data-slot=empty-state]{flex:1}"
+  ],
+  [
+   "[&>[data-slot=section-error-boundary]]:col-span-full",
+   ".\\[\\&\\>\\[data-slot\\=section-error-boundary\\]\\]\\:col-span-full>[data-slot=section-error-boundary]{grid-column:1/-1}"
+  ],
+  [
+   "[&>[data-slot=section-error-boundary]]:flex-1",
+   ".\\[\\&\\>\\[data-slot\\=section-error-boundary\\]\\]\\:flex-1>[data-slot=section-error-boundary]{flex:1}"
   ],
   [
    "has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-full",

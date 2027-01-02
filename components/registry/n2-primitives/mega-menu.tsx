@@ -24,6 +24,8 @@ interface MegaMenuProps {
 }
 
 function MegaMenu({ trigger = "Menu", sections, className }: MegaMenuProps) {
+  // Nothing to open, so no button that opens it.
+  if (sections.length === 0) return null
   return (
     <Popover>
       <PopoverTrigger asChild>

@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { ChevronLeft, ChevronRight } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CALENDAR — Brand Data Display Component
@@ -56,6 +57,10 @@ interface CalendarEvent {
 interface MziziCalendarProps {
   /** Skeletonise while the first load resolves */
   loading?: boolean
+  /** Draws the failed or the not found version: the events didn't come. The days still work. */
+  state?: "failed" | "missing"
+  /** Asks for the events again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** Events to display as dots on the calendar */
   events?: CalendarEvent[]
   /** Currently selected date */
@@ -79,6 +84,8 @@ function dateKey(d: Date): string {
 
 function MziziCalendar({
   loading = false,
+  state,
+  onRetry,
   events = [],
   selectedDate,
   onDateSelect,
@@ -100,6 +107,8 @@ function MziziCalendar({
   const eventsByDate = React.useMemo(() => {
     const map = new Map<string, CalendarEvent[]>()
     for (const ev of events) {
+      // An event with no date has no day to stand on.
+      if (!ev?.date) continue
       const d = typeof ev.date === "string" ? ev.date.slice(0, 10) : dateKey(ev.date)
       const existing = map.get(d) || []
       existing.push(ev)
@@ -275,8 +284,23 @@ function MziziCalendar({
       </div>
 
       {/* Agenda slot for selected day */}
-      {selected && renderAgenda && (
-        <div data-slot="mzizi-calendar-agenda">{renderAgenda(selected, selectedEvents)}</div>
+      {state ? (
+        // No dot is not the same as no events, so it says that they are not known.
+        <SectionErrorBoundary section="Events" level={3} state={state} onRetry={onRetry} />
+      ) : (
+        selected &&
+        renderAgenda && (
+          <div data-slot="mzizi-calendar-agenda">
+            <SectionErrorBoundary
+              section="This day"
+              level={3}
+              resetKey={[selectedKey, selectedEvents]}
+              onRetry={onRetry}
+            >
+              {() => renderAgenda(selected, selectedEvents)}
+            </SectionErrorBoundary>
+          </div>
+        )
       )}
     </div>
   )

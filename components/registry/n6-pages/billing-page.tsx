@@ -3,6 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Check } from "@/lib/icons"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface BillingPlan {
   name: string
   price: string
@@ -19,6 +20,10 @@ interface BillingPageProps {
   onUpgrade?: (plan: string) => void
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the plan went wrong. Invoices and ways to pay stay. */
+  state?: "failed" | "missing"
+  /** Asks for the plan again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function BillingPage({
@@ -30,6 +35,8 @@ export function BillingPage({
   onUpgrade,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: BillingPageProps) {
   const { motion } = useMziziHarness("billing-page")
@@ -69,7 +76,10 @@ export function BillingPage({
       className={cn("mx-auto flex max-w-4xl flex-col gap-6 p-6", className)}
     >
       <h1 className="text-xl font-bold">Billing & Plans</h1>
-      {currentPlan && (
+      {state && (
+        <SectionErrorBoundary section="Your plan" state={state} onRetry={onRetry} />
+      )}
+      {currentPlan && !state && (
         <section
           aria-label="Current plan"
           className="rounded-[var(--radius-xl,17px)] bg-card p-6 shadow-soft"
@@ -81,8 +91,8 @@ export function BillingPage({
           </p>
         </section>
       )}
-      {usage && <section aria-label="Usage">{usage}</section>}
-      {plans && plans.length > 0 && (
+      {usage && <section aria-label="Usage"><SectionErrorBoundary section="Usage">{usage}</SectionErrorBoundary></section>}
+      {plans && plans.length > 0 && !state && (
         <section aria-label="Available plans" className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {plans.map((plan) => (
             <div
@@ -119,9 +129,11 @@ export function BillingPage({
           ))}
         </section>
       )}
-      {paymentMethods && <section aria-label="Payment methods">{paymentMethods}</section>}
-      {invoices && <section aria-label="Invoices">{invoices}</section>}
-      {children}
+      {paymentMethods && <section aria-label="Payment methods"><SectionErrorBoundary section="Ways to pay">{paymentMethods}</SectionErrorBoundary></section>}
+      {invoices && <section aria-label="Invoices"><SectionErrorBoundary section="Invoices">{invoices}</SectionErrorBoundary></section>}
+      <PageErrorBoundary section="This part" onRetry={onRetry}>
+        {children}
+      </PageErrorBoundary>
     </main>
   )
 }

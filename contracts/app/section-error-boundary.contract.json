@@ -19,7 +19,7 @@
       "divergences": [
         "It is a class component with \"use client\", because only one of those can catch what React draws. Its failed and not found versions keep every clause and check here (`__tests__/components/section-error-boundary.test.tsx`).",
         "Trying again draws the part again, with a button, in place of loading the page again with a link.",
-        "`fallback` is a prop, also a function that gets the error and `retry`. It adds `pending`, `resetKey`, `onRetry` and `onError`."
+        "`fallback` is a prop, also a function that gets the error and `retry`. It adds `pending`, `resetKey`, `onRetry`, `onError` and `frame`, the box that the failed version stands in. `size` can also be `row`, which says what failed beside the button."
       ]
     },
     "rs": {

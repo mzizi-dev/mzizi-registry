@@ -21,6 +21,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Icon } from "@/components/ui/site-icon";
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 
 interface SidePanelProps {
   /** Unique on the page and with no space: a button opens the panel with `popoverTarget`. */
@@ -213,9 +214,18 @@ function SidePanel({
           <Icon name="close" />
         </button>
       </div>
-      <div data-slot="side-panel-body">{children}</div>
+      {/* The title and the way out are beside what can fail, so a reader can always leave. */}
+      <div data-slot="side-panel-body">
+        <SectionErrorBoundary section={title} look="plain" level={3}>
+          {children}
+        </SectionErrorBoundary>
+      </div>
       {foot != null && foot !== false && (
-        <div data-slot="side-panel-foot">{foot}</div>
+        <div data-slot="side-panel-foot">
+          <SectionErrorBoundary section="Actions" size="inline">
+            {foot}
+          </SectionErrorBoundary>
+        </div>
       )}
     </aside>
   );

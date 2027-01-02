@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ArrowDown, ArrowRight, ArrowUp, Building2, Check } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI HEALTH DASHBOARD — Brand Component (Pre-Wired)
@@ -34,6 +35,10 @@ interface Medication {
 interface MziziHealthDashboardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the health record didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the record again. Without it the failed version has no button. */
+  onRetry?: () => void
   vitals?: Vital[]
   appointments?: Appointment[]
   medications?: Medication[]
@@ -44,8 +49,95 @@ interface MziziHealthDashboardProps {
 
 const trendIcons = { up: ArrowUp, down: ArrowDown, stable: ArrowRight } as const
 
+/* Each list is held by itself: one reading that can't be drawn leaves the medicines up. */
+
+function Vitals({ vitals }: { vitals: Vital[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-px bg-border">
+      {vitals.slice(0, 4).map((v, i) => (
+        <div key={i} className="space-y-2 bg-card p-3.5">
+          <p className="text-sm text-muted-foreground">{v.label}</p>
+          <p className="text-lg font-bold text-foreground">
+            {v.value}
+            <span className="ml-1 text-xs font-normal text-muted-foreground">{v.unit}</span>
+          </p>
+          {v.trend && (
+            <span
+              className={cn(
+                "inline-flex items-center gap-2 text-sm font-medium",
+                v.trend === "up"
+                  ? "text-status-success-text"
+                  : v.trend === "down"
+                    ? "text-destructive-text"
+                    : "text-muted-foreground"
+              )}
+            >
+              {React.createElement(trendIcons[v.trend], { className: "size-4", "aria-hidden": true })}
+              {v.trend}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Appointments({ appointments }: { appointments: Appointment[] }) {
+  return (
+    <div className="space-y-2 border-t border-border px-4 py-3">
+      <p className="text-sm font-semibold text-muted-foreground">Upcoming</p>
+      {appointments.slice(0, 2).map((a, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <div className="flex size-8 items-center justify-center rounded-full bg-status-success/10 text-sm">
+            <Building2 className="size-4" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-medium text-foreground">{a.provider}</p>
+            <p className="text-sm text-muted-foreground">
+              {a.specialty} · {a.date} {a.time}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Medications({ medications }: { medications: Medication[] }) {
+  return (
+    <div className="space-y-2 border-t border-border px-4 py-3">
+      <p className="text-sm font-semibold text-muted-foreground">Medications</p>
+      {medications.slice(0, 3).map((m, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <div
+            className={cn(
+              "flex h-6 min-w-6 items-center justify-center rounded-full border-2 text-sm leading-none",
+              m.taken
+                ? "border-status-success bg-status-success-container text-status-success-on-container"
+                : "border-border text-transparent"
+            )}
+          >
+            <Check className="size-4" aria-hidden="true" />
+            {m.taken && <span className="sr-only">Taken</span>}
+          </div>
+          <div className="flex-1">
+            <p className="text-xs text-foreground">
+              {m.name} · {m.dosage}
+            </p>
+            {m.nextDue && !m.taken && (
+              <p className="text-sm text-muted-foreground">Due: {m.nextDue}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function MziziHealthDashboard({
   loading = false,
+  state,
+  onRetry,
   vitals = [],
   appointments = [],
   medications = [],
@@ -105,80 +197,47 @@ export function MziziHealthDashboard({
         </h3>
         {lastSync && <span className="text-sm text-muted-foreground">Synced {lastSync}</span>}
       </div>
-      {vitals.length > 0 && (
-        <div className="grid grid-cols-2 gap-px bg-border">
-          {vitals.slice(0, 4).map((v, i) => (
-            <div key={i} className="space-y-2 bg-card p-3.5">
-              <p className="text-sm text-muted-foreground">{v.label}</p>
-              <p className="text-lg font-bold text-foreground">
-                {v.value}
-                <span className="ml-1 text-xs font-normal text-muted-foreground">{v.unit}</span>
-              </p>
-              {v.trend && (
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-2 text-sm font-medium",
-                    v.trend === "up"
-                      ? "text-status-success-text"
-                      : v.trend === "down"
-                        ? "text-destructive-text"
-                        : "text-muted-foreground"
-                  )}
-                >
-                  {React.createElement(trendIcons[v.trend], { className: "size-4", "aria-hidden": true })}
-                  {v.trend}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-      {appointments.length > 0 && (
-        <div className="space-y-2 border-t border-border px-4 py-3">
-          <p className="text-sm font-semibold text-muted-foreground">Upcoming</p>
-          {appointments.slice(0, 2).map((a, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className="flex size-8 items-center justify-center rounded-full bg-status-success/10 text-sm">
-                <Building2 className="size-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-foreground">{a.provider}</p>
-                <p className="text-sm text-muted-foreground">
-                  {a.specialty} · {a.date} {a.time}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      {medications.length > 0 && (
-        <div className="space-y-2 border-t border-border px-4 py-3">
-          <p className="text-sm font-semibold text-muted-foreground">Medications</p>
-          {medications.slice(0, 3).map((m, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div
-                className={cn(
-                  "flex h-6 min-w-6 items-center justify-center rounded-full border-2 text-sm leading-none",
-                  m.taken
-                    ? "border-status-success bg-status-success-container text-status-success-on-container"
-                    : "border-border text-transparent"
-                )}
-              >
-                <Check className="size-4" aria-hidden="true" />
-                {m.taken && <span className="sr-only">Taken</span>}
-              </div>
-              <div className="flex-1">
-                <p className="text-xs text-foreground">
-                  {m.name} · {m.dosage}
-                </p>
-                {m.nextDue && !m.taken && (
-                  <p className="text-sm text-muted-foreground">Due: {m.nextDue}</p>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      <SectionErrorBoundary
+        section="Your health record"
+        look="plain"
+        level={4}
+        state={state}
+        onRetry={onRetry}
+      >
+        {vitals.length > 0 && (
+          <SectionErrorBoundary
+            section="Vitals"
+            look="plain"
+            level={4}
+            onRetry={onRetry}
+            resetKey={vitals}
+          >
+            <Vitals vitals={vitals} />
+          </SectionErrorBoundary>
+        )}
+        {appointments.length > 0 && (
+          <SectionErrorBoundary
+            section="Appointments"
+            look="plain"
+            level={4}
+            onRetry={onRetry}
+            resetKey={appointments}
+          >
+            <Appointments appointments={appointments} />
+          </SectionErrorBoundary>
+        )}
+        {medications.length > 0 && (
+          <SectionErrorBoundary
+            section="Medications"
+            look="plain"
+            level={4}
+            onRetry={onRetry}
+            resetKey={medications}
+          >
+            <Medications medications={medications} />
+          </SectionErrorBoundary>
+        )}
+      </SectionErrorBoundary>
       {onViewAll && (
         <div className="border-t border-border p-3">
           <button

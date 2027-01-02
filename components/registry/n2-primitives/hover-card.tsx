@@ -4,6 +4,7 @@ import * as React from "react"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function HoverCard({ ...props }: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
   return (
@@ -23,8 +24,13 @@ function HoverCardContent({
   className,
   align = "center",
   sideOffset = 4,
+  label = "This preview",
+  children,
   ...props
-}: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
+}: React.ComponentProps<typeof HoverCardPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
   return (
     <HoverCardPrimitive.Portal data-slot="hover-card-portal">
       <HoverCardPrimitive.Content
@@ -36,7 +42,16 @@ function HoverCardContent({
           className
         )}
         {...props}
-      />
+      >
+        {/* `asChild` gives the props to the one thing inside, so nothing stands between them. */}
+        {props.asChild ? (
+          children
+        ) : (
+          <SectionErrorBoundary section={label} look="plain" level={3}>
+            {children}
+          </SectionErrorBoundary>
+        )}
+      </HoverCardPrimitive.Content>
     </HoverCardPrimitive.Portal>
   )
 }

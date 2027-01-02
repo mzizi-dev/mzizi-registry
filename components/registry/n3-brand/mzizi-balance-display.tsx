@@ -9,10 +9,15 @@ import * as React from "react"
 import { ArrowUpRight, ArrowDownLeft, Repeat, Eye, EyeOff } from "@/lib/icons"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface MziziBalanceDisplayProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the balance went wrong. No amount is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   balance: number
   /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
@@ -25,7 +30,28 @@ interface MziziBalanceDisplayProps {
   className?: string
 }
 
-function MziziBalanceDisplay({
+function MziziBalanceDisplay({ state: asked, onRetry, ...card }: MziziBalanceDisplayProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section="Your balance"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-balance-display" className={card.className} />
+      }
+    >
+      <Balance {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Balance({
   loading = false,
   balance,
   currency,
@@ -35,7 +61,8 @@ function MziziBalanceDisplay({
   onReceive,
   onSwap,
   className,
-}: MziziBalanceDisplayProps) {
+}: Omit<MziziBalanceDisplayProps, "state" | "onRetry">) {
+  const [hidden, setHidden] = React.useState(false)
   const { motion } = useMziziHarness("balance-display")
   const animStyle = React.useMemo(
     () =>
@@ -79,7 +106,6 @@ function MziziBalanceDisplay({
       </div>
     )
 
-  const [hidden, setHidden] = React.useState(false)
 
   return (
     <div

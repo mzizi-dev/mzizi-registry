@@ -21,6 +21,7 @@ import {
   MapPin,
 } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    MUKOKO NOTIFICATION ITEM
@@ -65,6 +66,10 @@ const typeConfig: Record<
 interface MziziNotificationItemProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the notification went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   type: NotificationType
   title: string
   message?: string
@@ -76,7 +81,37 @@ interface MziziNotificationItemProps {
   className?: string
 }
 
-function MziziNotificationItem({
+function MziziNotificationItem({ state: asked, onRetry, ...card }: MziziNotificationItemProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.title || "This notification"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="mzizi-notification-item"
+          role="article"
+          className={cn("flex flex-wrap items-center gap-x-3 px-4 py-3", card.className)}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm text-foreground">{`${card.title ?? ""}`}</span>
+          )}
+        </div>
+      }
+    >
+      <Notification {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Notification({
   loading = false,
   type,
   title,
@@ -87,7 +122,7 @@ function MziziNotificationItem({
   actorAvatar,
   onClick,
   className,
-}: MziziNotificationItemProps) {
+}: Omit<MziziNotificationItemProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("notification-item")
   const animStyle = React.useMemo(
     () =>

@@ -13,6 +13,9 @@
 //! and `discover-hero.tsx`: the top of every Discover page. Breadcrumbs, an eyebrow, the page's one
 //! `<h1>`, a lead, the search box and the actions, and beside them one thing to look at.
 //!
+//! [`HeroLook`] is how the words and the picture stand together. Each app picks one. A picture that an
+//! app doesn't have is never drawn in its place: without one, every look is the words.
+//!
 //! It only draws, so it has no rules in `mzizi-core` and needs no script. Unstyled:
 //! `styles/pattern/mzizi-discover.css` draws it, as it draws the Astro build.
 //!
@@ -56,6 +59,47 @@ impl HeroSize {
     }
 }
 
+/// How the words and the picture stand together. `discover_detail_hero` takes the same three.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum HeroLook {
+    /// The words on a panel of the app's colour, with the picture after them.
+    #[default]
+    Words,
+    /// A small picture, a date or an icon, with the words beside it.
+    Side,
+    /// The picture first, as wide as the page, with the words on a sheet over its foot.
+    Cover,
+}
+
+impl HeroLook {
+    /// Every one.
+    pub const ALL: &[Self] = &[Self::Words, Self::Side, Self::Cover];
+
+    /// The `data-look` value.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Words => "words",
+            Self::Side => "side",
+            Self::Cover => "cover",
+        }
+    }
+
+    /// The look that can be drawn: with nothing to look at, it is the words.
+    #[must_use]
+    pub const fn with_media(self, has_media: bool) -> Self {
+        if has_media { self } else { Self::Words }
+    }
+
+    /// The words and the picture, in the order they are seen and read.
+    #[must_use]
+    pub fn order(self, words: Node, media: Option<Node>) -> Vec<Node> {
+        let mut body: Vec<Node> = media.into_iter().collect();
+        body.insert(if self == Self::Words { 0 } else { body.len() }, words);
+        body
+    }
+}
+
 /// The props a render takes.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RenderProps {
@@ -71,6 +115,12 @@ pub struct RenderProps {
     pub crumbs: Vec<Crumb>,
     /// How large it is.
     pub size: HeroSize,
+    /// How the words and the picture stand together.
+    pub look: HeroLook,
+    /// The address of a picture, 16 by 9.
+    pub image: Option<String>,
+    /// What the picture says that the title does not.
+    pub image_alt: String,
     /// Inside the heading, after the title: a menu that is part of the sentence.
     pub title_end: Vec<Node>,
     /// Between the title and the lead: what that menu opens.
@@ -79,6 +129,8 @@ pub struct RenderProps {
     pub search: Vec<Node>,
     /// Links styled as buttons.
     pub actions: Vec<Node>,
+    /// In place of the picture: a date, an icon, a map.
+    pub media: Vec<Node>,
     /// Beside the words on a laptop and under them on a phone.
     pub aside: Vec<Node>,
 }
@@ -91,6 +143,25 @@ fn line(slot: &str, text: &Option<String>) -> Option<Node> {
 
 fn part(slot: &str, children: Vec<Node>) -> Node {
     Node::element("div", &[("data-slot", slot)], children)
+}
+
+/// The picture of a hero, or what stands in its place.
+pub(super) fn media(slot: &str, media: &[Node], image: Option<&str>, alt: &str) -> Option<Node> {
+    if !media.is_empty() {
+        return Some(part(slot, media.to_vec()));
+    }
+    Some(Node::element(
+        "img",
+        &[
+            ("src", image?),
+            ("alt", alt),
+            ("width", "1200"),
+            ("height", "675"),
+            ("decoding", "async"),
+            ("data-slot", slot),
+        ],
+        vec![],
+    ))
 }
 
 fn crumb(i: usize, crumb: &Crumb) -> Node {
@@ -130,10 +201,14 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         count: given.text("count"),
         crumbs: crumbs.collect::<Result<_, Error>>()?,
         size: given.one_of("size", HeroSize::ALL, HeroSize::slug)?,
+        look: given.one_of("look", HeroLook::ALL, HeroLook::slug)?,
+        image: given.some("image"),
+        image_alt: given.text("imageAlt").unwrap_or_default(),
         title_end: given.content("title-end"),
         after_title: given.content("after-title"),
         search: given.content("search"),
         actions: given.content("actions"),
+        media: given.content("media"),
         aside: given.content("aside"),
     })
 }
@@ -157,18 +232,23 @@ pub fn node(props: &RenderProps) -> Node {
             )],
         ));
     }
-    words.extend(line("discover-hero-eyebrow", &props.eyebrow));
+    let mut head: Vec<Node> = line("discover-hero-eyebrow", &props.eyebrow)
+        .into_iter()
+        .collect();
     let mut title = vec![Node::text(props.title.as_str())];
     if !props.title_end.is_empty() {
         title.push(Node::text(" "));
         title.extend(props.title_end.iter().cloned());
     }
-    words.push(Node::element(
+    head.push(Node::element(
         "h1",
         &[("data-slot", "discover-hero-title")],
         title,
     ));
-    words.extend(props.after_title.iter().cloned());
+    words.push(part("discover-hero-head", head));
+    if !props.after_title.is_empty() {
+        words.push(part("discover-hero-after", props.after_title.clone()));
+    }
     words.extend(line("discover-hero-lead", &props.lead));
     if !props.search.is_empty() {
         words.push(part("discover-hero-search", props.search.clone()));
@@ -179,7 +259,15 @@ pub fn node(props: &RenderProps) -> Node {
         words.push(part("discover-hero-actions", actions));
     }
 
-    let mut body = vec![part("discover-hero-words", words)];
+    let media = media(
+        "discover-hero-media",
+        &props.media,
+        props.image.as_deref(),
+        &props.image_alt,
+    );
+    let has_media = media.is_some();
+    let look = props.look.with_media(has_media);
+    let mut body = look.order(part("discover-hero-words", words), media);
     if !props.aside.is_empty() {
         body.push(part("discover-hero-aside", props.aside.clone()));
     }
@@ -188,6 +276,8 @@ pub fn node(props: &RenderProps) -> Node {
         &[
             ("data-slot", "discover-hero"),
             ("data-size", props.size.slug()),
+            ("data-look", look.slug()),
+            ("data-media", if has_media { "true" } else { "false" }),
         ],
         vec![part("discover-hero-body", body)],
     )
@@ -212,4 +302,8 @@ pub const CONTRACT: &str = r#"contract
   when aside shows h1 "What's on in"
   when aside shows h1 "Harare"
   when aside shows div "Jacaranda Music Festival"
+  when side shows h1 "Mbira night at the Book Café"
+  when side shows strong "16"
+  when cover shows h1 "Harare's farmers' market doubles in size"
+  when no-picture shows h1 "New library opens in Mbare this week"
 end"#;

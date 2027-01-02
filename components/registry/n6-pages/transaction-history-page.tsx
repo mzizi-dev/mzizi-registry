@@ -2,11 +2,16 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface TransactionHistoryPageProps {
   filters?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the transactions went wrong. The filters stay. */
+  state?: "failed" | "missing"
+  /** Asks for the transactions again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -14,6 +19,8 @@ export function TransactionHistoryPage({
   filters,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: TransactionHistoryPageProps) {
   const { motion } = useMziziHarness("transaction-history-page")
@@ -49,9 +56,19 @@ export function TransactionHistoryPage({
       className={cn("flex flex-col gap-4 p-4", className)}
     >
       <h1 className="text-xl font-bold">Transactions</h1>
-      {filters && <section aria-label="Filters">{filters}</section>}
+      {filters && (
+        <section aria-label="Filters">
+          <SectionErrorBoundary section="Filters" size="inline">
+            {filters}
+          </SectionErrorBoundary>
+        </section>
+      )}
       <section aria-label="Transaction list" className="flex flex-col gap-2">
-        {children}
+        <SectionErrorBoundary section="Your transactions" state={state} onRetry={onRetry}>
+          <PageErrorBoundary section="Your transactions" onRetry={onRetry}>
+            {children}
+          </PageErrorBoundary>
+        </SectionErrorBoundary>
       </section>
     </main>
   )

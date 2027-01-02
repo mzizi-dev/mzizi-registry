@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Shield, Activity, Star, TrendingUp } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    MUKOKO PROFILE BLOCK — Brand Identity Component
@@ -121,6 +122,10 @@ interface ProfileStat {
 
 interface MziziProfileBlockProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the profile went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   subtitle?: string
   avatar?: string
@@ -141,7 +146,28 @@ interface MziziProfileBlockProps {
   className?: string
 }
 
-export function MziziProfileBlock({
+export function MziziProfileBlock({ state: asked, onRetry, ...card }: MziziProfileBlockProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.name || "This profile"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-profile-block" role="region" aria-label="Profile" className={card.className} />
+      }
+    >
+      <Profile {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Profile({
   loading = false,
   name,
   subtitle,
@@ -156,7 +182,7 @@ export function MziziProfileBlock({
   actions,
   verifiedBadge,
   className,
-}: MziziProfileBlockProps) {
+}: Omit<MziziProfileBlockProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("profile-block")
   const animStyle = React.useMemo(
     () =>

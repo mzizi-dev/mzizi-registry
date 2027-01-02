@@ -3,6 +3,8 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface NotificationItem {
   id: string
@@ -16,6 +18,13 @@ interface NotificationItem {
 interface NotificationListProps extends React.ComponentProps<"div"> {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the notifications went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the notifications again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
   notifications: NotificationItem[]
   onRead?: (id: string) => void
 }
@@ -25,12 +34,17 @@ function NotificationList({
   className,
   notifications,
   onRead,
+  state,
+  onRetry,
+  emptyTitle = "No notifications",
+  emptyMessage,
   ...props
 }: NotificationListProps) {
   const grouped = React.useMemo(() => {
     const groups: Record<string, NotificationItem[]> = {}
-    for (const n of notifications) {
-      const date = n.timestamp.split("T")[0] ?? n.timestamp
+    for (const n of notifications ?? []) {
+      // One that is broken still gets a place, and says so there.
+      const date = n?.timestamp?.split("T")[0] ?? "Undated"
       if (!groups[date]) groups[date] = []
       groups[date].push(n)
     }
@@ -59,20 +73,38 @@ function NotificationList({
       className={cn("text-sm", className)}
       {...props}
     >
-      {Object.entries(grouped).map(([date, items]) => (
-        <div key={date} className="mb-4 last:mb-0">
-          <h3 className="mb-2 px-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            {date}
-          </h3>
-          <div className="flex flex-col gap-2">
-            {items.map((notification) => (
-              <NotificationRow key={notification.id} notification={notification} onRead={onRead} />
-            ))}
+      {state && (
+        <SectionErrorBoundary
+          section="Notifications"
+          look="plain"
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      )}
+      {!state &&
+        Object.entries(grouped).map(([date, items]) => (
+          <div key={date} className="mb-4 last:mb-0">
+            <h3 className="mb-2 px-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              {date}
+            </h3>
+            <div className="flex flex-col gap-2">
+              {items.map((notification, i) => (
+                <SectionErrorBoundary
+                  key={notification?.id ?? i}
+                  section="This notification"
+                  size="row"
+                  resetKey={notification}
+                  onRetry={onRetry}
+                >
+                  <NotificationRow notification={notification} onRead={onRead} />
+                </SectionErrorBoundary>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-      {notifications.length === 0 && (
-        <p className="py-8 text-center text-muted-foreground">No notifications</p>
+        ))}
+      {!state && notifications?.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       )}
     </div>
   )

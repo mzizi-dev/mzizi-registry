@@ -4,6 +4,7 @@ import * as React from "react"
 import { Loader2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface AutocompleteProps extends Omit<React.ComponentProps<"input">, "value" | "onChange"> {
   value: string
@@ -11,6 +12,10 @@ interface AutocompleteProps extends Omit<React.ComponentProps<"input">, "value" 
   onSearch?: (query: string) => void | Promise<void>
   suggestions?: string[]
   loading?: boolean
+  /** Draws the failed or the not found version: the suggestions didn't come. What is typed still counts. */
+  state?: "failed" | "missing"
+  /** Asks for the suggestions again. Without it the failed version has no button. */
+  onRetry?: () => void
 }
 
 function Autocomplete({
@@ -20,11 +25,14 @@ function Autocomplete({
   onSearch,
   suggestions = [],
   loading = false,
+  state,
+  onRetry,
   placeholder,
   ...props
 }: AutocompleteProps) {
   const [open, setOpen] = React.useState(false)
   const [activeIndex, setActiveIndex] = React.useState(-1)
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const listRef = React.useRef<HTMLUListElement>(null)
 
@@ -38,6 +46,9 @@ function Autocomplete({
     setActiveIndex(-1)
   }, [value, onSearch])
 
+  // Said only for something typed.
+  const failed = !loading && !!state && value !== ""
+
   const handleSelect = React.useCallback(
     (suggestion: string) => {
       onChange(suggestion)
@@ -49,7 +60,8 @@ function Autocomplete({
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent) => {
-      if (!open || suggestions.length === 0) return
+      if (e.key === "Escape") setOpen(false)
+      if (!open || failed || suggestions.length === 0) return
 
       if (e.key === "ArrowDown") {
         e.preventDefault()
@@ -60,17 +72,21 @@ function Autocomplete({
       } else if (e.key === "Enter" && activeIndex >= 0) {
         e.preventDefault()
         handleSelect(suggestions[activeIndex])
-      } else if (e.key === "Escape") {
-        setOpen(false)
       }
     },
-    [open, suggestions, activeIndex, handleSelect]
+    [open, failed, suggestions, activeIndex, handleSelect]
   )
 
-  const showDropdown = open && (suggestions.length > 0 || loading)
+  // A press on a suggestion, or on Try again, comes after the field has lost the focus.
+  const closeOnceLeft = () =>
+    setTimeout(() => {
+      if (!rootRef.current?.contains(document.activeElement)) setOpen(false)
+    }, 200)
+  const showDropdown = !failed && open && (suggestions.length > 0 || loading)
 
   return (
     <div
+      ref={rootRef}
       data-slot="autocomplete"
       data-portal="https://mzizi.dev/components/autocomplete"
       className={cn("relative", className)}
@@ -94,14 +110,34 @@ function Autocomplete({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          onFocus={() => value && suggestions.length > 0 && setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 200)}
+          onFocus={() => value && (suggestions.length > 0 || state) && setOpen(true)}
+          onBlur={closeOnceLeft}
           {...props}
         />
         {loading && (
           <Loader2 className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
         )}
       </div>
+      {failed && open && (
+        <div
+          onBlur={closeOnceLeft}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return
+            inputRef.current?.focus()
+            setOpen(false)
+          }}
+          className="absolute z-50 mt-1 w-full rounded-[var(--radius-xl,17px)] bg-popover text-sm shadow-lg ring-1 ring-foreground/10"
+        >
+          <SectionErrorBoundary
+            section="Suggestions"
+            look="plain"
+            level={3}
+            message="You can still type what you need."
+            state={state}
+            onRetry={onRetry}
+          />
+        </div>
+      )}
       {showDropdown && (
         <ul
           ref={listRef}

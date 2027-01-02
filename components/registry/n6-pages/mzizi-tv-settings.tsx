@@ -62,6 +62,9 @@ export function MziziTvSettings({
   const page = React.useRef<HTMLDivElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
   const content = React.useRef<HTMLDivElement>(null)
+  // With no sections, Close is where focus lands, so that a remote always has somewhere to start.
+  const landing = () =>
+    list.current ? landingIn(list.current) : page.current?.querySelector<HTMLElement>("button")
   // An address can name a section that is not there.
   const active = sections.find((section) => section.id === activeSection) ?? sections[0]
   const latest = React.useRef(onClose)
@@ -72,7 +75,7 @@ export function MziziTvSettings({
   // The remote starts on the section shown, and goes back to where it was when the page closes.
   React.useEffect(() => {
     const before = document.activeElement
-    if (list.current) landingIn(list.current)?.focus()
+    landing()?.focus()
     return () => {
       if (before instanceof HTMLElement && before.isConnected) before.focus()
     }
@@ -96,7 +99,7 @@ export function MziziTvSettings({
         latest.current()
       } else if (!inside && key.startsWith("Arrow")) {
         event.preventDefault()
-        if (list.current) landingIn(list.current)?.focus()
+        landing()?.focus()
       } else if (key === "Enter" && at?.matches('input:is([type="radio"], [type="checkbox"])')) {
         // OK is Enter, which a browser gives to buttons and links but not to these.
         event.preventDefault()
@@ -124,37 +127,41 @@ export function MziziTvSettings({
             {closeLabel}
           </Button>
         </header>
-        <nav aria-label={`${title} sections`} data-remote-column="">
-          <ul ref={list}>
-            {sections.map(({ id: section, label, icon: Icon }) => {
-              const show = () => section !== active?.id && onSectionChange(section)
-              return (
-                <li key={section}>
-                  <button
-                    type="button"
-                    data-slot="tv-settings-section"
-                    data-remote-row=""
-                    aria-current={section === active?.id ? "page" : undefined}
-                    onFocus={show}
-                    onClick={show}
-                  >
-                    <Icon aria-hidden="true" />
-                    {label}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+        {sections.length > 0 && (
+          <nav aria-label={`${title} sections`} data-remote-column="">
+            <ul ref={list}>
+              {sections.map(({ id: section, label, icon: Icon }) => {
+                const show = () => section !== active?.id && onSectionChange(section)
+                return (
+                  <li key={section}>
+                    <button
+                      type="button"
+                      data-slot="tv-settings-section"
+                      data-remote-row=""
+                      aria-current={section === active?.id ? "page" : undefined}
+                      onFocus={show}
+                      onClick={show}
+                    >
+                      <Icon aria-hidden="true" />
+                      {label}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        )}
       </div>
       <div ref={content} data-slot="tv-settings-content">
-        <section aria-labelledby={`${id}-section`} data-remote-column="">
-          <header>
-            <h2 id={`${id}-section`}>{active?.label}</h2>
-            {active?.description && (
-              <div data-slot="tv-settings-description">{active.description}</div>
-            )}
-          </header>
+        <section aria-labelledby={active ? `${id}-section` : `${id}-title`} data-remote-column="">
+          {active && (
+            <header>
+              <h2 id={`${id}-section`}>{active.label}</h2>
+              {active.description && (
+                <div data-slot="tv-settings-description">{active.description}</div>
+              )}
+            </header>
+          )}
           <PageErrorBoundary resetKey={active?.id}>{children}</PageErrorBoundary>
         </section>
       </div>

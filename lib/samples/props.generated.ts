@@ -8,6 +8,13 @@
 import type { PropInfo } from "./resolve"
 
 export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
+  "accordion": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    }
+  ],
   "activity-feed": [
     {
       "name": "loading",
@@ -200,6 +207,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "agenda-view": [
@@ -271,6 +288,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     }
   ],
   "alert-dialog": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
     {
       "name": "size",
       "type": "\"default\" | \"sm\"",
@@ -348,6 +370,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -434,6 +466,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -698,6 +740,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "padding",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
       "required": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
     }
   ],
   "app-command-palette": [
@@ -874,6 +921,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "id",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
       "type": "string",
       "required": false
     },
@@ -1594,6 +1651,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "current",
       "type": "string",
       "required": false
@@ -1908,6 +1970,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "ariaLabel",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "article-page": [
@@ -1944,6 +2016,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -2137,6 +2219,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "avatar": [
@@ -2225,6 +2317,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "booking-calendar": [
@@ -2241,6 +2343,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onSlotSelect",
       "type": "(date: string, time: string) => void",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     }
   ],
@@ -2305,6 +2432,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -2577,6 +2714,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "title",
       "type": "string",
       "required": true
@@ -2627,6 +2774,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onSelect",
       "type": "(name: string) => void",
       "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "changelog-entry": [
@@ -2644,6 +2816,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "changes",
       "type": "ChangeGroup[]",
       "required": true
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "chapter-list": [
@@ -2660,6 +2837,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "onChapterSelect",
       "type": "(id: string) => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     }
   ],
@@ -3530,6 +3717,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "activeId",
       "type": "string",
       "required": false
@@ -3575,6 +3787,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "checklist": [
@@ -3608,6 +3830,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -3667,6 +3899,23 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "tabs",
       "type": "CodeTab[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "collapsible": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
     }
   ],
   "color-picker": [
@@ -3784,12 +4033,32 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "contact-card": [
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -4071,6 +4340,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -4563,7 +4842,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "title",
       "type": "string",
-      "required": true
+      "required": false
     },
     {
       "name": "eyebrow",
@@ -4573,6 +4852,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "lead",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "HeroLook",
       "required": false
     },
     {
@@ -4597,6 +4881,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "place",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "label",
       "type": "string",
       "required": false
     },
@@ -4648,6 +4952,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "look",
+      "type": "HeroLook",
+      "required": false
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "titleEnd",
       "type": "ReactNode",
       "required": false
@@ -4664,6 +4983,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "media",
       "type": "ReactNode",
       "required": false
     },
@@ -5121,6 +5445,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "method",
       "type": "HttpMethod",
       "required": true
@@ -5151,6 +5485,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onChange",
       "type": "(variables: EnvVariable[]) => void",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "error-boundary": [
@@ -5344,6 +5688,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "total",
       "type": "number",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     }
   ],
@@ -5603,6 +5972,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "health-record-summary": [
@@ -5654,6 +6033,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "skeletonCount",
       "type": "number",
       "required": false
@@ -5665,6 +6054,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "ariaLabel",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "hover-card": [
+    {
+      "name": "label",
       "type": "string",
       "required": false
     }
@@ -5704,6 +6100,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "infinite-scroll": [
@@ -5720,6 +6126,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -5748,6 +6164,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "infrastructure-page": [
@@ -5774,6 +6200,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6042,6 +6478,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "id",
       "type": "string",
       "required": true
@@ -6087,6 +6533,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "totalDuration",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "job-board-page": [
@@ -6108,6 +6579,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6169,6 +6650,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6250,6 +6741,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6419,6 +6920,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "maintenance-page": [
@@ -6563,6 +7074,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6734,6 +7255,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "masonry-grid": [
@@ -6799,6 +7330,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -6959,6 +7500,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "messages",
       "type": "ThreadMessage[]",
       "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     },
     {
       "name": "onReply",
@@ -7241,6 +7807,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "jobTitle",
       "type": "string",
       "required": true
@@ -7256,6 +7832,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "onClick",
       "type": "() => void",
       "required": false
@@ -7265,6 +7851,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -7436,9 +8032,29 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "badges",
       "type": "BadgeItem[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     },
     {
       "name": "layout",
@@ -7455,6 +8071,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -7547,6 +8173,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "events",
       "type": "CalendarEvent[]",
       "required": false
@@ -7602,6 +8238,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-chain-resilience": [
@@ -7641,6 +8287,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "entries",
       "type": "ChangelogEntry[]",
       "required": true
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-chaos": [
@@ -7737,12 +8408,32 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-commute-card": [
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -7917,12 +8608,32 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-conversation-row": [
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -8203,6 +8914,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "name",
       "type": "string",
       "required": true
@@ -8299,6 +9020,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -8550,6 +9281,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-docs-engine": [
@@ -8796,6 +9537,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onChoose",
       "type": "(id: string) => Promise<void> | void",
       "required": true
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-event-card": [
@@ -8874,6 +9640,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -8988,6 +9764,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "location",
       "type": "string",
       "required": true
@@ -9077,6 +9863,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "icon",
       "type": "React.ReactNode",
       "required": false
@@ -9137,6 +9933,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-grid": [
@@ -9160,6 +9966,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -9381,6 +10197,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "vitals",
       "type": "Vital[]",
       "required": false
@@ -9410,6 +10236,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -9511,6 +10347,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -9618,6 +10464,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "position",
       "type": "number",
       "required": true
@@ -9667,6 +10523,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -9734,6 +10600,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -9915,9 +10791,34 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "images",
       "type": "GalleryImage[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     },
     {
       "name": "maxVisible",
@@ -10034,6 +10935,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "content",
       "type": "string",
       "required": true
@@ -10140,6 +11051,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "title",
       "type": "string",
       "required": true
@@ -10220,6 +11141,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-notification-center": [
@@ -10258,6 +11189,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -10305,6 +11246,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -10397,6 +11348,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -10551,12 +11512,47 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "error",
       "type": "string | null",
       "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-payment-summary": [
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -10650,6 +11646,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-persistent-player": [
@@ -10693,6 +11699,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -10797,6 +11813,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -10924,6 +11950,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "title",
       "type": "string",
       "required": false
@@ -10936,6 +11972,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -11091,6 +12137,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -11258,6 +12314,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "name",
       "type": "string",
       "required": true
@@ -11292,6 +12358,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -11354,6 +12430,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-profile-tabs": [
@@ -11386,6 +12472,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "columns",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "mzizi-profile-words": [
@@ -11399,6 +12490,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -11451,6 +12552,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -11548,6 +12659,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -11660,6 +12781,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false
@@ -11706,6 +12847,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -11830,6 +12981,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "origin",
       "type": "string",
       "required": true
@@ -11937,6 +13098,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false
@@ -12001,6 +13172,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "onResultClick",
       "type": "(result: SearchResult) => void",
       "required": false
@@ -12030,6 +13211,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -12311,6 +13502,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "sourceName",
       "type": "string",
       "required": true
@@ -12350,9 +13551,34 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "stats",
       "type": "StatItem[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     },
     {
       "name": "columns",
@@ -12396,6 +13622,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -12589,6 +13825,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "eventTitle",
       "type": "string",
       "required": true
@@ -12666,6 +13912,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "emptyState",
       "type": "React.ReactNode",
       "required": false
@@ -12734,6 +13995,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -12812,12 +14083,32 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-trust-meter": [
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -13009,6 +14300,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "name",
       "type": "string",
       "required": true
@@ -13173,6 +14474,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "mzizi-washed-theme": [
@@ -13311,6 +14622,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -13456,6 +14777,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     },
     {
@@ -13676,6 +15017,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "page-header": [
@@ -13764,6 +15115,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "actions",
       "type": "React.ReactNode",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "payment-method-picker": [
@@ -13795,6 +15156,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "phone",
       "type": "PhoneField",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     },
     {
@@ -13832,6 +15198,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -14114,6 +15490,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "nstAllocation",
       "type": "number",
       "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "poll": [
@@ -14156,6 +15537,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "creatorName",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "popover": [
@@ -14190,6 +15581,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onIncludedChange",
       "type": "(ids: string[]) => void",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "preview-canvas": [
@@ -14260,6 +15661,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -14362,6 +15773,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "items",
       "type": "PropertyItem[]",
       "required": true
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "pull-to-refresh": [
@@ -14373,6 +15794,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -14813,12 +16244,22 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "resizable": [
     {
-      "name": "withHandle",
-      "type": "boolean",
+      "name": "label",
+      "type": "string",
       "required": false
     }
   ],
@@ -14873,6 +16314,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -14933,6 +16384,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onChange",
       "type": "(roleId: string) => void",
       "required": true
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "route-card": [
@@ -15235,6 +16711,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onRevoke",
       "type": "(sessionId: string) => void",
       "required": true
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "settings-layout": [
@@ -15293,6 +16794,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -15713,6 +17224,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "source-citation": [
@@ -16013,6 +17534,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
       "name": "name",
       "type": "string",
       "required": true
@@ -16178,6 +17709,13 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
+  "tabs": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    }
+  ],
   "tag-input": [
     {
       "name": "tags",
@@ -16264,6 +17802,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "inviteAction",
       "type": "() => void",
       "required": false
@@ -16286,6 +17834,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -16427,6 +17985,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "ariaLabel",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "time-slot-picker": [
@@ -16444,6 +18022,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "onSelect",
       "type": "(time: string) => void",
       "required": true
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
     }
   ],
   "time-tracker": [
@@ -16479,6 +18082,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     },
     {
@@ -16537,6 +18150,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
       "type": "string",
       "required": false
     }
@@ -16604,6 +18242,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "loading",
       "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
       "required": false
     }
   ],
@@ -16717,6 +18365,31 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "defaultExpandedIds",
       "type": "Set<string>",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
       "required": false
     }
   ],
@@ -16903,6 +18576,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
     }
   ],
   "verification-review-card": [
@@ -17024,6 +18707,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "lastUpdated",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
       "type": "string",
       "required": false
     }
@@ -17186,27 +18879,27 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "loading",
       "type": "boolean",
       "required": false
-    }
-  ],
-  "webhook-card": [
+    },
     {
-      "name": "loading",
-      "type": "boolean",
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
       "required": false
     },
     {
-      "name": "url",
-      "type": "string",
-      "required": true
-    },
+      "name": "onRetry",
+      "type": "() => void",
+      "required": false
+    }
+  ],
+  "webhook-card": [
     {
       "name": "events",
       "type": "string[]",
       "required": true
     },
     {
-      "name": "status",
-      "type": "\"active\" | \"inactive\"",
+      "name": "emptyTitle",
+      "type": "string",
       "required": true
     },
     {

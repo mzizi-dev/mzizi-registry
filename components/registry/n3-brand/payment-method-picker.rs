@@ -79,6 +79,8 @@ pub struct RenderProps {
     pub error: Option<String>,
     /// The phone number field, drawn when a method needs one.
     pub phone: PhoneField,
+    /// Said in place of the methods when there are none.
+    pub empty_message: String,
     /// The id the parts' are built from.
     pub id: String,
 }
@@ -94,6 +96,7 @@ impl RenderProps {
             selected: None,
             error: None,
             phone: PhoneField::default(),
+            empty_message: "There is no way to pay here yet.".to_owned(),
             id: "payment-method".to_owned(),
         }
     }
@@ -131,6 +134,7 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
             value: phone.some("value"),
             error: phone.some("error"),
         },
+        empty_message: given.or("emptyMessage", "There is no way to pay here yet."),
         id: given.or("id", "payment-method"),
     })
 }
@@ -287,11 +291,15 @@ pub fn node(props: &RenderProps) -> Node {
             vec![Node::text(error)],
         ));
     }
-    children.push(Node::element(
-        "div",
-        &[("data-slot", "payment-method-list")],
-        props.methods.iter().map(|m| method(props, m)).collect(),
-    ));
+    children.push(if props.methods.is_empty() {
+        words("p", "payment-method-empty", &props.empty_message)
+    } else {
+        Node::element(
+            "div",
+            &[("data-slot", "payment-method-list")],
+            props.methods.iter().map(|m| method(props, m)).collect(),
+        )
+    });
     if props.methods.iter().any(|m| m.needs_phone) {
         children.push(phone(props, props.methods.iter().all(|m| m.needs_phone)));
     }

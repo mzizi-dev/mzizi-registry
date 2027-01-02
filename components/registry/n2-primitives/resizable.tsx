@@ -12,6 +12,7 @@ import {
 type ResizeSeparatorProps = SeparatorProps
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function ResizablePanelGroup({ className, ...props }: GroupProps) {
   return (
@@ -24,8 +25,21 @@ function ResizablePanelGroup({ className, ...props }: GroupProps) {
   )
 }
 
-function ResizablePanel({ ...props }: PanelProps) {
-  return <Panel data-slot="resizable-panel" {...props} />
+function ResizablePanel({
+  label = "This panel",
+  children,
+  ...props
+}: PanelProps & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
+  return (
+    <Panel data-slot="resizable-panel" {...props}>
+      <SectionErrorBoundary section={label} look="plain">
+        {children}
+      </SectionErrorBoundary>
+    </Panel>
+  )
 }
 
 function ResizableHandle({

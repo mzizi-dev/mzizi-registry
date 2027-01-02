@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { BadgeCheck, Star, User, Video } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PROVIDER CARD — Brand Component (Pre-Wired)
@@ -15,6 +16,10 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziProviderCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the provider went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   specialty: string
   avatarUrl?: string
@@ -31,7 +36,41 @@ interface MziziProviderCardProps {
   className?: string
 }
 
-export function MziziProviderCard({
+export function MziziProviderCard({ state: asked, onRetry, ...card }: MziziProviderCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.name || "This provider"}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="mzizi-provider-card"
+          role="article"
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">
+              {`${card.name ?? ""}`}
+            </span>
+          )}
+        </div>
+      }
+    >
+      <Provider {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Provider({
   loading = false,
   name,
   specialty,
@@ -47,7 +86,7 @@ export function MziziProviderCard({
   onBook,
   onClick,
   className,
-}: MziziProviderCardProps) {
+}: Omit<MziziProviderCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("provider-card")
   const animStyle = React.useMemo(
     () =>

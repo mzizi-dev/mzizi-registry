@@ -13,6 +13,8 @@ function SuggestedPrompts({
   prompts: string[]
   onSelect?: (prompt: string) => void
 }) {
+  // With nothing to suggest, it leaves its room to the chat.
+  if (prompts.length === 0) return null
   return (
     <div
       data-slot="suggested-prompts"

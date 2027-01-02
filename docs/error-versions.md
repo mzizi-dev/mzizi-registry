@@ -49,11 +49,21 @@ function Items({ items, emptyTitle, emptyMessage }) {
 
 1. **Use these prop names**: `label`, `state`, `onRetry`, `emptyTitle`, `emptyMessage`. An app then learns them once.
 2. **Draw the content in a component of its own, inside the boundary.** What the part works out in its own body runs outside the boundary, and nothing there can catch it. `chart.tsx` shows the same for a part that takes `children`.
-3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame.
-4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip.
+3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame. A card or a row that is held whole gives its frame as `frame={<div … />}`, with its class, its role and its name.
+4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip. A card that is one row, such as a place or a contact, is a row too: its name and the button, never a tall empty card. A row whose name isn't known uses `size="row"`, which says what failed beside the button.
 5. **Something that opens** (a dialog, a sheet, a popover) holds its `children` and keeps its close button outside the boundary. A reader must always be able to close it.
 6. **Something with panels** (tabs, an accordion, a carousel) holds each panel by itself. If one panel is drawn at a time, pass its id as `resetKey`.
 7. **A list with `renderItem`** holds each row. Copy it from `mzizi-feed-page.tsx`, which also keeps the row's own key.
+
+8. **Keep what is known.** A figure keeps its label and a row keeps its name, and only what didn't come is replaced. `kpi-card.tsx` and `mzizi-conversation-row.tsx` show it.
+9. **Claim nothing that isn't known.** A failed gauge has no 0, a failed task has no box to tick, and a failed check has no "inactive".
+10. **A gate stays shut.** A check that failed lets nobody through, so put the failed version before the line that draws `children`. `__tests__/components/gates-stay-shut.test.tsx` holds every gate to it.
+11. **Say only what failed.** A page that draws its own title or figures above `children` gives `PageErrorBoundary` a `section` and its `onRetry`, or a broken child reads "This page couldn't load".
+12. **Good data brings the part back.** Pass all of the data as `resetKey` (`resetKey={card}`: a new object with the same data in it changes nothing), or the open tab or step, and `onRetry` to every boundary that can catch a bad row, or Try again only draws the same row again. `__tests__/components/part-comes-back.test.tsx` holds the pages to both.
+
+13. **Nothing to choose, nothing to press.** A menu, a set of steps or a bar of tabs with nothing in it draws nothing, and so does the button that opens it. A page that stands on it still draws.
+14. **Hooks come before every version.** A `return` for loading or for failed never stands above a hook.
+15. **`asChild` goes round the boundary.** The one thing inside gets its props from its parent, and a boundary in between would drop them.
 
 Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDependencies` in `registry.json`, or `mz add` won't bring them.
 
@@ -77,4 +87,4 @@ It is the soft card's, in both themes: no red, no edge down one side, the icon a
 
 ## The test
 
-Add the part to `PARTS` in `__tests__/components/error-versions.test.tsx`. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.
+Add the part to its family in `__tests__/fixtures/resilience/family-versions.tsx` or `more-family-versions.tsx`. What a part draws when there is nothing to show is in `__tests__/components/nothing-to-show.test.tsx`. Where one row or one panel fails by itself, `breaks` names it and `keeps` is what must still be there. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.

@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Flame, Languages, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI LESSON CARD — Brand Component (Pre-Wired)
@@ -15,6 +16,10 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziLessonCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the lesson didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the lesson again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   language: string
   targetLanguage?: string
@@ -30,8 +35,14 @@ interface MziziLessonCardProps {
   className?: string
 }
 
-export function MziziLessonCard({
-  loading = false,
+const diffColors = {
+  beginner: "var(--color-malachite)",
+  intermediate: "var(--color-cobalt)",
+  advanced: "var(--color-tanzanite)",
+}
+
+/** Drawn inside the boundary, so a lesson with something missing takes only the card's own room. */
+function Lesson({
   title,
   language,
   targetLanguage,
@@ -43,56 +54,9 @@ export function MziziLessonCard({
   estimatedMinutes,
   locked,
   onStart,
-  onClick,
-  className,
-}: MziziLessonCardProps) {
-  const { motion } = useMziziHarness("lesson-card")
-  const animStyle = React.useMemo(
-    () =>
-      motion.prefersReduced
-        ? {}
-        : {
-            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
-          },
-    [motion]
-  )
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-lesson-card"
-        data-portal="https://mzizi.dev/components/mzizi-lesson-card"
-        data-loading
-        role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
-      >
-        <div className="flex gap-3">
-          <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
-          <div className="flex-1 space-y-2">
-            <div className="h-3.5 w-2/3 rounded bg-muted" />
-            <div className="h-2.5 w-1/3 rounded bg-muted" />
-          </div>
-        </div>
-        <div className="h-1.5 rounded-full bg-muted" />
-      </div>
-    )
-  const diffColors = {
-    beginner: "var(--color-malachite)",
-    intermediate: "var(--color-cobalt)",
-    advanced: "var(--color-tanzanite)",
-  }
+}: Omit<MziziLessonCardProps, "loading" | "state" | "onRetry" | "onClick" | "className">) {
   return (
-    <div
-      data-slot="mzizi-lesson-card"
-      style={animStyle}
-      role="article"
-      onClick={onClick}
-      className={cn(
-        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        locked && "opacity-60",
-        onClick && "cursor-pointer",
-        className
-      )}
-    >
+    <>
       <div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm,7px)] bg-primary/10 text-lg">
           {locked ? (
@@ -168,6 +132,91 @@ export function MziziLessonCard({
           </button>
         )}
       </div>
+    </>
+  )
+}
+
+export function MziziLessonCard({
+  loading = false,
+  state,
+  onRetry,
+  title,
+  language,
+  targetLanguage,
+  progress,
+  totalLessons,
+  completedLessons,
+  streak,
+  difficulty,
+  estimatedMinutes,
+  locked,
+  onStart,
+  onClick,
+  className,
+}: MziziLessonCardProps) {
+  const { motion } = useMziziHarness("lesson-card")
+  const animStyle = React.useMemo(
+    () =>
+      motion.prefersReduced
+        ? {}
+        : {
+            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
+          },
+    [motion]
+  )
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-lesson-card"
+        data-portal="https://mzizi.dev/components/mzizi-lesson-card"
+        data-loading
+        role="article"
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+      >
+        <div className="flex gap-3">
+          <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
+          <div className="flex-1 space-y-2">
+            <div className="h-3.5 w-2/3 rounded bg-muted" />
+            <div className="h-2.5 w-1/3 rounded bg-muted" />
+          </div>
+        </div>
+        <div className="h-1.5 rounded-full bg-muted" />
+      </div>
+    )
+  return (
+    <div
+      data-slot="mzizi-lesson-card"
+      style={animStyle}
+      role="article"
+      onClick={onClick}
+      className={cn(
+        "min-h-[48px] space-y-3 rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4 transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        locked && "opacity-60",
+        onClick && "cursor-pointer",
+        className
+      )}
+    >
+      <SectionErrorBoundary
+        section={title || "This lesson"}
+        look="plain"
+        level={3}
+        state={state}
+        onRetry={onRetry}
+      >
+        <Lesson
+          title={title}
+          language={language}
+          targetLanguage={targetLanguage}
+          progress={progress}
+          totalLessons={totalLessons}
+          completedLessons={completedLessons}
+          streak={streak}
+          difficulty={difficulty}
+          estimatedMinutes={estimatedMinutes}
+          locked={locked}
+          onStart={onStart}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

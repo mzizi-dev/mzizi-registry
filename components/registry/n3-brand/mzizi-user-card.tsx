@@ -2,10 +2,16 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { placeOf } from "@/lib/section-error"
 
 interface UserCardProps extends React.ComponentProps<"div"> {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the person went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   email?: string
   avatar?: string
@@ -13,7 +19,40 @@ interface UserCardProps extends React.ComponentProps<"div"> {
   actions?: React.ReactNode
 }
 
-function UserCard({
+function UserCard({ state: asked, onRetry, ...card }: UserCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.name || "This person"}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="user-card"
+          role="article"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.name ?? ""}`}</span>
+          )}
+        </div>
+      }
+    >
+      <Person {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Person({
   loading = false,
   className,
   name,
@@ -22,7 +61,7 @@ function UserCard({
   role,
   actions,
   ...props
-}: UserCardProps) {
+}: Omit<UserCardProps, "state" | "onRetry">) {
   const initials = name
     .split(" ")
     .map((n) => n[0])

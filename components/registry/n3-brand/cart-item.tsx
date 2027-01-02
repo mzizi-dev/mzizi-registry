@@ -5,8 +5,62 @@ import { Minus, Plus, Trash2 } from "@/lib/icons"
 
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { placeOf } from "@/lib/section-error"
 
-function CartItem({
+type CartItemProps = {
+  /** Render the skeleton instead of the content. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for the item went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  title: string
+  image: string
+  price: number
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
+  quantity: number
+  onQuantityChange: (quantity: number) => void
+  onRemove: () => void
+} & React.ComponentProps<"div">
+
+function CartItem({ state: asked, onRetry, ...card }: CartItemProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.title || "This item"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="cart-item"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-4 border-b border-border py-4 last:border-b-0",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+          )}
+        </div>
+      }
+    >
+      <Item {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Item({
   loading = false,
   title,
   image,
@@ -18,20 +72,7 @@ function CartItem({
   onRemove,
   className,
   ...props
-}: {
-  /** Render the skeleton instead of the content. */
-  loading?: boolean
-  title: string
-  image: string
-  price: number
-  /** An ISO 4217 code. Or pass `country`: there is no default. */
-  currency?: string
-  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
-  country?: string
-  quantity: number
-  onQuantityChange: (quantity: number) => void
-  onRemove: () => void
-} & React.ComponentProps<"div">) {
+}: Omit<CartItemProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div

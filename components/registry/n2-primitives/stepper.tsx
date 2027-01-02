@@ -37,6 +37,7 @@ function Stepper({
     activeStep: number
     onStepClick?: (step: number) => void
   }) {
+  if (steps.length === 0) return null
   return (
     <div
       data-slot="stepper"

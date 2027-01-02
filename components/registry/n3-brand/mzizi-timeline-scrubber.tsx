@@ -67,6 +67,9 @@ function TimelineScrubber({
     onValueChange?.(clampStep(next, steps.length));
   };
 
+  // With no steps there is no time to move through.
+  if (steps.length === 0) return null;
+
   return (
     <div
       data-slot="timeline-scrubber"

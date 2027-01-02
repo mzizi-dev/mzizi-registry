@@ -51,7 +51,7 @@ function EmptyState({
       </Heading>
       {message && (
         <p
-          className="max-w-prose text-body-sm text-muted-foreground"
+          className="max-w-prose text-balance text-body-sm text-muted-foreground"
           data-slot="empty-state-message"
         >
           {message}
