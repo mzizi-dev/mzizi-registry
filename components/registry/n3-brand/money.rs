@@ -157,8 +157,8 @@ pub enum CurrencyDisplay {
 /// The locales this module writes the way `Intl` does. A region it does not list, and any other
 /// language, takes the form that reads the same everywhere.
 pub const LOCALES: &[&str] = &[
-    "en", "en-BW", "en-GB", "en-GH", "en-KE", "en-MW", "en-NG", "en-RW", "en-SG", "en-TZ", "en-UG", "en-US",
-    "en-ZA", "en-ZM", "en-ZW", "nd", "nd-ZW", "sn", "sn-ZW",
+    "en", "en-BW", "en-GB", "en-GH", "en-KE", "en-MW", "en-NG", "en-RW", "en-SG", "en-TZ", "en-UG",
+    "en-US", "en-ZA", "en-ZM", "en-ZW", "nd", "nd-ZW", "sn", "sn-ZW",
 ];
 
 /// A space that does not break, between a currency's letters and the figures.
