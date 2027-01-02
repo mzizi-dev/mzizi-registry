@@ -6,7 +6,7 @@
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
 //! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
 //! update prompt and sidebar) `card-deck.css` (the swipeable cards),
-//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-events.css` (the parts of an event), `mzizi-discover.css` (a Discover page), `mzizi-layout.css` (what holds other parts), `mzizi-overlays.css` (what opens over a page), `mzizi-actions.css` (toggles and chips), `mzizi-forms.css` (fields, answers and a month of days), `mzizi-feedback.css` (what an app says back), `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-frame.css` (what makes them work on a page drawn in Rust, generated), `mzizi-navigation.css` (the app switcher, page numbers, tabs and search), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
+//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-parts.css` (what the cards and rows share), `mzizi-cards.css` (the cards of a list and the box a post is written in), `mzizi-data.css` (tables, charts and timelines), `mzizi-events.css` (the parts of an event), `mzizi-device-code.css` (the card that links a television to a phone), `mzizi-markdown.css` (what somebody wrote), `mzizi-discover.css` (a Discover page), `mzizi-frame.css` (what makes them work on a page drawn in Rust, generated), `mzizi-navigation.css` (the app switcher, page numbers, tabs and search), `mzizi-actions.css`, `mzizi-forms.css` and `mzizi-feedback.css` (buttons, fields and messages), `mzizi-layout.css` and `mzizi-overlays.css`, `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
 //! without Tailwind). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 26] = [
+const SHEETS: [(&str, &str); 31] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -42,7 +42,12 @@ const SHEETS: [(&str, &str); 26] = [
     ("mzizi-chat.css", "mzizi-chat.min.css"),
     ("mzizi-payment.css", "mzizi-payment.min.css"),
     ("mzizi-map.css", "mzizi-map.min.css"),
+    ("mzizi-parts.css", "mzizi-parts.min.css"),
+    ("mzizi-cards.css", "mzizi-cards.min.css"),
+    ("mzizi-data.css", "mzizi-data.min.css"),
     ("mzizi-events.css", "mzizi-events.min.css"),
+    ("mzizi-device-code.css", "mzizi-device-code.min.css"),
+    ("mzizi-markdown.css", "mzizi-markdown.min.css"),
     ("mzizi-actions.css", "mzizi-actions.min.css"),
     ("mzizi-forms.css", "mzizi-forms.min.css"),
     ("mzizi-feedback.css", "mzizi-feedback.min.css"),

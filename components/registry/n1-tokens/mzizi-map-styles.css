@@ -82,7 +82,7 @@
 [data-slot="timeline-move"]:disabled {
   color: var(--muted-foreground);
   cursor: default;
-  opacity: 0.5;
+  opacity: 0.7;
 }
 @media (hover: hover) {
   [data-slot="map-zoom-button"]:hover:enabled,
@@ -105,6 +105,7 @@
 /* ── Time: play, one step at a time, and a slider ─────────────────────────── */
 
 [data-slot="timeline-scrubber"] {
+  container: mzizi-timeline-scrubber / inline-size;
   position: relative;
   min-width: 0;
   color: var(--foreground);
@@ -138,6 +139,13 @@
   display: inline-block;
   color: var(--muted-foreground);
   font-size: var(--fs-small);
+}
+
+/* On a small phone the time has the whole first row, and the buttons the one under it. */
+@container mzizi-timeline-scrubber (max-width: 17.5rem) {
+  [data-slot="timeline-row"] { flex-wrap: wrap; }
+  [data-slot="timeline-readout"] { flex-basis: 100%; order: -1; }
+  [data-slot="timeline-move"][data-move="earlier"] { margin-inline-start: auto; }
 }
 
 /* The slider is the browser's own, so keys, touch and a screen reader all work. Only the

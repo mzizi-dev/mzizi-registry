@@ -7,9 +7,14 @@
 //! ([`PaymentState::from_slug`]) is that one, for the same reason.
 //!
 //! Unstyled: `styles/pattern/mzizi-payment.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::order_summary::heading;
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// How a payment is doing.
@@ -139,6 +144,24 @@ impl RenderProps {
             actions: Vec::new(),
         }
     }
+}
+
+/// The props, as a host that is not Rust gives them. Its `default` slot is more about the payment, and its
+/// `actions` slot what a person can do.
+///
+/// # Errors
+///
+/// There is no state.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    Ok(RenderProps {
+        state: PaymentState::from_slug(&given.or("state", "")),
+        title: given.text("title"),
+        message: given.text("message"),
+        id: given.or("id", "payment-status"),
+        heading_level: given.level(2)?,
+        children: given.slot("default").into_iter().collect(),
+        actions: given.slot("actions").into_iter().collect(),
+    })
 }
 
 /// The status as a node tree.

@@ -1,0 +1,225 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/avatar-stack",
+  "title": "AvatarStack",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A few of the people in something, and how many there are in words.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-avatar-stack",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/AvatarStack.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-avatar-stack",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "people",
+      "type": "{ name: string; src?: string }[]",
+      "required": true,
+      "description": "The people, in order."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": 4,
+      "description": "How many faces are shown."
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "required": false,
+      "description": "How many people there are, where it is more than `people` holds."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "going",
+      "description": "What they are doing. The number goes before it, or where {n} is. Empty, the words are said and not shown."
+    },
+    {
+      "name": "size",
+      "type": "\"md\" | \"sm\"",
+      "required": false,
+      "default": "md",
+      "description": "How large the faces are.",
+      "values": ["md", "sm"]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ people?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It shows up to `max` faces. The words beside them have the whole number, so how many more there are is drawn only where the words are not: `+2`, and `99+` past 99.",
+    "Initials are never covered by the next face.",
+    "A total that is smaller than the faces that are shown is not believed.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "Six people.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube",
+            "src": "/r.webp"
+          },
+          {
+            "name": "Émile Zola"
+          },
+          {
+            "name": "Farai Dube"
+          },
+          {
+            "name": "Chipo Banda"
+          },
+          {
+            "name": "Nyasha Sithole"
+          }
+        ]
+      }
+    },
+    "total": {
+      "description": "Many more than are here.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube"
+          }
+        ],
+        "total": 12040,
+        "size": "sm",
+        "locale": "en-ZW"
+      }
+    },
+    "unlabelled": {
+      "description": "The words are only said.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube"
+          }
+        ],
+        "label": ""
+      }
+    },
+    "many": {
+      "description": "More than are drawn, and the words are only said.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          },
+          {
+            "name": "Rudo Ncube"
+          }
+        ],
+        "total": 4,
+        "label": ""
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "people": [
+          {
+            "name": "Tendai Moyo"
+          }
+        ],
+        "total": 30,
+        "label": "Vachauya {n}"
+      }
+    },
+    "empty": {
+      "description": "Nobody yet.",
+      "props": {
+        "people": []
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["none: its words are text"],
+    "keyboard": ["Nothing in it can be reached."],
+    "focus": ["None."],
+    "aria": ["The faces are hidden, because the number is said in words."],
+    "wcag": ["1.1.1", "1.3.1", "1.4.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--r-full"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "The words go under the faces where there is no room beside them."
+  ],
+  "contract": "contract\n  slot is \"mzizi-avatar-stack\"\n  when default shows span \"6 going\"\n  when total shows span \"12,040 going\"\n  when many shows span \"+2\"\n  when unlabelled shows span \"2 people\"\n  when localised shows span \"Vachauya 30\"\nend",
+  "checks": [
+    {
+      "say": "The number is written once.",
+      "state": "total",
+      "select": "[data-slot=\"avatar-group-count\"]",
+      "count": 0
+    },
+    {
+      "say": "Four faces at most, unless it is told otherwise.",
+      "state": "default",
+      "select": "[data-slot=\"avatar\"]",
+      "count": 4
+    },
+    {
+      "say": "The faces are for the eye.",
+      "state": "default",
+      "select": "[data-slot=\"avatar-group\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "Without a label the number is still said.",
+      "state": "unlabelled",
+      "select": "[data-slot=\"said\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

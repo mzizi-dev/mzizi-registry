@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge"
  *   stable      → malachite  (growth, success: ready for production)
  *   beta        → cobalt     (knowledge: feature-complete, still settling)
  *   alpha       → gold       (value: a preview surface that may change)
- *   deprecated  → terracotta (struck through: slated for removal)
+ *   deprecated  → terracotta (slated for removal)
  *
  * The word is always rendered, so the status never depends on colour alone. Not interactive,
  * so no touch floor applies; wrap it in a link and it inherits the link's hit area.
@@ -28,11 +28,18 @@ const STATUS_STYLES: Record<StatusBadgeStatus, string> = {
   stable: "bg-status-stable-container text-status-stable-on-container",
   beta: "bg-status-beta-container text-status-beta-on-container",
   alpha: "bg-status-alpha-container text-status-alpha-on-container",
-  deprecated: "bg-status-deprecated-container text-status-deprecated-on-container line-through",
+  deprecated: "bg-status-deprecated-container text-status-deprecated-on-container",
+}
+
+const STATUS_LABELS: Record<StatusBadgeStatus, string> = {
+  stable: "Stable",
+  beta: "Beta",
+  alpha: "Alpha",
+  deprecated: "Deprecated",
 }
 
 export interface StatusBadgeProps extends React.ComponentProps<"span"> {
-  /** The lifecycle stage; `stable` when omitted. Also the label, unless children are given. */
+  /** The lifecycle stage; `stable` when omitted. Its name is the label, unless children are given. */
   status?: StatusBadgeStatus
 }
 
@@ -49,13 +56,13 @@ export function StatusBadge({
       data-portal="https://mzizi.dev/components/status-badge"
       data-status={status}
       className={cn(
-        "rounded-full border-transparent font-mono text-sm tracking-wide uppercase",
+        "rounded-full border-transparent text-sm",
         STATUS_STYLES[status],
         className
       )}
       {...props}
     >
-      {children ?? status}
+      {children ?? STATUS_LABELS[status]}
     </Badge>
   )
 }

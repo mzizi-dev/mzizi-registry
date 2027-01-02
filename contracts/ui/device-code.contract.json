@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/device-code",
   "title": "DeviceCode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "primitive",
   "summary": "The device side of OAuth 2.0 Device Authorization (RFC 8628 §3.3): the user code large and monospace, the short verification address, a QR code of the complete address drawn on the device, an expiry countdown and a live status line. For pairing a TV, display or desktop app from a phone. One contract for the Astro, React and Mzizi Roots builds.",
@@ -24,7 +24,7 @@
       "registry": "device-code",
       "identity": "contract",
       "divergences": [
-        "`expiresAt` and `now` are Unix milliseconds (`i64`); `rfc3339_to_unix_ms` reads an RFC 3339 string. Takes `on_refresh` (an `EventHandler<MouseEvent>`) beside `refresh_href`.",
+        "`expiresAt` and `now` are Unix milliseconds (`i64`), and `now` is required, because this build has no clock: `rfc3339_to_unix_ms` reads an RFC 3339 string.",
         "Renders one frame: the app re-renders it each second with a new `now` to tick the countdown."
       ]
     },
@@ -93,14 +93,15 @@
   "slots": [],
   "behaviour": [
     "The root is a group named \"Link this device\" with `data-status` (the status shown) and `data-size`, and `data-expires-at` in Unix milliseconds.",
-    "While pending it shows, in order: \"On your phone, go to\", the address without its scheme, \"and enter this code\", the user code in a box bordered with the brand's primary colour, \"Expires in m:ss\", and the QR code of `verificationUriComplete` with a caption.",
+    "While pending it shows, in order: \"On your phone, go to\", the address without its scheme, \"and enter this code\", the user code in a box marked with the brand's primary colour, \"Expires in m:ss\", and the QR code of `verificationUriComplete` with a caption.",
     "The user code is formatted from whatever the server sent: upper case, letters and digits only, in groups of four joined by a hyphen.",
     "The countdown rounds up to the second. With one minute or less left the status line says \"Less than a minute left to enter the code.\"",
     "A pending code past `expiresAt` shows as expired: the code, address and QR code are removed, and the status line and refresh control show.",
     "approved shows \"This device is linked.\"; expired, denied and error show their message and a \"Get a new code\" control; denied and error colour the message with the destructive token.",
-    "The refresh control is a link when `refreshHref` is given, otherwise a button. React calls `onRefresh`; Rust calls `on_refresh`; the Astro enhancement dispatches a bubbling `device-code:refresh` CustomEvent on the root.",
+    "The refresh control is a link when `refreshHref` is given, otherwise a button. React calls `onRefresh`; the Astro enhancement dispatches a bubbling `device-code:refresh` CustomEvent on the root.",
     "While pending, the refresh control is rendered `hidden`, so the enhancement can show it the moment the code lapses without a round trip.",
-    "The QR code is dark modules on white with a four-module quiet zone in both themes, drawn as one SVG path in `currentColor`: no image, no network request, no inline style."
+    "The QR code is dark modules on white with a four-module quiet zone in both themes, drawn as one SVG path in `currentColor`: no image, no network request, no inline style.",
+    "The Rust build, which an Astro page draws too, carries no class of its own: `styles/pattern/mzizi-device-code.css` draws it. The React build still writes its own classes, so the clauses and heights that name a class are held against React alone."
   ],
   "states": {
     "default": {
@@ -259,18 +260,24 @@
   "theming": {
     "tokens": [
       "--card",
-      "--card-foreground",
-      "--border",
+      "--destructive-text",
+      "--elevation-soft",
+      "--font-family-mono",
       "--foreground",
+      "--fs-body",
+      "--fs-h4",
+      "--fs-small",
       "--muted-foreground",
+      "--on-surface-qr",
       "--primary",
       "--primary-foreground",
+      "--r-full",
+      "--radius-unit",
       "--ring",
-      "--destructive",
-      "--radius-lg",
-      "--radius-md"
+      "--space-card",
+      "--surface-qr"
     ],
-    "brandOverlay": "--primary (the code's border, the pending dot and the refresh control) and --ring: Mukoko's tanzanite under the Mukoko overlay. The QR code is black on white in every theme and brand, because cameras read dark-on-light most reliably.",
+    "brandOverlay": "--primary (the box of the code, the pending dot and the refresh control) and --ring: Mukoko's tanzanite under the Mukoko overlay. The QR code is black on white in every theme and brand, because cameras read dark-on-light most reliably.",
     "statusColours": []
   },
   "noJs": {
@@ -280,8 +287,8 @@
   },
   "responsive": [
     "From 320px: one centred column (steps and code, then the QR code); the code never wraps and the address breaks anywhere.",
-    "phone caps the width at max-w-sm.",
-    "tv puts the steps and the QR code side by side from md up, with a 7xl code and a 320px QR code."
+    "phone is at most 26.25rem wide.",
+    "tv puts the steps and the QR code side by side where it is at least 52.5rem wide, with a code up to 5.25rem and a 17.5rem QR code."
   ],
   "contract": "contract\n  slot is \"device-code\"\n  portal is \"https://mzizi.dev/components/device-code\"\n  role is \"group\"\n  label is \"Link this device\"\n  class contains \"bg-card\"\n  when default shows p \"KTQB-4RMX\"\n  when default shows p \"mukoko.com/link\"\n  when default shows span \"9:42\"\n  when default shows span \"Waiting for approval on your phone.\"\n  when tv class contains \"p-10\"\n  when last-minute shows span \"Less than a minute left to enter the code.\"\n  when lapsed shows button \"Get a new code\"\n  when expired shows span \"This code has expired.\"\n  when expired shows button \"Get a new code\"\n  when refresh-link shows a \"Get a new code\"\n  when approved shows span \"This device is linked.\"\n  when denied shows span \"The request was declined.\"\n  when error shows span \"Something went wrong.\"\n  button \"Get a new code\" min_height 48\nend",
   "checks": [

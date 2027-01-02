@@ -1,0 +1,226 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-parts.css: what the cards and rows of several families share: a face, a
+ * fact, a pill, a rating, a move up or down, where a piece of work stands, lines that
+ * are still loading, and the name that makes a whole card a link. Two small drawings
+ * are here too: a QR code, and the frame of a picture's safe area.
+ *
+ * It targets what `mzizi-rs/crates/mzizi-roots/src/kit.rs`, `qr-code.rs`, `status-badge.rs`
+ * and `safe-area-frame.rs` emit,
+ * and reads values only from tokens.css. Load it once, before mzizi-cards.css,
+ * mzizi-data.css and mzizi-events.css. Nothing in it moves but the loading lines,
+ * and those only for a person who has not asked for less motion.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --card --destructive-text --foreground --fs-h4 --fs-small
+ *   --mineral-gold-text --muted-foreground --on-surface-qr --primary --r-full
+ *   --radius-unit --ring --space-control-between --space-pill-gap --space-pill-x
+ *   --status-alpha-container --status-alpha-on-container --status-beta-container
+ *   --status-beta-on-container --status-danger-container --status-danger-on-container
+ *   --status-deprecated-container --status-deprecated-on-container
+ *   --status-stable-container --status-stable-on-container --status-success
+ *   --status-success-container --status-success-on-container --status-success-text
+ *   --surface-qr
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* What a screen reader says and the eye does not need. */
+[data-slot="said"],
+[data-slot="device-code-spoken"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── A card that is a link ────────────────────────────────────────────────── */
+
+/* The name is the link, and its target is the nearest card. What can be pressed
+   beside it lies above that. */
+[data-slot="card-link"] {
+  color: inherit;
+  text-decoration: none;
+  &::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--radius-unit) * 2); }
+  &:focus-visible { outline: none; }
+  &:focus-visible::after { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (hover: hover) { &:hover { text-decoration: underline; text-underline-offset: 0.1875rem; } }
+}
+/* A name wraps. Past two lines the rest is on its own page, one press away. */
+:is(h2, h3, h4, h5, h6):has(> [data-slot="card-link"]) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+[data-slot="card-controls"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-between);
+  & > form { margin: 0; }
+}
+
+/* ── Small things ─────────────────────────────────────────────────────────── */
+
+[data-slot="fact"],
+[data-slot="score"],
+[data-slot="trend"] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4375rem;
+  min-width: 0;
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; translate: 0 0.1875rem; }
+}
+[data-slot="score"] {
+  font-variant-numeric: tabular-nums;
+  & > svg { color: var(--mineral-gold-text); fill: currentColor; }
+}
+[data-slot="trend"] {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  &[data-good="true"], &[data-trend="up"]:not([data-good]) { color: var(--status-success-text); }
+  &[data-good="false"], &[data-trend="down"]:not([data-good]) { color: var(--destructive-text); }
+}
+[data-slot="pill"],
+[data-slot="status-badge"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-pill-gap);
+  padding: 0.1875rem var(--space-pill-x);
+  border-radius: var(--r-full);
+  background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &[data-tone="valid"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  &[data-tone="cancelled"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+/* Where a piece of work stands. Its word is always there, so the colour only repeats it. */
+[data-slot="status-badge"] {
+  white-space: nowrap;
+  &[data-status="stable"] { background-color: var(--status-stable-container); color: var(--status-stable-on-container); }
+  &[data-status="beta"] { background-color: var(--status-beta-container); color: var(--status-beta-on-container); }
+  &[data-status="alpha"] { background-color: var(--status-alpha-container); color: var(--status-alpha-on-container); }
+  &[data-status="deprecated"] {
+    background-color: var(--status-deprecated-container);
+    color: var(--status-deprecated-on-container);
+  }
+}
+[data-slot="part-error"] { margin: 0; color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
+
+/* ── Faces ────────────────────────────────────────────────────────────────── */
+
+/* The letters lie under the picture, so a picture that does not load leaves them. */
+[data-slot="avatar"] {
+  position: relative;
+  display: inline-grid;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: var(--r-full);
+  background-color: color-mix(in oklab, var(--foreground) 10%, var(--card));
+  color: var(--foreground);
+  & > [data-slot] { grid-area: 1 / 1; }
+  &[data-size="sm"] { width: 1.75rem; height: 1.75rem; }
+  &[data-size="lg"] { width: 3.5rem; height: 3.5rem; & > [data-slot="avatar-fallback"] { font-size: var(--fs-h4); } }
+  @media (prefers-reduced-motion: no-preference) { &[data-loading] { animation: mzizi-part-wait 1.4s ease-in-out infinite alternate; } }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+/* Its size is a least and a most, and not a width and a height: a browser draws its broken picture sign
+   over the letters, or the icon, in a picture that has those. */
+[data-slot="picture"],
+[data-slot="avatar-image"] {
+  display: block;
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+[data-slot="avatar-fallback"],
+[data-slot="avatar-group-count"] { font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
+/* In a frame that holds an icon too, which is seen while the picture loads and where it does not. */
+[data-slot="picture"] { position: absolute; inset: 0; }
+/* A dot, for somebody who is here now. What it means is in the name of the avatar. */
+[data-slot="avatar-badge"] {
+  place-self: end;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: var(--r-full);
+  background-color: var(--status-success);
+  box-shadow: 0 0 0 2px var(--card);
+  @media (forced-colors: active) { background-color: Highlight; forced-color-adjust: none; }
+}
+[data-slot="avatar-group"] {
+  display: inline-flex;
+  align-items: center;
+  & > [data-slot="avatar"] {
+    box-shadow: 0 0 0 2px var(--card);
+    /* A picture may be covered a little. Initials are words, so the next face stands beside them. */
+    &:not(:first-child) { margin-inline-start: 0.1875rem; } /* mzizi-spacing-exempt: the faces of a group are one thing */
+    &:has(> [data-slot="avatar-image"]) + [data-slot="avatar"] { margin-inline-start: -0.4375rem; } /* mzizi-spacing-exempt: the pictures of a group lie over one another */
+  }
+  & > [data-slot="avatar-group-count"] { margin-inline-start: 0.4375rem; color: var(--muted-foreground); }
+}
+/* A few people, and how many there are: under the faces where there is no room beside them. */
+[data-slot="mzizi-avatar-stack"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4375rem 0.875rem;
+  color: var(--foreground);
+}
+[data-slot="avatar-stack-label"] { font-size: var(--fs-small); line-height: 1.5; }
+
+/* ── On its way ───────────────────────────────────────────────────────────── */
+
+[data-slot="skeleton"] {
+  display: block;
+  width: 100%;
+  height: 0.875rem;
+  border-radius: var(--radius-unit);
+  background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  &:last-child:not(:first-of-type) { width: 62%; }
+  @media (prefers-reduced-motion: no-preference) { animation: mzizi-part-wait 1.4s ease-in-out infinite alternate; }
+  @media (forced-colors: active) { outline: 1px solid GrayText; }
+}
+@keyframes mzizi-part-wait { to { opacity: 0.5; } }
+
+/* ── A QR code ────────────────────────────────────────────────────────────── */
+
+/* Dark on white in either theme, so any camera reads it. */
+[data-slot="qr-code"],
+[data-slot="device-code-qr"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 7rem;
+  max-width: 17.5rem;
+  height: auto;
+  border-radius: var(--radius-unit);
+  background-color: var(--surface-qr);
+  color: var(--on-surface-qr);
+  forced-color-adjust: none;
+}
+
+/* ── A picture's safe area ────────────────────────────────────────────────── */
+
+/* The shape of a story, a reel or a cover at the size of a thumbnail, with the bands that the app it goes
+   to covers with its own buttons. It is for the eye: the size is written beside it. */
+[data-slot="safe-area-frame"] { display: block; flex-shrink: 0; }
+[data-slot="safe-area-frame-canvas"] { overflow: hidden; }
+[data-slot="safe-area-frame-canvas-fill"] { fill: color-mix(in oklab, var(--foreground) 7%, transparent); }
+[data-slot="safe-area-frame-band"] {
+  fill: color-mix(in oklab, var(--primary) 30%, transparent);
+  &:is([data-band="left"], [data-band="right"]) { fill: color-mix(in oklab, var(--primary) 20%, transparent); }
+}
+[data-slot="safe-area-frame-outline"] { stroke: color-mix(in oklab, var(--foreground) 50%, transparent); }

@@ -13,18 +13,18 @@ pub use mzizi_roots::components::*;
 pub use mzizi_roots::{Node, event, node, render_to_string, tokens};
 
 pub use mzizi_roots::components::{
-    avatar::{AvatarSize, avatar_variants},
+    avatar::AvatarSize,
     button::{ButtonSize, ButtonVariant},
     device_code::{
-        DeviceCodeSize, DeviceCodeStatus, QrEcc, QrMatrix,
-        effective_status as device_code_effective_status,
-        format_remaining as device_code_remaining, format_user_code, qr_matrix, qr_path,
-        qr_view_box, rfc3339_to_unix_ms, spoken_user_code,
+        DeviceCodeSize, DeviceCodeStatus, effective_status as device_code_effective_status,
+        format_remaining as device_code_remaining, format_user_code, rfc3339_to_unix_ms,
+        spoken_user_code,
     },
     input::input_variants,
     label::label_variants,
+    qr_code::{QrEcc, QrMatrix},
     skeleton::skeleton_variants,
-    status_badge::{STATUS_BADGE_STATUSES, StatusBadgeStatus, status_badge_variants},
+    status_badge::StatusBadgeStatus,
 };
 
 /// Runs the README's examples.

@@ -1,0 +1,49 @@
+---
+/**
+ * ListingCard: one thing in a list of things to read, go to, rent or buy. Its title is the link, and
+ * the whole card is the link's target. No words lie on a picture.
+ *
+ * The markup is the Rust build's own (`mzizi-listing-card.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-cards.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** It is not here yet: the card shows its lines and is busy. */
+  loading?: boolean;
+  /** What it is. */
+  title: string;
+  /** More about it. Two lines are shown. */
+  description?: string;
+  /** What kind of thing it is. */
+  category?: string;
+  /** Its picture. */
+  image?: string;
+  /** The picture is the first thing on the page, so it loads at once. */
+  priority?: boolean;
+  /** Short facts. A screen reader hears the label; the eye sees the icon. */
+  meta?: { label: string; value: string; icon?: string }[];
+  /** What it costs, as a whole number of the currency's smallest unit (1500 is 15.00). 0 is free. */
+  priceMinor?: number;
+  /** Words in place of an amount, such as "from $5". */
+  priceText?: string;
+  /** The ISO 4217 code of the amount. Required where it is not free: there is no default. */
+  currency?: string;
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** A line of a list, a tile of a grid, or the first of a page. */
+  variant?: "row" | "compact" | "hero";
+  /** Its own page. An address that is not a web address is left out. */
+  href?: string;
+  /** The level of the heading. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** The part's own words, for another language. */
+  words?: { free?: string; loading?: string };
+}
+const slots: Record<string, string> = {};
+if (Astro.slots.has("trailing"))
+  slots.trailing = await Astro.slots.render("trailing");
+const html = draw("mzizi-listing-card", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

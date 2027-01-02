@@ -1,0 +1,283 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/review-card",
+  "title": "ReviewCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What one person says of a place, a seller or an event, and how many stars they give it. Saying that it helped is a plain form.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-review-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ReviewCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-review-card",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "reviewer",
+      "type": "string",
+      "required": true,
+      "description": "Who says it."
+    },
+    {
+      "name": "avatarUrl",
+      "type": "string",
+      "required": false,
+      "description": "Their picture."
+    },
+    {
+      "name": "rating",
+      "type": "number",
+      "required": true,
+      "description": "How many stars, 0 to 5. A half is the next whole one."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "required": false,
+      "description": "A short line above it."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "What they say. Its lines are kept."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": false,
+      "description": "When, in words."
+    },
+    {
+      "name": "dateTime",
+      "type": "string",
+      "required": false,
+      "description": "When, for a machine."
+    },
+    {
+      "name": "helpfulCount",
+      "type": "number",
+      "required": false,
+      "description": "How many people it helped."
+    },
+    {
+      "name": "markedHelpful",
+      "type": "boolean",
+      "required": false,
+      "description": "The reader said that it helped."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form that says it helped goes. Without it there is none."
+    },
+    {
+      "name": "reportHref",
+      "type": "string",
+      "required": false,
+      "description": "The page to report it on."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ stars?: string; helpful?: string; helpfulCount?: string; report?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [
+    {
+      "name": "badge",
+      "expects": "ui/mzizi-verified-badge",
+      "description": "The badge of who says it, beside their name."
+    }
+  ],
+  "behaviour": [
+    "The form sends `helpful` as `yes`, or as `no` where the reader said so already.",
+    "The stars are one image with a name.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "With everything.",
+      "props": {
+        "reviewer": "Rudo Ncube",
+        "rating": 4,
+        "headline": "Fast and friendly",
+        "text": "They came on time.\nI would call them again.",
+        "date": "3 January",
+        "dateTime": "2027-01-03",
+        "helpfulCount": 12,
+        "action": "/reviews/1",
+        "reportHref": "/reviews/1/report"
+      }
+    },
+    "marked": {
+      "description": "The reader said that it helped, and the person has a badge.",
+      "props": {
+        "reviewer": "Tendai Moyo",
+        "rating": 4.5,
+        "text": "Good.",
+        "markedHelpful": true,
+        "action": "/reviews/2"
+      },
+      "slots": {
+        "badge": "Verified"
+      }
+    },
+    "plain": {
+      "description": "Nothing to press.",
+      "props": {
+        "reviewer": "T",
+        "rating": 0,
+        "text": "Closed when I came."
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "reviewer": "Rudo",
+        "rating": 5,
+        "text": "Zvakanaka.",
+        "action": "/r",
+        "words": {
+          "stars": "Nyenyedzi {n} pa5",
+          "helpful": "Zvabatsira"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "article",
+      "img (the stars)",
+      "heading (the headline)",
+      "form",
+      "button",
+      "link (report)"
+    ],
+    "keyboard": ["Tab reaches the button and the report link."],
+    "focus": ["`--ring` focus ring on each."],
+    "aria": [
+      "The stars are named \"4 out of 5 stars\".",
+      "The button is aria-pressed where the reader said that it helped."
+    ],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--destructive",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-h4",
+      "--fs-small",
+      "--lh-small",
+      "--mineral-gold-text",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--radius-unit",
+      "--ring",
+      "--secondary",
+      "--secondary-foreground",
+      "--size-control",
+      "--size-control-icon",
+      "--size-control-lg",
+      "--size-control-sm",
+      "--space-card",
+      "--space-card-stack",
+      "--space-chip-x-dense",
+      "--space-control-between",
+      "--space-control-gap",
+      "--space-control-gap-dense",
+      "--space-control-x",
+      "--space-control-x-dense",
+      "--space-pill-gap"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "The stars go under the name where there is no room beside it."
+  ],
+  "contract": "contract\n  slot is \"mzizi-review-card\"\n  when default shows h3 \"Fast and friendly\"\n  when default shows button \"Helpful (12)\"\n  when default shows a \"Report\"\n  when localised shows button \"Zvabatsira\"\nend",
+  "checks": [
+    {
+      "say": "The stars are one image, with a name.",
+      "state": "default",
+      "select": "[data-slot=\"review-stars\"][role=\"img\"][aria-label=\"4 out of 5 stars\"]",
+      "count": 1
+    },
+    {
+      "say": "Four are on.",
+      "state": "default",
+      "select": "[data-slot=\"review-star\"][data-on=\"true\"]",
+      "count": 4
+    },
+    {
+      "say": "A half is the next whole one.",
+      "state": "marked",
+      "select": "[data-slot=\"review-star\"][data-on=\"true\"]",
+      "count": 5
+    },
+    {
+      "say": "It can be taken back.",
+      "state": "marked",
+      "select": "button[name=\"helpful\"][value=\"no\"][aria-pressed=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "With nowhere to send it there is no button.",
+      "state": "plain",
+      "select": "button",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/stats-card",
+  "title": "StatsCard",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "One figure, what it is, and how it has moved.",
+  "implementations": {
+    "astro": {
+      "registry": "stats-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/StatsCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "stats-card",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What the figure is."
+    },
+    {
+      "name": "value",
+      "type": "number | string",
+      "required": true,
+      "description": "The figure. A number is written the reader's way."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "More about it."
+    },
+    {
+      "name": "trend",
+      "type": "\"up\" | \"down\" | \"neutral\"",
+      "required": false,
+      "description": "Where it has moved.",
+      "values": ["up", "down", "neutral"]
+    },
+    {
+      "name": "trendValue",
+      "type": "number",
+      "required": false,
+      "description": "By how many of a hundred."
+    },
+    {
+      "name": "lowerIsBetter",
+      "type": "boolean",
+      "required": false,
+      "description": "Down is the good way: a wait, or a cost."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "description": "The name of one of Mzizi's icons."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ up?: string; down?: string; neutral?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} is filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The sign comes from `trend`, whatever sign `trendValue` has.",
+    "The good way is up, unless `lowerIsBetter` is given.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "More than last month.",
+      "props": {
+        "title": "Tickets sold",
+        "value": 45231,
+        "trend": "up",
+        "trendValue": 20.1,
+        "description": "from last month",
+        "icon": "ticket",
+        "locale": "en-GB"
+      }
+    },
+    "down": {
+      "description": "Less, which is good here.",
+      "props": {
+        "title": "Wait at the door",
+        "value": "4 min",
+        "trend": "down",
+        "trendValue": -12,
+        "lowerIsBetter": true
+      }
+    },
+    "neutral": {
+      "description": "The same.",
+      "props": {
+        "title": "Hosts",
+        "value": 0,
+        "trend": "neutral"
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "title": "Matikiti",
+        "value": 8,
+        "trend": "up",
+        "trendValue": 5,
+        "words": {
+          "up": "Kukwira {n}"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading"],
+    "keyboard": ["Nothing in it takes the focus."],
+    "focus": ["None."],
+    "aria": [
+      "How it moved is said in words: \"Up 20.1%\".",
+      "A colour is never the only sign."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--destructive-text",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-h2",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit",
+      "--space-card",
+      "--space-card-stack",
+      "--status-success-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["As wide as its column; a long figure wraps."],
+  "contract": "contract\n  slot is \"stats-card\"\n  when default shows h3 \"Tickets sold\"\n  when default shows p \"45,231\"\n  when default shows span \"+20.1%\"\n  when default shows span \"Up 20.1%\"\n  when down shows span \"-12%\"\n  when localised shows span \"Kukwira 5%\"\nend",
+  "checks": [
+    {
+      "say": "More is good.",
+      "state": "default",
+      "select": "[data-slot=\"trend\"][data-good=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "Less can be good too.",
+      "state": "down",
+      "select": "[data-slot=\"trend\"][data-trend=\"down\"][data-good=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "The same is neither.",
+      "state": "neutral",
+      "select": "[data-good]",
+      "absent": true
+    },
+    {
+      "say": "A figure of 0 is a figure.",
+      "state": "neutral",
+      "select": "[data-slot=\"stats-value\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

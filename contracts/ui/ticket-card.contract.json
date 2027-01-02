@@ -1,0 +1,280 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/ticket-card",
+  "title": "TicketCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A ticket somebody has: the event, whose it is, and a real QR code to show at the door. A ticket that no longer lets anybody in shows no code.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-ticket-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/TicketCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-ticket-card",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "It is not here yet: the card shows its lines and is busy."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The event."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": false,
+      "description": "When it is, in words."
+    },
+    {
+      "name": "dateTime",
+      "type": "string",
+      "required": false,
+      "description": "When it is, for a machine: \"2027-01-16T18:00+02:00\"."
+    },
+    {
+      "name": "venue",
+      "type": "string",
+      "required": false,
+      "description": "Where it is."
+    },
+    {
+      "name": "tier",
+      "type": "string",
+      "required": false,
+      "description": "The kind of ticket."
+    },
+    {
+      "name": "priceMinor",
+      "type": "number",
+      "required": false,
+      "description": "What it costs, as a whole number of the currency's smallest unit (1500 is 15.00). 0 is free."
+    },
+    {
+      "name": "priceText",
+      "type": "string",
+      "required": false,
+      "description": "Words in place of an amount, such as \"from $5\"."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "The ISO 4217 code of the amount. Required where it is not free: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "holder",
+      "type": "string",
+      "required": false,
+      "description": "Whose it is."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "required": false,
+      "description": "The code to read out at the door."
+    },
+    {
+      "name": "qrValue",
+      "type": "string",
+      "required": false,
+      "description": "What the QR code holds. Without it there is none."
+    },
+    {
+      "name": "status",
+      "type": "\"valid\" | \"used\" | \"cancelled\" | \"transferred\"",
+      "required": false,
+      "default": "valid",
+      "description": "Whether it still lets somebody in.",
+      "values": ["valid", "used", "cancelled", "transferred"]
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page. An address that is not a web address is left out."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": 3,
+      "description": "The level of the heading.",
+      "values": [2, 3, 4, 5, 6]
+    },
+    {
+      "name": "words",
+      "type": "{ valid?: string; used?: string; cancelled?: string; transferred?: string; free?: string; qr?: string; loading?: string }",
+      "required": false,
+      "description": "The part's own words, for another language."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The QR code is made where the page is made, and what it holds goes to no service.",
+    "A ticket that is used, cancelled or passed on shows no QR code, whatever the app gives it.",
+    "Where it has a page, the title is the link and the whole card is the link's target.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A ticket to show at the door.",
+      "props": {
+        "title": "Harare Jazz Night",
+        "date": "Sat 16 January, 18:00",
+        "dateTime": "2027-01-16T18:00+02:00",
+        "venue": "Reps Theatre",
+        "tier": "General",
+        "priceMinor": 1500,
+        "currency": "USD",
+        "locale": "en-ZW",
+        "holder": "Tendai Moyo",
+        "code": "HJN-7K2P",
+        "qrValue": "https://events.example/t/HJN-7K2P",
+        "href": "/tickets/1"
+      }
+    },
+    "used": {
+      "description": "It let somebody in.",
+      "props": {
+        "title": "Harare Jazz Night",
+        "status": "used",
+        "code": "HJN-7K2P",
+        "qrValue": "https://events.example/t/HJN-7K2P"
+      }
+    },
+    "cancelled": {
+      "description": "It was cancelled.",
+      "props": {
+        "title": "Harare Jazz Night",
+        "status": "cancelled"
+      }
+    },
+    "transferred": {
+      "description": "Somebody else has it.",
+      "props": {
+        "title": "Harare Jazz Night",
+        "status": "transferred"
+      }
+    },
+    "loading": {
+      "description": "It is not here yet.",
+      "props": {
+        "loading": true
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "title": "Husiku hweJazz",
+        "date": "16 Ndira",
+        "priceMinor": 0,
+        "headingLevel": 2,
+        "words": {
+          "valid": "Inoshanda",
+          "free": "Mahara"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "img (the QR code)"],
+    "keyboard": ["Tab reaches the link, where there is one."],
+    "focus": ["The focus ring is drawn round the whole card."],
+    "aria": [
+      "The QR code is named by what it is for, not by what it holds.",
+      "The status is a word beside its icon."
+    ],
+    "wcag": ["1.1.1", "1.3.1", "1.4.1", "1.4.11", "2.4.4", "2.4.7"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--elevation-soft",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--on-surface-qr",
+      "--r-full",
+      "--radius-unit",
+      "--ring",
+      "--space-card",
+      "--space-card-stack",
+      "--space-pill-gap",
+      "--space-pill-x",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--surface-qr"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "The code stands beside the words where there is room for both, and above them on a phone. The state goes above a title that needs the whole width."
+  ],
+  "contract": "contract\n  slot is \"mzizi-ticket-card\"\n  uses qr-code\n  when default shows h3 \"Harare Jazz Night\"\n  when default shows code \"HJN-7K2P\"\n  when localised shows h2 \"Husiku hweJazz\"\nend",
+  "checks": [
+    {
+      "say": "The QR code is an image with a name.",
+      "state": "default",
+      "select": "svg[data-slot=\"qr-code\"][role=\"img\"][aria-label=\"QR code to show at the door\"]",
+      "count": 1
+    },
+    {
+      "say": "A used ticket has no QR code, though the app gave one.",
+      "state": "used",
+      "select": "[data-slot=\"qr-code\"]",
+      "absent": true
+    },
+    {
+      "say": "The title is the link.",
+      "state": "default",
+      "select": "h3 > a[href=\"/tickets/1\"]",
+      "count": 1
+    },
+    {
+      "say": "The date can be read by a machine.",
+      "state": "default",
+      "select": "time[datetime=\"2027-01-16T18:00+02:00\"]",
+      "count": 1
+    },
+    {
+      "say": "What is on its way is busy.",
+      "state": "loading",
+      "select": "article[aria-busy=\"true\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

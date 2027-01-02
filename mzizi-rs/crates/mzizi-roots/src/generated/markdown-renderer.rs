@@ -28,10 +28,15 @@
 //!
 //! Written against the contract, NOT machine-translated from the `.tsx` (registry issue #222,
 //! rule 1). Unstyled: the output carries `data-slot`, `data-align` and the semantic elements, and
-//! no class names; a stylesheet decides the look.
+//! no class names; `styles/pattern/mzizi-markdown.css` decides the look.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
 
 use std::cell::Cell;
 
+use mzizi_core::Error;
+
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 // ─── The tree ───────────────────────────────────────────────────────────────────────────────
@@ -147,6 +152,20 @@ pub enum MarkdownLinks {
     Https,
 }
 
+impl MarkdownLinks {
+    /// Every choice.
+    pub const ALL: &[Self] = &[Self::Safe, Self::Https];
+
+    /// Its name.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Safe => "safe",
+            Self::Https => "https",
+        }
+    }
+}
+
 /// What `content` is.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum MarkdownSource {
@@ -157,6 +176,21 @@ pub enum MarkdownSource {
     Html,
     /// Rich text when it holds an editor's tags ([`looks_like_rich_text`]), Markdown otherwise.
     Auto,
+}
+
+impl MarkdownSource {
+    /// Every choice.
+    pub const ALL: &[Self] = &[Self::Markdown, Self::Html, Self::Auto];
+
+    /// Its name.
+    #[must_use]
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Markdown => "markdown",
+            Self::Html => "html",
+            Self::Auto => "auto",
+        }
+    }
 }
 
 /// How deep blockquotes and lists nest before deeper ones are read flat.
@@ -2703,6 +2737,22 @@ impl Default for RenderProps {
     }
 }
 
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// `links` or `from` is none of its values, or `headingBase` is not a whole number.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let base = given.count("headingBase")?.unwrap_or(1).clamp(1, 6);
+    Ok(RenderProps {
+        content: given.or("content", ""),
+        links: given.one_of("links", MarkdownLinks::ALL, MarkdownLinks::slug)?,
+        from: given.one_of("from", MarkdownSource::ALL, MarkdownSource::slug)?,
+        heading_base: u8::try_from(base).unwrap_or(6),
+        class: given.or("class", ""),
+    })
+}
+
 /// The `data-align` value a table cell takes from its column's alignment, when it has one.
 fn align_attr(align: Option<Align>) -> Option<&'static str> {
     align.map(|a| match a {
@@ -2824,7 +2874,11 @@ fn block_node(b: &Block, heading_base: u8) -> Node {
                 vec![("data-language", lang.as_str())]
             };
             let code = Node::element("code", &code_attrs, vec![Node::text(text.as_str())]);
-            Node::element("pre", &[], vec![code])
+            Node::element(
+                "pre",
+                &[("data-slot", "markdown-code"), ("tabindex", "0")],
+                vec![code],
+            )
         }
         Block::Rule => Node::element("hr", &[], vec![]),
         Block::Table { align, head, rows } => {
@@ -2858,7 +2912,11 @@ fn block_node(b: &Block, heading_base: u8) -> Node {
                     Node::element("tbody", &[], body),
                 ],
             );
-            Node::element("div", &[("data-slot", "markdown-table-wrap")], vec![table])
+            Node::element(
+                "div",
+                &[("data-slot", "markdown-table-wrap"), ("tabindex", "0")],
+                vec![table],
+            )
         }
     }
 }

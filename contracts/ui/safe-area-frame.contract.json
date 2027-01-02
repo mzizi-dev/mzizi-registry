@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/safe-area-frame",
   "title": "SafeAreaFrame",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "node": 3,
   "kind": "primitive",
   "summary": "A canvas shape at thumbnail size: its true aspect ratio fitted in a square, with the bands a platform covers with its own interface shaded (a story's top and reply bars, a reel's action rail). Decorative.",
@@ -61,7 +61,8 @@
     "Fits a `width` × `height` canvas into a `box` × `box` square at its true aspect ratio (each side at least 6px), by `safeAreaBands` in `safe-area.ts`.",
     "Each non-zero inset becomes a shaded band (`data-band` top, bottom, left or right), sized as a percentage of its axis; a zero inset renders no band.",
     "Top and bottom bands are `--primary` at 30%; left and right at 20%.",
-    "The whole frame is aria-hidden: the caller puts the size's name and dimensions in text beside it."
+    "The whole frame is aria-hidden: the caller puts the size's name and dimensions in text beside it.",
+    "The Rust build, which an Astro page draws too, carries no class of its own: `styles/pattern/mzizi-parts.css` draws it. The React build still writes its own classes, so the clauses and heights that name a class are held against React alone."
   ],
   "states": {
     "default": {
@@ -101,7 +102,7 @@
   },
   "density": [],
   "theming": {
-    "tokens": ["--foreground", "--muted", "--primary"],
+    "tokens": ["--foreground", "--primary"],
     "brandOverlay": "The bands follow the brand's `--primary`. Nothing else changes.",
     "statusColours": []
   },
@@ -161,6 +162,6 @@
     }
   ],
   "gaps": [
-    "The .tsx and .rs still size the box, canvas and bands with `style` attributes (the .astro draws them as SVG geometry since registry #430), so they share only the slot until they follow."
+    "The .tsx still sizes the box, canvas and bands with `style` attributes (the Rust build, and so the Astro one, draws them as SVG geometry), so it shares only the slot until it follows."
   ]
 }

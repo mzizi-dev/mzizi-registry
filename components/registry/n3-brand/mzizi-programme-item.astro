@@ -1,0 +1,38 @@
+---
+/**
+ * ProgrammeItem: one thing on an event's programme, as an item of the page's own list: when, what, who
+ * and how long. The one that is on now says so.
+ *
+ * The markup is the Rust build's own (`mzizi-programme-item.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-events.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** It is not here yet: the card shows its lines and is busy. */
+  loading?: boolean;
+  /** When it starts, in words. */
+  time: string;
+  /** When it starts, for a machine: "18:00". */
+  dateTime?: string;
+  /** How long it is, in words. */
+  duration?: string;
+  /** What it is. */
+  title: string;
+  /** Who. */
+  speaker?: string;
+  /** What they do. */
+  speakerRole?: string;
+  /** More about it. */
+  description?: string;
+  /** It is on now. */
+  active?: boolean;
+  /** The level of the heading. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** The part's own words, for another language. */
+  words?: { now?: string; loading?: string };
+}
+const html = draw("mzizi-programme-item", Astro.props);
+---
+
+<Fragment set:html={html} />

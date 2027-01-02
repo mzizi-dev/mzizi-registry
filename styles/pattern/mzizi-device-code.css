@@ -1,0 +1,109 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-device-code.css: the Mzizi look of the card that links a television or
+ * another screen to a phone: an address to type, a code to read from a sofa, a QR
+ * code, and how long is left.
+ *
+ * It targets what `device-code.rs` emits, and reads values only from tokens.css.
+ * Load it once, after mzizi-theme.css and mzizi-parts.css, which draw its button and
+ * its QR code. Only the dot moves, and not for a person who has asked for less
+ * motion.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --card --destructive-text --elevation-soft --font-family-mono --foreground
+ *   --fs-body --fs-h4 --fs-small --muted-foreground --primary --r-full --radius-unit
+ *   --space-card
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="device-code"] {
+  container: mzizi-device-code / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3125rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26.25rem;
+  padding: var(--space-card);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: center;
+  & :where(p, figure) { margin: 0; }
+}
+[data-slot="device-code-pending"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3125rem;
+  width: 100%;
+  color: var(--muted-foreground);
+  &[hidden] { display: none; }
+  & > div { min-width: 0; }
+  & > figure { display: flex; flex-direction: column; align-items: center; gap: 0.5625rem; font-size: var(--fs-small); }
+}
+[data-slot="device-code-uri"] {
+  color: var(--foreground);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+/* The largest thing on it. A code of two groups is one line on the smallest phone. A longer one goes on
+   after a hyphen, and never inside a group. */
+[data-slot="device-code-user-code"] {
+  margin-block: 0.875rem;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-family-mono);
+  font-size: clamp(1.75rem, 11cqi, 2.625rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+[data-slot="device-code-countdown"] { font-size: var(--fs-small); }
+[data-slot="device-code-timer"] { color: var(--foreground); font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-slot="device-code-qr"] { width: 12.25rem; }
+[data-slot="device-code-status"] {
+  font-weight: 500;
+  text-wrap: balance;
+  [data-status="denied"] > &, [data-status="error"] > & { color: var(--destructive-text); }
+  /* A dot while it waits. The words beside it say the same. */
+  & > [aria-hidden] { display: none; }
+  [data-status="pending"] > & > [aria-hidden] {
+    display: inline-block;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-inline-end: 0.5625rem;
+    border-radius: var(--r-full);
+    background-color: var(--primary);
+    @media (prefers-reduced-motion: no-preference) { animation: mzizi-device-code-wait 1.4s ease-in-out infinite alternate; }
+    @media (forced-colors: active) { background-color: CanvasText; }
+  }
+}
+@keyframes mzizi-device-code-wait { to { opacity: 0.3; } }
+[data-slot="device-code-ended"] { &[hidden] { display: none; } }
+
+/* ── From across a room ───────────────────────────────────────────────────── */
+
+[data-slot="device-code"][data-size="tv"] {
+  gap: 2.625rem;
+  max-width: none;
+  padding: 2.625rem;
+  font-size: 1.75rem;
+  & [data-slot="device-code-pending"] { gap: 2.625rem; }
+  & :is([data-slot="device-code-countdown"], figure) { font-size: 1.4375rem; }
+  & [data-slot="device-code-uri"] { font-size: 2.625rem; }
+  & [data-slot="device-code-user-code"] { padding-inline: 1.75rem; font-size: clamp(2.625rem, 7cqi, 5.25rem); }
+  & [data-slot="device-code-qr"] { width: 17.5rem; }
+  & [data-slot="device-code-status"] > [aria-hidden] { width: 1.0625rem; height: 1.0625rem; }
+  & [data-slot="button"] { height: auto; min-height: 3.9375rem; padding: 0.4375rem 2.625rem; font-size: 1.75rem; white-space: normal; }
+}
+@container mzizi-device-code (min-width: 52.5rem) {
+  [data-size="tv"] > [data-slot="device-code-pending"] { flex-direction: row; justify-content: center; }
+}
