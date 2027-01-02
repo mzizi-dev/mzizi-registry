@@ -1,0 +1,532 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/invoice",
+  "title": "Invoice",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "primitive",
+  "summary": "What is owed, to whom, for what and by when: its number, its state in a word, its dates, who it is from and to, the lines and the total, and what is still to pay. It prints.",
+  "implementations": {
+    "astro": {
+      "registry": "invoice",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Invoice.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "invoice",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "invoice",
+      "identity": "contract"
+    },
+    "related": ["payment-receipt", "order-summary", "invoice-row"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The heading."
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "required": true,
+      "description": "Its number."
+    },
+    {
+      "name": "state",
+      "type": "\"draft\" | \"open\" | \"paid\" | \"overdue\" | \"void\"",
+      "required": false,
+      "values": ["draft", "open", "paid", "overdue", "void"],
+      "description": "Where it stands. A word that is no state is not drawn: an invoice in a state nobody knows says nothing about it."
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false,
+      "description": "The state's word, in the reader's language. Without it, the state's own in English."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true,
+      "description": "When it was made out, for machines: an ISO 8601 date."
+    },
+    {
+      "name": "dateText",
+      "type": "string",
+      "required": true,
+      "description": "The same date for the reader."
+    },
+    {
+      "name": "due",
+      "type": "string",
+      "required": false,
+      "description": "When it is to be paid by, for machines."
+    },
+    {
+      "name": "dueText",
+      "type": "string",
+      "required": false,
+      "description": "The same date for the reader. The date is drawn when both are given."
+    },
+    {
+      "name": "from",
+      "type": "{ name: string; lines?: string[] }",
+      "required": true,
+      "description": "Who asks for the money: a name, and lines under it such as an address and a tax number."
+    },
+    {
+      "name": "to",
+      "type": "{ name: string; lines?: string[] }",
+      "required": true,
+      "description": "Who is asked."
+    },
+    {
+      "name": "details",
+      "type": "{ label: string; value: string }[]",
+      "required": false,
+      "default": [],
+      "description": "More facts, in order, such as an order number."
+    },
+    {
+      "name": "lines",
+      "type": "{ label: string; detail?: string; amountMinor: number; kind?: \"item\" | \"fee\" | \"tax\" | \"discount\" }[]",
+      "required": true,
+      "description": "What it is for, in order, as in `ui/order-summary`."
+    },
+    {
+      "name": "totalMinor",
+      "type": "number",
+      "required": true,
+      "description": "What it comes to, as an integer in the currency's minor unit."
+    },
+    {
+      "name": "owedMinor",
+      "type": "number",
+      "required": false,
+      "description": "What is still to pay, when that is not the total."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "An ISO 4217 code for every amount. Or pass `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": true,
+      "description": "A BCP 47 locale (\"en-ZW\", \"sn-ZW\"). Required: there is no default."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": "A sentence under it, such as how to pay."
+    },
+    {
+      "name": "linesTitle",
+      "type": "string",
+      "required": false,
+      "description": "The heading over the lines."
+    },
+    {
+      "name": "numberLabel",
+      "type": "string",
+      "required": false,
+      "default": "Invoice number",
+      "description": "The words beside the number."
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false,
+      "default": "Date",
+      "description": "The word beside the date."
+    },
+    {
+      "name": "dueLabel",
+      "type": "string",
+      "required": false,
+      "default": "Pay by",
+      "description": "The words beside the day it is to be paid by."
+    },
+    {
+      "name": "fromLabel",
+      "type": "string",
+      "required": false,
+      "default": "From",
+      "description": "The word over who it is from."
+    },
+    {
+      "name": "toLabel",
+      "type": "string",
+      "required": false,
+      "default": "To",
+      "description": "The word over who it is to."
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "default": "Total",
+      "description": "The word beside the total."
+    },
+    {
+      "name": "owedLabel",
+      "type": "string",
+      "required": false,
+      "default": "Still to pay",
+      "description": "The words beside what is still to pay."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "invoice",
+      "description": "The id the parts' are built from."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3",
+      "required": false,
+      "default": 2,
+      "values": [2, 3],
+      "description": "The heading's level."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "What a person can do next: pay it, keep it. Not printed."
+    }
+  ],
+  "behaviour": [
+    "It adds nothing up and knows no tax rule: every line, tax and total is the app's. What an invoice must say differs by country, and `from.lines`, `to.lines`, `details` and `note` are where the app says it.",
+    "Its state is a word beside the heading, not a colour alone.",
+    "The dates are two texts each, one for machines (<time datetime>) and one for the reader. No time zone is guessed.",
+    "On paper it is black on white with no frame and no buttons, on one page where it fits. The app hides the rest of its own page.",
+    "A payment that was made is `ui/payment-receipt`; a list of invoices is the app's own table.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "To pay, in rand, with tax.",
+      "props": {
+        "title": "Invoice",
+        "number": "INV-0042",
+        "state": "open",
+        "date": "2026-12-01",
+        "dateText": "1 December 2026",
+        "due": "2026-12-31",
+        "dueText": "31 December 2026",
+        "from": {
+          "name": "Sunbird Studio",
+          "lines": ["14 Example Road", "Cape Town"]
+        },
+        "to": {
+          "name": "Baobab Books",
+          "lines": ["2 Sample Street", "Harare"]
+        },
+        "linesTitle": "What it is for",
+        "lines": [
+          {
+            "label": "Website care, December",
+            "detail": "1 month",
+            "amountMinor": 120000
+          },
+          {
+            "label": "Tax, 15%",
+            "amountMinor": 18000,
+            "kind": "tax"
+          }
+        ],
+        "totalMinor": 138000,
+        "currency": "ZAR",
+        "locale": "en-ZA",
+        "note": "Use the invoice number as your reference."
+      },
+      "slots": {
+        "actions": "Pay this invoice"
+      }
+    },
+    "part-paid": {
+      "description": "Late, with a part of it paid.",
+      "props": {
+        "title": "Invoice",
+        "number": "INV-0043",
+        "state": "overdue",
+        "date": "2026-11-01",
+        "dateText": "1 November 2026",
+        "due": "2026-11-30",
+        "dueText": "30 November 2026",
+        "from": {
+          "name": "Sunbird Studio"
+        },
+        "to": {
+          "name": "Baobab Books"
+        },
+        "details": [
+          {
+            "label": "Order",
+            "value": "PO-7"
+          }
+        ],
+        "lines": [
+          {
+            "label": "Website care, December",
+            "detail": "1 month",
+            "amountMinor": 120000
+          }
+        ],
+        "totalMinor": 120000,
+        "owedMinor": 50000,
+        "currency": "ZAR",
+        "locale": "en-ZA"
+      }
+    },
+    "bare": {
+      "description": "The least an invoice has, h3, in a currency with no minor unit.",
+      "props": {
+        "title": "Invoice",
+        "number": "7",
+        "date": "2026-12-01",
+        "dateText": "1/12/2026",
+        "from": {
+          "name": "A"
+        },
+        "to": {
+          "name": "B"
+        },
+        "lines": [],
+        "totalMinor": 9000,
+        "currency": "UGX",
+        "locale": "en-UG",
+        "headingLevel": 3,
+        "id": "i"
+      }
+    },
+    "unknown": {
+      "description": "A word that is no state.",
+      "props": {
+        "title": "Invoice",
+        "number": "8",
+        "state": "uncollectible",
+        "date": "2026-12-01",
+        "dateText": "1 December 2026",
+        "from": {
+          "name": "A"
+        },
+        "to": {
+          "name": "B"
+        },
+        "lines": [],
+        "totalMinor": 100,
+        "currency": "USD",
+        "locale": "en-ZW"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "title": "Invhoisi",
+        "number": "9",
+        "numberLabel": "Nhamba",
+        "state": "paid",
+        "stateLabel": "Yabhadharwa",
+        "date": "2026-12-01",
+        "dateText": "1 Zvita 2026",
+        "dateLabel": "Zuva",
+        "due": "2026-12-31",
+        "dueText": "31 Zvita 2026",
+        "dueLabel": "Bhadharai na",
+        "from": {
+          "name": "A"
+        },
+        "fromLabel": "Kubva",
+        "to": {
+          "name": "B"
+        },
+        "toLabel": "Kuna",
+        "lines": [
+          {
+            "label": "Basa",
+            "amountMinor": 2000
+          }
+        ],
+        "totalMinor": 2000,
+        "totalLabel": "Mari yese",
+        "owedMinor": 0,
+        "owedLabel": "Yasara",
+        "currency": "USD",
+        "locale": "sn-ZW"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Invoice",
+        "number": "8",
+        "state": "uncollectible",
+        "date": "2026-12-01",
+        "dateText": "1 December 2026",
+        "from": {
+          "name": "A"
+        },
+        "to": {
+          "name": "B"
+        },
+        "lines": [],
+        "totalMinor": 100,
+        "country": "ZW",
+        "locale": "en"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "region (section labelled by its heading)",
+      "term and definition (dl)",
+      "time"
+    ],
+    "keyboard": ["What stands in `actions`."],
+    "focus": ["Not focusable of itself."],
+    "aria": [
+      "aria-labelledby to the heading.",
+      "Each fact and each party is the description of its own word."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10", "2.4.6"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--radius-unit",
+      "--space-card",
+      "--space-control-gap",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container"
+    ],
+    "brandOverlay": "None.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered. The browser's own Print prints it."
+  },
+  "responsive": [
+    "Who it is from and to stand side by side where both fit, and one under the other where they do not.",
+    "A fact goes under its word where both do not fit on one line."
+  ],
+  "contract": "contract\n  slot is \"invoice\"\n  uses invoice-number\n  uses order-summary\n  uses money\n  when default shows h2 \"Invoice\"\n  when default shows span \"To pay\"\n  when default shows h3 \"What it is for\"\n  when bare shows h3 \"Invoice\"\n  when localised shows span \"Yabhadharwa\"\n  when localised shows dt \"Yasara\"\nend",
+  "checks": [
+    {
+      "say": "A section named by its heading.",
+      "select": "section[data-slot=\"invoice\"][aria-labelledby=\"invoice-title\"] h2[id=\"invoice-title\"]",
+      "count": 1
+    },
+    {
+      "say": "Its state is a word.",
+      "select": "[data-slot=\"invoice-head\"] > [data-slot=\"payment-tag\"]",
+      "count": 1,
+      "text": "To pay"
+    },
+    {
+      "say": "The number is there to read and copy.",
+      "select": "[data-slot=\"invoice-number\"]",
+      "count": 1,
+      "text": "INV-0042"
+    },
+    {
+      "say": "The day to pay by is for a machine and for the reader.",
+      "select": "time[datetime=\"2026-12-31\"]",
+      "count": 1,
+      "text": "31 December 2026"
+    },
+    {
+      "say": "Who it is from and to.",
+      "select": "[data-slot=\"invoice-party\"]",
+      "count": 2
+    },
+    {
+      "say": "The total is exact, in the caller's currency.",
+      "select": "[data-slot=\"order-summary-total\"] data",
+      "count": 1,
+      "attr": {
+        "value": "1380.00",
+        "data-currency": "ZAR"
+      }
+    },
+    {
+      "say": "What a person can do next is a part of its own, which is not printed.",
+      "select": "[data-slot=\"invoice-actions\"]",
+      "count": 1
+    },
+    {
+      "say": "What is still to pay is exact.",
+      "state": "part-paid",
+      "select": "[data-slot=\"invoice-owed\"] data",
+      "count": 1,
+      "attr": {
+        "value": "500.00",
+        "data-currency": "ZAR"
+      }
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"payment-tag\"]",
+      "absent": true
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"invoice-owed\"]",
+      "absent": true
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"invoice-note\"]",
+      "absent": true
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"invoice-actions\"]",
+      "absent": true
+    },
+    {
+      "say": "A state nobody knows is not drawn.",
+      "state": "unknown",
+      "select": "[data-slot=\"payment-tag\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "Rust has no `Intl`: `money.rs` writes English (its African regions, GB and US), Shona and Ndebele the way `Intl` does, and any other locale as the ISO code with a thin space between groups and a point (\"EUR 1 234.50\")."
+  ]
+}

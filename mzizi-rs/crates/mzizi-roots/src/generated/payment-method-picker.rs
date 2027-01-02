@@ -108,7 +108,6 @@ impl RenderProps {
     }
 }
 
-/// A text that is there and not empty.
 /// The props, as a host that is not Rust gives them.
 ///
 /// # Errors
@@ -145,13 +144,42 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
     })
 }
 
-fn set(text: &Option<String>) -> Option<&str> {
+/// A text that is there and not empty.
+pub(super) fn set(text: &Option<String>) -> Option<&str> {
     text.as_deref().filter(|t| !t.is_empty())
 }
 
 /// An element with a `data-slot` round a text.
-fn words(tag: &'static str, slot: &str, text: &str) -> Node {
+pub(super) fn words(tag: &'static str, slot: &str, text: &str) -> Node {
     Node::element(tag, &[("data-slot", slot)], vec![Node::text(text)])
+}
+
+/// The picture of a way to pay: the app's own, or an icon of the set, or none.
+pub(super) fn mark(icon: &Option<String>, image: &Option<String>) -> Option<Node> {
+    // An address that is not a web address is never loaded.
+    let image = set(image).and_then(|src| safe_link(src, MarkdownLinks::Safe));
+    let picture = match (&image, set(icon)) {
+        (Some(image), _) => Node::element(
+            "img",
+            &[
+                ("src", image.href.as_str()),
+                ("alt", ""),
+                ("width", "28"),
+                ("height", "28"),
+            ],
+            vec![],
+        ),
+        (None, Some(name)) => site_icon::node(&site_icon::RenderProps {
+            name: name.to_owned(),
+            ..site_icon::RenderProps::default()
+        }),
+        (None, None) => return None,
+    };
+    Some(Node::element(
+        "span",
+        &[("data-slot", "payment-method-mark")],
+        vec![picture],
+    ))
 }
 
 fn method(props: &RenderProps, method: &PaymentMethod) -> Node {
@@ -169,32 +197,7 @@ fn method(props: &RenderProps, method: &PaymentMethod) -> Node {
     }
     let mut children = vec![Node::element("input", &input, vec![])];
 
-    // An address that is not a web address is never loaded.
-    let image = set(&method.image).and_then(|src| safe_link(src, MarkdownLinks::Safe));
-    let mark = match (&image, set(&method.icon)) {
-        (Some(image), _) => Some(Node::element(
-            "img",
-            &[
-                ("src", image.href.as_str()),
-                ("alt", ""),
-                ("width", "28"),
-                ("height", "28"),
-            ],
-            vec![],
-        )),
-        (None, Some(name)) => Some(site_icon::node(&site_icon::RenderProps {
-            name: name.to_owned(),
-            ..site_icon::RenderProps::default()
-        })),
-        (None, None) => None,
-    };
-    if let Some(mark) = mark {
-        children.push(Node::element(
-            "span",
-            &[("data-slot", "payment-method-mark")],
-            vec![mark],
-        ));
-    }
+    children.extend(mark(&method.icon, &method.image));
     let mut text = vec![words("span", "payment-method-label", &method.label)];
     if let Some(note) = set(&method.note) {
         text.push(words("span", "payment-method-note", note));

@@ -10,6 +10,51 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a price is shown in its country's own currency, and Zimbabwe is US dollars (2027-01-02, #950)
+
+Refs #569. An app no longer has to name a currency where it can name a country: `country="ZW"` shows US dollars, `"ZA"` rand, `"SG"` Singapore dollars and `"RW"` francs with no cents. The country also finishes a language that names none, so "en" in Zimbabwe reads US$12.50 and in South Africa R 12,50.
+
+- **Every part that shows or takes money** has `country` beside `currency`, in React, Astro and Rust. Pass where it is priced: the country of the shop or the event, never of the reader.
+- **One setting for an app that sells in one country:** `setAppCountry("ZW")` from `money`, once, where the app starts. It refuses a second country, because a server answers many readers at once.
+- **An amount that has its own currency keeps it.** Nothing is converted or given another sign. With no currency and no country, a part still stops and says what is missing.
+- **One list** of 255 countries and territories, in `money.ts` and `money.rs` (`currencyOf`, `Currency::of_country`), from Unicode's CLDR 49. Zimbabwe is set to US dollars there, and Lesotho to its loti.
+- The Rust build writes Singapore's numbers as a browser does (`en-SG`).
+
+The rule is `content/doctrine/genetic-code-conventions/provider-neutral-money.mdx`.
+
+### Added — the parts for a plan and what is owed (2026-12-29, #950)
+
+Refs #569. Five parts in Rust, Astro and React with one contract and one markup each, drawn by `mzizi-payment.css`. They are written once, in Rust, and Astro draws them from it. They take any currency and any provider: amounts are integers in the minor unit, and every word can be the app's own.
+
+- `plan-picker`: which plan a person wants, as a group of radio buttons inside the app's own form. It works with no script, and none is chosen unless the app says so.
+- `subscription-status`: on trial, active, a payment due, on hold, cancelled or ended, with the date that matters next. A plan nobody could check, or a state it does not know, reads as not confirmed and never as ended.
+- `usage-meter`: how much of a limit is used, on the browser's own `<meter>`. It says in words when the limit is close, reached or passed. With no limit there is no bar.
+- `invoice`: what is owed, to whom, for what and by when, with what is still to pay. It prints in black on white without its buttons.
+- `payment-method-card` has a contract and Rust and Astro builds. Pass `label` and `detail` ("Ends in 4242"); there is no place for a whole number. An app that passes `brand`, `lastFour` and `expiry` gets the card it had before, now deprecated.
+
+An app that has a copy of `mzizi-payment.css` installs it again before it uses these.
+
+### Changed — **Breaking**: no part guesses a currency, a payment provider or a token (2026-12-29, #950)
+
+Refs #569. Thirty-four older React parts fell back to US dollars, a platform token or a list of mobile money services when an app passed none, so a forgotten setting showed the wrong money. Now the app always says. An app that copied a part keeps its copy as it is until it installs the part again.
+
+- **Pass `currency` or `country`** to `cart-item`, `currency-input`, `escrow-status`, `fare-calculator`, `invoice-row`, `mzizi-balance-display`, `mzizi-offer-card`, `mzizi-payment-summary`, `mzizi-product-card`, `mzizi-transaction-row`, `order-summary` (with the older `items`), `price-display`, `revenue-dashboard-widget`, `send-money-flow`, `split-bill` and `transaction-receipt`, and to `formatCurrency` from `mzizi-locale`, unless the app has said its own country.
+- **Pass either when there is an amount** to `mzizi-job-card` (`salary`), `mzizi-listing-card`, `mzizi-registration-card`, `mzizi-rsvp-button` and `mzizi-ticket-card` (a price that is a number and not 0), `mzizi-route-planner` and `route-card` (`fare`), `payment-page` (`amount`), `subscription-gate` (`price`) and `vehicle-card` (`pricePerDay`). In the same way `token-row` needs `valueCurrency`, and `wallet-page` needs `valueCurrency` for a token's value unless the balance has a currency.
+- A missing currency stops the render with an error that names the part and the prop, from `requireCurrency`, new in `money`. A free or already written price needs none.
+- `currency-input`: `currencies` is required with `onCurrencyChange`. There is no built-in list.
+- `mobile-money-selector`: `providers` is required and shown in the app's order; with none in the list it says so. The phone number's example comes from `phonePlaceholder`. A new page can use `payment-method-picker`, which needs no script.
+- `wallet-card`: `tokenType` is replaced by `symbol`, `name` and `mineral`. `token-balance-card`: `symbol` is any text, and each balance takes its own `mineral` and `fiatCurrency`. Both need `fiatCurrency` with a fiat value, and draw in cobalt when no mineral is given.
+- `gas-estimator`: `estimatedNhc` is `estimatedFee`, `isMitHolder` is `isStaticPrice`, and `feeUnit` is required.
+- `mzizi-wallet-gate`: `requiredToken` is `{ label, description, color }` in the app's words, and `networks` names where to switch to.
+
+### Fixed — an amount can be typed with cents (2026-12-29, #950)
+
+Refs #956. `currency-input`, `send-money-flow` and `split-bill` dropped the dot as it was typed, so 12.50 became 1250. The field now keeps what was typed while it still stands for the amount, through `readAmount` and `amountText`, new in `money`. In `send-money-flow` an amount can also be cleared.
+
+### Fixed — two prices always read as US dollars (2026-12-29, #950)
+
+Refs #569. `mzizi-ticket-card` and the token values in `wallet-page` wrote `$` whatever the currency was. They now format in the currency they are given. `mzizi-ticket-card` also takes `locale`.
+
 ### Added — a Rust app gets the same styles as a React or Astro one (2027-01-01)
 
 Refs #976, #708. `mzizi_roots::styles` carries the stylesheets that draw the crate's components, from the one source and the one Lightning CSS build: `styles::for_set("payments")` is the sheet for the whole set, `styles::for_parts(&["payment-status"])` for some parts, and `styles::sheet("tokens")` for the values alone. Until now a Rust app had to copy the files out of this repository. `styles::BARE` names the parts that no sheet draws yet. `pnpm rust:generate` writes them, and CI checks that they match. A component that writes Tailwind classes gets a plain rule for each of them, so it has its look in a Rust app with no Tailwind too.
@@ -388,6 +433,10 @@ Refs #472. No resilience component had an Astro build, so a site on Astro wrote 
 - **`mzizi-status-words`:** the words of both, in one place.
 
 The older `error-page` and `offline-banner` do not change.
+
+### Changed — text on the dark tanzanite and sodalite containers holds the reading floor (2026-12-29, #955)
+
+Closes #312, which had this left. `onContainerDark` is `#E3C2E8` for tanzanite (was `#E1BEE7`, APCA Lc 73.3) and `#C7CCEA` for sodalite (was `#C5CAE9`, Lc 73.9). Both now hold Lc 75, the floor for body text, on their own container. They are the values that the premium, documented and licensed badges already had, so those three take the family's token again and don't change. Light does not change.
 
 ### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 

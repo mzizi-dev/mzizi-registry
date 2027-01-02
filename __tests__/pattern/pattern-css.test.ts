@@ -340,8 +340,8 @@ describe.each([
   ],
   [
     "mzizi-payment.css",
-    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx",
-    ["payment-method", "payment-phone-input"],
+    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx n3-brand/payment-method-card.tsx n3-brand/plan-picker.tsx n3-brand/subscription-status.tsx n3-brand/usage-meter.tsx n3-brand/invoice.tsx",
+    ["payment-method", "payment-phone-input", "plan-option-choice"],
   ],
   [
     "mzizi-map.css",

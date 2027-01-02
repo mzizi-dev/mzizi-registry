@@ -28,9 +28,13 @@ describe("ticket controls", () => {
     expect(text(<MziziRSVPButton price={12} currency={currency} locale={locale} />)).toContain(format.format(12))
   })
 
-  it("keeps the legacy default, free admission and already formatted prices", () => {
-    const usd = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" })
-    expect(text(<MziziRSVPButton price={12} />)).toContain(usd.format(12))
+  it("has no default currency, and keeps free admission and already formatted prices", () => {
+    expect(() => text(<MziziRSVPButton price={12} />)).toThrow(/mzizi-rsvp-button: `currency` is missing/)
+    expect(() => text(<MziziRegistrationCard tiers={[{ id: "adult", name: "Adult", price: 12 }]} />)).toThrow(
+      /mzizi-registration-card: `currency` is missing/,
+    )
+    expect(text(<MziziRSVPButton price={0} />)).toContain("Free")
+    expect(text(<MziziRegistrationCard tiers={[{ id: "free", name: "Free entry", price: 0 }]} />)).toContain("Free")
     expect(text(<MziziRSVPButton price={0} currency="KES" />)).toContain("Free")
     expect(text(<MziziRSVPButton price="Donation" currency="KES" />)).toContain("Donation")
     expect(text(<MziziRSVPButton price={12} currency="bad-code" />)).toContain("BAD-CODE 12")

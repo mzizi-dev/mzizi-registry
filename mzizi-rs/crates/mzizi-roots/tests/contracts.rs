@@ -101,11 +101,16 @@ fn render_state(registry: &str) -> String {
             children: slot_children(),
         }),
         "app-money" => {
-            let currency = money::Currency::parse(&prop("currency").unwrap()).unwrap();
+            // A Rust app says the country itself: `app_money` takes a currency and a locale.
+            let country = prop("country").unwrap_or_default();
+            let currency = prop("currency")
+                .and_then(|code| money::Currency::parse(&code))
+                .or_else(|| money::Currency::of_country(&country))
+                .unwrap();
             let amount = STATE.with(|s| s.borrow()["props"]["amountMinor"].as_i64().unwrap());
             app_money::render(&app_money::RenderProps {
                 money: money::Money::new(amount, currency),
-                locale: prop("locale").unwrap(),
+                locale: money::locale_in(&prop("locale").unwrap(), &country),
                 display: match prop("display").as_deref() {
                     Some("code") => money::CurrencyDisplay::Code,
                     _ => money::CurrencyDisplay::Symbol,

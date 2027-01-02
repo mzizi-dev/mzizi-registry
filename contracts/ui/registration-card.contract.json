@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/registration-card",
   "title": "RegistrationCard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The tickets of an event, how many, and the button that sends it. A plain form with no script; with it, the number steps, the total shows and each change is read out. Its rules are in the Rust core.",
@@ -36,7 +36,13 @@
       "name": "currency",
       "type": "string",
       "required": false,
-      "description": "The ISO 4217 code of the prices. Required where one is not free: there is no default."
+      "description": "The ISO 4217 code of the prices. Required where one is not free, or `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -336,6 +342,36 @@
         },
         "action": "javascript:alert(1)",
         "method": "get"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 24
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "note": "Front rows and a meal",
+            "remaining": 3
+          },
+          {
+            "id": "early",
+            "name": "Early bird",
+            "priceMinor": 1000,
+            "soldOut": true
+          }
+        ],
+        "country": "ZW",
+        "locale": "en",
+        "helper": "Doors open at 18:00",
+        "action": "/register"
       }
     }
   },

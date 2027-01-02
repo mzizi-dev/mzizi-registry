@@ -1023,7 +1023,7 @@
         }
       },
       "output": {
-        "error": "currency is missing. Pass the currency the amount is in; there is no default."
+        "error": "currency is missing. Pass the currency the amount is in, or the country it is priced in; there is no default."
       }
     }
   ]
