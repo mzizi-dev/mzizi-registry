@@ -12,15 +12,16 @@
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --card --destructive-text --foreground --fs-h4 --fs-small
- *   --mineral-gold-text --muted-foreground --on-surface-qr --primary --r-full
- *   --radius-unit --ring --space-control-between --space-pill-gap --space-pill-x
- *   --status-alpha-container --status-alpha-on-container --status-beta-container
- *   --status-beta-on-container --status-danger-container --status-danger-on-container
+ *   --card --destructive-text --foreground --fs-h4 --fs-small --mineral-gold-text
+ *   --muted-foreground --on-surface-qr --primary --r-full --radius-unit --ring
+ *   --space-control-between --space-pill-gap --space-pill-x --status-alpha-container
+ *   --status-alpha-on-container --status-beta-container --status-beta-on-container
+ *   --status-danger-container --status-danger-on-container
  *   --status-deprecated-container --status-deprecated-on-container
- *   --status-stable-container --status-stable-on-container --status-success
- *   --status-success-container --status-success-on-container --status-success-text
- *   --surface-qr
+ *   --status-info-container --status-info-on-container --status-stable-container
+ *   --status-stable-on-container --status-success --status-success-container
+ *   --status-success-on-container --status-success-text --status-warning-container
+ *   --status-warning-on-container --surface-qr
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* What a screen reader says and the eye does not need. */
@@ -97,6 +98,10 @@
   font-weight: 500;
   line-height: 1.5;
   & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; }
+  &[data-tone="info"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  &[data-tone="good"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  &[data-tone="warning"] { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  &[data-tone="bad"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
   &[data-tone="valid"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
   &[data-tone="cancelled"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
   @media (forced-colors: active) { outline: 1px solid; }

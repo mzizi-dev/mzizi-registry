@@ -1,0 +1,268 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/webhook-card",
+  "title": "WebhookCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "An address that is told when something happens: which things, whether it is on, and when it was last told.",
+  "implementations": {
+    "astro": {
+      "registry": "webhook-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/WebhookCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "webhook-card",
+      "identity": "contract"
+    },
+    "related": ["webhook-card"]
+  },
+  "props": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "description": "The address that is told."
+    },
+    {
+      "name": "events",
+      "type": "string[]",
+      "required": false,
+      "description": "What it is told of. Every one is shown."
+    },
+    {
+      "name": "status",
+      "type": "\"unsaid\" | \"active\" | \"inactive\"",
+      "required": false,
+      "default": "unsaid",
+      "values": ["unsaid", "active", "inactive"],
+      "description": "Whether it is on."
+    },
+    {
+      "name": "lastTriggered",
+      "type": "string",
+      "required": false,
+      "description": "When it was last told, in short words."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No events chosen yet",
+      "description": "What it says where it is told of nothing."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `events` (\"Events\"), `last` (\"Last told {when}\"), `unsaid` (\"\"), `active` (\"On\"), `inactive` (\"Off\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The address wraps, so all of it can be read.",
+    "Whether it is on is left out where the app does not say.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "url": "https://example.org/hooks/farms",
+        "events": ["farm.created", "farm.deleted"],
+        "status": "active",
+        "lastTriggered": "5 minutes ago",
+        "href": "/webhooks/3"
+      }
+    },
+    "off": {
+      "description": "It is off and is told of nothing.",
+      "props": {
+        "url": "https://example.org/hooks/old",
+        "events": [],
+        "status": "inactive"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "url": "https://example.org/h",
+        "events": ["farm.created"],
+        "status": "active",
+        "words": {
+          "active": "Iri kushanda"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "list"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"webhook-card\"\n  when default shows h3 \"https://example.org/hooks/farms\"\n  when default shows li \"farm.created\"\n  when default shows span \"On\"\n  when default shows p \"Last told 5 minutes ago\"\n  when off shows span \"Off\"\n  when off shows p \"No events chosen yet\"\n  when language shows span \"Iri kushanda\"\nend",
+  "checks": [
+    {
+      "say": "Every event is shown.",
+      "select": "ul[aria-label=\"Events\"] > li",
+      "count": 2
+    },
+    {
+      "say": "The address is the link to its page, and never to itself.",
+      "select": "a[href=\"/webhooks/3\"]",
+      "count": 1
+    },
+    {
+      "say": "What was never told says nothing of when.",
+      "state": "off",
+      "select": "p",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"webhook-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This webhook"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"webhook-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This webhook"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"webhook-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

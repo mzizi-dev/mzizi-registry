@@ -1,0 +1,44 @@
+---
+/**
+ * ApiUsageMeter — How much of a limit is used: a bar with the two numbers, what is
+ * left, and a word once it is nearly all.
+ *
+ * The markup is the Rust build's own (`api-usage-meter.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/api-usage-meter.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What is counted. */
+  name?: string;
+  /** How much is used. */
+  current?: number;
+  /** How much there is. */
+  limit: number;
+  /** What one of it is, in the plural. */
+  unit?: string;
+  /** The time it is counted in. */
+  period?: string;
+  /** It is being slowed down. */
+  throttled?: boolean;
+  /** Where to get more. */
+  href?: string;
+  /** How the reader writes a number. */
+  locale?: string;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `used` ("{used} of {limit} {unit} {period}"), `left` ("{n} left"), `over` ("{n} over the limit"), `throttled` ("Slowed down"), `more` ("Get more"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("api-usage-meter", Astro.props);
+---
+
+<Fragment set:html={html} />

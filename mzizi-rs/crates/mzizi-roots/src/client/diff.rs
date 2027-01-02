@@ -52,6 +52,11 @@ fn push(out: &mut Vec<Tree>, node: &Node, depth: usize) {
             }
         }
         Node::Style(css) => out.push(Tree::Style(node::safe_css(css))),
+        Node::Data(json) => out.push(Tree::Element {
+            tag: "script",
+            attrs: vec![("type".to_owned(), node::DATA_TYPE.to_owned())],
+            children: vec![Tree::Text(json.to_string())],
+        }),
         // A place for the content of a host that is not Rust. An app that runs here has none.
         Node::Slot(_) => {}
         Node::Element {

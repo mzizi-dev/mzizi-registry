@@ -1,0 +1,312 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/deployment-status-card",
+  "title": "DeploymentStatusCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "How a service that runs is doing: its state in words, how often it answers and how fast, and when it was last changed.",
+  "implementations": {
+    "astro": {
+      "registry": "deployment-status-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/DeploymentStatusCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "deployment-status-card",
+      "identity": "contract"
+    },
+    "related": ["deployment-status-card"]
+  },
+  "props": [
+    {
+      "name": "serviceName",
+      "type": "string",
+      "required": true,
+      "description": "The service."
+    },
+    {
+      "name": "status",
+      "type": "\"unknown\" | \"healthy\" | \"degraded\" | \"down\"",
+      "required": false,
+      "default": "unknown",
+      "values": ["unknown", "healthy", "degraded", "down"],
+      "description": "How it is doing. It is always a word."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page."
+    },
+    {
+      "name": "uptimePct",
+      "type": "number | string",
+      "required": false,
+      "description": "How much of the time it answered, out of 100."
+    },
+    {
+      "name": "errorRate",
+      "type": "number | string",
+      "required": false,
+      "description": "How much of what it was asked went wrong, out of 100."
+    },
+    {
+      "name": "p50ms",
+      "type": "number | string",
+      "required": false,
+      "description": "Half of its answers come within this many milliseconds."
+    },
+    {
+      "name": "p95ms",
+      "type": "number | string",
+      "required": false,
+      "description": "95 of 100 come within this."
+    },
+    {
+      "name": "p99ms",
+      "type": "number | string",
+      "required": false,
+      "description": "99 of 100 come within this."
+    },
+    {
+      "name": "lastDeploy",
+      "type": "string",
+      "required": false,
+      "description": "When it was last changed, in short words."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "required": false,
+      "description": "The version that runs."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "How the reader writes a number."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `uptime` (\"Uptime\"), `errors` (\"Errors\"), `deployed` (\"Deployed {when}\"), `unknown` (\"Not known\"), `healthy` (\"Healthy\"), `degraded` (\"Slow or failing\"), `down` (\"Down\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A figure that is not given is not drawn, and a state that is not given is \"Not known\".",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "serviceName": "Weather API",
+        "status": "healthy",
+        "href": "/services/weather",
+        "uptimePct": 99.98,
+        "errorRate": 0.02,
+        "p50ms": 42,
+        "p95ms": 180,
+        "p99ms": 1240,
+        "lastDeploy": "2 hours ago",
+        "version": "v4.2.0",
+        "locale": "en"
+      }
+    },
+    "down": {
+      "description": "It does not answer.",
+      "props": {
+        "serviceName": "Maps",
+        "status": "down",
+        "lastDeploy": "yesterday"
+      }
+    },
+    "unknown": {
+      "description": "Nobody knows: nothing is claimed.",
+      "props": {
+        "serviceName": "News"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "serviceName": "Mamiriro ekunze",
+        "status": "healthy",
+        "uptimePct": 99,
+        "words": {
+          "healthy": "Zvakanaka",
+          "uptime": "Nguva"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "definition"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"deployment-status-card\"\n  when default shows h3 \"Weather API\"\n  when default shows span \"Healthy\"\n  when default shows dd \"99.98%\"\n  when default shows dd \"1,240 ms\"\n  when default shows p \"Deployed 2 hours ago\"\n  when down shows span \"Down\"\n  when unknown shows span \"Not known\"\n  when language shows span \"Zvakanaka\"\nend",
+  "checks": [
+    {
+      "say": "Each figure has its name.",
+      "select": "dl > div > dt",
+      "count": 5
+    },
+    {
+      "say": "What is not known is not claimed.",
+      "state": "unknown",
+      "select": "dl, [data-tone=\"good\"]",
+      "absent": true
+    },
+    {
+      "say": "Its state is a word with its colour.",
+      "state": "down",
+      "select": "[data-slot=\"record-state\"][data-tone=\"bad\"]",
+      "count": 1,
+      "text": "Down"
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"deployment-status-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This service"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"deployment-status-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This service"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"deployment-status-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

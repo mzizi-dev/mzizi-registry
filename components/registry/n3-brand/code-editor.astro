@@ -1,0 +1,46 @@
+---
+/**
+ * CodeEditor — A small field to write code in, such as a query or a setting, with
+ * numbers for its lines. It is a text field, so it works everywhere.
+ *
+ * The markup is the Rust build's own (`code-editor.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/code-editor.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page. */
+  id?: string;
+  /** What it is called in the form. */
+  name?: string;
+  /** The code. */
+  value?: string;
+  /** The language it is in, in words. */
+  language?: string;
+  /** What the empty field says. */
+  placeholder?: string;
+  /** A line under it. */
+  hint?: string;
+  /** What is wrong with it. */
+  error?: string;
+  /** It can be read and not changed. */
+  readonly?: boolean;
+  /** How many lines it shows at least. */
+  rows?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("code-editor", Astro.props);
+---
+
+<Fragment set:html={html} />

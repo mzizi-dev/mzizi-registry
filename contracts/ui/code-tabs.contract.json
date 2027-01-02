@@ -1,0 +1,296 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/code-tabs",
+  "title": "CodeTabs",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The same code in several languages, one of them shown. Choosing another needs no script: each tab has its own address.",
+  "implementations": {
+    "astro": {
+      "registry": "code-tabs",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CodeTabs.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "code-tabs",
+      "identity": "contract"
+    },
+    "related": ["code-tabs"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "code",
+      "description": "Unique on the page."
+    },
+    {
+      "name": "tabs",
+      "type": "{ language: string; code: string; filename?: string }[]",
+      "required": true,
+      "description": "Each language and its code."
+    },
+    {
+      "name": "chosen",
+      "type": "string",
+      "required": false,
+      "description": "The language to show, ahead of the address."
+    },
+    {
+      "name": "at",
+      "type": "string",
+      "required": false,
+      "description": "The address of the page shown, with its query. The chosen language is read from it."
+    },
+    {
+      "name": "param",
+      "type": "string",
+      "required": false,
+      "default": "lang",
+      "description": "What the choice is called in the address."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No code yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `copy` (\"Copy the code\"), `copied` (\"Copied\"), `copyRefused` (\"Selected. Copy it with your keyboard.\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The row is `tabs`, and each panel is `code-block`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "add",
+        "tabs": [
+          {
+            "language": "Rust",
+            "code": "cargo add mzizi-roots"
+          },
+          {
+            "language": "Astro",
+            "code": "npx mz add card",
+            "filename": "terminal"
+          }
+        ],
+        "label": "Add a card"
+      }
+    },
+    "chosen": {
+      "description": "The address says which.",
+      "props": {
+        "id": "add",
+        "at": "/docs/card?lang=Astro",
+        "tabs": [
+          {
+            "language": "Rust",
+            "code": "cargo add mzizi-roots"
+          },
+          {
+            "language": "Astro",
+            "code": "npx mz add card"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No code.",
+      "props": {
+        "tabs": []
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "tabs": [],
+        "emptyTitle": "Hapana kodhi"
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["tablist", "tab", "tabpanel"],
+    "keyboard": [
+      "The arrow keys move between languages where the script of `tabs` runs; Tab and Enter do without."
+    ],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.1", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--ring`. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the button that copies. Each language has its own address."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"code-tabs\"\n  when default shows code \"cargo add mzizi-roots\"\n  when empty shows h3 \"No code yet\"\n  when language shows h3 \"Hapana kodhi\"\nend",
+  "checks": [
+    {
+      "say": "A named row of tabs.",
+      "select": "[role=\"tablist\"][aria-label=\"Add a card\"] [role=\"tab\"]",
+      "count": 2
+    },
+    {
+      "say": "The first is chosen.",
+      "select": "[role=\"tab\"][aria-selected=\"true\"]",
+      "count": 1,
+      "text": "Rust"
+    },
+    {
+      "say": "The address chooses.",
+      "state": "chosen",
+      "select": "[role=\"tab\"][aria-selected=\"true\"]",
+      "count": 1,
+      "text": "Astro"
+    },
+    {
+      "say": "Each has its own code.",
+      "select": "[data-slot=\"code-block\"]",
+      "min": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"code-tabs\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Code"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"code-tabs\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Code"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"code-tabs\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The button that copies is hidden until the script of `mzizi-copy-button` shows it. Without that script the text is selected by hand.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

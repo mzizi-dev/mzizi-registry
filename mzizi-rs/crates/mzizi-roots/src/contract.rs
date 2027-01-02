@@ -267,11 +267,14 @@ impl Rendered {
         rendered
     }
 
-    /// The component's root: the first top-level element.
+    /// The component's root: the first top-level element that says which component it is, or the
+    /// first of all where none does. What goes into a page's `<head>` has several.
     pub fn root(&self) -> &Node {
+        let element = |n: &&Node| matches!(n, Node::Element { .. });
         self.roots
             .iter()
-            .find(|n| matches!(n, Node::Element { .. }))
+            .find(|n| element(n) && n.attr("data-slot").is_some())
+            .or_else(|| self.roots.iter().find(element))
             .expect("a rendered component has an element")
     }
 

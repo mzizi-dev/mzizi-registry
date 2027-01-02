@@ -1,0 +1,46 @@
+---
+/**
+ * TelemedicineWidget — A call with somebody who looks after one's health: their
+ * picture, who it is, how long it has gone on, and buttons for the sound, the picture
+ * and the end.
+ *
+ * The markup is the Rust build's own (`telemedicine-widget.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/telemedicine-widget.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-health.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** Who it is with. */
+  providerName: string;
+  /** Their picture, for where there is no moving one. */
+  providerAvatar?: string;
+  /** How the call stands. It is always a word. */
+  status?: "connecting" | "active" | "paused" | "ended";
+  /** How many seconds it has gone on. */
+  elapsed?: number;
+  /** They can hear the reader. */
+  micOn?: boolean;
+  /** They can see the reader. */
+  cameraOn?: boolean;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `with` ("Call with {name}"), `mute` ("Mute"), `unmute` ("Unmute"), `muted` ("They can't hear you"), `cameraOff` ("Turn the camera off"), `cameraOn` ("Turn the camera on"), `unseen` ("They can't see you"), `end` ("End the call"), `connecting` ("Connecting"), `active` ("On the call"), `paused` ("On hold"), `ended` ("The call is over"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const slots = await filled(Astro.slots, ["video", "ownVideo"]);
+const html = draw("telemedicine-widget", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

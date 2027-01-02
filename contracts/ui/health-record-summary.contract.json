@@ -1,0 +1,276 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/health-record-summary",
+  "title": "HealthRecordSummary",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "The few things of somebody's health record that whoever helps them has to know first: what they can't take, what they live with, what they take and when they were last seen.",
+  "implementations": {
+    "astro": {
+      "registry": "health-record-summary",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/HealthRecordSummary.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "health-record-summary",
+      "identity": "contract"
+    },
+    "related": ["health-record-summary"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Your health record",
+      "description": "What it is called."
+    },
+    {
+      "name": "allergies",
+      "type": "string[]",
+      "required": false,
+      "description": "What they can't take. It comes first. Without it, it says that it is not known, and never that there are none."
+    },
+    {
+      "name": "noAllergies",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Somebody asked, and there are none."
+    },
+    {
+      "name": "conditions",
+      "type": "string[]",
+      "required": false,
+      "description": "What they live with."
+    },
+    {
+      "name": "activePrescriptions",
+      "type": "number",
+      "required": false,
+      "description": "How many medicines they take."
+    },
+    {
+      "name": "lastVisit",
+      "type": "string",
+      "required": false,
+      "description": "When they were last seen, in short words."
+    },
+    {
+      "name": "encrypted",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The record is kept encrypted. Say so only where it is."
+    },
+    {
+      "name": "storage",
+      "type": "string",
+      "required": false,
+      "description": "Where the record is kept, in words of the app's own."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "The whole record."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `allergies` (\"Allergies\"), `notKnown` (\"Not known\"), `none` (\"None\"), `conditions` (\"Lives with\"), `prescriptions` (\"Medicines\"), `lastVisit` (\"Last seen\"), `encrypted` (\"Encrypted\"), `open` (\"Open the record\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Every allergy is shown.",
+    "It says \"Not known\" where nobody asked about allergies, and \"None\" only where somebody did.",
+    "That the record is encrypted, and where it is kept, is shown only where the app says so.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "allergies": ["Penicillin", "Groundnuts"],
+        "conditions": ["Asthma"],
+        "activePrescriptions": 2,
+        "lastVisit": "4 January",
+        "encrypted": true,
+        "storage": "It is kept on your own device.",
+        "href": "/record"
+      }
+    },
+    "unknown": {
+      "description": "Nobody asked about allergies: it says so.",
+      "props": {}
+    },
+    "none": {
+      "description": "Somebody asked, and there are none.",
+      "props": {
+        "noAllergies": true
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Hutano hwako",
+        "allergies": ["Penicillin"],
+        "words": {
+          "allergies": "Zvisingakodzeri"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "heading", "definition", "list"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["gold", "malachite"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"health-record-summary\"\n  label is \"Your health record\"\n  when default shows h3 \"Your health record\"\n  when default shows li \"Penicillin\"\n  when default shows dd \"Asthma\"\n  when default shows a \"Open the record\"\n  when default shows span \"Encrypted\"\n  when unknown shows dd \"Not known\"\n  when none shows dd \"None\"\n  when language shows dt \"Zvisingakodzeri\"\nend",
+  "checks": [
+    {
+      "say": "What they can't take comes first.",
+      "select": "dl > div:first-child > dt",
+      "count": 1,
+      "text": "Allergies"
+    },
+    {
+      "say": "Where nobody asked, it never says that there are none.",
+      "state": "unknown",
+      "select": "dd",
+      "count": 1,
+      "text": "Not known"
+    },
+    {
+      "say": "Nothing is claimed of how it is kept where the app does not say.",
+      "state": "unknown",
+      "select": "[data-slot=\"fact\"]",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"health-record-summary\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Your health record"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"health-record-summary\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Your health record"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"health-record-summary\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

@@ -17,7 +17,10 @@
       "registry": "site-head-meta",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "site-head-meta",
+      "identity": "contract"
+    },
     "related": ["site-seo", "site-breadcrumb", "discover-meta"]
   },
   "props": [

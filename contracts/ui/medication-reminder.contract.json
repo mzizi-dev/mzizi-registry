@@ -1,0 +1,310 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/medication-reminder",
+  "title": "MedicationReminder",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A medicine to take: what, how much and when, and buttons to say that it was taken, to be asked again later, or to leave it out.",
+  "implementations": {
+    "astro": {
+      "registry": "medication-reminder",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/MedicationReminder.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "medication-reminder",
+      "identity": "contract"
+    },
+    "related": ["medication-reminder"]
+  },
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The medicine."
+    },
+    {
+      "name": "dosage",
+      "type": "string",
+      "required": true,
+      "description": "How much, as it was prescribed. It is never worked out or rounded."
+    },
+    {
+      "name": "scheduledTime",
+      "type": "string",
+      "required": true,
+      "description": "When, as the reader writes it."
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false,
+      "description": "The same for a machine."
+    },
+    {
+      "name": "frequency",
+      "type": "string",
+      "required": false,
+      "description": "How often: \"twice a day\"."
+    },
+    {
+      "name": "instructions",
+      "type": "string",
+      "required": false,
+      "description": "How: \"with food\"."
+    },
+    {
+      "name": "done",
+      "type": "\"waiting\" | \"taken\" | \"skipped\"",
+      "required": false,
+      "default": "waiting",
+      "values": ["waiting", "taken", "skipped"],
+      "description": "What the person did about it."
+    },
+    {
+      "name": "takenAt",
+      "type": "string",
+      "required": false,
+      "description": "When it was taken, in short words."
+    },
+    {
+      "name": "adherenceRate",
+      "type": "number",
+      "required": false,
+      "description": "How much of it was taken so far, out of 100."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `take` (\"I took it\"), `snooze` (\"Ask me later\"), `skip` (\"Leave it out\"), `undo` (\"Take that back\"), `taken` (\"Taken\"), `takenAt` (\"Taken at {when}\"), `skipped` (\"Left out\"), `soFar` (\"Taken so far\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "How much to take is shown as it was prescribed, word for word.",
+    "Once it is taken, the button that says so is gone, so nobody takes it twice by mistake. What was pressed by mistake can be taken back.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "name": "Amoxicillin",
+        "dosage": "One 500 mg capsule",
+        "scheduledTime": "14:00",
+        "datetime": "2027-01-02T14:00:00+02:00",
+        "frequency": "Three times a day",
+        "instructions": "with water",
+        "action": "/medicines/3"
+      }
+    },
+    "taken": {
+      "description": "It was taken, and that can be taken back.",
+      "props": {
+        "name": "Amoxicillin",
+        "dosage": "One 500 mg capsule",
+        "scheduledTime": "14:00",
+        "done": "taken",
+        "takenAt": "14:05",
+        "adherenceRate": 92,
+        "action": "/medicines/3"
+      }
+    },
+    "skipped": {
+      "description": "It was left out.",
+      "props": {
+        "name": "Amoxicillin",
+        "dosage": "One 500 mg capsule",
+        "scheduledTime": "14:00",
+        "done": "skipped"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "name": "Amoxicillin",
+        "dosage": "Piritsi rimwe re500 mg",
+        "scheduledTime": "14:00",
+        "action": "/medicines/3",
+        "words": {
+          "take": "Ndanwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "progressbar"],
+    "keyboard": ["Tab reaches what can be done, \"I took it\" first."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"medication-reminder\"\n  when default shows h3 \"Amoxicillin\"\n  when default shows p \"One 500 mg capsule\"\n  when default shows time \"14:00\"\n  when default shows button \"I took it\"\n  when default shows button \"Ask me later\"\n  when default shows button \"Leave it out\"\n  when taken shows span \"Taken at 14:05\"\n  when taken shows button \"Take that back\"\n  when skipped shows span \"Left out\"\n  when language shows button \"Ndanwa\"\nend",
+  "checks": [
+    {
+      "say": "A reminder that is drawn is no alarm: it interrupts nobody.",
+      "state": "*",
+      "select": "[role=\"alertdialog\"]",
+      "absent": true
+    },
+    {
+      "say": "What the person did is sent.",
+      "select": "button[type=\"submit\"][name=\"do\"][value=\"take\"]",
+      "count": 1
+    },
+    {
+      "say": "What was taken can't be taken again by a second press.",
+      "state": "taken",
+      "select": "button[value=\"take\"]",
+      "absent": true
+    },
+    {
+      "say": "How much was taken so far has a name.",
+      "state": "taken",
+      "select": "progress[aria-label=\"Taken so far\"]",
+      "count": 1
+    },
+    {
+      "say": "With nowhere to send it, nothing can be pressed.",
+      "state": "skipped",
+      "select": "button",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"medication-reminder\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This medicine"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"medication-reminder\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This medicine"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"medication-reminder\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

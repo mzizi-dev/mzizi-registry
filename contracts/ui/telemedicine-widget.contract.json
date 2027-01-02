@@ -1,0 +1,296 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/telemedicine-widget",
+  "title": "TelemedicineWidget",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A call with somebody who looks after one's health: their picture, who it is, how long it has gone on, and buttons for the sound, the picture and the end.",
+  "implementations": {
+    "astro": {
+      "registry": "telemedicine-widget",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/TelemedicineWidget.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "telemedicine-widget",
+      "identity": "contract"
+    },
+    "related": ["telemedicine-widget"]
+  },
+  "props": [
+    {
+      "name": "providerName",
+      "type": "string",
+      "required": true,
+      "description": "Who it is with."
+    },
+    {
+      "name": "providerAvatar",
+      "type": "string",
+      "required": false,
+      "description": "Their picture, for where there is no moving one."
+    },
+    {
+      "name": "status",
+      "type": "\"connecting\" | \"active\" | \"paused\" | \"ended\"",
+      "required": false,
+      "default": "connecting",
+      "values": ["connecting", "active", "paused", "ended"],
+      "description": "How the call stands. It is always a word."
+    },
+    {
+      "name": "elapsed",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "How many seconds it has gone on."
+    },
+    {
+      "name": "micOn",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "They can hear the reader."
+    },
+    {
+      "name": "cameraOn",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "They can see the reader."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `with` (\"Call with {name}\"), `mute` (\"Mute\"), `unmute` (\"Unmute\"), `muted` (\"They can't hear you\"), `cameraOff` (\"Turn the camera off\"), `cameraOn` (\"Turn the camera on\"), `unseen` (\"They can't see you\"), `end` (\"End the call\"), `connecting` (\"Connecting\"), `active` (\"On the call\"), `paused` (\"On hold\"), `ended` (\"The call is over\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [
+    {
+      "name": "video",
+      "description": "The picture of the person."
+    },
+    {
+      "name": "ownVideo",
+      "description": "The reader's own picture."
+    }
+  ],
+  "behaviour": [
+    "Each button says what a press will do. What the other side can't hear or see is said beside them, so nobody talks into silence.",
+    "The pictures are the app's own: it puts them in `video` and `ownVideo`. Without one, the face of the person stands there.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "status": "active",
+        "elapsed": 245,
+        "action": "/calls/5"
+      },
+      "slots": {
+        "video": "<video id='v'></video>",
+        "ownVideo": "<video id='o'></video>"
+      }
+    },
+    "quiet": {
+      "description": "They can't hear or see the reader.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "status": "active",
+        "elapsed": 10,
+        "micOn": false,
+        "cameraOn": false,
+        "action": "/calls/5"
+      }
+    },
+    "ended": {
+      "description": "It is over.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "status": "ended",
+        "elapsed": 1260,
+        "action": "/calls/5"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "action": "/calls/5",
+        "words": {
+          "connecting": "Tiri kubatanidza",
+          "end": "Pedza"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "status"],
+    "keyboard": [
+      "Tab reaches the sound, the picture and the end, in that order."
+    ],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1", "2.5.8", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "cobalt", "gold"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Its frame and its buttons. A call itself needs the script of the app."
+  },
+  "responsive": [
+    "The picture has the whole width of a phone. The reader's own lies in its corner."
+  ],
+  "contract": "contract\n  slot is \"telemedicine-widget\"\n  label is \"Call with Dr. Rudo Banda\"\n  when default shows strong \"Dr. Rudo Banda\"\n  when default shows span \"On the call\"\n  when default shows time \"4:05\"\n  when default shows button \"Mute\"\n  when default shows button \"Turn the camera off\"\n  when default shows button \"End the call\"\n  when quiet shows button \"Unmute\"\n  when quiet shows span \"They can't hear you\"\n  when ended shows span \"The call is over\"\n  when language shows span \"Tiri kubatanidza\"\n  when language shows button \"Pedza\"\nend",
+  "checks": [
+    {
+      "say": "Both pictures have their place.",
+      "select": "[data-slot=\"call-picture\"] #v",
+      "count": 1
+    },
+    {
+      "say": "The reader's own too.",
+      "select": "[data-slot=\"call-own\"] #o",
+      "count": 1
+    },
+    {
+      "say": "How the call stands is told when it changes.",
+      "select": "[role=\"status\"][data-tone=\"good\"]",
+      "count": 1
+    },
+    {
+      "say": "How long, for a machine.",
+      "select": "time[datetime=\"PT4M5S\"]",
+      "count": 1
+    },
+    {
+      "say": "A call that is over has nothing to press.",
+      "state": "ended",
+      "select": "button",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"telemedicine-widget\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The call"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"telemedicine-widget\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The call"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"telemedicine-widget\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "It makes no call: the app brings the sound and the pictures.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

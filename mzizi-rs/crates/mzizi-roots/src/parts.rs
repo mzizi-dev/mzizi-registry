@@ -4,10 +4,20 @@
 use crate::components::markdown_renderer::{MarkdownLinks, safe_link};
 use crate::components::site_icon;
 use crate::node::{El, Node, el};
+use mzizi_core::json::Json;
+use mzizi_core::number::Decimal;
 
 /// A text that is there and not empty.
 pub(crate) fn given(text: &Option<String>) -> Option<&str> {
     text.as_deref().filter(|t| !t.is_empty())
+}
+
+/// A text, or a number as it is written, where an app may give either.
+pub(crate) fn plain(value: &Json) -> Option<String> {
+    match value {
+        Json::Text(text) => Some(text.clone()),
+        number => number.decimal().map(Decimal::value),
+    }
 }
 
 /// An element with a `data-slot` round a text.

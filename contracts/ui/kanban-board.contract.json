@@ -1,0 +1,343 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/kanban-board",
+  "title": "KanbanBoard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A board of work in columns, and a way to move a task from one to another that needs neither dragging nor a script.",
+  "implementations": {
+    "astro": {
+      "registry": "kanban-board",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/KanbanBoard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "kanban-board",
+      "identity": "contract"
+    },
+    "related": ["kanban-board"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "board",
+      "description": "Unique on the page: the names of its columns are made from it."
+    },
+    {
+      "name": "columns",
+      "type": "{ id: string; title: string; state?: TaskState; items: { id: string; title: string; description?: string; href?: string }[] }[]",
+      "required": true,
+      "description": "The columns, in their order, each with its tasks. `state` is what state a task in it is in, and sets the picture on it."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No columns yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "A board needs at least one column.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 2,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `move` (\"Move {title}\"), `to` (\"To {column}\"), `emptyColumn` (\"Nothing here\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A column says how many tasks are in it, and says so when there are none.",
+    "Each task has one control that opens a button for each of the other columns. Nothing has to be dragged, so it works by touch, by keyboard and with a screen reader.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-workspace.css` draws it."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "action": "/board",
+        "columns": [
+          {
+            "id": "todo",
+            "title": "To do",
+            "items": [
+              {
+                "id": "t1",
+                "title": "Order maize seed",
+                "description": "Ten bags, before the rains.",
+                "href": "/tasks/t1"
+              },
+              {
+                "id": "t2",
+                "title": "Fix the pump"
+              }
+            ]
+          },
+          {
+            "id": "doing",
+            "title": "Doing",
+            "state": "running",
+            "items": [
+              {
+                "id": "t3",
+                "title": "Plough the north field"
+              }
+            ]
+          },
+          {
+            "id": "done",
+            "title": "Done",
+            "state": "done",
+            "items": []
+          }
+        ]
+      }
+    },
+    "read-only": {
+      "description": "Nowhere to send a move.",
+      "props": {
+        "columns": [
+          {
+            "id": "todo",
+            "title": "To do",
+            "items": [
+              {
+                "id": "t1",
+                "title": "Order maize seed"
+              }
+            ]
+          },
+          {
+            "id": "done",
+            "title": "Done",
+            "items": []
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No columns.",
+      "props": {
+        "columns": []
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "label": "Basa repamunda",
+        "action": "/board",
+        "words": {
+          "move": "Fambisa {title}",
+          "to": "Enda ku {column}",
+          "emptyColumn": "Hapana basa"
+        },
+        "columns": [
+          {
+            "id": "a",
+            "title": "Zvekuita",
+            "items": [
+              {
+                "id": "t1",
+                "title": "Tenga mbeu"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "title": "Zvapera",
+            "items": []
+          }
+        ]
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "region", "list"],
+    "keyboard": [
+      "Tab reaches each task and its control; Enter or Space opens the ways to move it."
+    ],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": ["Each column is a region, named by its heading."],
+    "wcag": ["1.3.1", "2.1.1", "2.5.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive",
+      "--destructive-text",
+      "--elevation-lg",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted",
+      "--muted-foreground",
+      "--popover",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--scrim",
+      "--secondary",
+      "--space-control-gap",
+      "--status-info-text",
+      "--status-success-text",
+      "--status-warning-text"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything, moving a task included."
+  },
+  "responsive": [
+    "Columns stand under each other on a phone, and beside each other where there is room."
+  ],
+  "contract": "contract\n  slot is \"kanban-board\"\n  when default shows h2 \"To do\"\n  when default shows span \"Order maize seed\"\n  when default shows button \"To Doing\"\n  when default shows p \"Nothing here\"\n  when empty shows h2 \"No columns yet\"\n  when language shows button \"Enda ku Zvapera\"\nend",
+  "checks": [
+    {
+      "say": "Each column is a named region.",
+      "select": "section[aria-labelledby]",
+      "count": 3
+    },
+    {
+      "say": "A task can go to each of the other columns.",
+      "select": "[data-task=\"t1\"] button[type=\"submit\"][name=\"to\"]",
+      "count": 2
+    },
+    {
+      "say": "What moves is said by name.",
+      "select": "summary[aria-label=\"Move Order maize seed\"]",
+      "count": 1
+    },
+    {
+      "say": "The form says which task.",
+      "select": "[data-task=\"t1\"] input[type=\"hidden\"][name=\"task\"][value=\"t1\"]",
+      "count": 1
+    },
+    {
+      "say": "With nowhere to send it, nothing can be moved.",
+      "state": "read-only",
+      "select": "details, form, button",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"kanban-board\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The board"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"kanban-board\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The board"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"kanban-board\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}
