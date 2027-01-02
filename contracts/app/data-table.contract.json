@@ -370,7 +370,7 @@
     ],
     "keyboard": [
       "Links in cells.",
-      "Row actions: Tab to the menu's summary, Enter or Space opens it, then Tab through its links and buttons."
+      "Row actions: Tab to the menu's summary, Enter or Space opens it, then Tab through its links and buttons. In the Rust build a menu that the keyboard has left is out of sight, so it never lies on the button that has the focus."
     ],
     "focus": ["Through cell links and row actions; `--ring` focus ring."],
     "aria": [

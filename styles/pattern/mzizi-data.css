@@ -119,7 +119,8 @@
     font-weight: 400;
     text-align: start;
     overflow-wrap: anywhere;
-    &:first-child { min-width: 9.625rem; }
+    &:first-child, &:has([data-slot="cell-mono"]) { min-width: 9.625rem; }
+    &:has([data-slot="person"]) { min-width: 15.75rem; }
     &[data-align="end"] { text-align: end; font-variant-numeric: tabular-nums; }
   }
   & thead th { height: auto; color: var(--muted-foreground); font-weight: 500; }
@@ -145,6 +146,8 @@
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--r-xs); }
   /* Room to press above and under the words, which stay where they are. A finger needs more of it than a mouse. */
   padding-block: max(0px, calc((var(--target-floor) - 1lh) / 2));
+  /* The ring goes round the words, and not through the line under them. */
+  &:focus-visible { padding-block: 0; } /* mzizi-spacing-exempt: a link in a line of text, which a keyboard has reached */
 }
 [data-slot="person"] { display: flex; align-items: center; gap: 0.5625rem; min-width: 0; }
 [data-slot="person-words"] { min-width: 0; }
@@ -208,6 +211,9 @@ td[data-slot="row-actions"]:not([class]) { text-align: end; & > form { margin: 0
     font-size: var(--fs-body);
     list-style: none;
   }
+  /* A keyboard that goes on past an open menu is not followed by it: it would lie on the next row's button.
+     It is back when the keyboard is. */
+  :root:has(:focus-visible) &[open]:not(:focus-within) > ul { display: none; }
   & form { margin: 0; }
   & li :is(a, button) {
     display: flex;
@@ -234,7 +240,7 @@ td[data-slot="row-actions"]:not([class]) { text-align: end; & > form { margin: 0
 @container mzizi-rows (max-width: 30em) {
   [data-slot="data-table"]:not([class]) {
     & > table, & caption, & tbody, & tr, & :is(th, td) { display: block; }
-    & :is(th, td):first-child { min-width: 0; }
+    & tbody > tr > :is(th, td):nth-child(n) { min-width: 0; }
     & > table { background: none; box-shadow: none; @media (forced-colors: active) { outline: 0; } }
     & thead { position: absolute; width: 1px; height: 1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */ overflow: hidden; clip-path: inset(50%); }
     /* One card under the other on a phone, and two beside each other where many columns fold on a wide screen. */

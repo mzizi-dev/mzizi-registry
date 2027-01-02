@@ -206,7 +206,13 @@ pub fn node(props: &RenderProps) -> Node {
         el("details")
             .attr("data-slot", "detail-record")
             .child(el("summary").text(&props.record_label))
-            .child(el("pre").attr("tabindex", "0").text(record))
+            .child(
+                el("pre")
+                    .attr("role", "region")
+                    .attr("aria-label", &props.record_label)
+                    .attr("tabindex", "0")
+                    .text(record),
+            )
     });
     let head = part("card-header")
         .child(words(heading(props.level), "card-title", &props.title).attr("id", &title))
