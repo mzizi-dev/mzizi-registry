@@ -412,6 +412,10 @@ Refs #472. No resilience component had an Astro build, so a site on Astro wrote 
 
 The older `error-page` and `offline-banner` do not change.
 
+### Changed — text on the dark tanzanite and sodalite containers holds the reading floor (2026-12-29, #955)
+
+Closes #312, which had this left. `onContainerDark` is `#E3C2E8` for tanzanite (was `#E1BEE7`, APCA Lc 73.3) and `#C7CCEA` for sodalite (was `#C5CAE9`, Lc 73.9). Both now hold Lc 75, the floor for body text, on their own container. They are the values that the premium, documented and licensed badges already had, so those three take the family's token again and don't change. Light does not change.
+
 ### Added — what lies on a map: round zoom buttons, a time slider and a sheet (2026-12-29, #951)
 
 Closes #946 and #488. Each comes in Astro, React and Rust from one contract, carries no class, and is drawn by a new sheet, `styles/pattern/mzizi-map.css`, that an app loads once.
