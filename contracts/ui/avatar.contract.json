@@ -1,0 +1,175 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/avatar",
+  "title": "Avatar",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A person, as their picture or as the first letters of their name. The letters lie under the picture, so one that does not load still says who it is.",
+  "implementations": {
+    "astro": {
+      "registry": "avatar",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Avatar.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "avatar",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "They are not here yet."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Who it is."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "Their picture. An address that is not a web address is left out."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"lg\"",
+      "required": false,
+      "default": "default",
+      "description": "How large it is: 42, 28 or 56 pixels.",
+      "values": ["default", "sm", "lg"]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "description": "What the dot on it means, such as \"Online\". Without it there is no dot."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "description": "The name stands beside it, so a screen reader is not told it twice."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The letters are those of the first and the last word of the name, and never half of one. A small one has only the first, because two would be too small to read.",
+    "The letters are in the markup under the picture, so they are there while it loads and where it does not.",
+    "A dot always has words: they are said after the name.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A name and no picture.",
+      "props": {
+        "name": "Tendai Moyo"
+      }
+    },
+    "picture": {
+      "description": "With a picture.",
+      "props": {
+        "name": "Rudo Ncube",
+        "src": "/rudo.webp",
+        "size": "lg"
+      }
+    },
+    "status": {
+      "description": "Somebody who is here now.",
+      "props": {
+        "name": "Tendai Moyo",
+        "status": "Online"
+      }
+    },
+    "beside": {
+      "description": "Their name is beside it.",
+      "props": {
+        "name": "Émile Zola",
+        "size": "sm",
+        "decorative": true
+      }
+    },
+    "refused": {
+      "description": "An address that runs a script.",
+      "props": {
+        "name": "Chipo",
+        "src": "javascript:alert(1)"
+      }
+    },
+    "loading": {
+      "description": "Not here yet.",
+      "props": {
+        "loading": true,
+        "name": ""
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["img, named after the person"],
+    "keyboard": [
+      "Nothing in it can be reached: put it in a link or a button where it goes somewhere."
+    ],
+    "focus": ["None of its own."],
+    "aria": [
+      "The name is the image's name, with the status after it.",
+      "Where `decorative` is set it is hidden."
+    ],
+    "wcag": ["1.1.1", "1.4.1", "1.4.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--r-full",
+      "--status-success"
+    ],
+    "brandOverlay": "Nothing changes by brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["It keeps its size."],
+  "contract": "contract\n  slot is \"avatar\"\n  role is \"img\"\n  label is \"Tendai Moyo\"\n  when default shows span \"TM\"\n  when picture shows span \"RN\"\n  when beside shows span \"É\"\nend",
+  "checks": [
+    {
+      "say": "The letters are there under a picture.",
+      "state": "picture",
+      "select": "[data-slot=\"avatar\"] > img[alt=\"\"][src=\"/rudo.webp\"]",
+      "count": 1
+    },
+    {
+      "say": "A dot is said in words.",
+      "state": "status",
+      "select": "[aria-label=\"Tendai Moyo, Online\"] > [data-slot=\"avatar-badge\"]",
+      "count": 1
+    },
+    {
+      "say": "Beside a name it is for the eye.",
+      "state": "beside",
+      "select": "[data-slot=\"avatar\"][aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is no picture.",
+      "state": "refused",
+      "select": "img",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

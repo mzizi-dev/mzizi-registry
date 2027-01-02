@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/timeline-scrubber",
   "title": "TimelineScrubber",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "Moves a map through time: play and pause, one step earlier or later, and the browser's own slider.",
@@ -70,6 +70,7 @@
     "While it plays, the app moves it, because the app knows when the next picture is there: with `value` in React, and with `showStep` from `map-parts` on a page that Astro or Rust drew.",
     "The Astro build tells the app what was asked with two events that bubble from it: `timeline-change` (`detail.value`) and `timeline-play` (`detail.playing`). The Rust build does the same once the page runs `setupTimelines` from `map-parts`.",
     "Playing is the person's own choice, so it is not stopped for a reader who asked for less motion. The thumb jumps from step to step and never glides.",
+    "With no steps there is no time to move through, so it draws nothing.",
     "It carries no class: `styles/pattern/mzizi-map.css` draws it. The round buttons are 42px on touch inside a 45px tap area, the slider is 45px high and its thumb 24px."
   ],
   "states": {

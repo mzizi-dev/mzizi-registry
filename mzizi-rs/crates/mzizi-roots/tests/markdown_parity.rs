@@ -29,7 +29,6 @@ mod markdown {
         for file in [
             "markdown-renderer.rs",
             "markdown-renderer.tsx",
-            "markdown-renderer.astro",
             "markdown-parse.ts",
         ] {
             let code: String = source(file)
@@ -55,6 +54,19 @@ mod markdown {
                 );
             }
         }
+    }
+
+    /// The Astro file puts a page's HTML in by a string, and the only string it may put in is the one
+    /// `markdown-renderer.rs` drew, where every text and address is escaped. What a caller gives it goes to
+    /// that build and nowhere else.
+    #[test]
+    fn the_astro_file_puts_in_only_what_this_build_drew() {
+        let door = source("markdown-renderer.astro");
+        assert_eq!(door.matches("set:html").count(), 1);
+        assert!(door.contains("<Fragment set:html={html} />"));
+        assert_eq!(door.matches("html =").count(), 1);
+        assert!(door.contains("const html = draw(\"markdown-renderer\", Astro.props);"));
+        assert_eq!(door.matches("Astro.").count(), 1);
     }
 
     fn inlines(c: &[Inline]) -> Value {

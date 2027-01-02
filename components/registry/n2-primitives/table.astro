@@ -1,0 +1,33 @@
+---
+/**
+ * Table: rows and columns, read as a table by a screen reader. Where it is wider than its page
+ * it scrolls inside its own frame.
+ *
+ * The markup is the Rust build's own (`table.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-data.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What the table is. It names the frame too. */
+  caption: string;
+  /** The caption is only for a screen reader, because the page already says it. */
+  hideCaption?: boolean;
+  /** The columns. Figures stand at the end. */
+  columns?: { label: string; align?: "start" | "end" }[];
+  /** The rows, each with a cell for every column. The first names the row. A number is written the reader's way. */
+  rows?: (string | number)[][];
+  /** The last row, which adds the others up. */
+  footer?: (string | number)[];
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** The part's own words, for another language. */
+  words?: { empty?: string };
+}
+const slots: Record<string, string> = {};
+if (Astro.slots.has("default"))
+  slots.default = await Astro.slots.render("default");
+const html = draw("table", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

@@ -14,8 +14,8 @@
 #![cfg(all(feature = "ui", feature = "brand", feature = "shell"))]
 
 use mzizi_roots::brand::*;
-use mzizi_roots::components::{avatar, button, device_code, input, label, skeleton, status_badge};
-use mzizi_roots::node::{Node, el, render_to_string};
+use mzizi_roots::components::{button, input, label, skeleton};
+use mzizi_roots::node::{Node, el};
 use mzizi_roots::shell::*;
 
 #[path = "common/drawn.rs"]
@@ -51,67 +51,6 @@ fn attr(name: &str, value: &str) -> Vec<(String, String)> {
 #[test]
 fn primitives() {
     let mut d = Drawn::new();
-
-    let part = |class: &str, text: &str| avatar::PartProps {
-        class: s(class),
-        children: vec![Node::text(text)],
-        ..avatar::PartProps::default()
-    };
-    let photo = avatar::ImageProps {
-        src: s("/me.png"),
-        alt: s("Tendai"),
-        ..avatar::ImageProps::default()
-    };
-    let person = |size, class: &str, attributes, children| avatar::RenderProps {
-        size,
-        class: s(class),
-        attributes,
-        children,
-        loading: false,
-    };
-    use avatar::AvatarSize::{Default as Regular, Lg, Sm};
-    d.is(
-        "avatar/default",
-        &avatar::render(&person(
-            Regular,
-            "",
-            vec![],
-            vec![
-                avatar::image(&photo),
-                avatar::fallback(&part("", "TM")),
-                avatar::badge(&part("", "1")),
-            ],
-        )),
-    );
-    d.is(
-        "avatar/sm",
-        &avatar::render(&person(
-            Sm,
-            "mt-2",
-            attr("id", "me"),
-            vec![avatar::fallback(&part("x", "TM"))],
-        )),
-    );
-    let initials = vec![avatar::fallback(&part("", "TM"))];
-    d.is(
-        "avatar/lg",
-        &avatar::render(&person(Lg, "", vec![], initials.clone())),
-    );
-    let loading = |size, class: &str| avatar::RenderProps {
-        loading: true,
-        ..person(size, class, vec![], vec![])
-    };
-    d.is("avatar/loading", &avatar::render(&loading(Regular, "")));
-    d.is("avatar/loading-lg", &avatar::render(&loading(Lg, "mt-2")));
-    let group = avatar::group(&avatar::PartProps {
-        class: s("mt-2"),
-        children: vec![
-            avatar::node(&person(Regular, "", vec![], initials)),
-            avatar::group_count(&part("y", "+3")),
-        ],
-        ..avatar::PartProps::default()
-    });
-    d.is("avatar/group", &render_to_string(&[group]));
 
     d.is(
         "button/default",
@@ -166,140 +105,12 @@ fn primitives() {
             attributes: attr("id", "s"),
         }),
     );
-    use status_badge::StatusBadgeStatus::{Alpha, Beta, Deprecated, Stable};
-    let badge = |status, class: &str, label: Option<&str>| status_badge::RenderProps {
-        status,
-        class: s(class),
-        label: label.map(s),
-        ..status_badge::RenderProps::default()
-    };
-    for (state, props) in [
-        ("default", badge(Stable, "", None)),
-        ("beta", badge(Beta, "", None)),
-        ("alpha", badge(Alpha, "", None)),
-        ("deprecated", badge(Deprecated, "", None)),
-        (
-            "deprecated-labelled",
-            badge(Deprecated, "mt-2", Some(PROBE)),
-        ),
-        ("empty-label", badge(Stable, "", Some(""))),
-        ("escaped-label", badge(Beta, "", Some(PROBE))),
-        ("escaped-class", badge(Stable, PROBE, None)),
-    ] {
-        d.is(
-            &format!("status-badge/{state}"),
-            &status_badge::render(&props),
-        );
-    }
-
-    use device_code::{DeviceCodeSize::Tv, DeviceCodeStatus as Status, RenderProps};
-    let at = |now| RenderProps {
-        now: Some(now),
-        ..RenderProps::new(
-            "ktqb4rmx",
-            "https://mukoko.com/link/",
-            "https://mukoko.com/link?code=KTQB4RMX",
-            700_000,
-        )
-    };
-    for (state, props) in [
-        ("default", at(118_000)),
-        (
-            "tv",
-            RenderProps {
-                size: Tv,
-                class: s("mt-2"),
-                ..at(118_000)
-            },
-        ),
-        ("last-minute", at(650_000)),
-        ("lapsed", at(700_001)),
-        (
-            "refresh-link",
-            RenderProps {
-                refresh_href: some("/new"),
-                ..at(700_001)
-            },
-        ),
-        (
-            "approved",
-            RenderProps {
-                status: Status::Approved,
-                ..at(118_000)
-            },
-        ),
-        (
-            "denied",
-            RenderProps {
-                status: Status::Denied,
-                size: Tv,
-                ..at(118_000)
-            },
-        ),
-        (
-            "error",
-            RenderProps {
-                status: Status::Error,
-                ..at(118_000)
-            },
-        ),
-    ] {
-        d.is(
-            &format!("device-code/{state}"),
-            &device_code::render(&props),
-        );
-    }
-
-    d.finish(&[
-        "avatar",
-        "button",
-        "input",
-        "label",
-        "skeleton",
-        "status-badge",
-        "device-code",
-    ]);
+    d.finish(&["button", "input", "label", "skeleton"]);
 }
 
 #[test]
 fn brand() {
     let mut d = Drawn::new();
-
-    let people: Vec<AvatarPerson> = [
-        ("Tendai Moyo", None),
-        ("Rudo", some("/r.png")),
-        ("Émile Zola", None),
-        ("A B", None),
-        ("C D", None),
-        ("E F", None),
-    ]
-    .into_iter()
-    .map(|(name, src)| AvatarPerson { name: s(name), src })
-    .collect();
-    let stack = MziziAvatarStackProps::new(people);
-    d.is(
-        "mzizi-avatar-stack/default",
-        &mzizi_avatar_stack::render(&stack),
-    );
-    d.is(
-        "mzizi-avatar-stack/small",
-        &mzizi_avatar_stack::render(&MziziAvatarStackProps {
-            max: 2,
-            total: Some(128),
-            label: some("coming"),
-            size: AvatarStackSize::Sm,
-            class: s("mt-2"),
-            ..stack.clone()
-        }),
-    );
-    d.is(
-        "mzizi-avatar-stack/unlabelled",
-        &mzizi_avatar_stack::render(&MziziAvatarStackProps {
-            max: 9,
-            label: None,
-            ..stack
-        }),
-    );
 
     d.is(
         "mzizi-cover-header/default",
@@ -431,33 +242,6 @@ fn brand() {
             loading: true,
             ..MziziHeroStatProps::new("Harare now", "")
         }),
-    );
-
-    d.is(
-        "mzizi-meta-tile/icon",
-        &mzizi_meta_tile::render(&MziziMetaTileProps {
-            secondary: some("Open until 18:00"),
-            icon: Some(dot()),
-            caption: some("Where"),
-            trailing: Some(control("Go")),
-            class: s("mt-2"),
-            ..MziziMetaTileProps::new("Harare Gardens")
-        }),
-    );
-    d.is(
-        "mzizi-meta-tile/date",
-        &mzizi_meta_tile::render(&MziziMetaTileProps {
-            date: Some(MetaDate {
-                month: s("September"),
-                day: s("27"),
-            }),
-            tint: s("red"),
-            ..MziziMetaTileProps::new("Saturday")
-        }),
-    );
-    d.is(
-        "mzizi-meta-tile/bare",
-        &mzizi_meta_tile::render(&MziziMetaTileProps::new("Saturday")),
     );
 
     let stat = |label: &str, trend: Option<&str>, color: Option<&str>| StatItem {

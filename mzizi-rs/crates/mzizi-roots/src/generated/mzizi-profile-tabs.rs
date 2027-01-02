@@ -225,7 +225,12 @@ pub fn node(props: &RenderProps) -> Node {
     Node::element(
         "div",
         &[("data-slot", "mzizi-profile-tabs")],
-        vec![bar, slot("div", "profile-tab-panel", vec![panel])],
+        // With no tabs there is no bar, and the page still shows.
+        (!props.tabs.is_empty())
+            .then_some(bar)
+            .into_iter()
+            .chain([slot("div", "profile-tab-panel", vec![panel])])
+            .collect(),
     )
 }
 

@@ -1,0 +1,53 @@
+---
+/**
+ * PlaceCard: A place in a list or a grid: what it is, how far, what people give it and whether it
+ * is open. Its name is the link, and the whole card is the link's target.
+ *
+ * The markup is the Rust build's own (`mzizi-place-card.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-cards.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** It is not here yet: the card shows its lines and is busy. */
+  loading?: boolean;
+  /** The place. */
+  name: string;
+  /** What kind of place it is. */
+  category?: string;
+  /** Where it is. */
+  address?: string;
+  /** How far, in words. */
+  distance?: string;
+  /** What people give it, out of five. It is shown to one place: 4.3. */
+  rating?: number;
+  /** How many people gave one. */
+  reviewCount?: number;
+  /** Its picture. */
+  image?: string;
+  /** The picture is the first thing on the page, so it loads at once. */
+  priority?: boolean;
+  /** Whether it is open now. Left out, nothing is said. */
+  openNow?: boolean;
+  /** How sure it is that the place is who it says, in words beside the badge. */
+  tierLabel?: string;
+  /** A line of a list, or a tile of a grid. */
+  variant?: "row" | "compact";
+  /** Its own page. An address that is not a web address is left out. */
+  href?: string;
+  /** The level of the heading. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** The part's own words, for another language. {rating} and {n} are filled in. */
+  words?: { open?: string; closed?: string; rating?: string; ratingCount?: string; loading?: string };
+}
+const slots: Record<string, string> = {};
+if (Astro.slots.has("badge"))
+  slots.badge = await Astro.slots.render("badge");
+if (Astro.slots.has("footer"))
+  slots.footer = await Astro.slots.render("footer");
+const html = draw("mzizi-place-card", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

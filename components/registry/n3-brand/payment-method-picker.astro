@@ -1,22 +1,21 @@
 ---
 /**
- * PaymentMethodPicker — how a person wants to pay. The app passes the methods in
- * the order it wants; this names none and chooses none. It is a <fieldset> of
- * radio buttons and a phone number field, to stand inside the app's own <form>,
- * so it works with no script: the form sends the method's id and the number.
+ * PaymentMethodPicker: how a person wants to pay. The app passes the methods in the
+ * order it wants; this names none and chooses none. It is a <fieldset> of radio buttons
+ * and a phone number field, to stand inside the app's own <form>, so it works with no
+ * script: the form sends the method's id and the number.
  *
  * The phone number field is always in the page when a method needs one, and the
- * stylesheet shows it while such a method is chosen. Without the stylesheet, or
- * in a browser too old for it, it is simply shown. The browser asks for the
- * number only where every method needs it, so the server checks it too and gives
- * the page back with `error` or `phone.error`.
+ * stylesheet shows it while such a method is chosen. Without the stylesheet, or in a
+ * browser too old for it, it is simply shown. The browser asks for the number only where
+ * every method needs it, so the server checks it too and gives the page back with
+ * `error` or `phone.error`.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-payment.css`, which
- * an app loads once.
+ * The markup is the Rust build's own (`payment-method-picker.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
  */
-import { safeHref } from "./markdown-parse";
+import { draw } from "./mzizi-part";
 import type { PaymentMethod, PhoneField } from "./payment-parts";
-import Icon from "./site-icon.astro";
 
 interface Props {
   /** The question it asks. */
@@ -35,55 +34,7 @@ interface Props {
   /** The id the parts' are built from. */
   id?: string;
 }
-const { legend, methods, name = "method", selected, error, phone = {}, emptyMessage = "There is no way to pay here yet.", id = "payment-method" } = Astro.props;
-const phoneId = `${id}-phone`;
-const asksPhone = methods.some((m) => m.needsPhone);
-const always = methods.every((m) => m.needsPhone);
-const described = [phone.hint && `${phoneId}-hint`, phone.error && `${phoneId}-error`].filter(Boolean).join(" ");
-// An address that is not a web address is never loaded.
-const pictureOf = (m: PaymentMethod) => (m.image ? safeHref(m.image) : null);
+const html = draw("payment-method-picker", Astro.props);
 ---
 
-<fieldset data-slot="payment-method-picker" aria-describedby={error ? `${id}-error` : undefined}>
-  <legend data-slot="payment-method-legend">{legend}</legend>
-  {error && <p data-slot="payment-error" id={`${id}-error`}>{error}</p>}
-  {methods.length === 0 && <p data-slot="payment-method-empty">{emptyMessage}</p>}
-  {methods.length > 0 && <div data-slot="payment-method-list">
-    {
-      methods.map((m) => (
-        <label data-slot="payment-method">
-          <input type="radio" name={name} value={m.id} required checked={m.id === selected} data-phone={m.needsPhone ? "" : undefined} />
-          {(pictureOf(m) || m.icon) && (
-            <span data-slot="payment-method-mark">
-              {pictureOf(m) ? <img src={pictureOf(m)} alt="" width="28" height="28" /> : <Icon name={m.icon!} />}
-            </span>
-          )}
-          <span data-slot="payment-method-text">
-            <span data-slot="payment-method-label">{m.label}</span>
-            {m.note && <span data-slot="payment-method-note">{m.note}</span>}
-          </span>
-        </label>
-      ))
-    }
-  </div>}
-  {
-    asksPhone && (
-      <div data-slot="payment-phone" data-when={always ? "always" : "chosen"}>
-        <label data-slot="payment-phone-label" for={phoneId}>{phone.label ?? "Phone number"}</label>
-        {phone.hint && <p data-slot="payment-phone-hint" id={`${phoneId}-hint`}>{phone.hint}</p>}
-        <input
-          data-slot="payment-phone-input"
-          id={phoneId}
-          type="tel"
-          name={phone.name ?? "phone"}
-          autocomplete="tel"
-          value={phone.value || undefined}
-          required={always}
-          aria-describedby={described || undefined}
-          aria-invalid={phone.error ? "true" : undefined}
-        />
-        {phone.error && <p data-slot="payment-error" id={`${phoneId}-error`}>{phone.error}</p>}
-      </div>
-    )
-  }
-</fieldset>
+<Fragment set:html={html} />

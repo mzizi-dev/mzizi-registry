@@ -1,22 +1,23 @@
 ---
 /**
- * TimelineScrubber — moves a map through time: play and pause, one step earlier or
- * later, and the browser's own slider, so keys, touch and a screen reader all work
- * on it. The app gives each step its words, already in the time of the place the
- * map shows: this does no arithmetic on time and never reads the viewer's clock.
+ * TimelineScrubber: moves a map through time: play and pause, one step earlier or
+ * later, and the browser's own slider, so keys, touch and a screen reader all work on
+ * it. The app gives each step its words, already in the time of the place the map shows:
+ * this does no arithmetic on time and never reads the viewer's clock.
  *
  * The slider tells the app what was asked with two events that bubble from it,
- * `timeline-change` (`detail.value`) and `timeline-play` (`detail.playing`).
- * Moving it by hand stops it playing. While it plays, the app moves it with
- * `showStep` from `map-parts`, because the app knows when the next picture is
- * there. With `name` it posts the step's number with a form.
+ * `timeline-change` (`detail.value`) and `timeline-play` (`detail.playing`). Moving it by
+ * hand stops it playing. While it plays, the app moves it with `showStep` from
+ * `map-parts`, because the app knows when the next picture is there. With `name` it posts
+ * the step's number with a form.
  *
- * It carries no class: the look is in `styles/pattern/mzizi-map.css`, which an app
- * loads once. The script is a file of the app's own origin, so a CSP of
- * `script-src 'self'` holds.
+ * The script is a file of the app's own origin, so a CSP of `script-src 'self'` holds.
+ *
+ * The markup is the Rust build's own (`mzizi-timeline-scrubber.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-map.css`, which an app loads once.
  */
-import Icon from "./site-icon.astro";
-import { TIMELINE_LABELS, clampStep, type TimelineLabels, type TimelineStep } from "./map-parts";
+import { draw } from "./mzizi-part";
+import type { TimelineLabels, TimelineStep } from "./map-parts";
 
 interface Props {
   steps: TimelineStep[];
@@ -30,43 +31,10 @@ interface Props {
   /** The slider's name in a form. */
   name?: string;
 }
-const { steps, value = 0, playing = false, zoneLabel, labels, name } = Astro.props;
-const words = { ...TIMELINE_LABELS, ...labels };
-const at = clampStep(value, steps.length);
-const last = Math.max(steps.length - 1, 0);
+const html = draw("mzizi-timeline-scrubber", Astro.props);
 ---
 
-{/* With no steps there is no time to move through. */}
-{steps.length > 0 && <div data-slot="timeline-scrubber" role="group" aria-label={words.group} data-state={playing ? "playing" : "paused"}>
-  <div data-slot="timeline-row">
-    <button type="button" data-slot="timeline-play" aria-label={playing ? words.pause : words.play} data-play={words.play} data-pause={words.pause}>
-      <Icon name="play" /><Icon name="pause" />
-    </button>
-    <p data-slot="timeline-readout" aria-live={playing ? "off" : "polite"}>
-      <span data-slot="timeline-label">{steps[at]?.label}</span>
-      {zoneLabel && <span data-slot="timeline-zone">{zoneLabel}</span>}
-    </p>
-    <button type="button" data-slot="timeline-move" data-move="earlier" aria-label={words.earlier} disabled={at === 0}><Icon name="chevron-left" /></button>
-    <button type="button" data-slot="timeline-move" data-move="later" aria-label={words.later} disabled={at === last}><Icon name="chevron-right" /></button>
-  </div>
-  <input
-    data-slot="timeline-range"
-    type="range"
-    name={name}
-    min="0"
-    max={String(last)}
-    step="1"
-    value={String(at)}
-    aria-label={words.slider}
-    aria-valuetext={steps[at]?.valueText}
-  />
-  <div data-slot="timeline-steps" aria-hidden="true">
-    {steps.map((s) => (
-      <span data-slot="timeline-step" data-label={s.label} data-value-text={s.valueText} data-current={s.current ? "" : undefined}>{s.tick}</span>
-    ))}
-  </div>
-  <span role="status" data-slot="timeline-said" data-playing={words.playing} data-paused={words.paused}></span>
-</div>}
+<Fragment set:html={html} />
 
 <script>
   import { setupTimelines } from "./map-parts";

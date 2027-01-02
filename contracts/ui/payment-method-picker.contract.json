@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/payment-method-picker",
   "title": "PaymentMethodPicker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "primitive",
   "summary": "How a person wants to pay: the app's own methods as radio buttons, and a phone number where one is needed. A plain form control with no script. It names, orders and chooses no provider.",
@@ -72,6 +72,13 @@
       "required": false,
       "default": "payment-method",
       "description": "The id the parts' are built from."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "There is no way to pay here yet.",
+      "description": "Said in place of the methods when there are none."
     }
   ],
   "slots": [],
@@ -82,6 +89,7 @@
     "The browser asks for the number only where every method needs it, because a field that is hidden and required stops the form with nothing to see. The server checks the number and gives the page back with `phone.error`.",
     "An `image` address that is not a web address is not loaded; the icon is drawn, if there is one.",
     "It asks for no card number, PIN or password.",
+    "With no methods it says so under the question, and there is nothing to choose.",
     "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
   ],
   "states": {
@@ -201,6 +209,13 @@
         "phone": {
           "label": "Nhamba yefoni"
         }
+      }
+    },
+    "none": {
+      "description": "The app has no way to pay yet.",
+      "props": {
+        "legend": "How do you want to pay?",
+        "methods": []
       }
     }
   },

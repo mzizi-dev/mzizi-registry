@@ -145,7 +145,7 @@ function Blocks({ blocks, headingBase }: { blocks: MarkdownBlock[]; headingBase:
             )
           case "code":
             return (
-              <pre key={i} className={C.pre}>
+              <pre key={i} tabIndex={0} className={C.pre}>
                 <code data-language={b.lang || undefined}>{b.v}</code>
               </pre>
             )
@@ -153,7 +153,7 @@ function Blocks({ blocks, headingBase }: { blocks: MarkdownBlock[]; headingBase:
             return <hr key={i} className={C.hr} />
           case "table":
             return (
-              <div key={i} className={C.tableWrap}>
+              <div key={i} tabIndex={0} className={C.tableWrap}>
                 <table className={C.table}>
                   <thead>
                     <tr>

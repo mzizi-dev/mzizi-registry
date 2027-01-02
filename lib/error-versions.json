@@ -82,133 +82,23 @@
     "order-summary": {
       "versions": ["empty"],
       "because": "With no lines the total still stands, and the total is what is paid."
+    },
+    "mzizi-tv-nav": {
+      "versions": ["empty"],
+      "because": "With no places there is no bar, and focus goes to the sidebar."
+    },
+    "mzizi-settings-page": {
+      "versions": ["empty"],
+      "because": "With no sections there is no menu, and the page still stands."
+    },
+    "mzizi-tv-settings": {
+      "versions": ["empty"],
+      "because": "With no sections there is no menu, and focus goes to Close."
+    },
+    "mzizi-payment-summary": {
+      "versions": ["empty"],
+      "because": "With no lines the total still stands, and the total is what is paid."
     }
   },
-  "lacking": {
-    "actions": {
-      "app-toolbar-menu": ["empty"],
-      "batch-action-bar": ["empty"],
-      "mzizi-action-menu": ["empty"],
-      "quick-action-grid": ["empty"]
-    },
-    "forms": {
-      "autocomplete": ["failed"],
-      "mzizi-calendar": ["holds", "failed"],
-      "role-selector": ["empty"],
-      "segmented-control": ["empty"]
-    },
-    "layout": {
-      "accordion": ["holds"],
-      "app-card": ["holds"],
-      "bento-grid": ["holds"],
-      "carousel": ["holds"],
-      "collapsible": ["holds"],
-      "horizontal-scroll": ["holds", "failed"],
-      "infinite-scroll": ["holds", "failed"],
-      "masonry-grid": ["holds"],
-      "mzizi-side-panel": ["holds"],
-      "pull-to-refresh": ["holds", "failed"],
-      "resizable": ["holds"],
-      "split-view": ["holds"],
-      "virtual-list": ["holds", "failed"]
-    },
-    "overlays": {
-      "alert-dialog": ["holds"],
-      "bottom-sheet": ["holds"],
-      "hover-card": ["holds"],
-      "mzizi-command-palette": ["failed"]
-    },
-    "navigation": {
-      "app-tab-nav": ["empty"],
-      "mega-menu": ["empty"],
-      "mzizi-search-view": ["failed"],
-      "mzizi-tv-nav": ["empty"],
-      "react-tabs": ["holds"],
-      "tabs": ["holds"],
-      "tree-view": ["empty"]
-    },
-    "feedback": {
-      "mzizi-notification-item": ["failed"],
-      "notification-list": ["failed"],
-      "severity-badge": ["failed"],
-      "step-progress": ["empty"],
-      "stepper": ["empty"]
-    },
-    "account": {
-      "admin-page": ["failed"],
-      "contact-card": ["failed"],
-      "individual-profile-page": ["failed"],
-      "mzizi-badge-display": ["failed"],
-      "mzizi-credential-card": ["failed"],
-      "mzizi-leaderboard-row": ["empty", "failed"],
-      "mzizi-mission-card": ["failed"],
-      "mzizi-profile-block": ["empty", "failed"],
-      "mzizi-profile-header": ["empty", "failed"],
-      "mzizi-profile-page": ["failed"],
-      "mzizi-profile-settings": ["failed"],
-      "mzizi-profile-tabs": ["empty"],
-      "mzizi-settings-page": ["empty"],
-      "mzizi-trust-meter": ["failed"],
-      "mzizi-tv-settings": ["empty"],
-      "mzizi-user-card": ["empty", "failed"],
-      "mzizi-verified-badge": ["failed"],
-      "org-profile-page": ["failed"],
-      "pod-storage-meter": ["empty"],
-      "session-list": ["empty"],
-      "team-management-page": ["failed"],
-      "verification-page": ["failed"]
-    },
-    "commerce": {
-      "billing-page": ["failed"],
-      "cart-item": ["failed"],
-      "category-browser": ["empty"],
-      "checkout-page": ["failed"],
-      "invoice-row": ["failed"],
-      "marketplace-page": ["failed"],
-      "mzizi-balance-display": ["failed"],
-      "mzizi-create-listing": ["failed"],
-      "mzizi-escalation-card": ["empty"],
-      "mzizi-listing-card": ["failed"],
-      "mzizi-offer-card": ["failed"],
-      "mzizi-payment-mandate-card": ["empty"],
-      "mzizi-payment-summary": ["empty", "failed"],
-      "mzizi-provider-card": ["failed"],
-      "mzizi-transaction-row": ["failed"],
-      "order-summary": ["empty"],
-      "payment-method-card": ["failed"],
-      "payment-method-picker": ["empty"],
-      "payment-page": ["failed"],
-      "pricing-card": ["empty", "failed"],
-      "subscription-card": ["empty", "failed"],
-      "token-balance-card": ["empty"],
-      "transaction-history-page": ["failed"],
-      "wallet-page": ["failed"]
-    },
-    "events": {
-      "booking-calendar": ["empty"],
-      "booking-page": ["failed"],
-      "mzizi-programme-item": ["failed"],
-      "mzizi-registration-card": ["empty", "failed"],
-      "mzizi-rsvp-button": ["failed"],
-      "mzizi-ticket-card": ["failed"],
-      "time-slot-picker": ["empty"]
-    },
-    "places": {
-      "fare-calculator": ["empty"],
-      "itinerary-timeline": ["empty"],
-      "map-page": ["failed"],
-      "mzizi-commute-card": ["failed"],
-      "mzizi-forecast-card": ["failed"],
-      "mzizi-place-card": ["failed"],
-      "mzizi-route-planner": ["failed"],
-      "mzizi-suitability-card": ["failed"],
-      "mzizi-timeline-scrubber": ["empty"]
-    },
-    "site": {
-      "changelog-entry": ["empty"],
-      "mzizi-changelog-renderer": ["empty"],
-      "mzizi-docs-engine": ["holds"],
-      "site-breadcrumb": ["empty"]
-    }
-  }
+  "lacking": {}
 }
