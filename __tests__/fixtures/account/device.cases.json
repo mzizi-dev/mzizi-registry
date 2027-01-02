@@ -1,0 +1,263 @@
+{
+  "$comment": "Questions and answers for what an app says about a device. The Rust core and the TypeScript are both held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test account, and read the answer before keeping it.",
+  "cases": [
+    {
+      "say": "Safari on an iPhone",
+      "input": {
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+      },
+      "output": {
+        "os": "iOS",
+        "browser": "Safari",
+        "formFactor": "phone",
+        "label": "Safari on iOS",
+        "webPlatform": "web_safari"
+      }
+    },
+    {
+      "say": "Chrome on an iPhone, which also says Safari",
+      "input": {
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0.0.0 Mobile/15E148 Safari/604.1"
+      },
+      "output": {
+        "os": "iOS",
+        "browser": "Chrome",
+        "formFactor": "phone",
+        "label": "Chrome on iOS",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "an iPad is a tablet",
+      "input": {
+        "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+      },
+      "output": {
+        "os": "iOS",
+        "browser": "Safari",
+        "formFactor": "tablet",
+        "label": "Safari on iOS",
+        "webPlatform": "web_safari"
+      }
+    },
+    {
+      "say": "an Android phone says Mobile",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+      },
+      "output": {
+        "os": "Android",
+        "browser": "Chrome",
+        "formFactor": "phone",
+        "label": "Chrome on Android",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "an Android tablet does not",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-X900) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      },
+      "output": {
+        "os": "Android",
+        "browser": "Chrome",
+        "formFactor": "tablet",
+        "label": "Chrome on Android",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "Samsung's browser also says Chrome",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0.0.0 Mobile Safari/537.36"
+      },
+      "output": {
+        "os": "Android",
+        "browser": "Samsung Internet",
+        "formFactor": "phone",
+        "label": "Samsung Internet on Android",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "Safari on a Mac",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+      },
+      "output": {
+        "os": "macOS",
+        "browser": "Safari",
+        "formFactor": "desktop",
+        "label": "Safari on macOS",
+        "webPlatform": "web_safari"
+      }
+    },
+    {
+      "say": "Edge also says Chrome",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0"
+      },
+      "output": {
+        "os": "Windows",
+        "browser": "Edge",
+        "formFactor": "desktop",
+        "label": "Edge on Windows",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "Opera also says Chrome",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36 OPR/115.0.0.0"
+      },
+      "output": {
+        "os": "Windows",
+        "browser": "Opera",
+        "formFactor": "desktop",
+        "label": "Opera on Windows",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "Firefox on Linux",
+      "input": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0"
+      },
+      "output": {
+        "os": "Linux",
+        "browser": "Firefox",
+        "formFactor": "desktop",
+        "label": "Firefox on Linux",
+        "webPlatform": "web_firefox"
+      }
+    },
+    {
+      "say": "a Chromebook",
+      "input": {
+        "userAgent": "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      },
+      "output": {
+        "os": "Chrome OS",
+        "browser": "Chrome",
+        "formFactor": "desktop",
+        "label": "Chrome on Chrome OS",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "Microsoft is not a Chromebook, though its name has the same letters",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Microsoft Outlook 16.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      },
+      "output": {
+        "os": "Windows",
+        "browser": "Chrome",
+        "formFactor": "desktop",
+        "label": "Chrome on Windows",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "an app on a phone is named by its system",
+      "input": { "userAgent": "MukokoApp/3.1 (Android 14; Mobile)" },
+      "output": {
+        "os": "Android",
+        "browser": "Other",
+        "formFactor": "phone",
+        "label": "Android",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "nothing was sent",
+      "input": { "userAgent": "" },
+      "output": {
+        "os": "Unknown",
+        "browser": "Other",
+        "formFactor": "desktop",
+        "label": "Unknown device",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "a browser with no system",
+      "input": { "userAgent": "Firefox/132.0" },
+      "output": {
+        "os": "Unknown",
+        "browser": "Firefox",
+        "formFactor": "desktop",
+        "label": "Firefox",
+        "webPlatform": "web_firefox"
+      }
+    },
+    {
+      "say": "nothing past 512 characters is read",
+      "input": {
+        "userAgent": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx iPhone"
+      },
+      "output": {
+        "os": "Unknown",
+        "browser": "Other",
+        "formFactor": "desktop",
+        "label": "Unknown device",
+        "webPlatform": "web_other"
+      }
+    },
+    {
+      "say": "the browser's hint wins for the system",
+      "input": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0",
+        "hints": { "platform": "Chromium OS" }
+      },
+      "output": {
+        "os": "Chrome OS",
+        "browser": "Firefox",
+        "formFactor": "desktop",
+        "label": "Firefox on Chrome OS",
+        "webPlatform": "web_firefox"
+      }
+    },
+    {
+      "say": "the hint says it is a phone",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-X900) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "hints": { "platform": "Android", "mobile": true }
+      },
+      "output": {
+        "os": "Android",
+        "browser": "Chrome",
+        "formFactor": "phone",
+        "label": "Chrome on Android",
+        "webPlatform": "web_chrome"
+      }
+    },
+    {
+      "say": "the hint can't say tablet, so a tablet stays one",
+      "input": {
+        "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+        "hints": { "mobile": true }
+      },
+      "output": {
+        "os": "iOS",
+        "browser": "Safari",
+        "formFactor": "tablet",
+        "label": "Safari on iOS",
+        "webPlatform": "web_safari"
+      }
+    },
+    {
+      "say": "a hint this version does not know is left out",
+      "input": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+        "hints": { "platform": "constructor", "mobile": false }
+      },
+      "output": {
+        "os": "macOS",
+        "browser": "Safari",
+        "formFactor": "desktop",
+        "label": "Safari on macOS",
+        "webPlatform": "web_safari"
+      }
+    }
+  ]
+}
