@@ -170,7 +170,7 @@ Owner decisions, 2026-10-20. These are direction, not built, unless a line says 
 - **Four API gateways** across the estate. This registry describes only the first; the others
   are named here so that docs do not present one as the whole:
   - **Mzizi API** (`mzizi-dev/mzizi-api`, formerly `mzizi-api-gateway`; `api.mzizi.dev`): the
-    free public registry API. Today a Hono (TypeScript) Worker that serves this repo's files.
+    free public registry API. Today a Rust (`workers-rs`) Worker that serves this repo's files.
   - **Nyuchi API (B2B)** (`nyuchi/nyuchi-api`, formerly `nyuchi/api-gateway`; `api.nyuchi.com`):
     external customers with scoped keys. Today FastAPI on Fly. Decided: rebuilt in Rust, with
     the async-writes data gateway as part of that rebuild.
