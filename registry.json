@@ -8121,8 +8121,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "brand"],
       "dependencies": [],
-      "description": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media.",
-      "docs": "Use it for: The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>; the hero is a <header> in <main> (no banner landmark)., When and where (`dateLabel`, `place`) are a list under the title, each with a decorative icon; the time is a <time datetime>., The image is the item's own: eager (it is likely the largest paint), sized 1200×675 at 16:9, decorative by default (`imageAlt` \"\")., With an image or media the hero is two columns from 64rem, text first, and exposes `data-media=\"true\"`; without, one column..\nAccessibility: One <h1>; the when-and-where icons are aria-hidden (the text says it); the image is decorative unless `imageAlt` says more..\nInstall: npx @nyuchi/mzizi-cli add discover-detail-hero",
+      "description": "The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media. Three looks: words first, side by side, or the cover on top. Has a loading, a failed and a not found version.",
+      "docs": "Use it for: The top of the page for one item reached from a Discover page (an article, an event, a public circle, a place): breadcrumb, eyebrow, the page's one <h1>, when and where, a lead, the actions, and the item's image or media (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>; the hero is a <header> in <main> (no banner landmark)., When and where (`dateLabel`, `place`) are a list under the title, each with a decorative icon; the time is a <time datetime>., The image is the item's own: eager (it is likely the largest paint), sized 1200×675 at 16:9, decorative by default (`imageAlt` \"\")., Three looks (`look`): words first on a panel of the app's colour, side by side with a small picture, a date or an icon, and the picture as a cover. Without a picture every look is the words., `loading` keeps the heading and the room of the picture, and `state` says that the item couldn't be read or isn't there; \"Try again\" goes in the actions., What stands in `media` is held: if it fails, the words stay up., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: One <h1>; the when-and-where icons are aria-hidden (the text says it); the image is decorative unless `imageAlt` says more..\nInstall: npx @nyuchi/mzizi-cli add discover-detail-hero",
       "files": [
         {
           "path": "components/registry/n3-brand/discover-detail-hero.tsx",
@@ -8140,7 +8140,11 @@
           "The title is the page's only <h1>; the hero is a <header> in <main> (no banner landmark).",
           "When and where (`dateLabel`, `place`) are a list under the title, each with a decorative icon; the time is a <time datetime>.",
           "The image is the item's own: eager (it is likely the largest paint), sized 1200×675 at 16:9, decorative by default (`imageAlt` \"\").",
-          "With an image or media the hero is two columns from 64rem, text first, and exposes `data-media=\"true\"`; without, one column."
+          "Three looks (`look`): words first on a panel of the app's colour, side by side with a small picture, a date or an icon, and the picture as a cover. Without a picture every look is the words.",
+          "`loading` keeps the heading and the room of the picture, and `state` says that the item couldn't be read or isn't there; \"Try again\" goes in the actions.",
+          "What stands in `media` is held: if it fails, the words stay up.",
+          "The same component in Rust (mzizi-roots), Astro and React.",
+          "No styling class: the look is in styles/pattern/mzizi-discover.css."
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -8151,8 +8155,11 @@
       },
       "name": "discover-detail-hero",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/discover-hero",
+        "https://api.mzizi.dev/v1/ui/section-error",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
         "https://api.mzizi.dev/v1/ui/site-icon",
-        "https://api.mzizi.dev/v1/ui/ui-utils"
+        "https://api.mzizi.dev/v1/ui/mzizi-discover-styles"
       ],
       "title": "Discover Detail Hero",
       "type": "registry:ui"
@@ -8161,8 +8168,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["discover", "brand"],
       "dependencies": [],
-      "description": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions, with one thing to look at beside them. Larger on the home page.",
-      "docs": "Use it for: The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>, and can hold a menu (titleEnd)., A side (aside) for a card or a card deck: beside the words on a laptop, under them on a phone., Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\"., The background is a wash of the app's colour, and goes where the reader asks for more contrast., Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: Breadcrumb nav is labelled \"Breadcrumb\"; the current crumb has aria-current=\"page\"; the separators are aria-hidden..\nInstall: npx @nyuchi/mzizi-cli add discover-hero",
+      "description": "The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions. Three looks for its picture: words first, side by side, or the cover on top. Larger on the home page.",
+      "docs": "Use it for: The top of every Discover page: breadcrumbs, an eyebrow, the page's one <h1>, a lead, the search box and the actions (Mzizi Discover Standard).\nIncludes: The title is the page's only <h1>, and can hold a menu (titleEnd)., A side (aside) for a card or a card deck: beside the words on a laptop, under them on a phone., What stands in `media` and `aside` is held: if it fails, the heading and the search stay up., Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\"., Three looks (`look`): words first on a panel of the app's colour, side by side with a small picture, a date or an icon, and the picture as a cover. Without a picture every look is the words., Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker)., The same component in Rust (mzizi-roots), Astro and React., No styling class: the look is in styles/pattern/mzizi-discover.css..\nAccessibility: Breadcrumb nav is labelled \"Breadcrumb\"; the current crumb has aria-current=\"page\"; the separators are aria-hidden..\nInstall: npx @nyuchi/mzizi-cli add discover-hero",
       "files": [
         {
           "path": "components/registry/n3-brand/discover-hero.tsx",
@@ -8179,8 +8186,9 @@
         "features": [
           "The title is the page's only <h1>, and can hold a menu (titleEnd).",
           "A side (aside) for a card or a card deck: beside the words on a laptop, under them on a phone.",
+          "What stands in `media` and `aside` is held: if it fails, the heading and the search stay up.",
           "Breadcrumbs are a named <nav> and an ordered list; the current page is plain text with aria-current=\"page\".",
-          "The background is a wash of the app's colour, and goes where the reader asks for more contrast.",
+          "Three looks (`look`): words first on a panel of the app's colour, side by side with a small picture, a date or an icon, and the picture as a cover. Without a picture every look is the words.",
           "Server-filled shells: every text prop is a plain string, and text that fills to \"\" hides itself, so the component can be built once with `{{placeholders}}` and filled by a server (circles.mukoko.com's Rust Worker).",
           "The same component in Rust (mzizi-roots), Astro and React.",
           "No styling class: the look is in styles/pattern/mzizi-discover.css."
@@ -8194,6 +8202,7 @@
       },
       "name": "discover-hero",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
         "https://api.mzizi.dev/v1/ui/mzizi-discover-styles"
       ],
       "title": "Discover Hero",

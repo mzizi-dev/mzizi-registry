@@ -1,0 +1,21 @@
+---
+/** Fixture: the tops of two pages filled, with one part that `fails`. */
+import DetailHero from "../../../components/registry/n3-brand/discover-detail-hero.astro";
+import DiscoverHero from "../../../components/registry/n3-brand/discover-hero.astro";
+import Part from "./part.astro";
+
+interface Props {
+  fails?: string;
+}
+const { fails } = Astro.props;
+---
+
+<DiscoverHero title="Today in Harare" look="side">
+  <Part slot="media" name="date" {fails} />
+  <Part slot="aside" name="aside" {fails} />
+  <a slot="actions" id="list-action" href="/events">All events</a>
+</DiscoverHero>
+<DetailHero title="Mbira night" place="Harare">
+  <Part slot="media" name="map" {fails} />
+  <a slot="actions" id="item-action" href="/join">I'm going</a>
+</DetailHero>

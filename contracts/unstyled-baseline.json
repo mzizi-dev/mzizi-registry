@@ -333,8 +333,6 @@
     "components/registry/n3-brand/discover-card.tsx",
     "components/registry/n3-brand/discover-detail-actions.astro",
     "components/registry/n3-brand/discover-detail-actions.tsx",
-    "components/registry/n3-brand/discover-detail-hero.astro",
-    "components/registry/n3-brand/discover-detail-hero.tsx",
     "components/registry/n3-brand/discover-load-more.astro",
     "components/registry/n3-brand/discover-load-more.tsx",
     "components/registry/n3-brand/discover-meta-list.astro",

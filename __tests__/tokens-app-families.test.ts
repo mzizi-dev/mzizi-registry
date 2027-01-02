@@ -8,7 +8,7 @@ import { brandOverrides } from "@/lib/tokens"
 import { brandOverrides as registryOverrides } from "@/components/registry/n1-tokens/mzizi-tokens-typescript"
 import { appFamilies, ecosystem } from "@/lib/tokens/brand.source"
 import { experimentalColors, heritageColors, minerals } from "@/lib/tokens/palette.source"
-import { apca, appShades, wcag } from "@/scripts/render-globals-css"
+import { apca, appShades, mixOklab, wcag } from "@/scripts/render-globals-css"
 
 const CSS = readFileSync(join(process.cwd(), "components/registry/n1-tokens/mzizi-tokens-globals.css"), "utf8")
 const FAMILIES = [...minerals, ...heritageColors, ...experimentalColors]
@@ -56,6 +56,23 @@ describe("app families", () => {
       expect(wcag("#FFFFFF", light!), `${row.name} light`).toBeGreaterThanOrEqual(4.5)
       expect(dark.length, row.name).toBeGreaterThan(0)
       for (const hex of dark) expect(wcag(PAGE_DARK, hex), `${row.name} dark`).toBeGreaterThanOrEqual(7)
+    }
+  })
+
+  // The panel of the hero, in `styles/pattern/mzizi-discover.css`.
+  it("keeps the words of a hero readable on every app's tint", () => {
+    const sheet = readFileSync(join(process.cwd(), "styles/pattern/mzizi-discover.css"), "utf8")
+    const share = (name: string, over: string) => Number(new RegExp(`--${name}: color-mix\\(in oklab, var\\(--primary\\) (\\d+)%, var\\(--${over}\\)\\)`).exec(sheet)![1])
+    const [tint, ink] = [share("hero-tint", "card"), share("hero-ink", "foreground")]
+    for (const row of ecosystem) {
+      const [light, ...dark] = values(primaryOf(row.name))
+      for (const [mode, primary] of [["light", light!], ...dark.map((hex) => ["dark", hex])] as ["light" | "dark", string][]) {
+        const paint = (role: string) => values(`--${role}`)[mode === "light" ? 0 : 1]!
+        const panel = mixOklab(primary, paint("card"), tint)
+        const where = `${row.name} ${mode}`
+        for (const text of ["text-primary", "text-secondary"]) expect(wcag(paint(text), panel), `${where}: ${text}`).toBeGreaterThanOrEqual(7)
+        expect(wcag(mixOklab(primary, paint("text-primary"), ink), panel), `${where}: the line above the name`).toBeGreaterThanOrEqual(4.5)
+      }
     }
   })
 

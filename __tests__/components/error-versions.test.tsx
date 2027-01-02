@@ -9,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { ActivityFeed } from "@/components/registry/n2-primitives/activity-feed"
 import { ChartContainer } from "@/components/registry/n2-primitives/chart"
+import { DetailHero } from "@/components/registry/n3-brand/discover-detail-hero"
+import { DiscoverHero } from "@/components/registry/n3-brand/discover-hero"
 import { log } from "@/lib/observability"
 import { onSectionError } from "@/lib/section-error"
 
@@ -118,4 +120,50 @@ describe.each(Object.entries(PARTS))("%s", (_part, { name, failed, empty, broken
       expect(box.textContent).not.toContain("postgres")
     })
   }
+})
+
+// The top of a page is its heading, so it draws these itself and not in a card of their own.
+describe("the top of a page", () => {
+  const heading = (box: HTMLElement) => [...box.querySelectorAll("h1")].map((h) => h.textContent)
+
+  it("keeps its heading and its actions when what stands beside them fails", () => {
+    const box = render(
+      <>
+        <DiscoverHero title="What's on" look="side" media={<Broken />} aside={<Broken />} actions={<a href="/all">All</a>} />
+        <DetailHero title="Mbira night" media={<Broken />} actions={<a href="/join">Join</a>} />
+      </>
+    )
+    expect(heading(box)).toEqual(["What's on ", "Mbira night"])
+    expect(box.querySelectorAll('a[href="/all"], a[href="/join"]')).toHaveLength(2)
+    expect(reports).toHaveLength(3)
+    expect(box.textContent).not.toContain("postgres")
+  })
+
+  it("says in the heading that the item couldn't load, and keeps the way out", () => {
+    const box = render(<DetailHero state="failed" label="This event" image="/a.jpg" actions={<a href="/">Try again</a>} />)
+    expect(heading(box)).toEqual(["This event couldn't load"])
+    expect(box.querySelector('[role="alert"] a')?.textContent).toBe("Try again")
+    expect(box.textContent).toContain("The menu still works.")
+    expect(box.querySelector("img")).toBeNull()
+  })
+
+  it("never leaves a page without a heading", () => {
+    const box = render(<DetailHero title={undefined} label="This event" image="/a.jpg" />)
+    expect(heading(box)).toEqual(["This event can't be found"])
+    expect(box.querySelector("img")).toBeNull()
+  })
+
+  it("has its heading from the start, and the room of a picture", () => {
+    const box = render(<DetailHero loading look="cover" loadingLabel="Kumirira" />)
+    expect(heading(box)).toEqual(["Kumirira"])
+    expect(box.querySelector('[aria-busy="true"] [data-slot="detail-hero-media"]')).not.toBeNull()
+  })
+
+  it.each(["", undefined])("draws the words alone where the picture is %j", (image) => {
+    for (const look of ["side", "cover"] as const) {
+      const box = render(<DetailHero title="Mbira night" look={look} image={image} />)
+      expect(box.querySelector('[data-slot="detail-hero"]')?.getAttribute("data-look")).toBe("words")
+      expect(box.querySelector("img")).toBeNull()
+    }
+  })
 })
