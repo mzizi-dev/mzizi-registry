@@ -2974,7 +2974,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Date/time availability grid for bookings. Shows available, partially available, and unavailable slots with mineral color coding. Used for vehicle booking (Transport), venue booking (Mukoko Events), and appointment scheduling (Health).",
-      "docs": "Use it for: events, transport, health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add booking-calendar",
+      "docs": "Use it for: events, transport, health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add booking-calendar",
       "files": [
         {
           "path": "components/registry/n3-brand/booking-calendar.tsx",
@@ -2988,6 +2988,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -3772,7 +3773,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Grid of browsable categories with icons, counts, and mineral-colored accents.",
-      "docs": "Use it for: Top-level category navigation in marketplaces, Topic browsing on content sites, Course catalog browsing in learning apps, Module selection in admin consoles, Service category entry points on homepages.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add category-browser",
+      "docs": "Use it for: Top-level category navigation in marketplaces, Topic browsing on content sites, Course catalog browsing in learning apps, Module selection in admin consoles, Service category entry points on homepages.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add category-browser",
       "files": [
         {
           "path": "components/registry/n3-brand/category-browser.tsx",
@@ -3786,6 +3787,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -9397,7 +9399,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Route fare display with breakdown by segment, applicable discounts, and total. Supports multi-currency display. Used in Transport for route cost estimation before booking.",
-      "docs": "Use it for: transport.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add fare-calculator",
+      "docs": "Use it for: transport.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add fare-calculator",
       "files": [
         {
           "path": "components/registry/n3-brand/fare-calculator.tsx",
@@ -9411,6 +9413,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -10324,7 +10327,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Multi-leg journey planner view showing sequential stops with transport modes, transfer points, and timing. Used in Transport for commute planning and in Planner for multi-event day views.",
-      "docs": "Use it for: planner, transport.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add itinerary-timeline",
+      "docs": "Use it for: planner, transport.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add itinerary-timeline",
       "files": [
         {
           "path": "components/registry/n3-brand/itinerary-timeline.tsx",
@@ -10338,6 +10341,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -13164,7 +13168,7 @@
       "categories": ["documentation-engine", "brand"],
       "dependencies": [],
       "description": "Changelog renderer for N10. Reads from the public.changelog table and renders a visual timeline of releases with affected ecosystem nodes (colour-coded by axis), components added/modified/deprecated, and version labels.",
-      "docs": "Use it for: Documentation, AI context generation, Changelog display.\nVariants: default.\nIncludes: Layer 10 documentation infrastructure, Reads from documentation_pages + ai_instructions tables, Says so when it is empty.\nAccessibility: Semantic HTML, Keyboard navigation, Screen reader compatible.\nInstall: npx @nyuchi/mzizi-cli add mzizi-changelog-renderer",
+      "docs": "Use it for: Documentation, AI context generation, Changelog display.\nVariants: default.\nIncludes: Layer 10 documentation infrastructure, Reads from documentation_pages + ai_instructions tables, Failed and not found versions, Says so when it is empty.\nAccessibility: Semantic HTML, Keyboard navigation, Screen reader compatible.\nInstall: npx @nyuchi/mzizi-cli add mzizi-changelog-renderer",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-changelog-renderer.tsx",
@@ -13182,6 +13186,7 @@
         "features": [
           "Layer 10 documentation infrastructure",
           "Reads from documentation_pages + ai_instructions tables",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -14830,7 +14835,7 @@
       "categories": ["agentic-components", "brand"],
       "dependencies": [],
       "description": "The UCP Embedded Checkout Protocol \"requires escalation\" mini-card: when an agentic flow needs a human choice, the agent pauses and renders this inline, then resumes on selection. Keeps a decision point in the conversation instead of handing off to a browser.",
-      "docs": "Use it for: Merchant requires a choice mid-checkout (delivery slot, add-on), Disambiguate before the agent resumes the automated flow.\nVariants: default.\nIncludes: UCP ECP \"requires escalation\" mini-card, Generic agent-needs-a-choice surface, Per-option label + description, async-safe pending state, Dynamic mineral accent via --brand-accent, Says so when it is empty.\nAccessibility: role=group with aria-label, 45px minimum touch target per option, focus-visible ring on each option, prefers-reduced-motion honoured via the harness.\nInstall: npx @nyuchi/mzizi-cli add mzizi-escalation-card",
+      "docs": "Use it for: Merchant requires a choice mid-checkout (delivery slot, add-on), Disambiguate before the agent resumes the automated flow.\nVariants: default.\nIncludes: UCP ECP \"requires escalation\" mini-card, Generic agent-needs-a-choice surface, Per-option label + description, async-safe pending state, Dynamic mineral accent via --brand-accent, Failed and not found versions, Says so when it is empty.\nAccessibility: role=group with aria-label, 45px minimum touch target per option, focus-visible ring on each option, prefers-reduced-motion honoured via the harness.\nInstall: npx @nyuchi/mzizi-cli add mzizi-escalation-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-escalation-card.tsx",
@@ -14851,6 +14856,7 @@
           "Generic agent-needs-a-choice surface",
           "Per-option label + description, async-safe pending state",
           "Dynamic mineral accent via --brand-accent",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "owner": "nyuchi",
@@ -17249,7 +17255,7 @@
       "categories": ["agentic-components", "brand"],
       "dependencies": [],
       "description": "Inline payment authorization rendered in the AI client. Selects a payment handler (rail) and authorizes an AP2 Payment Mandate — no browser checkout, and no card details leaving the wallet.",
-      "docs": "Use it for: Authorize the $1/mo fundi-tester charge inside an AI client, Final step of an inline UCP checkout, Confirm a one-time purchase via an AP2 mandate.\nVariants: default.\nIncludes: Inline AP2 payment authorization — no checkout tab, Payment-handler (rail) selection: card / bank / mobile money, Shows the AP2 mandate chain (intent/cart) for transparency, No card details leave the wallet — signs a Payment Mandate, Dynamic mineral accent via --brand-accent, Says so when it is empty.\nAccessibility: radio fieldset/legend for payment handler choice, 45px minimum touch targets, focus-visible ring on all controls, role=alert for errors, prefers-reduced-motion honoured via the harness.\nInstall: npx @nyuchi/mzizi-cli add mzizi-payment-mandate-card",
+      "docs": "Use it for: Authorize the $1/mo fundi-tester charge inside an AI client, Final step of an inline UCP checkout, Confirm a one-time purchase via an AP2 mandate.\nVariants: default.\nIncludes: Inline AP2 payment authorization — no checkout tab, Payment-handler (rail) selection: card / bank / mobile money, Shows the AP2 mandate chain (intent/cart) for transparency, No card details leave the wallet — signs a Payment Mandate, Dynamic mineral accent via --brand-accent, Failed and not found versions, Says so when it is empty.\nAccessibility: radio fieldset/legend for payment handler choice, 45px minimum touch targets, focus-visible ring on all controls, role=alert for errors, prefers-reduced-motion honoured via the harness.\nInstall: npx @nyuchi/mzizi-cli add mzizi-payment-mandate-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-payment-mandate-card.tsx",
@@ -17272,6 +17278,7 @@
           "Shows the AP2 mandate chain (intent/cart) for transparency",
           "No card details leave the wallet — signs a Payment Mandate",
           "Dynamic mineral accent via --brand-accent",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "owner": "nyuchi",
@@ -24439,7 +24446,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Role picker with descriptions and permission previews.",
-      "docs": "Use it for: Role assignment in team management, Permission upgrade/downgrade workflows, Admin role delegation interface, RBAC configuration in organization settings, Invite-time role specification.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add role-selector",
+      "docs": "Use it for: Role assignment in team management, Permission upgrade/downgrade workflows, Admin role delegation interface, RBAC configuration in organization settings, Invite-time role specification.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add role-selector",
       "files": [
         {
           "path": "components/registry/n2-primitives/role-selector.tsx",
@@ -24453,6 +24460,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -25380,7 +25388,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Active session display with device, location, and revoke.",
-      "docs": "Use it for: Active sessions display in account security, Device management with revoke capability, Login history with location and device, Suspicious session detection interface, Sign-out-all-devices confirmation.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add session-list",
+      "docs": "Use it for: Active sessions display in account security, Device management with revoke capability, Login history with location and device, Suspicious session detection interface, Sign-out-all-devices confirmation.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add session-list",
       "files": [
         {
           "path": "components/registry/n3-brand/session-list.tsx",
@@ -25394,6 +25402,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -28245,7 +28254,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Selectable grid of available time slots for booking.",
-      "docs": "Use it for: Booking platforms with available slots, Medical and telemedicine appointment booking, Conference room reservation, Consultation scheduling, Service provider availability selection.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add time-slot-picker",
+      "docs": "Use it for: Booking platforms with available slots, Medical and telemedicine appointment booking, Conference room reservation, Consultation scheduling, Service provider availability selection.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add time-slot-picker",
       "files": [
         {
           "path": "components/registry/n3-brand/time-slot-picker.tsx",
@@ -28259,6 +28268,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -28570,7 +28580,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Multi-token balance overview showing all four Mukoko tokens (MIT, MXT, NST, NHC) with individual balances, fiat equivalents, and combined portfolio value. Maps to wallet.balance and wallet.mit_token tables.",
-      "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add token-balance-card",
+      "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add token-balance-card",
       "files": [
         {
           "path": "components/registry/n3-brand/token-balance-card.tsx",
@@ -28584,6 +28594,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
@@ -28858,7 +28869,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Hierarchical expandable/collapsible node list for nested data.",
-      "docs": "Use it for: File and folder browsers, Organization hierarchy displays, Nested category navigation, Component hierarchy in design tools, Location and region trees.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add tree-view",
+      "docs": "Use it for: File and folder browsers, Organization hierarchy displays, Nested category navigation, Component hierarchy in design tools, Location and region trees.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add tree-view",
       "files": [
         {
           "path": "components/registry/n2-primitives/tree-view.tsx",
@@ -28872,6 +28883,7 @@
         "features": [
           "cn() for className composition",
           "data-slot attribute",
+          "Failed and not found versions",
           "Says so when it is empty"
         ],
         "hasDemo": true,
