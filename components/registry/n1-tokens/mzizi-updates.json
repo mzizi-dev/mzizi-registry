@@ -4439,6 +4439,7 @@
   "styles/mzizi/docs-shell.css": "docs-shell-styles",
   "lib/a11y/index.tsx": "mzizi-a11y",
   "styles/mzizi/mzizi-actions.css": "mzizi-actions-styles",
+  "styles/mzizi/mzizi-artifact.css": "mzizi-artifact-styles",
   "styles/mzizi/mzizi-cards.css": "mzizi-cards-styles",
   "styles/mzizi/mzizi-chat.css": "mzizi-chat-styles",
   "lib/data/index.tsx": "mzizi-data",

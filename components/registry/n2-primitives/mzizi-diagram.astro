@@ -1,0 +1,26 @@
+---
+/**
+ * Diagram: boxes and the lines between them, from a list of both. Nobody says where a box stands. Under it
+ * is the same thing in words.
+ *
+ * The markup is the Rust build's own (`mzizi-diagram.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-artifact.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it shows, in a few words. */
+  title: string;
+  /** The title is only for a screen reader, because the page already says it. */
+  hideTitle?: boolean;
+  /** The boxes. A second one with the same id is left out. */
+  nodes?: { id: string; label: string; shape?: "step" | "choice" | "end" }[];
+  /** The lines between them, by the ids of the boxes. One to a box that is not there is left out. */
+  links?: { from: string; to: string; label?: string }[];
+  /** The part's own words, for another language. */
+  words?: { read?: string; next?: string; answer?: string; empty?: string };
+}
+const html = draw("mzizi-diagram", Astro.props);
+---
+
+<Fragment set:html={html} />

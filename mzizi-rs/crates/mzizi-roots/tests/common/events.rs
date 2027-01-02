@@ -17,6 +17,8 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-content-composer", "ui/content-composer"),
     ("mzizi-group-card", "ui/group-card"),
     ("mzizi-leaderboard-row", "ui/leaderboard-row"),
+    ("mzizi-artifact", "ui/artifact"),
+    ("mzizi-diagram", "ui/diagram"),
     ("mzizi-listing-card", "ui/listing-card"),
     ("mzizi-map-sheet", "ui/map-sheet"),
     ("mzizi-meta-tile", "ui/meta-tile"),

@@ -10,7 +10,7 @@
 //! Mzizi next, once the language has: option types; calls from Rust.
 
 use mzizi_core::Error;
-use mzizi_core::data::bars::{Bar, Bars, bars, total};
+use mzizi_core::data::bars::{Bar, Bars, bars, names_all, total};
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
 
@@ -167,8 +167,12 @@ fn columns(props: &RenderProps, bars: &[Bar]) -> Node {
         }
         Node::element("div", &attrs, vec![shape("0 0 10 100", Some(size))])
     });
+    let every = names_all(props.data.iter().map(|point| point.label.as_str()));
     let labels = props.data.iter().zip(bars).map(|(point, bar)| {
         let room = match (bar.wide, bar.narrow) {
+            // All but the three that a phone has room for in any case.
+            (_, false) if every => "short",
+            _ if every => "always",
             (true, true) => "always",
             (true, false) => "wide",
             (false, true) => "narrow",
@@ -184,16 +188,16 @@ fn columns(props: &RenderProps, bars: &[Bar]) -> Node {
             )],
         )
     });
+    let mut axis = vec![("data-slot", "chart-axis"), ("data-axis", "")];
+    if every {
+        axis.push(("data-every", ""));
+    }
     Node::element(
         "div",
         &[("data-slot", "chart-columns"), ("aria-hidden", "true")],
         vec![
             part("div", "chart-plot", columns.collect()),
-            Node::element(
-                "div",
-                &[("data-slot", "chart-axis"), ("data-axis", "")],
-                labels.collect(),
-            ),
+            Node::element("div", &axis, labels.collect()),
         ],
     )
 }

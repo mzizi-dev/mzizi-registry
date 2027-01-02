@@ -1,6 +1,6 @@
 //! Numbers written for a reader, the bars of a chart and the days of a timeline.
 
-use mzizi_core::data::bars::{Bar, Bars, bars, total};
+use mzizi_core::data::bars::{Bar, Bars, bars, names_all, total};
 use mzizi_core::data::days::{Day, group};
 use mzizi_core::number::Decimal;
 
@@ -73,6 +73,19 @@ fn labels_never_crowd() {
         }
         assert!(wide.len() <= 7 && narrow.len() <= 3, "{count}: {wide:?}");
     }
+}
+
+#[test]
+fn a_short_chart_names_every_bar() {
+    let all = |labels: &[&str]| names_all(labels.iter().copied());
+    assert!(all(&["Mon", "Tue", "Wed", "Thu", "Fri"]));
+    assert!(all(&["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]));
+    assert!(all(&["North gate", "South gate"]));
+    assert!(!all(&["14 May", "15 May", "16 May", "17 May", "18 May"]));
+    assert!(!all(&[
+        "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12"
+    ]));
+    assert!(all(&["月", "火", "水", "木", "金"]));
 }
 
 #[test]

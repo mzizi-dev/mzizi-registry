@@ -1,5 +1,6 @@
 /**
- * The scripts of the app's frame: the header, the shell, the connection notice and the tabs. Each
+ * The scripts of the app's frame: the header, the shell, the connection notice, the tabs and
+ * the panels beside the page. Each
  * `setup…` finds its parts on the page by what they are called, so a page drawn by the Astro builds
  * and one drawn by the Rust builds run the same lines. Framework-free, and safe to call again after
  * a router changes the page. Every one of them only adds to a page that already works without it.
@@ -364,5 +365,98 @@ export function setupTabs(): void {
       next.focus();
       if (here(next)) show(next);
     });
+  }
+}
+
+/**
+ * The panels beside the page: what an open one covers on a phone, Escape, a press beside it, the button
+ * that makes it wider, and the way back to what opened it.
+ */
+export function setupSidePanels(): void {
+  for (const panel of fresh('[data-slot="mzizi-side-panel"]')) {
+    // Gone from the page (a view transition): stop listening.
+    const heard = new AbortController();
+    const { signal } = heard;
+    // The stylesheet decides when it is a sheet: it is then as wide as the page.
+    const isSheet = () => panel.offsetWidth >= document.documentElement.clientWidth;
+    const isOpen = () => panel.matches(":popover-open");
+    // A sheet covers the page, so what is under it can't be reached by a key or a screen
+    // reader until it closes. What opens over the page (a notice, a menu, a dialog) still can,
+    // however deep in the page it is.
+    const over = '[popover], dialog, [aria-live], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="status"], [role="alert"]';
+    const under: HTMLElement[] = [];
+    const hide = (el: Element) => {
+      if (!(el instanceof HTMLElement) || el.inert || el.matches(over)) return;
+      if (el.querySelector(over)) {
+        for (const child of el.children) hide(child);
+        return;
+      }
+      el.inert = true;
+      under.push(el);
+    };
+    // Taken off the page while open, it never says that it closed.
+    const gone = new MutationObserver(() => {
+      if (!panel.isConnected) uncover();
+    });
+    const uncover = () => {
+      gone.disconnect();
+      for (const el of under.splice(0)) el.inert = false;
+    };
+    const cover = () => {
+      const sheet = isOpen() && isSheet();
+      if (sheet === under.length > 0) return;
+      uncover();
+      if (!sheet) return;
+      for (let at: HTMLElement = panel; at.parentElement && at !== document.body; at = at.parentElement) {
+        for (const beside of at.parentElement.children) if (beside !== at) hide(beside);
+      }
+      gone.observe(document.documentElement, { childList: true, subtree: true });
+    };
+    let opener: Element | null = null;
+    panel.addEventListener("beforetoggle", (e) => {
+      if ((e as ToggleEvent).newState === "open") opener = document.activeElement;
+      else {
+        const covered = under.length > 0;
+        uncover();
+        // A press beside a sheet takes the focus to nothing, so that counts as well.
+        const at = document.activeElement;
+        if ((panel.contains(at) || (covered && at === document.body)) && opener instanceof HTMLElement) opener.focus();
+      }
+    });
+    panel.addEventListener("toggle", () => {
+      cover();
+      if (isOpen() && isSheet()) panel.querySelector<HTMLElement>('[data-slot="side-panel-close"]')?.focus();
+    });
+    window.addEventListener("resize", cover, { signal });
+    const wide = panel.querySelector<HTMLButtonElement>('[data-slot="side-panel-wide"]');
+    if (wide) {
+      wide.hidden = false;
+      wide.addEventListener("click", () => {
+        wide.setAttribute("aria-pressed", String(panel.toggleAttribute("data-wide")));
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (!panel.isConnected) return heard.abort();
+      if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !isOpen()) return;
+      // Escape empties a search box first.
+      if (e.target instanceof HTMLInputElement && e.target.type === "search" && e.target.value) return;
+      // Something opened over it (a menu, a dialog) closes first.
+      if (document.querySelector("[popover=auto]:popover-open") || document.querySelector("dialog[open]")) return;
+      if (isSheet() || panel.contains(document.activeElement)) panel.hidePopover();
+    }, { signal });
+    // A press outside the sheet closes it, and its click goes no further. One in something
+    // that opened over the page (a notice, a list, a dialog) is left alone.
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!panel.isConnected) return heard.abort();
+        if (!isOpen() || !isSheet() || panel.contains(e.target as Node)) return;
+        if ((e.target as Element).closest(over)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        panel.hidePopover();
+      },
+      { capture: true, signal },
+    );
   }
 }

@@ -83,7 +83,7 @@ Every format that exists is tested against the contract, here:
 | `app/account-panel`          | AccountPanel         | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)       | `app-account-panel` (contract)         |
 | `app/tab-nav`                | TabNav               | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | `app-tab-nav` (contract)               |
 | `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | `app-notice` (contract)                |
-| `app/bar-chart`              | BarChart             | N2   | 1.3.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | `app-bar-chart` (contract)             |
+| `app/bar-chart`              | BarChart             | N2   | 1.4.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | `app-bar-chart` (contract)             |
 | `app/button`                 | Button               | N2   | 1.1.1   | `app-button`                | `app-button` (contract)              | —                                      |
 | `app/badge`                  | Badge                | N2   | 1.0.0   | `badge`                     | `badge` (slot+variants)              | `badge` (slot+variants)                |
 | `app/card`                   | Card                 | N2   | 1.0.0   | `app-card`                  | `app-card` (contract)                | —                                      |
@@ -203,6 +203,8 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/leaderboard-row`       | LeaderboardRow        | N3   | 1.0.0   | `mzizi-leaderboard-row`   | —                                    | `mzizi-leaderboard-row` (contract)   |
 | `ui/stats-card`            | StatsCard             | N2   | 1.0.0   | `stats-card`              | —                                    | `stats-card` (contract)              |
 | `ui/table`                 | Table                 | N2   | 1.0.0   | `table`                   | —                                    | `table` (contract)                   |
+| `ui/diagram`               | Diagram               | N2   | 1.0.0   | `mzizi-diagram`           | —                                    | `mzizi-diagram` (contract)           |
+| `ui/artifact`              | Artifact              | N3   | 1.0.0   | `mzizi-artifact`          | —                                    | `mzizi-artifact` (contract)          |
 | `ui/timeline`              | Timeline              | N3   | 1.0.0   | `mzizi-timeline`          | —                                    | `mzizi-timeline` (contract)          |
 | `ui/qr-code`               | QrCode                | N1   | 1.0.0   | `qr-code`                 | —                                    | `qr-code` (contract)                 |
 | `ui/avatar`                | Avatar                | N2   | 1.0.0   | `avatar`                  | —                                    | `avatar` (contract)                  |

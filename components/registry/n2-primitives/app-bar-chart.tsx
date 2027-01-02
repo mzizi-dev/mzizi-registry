@@ -60,7 +60,14 @@ function BarChart({
   const geo = (v: number) => String(Math.round(pct(v) * 100) / 100);
   const fmt = (v: number) => v.toLocaleString(locale);
   const show = (v: number | null) => (v === null ? missingLabel : fmt(v));
-  // Axis labels are thinned so they never crowd: always the first and the
+  // A short chart names every bar, under the bar itself: each label has room there
+  // on the narrowest phone (`names_all` in mzizi-core).
+  const letters = (label: string) =>
+    [...label].reduce((sum, c) => sum + (c >= "\u1100" ? 2 : 1), 0);
+  const every =
+    data.length * (Math.max(0, ...data.map((d) => letters(d.label))) * 8 + 7) <=
+    240;
+  // In a longer one they are thinned so they never crowd: always the first and the
   // last, never one crowding the last; at most 6 from sm up, and on a phone
   // only the first, the middle (from 5 points) and the last. Every value is
   // in the figures table either way.
@@ -70,12 +77,17 @@ function BarChart({
     return (i: number) =>
       i === 0 || i === last || (i % step === 0 && last - i >= step);
   };
-  const wide = thin(6);
+  const some = thin(6);
+  const wide = (i: number) => every || some(i);
   const middle = Math.round(last / 2);
   const narrow = (i: number) =>
-    i === 0 || i === last || (i === middle && last >= 4);
+    every || i === 0 || i === last || (i === middle && last >= 4);
   const place = (i: number) =>
-    i === 0 ? "left-0" : i === last ? "right-0" : "left-1/2 -translate-x-1/2";
+    !every && i === 0
+      ? "left-0"
+      : !every && i === last
+        ? "right-0"
+        : "left-1/2 -translate-x-1/2";
   const labelClass = (i: number) =>
     [
       "absolute top-0 whitespace-nowrap",

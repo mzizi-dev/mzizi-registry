@@ -1,0 +1,273 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/diagram",
+  "title": "Diagram",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "pattern",
+  "summary": "Boxes and the lines between them, from a list of both. Nobody says where a box stands, and the same thing is under it in words.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-diagram",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Diagram.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-diagram",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What it shows, in a few words."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "description": "The title is only for a screen reader, because the page already says it."
+    },
+    {
+      "name": "nodes",
+      "type": "{ id: string; label: string; shape?: \"step\" | \"choice\" | \"end\" }[]",
+      "required": false,
+      "description": "The boxes. A `step` is something that is done, a `choice` a question, and an `end` where it begins or ends. A second one with the same id is left out."
+    },
+    {
+      "name": "links",
+      "type": "{ from: string; to: string; label?: string }[]",
+      "required": false,
+      "description": "The lines, by the ids of the boxes. A line to a box that is not there is left out."
+    },
+    {
+      "name": "words",
+      "type": "{ read?: string; next?: string; answer?: string; empty?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. `next` has `{to}` in it, and `answer` has `{label}` and `{to}`."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A box stands under every box that leads to it, and a way back up is drawn beside the way down.",
+    "No line goes through a box, and no words are cut: a box is as tall as its words.",
+    "The same lists always make the same drawing. It is made where the page is made, with no script.",
+    "More than 80 boxes are not drawn. The list has them all, and is open.",
+    "It carries no class of its own: `styles/pattern/mzizi-artifact.css` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A choice, and a way back to it.",
+      "props": {
+        "title": "How an order is filled",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Order comes in",
+            "shape": "end"
+          },
+          {
+            "id": "stock",
+            "label": "Is it in stock?",
+            "shape": "choice"
+          },
+          {
+            "id": "pack",
+            "label": "Pack it"
+          },
+          {
+            "id": "ask",
+            "label": "Ask the supplier"
+          },
+          {
+            "id": "send",
+            "label": "Send it out",
+            "shape": "end"
+          }
+        ],
+        "links": [
+          {
+            "from": "in",
+            "to": "stock"
+          },
+          {
+            "from": "stock",
+            "to": "pack",
+            "label": "Yes"
+          },
+          {
+            "from": "stock",
+            "to": "ask",
+            "label": "No"
+          },
+          {
+            "from": "ask",
+            "to": "stock"
+          },
+          {
+            "from": "pack",
+            "to": "send"
+          }
+        ]
+      }
+    },
+    "one": {
+      "description": "One box, and the title for a screen reader only.",
+      "props": {
+        "title": "Where it runs",
+        "hideTitle": true,
+        "nodes": [
+          {
+            "id": "a",
+            "label": "One server in Johannesburg"
+          }
+        ]
+      }
+    },
+    "odd": {
+      "description": "A line to nothing, and the same id twice: what makes sense is drawn.",
+      "props": {
+        "title": "Half of a plan",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Plan"
+          },
+          {
+            "id": "a",
+            "label": "Again"
+          },
+          {
+            "id": "b",
+            "label": "Build"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "gone"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No boxes.",
+      "props": {
+        "title": "A new plan",
+        "nodes": []
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "title": "Nzira",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Tanga",
+            "shape": "end"
+          },
+          {
+            "id": "b",
+            "label": "Pedza",
+            "shape": "end"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "b"
+          }
+        ],
+        "words": {
+          "read": "Verenga serondedzero",
+          "next": "Wozoti: {to}"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["figure", "img (the drawing)", "region (its frame)"],
+    "keyboard": [
+      "Tab reaches the frame, which the arrow keys scroll, then the list, which Enter opens."
+    ],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "The drawing is one image with the title as its name, and the list says what is in it."
+    ],
+    "wcag": ["1.1.1", "1.4.1", "1.4.4", "1.4.10", "1.4.11", "2.1.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring"
+    ],
+    "brandOverlay": "A choice takes `--primary`, and nothing else changes by brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "Two boxes beside each other fit a 390px phone. A wider diagram scrolls inside its own frame, and never the page."
+  ],
+  "contract": "contract\n  slot is \"mzizi-diagram\"\n  summary \"Read it as a list\" min_height 45\n  when default shows figcaption \"How an order is filled\"\n  when default shows li \"Yes: Pack it\"\n  when empty shows p \"Nothing here yet\"\nend",
+  "checks": [
+    {
+      "say": "Every box is drawn.",
+      "state": "default",
+      "select": "[data-slot=\"diagram-box\"]",
+      "count": 5
+    },
+    {
+      "say": "Every line is drawn, the way back too.",
+      "state": "default",
+      "select": "[data-slot=\"diagram-line\"]",
+      "count": 5
+    },
+    {
+      "say": "The drawing is an image with a name.",
+      "state": "default",
+      "select": "svg[role=\"img\"][aria-label=\"How an order is filled\"]",
+      "count": 1
+    },
+    {
+      "say": "A second box with the same id is left out.",
+      "state": "odd",
+      "select": "[data-slot=\"diagram-box\"]",
+      "count": 2
+    },
+    {
+      "say": "A line to nothing is left out.",
+      "state": "odd",
+      "select": "[data-slot=\"diagram-line\"]",
+      "count": 1
+    },
+    {
+      "say": "With no boxes there is no drawing.",
+      "state": "empty",
+      "select": "svg",
+      "absent": true
+    }
+  ],
+  "gaps": ["It has one direction, from the top down."]
+}
