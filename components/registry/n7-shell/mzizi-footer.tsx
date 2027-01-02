@@ -56,7 +56,7 @@ export interface BunduApp {
   href: string
   icon: LucideIcon
   /** The palette tone of its icon: the colour its brand has in the brand data. */
-  tone: "cobalt" | "tanzanite" | "malachite" | "gold" | "baobab" | "river" | "storm"
+  tone: "cobalt" | "tanzanite" | "malachite" | "terracotta" | "gold" | "baobab" | "river" | "storm"
   /** "invited" for an app people join only when they are asked in. */
   audience: "everyone" | "invited"
 }
