@@ -1,0 +1,296 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/learning-page",
+  "title": "LearningPage",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The page of a course: how far the reader is, the lesson, and the list of lessons beside or under it.",
+  "implementations": {
+    "astro": {
+      "registry": "learning-page",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/LearningPage.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "learning-page",
+      "identity": "contract"
+    },
+    "related": ["learning-page"]
+  },
+  "props": [
+    {
+      "name": "progress",
+      "type": "number",
+      "required": false,
+      "description": "How far the reader is, out of 100."
+    },
+    {
+      "name": "lessonTitle",
+      "type": "string",
+      "required": false,
+      "description": "The lesson that is open."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Lessons",
+      "description": "The page's `<h1>`."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line about it."
+    },
+    {
+      "name": "inShell",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The shell round it has the page's `<main>` already."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `progress` (\"How far you are\"), `lessons` (\"Lessons\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [
+    {
+      "name": "sidebar",
+      "description": "The lessons, as a list of links."
+    },
+    {
+      "name": "default",
+      "description": "The lesson."
+    },
+    {
+      "name": "actions",
+      "description": "What can be done, beside the heading."
+    }
+  ],
+  "behaviour": [
+    "Where the lesson can't be had, the list of lessons stays, so there is a way on.",
+    "The lesson comes first for a screen reader and for the keyboard, and on a phone.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Shona for beginners",
+        "progress": 35,
+        "lessonTitle": "At the market"
+      },
+      "slots": {
+        "sidebar": "<ol id='l'><li><a href='/1'>Greetings</a></li></ol>",
+        "default": "<p id='c'>Imarii? How much is it?</p>"
+      }
+    },
+    "plain": {
+      "description": "No list of lessons.",
+      "props": {
+        "title": "Shona for beginners"
+      },
+      "slots": {
+        "default": "<p id='c'>Imarii?</p>"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "ChiShona chevanotanga",
+        "progress": 35,
+        "words": {
+          "lessons": "Zvidzidzo"
+        }
+      },
+      "slots": {
+        "sidebar": "<ol id='l'></ol>",
+        "default": "<p id='c'>Imarii?</p>"
+      }
+    },
+    "lost": {
+      "description": "The lesson can't be had: the list stays.",
+      "props": {
+        "title": "Shona for beginners",
+        "state": "failed",
+        "label": "This lesson"
+      },
+      "slots": {
+        "sidebar": "<ol id='l'></ol>",
+        "default": "<p id='c'>Imarii?</p>"
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["main", "navigation", "heading", "progressbar"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "The list stands under the lesson on a phone, and beside it from 64rem."
+  ],
+  "contract": "contract\n  slot is \"learning-page\"\n  when default shows h1 \"Shona for beginners\"\n  when default shows h2 \"At the market\"\n  when default shows h2 \"Lessons\"\n  when language shows h2 \"Zvidzidzo\"\nend",
+  "checks": [
+    {
+      "say": "How far the reader is has a name.",
+      "select": "progress[value=\"35\"][max=\"100\"][aria-label=\"How far you are\"]",
+      "count": 1
+    },
+    {
+      "say": "The lessons are a named list of links.",
+      "select": "nav[aria-label=\"Lessons\"] #l",
+      "count": 1
+    },
+    {
+      "say": "No list, no place for one.",
+      "state": "plain",
+      "select": "nav",
+      "absent": true
+    },
+    {
+      "say": "The list stays where the lesson can't be had.",
+      "state": "lost",
+      "select": "nav #l",
+      "count": 1
+    },
+    {
+      "say": "And the lesson is not shown.",
+      "state": "lost",
+      "select": "#c",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"learning-page\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This lesson"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"learning-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This lesson"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"learning-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

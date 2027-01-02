@@ -1,0 +1,328 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/lesson-card",
+  "title": "LessonCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A lesson in a list: what it is, in which languages, how hard and how long it is, how far the reader is, and how to go on.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-lesson-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/LessonCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-lesson-card",
+      "identity": "contract"
+    },
+    "related": ["mzizi-lesson-card"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The lesson."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": true,
+      "description": "The language the reader knows, or the one it is about."
+    },
+    {
+      "name": "targetLanguage",
+      "type": "string",
+      "required": false,
+      "description": "The language it teaches."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Where it starts, or goes on."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "How far the reader is, out of 100. Used where the lessons are not counted."
+    },
+    {
+      "name": "totalLessons",
+      "type": "number",
+      "required": false,
+      "description": "How many parts it has."
+    },
+    {
+      "name": "completedLessons",
+      "type": "number",
+      "required": false,
+      "description": "How many of them are done."
+    },
+    {
+      "name": "streak",
+      "type": "number",
+      "required": false,
+      "description": "How many days in a row the reader has learned."
+    },
+    {
+      "name": "difficulty",
+      "type": "\"unsaid\" | \"beginner\" | \"intermediate\" | \"advanced\"",
+      "required": false,
+      "default": "unsaid",
+      "values": ["unsaid", "beginner", "intermediate", "advanced"],
+      "description": "How hard it is."
+    },
+    {
+      "name": "estimatedMinutes",
+      "type": "number",
+      "required": false,
+      "description": "About how many minutes it takes."
+    },
+    {
+      "name": "locked",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It can't be started yet."
+    },
+    {
+      "name": "lockedReason",
+      "type": "string",
+      "required": false,
+      "description": "What opens it: \"Finish Greetings first\"."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `languages` (\"{from} to {to}\"), `minutes` (\"{n} minutes\"), `streak` (\"{n} days in a row\"), `streakOne` (\"{n} day so far\"), `progress` (\"How far you are\"), `parts` (\"{done} of {total}\"), `locked` (\"Not open yet\"), `start` (\"Start\"), `continue` (\"Continue\"), `unsaid` (\"\"), `beginner` (\"Beginner\"), `intermediate` (\"Intermediate\"), `advanced` (\"Advanced\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A lesson that was begun says \"Continue\", and one that was not says \"Start\".",
+    "A lesson that is locked has no link, and says what opens it.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "At the market",
+        "language": "English",
+        "targetLanguage": "Shona",
+        "href": "/lessons/4",
+        "totalLessons": 8,
+        "completedLessons": 3,
+        "streak": 5,
+        "difficulty": "beginner",
+        "estimatedMinutes": 12
+      }
+    },
+    "new": {
+      "description": "Not begun: nothing is said of how far it is.",
+      "props": {
+        "title": "Greetings",
+        "language": "Shona",
+        "href": "/lessons/1"
+      }
+    },
+    "locked": {
+      "description": "It can't be started yet.",
+      "props": {
+        "title": "Telling a story",
+        "language": "English",
+        "targetLanguage": "Shona",
+        "href": "/lessons/9",
+        "locked": true,
+        "lockedReason": "Finish At the market first"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Pamusika",
+        "language": "Chirungu",
+        "targetLanguage": "ChiShona",
+        "href": "/lessons/4",
+        "progress": 40,
+        "words": {
+          "continue": "Enderera",
+          "languages": "{from} kuenda {to}"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "progressbar"],
+    "keyboard": ["Tab reaches the link that starts it."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"mzizi-lesson-card\"\n  when default shows h3 \"At the market\"\n  when default shows p \"English to Shona\"\n  when default shows a \"Continue\"\n  when default shows span \"3 of 8\"\n  when default shows span \"5 days in a row\"\n  when new shows a \"Start\"\n  when locked shows span \"Finish At the market first\"\n  when language shows a \"Enderera\"\nend",
+  "checks": [
+    {
+      "say": "How far it is has a name and a value.",
+      "select": "progress[aria-label=\"How far you are\"][value=\"3\"][max=\"8\"]",
+      "count": 1
+    },
+    {
+      "say": "The link says which lesson.",
+      "select": "a[aria-label=\"Continue: At the market\"]",
+      "count": 1
+    },
+    {
+      "say": "A lesson that is not begun says nothing of how far it is.",
+      "state": "new",
+      "select": "progress",
+      "absent": true
+    },
+    {
+      "say": "A locked one can't be started, and says what opens it.",
+      "state": "locked",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"mzizi-lesson-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This lesson"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"mzizi-lesson-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This lesson"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"mzizi-lesson-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

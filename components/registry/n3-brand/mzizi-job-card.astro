@@ -1,0 +1,72 @@
+---
+/**
+ * JobCard — A job in a list: what it is, who offers it and whether they were checked,
+ * where, what it pays, what it asks for, and how to apply.
+ *
+ * The markup is the Rust build's own (`mzizi-job-card.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/job-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The job. */
+  title: string;
+  /** Who offers it. */
+  company: string;
+  /** Their mark. Their first letters stand there where there is none. */
+  companyLogo?: string;
+  /** They were checked. */
+  companyVerified?: boolean;
+  /** The job's own page. Its name is the link, and the whole card is its target. */
+  href?: string;
+  /** Where the work is. */
+  location?: string;
+  /** It can be done from anywhere. */
+  remote?: boolean;
+  /** What it pays, in words of the app's own, such as a range. It wins over an amount. */
+  salary?: string;
+  /** What it pays, in the smallest unit of the currency. Without it, no pay is shown. */
+  salaryMinor?: number;
+  /** The currency it pays in, as its three letters. Needed with an amount, or `country`: none is guessed. */
+  currency?: string;
+  /** The country the pay is set in, as two letters ("ZW", where prices are US dollars). It says the currency where there is none. Never the reader's own. */
+  country?: string;
+  /** How the reader writes an amount. */
+  locale?: string;
+  /** What the pay is for: "a month". */
+  salaryPer?: string;
+  /** What kind of job it is. */
+  type?: "unsaid" | "full-time" | "part-time" | "contract" | "gig" | "internship";
+  /** What it asks for. Every one is shown. */
+  skills?: string[];
+  /** When it was posted, in short words. */
+  postedAt?: string;
+  /** How well it fits the reader, out of 100. */
+  matchScore?: number;
+  /** The reader kept it. */
+  saved?: boolean;
+  /** Where to apply. */
+  applyHref?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `match` ("{n}% match"), `verified` ("Checked"), `remote` ("Remote"), `skills` ("Skills"), `apply` ("Apply"), `save` ("Save"), `saved` ("Saved"), `unsaid` (""), `full-time` ("Full time"), `part-time` ("Part time"), `contract` ("Contract"), `gig` ("Gig"), `internship` ("Internship"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("mzizi-job-card", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,294 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/api-usage-meter",
+  "title": "ApiUsageMeter",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "How much of a limit is used: a bar with the two numbers, what is left, and a word once it is nearly all.",
+  "implementations": {
+    "astro": {
+      "registry": "api-usage-meter",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ApiUsageMeter.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "api-usage-meter",
+      "identity": "contract"
+    },
+    "related": ["api-usage-meter"]
+  },
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": "API usage",
+      "description": "What is counted."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "How much is used."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": true,
+      "description": "How much there is."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "default": "requests",
+      "description": "What one of it is, in the plural."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": false,
+      "default": "today",
+      "description": "The time it is counted in."
+    },
+    {
+      "name": "throttled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is being slowed down."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Where to get more."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "How the reader writes a number."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `used` (\"{used} of {limit} {unit} {period}\"), `left` (\"{n} left\"), `over` (\"{n} over the limit\"), `throttled` (\"Slowed down\"), `more` (\"Get more\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "From three quarters on the bar is the colour of a warning, and from nine tenths on of an error. What is left is always in words.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "current": 4200,
+        "limit": 10000,
+        "locale": "en"
+      }
+    },
+    "near": {
+      "description": "Nearly all of it is used, and it is slowed down.",
+      "props": {
+        "name": "Map tiles",
+        "current": 9600,
+        "limit": 10000,
+        "unit": "tiles",
+        "period": "this month",
+        "throttled": true,
+        "href": "/plan",
+        "locale": "en"
+      }
+    },
+    "over": {
+      "description": "More than all of it.",
+      "props": {
+        "current": 120,
+        "limit": 100
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "name": "Kushandiswa",
+        "current": 5,
+        "limit": 10,
+        "words": {
+          "used": "{used} pa {limit}",
+          "left": "Pasara {n}"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["progressbar"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [
+      "aria-valuetext holds the two numbers, so a screen reader does not say a bare percentage."
+    ],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"api-usage-meter\"\n  when default shows p \"4,200 of 10,000 requests today\"\n  when default shows p \"5,800 left\"\n  when near shows span \"Slowed down\"\n  when near shows a \"Get more\"\n  when over shows p \"20 over the limit\"\n  when language shows p \"Pasara 5\"\nend",
+  "checks": [
+    {
+      "say": "The bar has a name and says its numbers.",
+      "select": "progress[aria-label=\"API usage\"][aria-valuetext=\"4,200 of 10,000 requests today\"][value=\"4200\"][max=\"10000\"]",
+      "count": 1
+    },
+    {
+      "say": "With plenty left the bar has no colour of its own.",
+      "select": "[data-slot=\"record-bar\"][data-tone=\"plain\"]",
+      "count": 1
+    },
+    {
+      "say": "Nearly all: the colour says so, and what is left says it too.",
+      "state": "near",
+      "select": "[data-slot=\"record-bar\"][data-tone=\"bad\"]",
+      "count": 1
+    },
+    {
+      "say": "A bar is never more than full.",
+      "state": "over",
+      "select": "progress[value=\"100\"][max=\"100\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"api-usage-meter\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The usage"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"api-usage-meter\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The usage"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"api-usage-meter\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

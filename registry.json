@@ -783,7 +783,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "API explorer/playground page. Endpoint browser, request builder, response viewer, auth token input. For Nyuchi Web Services API docs. Competitors: Swagger UI, Postman, Stripe API Reference.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add api-explorer-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add api-explorer-page",
       "files": [
         {
           "path": "components/registry/n6-pages/api-explorer-page.tsx",
@@ -800,15 +800,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/api-explorer-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "loading"]
       },
@@ -825,7 +829,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Masked/revealable API key with copy and regenerate actions.",
-      "docs": "Use it for: API key display in developer dashboard, Secret reveal with copy-to-clipboard, Webhook signing secret management, OAuth client secret display, Third-party integration credential viewing.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add api-key-display",
+      "docs": "Use it for: API key display in developer dashboard, Secret reveal with copy-to-clipboard, Webhook signing secret management, OAuth client secret display, Third-party integration credential viewing.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add api-key-display",
       "files": [
         {
           "path": "components/registry/n3-brand/api-key-display.tsx",
@@ -836,9 +840,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/api-key-display",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "API key display in developer dashboard",
           "Secret reveal with copy-to-clipboard",
@@ -858,7 +869,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "API quota visualization with current usage, rate limit status, and throttling indicator. Shows requests/second, daily quota, and monthly billing period. Used in Nyuchi API Platform dashboard and developer portal.",
-      "docs": "Use it for: console.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add api-usage-meter",
+      "docs": "Use it for: console.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add api-usage-meter",
       "files": [
         {
           "path": "components/registry/n3-brand/api-usage-meter.tsx",
@@ -869,9 +880,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/api-usage-meter",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default"]
       },
@@ -2395,7 +2413,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Medical appointment card showing provider name, specialty, date/time, location, and join/cancel actions. Maps to health.medical_appointment (Schema.org ScheduleAction). Used in Health mini-app and Nyuchi Medical provider views.",
-      "docs": "Use it for: health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add appointment-card",
+      "docs": "Use it for: health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add appointment-card",
       "files": [
         {
           "path": "components/registry/n3-brand/appointment-card.tsx",
@@ -2406,9 +2424,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/appointment-card",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default", "sm", "lg"]
       },
@@ -2577,7 +2602,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "User/team member selector for task assignment. Shows avatar, name, and availability indicator. Supports single and multi-select. Used in task assignment, event organiser roles, Circle admin assignment, and any workflow where items are assigned to people.",
-      "docs": "Use it for: circles, planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add assignee-picker",
+      "docs": "Use it for: circles, planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add assignee-picker",
       "files": [
         {
           "path": "components/registry/n3-brand/assignee-picker.tsx",
@@ -2588,9 +2613,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/assignee-picker",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["circles", "planner"],
         "variants": ["default", "sm", "lg"]
       },
@@ -2669,7 +2701,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Audit event display with actor, action, target, timestamp.",
-      "docs": "Use it for: Admin audit trail entries (who changed what when), Security event log display, Compliance audit history views, Moderation action log for community spaces, API access log with endpoint and response.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add audit-log-entry",
+      "docs": "Use it for: Admin audit trail entries (who changed what when), Security event log display, Compliance audit history views, Moderation action log for community spaces, API access log with endpoint and response.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add audit-log-entry",
       "files": [
         {
           "path": "components/registry/n3-brand/audit-log-entry.tsx",
@@ -2680,9 +2712,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/audit-log-entry",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Admin audit trail entries (who changed what when)",
           "Security event log display",
@@ -6952,7 +6991,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Enhanced code display with language badge, line numbers, copy button, and filename.",
-      "docs": "Use it for: Code samples in documentation pages, API response examples in developer docs, Tutorial code snippets with syntax highlighting, Error log display with line numbers, Configuration examples in setup guides.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add code-block",
+      "docs": "Use it for: Code samples in documentation pages, API response examples in developer docs, Tutorial code snippets with syntax highlighting, Error log display with line numbers, Configuration examples in setup guides.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add code-block",
       "files": [
         {
           "path": "components/registry/n3-brand/code-block.tsx",
@@ -6963,9 +7002,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/code-block",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Code samples in documentation pages",
           "API response examples in developer docs",
@@ -6989,7 +7035,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Code input with line numbers, monospace font, and tab key support.",
-      "docs": "Use it for: Code input fields in developer tools, Configuration editor for YAML/JSON/env files, Script input in automation interfaces, Query editor for analytics and SQL, Template editor with syntax awareness.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-editor",
+      "docs": "Use it for: Code input fields in developer tools, Configuration editor for YAML/JSON/env files, Script input in automation interfaces, Query editor for analytics and SQL, Template editor with syntax awareness.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-editor",
       "files": [
         {
           "path": "components/registry/n3-brand/code-editor.tsx",
@@ -7000,9 +7046,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/code-editor",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Code input fields in developer tools",
           "Configuration editor for YAML/JSON/env files",
@@ -7022,7 +7075,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Tabbed code display for multiple languages/frameworks.",
-      "docs": "Use it for: Multi-language code examples in docs (JS/Python/Go), Framework-specific component usage examples, Before/after code comparison in migration guides, Client SDK examples across platforms, Request/response pair examples.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-tabs",
+      "docs": "Use it for: Multi-language code examples in docs (JS/Python/Go), Framework-specific component usage examples, Before/after code comparison in migration guides, Client SDK examples across platforms, Request/response pair examples.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add code-tabs",
       "files": [
         {
           "path": "components/registry/n3-brand/code-tabs.tsx",
@@ -7033,13 +7086,17 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
+        "contract": "ui/code-tabs",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Says so when it is empty"
+          "Says so when it is empty",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Multi-language code examples in docs (JS/Python/Go)",
           "Framework-specific component usage examples",
@@ -7320,7 +7377,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Nyuchi Console main dashboard. Project overview, resource usage, API traffic, deploy status, quick actions. The control center for Nyuchi Web Services. Competitors: Vercel Dashboard, AWS Console, Cloudflare Dashboard.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add console-dashboard-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add console-dashboard-page",
       "files": [
         {
           "path": "components/registry/n6-pages/console-dashboard-page.tsx",
@@ -7337,15 +7394,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/console-dashboard-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "loading"]
       },
@@ -7919,7 +7980,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Service health card showing uptime percentage, error rate, response time (p50/p95/p99), and last deploy timestamp. Mineral color coding: malachite=healthy, gold=degraded, terracotta=down. Used in the Nyuchi Console infrastructure dashboard.",
-      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add deployment-status-card",
+      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add deployment-status-card",
       "files": [
         {
           "path": "components/registry/n3-brand/deployment-status-card.tsx",
@@ -7930,9 +7991,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/deployment-status-card",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "sm", "lg"]
       },
@@ -8213,7 +8281,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The trail above one item's page on a Discover site: a named <nav> with an ordered list of crumbs, the last the current page (aria-current=\"page\"), and the same trail as BreadcrumbList JSON-LD (Mzizi Discover Standard)"
         ]
@@ -8544,7 +8612,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The <head> tags of every Discover page: title, description, robots, canonical, Open Graph, the X card and JSON-LD, so search engines and link previews read every Mukoko service the same way (Mzizi Discover Standard)"
         ]
@@ -9140,7 +9208,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["class-variance-authority"],
       "description": "API endpoint display with method badge, path, and description.",
-      "docs": "Use it for: REST API endpoint listing in API reference, Webhook endpoint configuration display, GraphQL query explorer endpoint display, Integration API documentation, Server endpoint admin dashboard.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add endpoint-card",
+      "docs": "Use it for: REST API endpoint listing in API reference, Webhook endpoint configuration display, GraphQL query explorer endpoint display, Integration API documentation, Server endpoint admin dashboard.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add endpoint-card",
       "files": [
         {
           "path": "components/registry/n3-brand/endpoint-card.tsx",
@@ -9151,13 +9219,17 @@
       "meta": {
         "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
+        "contract": "ui/endpoint-card",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "REST API endpoint listing in API reference",
           "Webhook endpoint configuration display",
@@ -9179,7 +9251,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Key-value environment variable editor with secret masking.",
-      "docs": "Use it for: Environment variable editor in admin panels, Secret configuration with masked values, Feature flag overrides in development environments, API key management interface, Deployment configuration editor.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add env-editor",
+      "docs": "Use it for: Environment variable editor in admin panels, Secret configuration with masked values, Feature flag overrides in development environments, API key management interface, Deployment configuration editor.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add env-editor",
       "files": [
         {
           "path": "components/registry/n3-brand/env-editor.tsx",
@@ -9190,13 +9262,17 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
+        "contract": "ui/env-editor",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Says so when it is empty"
+          "Says so when it is empty",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Environment variable editor in admin panels",
           "Secret configuration with masked values",
@@ -9523,7 +9599,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Feature flag row with name, description, environment toggles (dev/staging/production), and rollout percentage slider. Used in the Nyuchi Console feature management dashboard.",
-      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add feature-flag-toggle",
+      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add feature-flag-toggle",
       "files": [
         {
           "path": "components/registry/n3-brand/feature-flag-toggle.tsx",
@@ -9534,9 +9610,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/feature-flag-toggle",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "sm", "lg"]
       },
@@ -9837,7 +9920,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Health dashboard page. Vitals overview, activity rings, medication reminders, upcoming appointments, health score. Competitors: Apple Health, MyFitnessPal, Babylon.",
-      "docs": "Use it for: health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add health-dashboard-page",
+      "docs": "Use it for: health.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add health-dashboard-page",
       "files": [
         {
           "path": "components/registry/n6-pages/health-dashboard-page.tsx",
@@ -9854,15 +9937,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/health-dashboard-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default", "loading"]
       },
@@ -9879,7 +9966,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Encrypted health record summary card showing recent visits, active prescriptions, allergies, and conditions. Data sourced from the sovereign Digital Twin pod — NEVER from Supabase. Respects Covenant One.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add health-record-summary",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add health-record-summary",
       "files": [
         {
           "path": "components/registry/n3-brand/health-record-summary.tsx",
@@ -9890,9 +9977,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/health-record-summary",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default"]
       },
@@ -10109,7 +10203,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Infrastructure monitoring page. Service health grid, deployment history, resource utilization gauges, incident timeline. For Nyuchi Web Services ops. Competitors: Datadog, New Relic.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add infrastructure-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add infrastructure-page",
       "files": [
         {
           "path": "components/registry/n6-pages/infrastructure-page.tsx",
@@ -10126,15 +10220,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/infrastructure-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "loading"]
       },
@@ -10499,7 +10597,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Job board/listings page. Search, filters (location, type, salary, industry), list of job cards. Competitors: LinkedIn, Indeed, Glassdoor.",
-      "docs": "Use it for: jobs.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add job-board-page",
+      "docs": "Use it for: jobs.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add job-board-page",
       "files": [
         {
           "path": "components/registry/n6-pages/job-board-page.tsx",
@@ -10516,15 +10614,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/job-board-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["jobs"],
         "variants": ["default", "loading"]
       },
@@ -10541,7 +10643,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Collapsible JSON tree view with syntax coloring and type indicators.",
-      "docs": "Use it for: API response inspection in developer tools, Configuration file previews, Debug data visualization, Schema exploration in admin interfaces, Webhook payload inspection.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add json-viewer",
+      "docs": "Use it for: API response inspection in developer tools, Configuration file previews, Debug data visualization, Schema exploration in admin interfaces, Webhook payload inspection.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add json-viewer",
       "files": [
         {
           "path": "components/registry/n3-brand/json-viewer.tsx",
@@ -10552,9 +10654,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/json-viewer",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "API response inspection in developer tools",
           "Configuration file previews",
@@ -10574,7 +10683,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Column-based board for organizing items by status with drag indicators.",
-      "docs": "Use it for: Task management boards (Trello-style), Content pipeline visualization, Sales opportunity tracking, Applicant tracking boards, Project status swim lanes.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add kanban-board",
+      "docs": "Use it for: Task management boards (Trello-style), Content pipeline visualization, Sales opportunity tracking, Applicant tracking boards, Project status swim lanes.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-workspace.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add kanban-board",
       "files": [
         {
           "path": "components/registry/n3-brand/kanban-board.tsx",
@@ -10585,9 +10694,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/kanban-board",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-workspace.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Task management boards (Trello-style)",
           "Content pipeline visualization",
@@ -11044,7 +11160,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Learning/education page. Course content, lesson progress, quiz area, notes. Competitors: Duolingo, Coursera, Khan Academy.",
-      "docs": "Use it for: shamwari, lingo.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add learning-page",
+      "docs": "Use it for: shamwari, lingo.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add learning-page",
       "files": [
         {
           "path": "components/registry/n6-pages/learning-page.tsx",
@@ -11061,15 +11177,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/learning-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["shamwari", "lingo"],
         "variants": ["default", "loading"]
       },
@@ -11179,7 +11299,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Scrollable filterable log output with severity coloring and auto-scroll.",
-      "docs": "Use it for: Application log streaming in developer console, Error log investigation with filtering, Audit trail display with severity indicators, Deployment log viewer with auto-scroll, Real-time server log monitoring.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add log-viewer",
+      "docs": "Use it for: Application log streaming in developer console, Error log investigation with filtering, Audit trail display with severity indicators, Deployment log viewer with auto-scroll, Real-time server log monitoring.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add log-viewer",
       "files": [
         {
           "path": "components/registry/n3-brand/log-viewer.tsx",
@@ -11190,9 +11310,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/log-viewer",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Application log streaming in developer console",
           "Error log investigation with filtering",
@@ -11402,7 +11529,7 @@
       "categories": ["pages"],
       "dependencies": [],
       "description": "Logs viewer page. Real-time log stream, severity filters, search, time range, structured log expansion. For Nyuchi Web Services debugging and compliance audit trails.",
-      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add logs-page",
+      "docs": "Use it for: console.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add logs-page",
       "files": [
         {
           "path": "components/registry/n6-pages/logs-page.tsx",
@@ -11419,15 +11546,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "pages",
+        "contract": "ui/logs-page",
         "features": [
           "X-axis page composition",
           "Pure composition — no inline UI",
           "Semantic CSS vars only",
           "Children/slots for content",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "loading"]
       },
@@ -11974,7 +12105,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Medication schedule card with drug name, dosage, timing intervals, adherence tracking, and snooze/take actions. Maps to health.medication_reminder table. Stores reminders in the sovereign Digital Twin pod.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add medication-reminder",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add medication-reminder",
       "files": [
         {
           "path": "components/registry/n3-brand/medication-reminder.tsx",
@@ -11985,9 +12116,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/medication-reminder",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default"]
       },
@@ -12733,7 +12871,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded job application status timeline showing application stages (applied, reviewed, interview, offer, rejected) with timestamps and employer feedback. Gold mineral accent. Used in Jobs dashboard.",
-      "docs": "Use it for: jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, Says so when it is empty.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-application-tracker",
+      "docs": "Use it for: jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, Says so when it is empty, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-application-tracker",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-application-tracker.tsx",
@@ -12750,16 +12888,20 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
+        "contract": "ui/application-tracker",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
           "Failed and not found versions",
-          "Says so when it is empty"
+          "Says so when it is empty",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["jobs"],
         "variants": ["default"]
       },
@@ -14496,6 +14638,29 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
+      "description": "The Mzizi look of what people who build need: code, a key, an endpoint, settings, a flag, data, a schema, logs, and the pages that hold them.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-developer-styles.css",
+          "target": "styles/mzizi/mzizi-developer.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-developer-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Developer Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
       "description": "The Mzizi look of the card that links a television or another screen to a phone: an address to type, a code to read from a sofa, a QR code, and how long is left.",
       "files": [
         {
@@ -15813,7 +15978,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded health overview card composing vitals-display, medication-reminder, and appointment-card primitives with malachite mineral accent. Shows key health metrics, upcoming appointments, and medication schedule at a glance. Sovereign data — all health data stays in the user pod.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-health-dashboard",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-health-dashboard",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-health-dashboard.tsx",
@@ -15830,15 +15995,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
+        "contract": "ui/health-dashboard",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default"]
       },
@@ -15854,6 +16023,29 @@
       ],
       "title": "Mzizi Health Dashboard",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of somebody's health: a visit, what was measured, a medicine, what they feel, a call, and the record and the page that hold them.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-health-styles.css",
+          "target": "styles/mzizi/mzizi-health.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-health-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Health Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -16055,7 +16247,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded job listing card with employer verification badge, salary range, location, skill tags, and apply CTA. Gold mineral accent. Renders inside MziziListView feeds. Appears in Jobs feed, Pulse aggregation, search results, and recommended listings. The job-specific data shape (salary, skills, match score, remote flag) makes this a distinct card type rather than a mzizi-listing-card variant.",
-      "docs": "Use it for: pulse, jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-job-card",
+      "docs": "Use it for: pulse, jobs.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-job-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-job-card.tsx",
@@ -16071,16 +16263,20 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
+        "contract": "ui/job-card",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
           "I18N via Intl formatters",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["pulse", "jobs"],
         "variants": ["default"]
       },
@@ -16209,7 +16405,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded language lesson card for Mukoko Lingo with cobalt mineral accent. Shows lesson title, language pair, progress percentage, streak indicator, difficulty level, and estimated time. Used in Lingo course listings and learning path displays.",
-      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-lesson-card",
+      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-lesson-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-lesson-card.tsx",
@@ -16225,15 +16421,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
+        "contract": "ui/lesson-card",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["lingo"],
         "variants": ["default"]
       },
@@ -17634,7 +17834,7 @@
       "categories": ["brand"],
       "dependencies": [],
       "description": "Branded word/phrase learning card for Mukoko Lingo with cobalt mineral accent. Shows phrase in source and target languages, pronunciation guide, usage example, and practice/audio controls. Part of the commitment to treating African languages as first-class citizens.",
-      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-phrase-card",
+      "docs": "Use it for: lingo.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add mzizi-phrase-card",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-phrase-card.tsx",
@@ -17651,15 +17851,19 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "brand",
+        "contract": "ui/phrase-card",
         "features": [
           "Harness integration (log, motion, LiveRegion)",
           "animStyle with prefersReduced motion check",
           "Mineral-colored accent via brand override",
           "data-slot + data-portal DOM attributes",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["lingo"],
         "variants": ["default"]
       },
@@ -18745,6 +18949,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "What the cards, rows and pages of the Work, Health and Developer families share: the frame, its name and the lines under it, how something stands, figures, short words, and how far something is.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-records-styles.css",
+          "target": "styles/mzizi/mzizi-records.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-records-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Records Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
       "description": "Ticket registration panel — a labelled header, a selectable ticket-tier list, a clamped quantity stepper, and one saturated accent CTA. Tiers render as radios (role=radio / aria-checked) showing name + a price in the event currency (Free for 0) and disable with a Sold out label; the Minus/Plus stepper uses 48px pill targets and clamps to [min, max]. The accent CTA (pill, --brand-accent) shows the running total and a loading spinner. Harness-wired: tier and quantity changes are announced through the live region. Accent defaults to --brand-accent so each app swaps its own mineral.",
@@ -19622,6 +19849,29 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of the small parts every page of a website has: the words at the top of a page or of a band, the trail to the page, and the links to an organization's profiles elsewhere.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-site-styles.css",
+          "target": "styles/mzizi/mzizi-site.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-site-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Site Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["resilience", "primitives"],
       "dependencies": [],
       "description": "DEPRECATED — Loading states are built into each component from Layer 2 up via the loading prop. Every component renders its own shaped skeleton matching its exact proportions. This top-down skeleton set is a legacy pattern. Use <MziziListingCard loading /> instead of <ListingSkeleton />. Will be removed in the next major version.",
@@ -20045,7 +20295,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["A board of tasks"]
       },
       "name": "mzizi-task-column",
@@ -20083,7 +20333,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "A list of tasks",
           "A card on a board",
@@ -21615,6 +21865,29 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
+      "description": "The Mzizi look of work and of learning: a task, a thing to do, time spent, a note, who does it, a job and how far an application is, a lesson and a phrase, and the pages that hold them.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-work-styles.css",
+          "target": "styles/mzizi/mzizi-work.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-work-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Work Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
       "description": "The Mzizi look of a page of work: its search box, its tasks as rows or cards, the columns of a board, its plugins, a panel beside it, a menu, the choice of an icon and a colour, and a button that copies.",
       "files": [
         {
@@ -21774,7 +22047,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Honeycomb node health and earnings display. Shows node type (consumer/business/infrastructure), uptime, storage contributed, NHC earned, and peer count. Used in the Honeycomb network dashboard.",
-      "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add node-status-card",
+      "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add node-status-card",
       "files": [
         {
           "path": "components/registry/n3-brand/node-status-card.tsx",
@@ -21785,9 +22058,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/node-status-card",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["wallet"],
         "variants": ["default", "sm", "lg"]
       },
@@ -21806,7 +22086,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Compact note display with title, excerpt, and timestamp.",
-      "docs": "Use it for: Notes app card list, Quick notes in dashboard widgets, Meeting notes summary display, Bookmark preview cards, Article snippet previews in feeds.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add note-card",
+      "docs": "Use it for: Notes app card list, Quick notes in dashboard widgets, Meeting notes summary display, Bookmark preview cards, Article snippet previews in feeds.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add note-card",
       "files": [
         {
           "path": "components/registry/n3-brand/note-card.tsx",
@@ -21817,13 +22097,17 @@
       "meta": {
         "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
+        "contract": "ui/note-card",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Notes app card list",
           "Quick notes in dashboard widgets",
@@ -21845,7 +22129,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Rich note editing interface with title, body (markdown or rich text), tags, and auto-save indicator. Supports inline images, checklists, and code blocks. The creation/editing counterpart to note-card (display). Reusable in any app that needs structured note capture.",
-      "docs": "Use it for: campfire, novels, planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add note-editor",
+      "docs": "Use it for: campfire, novels, planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add note-editor",
       "files": [
         {
           "path": "components/registry/n3-brand/note-editor.tsx",
@@ -21856,9 +22140,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/note-editor",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["campfire", "novels", "planner"],
         "variants": ["default", "sm", "lg"]
       },
@@ -24832,7 +25123,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "JSON schema tree display with type badges.",
-      "docs": "Use it for: API response schema documentation, Database table schema exploration, GraphQL type browser, JSON data structure explorer, OpenAPI specification viewer.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add schema-viewer",
+      "docs": "Use it for: API response schema documentation, Database table schema exploration, GraphQL type browser, JSON data structure explorer, OpenAPI specification viewer.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add schema-viewer",
       "files": [
         {
           "path": "components/registry/n3-brand/schema-viewer.tsx",
@@ -24843,9 +25134,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/schema-viewer",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "API response schema documentation",
           "Database table schema exploration",
@@ -25600,7 +25898,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Service health status card with name, status dot, uptime, and latency. Extracted from infrastructure-page.",
-      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add service-health-card",
+      "docs": "Use it for: console.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML.\nInstall: npx @nyuchi/mzizi-cli add service-health-card",
       "files": [
         {
           "path": "components/registry/n3-brand/service-health-card.tsx",
@@ -25611,9 +25909,16 @@
       "meta": {
         "a11y": ["Semantic HTML"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/service-health-card",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["console"],
         "variants": ["default", "sm", "lg"]
       },
@@ -26853,7 +27158,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The breadcrumb trail of a marketing page: a labelled <nav> with an ordered list of links, and the matching schema.org BreadcrumbList JSON-LD, both from one `items` array (marketing-site family)"
         ]
@@ -26991,7 +27296,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The <head> metadata of a marketing page: SEO, social cards and JSON-LD (marketing-site family)"
         ]
@@ -27202,7 +27507,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "The eyebrow, serif heading and lead cluster at the top of a marketing section, with the heading level and its visual size set separately (marketing-site family)"
         ]
@@ -27270,7 +27575,7 @@
         ],
         "hasDemo": false,
         "owner": "mzizi",
-        "targets": ["astro", "tsx"],
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "A round icon link to a social profile: the platform is detected from the URL's host and drawn with its glyph and named for assistive technology, with a generic globe for an unknown host (marketing-site family)"
         ]
@@ -28107,7 +28412,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Guided symptom input with body region selector, severity scale, and duration fields. Not a diagnostic tool — produces a structured symptom summary for telemedicine consultations. Used in Health mini-app pre-appointment flow.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add symptom-checker",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add symptom-checker",
       "files": [
         {
           "path": "components/registry/n3-brand/symptom-checker.tsx",
@@ -28118,9 +28423,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/symptom-checker",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default"]
       },
@@ -28255,7 +28567,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Draggable task card for use in kanban boards, task lists, and project management views. Shows title, priority indicator, due date, assignee avatar, labels, and subtask progress. Composable into kanban-board columns, list views, or calendar day slots. A reusable building block for any task-driven interface.",
-      "docs": "Use it for: planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add task-board",
+      "docs": "Use it for: planner.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add task-board",
       "files": [
         {
           "path": "components/registry/n3-brand/task-board.tsx",
@@ -28266,9 +28578,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/task-board",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["planner"],
         "variants": ["default", "sm", "lg"]
       },
@@ -28359,7 +28678,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Video call interface card for virtual consultations. Shows call status, timer, mute/camera toggle, and end call button. Integrates with the Health mini-app and Nyuchi Medical for scheduled and on-demand consultations.",
-      "docs": "Use it for: health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add telemedicine-widget",
+      "docs": "Use it for: health.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add telemedicine-widget",
       "files": [
         {
           "path": "components/registry/n3-brand/telemedicine-widget.tsx",
@@ -28370,9 +28689,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/telemedicine-widget",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default", "sm", "lg"]
       },
@@ -28611,7 +28937,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Elapsed time display with start/stop/pause controls. Shows running timer, accumulated time, and optional description. Used for time tracking on tasks, billable hours in Nyuchi Tools, and focus sessions.",
-      "docs": "Use it for: planner.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add time-tracker",
+      "docs": "Use it for: planner.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add time-tracker",
       "files": [
         {
           "path": "components/registry/n3-brand/time-tracker.tsx",
@@ -28622,9 +28948,16 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
+        "contract": "ui/time-tracker",
+        "features": [
+          "cn() for className composition",
+          "data-slot attribute",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
+        ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["planner"],
         "variants": ["default"]
       },
@@ -28776,7 +29109,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["class-variance-authority"],
       "description": "Checkable task item with priority, due date, and assignee.",
-      "docs": "Use it for: Task management apps (standalone or part of larger workflow), Project milestone tracking, Daily planner apps, Team assignment lists, Onboarding step completion tracking.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add todo-item",
+      "docs": "Use it for: Task management apps (standalone or part of larger workflow), Project milestone tracking, Daily planner apps, Team assignment lists, Onboarding step completion tracking.\nVariants: default, outline, ghost, destructive.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add todo-item",
       "files": [
         {
           "path": "components/registry/n3-brand/todo-item.tsx",
@@ -28791,13 +29124,17 @@
           "Try again keeps the keyboard in place"
         ],
         "collection": "primitives",
+        "contract": "ui/todo-item",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-work.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Task management apps (standalone or part of larger workflow)",
           "Project milestone tracking",
@@ -29874,7 +30211,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": ["recharts"],
       "description": "Health metrics visualization showing blood pressure, heart rate, BMI, temperature, and custom vitals. Chart-based trend view with mineral-colored ranges (normal=malachite, warning=gold, critical=terracotta). Data from sovereign pod.",
-      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add vitals-display",
+      "docs": "Use it for: health.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute, Says so when it is empty, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add vitals-display",
       "files": [
         {
           "path": "components/registry/n3-brand/vitals-display.tsx",
@@ -29885,13 +30222,17 @@
       "meta": {
         "a11y": ["ARIA attributes", "Keyboard accessible"],
         "collection": "primitives",
+        "contract": "ui/vitals-display",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Says so when it is empty"
+          "Says so when it is empty",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-health.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": ["health"],
         "variants": ["default"]
       },
@@ -30074,7 +30415,7 @@
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "Webhook endpoint configuration display with status.",
-      "docs": "Use it for: Webhook endpoint configuration in integrations, Event subscription management, Webhook delivery status monitoring, Third-party integration setup, Event-driven workflow configuration.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add webhook-card",
+      "docs": "Use it for: Webhook endpoint configuration in integrations, Event subscription management, Webhook delivery status monitoring, Third-party integration setup, Event-driven workflow configuration.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute, Failed and not found versions, In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css, In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up.\nAccessibility: Semantic HTML, Try again keeps the keyboard in place.\nInstall: npx @nyuchi/mzizi-cli add webhook-card",
       "files": [
         {
           "path": "components/registry/n3-brand/webhook-card.tsx",
@@ -30085,13 +30426,17 @@
       "meta": {
         "a11y": ["Semantic HTML", "Try again keeps the keyboard in place"],
         "collection": "primitives",
+        "contract": "ui/webhook-card",
         "features": [
           "cn() for className composition",
           "data-slot attribute",
-          "Failed and not found versions"
+          "Failed and not found versions",
+          "In Rust and Astro it is one part with no styling class: the look is in styles/pattern/mzizi-developer.css",
+          "In Rust and Astro it has a version for data that is on its way, is missing or failed, and the rest of the page stays up"
         ],
         "hasDemo": true,
         "owner": "mzizi",
+        "targets": ["astro", "rs", "tsx"],
         "useCases": [
           "Webhook endpoint configuration in integrations",
           "Event subscription management",

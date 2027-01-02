@@ -1,0 +1,37 @@
+---
+/**
+ * ApiExplorerPage — The page where an API is tried: the list of what it can be asked,
+ * what to send, and what came back.
+ *
+ * The markup is the Rust build's own (`api-explorer-page.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/api-explorer-page.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-developer.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** What it can be asked. `current` is the one that is open. */
+  endpoints?: { method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; path: string; href: string; current?: boolean }[];
+  /** The page's `<h1>`. */
+  title?: string;
+  /** One line about it. */
+  description?: string;
+  /** The shell round it has the page's `<main>` already. */
+  inShell?: boolean;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `endpoints` ("Endpoints"), `noEndpoints` ("Nothing to ask yet"), `signIn` ("Sign in"), `request` ("Request"), `response` ("Response"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const slots = await filled(Astro.slots, ["auth", "request", "response", "default", "actions"]);
+const html = draw("api-explorer-page", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

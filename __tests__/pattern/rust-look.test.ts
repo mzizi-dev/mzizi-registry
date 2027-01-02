@@ -15,15 +15,19 @@ const ROOT = path.resolve(__dirname, "../..");
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
 
 /** No sheet names these yet. Give one its rules in its family's sheet, then take it off. Never add one. */
-const WAITING = [
-  "chart",
-];
+const WAITING = ["chart"];
 
 /** These look right with no rule of their own. */
 const NEEDS_NONE: Record<string, string> = {
   "app-money": "an amount in a run of text, which takes the text's own style",
+  "job-board-page": "a page whose search, list and cards bring their own look",
+  "site-head-meta": "what belongs in a page's head, which nobody sees",
+  "discover-meta": "the same, for a Discover page",
   "site-icon": "an SVG that carries its size and stroke as attributes",
 };
+
+/** `record::card("article", …)` is the frame that `mzizi-records.css` draws, whatever is in it. */
+const FRAMED = /\bcard\(\s*"[a-z]+",\s*"[\w-]+"/;
 
 /** What the crate compiles: a committed copy of each component's registry file, held by `rust:generate:check`. */
 const GENERATED = "mzizi-rs/crates/mzizi-roots/src/generated";
@@ -55,7 +59,16 @@ const parts = readdirSync(path.join(ROOT, GENERATED))
     );
     // `slot("card", …)`: a component's own helper for an element with a slot.
     for (const m of code.matchAll(/\bslot\(\s*"([\w-]+)"/g)) slots.add(m[1]!);
-    return { name: path.basename(file, ".rs"), slots: [...slots] };
+    // `card("article", "…")` and `page.node("…", …)`: the frames of `mzizi-roots/src/record.rs`.
+    for (const m of code.matchAll(
+      /\bcard\(\s*"[a-z]+",\s*"([\w-]+)"|\bpage\s*\.node\(\s*"([\w-]+)"/g,
+    ))
+      slots.add((m[1] ?? m[2])!);
+    return {
+      name: path.basename(file, ".rs"),
+      slots: [...slots],
+      framed: FRAMED.test(code),
+    };
   })
   .filter((p) => p.slots.length > 0);
 
@@ -70,7 +83,10 @@ describe("every class-free Rust part has a look", () => {
   test("the parts no sheet names are the ones listed here", () => {
     const bare = parts
       .filter(
-        (p) => !(p.name in NEEDS_NONE) && !p.slots.some((s) => named.has(s)),
+        (p) =>
+          !(p.name in NEEDS_NONE) &&
+          !p.framed &&
+          !p.slots.some((s) => named.has(s)),
       )
       .map((p) => p.name)
       .sort();

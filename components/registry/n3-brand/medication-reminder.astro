@@ -1,0 +1,52 @@
+---
+/**
+ * MedicationReminder — A medicine to take: what, how much and when, and buttons to say
+ * that it was taken, to be asked again later, or to leave it out.
+ *
+ * The markup is the Rust build's own (`medication-reminder.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/medication-reminder.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-health.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The medicine. */
+  name: string;
+  /** How much, as it was prescribed. It is never worked out or rounded. */
+  dosage: string;
+  /** When, as the reader writes it. */
+  scheduledTime: string;
+  /** The same for a machine. */
+  datetime?: string;
+  /** How often: "twice a day". */
+  frequency?: string;
+  /** How: "with food". */
+  instructions?: string;
+  /** What the person did about it. */
+  done?: "waiting" | "taken" | "skipped";
+  /** When it was taken, in short words. */
+  takenAt?: string;
+  /** How much of it was taken so far, out of 100. */
+  adherenceRate?: number;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `take` ("I took it"), `snooze` ("Ask me later"), `skip` ("Leave it out"), `undo` ("Take that back"), `taken` ("Taken"), `takenAt` ("Taken at {when}"), `skipped` ("Left out"), `soFar` ("Taken so far"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("medication-reminder", Astro.props);
+---
+
+<Fragment set:html={html} />

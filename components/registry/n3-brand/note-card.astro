@@ -1,0 +1,41 @@
+---
+/**
+ * NoteCard — A note in a list: its name, its first lines and when it was written.
+ *
+ * The markup is the Rust build's own (`note-card.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/note-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it is called. */
+  title: string;
+  /** Its first lines. The writer's own line breaks are kept. */
+  content?: string;
+  /** When it was written, in short words. */
+  timestamp?: string;
+  /** The same for a machine. */
+  datetime?: string;
+  /** Its own page. */
+  href?: string;
+  /** A mineral for the edge round the card. Without it there is no edge. */
+  color?: "none" | "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta";
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("note-card", Astro.props);
+---
+
+<Fragment set:html={html} />

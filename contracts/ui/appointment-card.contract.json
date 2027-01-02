@@ -1,0 +1,328 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/appointment-card",
+  "title": "AppointmentCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A visit to somebody who looks after one's health: with whom, when and where, how it stands, and what can still be done about it.",
+  "implementations": {
+    "astro": {
+      "registry": "appointment-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/AppointmentCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "appointment-card",
+      "identity": "contract"
+    },
+    "related": ["appointment-card"]
+  },
+  "props": [
+    {
+      "name": "providerName",
+      "type": "string",
+      "required": true,
+      "description": "Whom it is with."
+    },
+    {
+      "name": "providerAvatar",
+      "type": "string",
+      "required": false,
+      "description": "Their picture."
+    },
+    {
+      "name": "specialty",
+      "type": "string",
+      "required": false,
+      "description": "What they do."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true,
+      "description": "The day, in the reader's language."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "description": "The time, as the reader writes it."
+    },
+    {
+      "name": "datetime",
+      "type": "string",
+      "required": false,
+      "description": "Both for a machine."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "required": false,
+      "description": "Where it is, or how to get there."
+    },
+    {
+      "name": "status",
+      "type": "\"scheduled\" | \"confirmed\" | \"in-progress\" | \"completed\" | \"cancelled\"",
+      "required": false,
+      "default": "scheduled",
+      "values": [
+        "scheduled",
+        "confirmed",
+        "in-progress",
+        "completed",
+        "cancelled"
+      ],
+      "description": "How it stands. It is always a word."
+    },
+    {
+      "name": "type",
+      "type": "\"in-person\" | \"telemedicine\"",
+      "required": false,
+      "default": "in-person",
+      "values": ["in-person", "telemedicine"],
+      "description": "Whether it is in a place or a call."
+    },
+    {
+      "name": "joinHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the call is. The button that joins is then a link to it."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `when` (\"{date}, {time}\"), `call` (\"Video call\"), `join` (\"Join the call\"), `checkIn` (\"Say you are here\"), `move` (\"Move\"), `cancel` (\"Cancel\"), `scheduled` (\"Asked for\"), `confirmed` (\"Confirmed\"), `in-progress` (\"Going on now\"), `completed` (\"Over\"), `cancelled` (\"Cancelled\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Only what can still be done has a button: a visit that is over or called off has none.",
+    "How it stands is a word, and the colour repeats it.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "specialty": "General practice",
+        "date": "Thursday 14 January",
+        "time": "10:30",
+        "datetime": "2027-01-14T10:30:00+02:00",
+        "location": "Parirenyatwa, ward 4",
+        "status": "confirmed",
+        "action": "/visits/5"
+      }
+    },
+    "call": {
+      "description": "It is a call.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "date": "Thursday 14 January",
+        "time": "10:30",
+        "type": "telemedicine",
+        "status": "in-progress",
+        "joinHref": "/calls/5",
+        "action": "/visits/5"
+      }
+    },
+    "over": {
+      "description": "It is over: nothing can be done about it.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "date": "4 January",
+        "status": "completed",
+        "action": "/visits/5"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "providerName": "Dr. Rudo Banda",
+        "date": "14 Ndira",
+        "time": "10:30",
+        "status": "confirmed",
+        "action": "/visits/5",
+        "words": {
+          "confirmed": "Zvasimbiswa",
+          "cancel": "Kanzura",
+          "when": "{date}, na {time}"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading"],
+    "keyboard": ["Tab reaches what can be done, the one most wanted first."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "cobalt", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"appointment-card\"\n  when default shows h3 \"Dr. Rudo Banda\"\n  when default shows span \"Confirmed\"\n  when default shows time \"Thursday 14 January, 10:30\"\n  when default shows button \"Say you are here\"\n  when default shows button \"Move\"\n  when default shows button \"Cancel\"\n  when call shows a \"Join the call\"\n  when over shows span \"Over\"\n  when language shows button \"Kanzura\"\nend",
+  "checks": [
+    {
+      "say": "When, for a machine.",
+      "select": "time[datetime=\"2027-01-14T10:30:00+02:00\"]",
+      "count": 1
+    },
+    {
+      "say": "A call is joined by a link, so it opens with no script.",
+      "state": "call",
+      "select": "a[href=\"/calls/5\"]",
+      "count": 1
+    },
+    {
+      "say": "One that goes on can't be called off.",
+      "state": "call",
+      "select": "button",
+      "absent": true
+    },
+    {
+      "say": "One that is over has nothing to press.",
+      "state": "over",
+      "select": "button, a",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"appointment-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This visit"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"appointment-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This visit"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"appointment-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

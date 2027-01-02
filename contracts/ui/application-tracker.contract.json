@@ -1,0 +1,320 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/application-tracker",
+  "title": "ApplicationTracker",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "How far a job application is: each stage with its day and a note, and where it is now.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-application-tracker",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ApplicationTracker.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-application-tracker",
+      "identity": "contract"
+    },
+    "related": ["mzizi-application-tracker"]
+  },
+  "props": [
+    {
+      "name": "jobTitle",
+      "type": "string",
+      "required": true,
+      "description": "The job."
+    },
+    {
+      "name": "company",
+      "type": "string",
+      "required": true,
+      "description": "Who offers it."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "The application's own page."
+    },
+    {
+      "name": "stages",
+      "type": "{ stage: \"applied\" | \"reviewed\" | \"interview\" | \"offer\" | \"rejected\" | \"withdrawn\"; date?: string; note?: string; active?: boolean }[]",
+      "required": true,
+      "description": "The stages, in their order. `active` is the one it is at."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No news yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "Each step of the application shows up here.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `steps` (\"Stages\"), `done` (\"done\"), `ahead` (\"not yet\"), `applied` (\"Applied\"), `reviewed` (\"Reviewed\"), `interview` (\"Interview\"), `offer` (\"Offer\"), `rejected` (\"Not this time\"), `withdrawn` (\"Withdrawn\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The stages are a list in their order. The one it is at is marked for the eye and for a screen reader.",
+    "An application that ended says so in quiet words, and no stage after it is drawn as still to come.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "jobTitle": "Farm manager",
+        "company": "Mazowe Citrus",
+        "href": "/applications/3",
+        "stages": [
+          {
+            "stage": "applied",
+            "date": "4 January"
+          },
+          {
+            "stage": "reviewed",
+            "date": "7 January"
+          },
+          {
+            "stage": "interview",
+            "date": "14 January",
+            "note": "At the farm, 10:00. Ask for Mrs Dube.",
+            "active": true
+          },
+          {
+            "stage": "offer"
+          }
+        ]
+      }
+    },
+    "ended": {
+      "description": "The answer was no.",
+      "props": {
+        "jobTitle": "Driver",
+        "company": "Kuda Transport",
+        "stages": [
+          {
+            "stage": "applied",
+            "date": "4 January"
+          },
+          {
+            "stage": "rejected",
+            "date": "9 January",
+            "active": true
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No news yet.",
+      "props": {
+        "jobTitle": "Driver",
+        "company": "Kuda Transport",
+        "stages": []
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "jobTitle": "Mutyairi",
+        "company": "Kuda Transport",
+        "stages": [
+          {
+            "stage": "applied",
+            "date": "4 Ndira",
+            "active": true
+          }
+        ],
+        "words": {
+          "applied": "Zvatumirwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "list"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": ["aria-current=\"step\" is on the stage it is at."],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"mzizi-application-tracker\"\n  when default shows h3 \"Farm manager\"\n  when default shows li \"Interview\"\n  when default shows p \"At the farm, 10:00.\"\n  when ended shows li \"Not this time\"\n  when empty shows h4 \"No news yet\"\n  when language shows li \"Zvatumirwa\"\nend",
+  "checks": [
+    {
+      "say": "Every stage is in the list.",
+      "select": "ol[aria-label=\"Stages\"] > li",
+      "count": 4
+    },
+    {
+      "say": "Where it is now is said.",
+      "select": "li[aria-current=\"step\"][data-stands=\"now\"]",
+      "count": 1,
+      "text": "Interview"
+    },
+    {
+      "say": "A stage still to come says so.",
+      "select": "li[data-stands=\"ahead\"] > div > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "not yet"
+    },
+    {
+      "say": "A no is an end, and not a stage that is still to come.",
+      "state": "ended",
+      "select": "li[data-stands=\"ended\"]",
+      "count": 1
+    },
+    {
+      "say": "With no news there is no list.",
+      "state": "empty",
+      "select": "ol",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"mzizi-application-tracker\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The steps"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"mzizi-application-tracker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The steps"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"mzizi-application-tracker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

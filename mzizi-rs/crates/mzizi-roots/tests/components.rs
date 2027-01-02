@@ -712,11 +712,26 @@ const CLOSED: &[&str] = &[
     "tone",
     "space",
     "level",
+    "locale",
     "as",
     "mediaPosition",
     "orientation",
     "service",
     "mineral",
+    "clock",
+    "color",
+    "currency",
+    "difficulty",
+    "done",
+    "kind",
+    "method",
+    "priority",
+    "region",
+    "severity",
+    "stage",
+    "status",
+    "state",
+    "trend",
     "type",
     "enctype",
 ];
@@ -808,11 +823,11 @@ fn asked_cases() -> Vec<Case> {
             );
         }
         for (state, body) in &states {
-            out.push(case(
-                registry,
-                leak(state),
-                asked::render(registry, body).unwrap(),
-            ));
+            let html = asked::render(registry, body).unwrap();
+            // An address that is none draws nothing, so there is no text in it to escape.
+            if state != "escaped-text" || !html.is_empty() {
+                out.push(case(registry, leak(state), html));
+            }
         }
     }
     out

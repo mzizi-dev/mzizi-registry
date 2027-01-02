@@ -238,6 +238,7 @@ fn unstyled(contract: &str) -> String {
         .filter(|line| {
             ![
                 " class has ",
+                " class is ",
                 "class contains",
                 "class not contains",
                 " min_height ",
@@ -285,12 +286,25 @@ fn run_check(name: &str, contract: &Value, case: &Case, check: &Value) {
         return;
     }
     for state in state_names(contract, check["state"].as_str()) {
-        let root = case
-            .state(&state)
-            .unwrap_or_else(|e| panic!("{name}: check `{say}`: {e}"));
-        let hits = select(root, selector).unwrap_or_else(|e| {
-            panic!("{name}: check `{say}` cannot be evaluated (RFC-0006 FM-12): {e}")
-        });
+        let Some((_, rendered)) = case.states.iter().find(|(n, _)| *n == state) else {
+            // A state that draws nothing holds no element, so what must be absent is.
+            assert!(
+                check["state"] == "*" && check["absent"] == true,
+                "{name}: check `{say}`: no `{state}` state is rendered"
+            );
+            continue;
+        };
+        // A part that goes into a page's head, or that brings data for a search engine, has more
+        // than one element at the top.
+        let hits: Vec<_> = rendered
+            .roots
+            .iter()
+            .flat_map(|root| {
+                select(root, selector).unwrap_or_else(|e| {
+                    panic!("{name}: check `{say}` cannot be evaluated (RFC-0006 FM-12): {e}")
+                })
+            })
+            .collect();
         if let Some(n) = check["count"].as_u64() {
             assert_eq!(hits.len() as u64, n, "{name} [{state}]: {say}");
         }

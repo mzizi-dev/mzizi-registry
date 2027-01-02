@@ -1,0 +1,299 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/code-block",
+  "title": "CodeBlock",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A piece of code to read: its file, its language and its lines with their numbers. It scrolls sideways on its own, never the page.",
+  "implementations": {
+    "astro": {
+      "registry": "code-block",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/CodeBlock.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "code-block",
+      "identity": "contract"
+    },
+    "related": ["code-block"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "code",
+      "description": "Unique on the page: the button that copies finds the code by it."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "required": false,
+      "description": "The code."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "description": "The language it is in, in words."
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "required": false,
+      "description": "The file it is from."
+    },
+    {
+      "name": "showLineNumbers",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Each line has its number. They are never copied with the code."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No code yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `code` (\"Code\"), `copy` (\"Copy the code\"), `copied` (\"Copied\"), `copyRefused` (\"Selected. Copy it with your keyboard.\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A long line scrolls inside the block, and the page never moves sideways.",
+    "The numbers are drawn and are no text, so they are not copied and not read out.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "hello",
+        "code": "fn main() {\n    println!(\"Mhoro\");\n}\n",
+        "language": "Rust",
+        "filename": "src/main.rs"
+      }
+    },
+    "plain": {
+      "description": "No file and no numbers.",
+      "props": {
+        "id": "c2",
+        "code": "npx mz add card",
+        "language": "Shell",
+        "showLineNumbers": false
+      }
+    },
+    "markup": {
+      "description": "Code that holds markup stays text.",
+      "props": {
+        "id": "c3",
+        "code": "<b onclick=\"x()\">no</b>"
+      }
+    },
+    "empty": {
+      "description": "No code.",
+      "props": {
+        "code": ""
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "id": "c4",
+        "code": "1 + 1",
+        "words": {
+          "copy": "Kopa kodhi"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region"],
+    "keyboard": ["Tab reaches the code; the arrow keys scroll it."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.10", "2.1.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--ring`. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the button that copies, which is not shown."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"code-block\"\n  when default shows span \"src/main.rs\"\n  when default shows span \"Rust\"\n  when default shows code \"println!\"\n  when empty shows h3 \"No code yet\"\nend",
+  "checks": [
+    {
+      "say": "Each line is a line.",
+      "select": "code > [data-slot=\"code-line\"]",
+      "count": 3
+    },
+    {
+      "say": "The code can be scrolled with the keyboard, and has a name.",
+      "select": "pre[role=\"region\"][tabindex=\"0\"][aria-label=\"src/main.rs\"]",
+      "count": 1
+    },
+    {
+      "say": "A button that needs a script is hidden without one.",
+      "select": "[data-slot=\"mzizi-copy-button\"][hidden][data-target=\"hello\"]",
+      "count": 1
+    },
+    {
+      "say": "Numbers only where they are asked for.",
+      "state": "plain",
+      "select": "pre[data-numbers]",
+      "absent": true
+    },
+    {
+      "say": "Markup in the code is never run.",
+      "state": "markup",
+      "select": "b",
+      "absent": true
+    },
+    {
+      "say": "The button that copies speaks the reader's language.",
+      "state": "language",
+      "select": "button[aria-label=\"Kopa kodhi\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"code-block\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The code"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"code-block\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The code"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"code-block\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The button that copies is hidden until the script of `mzizi-copy-button` shows it. Without that script the text is selected by hand.",
+    "It colors no words of the language.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

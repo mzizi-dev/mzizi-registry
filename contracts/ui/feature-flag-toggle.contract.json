@@ -1,0 +1,295 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/feature-flag-toggle",
+  "title": "FeatureFlagToggle",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A feature that can be on or off in each place an app runs, and for how many of the people.",
+  "implementations": {
+    "astro": {
+      "registry": "feature-flag-toggle",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/FeatureFlagToggle.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "feature-flag-toggle",
+      "identity": "contract"
+    },
+    "related": ["feature-flag-toggle"]
+  },
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The feature."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "required": false,
+      "description": "What it does."
+    },
+    {
+      "name": "environments",
+      "type": "{ id: string; name?: string; on: boolean }[]",
+      "required": true,
+      "description": "Where it runs and whether it is on there."
+    },
+    {
+      "name": "rolloutPct",
+      "type": "number",
+      "required": false,
+      "description": "For how many of 100 people it is on."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `on` (\"On\"), `off` (\"Off\"), `rolloutLabel` (\"People who have it\"), `rollout` (\"On for {n} of 100 people\"), `save` (\"Save\"), `dev` (\"Development\"), `staging` (\"Staging\"), `production` (\"Production\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A switch sends what it should become, so two presses in a row never undo each other.",
+    "On and off are words, and the switch repeats them.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "name": "new-checkout",
+        "summary": "The shorter way to pay.",
+        "action": "/flags/7",
+        "rolloutPct": 25,
+        "environments": [
+          {
+            "id": "dev",
+            "on": true
+          },
+          {
+            "id": "staging",
+            "on": true
+          },
+          {
+            "id": "production",
+            "on": false
+          }
+        ]
+      }
+    },
+    "read-only": {
+      "description": "It can be read and not changed.",
+      "props": {
+        "name": "new-checkout",
+        "rolloutPct": 25,
+        "environments": [
+          {
+            "id": "production",
+            "on": true
+          }
+        ]
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "name": "new-checkout",
+        "action": "/flags/7",
+        "environments": [
+          {
+            "id": "production",
+            "on": true
+          }
+        ],
+        "words": {
+          "production": "Chaiyo",
+          "on": "Yakabatidzwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "list", "switch"],
+    "keyboard": ["Space or Enter turns one on or off."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": ["aria-checked says whether it is on."],
+    "wcag": ["1.4.1", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"feature-flag-toggle\"\n  when default shows h3 \"new-checkout\"\n  when default shows li \"Development\"\n  when default shows button \"Save\"\n  when read-only shows span \"On\"\n  when read-only shows p \"On for 25 of 100 people\"\n  when language shows li \"Chaiyo\"\n  when language shows button \"Yakabatidzwa\"\nend",
+  "checks": [
+    {
+      "say": "Each is a switch that says which feature and where.",
+      "select": "button[role=\"switch\"][aria-checked=\"false\"][aria-label=\"new-checkout, Production\"]",
+      "count": 1
+    },
+    {
+      "say": "It sends what it should become.",
+      "select": "button[role=\"switch\"][name=\"on\"][value=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "For how many people has a label.",
+      "select": "label > input[type=\"number\"][min=\"0\"][max=\"100\"][value=\"25\"]",
+      "count": 1
+    },
+    {
+      "say": "With nowhere to send it, there is no switch.",
+      "state": "read-only",
+      "select": "button, form",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"feature-flag-toggle\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This feature"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"feature-flag-toggle\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This feature"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"feature-flag-toggle\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}
