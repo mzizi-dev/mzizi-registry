@@ -25,6 +25,8 @@ mod asked;
 mod events;
 #[path = "common/families.rs"]
 mod families;
+#[path = "common/family.rs"]
+mod family;
 
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
@@ -517,44 +519,18 @@ fn money_cases() -> Vec<Case> {
 }
 
 /// The same props with the probe in every text. What picks a value, a picture or a day stays.
-fn probed(name: &str, value: &Value) -> Value {
+fn probed_by_name(name: &str, value: &Value) -> Value {
     const KEPT: &[&str] = &[
-        "activity",
-        "align",
-        "as",
-        "currency",
-        "ecc",
-        "from",
-        "icon",
-        "kind",
-        "layout",
-        "level",
-        "links",
-        "locale",
-        "mediaPosition",
-        "mineral",
-        "orientation",
-        "privacy",
-        "service",
-        "side",
-        "size",
-        "space",
-        "status",
-        "tone",
-        "trend",
-        "variant",
+        "activity", "align", "currency", "ecc", "from", "icon", "kind", "layout", "links",
+        "locale", "privacy", "size", "status", "trend", "variant",
     ];
     match value {
-        Value::String(text)
-            if KEPT.contains(&name) || (text.starts_with("202") && name != "datetime") =>
-        {
-            value.clone()
-        }
+        Value::String(text) if KEPT.contains(&name) || text.starts_with("202") => value.clone(),
         Value::String(_) => PROBE.into(),
-        Value::Array(list) => list.iter().map(|v| probed(name, v)).collect(),
+        Value::Array(list) => list.iter().map(|v| probed_by_name(name, v)).collect(),
         Value::Object(pairs) => pairs
             .iter()
-            .map(|(k, v)| (k.clone(), probed(k, v)))
+            .map(|(k, v)| (k.clone(), probed_by_name(k, v)))
             .collect::<serde_json::Map<_, _>>()
             .into(),
         _ => value.clone(),
@@ -573,11 +549,11 @@ fn event_cases() -> Vec<Case> {
         let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
         let mut states = contract["states"].as_object().unwrap().clone();
         // The default state, with the texts that only another state has.
-        let mut escaped = probed("", &states["default"]["props"]);
+        let mut escaped = probed_by_name("", &states["default"]["props"]);
         for state in states.values() {
             for (name, value) in state["props"].as_object().into_iter().flatten() {
                 if (value.is_string() || value.is_object()) && escaped[name].is_null() {
-                    escaped[name] = probed(name, value);
+                    escaped[name] = probed_by_name(name, value);
                 }
             }
         }
@@ -620,7 +596,7 @@ fn event_cases() -> Vec<Case> {
 
 /// Every state the contracts of the Actions, Forms and Feedback parts declare, and one more for each
 /// with the probe in every text.
-fn family_cases() -> Vec<Case> {
+fn form_cases() -> Vec<Case> {
     /// The probe in place of every text, except where a word picks a look or is a date.
     fn probe(name: &str, value: &Value) -> Value {
         match value {
@@ -689,6 +665,109 @@ fn family_cases() -> Vec<Case> {
     out
 }
 
+/// What a contract's props name and do not write as text: a choice, an icon, a day, and the
+/// markup of a slot.
+const NAMES: &[&str] = &[
+    "accent",
+    "assurance",
+    "checkedAt",
+    "code",
+    "detailIcon",
+    "drawer",
+    "icon",
+    "layout",
+    "locale",
+    "panel",
+    "part",
+    "rarity",
+    "sidebarWidth",
+    "size",
+    "state",
+    "status",
+    "tier",
+    "tone",
+    "type",
+    "variant",
+    "view",
+];
+
+/// The same, in the contracts of what stands over a page, on it, and in Discover.
+const CLOSED: &[&str] = &[
+    "side",
+    "align",
+    "icon",
+    "variant",
+    "size",
+    "layout",
+    "tone",
+    "space",
+    "level",
+    "as",
+    "mediaPosition",
+    "orientation",
+    "service",
+    "mineral",
+];
+
+/// The same props with the probe in every text, except what `names` names.
+fn probed(value: &Value, names: &[&str]) -> Value {
+    match value {
+        Value::String(_) => json!(PROBE),
+        Value::Array(items) => items.iter().map(|item| probed(item, names)).collect(),
+        Value::Object(fields) => fields
+            .iter()
+            .map(|(name, value)| {
+                let kept = names.contains(&name.as_str()) && value.is_string();
+                let value = if kept {
+                    value.clone()
+                } else {
+                    probed(value, names)
+                };
+                (name.clone(), value)
+            })
+            .collect(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of the navigation and the account parts declare, and the first of them
+/// again with the probe in every text. `__tests__/astro/payment-parity.test.ts` holds the Astro
+/// builds to the same goldens.
+fn family_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, contract) in family::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let mut props = probed(&states["default"]["props"], NAMES);
+        // Where the first state says nothing of its own.
+        let words: &[&str] = match *registry {
+            "app-pagination" => &["noun"],
+            "app-switcher" => &["label", "hereLabel"],
+            "mzizi-connection-notice" => &["message", "onlineMessage", "closeLabel"],
+            "mzizi-error-page" => &["title", "message", "homeLabel"],
+            "mzizi-verified-badge" => &["label", "ariaLabel"],
+            _ => &[],
+        };
+        for name in words {
+            props[name] = json!(PROBE);
+        }
+        let probe = json!({ "props": props });
+        states.insert("escaped-text".to_owned(), probe);
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                family::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
 /// Every state the contracts of these parts declare, and one more with the probe in every text. A part
 /// with no text of its own has no such state.
 fn asked_cases() -> Vec<Case> {
@@ -709,7 +788,7 @@ fn asked_cases() -> Vec<Case> {
             .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
         let mut states = contract["states"].as_object().unwrap().clone();
         let default = states["default"].clone();
-        let probe = probed("", &default["props"]);
+        let probe = probed(&default["props"], CLOSED);
         if probe.to_string().contains("ünï") {
             states.insert(
                 "escaped-text".to_owned(),
@@ -746,6 +825,7 @@ fn all_cases() -> Vec<Case> {
     all.extend(markdown_cases());
     all.extend(money_cases());
     all.extend(event_cases());
+    all.extend(form_cases());
     all.extend(asked_cases());
     all.extend(family_cases());
     all.extend(section_error_cases());

@@ -36,6 +36,7 @@ import {
   REQUEST_URL,
   loadContracts,
 } from "../contracts/contract-files";
+import { dress } from "../contracts/sheet-heights";
 
 const all: Contract[] = loadContracts();
 
@@ -179,7 +180,11 @@ describe.each(contracts.map((c) => [c.name, c] as const))(
     });
 
     test("every clause holds", () => {
-      expect(evaluateClauses(c, rendered)).toEqual([]);
+      // A build with no class gets its heights from styles/pattern/, so those count.
+      const dressed = Object.fromEntries(
+        Object.entries(rendered).map(([state, html]) => [state, dress(html)]),
+      );
+      expect(evaluateClauses(c, dressed)).toEqual([]);
     });
 
     test("every check holds", () => {

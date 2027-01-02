@@ -48,6 +48,8 @@ export interface HeaderAction {
   label?: string
   /** Marks the button for the page being shown. */
   active?: boolean
+  /** Left out under 48rem: a phone has it as the round button beside its menu, and the name keeps its line. */
+  wide?: boolean
 }
 
 /** The icon group, always in this order. Leave out what the product does not have. */
@@ -77,6 +79,8 @@ export interface PillAction {
   href?: string
   /** Marks the button for the page being shown. */
   active?: boolean
+  /** Left out under 48rem, where a phone has it beside its menu. */
+  wide?: boolean
   avatarUrl?: string
   unread?: number
 }
@@ -168,6 +172,7 @@ function IconGroup({
             "relative flex size-[45px] cursor-pointer items-center justify-center rounded-full text-background transition-colors",
             // Plain icons on one capsule: only the current one, or the one under a pointer, is filled.
             action.active ? "bg-background/25" : "hover:bg-background/20",
+            action.wide && "max-md:hidden",
             CAPSULE_FOCUS
           ),
         }

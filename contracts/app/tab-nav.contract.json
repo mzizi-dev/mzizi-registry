@@ -17,7 +17,10 @@
       "registry": "app-tab-nav",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-tab-nav",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-tabs", "tabs"]
   },
   "props": [
@@ -44,7 +47,7 @@
   "behaviour": [
     "Each view is a link, so the Back button and a shared address work.",
     "With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`.",
-    "The bar wraps, so no view is hidden off the side.",
+    "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, and where a browser can't tell which side has more.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
   ],
   "states": {

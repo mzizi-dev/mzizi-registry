@@ -49,16 +49,9 @@ const said = (html: string) =>
 
 describe("no provenance, no change (Astro)", () => {
   it("verified badge: a tuck shop's two badges are unchanged", async () => {
-    const host = await render(Badge, {
-      assurance: "otp",
-      attestations: ["community", { type: "domain", revokedAt: null }],
-    });
-    expect(
-      said(html(one(host, "[data-slot='mzizi-verified-badge-group']"))),
-    ).toMatchInlineSnapshot(
-      `"<span data-slot="mzizi-verified-badge-group" data-portal="https://mzizi.dev/components/mzizi-verified-badge" role="group" aria-label="Contact Verified, Community Vouched, Domain Verified"><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-tier="otp" data-level="2" data-assurance="otp" data-rank="1" data-trust="0.2" role="img" aria-label="Contact Verified" title="Contact Verified">[phone]</span><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-attestation="community" role="img" aria-label="Community Vouched" title="Community Vouched">[users]</span><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-attestation="domain" role="img" aria-label="Domain Verified" title="Domain Verified">[globe]</span></span>"`,
-    );
-  });
+    const host = await render(Badge, { assurance: "otp", attestations: ["community", { type: "domain", revokedAt: null }] })
+    expect(said(html(one(host, "[data-slot='mzizi-verified-badge-group']")))).toMatchInlineSnapshot(`"<span data-slot="mzizi-verified-badge-group" data-portal="https://mzizi.dev/components/mzizi-verified-badge" role="group" aria-label="Contact Verified, Community Vouched, Domain Verified"><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-size="md" data-tier="otp" data-level="2" data-assurance="otp" data-rank="1" data-trust="0.2" role="img" aria-label="Contact Verified" title="Contact Verified">[phone]</span><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-size="md" data-attestation="community" role="img" aria-label="Community Vouched" title="Community Vouched">[users]</span><span data-slot="mzizi-verified-badge" data-portal="https://mzizi.dev/components/mzizi-verified-badge" data-size="md" data-attestation="domain" role="img" aria-label="Domain Verified" title="Domain Verified">[globe]</span></span>"`)
+  })
 
   it("tier status: the attestation chips are unchanged", async () => {
     const host = await render(TierStatus, {

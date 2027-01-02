@@ -57,39 +57,7 @@ const said = message ?? words.message;
 </div>
 
 <script>
-  function setup(): void {
-    for (const root of document.querySelectorAll<HTMLElement>('[data-slot="connection-notice"]')) {
-      if (root.dataset.ready) continue;
-      root.dataset.ready = "1";
-      const line = root.querySelector<HTMLElement>('[data-slot="connection-notice-line"]');
-      const text = root.querySelector<HTMLElement>('[data-slot="connection-notice-text"]');
-      const close = root.querySelector<HTMLElement>('[data-slot="connection-notice-close"]');
-      if (!line || !text || !close) continue;
-      close.hidden = false;
-      close.addEventListener("click", () => (line.hidden = true));
-      const { offline, online } = root.dataset;
-      if (offline === undefined || online === undefined) continue;
-
-      let clear: ReturnType<typeof setTimeout> | undefined;
-      const say = (state: string, words: string) => {
-        clearTimeout(clear);
-        root.dataset.state = state;
-        text.textContent = words;
-        for (const picture of root.querySelectorAll<HTMLElement>('[data-slot="connection-notice-picture"]'))
-          picture.hidden = (picture.dataset.online === "true") !== (state === "online");
-        line.hidden = false;
-      };
-      const drop = () => say("offline", offline);
-      const back = () => {
-        if (root.dataset.state !== "offline") return;
-        say("online", online);
-        clear = setTimeout(() => (line.hidden = true), 5000);
-      };
-      addEventListener("offline", drop);
-      addEventListener("online", back);
-      if (!navigator.onLine) drop();
-    }
-  }
-  setup();
-  document.addEventListener("astro:page-load", setup);
+  import { setupConnectionNotices } from "./shell-parts";
+  setupConnectionNotices();
+  document.addEventListener("astro:page-load", setupConnectionNotices);
 </script>

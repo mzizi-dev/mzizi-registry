@@ -10,6 +10,7 @@
 import { describe, expect, it } from "vitest"
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
+import { cn } from "@/lib/utils"
 import { TYPE, TYPE_ALIASES } from "../scripts/render-globals-css"
 
 const ROOT = process.cwd()
@@ -59,5 +60,15 @@ describe("mzizi-tokens-globals.css type utilities", () => {
       .filter(([name]) => !new RegExp(`^\\s*--text-${name}:`, "m").test(THEME))
       .map(([name, file]) => `text-${name} (first used in ${file})`)
     expect(missing).toEqual([])
+  })
+
+  // tailwind-merge knows only Tailwind's own names: to it `text-body` was a colour, and the next
+  // text colour removed it.
+  it("keeps every size in cn() beside a colour, and replaces it with a later size", () => {
+    for (const name of [...TYPE.map(([n]) => n), ...TYPE_ALIASES.map(([a]) => a)]) {
+      const size = `text-${name}`
+      expect(cn(size, "text-foreground")).toBe(`${size} text-foreground`)
+      expect(cn(size, "text-sm")).toBe("text-sm")
+    }
   })
 })

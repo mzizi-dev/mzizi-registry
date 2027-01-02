@@ -876,6 +876,85 @@ pub fn declared_height_at(classes: &str, coarse: bool) -> Option<u32> {
         .max()
 }
 
+// ─── The sheets of the class-free builds ──
+
+/// The least height a class-free build's look gives its controls: each rule of a pattern sheet
+/// (`styles/pattern/*.css`) that holds at every screen size and sets `min-height` in rem, as its
+/// selector and its pixels. Nested rules, and those inside a query, are left out.
+pub fn sheet_min_heights(css: &str) -> Vec<(String, u32)> {
+    let mut plain = String::new();
+    let mut rest = css;
+    while let Some((before, after)) = rest.split_once("/*") {
+        plain.push_str(before);
+        rest = after.split_once("*/").map_or("", |(_, tail)| tail);
+    }
+    plain.push_str(rest);
+    let (mut out, mut depth, mut selector, mut body) =
+        (Vec::new(), 0, String::new(), String::new());
+    for c in plain.chars() {
+        match c {
+            '{' => depth += 1,
+            '}' => {
+                depth -= 1;
+                if depth == 0 {
+                    let height = body
+                        .split(';')
+                        .filter_map(|d| d.trim().strip_prefix("min-height:"))
+                        .filter_map(|v| v.trim().strip_suffix("rem")?.parse::<f32>().ok())
+                        .next_back();
+                    let name = selector.trim();
+                    if let (Some(rem), false) = (height, name.starts_with('@')) {
+                        out.push((name.to_owned(), (rem * 16.0).round() as u32));
+                    }
+                    selector.clear();
+                    body.clear();
+                }
+            }
+            _ if depth == 0 => selector.push(c),
+            _ if depth == 1 => body.push(c),
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Write each height a sheet gives an element as the class that [`declared_height`] reads, so that
+/// a class-free build is held to the same `min_height` clause as one that carries classes. A
+/// selector outside what [`select`] reads gives nothing, so a control that only such a rule makes
+/// tall enough still fails.
+pub fn dress(rendered: &mut Rendered, heights: &[(String, u32)]) {
+    fn mark(node: &mut Node, marks: &mut impl Iterator<Item = Option<u32>>) {
+        if let Node::Element {
+            attrs, children, ..
+        } = node
+        {
+            if let Some(px) = marks.next().flatten() {
+                attrs.push(("class".to_owned(), format!("min-h-[{px}px]")));
+            }
+            for child in children {
+                mark(child, marks);
+            }
+        }
+    }
+    for root in &mut rendered.roots {
+        let marks: Vec<Option<u32>> = {
+            let all = root.elements();
+            let mut marks = vec![None; all.len()];
+            for (selector, px) in heights {
+                for hit in select(root, selector).unwrap_or_default() {
+                    for (at, e) in all.iter().enumerate() {
+                        if std::ptr::eq(*e, hit) {
+                            marks[at] = Some(*px);
+                        }
+                    }
+                }
+            }
+            marks
+        };
+        mark(root, &mut marks.into_iter());
+    }
+}
+
 // ─── The clause evaluator ───────────────────────────────────────────────────────────────────
 
 /// A variant table's rows: (variant, value).
@@ -1211,12 +1290,17 @@ impl<'a> Case<'a> {
             Ok(root) => root.attr("data-slot"),
             Err(why) => return vec![why],
         };
+        let group = slot.map(|slot| format!("{slot}-group"));
         let mut used: Vec<&str> = Vec::new();
         for (state, rendered) in &self.states {
-            // A contract that gives a state a slot of its own says which, and that clause is held below.
+            // Several of the part stand in its own named group, and a state that draws nothing is an
+            // empty `<template>`: the same two that the TypeScript suites take. A contract that gives a
+            // state a slot of its own says which, and that clause is held below.
+            let drawn = rendered.attr("data-slot");
+            let several = drawn.is_some() && drawn == group.as_deref();
             let own = format!("when {state} slot is ");
             let has_own = self.contract.lines().any(|l| l.trim().starts_with(&own));
-            if !has_own && rendered.attr("data-slot") != slot {
+            if !has_own && !several && rendered.tag() != "template" && drawn != slot {
                 out.push(format!("the `{state}` state renders a different data-slot"));
             }
             for e in rendered.elements() {
@@ -1295,7 +1379,7 @@ pub fn rows<T: Copy>(
 
 /// One compound selector: an optional tag (or `*`), `.class`es, attributes (`[a]`, `[a="v"]`,
 /// `[a^="v"]`, `[a*="v"]`, `[a$="v"]`) and the pseudo-classes a contract uses: `:is(…)`,
-/// `:not(…)`, `:first-child`, `:last-child` and `:nth-child(n)`. A selector outside this subset
+/// `:not(…)`, `:empty`, `:first-child`, `:last-child` and `:nth-child(n)`. A selector outside this subset
 /// is an `Err`, which the caller turns into a failure (FM-12).
 #[derive(Debug, Default)]
 struct Compound {
@@ -1307,6 +1391,7 @@ struct Compound {
     /// 1-based, from the front.
     nth: Option<usize>,
     last: bool,
+    empty: bool,
 }
 
 /// Compounds from left to right, each with what joins it to the one before: a space, `>`, `+`
@@ -1403,6 +1488,7 @@ fn compound(s: &str) -> Result<Compound, String> {
                     "not" => out.not.push(selectors(inner)?),
                     "first-child" => out.nth = Some(1),
                     "last-child" => out.last = true,
+                    "empty" => out.empty = true,
                     "nth-child" => out.nth = Some(inner.trim().parse().map_err(|_| outside(s))?),
                     _ => return Err(outside(s)),
                 }
@@ -1507,6 +1593,7 @@ impl Compound {
         self.tag.as_deref().is_none_or(|t| e.tag() == t)
             && self.nth.is_none_or(|n| all[at].place == n)
             && (!self.last || all[at].last)
+            && (!self.empty || matches!(e, Node::Element { children, .. } if children.is_empty()))
             && self.classes.iter().all(|k| {
                 e.attr("class")
                     .is_some_and(|v| v.split_whitespace().any(|w| w == k))

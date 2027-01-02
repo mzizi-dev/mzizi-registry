@@ -35,6 +35,7 @@ import { Label } from "@/components/ui/label";
 import { SafeAreaFrame } from "@/components/ui/safe-area-frame";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs } from "@/components/ui/tabs";
 
 const ROOT = path.resolve(__dirname, "../..");
 const DIR = path.join(ROOT, "contracts");
@@ -83,7 +84,7 @@ const index = JSON.parse(read("index.json")) as {
  * pattern, `site/` the marketing-site components, `ui/` the Astro ports of
  * registry primitives.
  */
-const FAMILIES = { app: 60, discover: 16, site: 9, ui: 74 } as const;
+const FAMILIES = { app: 65, discover: 16, site: 9, ui: 75 } as const;
 // Keys are `<family>/<file>`, the path under contracts/.
 const files = Object.keys(FAMILIES)
   .flatMap((family) =>
@@ -295,6 +296,7 @@ const REACT: Record<string, ComponentType<Record<string, unknown>>> = {
       ...props,
     }),
   skeleton: Skeleton as ComponentType<Record<string, unknown>>,
+  tabs: Tabs as ComponentType<Record<string, unknown>>,
   "safe-area-frame": SafeAreaFrame as unknown as ComponentType<
     Record<string, unknown>
   >,
@@ -364,16 +366,11 @@ describe("Rust (.rs) siblings carry the contract's identity", () => {
   test.each(withRs.map((c) => [c.name, c] as const))("%s", (_name, c) => {
     const sib = c.implementations.rs as Sibling;
     const rs = registryFile(sib.registry, "rs");
-    // A Roots build writes its attributes as `"name", "value"` pairs (mzizi-roots `node`), and
-    // `part("article", "<slot>", …)` of its `kit` writes the same pair.
+    // A Roots build writes its attributes as `"name", "value"` pairs (mzizi-roots `node`). An element
+    // with attributes that may be missing writes `"name", Some("value")` (`Node::with`).
     const attr = (name: string, value: string) =>
-      new RegExp(`"${name}", ?"${value}"`);
-    const slot = slotOf(c) ?? "";
-    expect(rs).toMatch(
-      new RegExp(
-        `${attr("data-slot", slot).source}|\\bpart\\(\\s*"[a-z]+",\\s*"${slot}",`,
-      ),
-    );
+      new RegExp(`"${name}", ?(?:Some\\()?"${value}"`);
+    expect(rs).toMatch(attr("data-slot", slotOf(c) ?? ""));
     if (sib.identity === "slot+variants") {
       expect(rs).toContain(`"data-variant"`);
       for (const v of variantsOf(c)) expect(rs, v).toContain(`"${v}"`);

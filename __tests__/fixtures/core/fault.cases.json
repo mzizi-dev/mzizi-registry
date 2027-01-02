@@ -1,0 +1,135 @@
+{
+  "$comment": "Questions and answers for the rules under a page that cannot be shown. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "no such page, unless something else is said",
+      "input": { "props": {} },
+      "output": {
+        "view": {
+          "code": "404",
+          "status": 404,
+          "icon": "search",
+          "title": "We can't find that page",
+          "message": "The address may be mistyped, or the page has moved."
+        }
+      }
+    },
+    {
+      "say": "not theirs to open",
+      "input": { "props": { "status": 403 } },
+      "output": {
+        "view": {
+          "code": "403",
+          "status": 403,
+          "icon": "lock",
+          "title": "You can't open this page",
+          "message": "Ask the person who shared it to give you access."
+        }
+      }
+    },
+    {
+      "say": "not signed in is not theirs to open",
+      "input": { "props": { "status": 401 } },
+      "output": {
+        "view": {
+          "code": "403",
+          "status": 403,
+          "icon": "lock",
+          "title": "You can't open this page",
+          "message": "Ask the person who shared it to give you access."
+        }
+      }
+    },
+    {
+      "say": "gone is no such page",
+      "input": { "props": { "status": 410 } },
+      "output": {
+        "view": {
+          "code": "404",
+          "status": 404,
+          "icon": "search",
+          "title": "We can't find that page",
+          "message": "The address may be mistyped, or the page has moved."
+        }
+      }
+    },
+    {
+      "say": "a fault on the server",
+      "input": { "props": { "status": 500 } },
+      "output": {
+        "view": {
+          "code": "500",
+          "status": 500,
+          "icon": "alert-circle",
+          "title": "Something went wrong",
+          "message": "The fault is on our side. Try again in a moment."
+        }
+      }
+    },
+    {
+      "say": "briefly away",
+      "input": { "props": { "status": 503 } },
+      "output": {
+        "view": {
+          "code": "503",
+          "status": 503,
+          "icon": "cloud-off",
+          "title": "This page isn't answering",
+          "message": "It should be back soon. Try again in a moment."
+        }
+      }
+    },
+    {
+      "say": "a server behind it that does not answer is away too",
+      "input": { "props": { "status": 504 } },
+      "output": {
+        "view": {
+          "code": "503",
+          "status": 503,
+          "icon": "cloud-off",
+          "title": "This page isn't answering",
+          "message": "It should be back soon. Try again in a moment."
+        }
+      }
+    },
+    {
+      "say": "a status this does not know is a fault on the server",
+      "input": { "props": { "status": 418 } },
+      "output": {
+        "view": {
+          "code": "500",
+          "status": 500,
+          "icon": "alert-circle",
+          "title": "Something went wrong",
+          "message": "The fault is on our side. Try again in a moment."
+        }
+      }
+    },
+    {
+      "say": "one that is no status is too",
+      "input": { "props": { "status": -1 } },
+      "output": {
+        "view": {
+          "code": "500",
+          "status": 500,
+          "icon": "alert-circle",
+          "title": "Something went wrong",
+          "message": "The fault is on our side. Try again in a moment."
+        }
+      }
+    },
+    {
+      "say": "no connection, whatever the status",
+      "input": { "props": { "offline": true, "status": 404 } },
+      "output": {
+        "view": {
+          "code": "offline",
+          "status": null,
+          "icon": "wifi-off",
+          "title": "You're offline",
+          "message": "This page isn't saved on your device. It opens again when you're back online."
+        }
+      }
+    }
+  ]
+}

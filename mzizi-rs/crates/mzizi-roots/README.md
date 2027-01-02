@@ -66,6 +66,13 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   toggle-group. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
   `mzizi-`, avatar-stack, content-composer, group-card, leaderboard-row, listing-card, meta-tile, place-card, programme-item, review-card,
   rsvp-button, ticket-card and timeline.
+  Navigation: app-shell, app-side-nav (`side_nav`), app-switcher,
+  app-tab-nav (`tab_nav`), app-pagination (`pagination`), mzizi-header (`header`), mzizi-search-view
+  (`search_view`) and tabs. Account: app-account-panel (`account_panel`), mzizi-profile-card,
+  mzizi-profile-tabs, mzizi-profile-page-layout, mzizi-profile-parts, mzizi-badge-display,
+  mzizi-verified-badge, mzizi-settings-group, mzizi-settings-row and settings-layout, each under its
+  name without `mzizi-`. What can go wrong: mzizi-connection-notice (`connection_notice`) and
+  mzizi-error-page (`error_page`).
 - **`kit`**: what a part is put together from: a picture, a face, an icon with a fact, a button that sends a form, and
   a name that is the one link of a whole card. Use it before you write one.
 - **`styles`**: the stylesheets that draw the components, the same files a React or Astro app gets, built
@@ -76,7 +83,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   suitability card and user card.
 - **`shell`**: bottom nav, command palette, connectivity bar, deep-link handler, footer, mini-app
   runtime, notification centre, persistent player, route guard, theme provider, toast provider and
-  update prompt. The header, the sidebar and the app switcher have no Rust build yet.
+  update prompt. The header, the side
+  menu and the app switcher are in `components`.
 
 ## With or without Tailwind
 

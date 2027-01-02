@@ -1,0 +1,49 @@
+---
+/**
+ * Tabs — one page in parts, one at a time. Each tab is a link with its own address, so the
+ * page works with no script, and a reload or a shared link shows the same tab.
+ *
+ * What a tab shows is the slot with the tab's `id` as its name. A tab with no slot asks the
+ * server for it. With the script a press and the arrow keys change the tab in place.
+ *
+ * The markup is the Rust build's own (`tabs.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-navigation.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The tabs, in order. */
+  tabs: { id: string; label: string; count?: number; disabled?: boolean }[];
+  /** What the row chooses between, for a screen reader. */
+  label: string;
+  /** The address of the page, with its query. This page's own, unless it is given. */
+  at?: string;
+  /** The id of the tab chosen, ahead of the address. */
+  chosen?: string;
+  /** What the tab is called in the address. "tab" unless given. */
+  param?: string;
+  /** The tabs stand in a column. */
+  vertical?: boolean;
+  /** A track, or a line under the chosen tab. */
+  variant?: "default" | "line";
+  /** What is said when there are no tabs. With nothing to say, nothing is drawn. */
+  emptyMessage?: string;
+  /** What the ids start with, one of its own on the page. */
+  id?: string;
+}
+const { at = Astro.url.pathname + Astro.url.search, ...props } = Astro.props;
+const slots: Record<string, string> = {};
+for (const { id } of props.tabs) {
+  if (Astro.slots.has(id)) slots[id] = await Astro.slots.render(id);
+}
+const html = draw("tabs", { ...props, at }, slots);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupTabs } from "./shell-parts";
+
+  setupTabs();
+  document.addEventListener("astro:page-load", setupTabs);
+</script>

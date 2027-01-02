@@ -61,3 +61,58 @@ fn the_toasts() {
 fn the_notification() {
     held("notification", 4);
 }
+
+#[test]
+fn places() {
+    held("places", 10);
+}
+
+#[test]
+fn pagination() {
+    held("pagination", 10);
+}
+
+#[test]
+fn tabs() {
+    held("tabs", 10);
+}
+
+#[test]
+fn person() {
+    held("person", 10);
+}
+
+#[test]
+fn theme() {
+    held("theme", 10);
+}
+
+#[test]
+fn trust() {
+    held("trust", 10);
+}
+
+#[test]
+fn connection() {
+    held("connection", 10);
+}
+
+#[test]
+fn fault() {
+    held("fault", 10);
+}
+
+#[test]
+fn address() {
+    held("address", 10);
+}
+
+#[test]
+fn apps() {
+    held("apps", 10);
+}
+
+#[test]
+fn words() {
+    held("words", 10);
+}
