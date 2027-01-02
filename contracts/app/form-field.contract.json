@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/form-field",
   "title": "FormField",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "node": 2,
   "kind": "pattern",
   "summary": "Label, control, hint and error wired together: the label is always visible, the hint and error are the control's description, and an error sets aria-invalid. The control is an input, a textarea, a native select, a checkbox, a switch or a radio group.",
@@ -17,7 +17,10 @@
       "registry": "app-form-field",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-form-field",
+      "identity": "contract"
+    },
     "related": ["form"]
   },
   "props": [
@@ -78,6 +81,13 @@
       "required": false,
       "default": [],
       "description": "A select's or a group's options; the one whose value is `value` is selected (checked), and in a checkbox group those in `values`. `hint` is a line under a choice in a group."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "default": "Nothing to choose from yet.",
+      "description": "Said in place of the choices of a select or a group that has none."
     },
     {
       "name": "values",
@@ -172,6 +182,13 @@
       "description": "Marks the label (or the legend) \"(required)\" and the control required. A required checkbox must be checked; a required radio group must have one choice."
     },
     {
+      "name": "requiredLabel",
+      "type": "string",
+      "required": false,
+      "default": "(required)",
+      "description": "The words beside the label of a required field."
+    },
+    {
       "name": "readonly",
       "type": "boolean",
       "required": false,
@@ -209,6 +226,7 @@
     "A checkbox and a switch are a native <input type=\"checkbox\"> inside their <label>, before the label text, so the whole row is the hit area; a switch adds role=\"switch\" and is drawn as a pill track whose thumb moves to the end when on (the position says the state, not colour alone). They get the same id, name, required, aria-describedby and aria-invalid as an input, and post `value` (default \"on\") when checked.",
     "A radio group is a <fieldset> whose <legend> is the label (with \"(required)\"), one native <input type=\"radio\"> per option inside its own <label>; the option whose value is `value` is checked. The fieldset carries aria-describedby; each radio carries required and aria-invalid.",
     "A choice row is 36px tall on a fine pointer and 48px on touch; checked controls use the shell's accent (`--app-accent`, else `--primary`).",
+    "A select or a group with no options says so (`empty`); such a select is disabled.",
     "In a checkbox group `required` says so in words only: no browser can insist on one of a set, so the server checks it."
   ],
   "states": {
@@ -365,6 +383,16 @@
         "as": "switch",
         "checked": true,
         "readonly": true
+      }
+    },
+    "no-choices": {
+      "description": "A group whose choices there are none of.",
+      "props": {
+        "name": "team",
+        "label": "Team",
+        "as": "radio-group",
+        "empty": "No teams yet. Make one first.",
+        "options": []
       }
     },
     "checkbox-group": {
@@ -676,6 +704,13 @@
       "state": "choice-readonly",
       "select": "input[role=\"switch\"][disabled][checked]",
       "count": 1
+    },
+    {
+      "say": "A group with no choices says so.",
+      "state": "no-choices",
+      "select": "fieldset#field-team [data-slot=\"field-empty\"]",
+      "count": 1,
+      "text": "No teams yet. Make one first."
     },
     {
       "say": "A checkbox group is a fieldset described by its error.",

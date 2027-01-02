@@ -15,31 +15,32 @@ use mzizi_core::price::{self, Price};
 
 use crate::components::{
     account_panel, action_sheet, alert_banner, api_explorer_page, api_key_display, api_usage_meter,
-    app_brand_mark, app_notice, app_page_header, app_quick_search, app_shell, app_switcher,
-    application_tracker, appointment_card, assignee_picker, audit_log_entry, avatar, avatar_stack,
-    badge, badge_display, bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox,
-    code_block, code_editor, code_tabs, connection_notice, console_dashboard_page,
-    content_composer, cover_wash_header, create_listing, deployment_status_card, device_code,
-    dialog, discover_breadcrumb, discover_card, discover_category_chip, discover_category_chips,
-    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta,
-    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
-    dropdown_menu, empty, empty_state, endpoint_card, env_editor, error_page, feature_flag_toggle,
-    filter_bar, footer, group_card, header, health_dashboard, health_dashboard_page,
-    health_record_summary, infrastructure_page, input, invoice, job_board_page, job_card,
-    json_viewer, kanban_board, label, lazy_section, leaderboard_row, learning_page, lesson_card,
-    listing_card, log_viewer, logs_page, map_sheet, map_zoom, markdown_renderer,
-    medication_reminder, meta_tile, mzizi_calendar, node_status_card, note_card, note_editor,
-    notification_item, order_summary, pagination, payment_method_card, payment_method_picker,
-    payment_receipt, payment_status, phrase_card, place_card, plan_picker, popover, profile_card,
-    profile_page_layout, profile_parts, profile_tabs, programme_item, progress, qr_code,
-    radio_group, rating, registration_card, review_card, rsvp_button, safe_area_frame,
-    schema_viewer, search_view, select, separator, service_health_card, settings_group,
-    settings_layout, settings_row, sheet, side_nav, site_breadcrumb, site_head_meta,
-    site_mineral_strip, site_section_header, site_social_icon, skeleton, sonner, spinner,
-    state_message, stats_card, status_badge, subscription_status, switch, symptom_checker, tab_nav,
-    table, tabs, task_board, task_column, task_item, telemedicine_widget, textarea, theme_toggle,
-    ticket_card, time_tracker, timeline, timeline_scrubber, todo_item, toggle, toggle_group,
-    tooltip, update_prompt, usage_meter, verified_badge, vitals_display, webhook_card,
+    app_brand_mark, app_data_table, app_detail_panel, app_form_field, app_form_layout, app_notice,
+    app_page_header, app_quick_search, app_shell, app_switcher, application_tracker,
+    appointment_card, assignee_picker, audit_log_entry, avatar, avatar_stack, badge, badge_display,
+    bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, code_block, code_editor,
+    code_tabs, connection_notice, console_dashboard_page, content_composer, cover_wash_header,
+    create_listing, deployment_status_card, device_code, dialog, discover_breadcrumb,
+    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
+    discover_detail_hero, discover_hero, discover_meta, discover_meta_list, discover_result_grid,
+    discover_search, discover_section, drawer, dropdown_menu, empty, empty_state, endpoint_card,
+    env_editor, error_page, feature_flag_toggle, filter_bar, footer, group_card, header,
+    health_dashboard, health_dashboard_page, health_record_summary, infrastructure_page, input,
+    invoice, job_board_page, job_card, json_viewer, kanban_board, label, lazy_section,
+    leaderboard_row, learning_page, lesson_card, listing_card, log_viewer, logs_page, map_sheet,
+    map_zoom, markdown_renderer, medication_reminder, meta_tile, mzizi_calendar, node_status_card,
+    note_card, note_editor, notification_item, order_summary, pagination, payment_method_card,
+    payment_method_picker, payment_receipt, payment_status, phrase_card, place_card, plan_picker,
+    popover, profile_card, profile_page_layout, profile_parts, profile_tabs, programme_item,
+    progress, qr_code, radio_group, rating, registration_card, review_card, rsvp_button,
+    safe_area_frame, schema_viewer, search_view, select, separator, service_health_card,
+    settings_group, settings_layout, settings_row, sheet, side_nav, site_breadcrumb,
+    site_head_meta, site_mineral_strip, site_section_header, site_social_icon, skeleton, sonner,
+    spinner, state_message, stats_card, status_badge, subscription_status, switch, symptom_checker,
+    tab_nav, table, tabs, task_board, task_column, task_item, telemedicine_widget, textarea,
+    theme_toggle, ticket_card, time_tracker, timeline, timeline_scrubber, todo_item, toggle,
+    toggle_group, tooltip, update_prompt, usage_meter, verified_badge, vitals_display,
+    webhook_card,
 };
 use crate::node::{
     DATA_TYPE, MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css,
@@ -371,6 +372,18 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-data-table", |g| {
+        Ok(app_data_table::node(&app_data_table::read(g)?))
+    }),
+    ("app-detail-panel", |g| {
+        Ok(app_detail_panel::node(&app_detail_panel::read(g)?))
+    }),
+    ("app-form-field", |g| {
+        Ok(app_form_field::node(&app_form_field::read(g)?))
+    }),
+    ("app-form-layout", |g| {
+        Ok(app_form_layout::node(&app_form_layout::read(g)?))
     }),
     ("app-notice", |g| {
         Ok(app_notice::node(&app_notice::read(g)?))

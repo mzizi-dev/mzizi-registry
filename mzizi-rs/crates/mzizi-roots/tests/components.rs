@@ -733,6 +733,7 @@ const CLOSED: &[&str] = &[
     "state",
     "trend",
     "type",
+    "enctype",
 ];
 
 /// The same props with the probe in every text, except what `names` names.

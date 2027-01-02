@@ -66,7 +66,10 @@ pub fn node(props: &RenderProps) -> Node {
                 .child(props.count.map(|n| {
                     Node::fragment(vec![
                         Node::text(" "),
-                        el("span").attr("data-slot", "task-column-count").text(n).into(),
+                        el("span")
+                            .attr("data-slot", "task-column-count")
+                            .text(n)
+                            .into(),
                     ])
                 })),
         )
