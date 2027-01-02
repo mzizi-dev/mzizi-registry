@@ -74,14 +74,14 @@ Every format that exists is tested against the contract, here:
 | `app/confirm-action`         | ConfirmAction        | N2   | 1.0.0   | `app-confirm-action`        | `app-confirm-action` (contract)      | —                                      |
 | `app/filter-bar`             | FilterBar            | N2   | 1.1.0   | `app-filter-bar`            | `app-filter-bar` (contract)          | —                                      |
 | `app/pagination`             | Pagination           | N2   | 1.1.0   | `app-pagination`            | `app-pagination` (contract)          | `app-pagination` (contract)            |
-| `app/detail-panel`           | DetailPanel          | N2   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)        | —                                      |
+| `app/detail-panel`           | DetailPanel          | N2   | 1.1.0   | `app-detail-panel`          | `app-detail-panel` (contract)        | —                                      |
 | `app/form-layout`            | FormLayout           | N2   | 1.1.0   | `app-form-layout`           | `app-form-layout` (contract)         | —                                      |
 | `app/form-field`             | FormField            | N2   | 1.3.0   | `app-form-field`            | `app-form-field` (contract)          | —                                      |
 | `app/state-message`          | StateMessage         | N2   | 1.2.0   | `app-state-message`         | `app-state-message` (contract)       | `app-state-message` (contract)         |
 | `app/toast`                  | Toast                | N2   | 1.0.0   | `app-toast`                 | `app-toast` (contract)               | —                                      |
 | `app/account-menu`           | AccountMenu          | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)        | —                                      |
 | `app/account-panel`          | AccountPanel         | N7   | 1.0.0   | `app-account-panel`         | `app-account-panel` (contract)       | `app-account-panel` (contract)         |
-| `app/tab-nav`                | TabNav               | N7   | 1.1.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | `app-tab-nav` (contract)               |
+| `app/tab-nav`                | TabNav               | N7   | 1.2.0   | `app-tab-nav`               | `app-tab-nav` (contract)             | `app-tab-nav` (contract)               |
 | `app/notice`                 | Notice               | N7   | 1.0.0   | `app-notice`                | `app-notice` (contract)              | `app-notice` (contract)                |
 | `app/bar-chart`              | BarChart             | N2   | 1.3.0   | `app-bar-chart`             | `app-bar-chart` (contract)           | `app-bar-chart` (contract)             |
 | `app/button`                 | Button               | N2   | 1.1.1   | `app-button`                | `app-button` (contract)              | —                                      |
@@ -93,7 +93,7 @@ Every format that exists is tested against the contract, here:
 | `app/skeleton`               | Skeleton             | N2   | 1.0.0   | `app-skeleton`              | `app-skeleton` (contract)            | —                                      |
 | `app/money`                  | Money                | N3   | 1.1.0   | `app-money`                 | `app-money` (contract)               | `app-money` (contract)                 |
 | `app/profile-card`           | ProfileCard          | N3   | 1.0.0   | `mzizi-profile-card`        | —                                    | `mzizi-profile-card` (contract)        |
-| `app/profile-tabs`           | ProfileTabs          | N3   | 1.0.0   | `mzizi-profile-tabs`        | —                                    | `mzizi-profile-tabs` (contract)        |
+| `app/profile-tabs`           | ProfileTabs          | N3   | 1.1.0   | `mzizi-profile-tabs`        | —                                    | `mzizi-profile-tabs` (contract)        |
 | `app/profile-page`           | ProfilePage          | N6   | 1.1.0   | `mzizi-profile-page-layout` | —                                    | `mzizi-profile-page-layout` (contract) |
 | `app/settings-group`         | SettingsGroup        | N3   | 1.0.0   | `mzizi-settings-group`      | `mzizi-settings-group` (contract)    | `mzizi-settings-group` (contract)      |
 | `app/settings-row`           | SettingsRow          | N3   | 1.0.0   | `mzizi-settings-row`        | `mzizi-settings-row` (contract)      | `mzizi-settings-row` (contract)        |
@@ -185,9 +185,9 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/mzizi-trust-meter`     | MziziTrustMeter       | N3   | 2.2.0   | `mzizi-trust-meter`       | `mzizi-trust-meter` (contract)       | —                                    |
 | `ui/mzizi-verified-badge`  | MziziVerifiedBadge    | N3   | 1.2.0   | `mzizi-verified-badge`    | `mzizi-verified-badge` (contract)    | `mzizi-verified-badge` (contract)    |
 | `ui/order-summary`         | OrderSummary          | N3   | 1.1.0   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
-| `ui/payment-method-picker` | PaymentMethodPicker   | N3   | 1.0.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
+| `ui/payment-method-picker` | PaymentMethodPicker   | N3   | 1.1.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
 | `ui/map-zoom`              | MapZoomControls       | N3   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
-| `ui/timeline-scrubber`     | TimelineScrubber      | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
+| `ui/timeline-scrubber`     | TimelineScrubber      | N3   | 1.1.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
 | `ui/map-sheet`             | MapSheet              | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
 | `ui/payment-status`        | PaymentStatus         | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
 | `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.1.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |

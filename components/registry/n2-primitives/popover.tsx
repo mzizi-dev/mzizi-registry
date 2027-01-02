@@ -43,7 +43,12 @@ function PopoverContent({
         )}
         {...props}
       >
-        <SectionErrorBoundary section={label} look="plain">{children}</SectionErrorBoundary>
+        {/* `asChild` gives the props to the one thing inside, so nothing stands between them. */}
+        {props.asChild ? (
+          children
+        ) : (
+          <SectionErrorBoundary section={label} look="plain">{children}</SectionErrorBoundary>
+        )}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )

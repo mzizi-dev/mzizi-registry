@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI LISTING CARD — Universal Brand Component (Pre-Wired)
@@ -55,6 +56,10 @@ interface MukokoListingMeta {
 interface MziziListingCardProps extends VariantProps<typeof listingCardVariants> {
   /** When true, renders a skeleton matching the card variant proportions */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the listing went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   description?: string
   category?: string
@@ -75,7 +80,28 @@ interface MziziListingCardProps extends VariantProps<typeof listingCardVariants>
   index?: number
 }
 
-function MziziListingCard({
+function MziziListingCard({ state: asked, onRetry, ...card }: MziziListingCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.title || "This listing"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-listing-card" role="article" className={card.className} />
+      }
+    >
+      <Listing {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Listing({
   loading = false,
   title,
   description,
@@ -93,7 +119,7 @@ function MziziListingCard({
   className,
   onClick,
   index,
-}: MziziListingCardProps) {
+}: Omit<MziziListingCardProps, "state" | "onRetry">) {
   // ── HARNESS: Connect to infrastructure ──────────────────
   const { motion, LiveRegion } = useMziziHarness("listing-card")
 
@@ -101,45 +127,6 @@ function MziziListingCard({
   // Every component from L2 up has its own loading skeleton.
   // When loading=true, render a skeleton matching the exact
   // proportions of this variant. No external skeleton-set needed.
-  if (loading) {
-    return (
-      <div
-        data-slot="mzizi-listing-card"
-        data-portal="https://mzizi.dev/components/mzizi-listing-card"
-        role="article"
-        data-loading
-        aria-busy="true"
-        className={cn(listingCardVariants({ variant }), "animate-pulse", className)}
-      >
-        {variant === "hero" ? (
-          <div className="space-y-3 p-4">
-            <div className="h-32 rounded-[var(--radius-md,12px)] bg-muted" />
-            <div className="h-4 w-3/4 rounded bg-muted" />
-            <div className="h-3 w-1/2 rounded bg-muted" />
-          </div>
-        ) : variant === "compact" ? (
-          <div className="flex items-center gap-3 p-3">
-            <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
-            <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-2/3 rounded bg-muted" />
-              <div className="h-2.5 w-1/3 rounded bg-muted" />
-            </div>
-          </div>
-        ) : (
-          <div className="flex gap-3 p-3">
-            <div className="size-12 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
-            <div className="flex-1 space-y-2 py-0.5">
-              <div className="h-3.5 w-3/4 rounded bg-muted" />
-              <div className="h-2.5 w-full rounded bg-muted" />
-              <div className="h-2.5 w-1/2 rounded bg-muted" />
-            </div>
-          </div>
-        )}
-      </div>
-    )
-  }
-
-  // ── MOTION: Entry animation with stagger for lists ──────
   const animStyle = React.useMemo(() => {
     if (motion.prefersReduced) return {}
     return {
@@ -289,7 +276,45 @@ function MziziListingCard({
       )}
     </>
   )
+  if (loading) {
+    return (
+      <div
+        data-slot="mzizi-listing-card"
+        data-portal="https://mzizi.dev/components/mzizi-listing-card"
+        role="article"
+        data-loading
+        aria-busy="true"
+        className={cn(listingCardVariants({ variant }), "animate-pulse", className)}
+      >
+        {variant === "hero" ? (
+          <div className="space-y-3 p-4">
+            <div className="h-32 rounded-[var(--radius-md,12px)] bg-muted" />
+            <div className="h-4 w-3/4 rounded bg-muted" />
+            <div className="h-3 w-1/2 rounded bg-muted" />
+          </div>
+        ) : variant === "compact" ? (
+          <div className="flex items-center gap-3 p-3">
+            <div className="size-10 shrink-0 rounded-[var(--radius-sm,7px)] bg-muted" />
+            <div className="flex-1 space-y-2">
+              <div className="h-3.5 w-2/3 rounded bg-muted" />
+              <div className="h-2.5 w-1/3 rounded bg-muted" />
+            </div>
+          </div>
+        ) : (
+          <div className="flex gap-3 p-3">
+            <div className="size-12 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />
+            <div className="flex-1 space-y-2 py-0.5">
+              <div className="h-3.5 w-3/4 rounded bg-muted" />
+              <div className="h-2.5 w-full rounded bg-muted" />
+              <div className="h-2.5 w-1/2 rounded bg-muted" />
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
 
+  // ── MOTION: Entry animation with stagger for lists ──────
   const classes = cn(
     listingCardVariants({ variant }),
     (href || onClick) && "cursor-pointer",

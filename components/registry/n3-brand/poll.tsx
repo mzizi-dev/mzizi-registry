@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface PollOption {
@@ -18,6 +19,9 @@ interface PollProps extends React.ComponentProps<"div"> {
   onVote?: (optionId: string) => void
   closed?: boolean
   creatorName?: string
+  /** What it says when `options` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 function Poll({
@@ -29,6 +33,8 @@ function Poll({
   onVote,
   closed = false,
   creatorName,
+  emptyTitle = "No choices yet",
+  emptyMessage,
   className,
   ...props
 }: PollProps) {
@@ -49,6 +55,9 @@ function Poll({
           by {creatorName}
           {multiSelect ? " · Select multiple" : ""}
         </div>
+      )}
+      {options.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       )}
       <div className="mt-3 space-y-2">
         {options.map((opt) => {

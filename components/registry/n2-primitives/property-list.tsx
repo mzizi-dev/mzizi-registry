@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Copy, ExternalLink } from "@/lib/icons"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface PropertyItem {
@@ -14,9 +15,29 @@ interface PropertyItem {
 
 interface PropertyListProps extends React.ComponentProps<"dl"> {
   items: PropertyItem[]
+  /** What it says when `items` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
-function PropertyList({ className, items, ...props }: PropertyListProps) {
+function PropertyList({
+  className,
+  items,
+  emptyTitle = "No details yet",
+  emptyMessage,
+  ...props
+}: PropertyListProps) {
+  // A <dl> may hold only terms and details, so the empty version stands in its place.
+  if (items.length === 0)
+    return (
+      <div
+        data-slot="property-list"
+        className={className}
+        {...(props as React.ComponentProps<"div">)}
+      >
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
   return (
     <dl
       data-slot="property-list"

@@ -9,6 +9,7 @@ interface StepProgressProps {
 }
 
 export function StepProgress({ steps, currentStep, className }: StepProgressProps) {
+  if (steps.length === 0) return null
   return (
     <nav
       data-slot="step-progress"

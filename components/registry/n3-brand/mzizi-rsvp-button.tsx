@@ -9,6 +9,7 @@ import * as React from "react"
 import { Check, Clock, X, Ticket, Loader2, Users } from "@/lib/icons"
 import { formatTicketPrice, localeIn, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type RSVPStatus = "none" | "pending" | "confirmed" | "waitlisted" | "declined"
 
@@ -64,6 +65,10 @@ interface MziziRSVPButtonProps {
   locale?: string
   spotsRemaining?: number
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the answer went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   disabled?: boolean
   onRSVP?: () => void
   onCancel?: () => void
@@ -71,7 +76,28 @@ interface MziziRSVPButtonProps {
   className?: string
 }
 
-function MziziRSVPButton({
+function MziziRSVPButton({ state: asked, onRetry, ...card }: MziziRSVPButtonProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section="Tickets"
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-rsvp-button" className={cn("flex text-sm text-muted-foreground", card.className)} />
+      }
+    >
+      <Rsvp {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Rsvp({
   status = "none",
   price,
   currency,
@@ -84,7 +110,7 @@ function MziziRSVPButton({
   onCancel,
   full = true,
   className,
-}: MziziRSVPButtonProps) {
+}: Omit<MziziRSVPButtonProps, "state" | "onRetry">) {
   const { motion, announce } = useMziziHarness("rsvp-button")
   const previous = React.useRef(status)
   React.useEffect(() => {

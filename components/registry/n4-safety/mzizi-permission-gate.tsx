@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Shield } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -52,6 +53,10 @@ interface MziziPermissionGateProps {
   /** Callback when user taps the upgrade button */
   onUpgrade?: () => void
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -63,6 +68,8 @@ export function MziziPermissionGate({
   featureName = "this feature",
   onUpgrade,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziPermissionGateProps) {
   const { log, motion } = useMziziHarness("permission-gate")
@@ -79,8 +86,8 @@ export function MziziPermissionGate({
   const hasAccess = TIER_ORDER[userTier] >= TIER_ORDER[requiredTier]
 
   React.useEffect(() => {
-    if (!hasAccess) log.info(`blocked: user=${userTier}, required=${requiredTier}`)
-  }, [hasAccess, userTier, requiredTier, log])
+    if (!state && !hasAccess) log.info(`blocked: user=${userTier}, required=${requiredTier}`)
+  }, [state, hasAccess, userTier, requiredTier, log])
 
   if (loading) {
     return (
@@ -94,7 +101,20 @@ export function MziziPermissionGate({
     )
   }
 
-  if (hasAccess) return <>{children}</>
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-permission-gate" className={className}>
+        <SectionErrorBoundary
+          section="The verification check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (hasAccess) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
 
   if (fallback) return <>{fallback}</>
 

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    HORIZONTAL SCROLL — Layer 2 Primitive
@@ -19,6 +20,10 @@ interface HorizontalScrollProps {
   padded?: boolean
   /** Loading state — shows shimmer placeholders */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the items went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the items again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** Number of skeleton items when loading */
   skeletonCount?: number
   /** Skeleton item width class */
@@ -28,6 +33,8 @@ interface HorizontalScrollProps {
   className?: string
 }
 
+const DEFAULT_LABEL = "Scrollable list"
+
 const gapMap = { sm: "gap-2", md: "gap-3", lg: "gap-4" }
 
 export function HorizontalScroll({
@@ -36,9 +43,11 @@ export function HorizontalScroll({
   gap = "md",
   padded = true,
   loading = false,
+  state,
+  onRetry,
   skeletonCount = 5,
   skeletonWidth = "w-28",
-  ariaLabel = "Scrollable list",
+  ariaLabel = DEFAULT_LABEL,
   className,
 }: HorizontalScrollProps) {
   if (loading) {
@@ -65,6 +74,18 @@ export function HorizontalScroll({
     )
   }
 
+  if (state)
+    return (
+      <div data-slot="horizontal-scroll" className={cn(padded && "px-4", className)}>
+        <SectionErrorBoundary
+          section={ariaLabel === DEFAULT_LABEL ? "This list" : ariaLabel}
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+
   return (
     <div
       data-slot="horizontal-scroll"
@@ -87,7 +108,9 @@ export function HorizontalScroll({
             snap === "center" && "snap-center"
           )}
         >
-          {child}
+          <SectionErrorBoundary section="This one" level={3}>
+            {child}
+          </SectionErrorBoundary>
         </div>
       ))}
     </div>

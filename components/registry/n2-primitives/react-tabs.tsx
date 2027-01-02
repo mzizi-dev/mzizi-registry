@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/ui-utils";
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 
 /**
  * Tabs — a minimal accessible tab set.
@@ -172,6 +173,8 @@ export interface TabsContentProps {
    * the HTML and a small script (or CSS) switches them.
    */
   forceMount?: boolean;
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string;
   class?: string;
   className?: string;
   children?: React.ReactNode;
@@ -180,6 +183,7 @@ export interface TabsContentProps {
 export function TabsContent({
   value,
   forceMount = false,
+  label = "This tab",
   class: astroClass,
   className,
   children,
@@ -201,7 +205,11 @@ export function TabsContent({
         className,
       )}
     >
-      {selected || forceMount ? children : null}
+      {(selected || forceMount) && (
+        <SectionErrorBoundary section={label} level={3}>
+          {children}
+        </SectionErrorBoundary>
+      )}
     </div>
   );
 }

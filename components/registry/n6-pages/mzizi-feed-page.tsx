@@ -164,7 +164,12 @@ export function MziziFeedPage<T>({
               const own = React.isValidElement(row) ? row.key : null
               const key = own ?? (item as { id?: React.Key } | null | undefined)?.id ?? i
               return (
-                <SectionErrorBoundary key={key} section="This item" size="inline" resetKey={item}>
+                <SectionErrorBoundary
+                  key={key}
+                  section="This item"
+                  size="row"
+                  resetKey={item}
+                >
                   {row}
                 </SectionErrorBoundary>
               )

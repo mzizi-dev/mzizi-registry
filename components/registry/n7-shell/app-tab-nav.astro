@@ -22,14 +22,17 @@ interface Props {
   tabs: Tab[];
   /** The bar's accessible name: what the views are of. */
   label: string;
+  /** Said in place of the bar when there are no views, in the reader's language. Without it nothing is drawn. */
+  emptyMessage?: string;
   /** The view shown, by its href. Read from the page's address when left out. */
   current?: string;
 }
-const { tabs, label, current: currentProp } = Astro.props;
+const { tabs, label, emptyMessage, current: currentProp } = Astro.props;
 const current = currentProp ?? currentView(Astro.url, tabs.map((t) => t.href));
 ---
 
-<nav aria-label={label} data-slot="tab-nav" data-look="shell">
+{tabs.length === 0 && emptyMessage && <p data-slot="tab-nav-empty" data-look="shell">{emptyMessage}</p>}
+{tabs.length > 0 && <nav aria-label={label} data-slot="tab-nav" data-look="shell">
   {
     tabs.map((t) => (
       <a href={t.href} aria-label={t.count === undefined ? undefined : `${t.label}, ${t.count}`} aria-current={t.href === current ? "page" : undefined} data-slot="tab-nav-item">
@@ -38,4 +41,4 @@ const current = currentProp ?? currentView(Astro.url, tabs.map((t) => t.href));
       </a>
     ))
   }
-</nav>
+</nav>}

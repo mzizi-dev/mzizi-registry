@@ -4,6 +4,7 @@ import * as React from "react"
 import { Loader2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const THRESHOLD = 80
 
@@ -11,13 +12,21 @@ function PullToRefresh({
   onRefresh,
   children,
   loading = false,
+  state: asked,
+  onRetry,
   className,
   ...props
 }: {
   onRefresh: () => void
   children: React.ReactNode
   loading?: boolean
+  /** Says that the last refresh went wrong, above what was there before. */
+  state?: "failed" | "missing"
+  /** Refreshes again. `onRefresh` unless it is given. */
+  onRetry?: () => void
 } & React.ComponentProps<"div">) {
+  // While it refreshes again it is loading, whatever the last answer was.
+  const state = loading ? undefined : asked
   const [pullDistance, setPullDistance] = React.useState(0)
   const [pulling, setPulling] = React.useState(false)
   const startY = React.useRef(0)
@@ -83,7 +92,23 @@ function PullToRefresh({
           </div>
         )}
       </div>
-      {children}
+      {state && (
+        <SectionErrorBoundary
+          section="The latest"
+          look="plain"
+          level={3}
+          message={
+            React.Children.toArray(children).length > 0
+              ? "What was here before is still below."
+              : undefined
+          }
+          state={state}
+          onRetry={onRetry ?? onRefresh}
+        />
+      )}
+      <PageErrorBoundary section="This list" onRetry={onRetry ?? onRefresh}>
+        {children}
+      </PageErrorBoundary>
     </div>
   )
 }

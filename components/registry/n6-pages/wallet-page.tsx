@@ -3,6 +3,7 @@ import * as React from "react"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface WalletPageProps {
   balance?: { amount: number; currency?: string; change?: number }
@@ -13,6 +14,10 @@ interface WalletPageProps {
   actions?: { label: string; icon: React.ReactNode; onClick: () => void }[]
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the wallet went wrong. No amount is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for the wallet again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -23,6 +28,8 @@ export function WalletPage({
   actions,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: WalletPageProps) {
   const { motion } = useMziziHarness("wallet-page")
@@ -63,7 +70,8 @@ export function WalletPage({
       className={cn("flex flex-col gap-4 p-4", className)}
     >
       {/* Balance card */}
-      {balance && (
+      {state && <SectionErrorBoundary section="Your wallet" state={state} onRetry={onRetry} />}
+      {balance && !state && (
         <section
           aria-label="Balance"
           className="rounded-[var(--radius-xl,17px)] bg-primary p-6 text-primary-foreground"
@@ -102,7 +110,7 @@ export function WalletPage({
         </section>
       )}
       {/* Token portfolio */}
-      {tokens && tokens.length > 0 && (
+      {tokens && tokens.length > 0 && !state && (
         <section
           aria-label="Token portfolio"
           className="divide-y divide-border rounded-[var(--radius-lg,14px)] shadow-soft bg-card"
@@ -130,7 +138,9 @@ export function WalletPage({
           ))}
         </section>
       )}
-      {children}
+      <PageErrorBoundary section="This part" onRetry={onRetry}>
+        {children}
+      </PageErrorBoundary>
     </main>
   )
 }

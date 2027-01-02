@@ -4,6 +4,7 @@ import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Check } from "@/lib/icons"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type PaymentStep = "amount" | "recipient" | "method" | "confirm" | "processing" | "complete"
 
@@ -17,6 +18,10 @@ interface PaymentPageProps {
   country?: string
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: how the payment stands isn't known, so it is never said to be sent. */
+  state?: "failed" | "missing"
+  /** Asks how the payment stands. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -30,6 +35,8 @@ export function PaymentPage({
   country,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: PaymentPageProps) {
   const { motion } = useMziziHarness("payment-page")
@@ -59,8 +66,9 @@ export function PaymentPage({
       </main>
     )
 
-  // Read at every step, so a missing currency shows at once and not when the person has paid.
-  const paid = amount
+  // Read at every step, so a missing currency shows at once and not when the person has paid. A
+  // payment that failed says no sum, and may not know its currency.
+  const paid = amount && !state
     ? new Intl.NumberFormat(undefined, {
         style: "currency",
         currency: requireCurrency(currency, "payment-page", "currency", country),
@@ -91,14 +99,14 @@ export function PaymentPage({
         </nav>
       )}
       {/* Processing state */}
-      {step === "processing" && (
+      {step === "processing" && !state && (
         <div className="flex flex-col items-center gap-4 py-16" role="status">
           <div className="size-16 animate-spin rounded-full border-4 border-muted border-t-primary" />
           <p className="text-sm text-muted-foreground">Processing payment...</p>
         </div>
       )}
       {/* Complete state */}
-      {step === "complete" && (
+      {step === "complete" && !state && (
         <div className="flex flex-col items-center gap-4 py-16">
           <div className="flex size-16 items-center justify-center rounded-full bg-status-success/15">
             <Check size={32} color="var(--status-success)" />
@@ -112,7 +120,20 @@ export function PaymentPage({
           {recipient && <p className="text-sm text-muted-foreground">to {recipient.name}</p>}
         </div>
       )}
-      {children}
+      <SectionErrorBoundary
+        section="Your payment"
+        state={state}
+        onRetry={onRetry}
+        message={
+          step === "confirm" || step === "processing" || step === "complete"
+            ? "It isn't known yet whether the money was sent. Look at your transactions before you pay again."
+            : undefined
+        }
+      >
+        <PageErrorBoundary section="This step" onRetry={onRetry} resetKey={step}>
+          {children}
+        </PageErrorBoundary>
+      </SectionErrorBoundary>
     </main>
   )
 }

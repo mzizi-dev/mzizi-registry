@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function Tabs({
   className,
@@ -68,13 +69,30 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
   )
 }
 
-function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+function TabsContent({
+  className,
+  label = "This tab",
+  children,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
       className={cn("flex-1 text-sm outline-none", className)}
       {...props}
-    />
+    >
+      {/* `asChild` gives the props to the one thing inside, so nothing stands between them. */}
+      {props.asChild ? (
+        children
+      ) : (
+        <SectionErrorBoundary section={label} level={3}>
+          {children}
+        </SectionErrorBoundary>
+      )}
+    </TabsPrimitive.Content>
   )
 }
 

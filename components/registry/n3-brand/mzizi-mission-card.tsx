@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { Award, Star, Check, ChevronRight, Target, Zap } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type MissionStatus = "available" | "in_progress" | "completed" | "locked"
 type MissionDifficulty = "easy" | "medium" | "hard" | "legendary"
@@ -21,6 +22,10 @@ const difficultyConfig: Record<MissionDifficulty, { color: string; label: string
 
 interface MziziMissionCardProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the mission went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   description: string
   pointsReward: number
@@ -34,7 +39,26 @@ interface MziziMissionCardProps {
   className?: string
 }
 
-function MziziMissionCard({
+function MziziMissionCard({ state: asked, onRetry, ...card }: MziziMissionCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.title || "This mission"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-mission-card" role="article" className={card.className} />}
+    >
+      <Mission {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Mission({
   loading = false,
   title,
   description,
@@ -47,7 +71,7 @@ function MziziMissionCard({
   completedSteps,
   onClick,
   className,
-}: MziziMissionCardProps) {
+}: Omit<MziziMissionCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("mission-card")
   const animStyle = React.useMemo(
     () =>

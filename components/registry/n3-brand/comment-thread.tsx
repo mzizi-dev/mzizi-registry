@@ -3,6 +3,8 @@
 import * as React from "react"
 import { MessageSquare } from "@/lib/icons"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 interface Comment {
@@ -78,9 +80,34 @@ function CommentNode({
   )
 }
 
+/** Each comment is held by itself with its replies, so one that can't be drawn leaves the others. */
+function Comments({
+  comments,
+  onReply,
+}: {
+  comments: Comment[]
+  onReply?: (parentId: string) => void
+}) {
+  return comments.map((comment, i) => (
+    <SectionErrorBoundary
+      key={comment?.id ?? i}
+      section="This comment"
+      size="row"
+      resetKey={comment}
+    >
+      <CommentNode comment={comment} onReply={onReply} />
+    </SectionErrorBoundary>
+  ))
+}
+
 function CommentThread({
   loading = false,
   comments,
+  label = "Comments",
+  state,
+  onRetry,
+  emptyTitle = "No comments yet",
+  emptyMessage = "What people say about this shows up here.",
   onReply,
   className,
   ...props
@@ -88,6 +115,15 @@ function CommentThread({
   /** Render the skeleton instead of the thread. */
   loading?: boolean
   comments: Comment[]
+  /** What this is called where it stands: "<label> couldn't load" (default "Comments"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `comments` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the comments again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when `comments` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
   onReply?: (parentId: string) => void
 } & React.ComponentProps<"div">) {
   if (loading)
@@ -104,14 +140,18 @@ function CommentThread({
   return (
     <div
       data-slot="comment-thread"
-      role="feed"
-      aria-label="Comments"
+      role={state || comments?.length === 0 ? "group" : "feed"}
+      aria-label={label}
       className={cn("flex flex-col divide-y divide-border", className)}
       {...props}
     >
-      {comments.map((comment) => (
-        <CommentNode key={comment.id} comment={comment} onReply={onReply} />
-      ))}
+      <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+        {comments?.length === 0 ? (
+          <EmptyState look="plain" icon="inbox" title={emptyTitle} message={emptyMessage} />
+        ) : (
+          <Comments comments={comments} onReply={onReply} />
+        )}
+      </SectionErrorBoundary>
     </div>
   )
 }

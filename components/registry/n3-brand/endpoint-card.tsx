@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH"
@@ -26,6 +27,10 @@ const methodBadgeVariants = cva(
 interface EndpointCardProps extends React.ComponentProps<"div"> {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: what it does didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   method: HttpMethod
   path: string
   description?: string
@@ -34,6 +39,8 @@ interface EndpointCardProps extends React.ComponentProps<"div"> {
 
 function EndpointCard({
   loading = false,
+  state,
+  onRetry,
   className,
   method,
   path,
@@ -77,7 +84,13 @@ function EndpointCard({
             </span>
           )}
         </div>
-        {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
+        {state ? (
+          <div className="mt-1 text-xs text-muted-foreground">
+            <SectionErrorBoundary section={path} size="inline" state={state} onRetry={onRetry} />
+          </div>
+        ) : (
+          description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+        )}
       </div>
     </div>
   )

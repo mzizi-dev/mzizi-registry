@@ -28,17 +28,19 @@ interface Props {
   current?: string;
   /** Set the tab's groups in two columns on a wide screen. */
   columns?: boolean;
+  /** Said in the panel when the open tab has nothing in it, in the reader's language. */
+  emptyMessage?: string;
   /** The section a row opened, in place of the tab's page. */
   section?: { title: string; description?: string; backHref: string; backLabel?: string };
 }
-const { tabs, label = "Profile", current: currentProp, columns = false, section } = Astro.props;
+const { tabs, label = "Profile", current: currentProp, columns = false, emptyMessage, section } = Astro.props;
 const hrefs = tabs.map((t) => t.href);
 const current = currentProp ?? currentView(Astro.url, hrefs);
 const open = tabs.find((t) => t.href === current);
 ---
 
 <div data-slot="mzizi-profile-tabs">
-  <nav aria-label={label} data-slot="profile-tab-list">
+  {tabs.length > 0 && <nav aria-label={label} data-slot="profile-tab-list">
     {
       tabs.map((t) => (
         <a
@@ -52,7 +54,7 @@ const open = tabs.find((t) => t.href === current);
         </a>
       ))
     }
-  </nav>
+  </nav>}
   <div data-slot="profile-tab-panel">
     {
       section ? (
@@ -63,11 +65,11 @@ const open = tabs.find((t) => t.href === current);
           </a>
           <h2>{section.title}</h2>
           {section.description && <p data-slot="profile-section-description">{section.description}</p>}
-          <slot />
+          <slot>{emptyMessage && <p data-slot="profile-tab-empty">{emptyMessage}</p>}</slot>
         </div>
       ) : (
         <div data-slot="profile-tab-page" data-columns={columns ? "" : undefined}>
-          <slot />
+          <slot>{emptyMessage && <p data-slot="profile-tab-empty">{emptyMessage}</p>}</slot>
         </div>
       )
     }

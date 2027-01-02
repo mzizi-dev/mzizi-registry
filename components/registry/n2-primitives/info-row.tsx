@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    INFO ROW — Layer 2 Primitive
@@ -14,10 +15,22 @@ interface InfoRowProps {
   label: string
   value: string | React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the value didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the value again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
-export function InfoRow({ icon, label, value, loading = false, className }: InfoRowProps) {
+export function InfoRow({
+  icon,
+  label,
+  value,
+  loading = false,
+  state,
+  onRetry,
+  className,
+}: InfoRowProps) {
   if (loading) {
     return (
       <div
@@ -47,7 +60,12 @@ export function InfoRow({ icon, label, value, loading = false, className }: Info
         {icon && <span aria-hidden="true">{icon}</span>}
         {label}
       </span>
-      <span className="text-sm font-medium text-foreground">{value}</span>
+      {/* The label stays, so the row still says what is missing. */}
+      <div className="text-sm font-medium text-foreground">
+        <SectionErrorBoundary section={label} size="inline" state={state} onRetry={onRetry}>
+          {value}
+        </SectionErrorBoundary>
+      </div>
     </div>
   )
 }

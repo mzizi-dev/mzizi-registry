@@ -21,12 +21,15 @@ function ChangelogEntry({
   version,
   date,
   changes,
+  emptyMessage = "No changes are listed for this version.",
   className,
   ...props
 }: {
   version: string
   date: string
   changes: ChangeGroup[]
+  /** What it says when the version lists no changes. */
+  emptyMessage?: string
 } & React.ComponentProps<"div">) {
   return (
     <div
@@ -39,6 +42,7 @@ function ChangelogEntry({
         <h3 className="font-mono text-lg font-bold text-foreground">{version}</h3>
         <span className="text-sm text-muted-foreground">{date}</span>
       </div>
+      {changes.length === 0 && <p className="text-sm text-muted-foreground">{emptyMessage}</p>}
       <div className="flex flex-col gap-3">
         {changes.map((group) => (
           <div key={group.type} className="flex flex-col gap-2">

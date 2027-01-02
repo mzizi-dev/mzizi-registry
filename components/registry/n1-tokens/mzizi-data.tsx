@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -158,7 +159,10 @@ interface MziziListViewProps<T> {
   renderItem: (item: T, index: number) => React.ReactNode
   /** Loading state — shows skeleton */
   loading?: boolean
-  /** Error state — shows error card */
+  /**
+   * The request failed. A string is the app's own words, and is shown. An `Error` never is: its
+   * message can hold an address, a name or a key.
+   */
   error?: Error | string | null
   /** Whether more items can be loaded */
   hasMore?: boolean
@@ -185,8 +189,10 @@ interface MziziListViewProps<T> {
   skeletonCount?: number
   /** Skeleton variant */
   skeletonVariant?: "row" | "compact"
-  /** Retry callback for error state */
+  /** Asks for the items again. Without it the failed version has no button. */
   onRetry?: () => void
+  /** What the list is called where it stands: "<label> couldn't load" (default "This list"). */
+  label?: string
   /** Header content (above the list) */
   header?: React.ReactNode
   className?: string
@@ -208,6 +214,7 @@ export function MziziListView<T>({
   skeletonCount = 4,
   skeletonVariant = "row",
   onRetry,
+  label = "This list",
   header,
   className,
 }: MziziListViewProps<T>) {
@@ -276,24 +283,13 @@ export function MziziListView<T>({
         </div>
       )}
 
-      {/* Error state */}
       {error && (
-        <div className="flex items-center gap-3 rounded-[var(--radius-card,14px)] bg-card p-3.5 shadow-soft">
-          <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium text-foreground">Something went wrong</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">
-              {typeof error === "string" ? error : error.message}
-            </div>
-          </div>
-          {onRetry && (
-            <button
-              onClick={onRetry}
-              className="shrink-0 text-xs font-medium text-[var(--color-primary)]"
-            >
-              Retry
-            </button>
-          )}
-        </div>
+        <SectionErrorBoundary
+          section={label}
+          message={typeof error === "string" ? error : undefined}
+          state="failed"
+          onRetry={onRetry}
+        />
       )}
 
       {/* Empty state */}
@@ -308,7 +304,14 @@ export function MziziListView<T>({
 
       {/* Items */}
       {items.map((item, i) => (
-        <React.Fragment key={i}>{renderItem(item, i)}</React.Fragment>
+        <SectionErrorBoundary
+          key={i}
+          section="This item"
+          size="row"
+          resetKey={item}
+        >
+          {() => renderItem(item, i)}
+        </SectionErrorBoundary>
       ))}
 
       {/* Infinite scroll sentinel */}

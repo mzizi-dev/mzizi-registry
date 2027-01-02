@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface ArticlePageProps {
   title?: string
@@ -12,6 +13,10 @@ interface ArticlePageProps {
   source?: { name: string; credibility?: string }
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the article didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the article again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -24,6 +29,8 @@ export function ArticlePage({
   source,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: ArticlePageProps) {
   const { motion } = useMziziHarness("article-page")
@@ -86,7 +93,11 @@ export function ArticlePage({
             <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{source.name}</span>
           )}
         </div>
-        <div className="prose prose-sm mt-6 max-w-none text-foreground">{children}</div>
+        <SectionErrorBoundary section="This article" state={state} onRetry={onRetry}>
+          <div className="prose prose-sm mt-6 max-w-none text-foreground">
+            <PageErrorBoundary section="This article" onRetry={onRetry}>{children}</PageErrorBoundary>
+          </div>
+        </SectionErrorBoundary>
       </div>
     </article>
   )

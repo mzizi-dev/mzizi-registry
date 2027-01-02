@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Clock, EyeOff, MapPin, TriangleAlert, type LucideIcon } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -32,6 +33,10 @@ interface MziziContentGateProps {
   showReason?: boolean
   onAction?: (failedCheck: GateCheck) => void
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -56,6 +61,8 @@ export function MziziContentGate({
   showReason = true,
   onAction,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziContentGateProps) {
   const { log, motion } = useMziziHarness("content-gate")
@@ -69,7 +76,7 @@ export function MziziContentGate({
     [motion]
   )
 
-  const failedCheck = checks.find((c) => !c.passed)
+  const failedCheck = state ? undefined : checks.find((c) => !c.passed)
 
   React.useEffect(() => {
     if (failedCheck)
@@ -87,7 +94,20 @@ export function MziziContentGate({
       />
     )
 
-  if (!failedCheck) return <>{children}</>
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-content-gate" className={className}>
+        <SectionErrorBoundary
+          section="The check on this content"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (!failedCheck) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (fallback) return <>{fallback}</>
 
   const GateIcon = GATE_ICONS[failedCheck.type]

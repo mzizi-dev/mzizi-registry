@@ -2,6 +2,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useMziziHarness } from "@/lib/harness";
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { Wallet } from "@/lib/icons";
 
 type WalletStatus =
@@ -26,6 +27,10 @@ interface MziziWalletGateProps {
   onConnect?: () => void;
   fallback?: React.ReactNode;
   loading?: boolean;
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing";
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void;
   className?: string;
 }
 
@@ -39,6 +44,8 @@ export function MziziWalletGate({
   onConnect,
   fallback,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziWalletGateProps) {
   const { log, motion } = useMziziHarness("wallet-gate");
@@ -53,9 +60,9 @@ export function MziziWalletGate({
   );
 
   React.useEffect(() => {
-    if (walletStatus !== "connected")
+    if (!state && walletStatus !== "connected")
       log.info(`wallet_blocked: status=${walletStatus}`);
-  }, [walletStatus, log]);
+  }, [state, walletStatus, log]);
 
   if (loading)
     return (
@@ -67,11 +74,25 @@ export function MziziWalletGate({
         className="h-36 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
       />
     );
+
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-wallet-gate" className={className}>
+        <SectionErrorBoundary
+          section="The wallet check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    );
   if (
     walletStatus === "connected" &&
     (!requiredToken || currentBalance >= requiredBalance)
   )
-    return <>{children}</>;
+    return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>;
   if (fallback) return <>{fallback}</>;
 
   const isBalanceIssue =

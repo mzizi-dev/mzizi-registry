@@ -9,6 +9,8 @@ import * as React from "react"
 import { Minus, Plus, Ticket, Loader2, Check } from "@/lib/icons"
 import { formatTicketPrice, localeIn, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI REGISTRATION CARD — 4.2.0 ticket registration panel.
@@ -54,6 +56,13 @@ interface MziziRegistrationCardProps {
   /** Saturated CTA fill. Defaults to --brand-accent. */
   accent?: string
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the tickets went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the tickets again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
   disabled?: boolean
   className?: string
 }
@@ -82,9 +91,15 @@ function MziziRegistrationCard({
   onSubmit,
   accent = "var(--primary)",
   loading = false,
+  state: asked,
+  onRetry,
+  emptyTitle = "No tickets yet",
+  emptyMessage,
   disabled = false,
   className,
 }: MziziRegistrationCardProps) {
+  // While they are asked for again it is loading, whatever the last answer was.
+  const state = loading ? undefined : asked
   const { motion, announce } = useMziziHarness("registration-card")
   const animStyle = React.useMemo(
     () =>
@@ -164,6 +179,19 @@ function MziziRegistrationCard({
         </div>
       </div>
 
+      {/* With nothing to choose there is no quantity and no Register button. */}
+      {state ? (
+        <SectionErrorBoundary
+          section="Tickets"
+          look="plain"
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      ) : !loading && tiers.length === 0 ? (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      ) : (
+        <>
       {/* Tier list */}
       <div role="radiogroup" aria-label="Ticket tiers" className="flex flex-col gap-2">
         {tiers.map((tier) => {
@@ -262,6 +290,8 @@ function MziziRegistrationCard({
         {loading && <Loader2 className="size-5 animate-spin" aria-hidden />}
         {loading ? "Processing…" : cta}
       </button>
+        </>
+      )}
     </section>
   )
 }

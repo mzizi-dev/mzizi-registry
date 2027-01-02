@@ -4,6 +4,8 @@ import * as React from "react"
 import { Monitor, Smartphone, Globe } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface Session {
   id: string
@@ -29,12 +31,44 @@ function getDeviceIcon(device: string) {
 function SessionList({
   sessions,
   onRevoke,
+  loading = false,
+  state,
+  onRetry,
+  emptyTitle = "No devices signed in",
+  emptyMessage,
   className,
   ...props
 }: {
   sessions: Session[]
   onRevoke: (sessionId: string) => void
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & React.ComponentProps<"div">) {
+  const failed = loading ? undefined : state
+  if (failed || (!loading && sessions.length === 0))
+    return (
+      <div data-slot="session-list" className={className} {...props}>
+        {failed ? (
+          <SectionErrorBoundary
+            section="The devices"
+            look="plain"
+            level={3}
+            state={failed}
+            onRetry={onRetry}
+          />
+        ) : (
+          <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        )}
+      </div>
+    )
+
   return (
     <div
       data-slot="session-list"

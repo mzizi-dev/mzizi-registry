@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { WifiOff } from "@/lib/icons"
 
 type ConnectivityRequirement = "none" | "cached" | "edge" | "cloud"
@@ -34,6 +35,10 @@ interface MziziOfflineGateProps {
   featureName?: string
   offlineAlternative?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -44,6 +49,8 @@ export function MziziOfflineGate({
   featureName = "This feature",
   offlineAlternative,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziOfflineGateProps) {
   const { motion } = useMziziHarness("offline-gate")
@@ -68,8 +75,22 @@ export function MziziOfflineGate({
       />
     )
 
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-offline-gate" className={className}>
+        <SectionErrorBoundary
+          section="The connection check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+
   const hasEnoughConnectivity = CONNECTIVITY_ORDER[currentState] >= REQUIREMENT_ORDER[requires]
-  if (hasEnoughConnectivity) return <>{children}</>
+  if (hasEnoughConnectivity) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (offlineAlternative) return <>{offlineAlternative}</>
 
   const stateConfig = STATE_CONFIG[currentState]

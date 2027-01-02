@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Globe, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI GROUP CARD — Brand Component (Pre-Wired)
@@ -18,6 +19,10 @@ interface CircleMember {
 
 interface MziziGroupCardProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the group didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for the group again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   description?: string
   memberCount: number
@@ -38,8 +43,8 @@ const activityDot = {
   buzzing: "bg-status-warning",
 } as const
 
-export function MziziGroupCard({
-  loading = false,
+/** Drawn inside the boundary, so a group with something missing takes only the card's own room. */
+function Group({
   name,
   description,
   memberCount,
@@ -50,51 +55,9 @@ export function MziziGroupCard({
   privacy = "open",
   coverUrl,
   onJoin,
-  onClick,
-  className,
-}: MziziGroupCardProps) {
-  const { motion } = useMziziHarness("group-card")
-  const animStyle = React.useMemo(
-    () =>
-      motion.prefersReduced
-        ? {}
-        : {
-            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
-          },
-    [motion]
-  )
-  if (loading)
-    return (
-      <div
-        data-slot="mzizi-group-card"
-        data-loading
-        role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
-      >
-        <div className="h-20 bg-muted" />
-        <div className="space-y-2 p-4">
-          <div className="h-4 w-1/2 rounded bg-muted" />
-          <div className="h-2.5 w-2/3 rounded bg-muted" />
-          <div className="mt-2 flex gap-2">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="size-6 rounded-full bg-muted" />
-            ))}
-          </div>
-        </div>
-      </div>
-    )
+}: Omit<MziziGroupCardProps, "loading" | "state" | "onRetry" | "onClick" | "className">) {
   return (
-    <div
-      data-slot="mzizi-group-card"
-      role="article"
-      onClick={onClick}
-      style={animStyle}
-      className={cn(
-        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-card-foreground transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        onClick && "cursor-pointer",
-        className
-      )}
-    >
+    <>
       <div
         className="relative h-20 bg-gradient-to-br from-primary/20 to-primary/5"
         style={
@@ -185,6 +148,83 @@ export function MziziGroupCard({
           </button>
         )}
       </div>
+    </>
+  )
+}
+
+export function MziziGroupCard({
+  loading = false,
+  state,
+  onRetry,
+  name,
+  description,
+  memberCount,
+  members,
+  topics,
+  joined,
+  activity,
+  privacy,
+  coverUrl,
+  onJoin,
+  onClick,
+  className,
+}: MziziGroupCardProps) {
+  const { motion } = useMziziHarness("group-card")
+  const animStyle = React.useMemo(
+    () =>
+      motion.prefersReduced
+        ? {}
+        : {
+            animation: `nyuchi-fade-slide-up ${motion.enterDuration}ms ${motion.enterEasing} both`,
+          },
+    [motion]
+  )
+  if (loading)
+    return (
+      <div
+        data-slot="mzizi-group-card"
+        data-loading
+        role="article"
+        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+      >
+        <div className="h-20 bg-muted" />
+        <div className="space-y-2 p-4">
+          <div className="h-4 w-1/2 rounded bg-muted" />
+          <div className="h-2.5 w-2/3 rounded bg-muted" />
+          <div className="mt-2 flex gap-2">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="size-6 rounded-full bg-muted" />
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  return (
+    <div
+      data-slot="mzizi-group-card"
+      role="article"
+      onClick={onClick}
+      style={animStyle}
+      className={cn(
+        "group/circle overflow-hidden rounded-[var(--radius-lg,14px)] shadow-soft bg-card text-card-foreground transition-colors hover:ring-1 hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        onClick && "cursor-pointer",
+        className
+      )}
+    >
+      <SectionErrorBoundary section={name || "This group"} look="plain" level={3} state={state} onRetry={onRetry}>
+        <Group
+          name={name}
+          description={description}
+          memberCount={memberCount}
+          members={members}
+          topics={topics}
+          joined={joined}
+          activity={activity}
+          privacy={privacy}
+          coverUrl={coverUrl}
+          onJoin={onJoin}
+        />
+      </SectionErrorBoundary>
     </div>
   )
 }

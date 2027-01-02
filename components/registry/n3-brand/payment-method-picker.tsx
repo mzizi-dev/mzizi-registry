@@ -31,6 +31,8 @@ interface PaymentMethodPickerProps {
   error?: string
   /** The phone number field, drawn when a method needs one. */
   phone?: PhoneField
+  /** Said in place of the methods when there are none. */
+  emptyMessage?: string
   /** The id the parts' are built from. */
   id?: string
 }
@@ -42,6 +44,7 @@ function PaymentMethodPicker({
   selected,
   error,
   phone = {},
+  emptyMessage = "There is no way to pay here yet.",
   id = "payment-method",
 }: PaymentMethodPickerProps) {
   const phoneId = `${id}-phone`
@@ -61,37 +64,40 @@ function PaymentMethodPicker({
           {error}
         </p>
       )}
-      <div data-slot="payment-method-list">
-        {methods.map((m) => {
-          // An address that is not a web address is never loaded.
-          const image = m.image ? safeHref(m.image) : null
-          return (
-            <label key={m.id} data-slot="payment-method">
-              <input
-                type="radio"
-                name={name}
-                value={m.id}
-                required
-                defaultChecked={m.id === selected}
-                data-phone={m.needsPhone ? "" : undefined}
-              />
-              {(image || m.icon) && (
-                <span data-slot="payment-method-mark">
-                  {image ? (
-                    <img src={image} alt="" width="28" height="28" />
-                  ) : (
-                    m.icon && <Icon name={m.icon} />
-                  )}
+      {methods.length === 0 && <p data-slot="payment-method-empty">{emptyMessage}</p>}
+      {methods.length > 0 && (
+        <div data-slot="payment-method-list">
+          {methods.map((m) => {
+            // An address that is not a web address is never loaded.
+            const image = m.image ? safeHref(m.image) : null
+            return (
+              <label key={m.id} data-slot="payment-method">
+                <input
+                  type="radio"
+                  name={name}
+                  value={m.id}
+                  required
+                  defaultChecked={m.id === selected}
+                  data-phone={m.needsPhone ? "" : undefined}
+                />
+                {(image || m.icon) && (
+                  <span data-slot="payment-method-mark">
+                    {image ? (
+                      <img src={image} alt="" width="28" height="28" />
+                    ) : (
+                      m.icon && <Icon name={m.icon} />
+                    )}
+                  </span>
+                )}
+                <span data-slot="payment-method-text">
+                  <span data-slot="payment-method-label">{m.label}</span>
+                  {m.note && <span data-slot="payment-method-note">{m.note}</span>}
                 </span>
-              )}
-              <span data-slot="payment-method-text">
-                <span data-slot="payment-method-label">{m.label}</span>
-                {m.note && <span data-slot="payment-method-note">{m.note}</span>}
-              </span>
-            </label>
-          )
-        })}
-      </div>
+              </label>
+            )
+          })}
+        </div>
+      )}
       {asksPhone && (
         <div data-slot="payment-phone" data-when={always ? "always" : "chosen"}>
           <label data-slot="payment-phone-label" htmlFor={phoneId}>

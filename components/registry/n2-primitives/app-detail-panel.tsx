@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { EmptyState } from "@/components/ui/app-empty-state";
 import { cn } from "@/lib/ui-utils";
 import { cardVariants } from "@/lib/ui-variants";
 
@@ -27,6 +28,9 @@ interface DetailPanelProps {
   /** Shown as formatted JSON under a "Full record" disclosure. */
   record?: unknown;
   id?: string;
+  /** What it says when `items` is empty. */
+  emptyTitle?: string;
+  emptyMessage?: string;
   children?: ReactNode;
   actions?: ReactNode;
 }
@@ -38,6 +42,8 @@ function DetailPanel({
   items,
   record,
   id,
+  emptyTitle = "No details yet",
+  emptyMessage,
   children,
   actions,
 }: DetailPanelProps) {
@@ -67,29 +73,40 @@ function DetailPanel({
             <p className="text-body-sm text-muted-foreground">{description}</p>
           )}
         </div>
-        <dl className="divide-y divide-border">
-          {items.map((item, i) => (
-            <div
-              key={i}
-              className="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6"
-            >
-              <dt className="text-body-sm font-medium text-muted-foreground">
-                {item.label}
-              </dt>
-              <dd
-                className={
-                  item.mono ? "font-mono text-caption" : "text-body-sm"
-                }
+        {/* A record or the app's own details below still say something, so nothing is missing. */}
+        {items.length === 0 ? (
+          !children &&
+          record === undefined && <EmptyState
+            look="plain"
+            level={level === 2 ? 3 : 4}
+            title={emptyTitle}
+            message={emptyMessage}
+          />
+        ) : (
+          <dl className="divide-y divide-border">
+            {items.map((item, i) => (
+              <div
+                key={i}
+                className="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6"
               >
-                {item.value ? (
-                  item.value
-                ) : (
-                  <span className="text-muted-foreground">Not set</span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+                <dt className="text-body-sm font-medium text-muted-foreground">
+                  {item.label}
+                </dt>
+                <dd
+                  className={
+                    item.mono ? "font-mono text-caption" : "text-body-sm"
+                  }
+                >
+                  {item.value ? (
+                    item.value
+                  ) : (
+                    <span className="text-muted-foreground">Not set</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {children}
         {record !== undefined && (
           <details className="border-t border-border px-4 py-2">

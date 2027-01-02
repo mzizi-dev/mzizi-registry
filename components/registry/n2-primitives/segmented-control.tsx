@@ -43,6 +43,8 @@ function SegmentedControl({
   size = "default",
   className,
 }: SegmentedControlProps) {
+  // A question with no answers is not asked.
+  if (options.length === 0) return null
   return (
     <fieldset data-slot="segmented-control" className={cn("min-w-0", className)}>
       <legend

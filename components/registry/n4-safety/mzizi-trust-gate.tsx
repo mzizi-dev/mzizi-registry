@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { ShieldCheck } from "@/lib/icons"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -51,6 +52,10 @@ interface MziziTrustGateProps {
   fallback?: React.ReactNode
   onImprove?: () => void
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -62,6 +67,8 @@ export function MziziTrustGate({
   fallback,
   onImprove,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziTrustGateProps) {
   const { log, motion } = useMziziHarness("trust-gate")
@@ -79,8 +86,8 @@ export function MziziTrustGate({
   const percent = Math.min(100, Math.round((userScore / Math.max(requiredScore, 0.01)) * 100))
 
   React.useEffect(() => {
-    if (!hasAccess) log.info("blocked: the score is under the one required")
-  }, [hasAccess, log])
+    if (!state && !hasAccess) log.info("blocked: the score is under the one required")
+  }, [state, hasAccess, log])
 
   if (loading)
     return (
@@ -93,7 +100,20 @@ export function MziziTrustGate({
       />
     )
 
-  if (hasAccess) return <>{children}</>
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-trust-gate" className={className}>
+        <SectionErrorBoundary
+          section="The trust check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (hasAccess) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (fallback) return <>{fallback}</>
 
   return (

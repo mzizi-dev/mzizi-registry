@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function MasonryGrid({
   children,
@@ -27,7 +28,11 @@ function MasonryGrid({
       {...props}
     >
       {React.Children.map(children, (child) => (
-        <div style={{ marginBottom: gap }}>{child}</div>
+        <div style={{ marginBottom: gap }}>
+          <SectionErrorBoundary section="This one" level={3}>
+            {child}
+          </SectionErrorBoundary>
+        </div>
       ))}
     </div>
   )
