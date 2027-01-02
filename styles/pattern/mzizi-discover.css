@@ -133,7 +133,7 @@
     color: var(--hero-ink);
     /* A date: its day, its number, its month. Or an icon. */
     & time { display: grid; justify-items: center; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
-    & time > strong { font-family: var(--font-family-serif); font-size: var(--fs-display-sm); font-weight: 600; line-height: 1.2; }
+    & time > strong { font-family: var(--font-family-serif); font-size: var(--fs-display-sm); font-weight: 600; line-height: 1.2; } /* mzizi-spacing-exempt: one large number, not body text */
     & > svg { width: 3.5rem; height: 3.5rem; }
     /* What is wider than the tile, such as a part that failed, keeps its words inside it. */
     & > [role="alert"] { align-self: stretch; overflow: auto; font-size: var(--fs-small); }
@@ -147,8 +147,7 @@
     & > [data-slot="discover-hero-search"] { grid-row: 5; }
     & > :is([data-slot="discover-hero-actions"], [data-slot="detail-hero-actions"]) { grid-row: 6; }
   }
-  /* A row that is not there takes no room, so each part keeps its own. */
-  & > [data-slot="discover-hero-body"]:has(> [data-slot="discover-hero-aside"]) { row-gap: 0; }
+  /* No row gap: a row that is not there takes no room, so each part keeps its own margin. */
   & > * > [data-slot="discover-hero-aside"] { grid-column: 1 / -1; grid-row: 7; margin-block-start: 1.3125rem; }
   @container (min-width: 42rem) {
     & > * > :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]) {
@@ -179,11 +178,11 @@
   & > * > :is([data-slot="discover-hero-words"], [data-slot="detail-hero-words"]) {
     position: relative;
     margin-inline: calc(-1 * var(--hero-edge));
-    padding: 1.3125rem var(--hero-edge) 0;
+    padding: 1.3125rem var(--hero-edge) 0; /* mzizi-spacing-exempt: the hero around it has the inset below */
     border-start-start-radius: var(--r-xl);
     border-start-end-radius: var(--r-xl);
     background-color: var(--background);
-    :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]):not([src=""]) + & { margin-block-start: -1.3125rem; }
+    :is([data-slot="discover-hero-media"], [data-slot="detail-hero-media"]):not([src=""]) + & { margin-block-start: -1.3125rem; } /* mzizi-spacing-exempt: the rounded corners lie over the picture, which holds no text */
   }
   @container (min-width: 42rem) {
     & > :is([data-slot="discover-hero-body"], [data-slot="detail-hero-body"]):not(:has(> [data-slot="discover-hero-aside"])) { border-radius: var(--r-xl); background-color: var(--card); box-shadow: var(--elevation-soft); @media (forced-colors: active) { border: 1px solid; } }
