@@ -319,6 +319,9 @@ dialog[data-slot="action-sheet-content"] {
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   @media (hover: hover) { &:not(:disabled):hover { background-color: color-mix(in oklab, currentcolor 8%, transparent); } }
 }
+/* Where one row has an icon, a row with none keeps its place, so the words all start on one line. */
+[popover]:has([data-slot="dropdown-menu-item"] > svg:first-child) [data-slot="dropdown-menu-item"]:not(:has(> svg:first-child)),
+[data-slot="action-sheet-list"]:has([data-slot="action-sheet-item"] > svg:first-child) [data-slot="action-sheet-item"]:not(:has(> svg:first-child)) { padding-inline-start: 2.9375rem; }
 @media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (not (any-pointer: coarse)) {
   [popover] [data-slot="dropdown-menu-item"] { min-height: 2.25rem; }
 }
