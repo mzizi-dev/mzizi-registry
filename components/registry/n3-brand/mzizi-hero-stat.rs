@@ -145,6 +145,7 @@ pub fn node(props: &MziziHeroStatProps) -> Node {
                     "animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] \
                     bg-card p-5 shadow-soft",
                 )
+                .extra_class(&props.class)
                 .child(el("div").class("h-3 w-24 rounded bg-muted"))
                 .child(el("div").class("h-16 w-32 rounded bg-muted"))
                 .child(el("div").class("h-4 w-20 rounded bg-muted"))

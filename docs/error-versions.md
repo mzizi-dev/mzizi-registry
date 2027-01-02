@@ -85,6 +85,16 @@ Write the Rust one first. Where it works by itself, the part needs no Astro copy
 
 It is the soft card's, in both themes: no red, no edge down one side, the icon and the words in quiet text. `EmptyState` draws it, so there is nothing to style.
 
+## Keep its size
+
+Nothing on the page moves that the reader didn't move (rule 15 of #995), so a part keeps its place between loading, ready, empty and failed.
+
+- Give every version the `className` that the app gave the part: `className={cn("h-32 animate-pulse", className)}`.
+- Give a picture its height before it arrives: `width` and `height`, an `aspect-*`, `h-*` or `size-*` class, or a box of that size that it fills.
+- Use the same padding and the same number of lines in the loading version as in the ready one. No check can read that from the source: slow the network down, load the page, and watch for anything that jumps.
+
+`__tests__/lib/layout-shifts.test.ts` checks the first two in every React part. `lib/layout-shifts.json` lists what is left, and it never gets longer.
+
 ## The test
 
 Add the part to its family in `__tests__/fixtures/resilience/family-versions.tsx` or `more-family-versions.tsx`. What a part draws when there is nothing to show is in `__tests__/components/nothing-to-show.test.tsx`. Where one row or one panel fails by itself, `breaks` names it and `keeps` is what must still be there. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.

@@ -176,6 +176,7 @@ pub fn node(props: &MziziSuitabilityCardProps) -> Node {
                     "flex animate-pulse items-center gap-3 \
                     rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
                 )
+                .extra_class(&props.class)
                 .child(el("div").class("size-10 rounded-[var(--radius-sm,7px)] bg-muted"))
                 .child(
                     el("div")

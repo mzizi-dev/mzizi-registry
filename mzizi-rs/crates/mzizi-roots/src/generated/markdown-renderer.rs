@@ -3194,12 +3194,27 @@ mod tests {
     /// Rounds per size for most checks; the largest inputs take three to stay in the budget.
     const RUNS: usize = 5;
 
+    /// Processor time this thread has used. A busy host makes a sample wait, and the wait is not the
+    /// parser's (#1003). Linux keeps the count; `yield_now` brings it up to date. Elsewhere the clock
+    /// stands in.
+    fn cpu() -> std::time::Duration {
+        static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+        std::thread::yield_now();
+        std::fs::read_to_string("/proc/thread-self/schedstat")
+            .ok()
+            .and_then(|s| s.split(' ').next()?.parse().ok())
+            .map_or_else(
+                || START.get_or_init(std::time::Instant::now).elapsed(),
+                std::time::Duration::from_nanos,
+            )
+    }
+
     /// Linear time measured as scaling, not wall-clock, as `__tests__/helpers/linear-scaling.ts`
     /// measures it and reports it. The inputs are built once at n and 4n, then timed in `runs`
     /// rounds with the order of the sizes rotating. The median at 4n may cost at most 2.5 x 2.5
-    /// times the median at n (a quadratic costs 16 times). A busy host gets three attempts; a
-    /// quadratic fails all three. The only absolute number is the budget, 30 s for the whole
-    /// check, checked before each sample with its expected cost. A trip is returned with every
+    /// times the median at n (a quadratic costs 16 times), in processor time. A noisy host gets three
+    /// attempts; a quadratic fails all three. The only absolute number is the budget, 30 s for the
+    /// whole check, checked before each sample with its expected cost. A trip is returned with every
     /// earlier attempt's violation, never instead of them.
     fn linear_violations(
         build: impl Fn(usize) -> String,
@@ -3211,10 +3226,10 @@ mod tests {
         const SAMPLE: std::time::Duration = std::time::Duration::from_millis(15);
         const SLACK_MS: f64 = 1.0;
         const BUDGET: std::time::Duration = std::time::Duration::from_secs(30);
-        let started = std::time::Instant::now();
+        let started = cpu();
         let sizes = [n, 4 * n];
         let inputs: Vec<String> = sizes.iter().map(|&size| build(size)).collect();
-        let over = |next: std::time::Duration| started.elapsed() + next > BUDGET;
+        let over = |next: std::time::Duration| cpu() - started + next > BUDGET;
         let mut failures = Vec::new();
         'attempts: for attempt in 1..=3 {
             let hang = |at: String| {
@@ -3231,9 +3246,9 @@ mod tests {
                     failures.push(hang(format!("warming up n={}", sizes[i])));
                     break 'attempts;
                 }
-                let t0 = std::time::Instant::now();
+                let t0 = cpu();
                 run(input);
-                warm.push(t0.elapsed());
+                warm.push(cpu() - t0);
             }
             let reps = (SAMPLE.as_secs_f64() / warm[0].as_secs_f64().max(1e-5))
                 .ceil()
@@ -3246,11 +3261,11 @@ mod tests {
                         failures.push(hang(format!("in round {} at n={}", round + 1, sizes[i])));
                         break 'attempts;
                     }
-                    let t0 = std::time::Instant::now();
+                    let t0 = cpu();
                     for _ in 0..reps {
                         run(&inputs[i]);
                     }
-                    samples[i].push(t0.elapsed().as_secs_f64() * 1000.0);
+                    samples[i].push((cpu() - t0).as_secs_f64() * 1000.0);
                 }
             }
             let medians: Vec<f64> = samples

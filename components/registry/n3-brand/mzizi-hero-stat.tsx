@@ -132,7 +132,7 @@ export function MziziHeroStat({
         data-portal="https://mzizi.dev/components/mzizi-hero-stat"
         data-loading
         role="region"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-5 shadow-soft", className)}
       >
         <div className="h-3 w-24 rounded bg-muted" />
         <div className="h-16 w-32 rounded bg-muted" />

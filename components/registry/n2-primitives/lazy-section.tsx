@@ -103,6 +103,8 @@ export function LazySection({
   )
   const hasRendered = React.useRef(false)
   const [animate, setAnimate] = React.useState(false)
+  // How tall it was when it was taken out, so that the page under it stays where it is.
+  const [height, setHeight] = React.useState<number>()
 
   // Load observer: mount when entering viewport
   React.useEffect(() => {
@@ -137,7 +139,9 @@ export function LazySection({
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) setVisible(false)
+        if (entry.isIntersecting) return
+        setHeight(el.offsetHeight || undefined)
+        setVisible(false)
       },
       { rootMargin: UNLOAD_MARGIN }
     )
@@ -151,13 +155,14 @@ export function LazySection({
         data-slot="lazy-section"
         data-portal="https://mzizi.dev/components/lazy-section"
         data-loading
+        className={className}
       >
         {fallback}
       </div>
     )
 
   return (
-    <div ref={sentinelRef} data-slot="lazy-section" data-lazy-section={label} className={className}>
+    <div ref={sentinelRef} data-slot="lazy-section" data-lazy-section={label} className={className} style={visible ? undefined : { minHeight: height }}>
       {visible ? (
         <div className={animate ? "animate-fade-in-up" : undefined}>
           <SectionErrorBoundary

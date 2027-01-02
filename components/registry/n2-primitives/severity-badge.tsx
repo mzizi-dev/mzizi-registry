@@ -97,7 +97,7 @@ function Badge({
         data-slot="severity-badge"
         data-portal="https://mzizi.dev/components/severity-badge"
         data-loading
-        className="h-6 w-16 animate-pulse rounded-full bg-muted"
+        className={cn("h-6 w-16 animate-pulse rounded-full bg-muted", className)}
       />
     )
 

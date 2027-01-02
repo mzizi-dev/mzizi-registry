@@ -179,7 +179,7 @@ function MziziStatsRow({
         data-loading
         role="group"
         aria-label={label}
-        className="flex animate-pulse gap-4"
+        className={cn("flex animate-pulse gap-4", className)}
       >
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="flex-1 space-y-2 rounded-[var(--radius-md,12px)] bg-muted p-3">

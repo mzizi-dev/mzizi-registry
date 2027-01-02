@@ -625,7 +625,6 @@ Rust status and kind as defined in §1.2; batch as in §5 ("—" is already Rust
 | `mzizi-a11y`                | `mzizi` | styling-libs | lib/hook | none | 4     |
 | `mzizi-data`                | `mzizi` | styling-libs | lib/hook | none | 4     |
 | `mzizi-dx`                  | `mzizi` | styling-libs | lib/hook | none | 4     |
-| `mzizi-harness-prewire`     | `mzizi` | styling-libs | lib/hook | none | 4     |
 | `mzizi-icons`               | `mzizi` | styling-libs | lib/hook | none | 4     |
 | `mzizi-layout`              | `mzizi` | styling-libs | lib/hook | none | 4     |
 | `mzizi-locale`              | `mzizi` | styling-libs | lib/hook | none | 4     |

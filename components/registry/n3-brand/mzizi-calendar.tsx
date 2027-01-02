@@ -126,7 +126,7 @@ function MziziCalendar({
         aria-busy="true"
         role="application"
         aria-label="Calendar"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="flex justify-between">
           <div className="h-4 w-24 rounded bg-muted" />

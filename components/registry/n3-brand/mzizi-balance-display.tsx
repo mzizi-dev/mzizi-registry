@@ -81,7 +81,7 @@ function Balance({
         data-loading
         role="status"
         aria-label="Balance"
-        className="animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-2 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="h-2.5 w-16 rounded bg-muted" />
         <div className="h-7 w-1/3 rounded bg-muted" />
@@ -95,7 +95,7 @@ function Balance({
         data-loading
         role="status"
         aria-label="Balance"
-        className="animate-pulse space-y-2 p-4"
+        className={cn("animate-pulse space-y-2 p-4", className)}
       >
         <div className="h-2.5 w-16 rounded bg-muted" />
         <div className="h-8 w-32 rounded bg-muted" />

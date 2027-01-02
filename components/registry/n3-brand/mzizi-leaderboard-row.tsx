@@ -96,7 +96,7 @@ function Row({
         data-portal="https://mzizi.dev/components/mzizi-leaderboard-row"
         data-loading
         role="listitem"
-        className="flex animate-pulse items-center gap-3 py-2"
+        className={cn("flex animate-pulse items-center gap-3 py-2", className)}
       >
         <div className="h-4 w-6 rounded bg-muted" />
         <div className="size-8 rounded-full bg-muted" />

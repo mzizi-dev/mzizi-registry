@@ -74,7 +74,7 @@ export function OrgProfilePage({
         data-portal="https://mzizi.dev/components/org-profile-page"
         data-loading
         role="main"
-        className="animate-pulse"
+        className={cn("animate-pulse", className)}
       >
         <div className="h-40 bg-muted" />
         <div className="space-y-3 p-4">

@@ -105,7 +105,7 @@ function Route({
         data-loading
         role="article"
         aria-label="Route plan"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="flex items-center gap-3">
           <div className="size-10 shrink-0 rounded-full bg-muted" />
@@ -131,7 +131,7 @@ function Route({
         data-loading
         role="article"
         aria-label="Route plan"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="flex items-center gap-3">
           <div className="size-8 rounded-full bg-muted" />

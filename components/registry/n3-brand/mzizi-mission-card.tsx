@@ -89,7 +89,7 @@ function Mission({
         data-portal="https://mzizi.dev/components/mzizi-mission-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="flex items-center gap-2">
           <div className="size-8 rounded bg-muted" />

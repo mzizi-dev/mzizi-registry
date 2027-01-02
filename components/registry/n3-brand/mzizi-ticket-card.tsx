@@ -101,7 +101,7 @@ function TicketFace({
         data-portal="https://mzizi.dev/components/mzizi-ticket-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="h-24 rounded-[var(--radius-md,12px)] bg-muted" />
         <div className="h-3.5 w-2/3 rounded bg-muted" />

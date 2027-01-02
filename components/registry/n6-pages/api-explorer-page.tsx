@@ -86,7 +86,7 @@ export function APIExplorerPage({
         data-portal="https://mzizi.dev/components/api-explorer-page"
         data-loading
         role="main"
-        className="flex h-screen animate-pulse"
+        className={cn("flex h-screen animate-pulse", className)}
       >
         <div className="w-64 bg-muted" />
         <div className="flex-1 space-y-4 p-4">

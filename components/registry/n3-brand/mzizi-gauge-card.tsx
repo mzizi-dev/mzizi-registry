@@ -123,7 +123,7 @@ export function MziziGaugeCard({
         data-portal="https://mzizi.dev/components/mzizi-gauge-card"
         data-loading
         role="article"
-        className="flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("flex animate-pulse flex-col items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="size-16 rounded-full bg-muted" />
         <div className="h-3 w-16 rounded bg-muted" />

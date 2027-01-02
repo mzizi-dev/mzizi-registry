@@ -4486,15 +4486,7 @@
   "styles/mzizi/mzizi-work.css": "mzizi-work-styles",
   "styles/mzizi/mzizi-workspace.css": "mzizi-workspace-styles"
  },
- "shared": {
-  "lib/harness/index.tsx": {
-   "32edb8a3e6b44df8": "mzizi-harness",
-   "38d054463bd93d03": "mzizi-harness",
-   "45b6de40a3fe9798": "mzizi-harness-prewire",
-   "6825fdff0a14e6a5": "mzizi-harness-prewire",
-   "f097f3d446d61d47": "mzizi-harness-prewire"
-  }
- },
+ "shared": {},
  "tokens": {
   "light": {
    "--accent": {
@@ -9694,6 +9686,7 @@
   }
  ],
  "renames": {
+  "mzizi-harness-prewire": "mzizi-harness",
   "nyuchi-a11y": "mzizi-a11y",
   "nyuchi-action-sheet": "mzizi-action-sheet",
   "nyuchi-ai-context": "mzizi-ai-context",
@@ -9742,7 +9735,7 @@
   "nyuchi-grid": "mzizi-grid",
   "nyuchi-group-card": "mzizi-group-card",
   "nyuchi-harness": "mzizi-harness",
-  "nyuchi-harness-prewire": "mzizi-harness-prewire",
+  "nyuchi-harness-prewire": "mzizi-harness",
   "nyuchi-header": "mzizi-header",
   "nyuchi-health-dashboard": "mzizi-health-dashboard",
   "nyuchi-hero-stat": "mzizi-hero-stat",

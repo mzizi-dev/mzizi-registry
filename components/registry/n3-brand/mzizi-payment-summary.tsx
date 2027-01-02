@@ -110,7 +110,7 @@ function Summary({
         data-loading
         role="region"
         aria-label="Payment summary"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+        className={cn("animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft", className)}
       >
         <div className="space-y-2 border-b border-border px-4 py-3">
           <div className="h-3.5 w-1/3 rounded bg-muted" />

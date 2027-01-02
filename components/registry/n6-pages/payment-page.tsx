@@ -58,7 +58,7 @@ export function PaymentPage({
         data-portal="https://mzizi.dev/components/payment-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-4 p-4"
+        className={cn("animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-8 w-1/2 rounded bg-muted" />
         <div className="h-48 rounded-[var(--radius-lg,14px)] bg-muted" />

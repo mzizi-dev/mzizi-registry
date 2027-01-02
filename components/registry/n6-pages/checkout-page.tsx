@@ -44,7 +44,7 @@ export function CheckoutPage({
         data-portal="https://mzizi.dev/components/checkout-page"
         data-loading
         role="main"
-        className="mx-auto max-w-lg animate-pulse space-y-4 p-4"
+        className={cn("mx-auto max-w-lg animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-4 rounded bg-muted" />
         <div className="h-48 rounded-[var(--radius-lg,14px)] bg-muted" />

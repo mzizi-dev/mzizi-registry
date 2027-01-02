@@ -94,7 +94,7 @@ function Forecast({
         data-portal="https://mzizi.dev/components/mzizi-forecast-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+        className={cn("animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft", className)}
       >
         <div className="space-y-3 p-4">
           <div className="flex justify-between">

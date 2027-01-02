@@ -1,0 +1,12 @@
+{
+  "$comment": "The React parts that can move the page while they load, as lib/layout-shifts.ts reads them (rule 15 of #995). `held` names a picture that the check reads wrongly, with what keeps its space. `left` is the work left: take a part off when it is fixed. It never gets longer.",
+  "held": {
+    "lightbox": "It stands in the middle of a layer over the page, so nothing under it moves.",
+    "mzizi-avatar-stack": "Its size comes from the `size` prop, as a class that is passed in by name.",
+    "mzizi-profile-card": "styles/pattern/mzizi-profile.css gives the round frame its width and height, and the picture fills it."
+  },
+  "left": {
+    "mzizi-abr-content": ["picture"],
+    "preview-canvas": ["picture"]
+  }
+}

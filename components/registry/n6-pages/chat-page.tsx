@@ -51,7 +51,7 @@ export function ChatPage({
         data-portal="https://mzizi.dev/components/chat-page"
         data-loading
         role="main"
-        className="flex h-full animate-pulse flex-col"
+        className={cn("flex h-full animate-pulse flex-col", className)}
       >
         <div className="h-14 bg-muted" />
         <div className="flex-1 space-y-3 p-4">

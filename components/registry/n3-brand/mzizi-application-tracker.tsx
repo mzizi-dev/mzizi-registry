@@ -119,7 +119,7 @@ export function MziziApplicationTracker({
         data-loading
         role="list"
         aria-label="Application stages"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="h-4 w-1/2 rounded bg-muted" />
         {Array.from({ length: 4 }).map((_, i) => (

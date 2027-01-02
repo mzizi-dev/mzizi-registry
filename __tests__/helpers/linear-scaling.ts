@@ -10,6 +10,12 @@
  * order of the sizes rotates from round to round, so a slow patch on a busy host lands on every
  * size alike instead of on one.
  *
+ * The time is the processor time this process used (`cpuMs`), not the clock's: a busy host makes a
+ * sample wait, and the wait is not the parser's (#1003). Measured on 4 cores with 6 to 14 busy
+ * processes beside it, the clock called linear work superlinear in 12 of 99 measurements, and
+ * processor time in none; both failed all 99 quadratic ones. Vitest runs each file in a process
+ * of its own, so no other test is counted.
+ *
  * The only absolute number is the budget (`budgetMs`, 30 s by default) for the WHOLE check: every
  * attempt, every round, every size. It is checked before each sample with that sample's expected
  * cost, so a quadratic stops before the sample that would cross it, and the trip is reported
@@ -31,22 +37,31 @@ export interface ScalingOptions {
   limit?: number
   /** Repeat the work in one sample until a sample at `n` takes about this long. Default 15. */
   sampleMs?: number
-  /** Timer and scheduling slack added to the allowance, in milliseconds. Default 1. */
+  /** Timer slack added to the allowance, in milliseconds. Default 1. */
   slackMs?: number
   /** Measurements before the check fails; the first clean one passes. Default 3. */
   attempts?: number
-  /** The budget for the whole check, every attempt included. Default 30,000. */
+  /** The budget for the whole check, every attempt included, in processor time. Default 30,000. */
   budgetMs?: number
 }
 
 /** The default budget of one check. */
 export const SCALING_BUDGET_MS = 30_000
-/** The Vitest timeout for a test that runs ONE check: above the budget, so the check reports first. */
-export const SCALING_TIMEOUT_MS = SCALING_BUDGET_MS + 15_000
+/**
+ * The Vitest timeout for a test that runs ONE check. It is on the clock, and the budget is not, so it
+ * leaves room for a host that gives this process a quarter of its time; the check still reports first.
+ */
+export const SCALING_TIMEOUT_MS = 4 * SCALING_BUDGET_MS + 15_000
+
+/** Processor time this process has used, in milliseconds. */
+export const cpuMs = (): number => {
+  const { user, system } = process.cpuUsage()
+  return (user + system) / 1_000
+}
 
 export interface Scaling {
   sizes: number[]
-  /** Median milliseconds per sample at each size (a sample is `reps` runs). */
+  /** Median milliseconds of processor time per sample at each size (a sample is `reps` runs). */
   medians: number[]
   /** Cost per doubling over the whole range: `(medians[last] / medians[0]) ** (1 / doublings)`. */
   perDoubling: number
@@ -87,7 +102,7 @@ export function checkFactors(factors: readonly number[]): void {
 }
 
 /**
- * Time `run` on each prebuilt input. `deadline` is the `performance.now()` the whole check must
+ * Time `run` on each prebuilt input. `deadline` is the `cpuMs()` the whole check must
  * finish by; the measurement stops (with `hang` set) before a sample that would cross it.
  */
 export function measureScaling<T>(
@@ -108,7 +123,7 @@ export function measureScaling<T>(
     slackMs,
     ...(hang ? { hang } : {}),
   })
-  const over = (nextMs: number) => performance.now() + nextMs > deadline
+  const over = (nextMs: number) => cpuMs() + nextMs > deadline
   const hang = (where: string) => `hang guard: the budget would run out ${where} (sizes ${sizes.join(", ")})`
 
   // Warm up every size once, smallest first (JIT, caches). A run is expected to cost up to the
@@ -117,9 +132,9 @@ export function measureScaling<T>(
   for (let i = 0; i < inputs.length; i++) {
     const ratio = i ? sizes[i]! / sizes[i - 1]! : 1
     if (over(i ? ratio * ratio * warm[i - 1]! : 0)) return result([], 0, hang(`warming up n=${sizes[i]}`))
-    const t0 = performance.now()
+    const t0 = cpuMs()
     absorb(run(inputs[i]!))
-    warm.push(performance.now() - t0)
+    warm.push(cpuMs() - t0)
   }
   const reps = Math.min(1_000, Math.max(1, Math.ceil(sampleMs / Math.max(warm[0]!, 0.01))))
 
@@ -128,9 +143,9 @@ export function measureScaling<T>(
     for (let k = 0; k < sizes.length; k++) {
       const i = (round + k) % sizes.length
       if (over(reps * warm[i]!)) return result([], reps, hang(`in round ${round + 1} at n=${sizes[i]}`))
-      const t0 = performance.now()
+      const t0 = cpuMs()
       for (let r = 0; r < reps; r++) absorb(run(inputs[i]!))
-      samples[i]!.push(performance.now() - t0)
+      samples[i]!.push(cpuMs() - t0)
     }
   }
   return result(samples.map(median), reps)
@@ -165,7 +180,7 @@ export function scalingViolations(s: Scaling): string[] {
 export function linearViolations<T>(build: (size: number) => T, run: (input: T) => unknown, options: ScalingOptions): string[] {
   const { n, factors = [1, 4], attempts = 3, budgetMs = SCALING_BUDGET_MS, ...rest } = options
   checkFactors(factors)
-  const deadline = performance.now() + budgetMs
+  const deadline = cpuMs() + budgetMs
   const sizes = factors.map((f) => Math.round(n * f))
   const inputs = sizes.map((s) => build(s))
   const failures: string[] = []

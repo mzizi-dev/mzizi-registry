@@ -50,7 +50,7 @@ export function WalletPage({
         data-portal="https://mzizi.dev/components/wallet-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-4 p-4"
+        className={cn("animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-32 rounded-[var(--radius-xl,17px)] bg-muted" />
         <div className="flex gap-3">

@@ -50,7 +50,7 @@ export function ArticlePage({
         data-portal="https://mzizi.dev/components/article-page"
         data-loading
         role="main"
-        className="animate-pulse"
+        className={cn("animate-pulse", className)}
       >
         <div className="aspect-[var(--aspect-media,1/1)] bg-muted" />
         <div className="space-y-3 p-4">

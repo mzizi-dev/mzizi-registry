@@ -86,7 +86,7 @@ function Person({
         data-portal="https://mzizi.dev/components/user-card"
         data-loading
         role="article"
-        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3.5 shadow-soft"
+        className={cn("flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-3.5 shadow-soft", className)}
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
@@ -101,7 +101,7 @@ function Person({
         data-slot="user-card"
         data-loading
         role="article"
-        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5"
+        className={cn("flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] p-3.5", className)}
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">

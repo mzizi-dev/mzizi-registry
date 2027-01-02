@@ -101,7 +101,7 @@ function Suitability({
         data-portal="https://mzizi.dev/components/mzizi-suitability-card"
         data-loading
         role="article"
-        className="flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("flex animate-pulse items-center gap-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="size-10 rounded-[var(--radius-sm,7px)] bg-muted" />
         <div className="flex-1 space-y-2">

@@ -50,7 +50,7 @@ export function ReportPage({
         data-portal="https://mzizi.dev/components/report-page"
         data-loading
         role="main"
-        className="mx-auto max-w-4xl animate-pulse space-y-4 p-6"
+        className={cn("mx-auto max-w-4xl animate-pulse space-y-4 p-6", className)}
       >
         <div className="h-10 w-2/3 rounded bg-muted" />
         <div className="h-4 w-1/3 rounded bg-muted" />

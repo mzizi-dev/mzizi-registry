@@ -108,7 +108,7 @@ export function MziziPlatformHealth({
         data-portal="https://mzizi.dev/components/mzizi-platform-health"
         data-loading
         role="status"
-        className="h-40 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
+        className={cn("h-40 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted", className)}
       />
     )
 

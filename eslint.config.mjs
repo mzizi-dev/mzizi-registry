@@ -71,7 +71,7 @@ export default tseslint.config(
   },
   {
     // N1 substrate — this is the layer that IMPLEMENTS logging, so it cannot
-    // route through it. `mzizi-harness-prewire`'s `createScopedLogger` is the
+    // route through it. `mzizi-harness`'s `createScopedLogger` is the
     // `[nyuchi:<component>]` logger every other node consumes, and
     // `mzizi-resilience` emits the structured `[nyuchi:resilience]` lifecycle
     // records (section recovered, fetch timing, fallback taken) that the

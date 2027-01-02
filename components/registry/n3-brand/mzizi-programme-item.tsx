@@ -97,7 +97,7 @@ function Session({
         data-portal="https://mzizi.dev/components/mzizi-programme-item"
         data-loading
         role="listitem"
-        className="flex animate-pulse gap-3 py-2"
+        className={cn("flex animate-pulse gap-3 py-2", className)}
       >
         <div className="mt-1.5 size-2.5 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">

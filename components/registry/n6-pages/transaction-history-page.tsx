@@ -40,7 +40,7 @@ export function TransactionHistoryPage({
         data-portal="https://mzizi.dev/components/transaction-history-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-3 p-4"
+        className={cn("animate-pulse space-y-3 p-4", className)}
       >
         {[1, 2, 3, 4, 5].map((i) => (
           <div key={i} className="h-16 rounded-[var(--radius-lg,14px)] bg-muted" />

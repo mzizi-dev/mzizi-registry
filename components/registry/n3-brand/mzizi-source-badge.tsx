@@ -73,7 +73,7 @@ function MziziSourceBadge({
         data-portal="https://mzizi.dev/components/mzizi-source-badge"
         data-loading
         role="status"
-        className="inline-flex animate-pulse items-center gap-2"
+        className={cn("inline-flex animate-pulse items-center gap-2", className)}
       >
         <div className="size-4 rounded-full bg-muted" />
         <div className="h-2.5 w-12 rounded bg-muted" />

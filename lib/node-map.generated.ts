@@ -435,7 +435,6 @@ export const NODE_MAP: Readonly<Record<string, string>> = {
   "mzizi-grid": "n2",
   "mzizi-group-card": "n3",
   "mzizi-harness": "n1",
-  "mzizi-harness-prewire": "n1",
   "mzizi-header": "n7",
   "mzizi-health-dashboard": "n3",
   "mzizi-health-styles": "n1",

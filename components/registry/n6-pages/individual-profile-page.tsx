@@ -84,7 +84,7 @@ export function IndividualProfilePage({
         data-portal="https://mzizi.dev/components/individual-profile-page"
         data-loading
         role="main"
-        className="animate-pulse"
+        className={cn("animate-pulse", className)}
       >
         <div className="h-32 bg-muted" />
         <div className="space-y-3 p-4">
