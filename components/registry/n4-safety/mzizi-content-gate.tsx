@@ -90,7 +90,7 @@ export function MziziContentGate({
         data-portal="https://mzizi.dev/components/mzizi-content-gate"
         data-loading
         role="status"
-        className="h-32 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
+        className={cn("h-32 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted", className)}
       />
     )
 

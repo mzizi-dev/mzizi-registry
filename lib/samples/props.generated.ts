@@ -10056,38 +10056,6 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     }
   ],
-  "mzizi-harness-prewire": [
-    {
-      "name": "name",
-      "type": "string",
-      "required": true
-    },
-    {
-      "name": "loading",
-      "type": "boolean",
-      "required": false
-    },
-    {
-      "name": "skeleton",
-      "type": "React.ReactNode",
-      "required": false
-    },
-    {
-      "name": "fallback",
-      "type": "React.ReactNode",
-      "required": false
-    },
-    {
-      "name": "critical",
-      "type": "boolean",
-      "required": false
-    },
-    {
-      "name": "animate",
-      "type": "boolean",
-      "required": false
-    }
-  ],
   "mzizi-header": [
     {
       "name": "appName",

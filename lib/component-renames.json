@@ -1,4 +1,5 @@
 {
+  "mzizi-harness-prewire": "mzizi-harness",
   "nyuchi-a11y": "mzizi-a11y",
   "nyuchi-action-sheet": "mzizi-action-sheet",
   "nyuchi-ai-context": "mzizi-ai-context",
@@ -47,7 +48,7 @@
   "nyuchi-grid": "mzizi-grid",
   "nyuchi-group-card": "mzizi-group-card",
   "nyuchi-harness": "mzizi-harness",
-  "nyuchi-harness-prewire": "mzizi-harness-prewire",
+  "nyuchi-harness-prewire": "mzizi-harness",
   "nyuchi-header": "mzizi-header",
   "nyuchi-health-dashboard": "mzizi-health-dashboard",
   "nyuchi-hero-stat": "mzizi-hero-stat",

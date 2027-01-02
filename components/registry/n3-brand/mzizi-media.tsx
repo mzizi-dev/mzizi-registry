@@ -457,7 +457,7 @@ function MediaMessage({
         onClick={onClick}
         className={cn("cursor-pointer overflow-hidden rounded-2xl", className)}
       >
-        <img src={src} alt={caption || ""} className="max-h-64 w-full object-cover" />
+        <img src={src} alt={caption || ""} className="aspect-[4/3] max-h-64 w-full bg-muted object-cover" />
         {caption && <p className="mt-1 text-xs opacity-70">{caption}</p>}
       </div>
     )

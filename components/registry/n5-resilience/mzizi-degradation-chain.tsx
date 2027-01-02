@@ -1,5 +1,7 @@
 "use client"
 import * as React from "react"
+
+import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
 interface DegradationLevel<T> {
@@ -63,7 +65,7 @@ export function MziziDegradationChain<T>({
         data-portal="https://mzizi.dev/components/mzizi-degradation-chain"
         data-loading
         role="status"
-        className="h-32 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
+        className={cn("h-32 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted", className)}
       />
     )
 

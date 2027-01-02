@@ -91,7 +91,7 @@ function Offer({
         data-portal="https://mzizi.dev/components/mzizi-offer-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
       >
         <div className="flex gap-3">
           <div className="size-20 shrink-0 rounded-[var(--radius-md,12px)] bg-muted" />

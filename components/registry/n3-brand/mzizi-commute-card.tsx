@@ -98,7 +98,7 @@ function Commute({
         data-portal="https://mzizi.dev/components/mzizi-commute-card"
         data-loading
         role="article"
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4"
+        className={cn("animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4", className)}
       >
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-full bg-muted" />

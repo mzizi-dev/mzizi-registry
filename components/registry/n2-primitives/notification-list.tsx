@@ -53,7 +53,7 @@ function NotificationList({
 
   if (loading)
     return (
-      <div data-loading className="animate-pulse space-y-3">
+      <div data-loading className={cn("animate-pulse space-y-3", className)}>
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="flex items-center gap-3 p-3">
             <div className="size-9 shrink-0 rounded-full bg-muted" />

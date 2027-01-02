@@ -61,7 +61,7 @@ export function TeamManagementPage({
         data-portal="https://mzizi.dev/components/team-management-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-4 p-6"
+        className={cn("animate-pulse space-y-4 p-6", className)}
       >
         <div className="h-8 w-1/3 rounded bg-muted" />
         {[1, 2, 3].map((i) => (

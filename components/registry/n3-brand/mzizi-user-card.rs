@@ -106,6 +106,7 @@ pub fn node(props: &MziziUserCardProps) -> Node {
                     "flex animate-pulse items-center gap-3 \
                     rounded-[var(--radius-lg,14px)] bg-card p-3 shadow-soft",
                 )
+                .extra_class(&props.class)
                 .child(el("div").class("size-10 shrink-0 rounded-full bg-muted"))
                 .child(
                     el("div")

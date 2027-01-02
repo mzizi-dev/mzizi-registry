@@ -163,7 +163,7 @@ export function MziziHealthDashboard({
         data-loading
         role="region"
         aria-label="Health overview"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+        className={cn("animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft", className)}
       >
         <div className="border-b border-border px-4 py-3">
           <div className="h-4 w-1/3 rounded bg-muted" />

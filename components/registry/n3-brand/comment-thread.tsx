@@ -128,7 +128,7 @@ function CommentThread({
 } & React.ComponentProps<"div">) {
   if (loading)
     return (
-      <div data-loading className="animate-pulse space-y-3 p-4">
+      <div data-loading className={cn("animate-pulse space-y-3 p-4", className)}>
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className={`flex ${i % 2 === 0 ? "" : "justify-end"}`}>
             <div className={`rounded-2xl bg-muted ${i % 2 === 0 ? "w-2/3" : "w-1/2"} h-10`} />

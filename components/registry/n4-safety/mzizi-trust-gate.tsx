@@ -96,7 +96,7 @@ export function MziziTrustGate({
         data-portal="https://mzizi.dev/components/mzizi-trust-gate"
         data-loading
         role="status"
-        className="h-40 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
+        className={cn("h-40 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted", className)}
       />
     )
 

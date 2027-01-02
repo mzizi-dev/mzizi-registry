@@ -200,7 +200,7 @@ function Meter({
         data-loading
         role="meter"
         aria-label="Trust score"
-        className="animate-pulse space-y-3 rounded-lg bg-card p-4 shadow-soft"
+        className={cn("animate-pulse space-y-3 rounded-lg bg-card p-4 shadow-soft", className)}
       >
         <div className="h-3 w-20 rounded bg-muted" />
         <div className="h-2 rounded-full bg-muted" />

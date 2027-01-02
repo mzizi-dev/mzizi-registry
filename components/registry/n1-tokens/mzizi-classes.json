@@ -1053,6 +1053,10 @@
    ".aspect-\\[2\\/3\\]{aspect-ratio:2/3}"
   ],
   [
+   "aspect-[4/3]",
+   ".aspect-\\[4\\/3\\]{aspect-ratio:4/3}"
+  ],
+  [
    "aspect-[9/16]",
    ".aspect-\\[9\\/16\\]{aspect-ratio:9/16}"
   ],
@@ -3037,10 +3041,6 @@
    ".border-\\(--color-border\\){border-color:var(--color-border)}"
   ],
   [
-   "border-[var(--color-border,#2A2A2A)]",
-   ".border-\\[var\\(--color-border\\,\\#2A2A2A\\)\\]{border-color:var(--color-border,#2a2a2a)}"
-  ],
-  [
    "border-assurance-documented",
    ".border-assurance-documented{border-color:var(--assurance-documented)}"
   ],
@@ -3307,10 +3307,6 @@
   [
    "bg-[var(--color-primary)]/10",
    ".bg-\\[var\\(--color-primary\\)\\]\\/10{background-color:color-mix(in oklab, var(--color-primary) 10%, transparent)}"
-  ],
-  [
-   "bg-[var(--color-terracotta)]/10",
-   ".bg-\\[var\\(--color-terracotta\\)\\]\\/10{background-color:color-mix(in oklab, var(--color-terracotta) 10%, transparent)}"
   ],
   [
    "bg-accent",

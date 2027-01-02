@@ -197,6 +197,7 @@ pub fn node(props: &MziziGaugeCardProps) -> Node {
                     "flex animate-pulse flex-col items-center gap-3 \
                     rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft",
                 )
+                .extra_class(&props.class)
                 .child(el("div").class("size-16 rounded-full bg-muted"))
                 .child(el("div").class("h-3 w-16 rounded bg-muted"))
                 .child(el("div").class("h-2.5 w-24 rounded bg-muted")),

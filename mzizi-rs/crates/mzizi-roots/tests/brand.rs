@@ -606,3 +606,36 @@ fn escalation_card_pending_state_is_controlled_by_the_host() {
         "a pending card must disable its options"
     );
 }
+
+/// Rule 15 of #995: a part keeps its place while it loads, so the class that the app gave it is on
+/// the loading version too.
+#[test]
+fn a_loading_part_keeps_the_class_that_the_app_gave_it() {
+    macro_rules! loading {
+        ($module:ident, $new:expr) => {{
+            let mut props = $new;
+            props.loading = true;
+            props.class = "col-span-2".into();
+            let root = Rendered::from_html(&$module::render(&props));
+            let root = root.root();
+            assert!(root.attr("data-loading").is_some(), stringify!($module));
+            let class = root.attr("class").unwrap_or_default();
+            assert!(
+                class.split(' ').any(|one| one == "col-span-2"),
+                "{} drops it: {class}",
+                stringify!($module)
+            );
+        }};
+    }
+    loading!(mzizi_stats_row, MziziStatsRowProps::new(vec![]));
+    loading!(mzizi_hero_stat, MziziHeroStatProps::new("Rain", "12"));
+    loading!(
+        mzizi_suitability_card,
+        MziziSuitabilityCardProps::new("Farming", SuitabilityLevel::Good)
+    );
+    loading!(
+        mzizi_gauge_card,
+        MziziGaugeCardProps::new("Wind", "12", 40.0)
+    );
+    loading!(mzizi_user_card, MziziUserCardProps::new("Tendai Moyo"));
+}

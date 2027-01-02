@@ -140,7 +140,7 @@ function Notification({
         data-portal="https://mzizi.dev/components/mzizi-notification-item"
         data-loading
         role="article"
-        className="flex animate-pulse items-start gap-3 p-3"
+        className={cn("flex animate-pulse items-start gap-3 p-3", className)}
       >
         <div className="size-9 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
@@ -156,7 +156,7 @@ function Notification({
         data-slot="mzizi-notification-item"
         data-loading
         role="article"
-        className="flex animate-pulse items-start gap-3 px-4 py-3"
+        className={cn("flex animate-pulse items-start gap-3 px-4 py-3", className)}
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">

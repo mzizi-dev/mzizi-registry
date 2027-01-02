@@ -421,6 +421,22 @@ Refs #973. Owner, 2027-01-02: the hero depends on the app, and all three looks s
 - **Load `mzizi-discover.css` once** for `discover-detail-hero` too. Its Astro and React builds carry no class any more.
 - **Breaking, in Rust:** the `RenderProps` of both have new fields (`..RenderProps::default()` takes them), and the eyebrow and the title stand in a `discover-hero-head` or `detail-hero-head` of their own.
 
+### Fixed — a part keeps its place while it loads (2027-01-02)
+
+Refs #995. In 95 React parts and five Rust ones, the loading version left out the `className` that the app gave the part. Its width, its margin and its place in a grid came only with the content, so the page moved. Every version has it now.
+
+- `lazy-section` takes a section out when it is far off the screen. It now keeps that section's height, so the page doesn't jump on the way back up.
+- `mzizi-media`: a picture in a message has its space, 4 by 3, before it arrives.
+- New check: `__tests__/lib/layout-shifts.test.ts` fails when a loading version leaves out the `className`, or a picture has no height before it arrives. Two parts are left: `mzizi-abr-content` and `preview-canvas`.
+
+### Removed — **Breaking**: `mzizi-harness-prewire` (2027-01-02, #971)
+
+Closes #971. It wrote to the same file as `mzizi-harness`, which its own parts bring along, so nobody could install it. Its name now leads to `mzizi-harness`, which does its job and can be installed. `mzizi-harness` has no `health`, `trackRenderStart`, `trackRenderEnd`, `observabilityAttrs` or `INTERNAL_DOMAINS`.
+
+### Fixed — a busy computer no longer fails the Markdown timing tests (2027-01-02, #1003)
+
+Closes #1003. The tests that prove the Markdown parsers take linear time now count the processor time that they use, in TypeScript and in Rust, and not the time on the clock. The limits are the same.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

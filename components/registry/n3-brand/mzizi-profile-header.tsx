@@ -81,7 +81,7 @@ function Header({
         data-portal="https://mzizi.dev/components/profile-header"
         data-loading
         role="banner"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+        className={cn("animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft", className)}
       >
         <div className="h-32 bg-muted" />
         <div className="-mt-8 px-4 pb-4">

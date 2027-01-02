@@ -127,7 +127,7 @@ function Transaction({
         data-portal="https://mzizi.dev/components/mzizi-transaction-row"
         data-loading
         role="listitem"
-        className="flex animate-pulse items-center gap-3 py-3"
+        className={cn("flex animate-pulse items-center gap-3 py-3", className)}
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
@@ -143,7 +143,7 @@ function Transaction({
         data-slot="mzizi-transaction-row"
         data-loading
         role="listitem"
-        className="flex animate-pulse items-center gap-3 px-4 py-3"
+        className={cn("flex animate-pulse items-center gap-3 px-4 py-3", className)}
       >
         <div className="size-10 shrink-0 rounded-full bg-muted" />
         <div className="flex-1 space-y-2">

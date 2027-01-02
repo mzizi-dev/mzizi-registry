@@ -62,7 +62,7 @@ export function MziziFeatureGate({
         data-portal="https://mzizi.dev/components/mzizi-feature-gate"
         data-loading
         role="status"
-        className="h-16 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
+        className={cn("h-16 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted", className)}
       />
     )
 

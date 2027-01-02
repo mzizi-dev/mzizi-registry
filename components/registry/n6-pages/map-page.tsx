@@ -32,7 +32,7 @@ export function MapPage({
         data-portal="https://mzizi.dev/components/map-page"
         data-loading
         role="main"
-        className="relative h-screen animate-pulse"
+        className={cn("relative h-screen animate-pulse", className)}
       >
         <div className="h-full bg-muted" />
         <div className="absolute top-4 right-4 left-4 h-12 rounded-full bg-card shadow" />

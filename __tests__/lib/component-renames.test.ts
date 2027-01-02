@@ -31,7 +31,12 @@ describe("the rename map", () => {
   })
 
   it("covers the 123 components renamed on 2026-09-27", () => {
-    expect(Object.keys(COMPONENT_RENAMES)).toHaveLength(123)
+    expect(Object.keys(COMPONENT_RENAMES).filter((old) => old.startsWith("nyuchi-"))).toHaveLength(123)
+  })
+
+  it("sends the part nobody could install to the one that does its job (#971)", () => {
+    expect(readComponent("mzizi-harness-prewire")?.name).toBe("mzizi-harness")
+    expect(readComponent("nyuchi-harness-prewire")?.name).toBe("mzizi-harness")
   })
 })
 

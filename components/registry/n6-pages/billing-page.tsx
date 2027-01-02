@@ -56,7 +56,7 @@ export function BillingPage({
         data-portal="https://mzizi.dev/components/billing-page"
         data-loading
         role="main"
-        className="mx-auto max-w-4xl animate-pulse space-y-4 p-6"
+        className={cn("mx-auto max-w-4xl animate-pulse space-y-4 p-6", className)}
       >
         <div className="h-8 w-1/3 rounded bg-muted" />
         <div className="h-32 rounded-[var(--radius-lg,14px)] bg-muted" />

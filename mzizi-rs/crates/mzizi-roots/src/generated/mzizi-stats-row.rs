@@ -250,6 +250,7 @@ pub fn node(props: &MziziStatsRowProps) -> Node {
                 .attr("role", "group")
                 .attr("aria-label", "Statistics")
                 .class("flex animate-pulse gap-4")
+                .extra_class(&props.class)
                 .child(Node::each(0..3, |_| {
                     el("div")
                         .class(

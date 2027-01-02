@@ -54,7 +54,7 @@ export function VerificationPage({
         data-portal="https://mzizi.dev/components/verification-page"
         data-loading
         role="main"
-        className="mx-auto max-w-md animate-pulse space-y-4 p-4"
+        className={cn("mx-auto max-w-md animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-8 w-1/2 rounded bg-muted" />
         {[1, 2, 3].map((i) => (

@@ -73,7 +73,7 @@ function MziziMessageBubble({
         data-portal="https://mzizi.dev/components/mzizi-message-bubble"
         data-loading
         role="article"
-        className="max-w-[75%] animate-pulse space-y-2 rounded-2xl bg-muted p-3"
+        className={cn("max-w-[75%] animate-pulse space-y-2 rounded-2xl bg-muted p-3", className)}
       >
         <div className="h-3 w-full rounded bg-foreground/5" />
         <div className="h-3 w-2/3 rounded bg-foreground/5" />

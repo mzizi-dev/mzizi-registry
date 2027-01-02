@@ -60,7 +60,7 @@ export function LogsPage({
         data-portal="https://mzizi.dev/components/logs-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-3 p-4 font-mono"
+        className={cn("animate-pulse space-y-3 p-4 font-mono", className)}
       >
         <div className="h-10 rounded bg-muted" />
         {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (

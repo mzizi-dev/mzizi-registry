@@ -39,7 +39,7 @@ export function MediaPlayerPage({
         data-portal="https://mzizi.dev/components/media-player-page"
         data-loading
         role="main"
-        className="animate-pulse"
+        className={cn("animate-pulse", className)}
       >
         <div className="aspect-[var(--aspect-media-wide,16/9)] bg-muted" />
         <div className="space-y-3 p-4">

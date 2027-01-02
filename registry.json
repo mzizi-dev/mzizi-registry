@@ -15706,48 +15706,6 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
-      "categories": ["styling-libs", "tokens"],
-      "dependencies": [],
-      "description": "Pre-wiring node that connects every brand component to the full Nyuchi infrastructure stack. Exports MziziHarness (declarative wrapper providing error boundary + skeleton + observability + motion + a11y) and useMziziHarness hook (imperative access to observability logger, motion config, locale, theme, and health reporting). When a component is wrapped in a harness, it automatically logs render timing, catches errors with branded fallback, applies entry animations, uses the correct focus ring tokens, respects reduced-motion preferences, and reports health to the global monitor. Zero manual configuration required — install the component and it works. Design direction, not built: Astro renders the HTML on the server (natively at build time, or as WASM in the Cloudflare Worker during SSR), and WASM goes to the browser only for behaviour, attached to that markup through the component's data-slot root. Static components ship zero WASM. No Rust crate or WASM build of this component exists today.",
-      "docs": "Use it for: Design token infrastructure, All layers consume L1.\nVariants: default.\nIncludes: Y-axis vertical spine, CSS custom properties, Multi-platform generators.\nAccessibility: Defines focus ring tokens, Touch target minimums, Contrast-safe pairings.\nInstall: npx @nyuchi/mzizi-cli add mzizi-harness-prewire",
-      "files": [
-        {
-          "path": "components/registry/n1-tokens/mzizi-harness-prewire.tsx",
-          "target": "lib/harness/index.tsx",
-          "type": "registry:lib"
-        }
-      ],
-      "meta": {
-        "a11y": [
-          "Defines focus ring tokens",
-          "Touch target minimums",
-          "Contrast-safe pairings"
-        ],
-        "collection": "styling-libs",
-        "features": [
-          "Y-axis vertical spine",
-          "CSS custom properties",
-          "Multi-platform generators"
-        ],
-        "hasDemo": true,
-        "owner": "mzizi",
-        "useCases": ["Design token infrastructure", "All layers consume L1"],
-        "variants": ["default"]
-      },
-      "name": "mzizi-harness-prewire",
-      "registryDependencies": [
-        "https://api.mzizi.dev/v1/ui/observability",
-        "https://api.mzizi.dev/v1/ui/mzizi-motion",
-        "https://api.mzizi.dev/v1/ui/mzizi-a11y",
-        "https://api.mzizi.dev/v1/ui/mzizi-tokens",
-        "https://api.mzizi.dev/v1/ui/mzizi-theme-provider",
-        "https://api.mzizi.dev/v1/ui/mzizi-resilience"
-      ],
-      "title": "Mzizi Harness Prewire",
-      "type": "registry:lib"
-    },
-    {
-      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "The Bundu header every product opens with: the seven-mineral strip down the left edge, the button that opens the sidebar, the product's mark and name in the serif, its sections, and one capsule of plain icons in the brand accent: search, the product's own action and profile, always in that order, without the ones a product does not have. The mark is the brand's, or one of the product's own (logo). 63px tall on a phone and 70px from the md breakpoint, plus the safe area. Notifications and the app switcher live in the profile, so its button carries the unread mark.",

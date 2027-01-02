@@ -44,7 +44,7 @@ export function LearningPage({
         data-portal="https://mzizi.dev/components/learning-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-4 p-4"
+        className={cn("animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-6 w-1/3 rounded bg-muted" />
         <div className="h-2 rounded-full bg-muted" />

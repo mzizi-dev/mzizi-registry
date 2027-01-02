@@ -52,7 +52,7 @@ export function AdminPage({
         data-portal="https://mzizi.dev/components/admin-page"
         data-loading
         role="main"
-        className="flex h-screen animate-pulse"
+        className={cn("flex h-screen animate-pulse", className)}
       >
         <div className="w-56 bg-muted" />
         <div className="flex-1 space-y-4 p-6">

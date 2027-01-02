@@ -201,7 +201,7 @@ function Profile({
         data-loading
         role="region"
         aria-label="Profile"
-        className="flex animate-pulse flex-col items-center gap-3 p-4"
+        className={cn("flex animate-pulse flex-col items-center gap-3 p-4", className)}
       >
         <div className="size-16 rounded-full bg-muted" />
         <div className="h-4 w-24 rounded bg-muted" />

@@ -185,7 +185,7 @@ export function MziziGroupCard({
         data-slot="mzizi-group-card"
         data-loading
         role="article"
-        className="animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft"
+        className={cn("animate-pulse overflow-hidden rounded-[var(--radius-lg,14px)] bg-card shadow-soft", className)}
       >
         <div className="h-20 bg-muted" />
         <div className="space-y-2 p-4">

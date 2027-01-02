@@ -82,7 +82,7 @@ export function AnalyticsDashboardPage({
         data-portal="https://mzizi.dev/components/analytics-dashboard-page"
         data-loading
         role="main"
-        className="animate-pulse space-y-4 p-4"
+        className={cn("animate-pulse space-y-4 p-4", className)}
       >
         <div className="h-8 w-1/3 rounded bg-muted" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
