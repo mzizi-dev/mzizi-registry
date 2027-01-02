@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — four server rules an app fills in: addresses, security policy, error reports and a blog (2027-01-02, #960)
+
+Each site in a family kept its own copy of these. They are parts now, in the Server family. They hold the rules and nobody's settings: no address, key or service of ours or of anyone else's is in them, and a test holds them to that.
+
+- `server-domains`: the addresses of a family of sites and who belongs to whom, in a list the app writes. A wrong address, one that is there twice, or a parent that doesn't exist stops the app where it starts.
+- `server-csp`: a Content-Security-Policy from a strict start, plus one feature for each service the app allows. A source that would allow every site, or let code written into a page run, is refused until the app names it in `unsafe`. Only the page's own base says who may frame it.
+- `server-sentry`: options for a Sentry SDK with no personal data and no session recording. Who is signed in, cookies, form contents, console lines, the values of variables and the query of every address are taken out before a report goes.
+- `server-blog`: reads posts, feeds, authors, categories and tags from Sanity, with the app's own client and its own extra fields. Tag addresses work in every script.
+
 ### Added — work, health, developer and page head parts, built once in Rust (2027-01-02)
 
 Refs #978, #973. 49 parts that had only a React or an Astro build are written once in Rust, and Astro draws the new ones from that same build. The React versions stay as they are.

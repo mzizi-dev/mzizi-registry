@@ -25616,6 +25616,38 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "safety"],
       "dependencies": [],
+      "description": "Reads a blog from Sanity: posts, feeds, authors, categories and tags. The app gives its own client and the fields only it has, so no project, dataset or key is named here. It imports nothing. Framework-free, so it runs in Astro, Next.js, Node and Cloudflare Workers.",
+      "docs": "Use it for: A blog or newsroom whose posts are in Sanity.\nIncludes: A list leaves the text of each post out, and a feed has it, Lists only posts that have an address and aren't drafts, A slug goes in as a value, never as part of the query, Tag addresses in every script, not only Latin.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add server-blog",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-blog.ts",
+          "target": "lib/server-blog.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "lib",
+        "features": [
+          "A list leaves the text of each post out, and a feed has it",
+          "Lists only posts that have an address and aren't drafts",
+          "A slug goes in as a value, never as part of the query",
+          "Tag addresses in every script, not only Latin"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["A blog or newsroom whose posts are in Sanity"]
+      },
+      "name": "server-blog",
+      "registryDependencies": [],
+      "title": "Server Blog",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
       "description": "Cookie and Set-Cookie helpers. Framework-free on Web APIs (Web Crypto, URL, Headers), so it runs in Astro server routes and middleware, Node and Cloudflare Workers. The TypeScript mirror of Mzizi Roots' mzizi-roots-server.",
       "docs": "Use it for: Cookie and Set-Cookie helpers.\nIncludes: Cookie and Set-Cookie helpers.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx @nyuchi/mzizi-cli add server-cookies",
       "files": [
@@ -25637,6 +25669,71 @@
       "name": "server-cookies",
       "registryDependencies": [],
       "title": "Server Cookies",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
+      "description": "Puts a Content-Security-Policy together from a strict start and what the app allows by name. It allows no service until the app writes it as a feature, so a private page never gets what a marketing page needs. Framework-free, so it runs in Astro, Next.js, Node and Cloudflare Workers.",
+      "docs": "Use it for: Allowing maps, payments or analytics on the pages that need them.\nIncludes: One feature for each service, Refuses a source that allows every site or lets written-in code run, until the app names it as unsafe, Only the page's own base says who may frame it, A source can't become another rule.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add server-csp",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-csp.ts",
+          "target": "lib/server-csp.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "lib",
+        "features": [
+          "One feature for each service",
+          "Refuses a source that allows every site or lets written-in code run, until the app names it as unsafe",
+          "Only the page's own base says who may frame it",
+          "A source can't become another rule"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Allowing maps, payments or analytics on the pages that need them"
+        ]
+      },
+      "name": "server-csp",
+      "registryDependencies": [],
+      "title": "Server Csp",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
+      "description": "The addresses of a family of sites, and who belongs to whom, in one list that the app writes. It holds the rules and no address: a wrong address or a missing parent stops the app where it starts. Framework-free, so it runs in Astro, Next.js, Node and Cloudflare Workers.",
+      "docs": "Use it for: Links between the sites of one organization.\nIncludes: Stops at an address that isn't https, ends in a slash or is there twice, Joins a path to an address and stays on that site, Finds members by slug, by kind and by parent.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add server-domains",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-domains.ts",
+          "target": "lib/server-domains.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "lib",
+        "features": [
+          "Stops at an address that isn't https, ends in a slash or is there twice",
+          "Joins a path to an address and stays on that site",
+          "Finds members by slug, by kind and by parent"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Links between the sites of one organization"]
+      },
+      "name": "server-domains",
+      "registryDependencies": [],
+      "title": "Server Domains",
       "type": "registry:lib"
     },
     {
@@ -25837,6 +25934,39 @@
       "name": "server-security",
       "registryDependencies": [],
       "title": "Server Security",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
+      "description": "Options for a Sentry SDK with privacy settled: no personal data, no session recording, and cookies, form contents, console lines and the query of every address taken out before a report is sent. The app gives its own DSN. Framework-free, so it runs in Astro, Next.js, Node and Cloudflare Workers.",
+      "docs": "Use it for: Error reports from a browser or a server, without the person in them.\nIncludes: No project is named, and a DSN with a secret is refused, scrubEvent cleans errors and timings alike, and can be used alone, Integrations are passed in, so a page carries only the ones it names.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add server-sentry",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-sentry.ts",
+          "target": "lib/server-sentry.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "lib",
+        "features": [
+          "No project is named, and a DSN with a secret is refused",
+          "scrubEvent cleans errors and timings alike, and can be used alone",
+          "Integrations are passed in, so a page carries only the ones it names"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Error reports from a browser or a server, without the person in them"
+        ]
+      },
+      "name": "server-sentry",
+      "registryDependencies": [],
+      "title": "Server Sentry",
       "type": "registry:lib"
     },
     {
