@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface AdminNavItem {
   key: string
   label: string
@@ -16,6 +17,10 @@ interface AdminPageProps {
   actions?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for what is on the page went wrong. The menu stays. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function AdminPage({
@@ -26,6 +31,8 @@ export function AdminPage({
   actions,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: AdminPageProps) {
   const { motion } = useMziziHarness("admin-page")
@@ -94,10 +101,18 @@ export function AdminPage({
       <div className="flex flex-1 flex-col overflow-y-auto">
         {actions && (
           <header className="flex items-center justify-between border-b border-border px-6 py-3">
-            {actions}
+            <SectionErrorBoundary section="Actions" size="inline">
+              {actions}
+            </SectionErrorBoundary>
           </header>
         )}
-        <div className="flex-1 p-6">{children}</div>
+        <div className="flex-1 p-6">
+          <SectionErrorBoundary section="This part" state={state} onRetry={onRetry}>
+            <PageErrorBoundary section="This part" onRetry={onRetry}>
+              {children}
+            </PageErrorBoundary>
+          </SectionErrorBoundary>
+        </div>
       </div>
     </main>
   )

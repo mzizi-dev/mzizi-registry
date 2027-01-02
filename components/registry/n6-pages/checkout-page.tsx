@@ -3,12 +3,17 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Check } from "@/lib/icons"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 type CheckoutStep = "cart" | "shipping" | "payment" | "review" | "processing" | "confirmed"
 interface CheckoutPageProps {
   step?: CheckoutStep
   orderSummary?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: how the order stands isn't known, so it is never said to be confirmed. */
+  state?: "failed" | "missing"
+  /** Asks how the order stands. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 const STEPS: CheckoutStep[] = ["cart", "shipping", "payment", "review"]
@@ -17,6 +22,8 @@ export function CheckoutPage({
   orderSummary,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: CheckoutPageProps) {
   const { motion } = useMziziHarness("checkout-page")
@@ -66,7 +73,7 @@ export function CheckoutPage({
           ))}
         </nav>
       )}
-      {step === "confirmed" && (
+      {step === "confirmed" && !state && (
         <div className="flex flex-col items-center gap-4 py-12">
           <div className="flex size-16 items-center justify-center rounded-full bg-status-success/15">
             <Check size={32} />
@@ -74,8 +81,25 @@ export function CheckoutPage({
           <p className="text-xl font-bold">Order Confirmed</p>
         </div>
       )}
-      {children}
-      {orderSummary && <aside aria-label="Order summary">{orderSummary}</aside>}
+      <SectionErrorBoundary
+        section="Your order"
+        state={state}
+        onRetry={onRetry}
+        message={
+          state === "failed" && (step === "processing" || step === "confirmed")
+            ? "It isn't known yet whether the order went through. Look at your orders before you order again."
+            : undefined
+        }
+      >
+        <PageErrorBoundary section="This step" onRetry={onRetry}>
+          {children}
+        </PageErrorBoundary>
+      </SectionErrorBoundary>
+      {orderSummary && (
+        <aside aria-label="Order summary">
+          <SectionErrorBoundary section="The order summary">{orderSummary}</SectionErrorBoundary>
+        </aside>
+      )}
     </main>
   )
 }

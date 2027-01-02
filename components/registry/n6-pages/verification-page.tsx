@@ -3,6 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Check } from "@/lib/icons"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type VerificationStep =
   "phone" | "otp" | "id-upload" | "selfie" | "biometric" | "review" | "complete"
@@ -19,6 +20,10 @@ interface VerificationPageProps {
   currentTier?: string
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: how far the person has come isn't known, so no step is shown as done. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -27,6 +32,8 @@ export function VerificationPage({
   currentTier,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: VerificationPageProps) {
   const { motion } = useMziziHarness("verification-page")
@@ -68,50 +75,65 @@ export function VerificationPage({
           Unlock more features with higher verification
         </p>
       </div>
-      {tiers && (
-        <section aria-label="Verification tiers" className="flex flex-col gap-2">
-          {tiers.map((t) => (
-            <div
-              key={t.key}
-              className={cn(
-                "rounded-[var(--radius-lg,14px)] p-4 ring-1 transition-colors",
-                t.key === currentTier
-                  ? "bg-card ring-2"
-                  : t.completed
-                    ? "bg-card/50 ring-border"
-                    : "bg-muted/50 ring-border"
-              )}
-              style={t.key === currentTier ? { borderColor: t.color } : undefined}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="size-2 rounded-full" style={{ backgroundColor: t.color }} />
-                  <span className="text-sm font-medium">{t.label}</span>
-                </div>
-                {t.completed && (
-                  <Check
-                    size={16}
-                    color="var(--status-success)"
-                    role="img"
-                    aria-label="Completed"
-                  />
-                )}
-              </div>
-              <div className="mt-1 flex flex-wrap gap-2">
-                {t.unlocks.map((u, i) => (
-                  <span
-                    key={i}
-                    className="rounded-full bg-foreground/5 px-2 py-0.5 text-xs text-muted-foreground"
-                  >
-                    {u}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
+      {state ? (
+        <SectionErrorBoundary section="Your verification" state={state} onRetry={onRetry} />
+      ) : (
+        <>
+          {tiers && (
+            <section aria-label="Verification tiers" className="flex flex-col gap-2">
+              <SectionErrorBoundary section="The levels">
+                {() =>
+                  tiers.map((t) => (
+                    <div
+                      key={t.key}
+                      className={cn(
+                        "rounded-[var(--radius-lg,14px)] p-4 ring-1 transition-colors",
+                        t.key === currentTier
+                          ? "bg-card ring-2"
+                          : t.completed
+                            ? "bg-card/50 ring-border"
+                            : "bg-muted/50 ring-border"
+                      )}
+                      style={t.key === currentTier ? { borderColor: t.color } : undefined}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div
+                            className="size-2 rounded-full"
+                            style={{ backgroundColor: t.color }}
+                          />
+                          <span className="text-sm font-medium">{t.label}</span>
+                        </div>
+                        {t.completed && (
+                          <Check
+                            size={16}
+                            color="var(--status-success)"
+                            role="img"
+                            aria-label="Completed"
+                          />
+                        )}
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-2">
+                        {t.unlocks.map((u, i) => (
+                          <span
+                            key={i}
+                            className="rounded-full bg-foreground/5 px-2 py-0.5 text-xs text-muted-foreground"
+                          >
+                            {u}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </SectionErrorBoundary>
+            </section>
+          )}
+          <section aria-label="Current step">
+            <PageErrorBoundary section="This step">{children}</PageErrorBoundary>
+          </section>
+        </>
       )}
-      <section aria-label="Current step">{children}</section>
     </main>
   )
 }

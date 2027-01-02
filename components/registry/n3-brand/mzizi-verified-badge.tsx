@@ -15,6 +15,7 @@ import {
 } from "@/lib/mzizi-trust-tier-data"
 import { TIER_CONFIG, computeTrustScore } from "@/lib/mzizi-trust-tiers"
 import { cn } from "@/lib/ui-utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    MUKOKO VERIFIED BADGE — the compact view of trust
@@ -121,7 +122,17 @@ type Mark = {
   description?: string
 }
 
-function MziziVerifiedBadge({
+function MziziVerifiedBadge(props: MziziVerifiedBadgeProps) {
+  // A badge that can't be worked out draws nothing: no one is shown as checked, or as not checked.
+  return (
+    <SectionErrorBoundary section="The badge" fallback={null}>
+      <Badge {...props} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Badge({
   tier = "unverified",
   assurance,
   attestations,

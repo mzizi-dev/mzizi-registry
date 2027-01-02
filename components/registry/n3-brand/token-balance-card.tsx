@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface TokenBalance {
   symbol: "MIT" | "MXT" | "NST" | "NHC"
@@ -16,6 +17,9 @@ interface TokenBalanceCardProps extends React.ComponentProps<"div"> {
   tokens: TokenBalance[]
   totalFiatValue?: number
   fiatCurrency?: string
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const tokenColors: Record<string, string> = {
@@ -29,6 +33,8 @@ function TokenBalanceCard({
   tokens,
   totalFiatValue,
   fiatCurrency = "USD",
+  emptyTitle = "Nothing in this wallet yet",
+  emptyMessage,
   className,
   ...props
 }: TokenBalanceCardProps) {
@@ -55,6 +61,9 @@ function TokenBalanceCard({
           <div className="text-xs text-muted-foreground">Total Portfolio</div>
           <div className="text-2xl font-bold tabular-nums">{fiat(totalFiatValue)}</div>
         </div>
+      )}
+      {tokens.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       )}
       <div className="space-y-3">
         {tokens.map((token) => (

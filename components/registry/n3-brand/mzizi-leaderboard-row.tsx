@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { TrendingUp, TrendingDown, Minus, Star } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const podiumColors = [
   "var(--color-gold)",
@@ -17,6 +18,10 @@ const podiumColors = [
 
 interface MziziLeaderboardRowProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   position: number
   name: string
   avatar?: string
@@ -29,7 +34,40 @@ interface MziziLeaderboardRowProps {
   className?: string
 }
 
-function MziziLeaderboardRow({
+function MziziLeaderboardRow({ state: asked, onRetry, ...card }: MziziLeaderboardRowProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.name || "This row"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.score}
+    >
+      <Row {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div
+      data-slot="mzizi-leaderboard-row"
+      role="listitem"
+      className={cn("flex items-center gap-3 px-4 py-3", card.className)}
+    >
+      <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
+        {card.name}
+      </span>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Row({
   loading = false,
   position,
   name,
@@ -41,7 +79,7 @@ function MziziLeaderboardRow({
   verifiedBadge,
   onClick,
   className,
-}: MziziLeaderboardRowProps) {
+}: Omit<MziziLeaderboardRowProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("leaderboard-row")
   const animStyle = React.useMemo(
     () =>

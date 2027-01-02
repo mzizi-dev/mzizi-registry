@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { Award, Lock } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface BadgeItem {
   id: string
@@ -29,19 +30,48 @@ const rarityColors = {
 
 interface MziziBadgeDisplayProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the badges went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   badges: BadgeItem[]
   layout?: "grid" | "strip"
   maxVisible?: number
   className?: string
 }
 
-function MziziBadgeDisplay({
+function MziziBadgeDisplay({ state: asked, onRetry, ...card }: MziziBadgeDisplayProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="Badges"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.badges}
+    >
+      <Badges {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-badge-display" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Badges({
   loading = false,
   badges,
   layout = "grid",
   maxVisible,
   className,
-}: MziziBadgeDisplayProps) {
+}: Omit<MziziBadgeDisplayProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("badge-display")
   const animStyle = React.useMemo(
     () =>

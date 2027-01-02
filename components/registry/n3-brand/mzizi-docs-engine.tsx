@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 // NYUCHI DOCS ENGINE — N10: Documentation Outlier
 //
@@ -196,11 +197,16 @@ export function DocsEngine({
 
             {/* Content — delegate to renderContent or fall back to default */}
             <div className="prose prose-sm max-w-none text-foreground">
-              {renderContent ? (
-                renderContent(currentPage.content, currentPage)
-              ) : (
-                <DefaultContentRenderer content={currentPage.content} />
-              )}
+              {/* A page that can't be drawn leaves its title and the list of pages. */}
+              <SectionErrorBoundary section={currentPage.title} resetKey={currentPage}>
+                {() =>
+                  renderContent ? (
+                    renderContent(currentPage.content, currentPage)
+                  ) : (
+                    <DefaultContentRenderer content={currentPage.content} />
+                  )
+                }
+              </SectionErrorBoundary>
             </div>
           </article>
         ) : (

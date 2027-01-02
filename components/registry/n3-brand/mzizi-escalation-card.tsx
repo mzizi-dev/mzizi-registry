@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI ESCALATION CARD — Agentic Component (UCP ECP)
@@ -25,6 +26,9 @@ export interface MziziEscalationCardProps {
   options: EscalationOption[]
   onChoose: (id: string) => Promise<void> | void
   className?: string
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 export function MziziEscalationCard({
@@ -33,6 +37,8 @@ export function MziziEscalationCard({
   options,
   onChoose,
   className,
+  emptyTitle = "No choices right now",
+  emptyMessage,
 }: MziziEscalationCardProps) {
   const { log, motion } = useMziziHarness("escalation-card")
   const [pendingId, setPendingId] = React.useState<string | null>(null)
@@ -69,6 +75,10 @@ export function MziziEscalationCard({
         <h2 className="text-base font-semibold tracking-tight">{title}</h2>
         {prompt && <p className="text-sm text-muted-foreground">{prompt}</p>}
       </header>
+
+      {options.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      )}
       <div className="grid gap-2">
         {options.map((o) => (
           <button

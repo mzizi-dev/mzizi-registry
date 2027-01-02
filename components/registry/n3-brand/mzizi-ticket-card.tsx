@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { QrCode, Calendar, MapPin, Ticket, Check, X, ArrowRightLeft } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type TicketStatus = "valid" | "used" | "cancelled" | "transferred"
 
@@ -24,6 +25,10 @@ const statusConfig: Record<
 interface MziziTicketCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the ticket went wrong. It is not said to be valid then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   eventTitle: string
   eventDate: string
   eventVenue?: string
@@ -37,7 +42,32 @@ interface MziziTicketCardProps {
   className?: string
 }
 
-function MziziTicketCard({
+function MziziTicketCard({ state: asked, onRetry, ...card }: MziziTicketCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.eventTitle || "This ticket"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.status}
+    >
+      <TicketFace {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-ticket-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function TicketFace({
   loading = false,
   eventTitle,
   eventDate,
@@ -49,7 +79,7 @@ function MziziTicketCard({
   mineral = "malachite",
   onTap,
   className,
-}: MziziTicketCardProps) {
+}: Omit<MziziTicketCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("ticket-card")
   const animStyle = React.useMemo(
     () =>

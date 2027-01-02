@@ -5,6 +5,8 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { sectionErrorState } from "@/lib/section-error"
 
 function AlertDialog({ ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return (
@@ -45,8 +47,12 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   className,
   size = "default",
+  label = "This question",
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
   size?: "default" | "sm"
 }) {
   return (
@@ -60,7 +66,29 @@ function AlertDialogContent({
           className
         )}
         {...props}
-      />
+      >
+        {/* Its buttons are in what can fail, so the failed version brings a way out of its own. */}
+        <SectionErrorBoundary
+          section={label}
+          fallback={({ error, retry }) => (
+            <>
+              <AlertDialogPrimitive.Title className="sr-only">{label}</AlertDialogPrimitive.Title>
+              <SectionErrorBoundary
+                section={label}
+                look="plain"
+                level={3}
+                state={sectionErrorState(error)}
+                onRetry={retry}
+              />
+              <AlertDialogPrimitive.Cancel asChild>
+                <Button variant="outline">Close</Button>
+              </AlertDialogPrimitive.Cancel>
+            </>
+          )}
+        >
+          {children}
+        </SectionErrorBoundary>
+      </AlertDialogPrimitive.Content>
     </AlertDialogPortal>
   )
 }

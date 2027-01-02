@@ -8,10 +8,15 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { ArrowUpRight, ArrowDownLeft, Repeat, Eye, EyeOff } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface MziziBalanceDisplayProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the balance went wrong. No amount is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   balance: number
   currency?: string
   fiatEquivalent?: string
@@ -21,7 +26,32 @@ interface MziziBalanceDisplayProps {
   className?: string
 }
 
-function MziziBalanceDisplay({
+function MziziBalanceDisplay({ state: asked, onRetry, ...card }: MziziBalanceDisplayProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="Your balance"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.balance}
+    >
+      <Balance {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-balance-display" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Balance({
   loading = false,
   balance,
   currency = "MIT",
@@ -30,7 +60,8 @@ function MziziBalanceDisplay({
   onReceive,
   onSwap,
   className,
-}: MziziBalanceDisplayProps) {
+}: Omit<MziziBalanceDisplayProps, "state" | "onRetry">) {
+  const [hidden, setHidden] = React.useState(false)
   const { motion } = useMziziHarness("balance-display")
   const animStyle = React.useMemo(
     () =>
@@ -74,7 +105,6 @@ function MziziBalanceDisplay({
       </div>
     )
 
-  const [hidden, setHidden] = React.useState(false)
 
   return (
     <div

@@ -36,7 +36,8 @@ const at = clampStep(value, steps.length);
 const last = Math.max(steps.length - 1, 0);
 ---
 
-<div data-slot="timeline-scrubber" role="group" aria-label={words.group} data-state={playing ? "playing" : "paused"}>
+{/* With no steps there is no time to move through. */}
+{steps.length > 0 && <div data-slot="timeline-scrubber" role="group" aria-label={words.group} data-state={playing ? "playing" : "paused"}>
   <div data-slot="timeline-row">
     <button type="button" data-slot="timeline-play" aria-label={playing ? words.pause : words.play} data-play={words.play} data-pause={words.pause}>
       <Icon name="play" /><Icon name="pause" />
@@ -65,7 +66,7 @@ const last = Math.max(steps.length - 1, 0);
     ))}
   </div>
   <span role="status" data-slot="timeline-said" data-playing={words.playing} data-paused={words.paused}></span>
-</div>
+</div>}
 
 <script>
   import { setupTimelines } from "./map-parts";

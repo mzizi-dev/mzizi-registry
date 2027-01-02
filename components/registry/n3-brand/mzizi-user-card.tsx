@@ -2,10 +2,15 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface UserCardProps extends React.ComponentProps<"div"> {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the person went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   email?: string
   avatar?: string
@@ -13,7 +18,32 @@ interface UserCardProps extends React.ComponentProps<"div"> {
   actions?: React.ReactNode
 }
 
-function UserCard({
+function UserCard({ state: asked, onRetry, ...card }: UserCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.name || "This person"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.name}
+    >
+      <Person {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="user-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Person({
   loading = false,
   className,
   name,
@@ -22,7 +52,7 @@ function UserCard({
   role,
   actions,
   ...props
-}: UserCardProps) {
+}: Omit<UserCardProps, "state" | "onRetry">) {
   const initials = name
     .split(" ")
     .map((n) => n[0])

@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface MapPageProps {
   mapContent?: React.ReactNode
   searchBar?: React.ReactNode
@@ -8,6 +9,10 @@ interface MapPageProps {
   showMyLocation?: boolean
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the map didn't come. Search and the sheet stay. */
+  state?: "failed" | "missing"
+  /** Asks for the map again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function MapPage({
@@ -16,6 +21,8 @@ export function MapPage({
   bottomSheet,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MapPageProps) {
   if (loading)
@@ -38,16 +45,28 @@ export function MapPage({
       aria-label="Map"
       className={cn("relative flex h-screen flex-col", className)}
     >
-      {searchBar && <div className="absolute top-4 right-4 left-4 z-10">{searchBar}</div>}
+      {searchBar && (
+        <div className="absolute top-4 right-4 left-4 z-10">
+          <SectionErrorBoundary section="Search" size="inline">
+            {searchBar}
+          </SectionErrorBoundary>
+        </div>
+      )}
       <div className="relative flex-1">
-        {mapContent || (
-          <div className="flex h-full items-center justify-center bg-muted text-sm text-muted-foreground">
-            Map loads here
-          </div>
-        )}
-        {children}
+        <SectionErrorBoundary section="The map" state={state} onRetry={onRetry}>
+          {mapContent || (
+            <div className="flex h-full items-center justify-center bg-muted text-sm text-muted-foreground">
+              Map loads here
+            </div>
+          )}
+        </SectionErrorBoundary>
+        <PageErrorBoundary section="This part">{children}</PageErrorBoundary>
       </div>
-      {bottomSheet && <div className="relative z-10">{bottomSheet}</div>}
+      {bottomSheet && (
+        <div className="relative z-10">
+          <SectionErrorBoundary section="This part">{bottomSheet}</SectionErrorBoundary>
+        </div>
+      )}
     </main>
   )
 }

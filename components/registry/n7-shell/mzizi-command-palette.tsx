@@ -3,6 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Search } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI COMMAND PALETTE — Layer 7 App Shell
@@ -47,6 +48,10 @@ interface MziziCommandPaletteProps {
   placeholder?: string
   onSearch?: (query: string) => void
   loading?: boolean
+  /** Draws the failed or the not found version: the search went wrong. What was used lately still shows. */
+  state?: "failed" | "missing"
+  /** Searches again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -58,6 +63,8 @@ export function MziziCommandPalette({
   placeholder = "Search or type a command...",
   onSearch,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziCommandPaletteProps) {
   useMziziHarness("command-palette")
@@ -150,49 +157,61 @@ export function MziziCommandPalette({
               ))}
             </div>
           )}
-          {Object.entries(grouped).map(([cat, catItems]) => (
-            <div key={cat}>
-              <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{cat}</p>
-              {catItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    item.onSelect()
-                    onOpenChange(false)
-                  }}
-                  role="option"
-                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    {item.icon}
-                    <div className="min-w-0">
-                      <p className="truncate">{item.label}</p>
-                      {item.description && (
-                        <p className="truncate text-xs text-muted-foreground">{item.description}</p>
-                      )}
+          {state && !loading && (
+            <SectionErrorBoundary
+              section="Search"
+              look="plain"
+              level={3}
+              state={state}
+              onRetry={onRetry}
+            />
+          )}
+          {!state &&
+            Object.entries(grouped).map(([cat, catItems]) => (
+              <div key={cat}>
+                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{cat}</p>
+                {catItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      item.onSelect()
+                      onOpenChange(false)
+                    }}
+                    role="option"
+                    className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      {item.icon}
+                      <div className="min-w-0">
+                        <p className="truncate">{item.label}</p>
+                        {item.description && (
+                          <p className="truncate text-xs text-muted-foreground">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  {item.node ? (
-                    <span
-                      className={cn(
-                        "shrink-0 rounded-full border border-current px-1.5 py-0.5 font-mono text-sm font-semibold",
-                        NODE_MINERAL[item.node] ?? "text-muted-foreground"
-                      )}
-                    >
-                      N{item.node}
-                    </span>
-                  ) : (
-                    item.shortcut && (
-                      <kbd className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
-                        {item.shortcut}
-                      </kbd>
-                    )
-                  )}
-                </button>
-              ))}
-            </div>
-          ))}
-          {query.length > 0 && items.length === 0 && !loading && (
+                    {item.node ? (
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full border border-current px-1.5 py-0.5 font-mono text-sm font-semibold",
+                          NODE_MINERAL[item.node] ?? "text-muted-foreground"
+                        )}
+                      >
+                        N{item.node}
+                      </span>
+                    ) : (
+                      item.shortcut && (
+                        <kbd className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
+                          {item.shortcut}
+                        </kbd>
+                      )
+                    )}
+                  </button>
+                ))}
+              </div>
+            ))}
+          {query.length > 0 && items.length === 0 && !loading && !state && (
             <p className="py-8 text-center text-sm text-muted-foreground">No results found</p>
           )}
         </div>

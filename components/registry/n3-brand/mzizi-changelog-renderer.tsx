@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 // NYUCHI CHANGELOG RENDERER — N10: Documentation Outlier
 //
@@ -22,6 +23,9 @@ export interface ChangelogEntry {
 
 export interface ChangelogRendererProps {
   entries: ChangelogEntry[]
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
   className?: string
 }
 
@@ -60,7 +64,18 @@ const AXIS_COLOURS: Record<string, string> = {
   outlier: "bg-gold-container text-gold-on-container",
 }
 
-export function ChangelogRenderer({ entries, className }: ChangelogRendererProps) {
+export function ChangelogRenderer({
+  entries,
+  emptyTitle = "No releases yet",
+  emptyMessage,
+  className,
+}: ChangelogRendererProps) {
+  if (entries.length === 0)
+    return (
+      <div data-slot="mzizi-changelog-renderer" className={className}>
+        <EmptyState level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
   return (
     <div
       data-slot="mzizi-changelog-renderer"

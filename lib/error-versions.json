@@ -58,6 +58,30 @@
     "mzizi-harness": {
       "versions": ["failed"],
       "because": "It has a boundary of its own, with `fallback` for what it shows. It is under every part, so it can't use one that stands on other parts."
+    },
+    "site-breadcrumb": {
+      "versions": ["empty"],
+      "because": "A trail of fewer than two pages draws nothing, which is its empty version."
+    },
+    "mzizi-leaderboard-row": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
+    },
+    "mzizi-profile-block": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
+    },
+    "mzizi-profile-header": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
+    },
+    "mzizi-user-card": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
+    },
+    "order-summary": {
+      "versions": ["empty"],
+      "because": "With no lines the total still stands, and the total is what is paid."
     }
   },
   "lacking": {

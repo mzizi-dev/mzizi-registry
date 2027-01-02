@@ -4,11 +4,16 @@ import * as React from "react"
 import { Loader2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface InfiniteScrollProps extends React.ComponentProps<"div"> {
   onLoadMore: () => void | Promise<void>
   hasMore: boolean
   loading?: boolean
+  /** Says that the next items couldn't load, in place of asking for more by itself. */
+  state?: "failed" | "missing"
+  /** Asks for them again. `onLoadMore` unless it is given. */
+  onRetry?: () => void
   threshold?: number
 }
 
@@ -17,17 +22,21 @@ function InfiniteScroll({
   onLoadMore,
   hasMore,
   loading = false,
+  state: asked,
+  onRetry,
   threshold = 100,
   children,
   ...props
 }: InfiniteScrollProps) {
+  // While they are asked for again it is loading, whatever the last answer was.
+  const state = loading ? undefined : asked
   const sentinelRef = React.useRef<HTMLDivElement>(null)
   const loadMoreRef = React.useRef(onLoadMore)
   loadMoreRef.current = onLoadMore
 
   React.useEffect(() => {
     const sentinel = sentinelRef.current
-    if (!sentinel || !hasMore) return
+    if (!sentinel || !hasMore || state) return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -40,7 +49,7 @@ function InfiniteScroll({
 
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [hasMore, threshold])
+  }, [hasMore, threshold, state])
 
   return (
     <div
@@ -49,8 +58,17 @@ function InfiniteScroll({
       className={cn(className)}
       {...props}
     >
-      {children}
-      {hasMore && (
+      <PageErrorBoundary section="These items">{children}</PageErrorBoundary>
+      {state && (
+        <SectionErrorBoundary
+          section="The next items"
+          look="plain"
+          level={3}
+          state={state}
+          onRetry={onRetry ?? (() => void onLoadMore())}
+        />
+      )}
+      {hasMore && !state && (
         <div
           ref={sentinelRef}
           data-slot="infinite-scroll-sentinel"
@@ -59,7 +77,7 @@ function InfiniteScroll({
           {loading && <Loader2 className="size-5 animate-spin text-muted-foreground" />}
         </div>
       )}
-      {!hasMore && React.Children.count(children) > 0 && (
+      {!hasMore && !state && React.Children.count(children) > 0 && (
         <p className="py-4 text-center text-sm text-muted-foreground">No more items</p>
       )}
     </div>

@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { CreditCard, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PAYMENT SUMMARY — Universal Brand Component (Pre-Wired)
@@ -22,6 +23,10 @@ interface LineItem {
 interface MziziPaymentSummaryProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the total went wrong. There is nothing to pay from then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** What is being purchased */
   title: string
   /** Additional context (seller, event name, route) */
@@ -47,7 +52,32 @@ interface MziziPaymentSummaryProps {
   className?: string
 }
 
-export function MziziPaymentSummary({
+export function MziziPaymentSummary({ state: asked, onRetry, ...card }: MziziPaymentSummaryProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="The total"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.items}
+    >
+      <Summary {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-payment-summary" role="region" aria-label="Payment summary" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Summary({
   loading = false,
   title,
   subtitle,
@@ -61,7 +91,7 @@ export function MziziPaymentSummary({
   onCancel,
   processing = false,
   className,
-}: MziziPaymentSummaryProps) {
+}: Omit<MziziPaymentSummaryProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("payment-summary")
   const animStyle = React.useMemo(
     () =>
@@ -125,35 +155,37 @@ export function MziziPaymentSummary({
         {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
       </div>
 
-      {/* Line items */}
-      <div className="space-y-2 px-4 py-3">
-        {items.map((item, i) => (
-          <div key={i} className="flex items-center justify-between text-sm">
-            <span
-              className={cn(
-                item.type === "discount"
-                  ? "text-status-success-text"
-                  : item.type === "fee" || item.type === "tax"
-                    ? "text-muted-foreground"
+      {/* Line items. With none, the total stands by itself. */}
+      {items.length > 0 && (
+        <div className="space-y-2 px-4 py-3">
+          {items.map((item, i) => (
+            <div key={i} className="flex items-center justify-between text-sm">
+              <span
+                className={cn(
+                  item.type === "discount"
+                    ? "text-status-success-text"
+                    : item.type === "fee" || item.type === "tax"
+                      ? "text-muted-foreground"
+                      : "text-foreground"
+                )}
+              >
+                {item.label}
+              </span>
+              <span
+                className={cn(
+                  "font-medium",
+                  item.type === "discount"
+                    ? "text-status-success-text"
                     : "text-foreground"
-              )}
-            >
-              {item.label}
-            </span>
-            <span
-              className={cn(
-                "font-medium",
-                item.type === "discount"
-                  ? "text-status-success-text"
-                  : "text-foreground"
-              )}
-            >
-              {item.type === "discount" ? "-" : ""}
-              {item.amount}
-            </span>
-          </div>
-        ))}
-      </div>
+                )}
+              >
+                {item.type === "discount" ? "-" : ""}
+                {item.amount}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Total */}
       <div className="flex items-center justify-between border-t border-border px-4 py-3">

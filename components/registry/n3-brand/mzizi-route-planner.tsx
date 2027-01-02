@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI ROUTE PLANNER — Brand Component (Pre-Wired)
@@ -20,6 +21,10 @@ interface RouteStop {
 interface MziziRoutePlannerProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the route went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   origin: string
   destination: string
   stops?: RouteStop[]
@@ -38,7 +43,32 @@ interface MziziRoutePlannerProps {
 
 const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Shuffle } as const
 
-export function MziziRoutePlanner({
+export function MziziRoutePlanner({ state: asked, onRetry, ...card }: MziziRoutePlannerProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="This route"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.stops}
+    >
+      <Route {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-route-planner" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Route({
   loading = false,
   origin,
   destination,
@@ -54,7 +84,7 @@ export function MziziRoutePlanner({
   onSave,
   onClick,
   className,
-}: MziziRoutePlannerProps) {
+}: Omit<MziziRoutePlannerProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("route-planner")
   const ModeIcon = modeIcons[mode]
   const animStyle = React.useMemo(

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 type LegMode = "bus" | "kombi" | "train" | "taxi" | "walk" | "drive" | "flight"
 
@@ -16,6 +17,9 @@ interface ItineraryLeg {
 interface ItineraryTimelineProps extends React.ComponentProps<"div"> {
   legs: ItineraryLeg[]
   totalDuration?: string
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const modeColors: Record<LegMode, string> = {
@@ -28,7 +32,21 @@ const modeColors: Record<LegMode, string> = {
   flight: "var(--color-tanzanite)",
 }
 
-function ItineraryTimeline({ legs, totalDuration, className, ...props }: ItineraryTimelineProps) {
+function ItineraryTimeline({
+  legs,
+  totalDuration,
+  emptyTitle = "No journey yet",
+  emptyMessage,
+  className,
+  ...props
+}: ItineraryTimelineProps) {
+  if (legs.length === 0)
+    return (
+      <div data-slot="itinerary-timeline" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+
   return (
     <div
       data-slot="itinerary-timeline"

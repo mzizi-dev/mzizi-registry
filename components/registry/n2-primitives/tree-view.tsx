@@ -4,6 +4,7 @@ import * as React from "react"
 import { ChevronRight } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface TreeNode {
   id: string
@@ -17,6 +18,9 @@ interface TreeViewProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
   onSelect?: (id: string) => void
   expandedIds?: Set<string>
   defaultExpandedIds?: Set<string>
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 function TreeView({
@@ -25,6 +29,8 @@ function TreeView({
   onSelect,
   expandedIds: controlledExpandedIds,
   defaultExpandedIds,
+  emptyTitle = "Nothing here yet",
+  emptyMessage,
   ...props
 }: TreeViewProps) {
   const [internalExpandedIds, setInternalExpandedIds] = React.useState<Set<string>>(
@@ -45,6 +51,13 @@ function TreeView({
     },
     [controlledExpandedIds]
   )
+
+  if (data.length === 0)
+    return (
+      <div data-slot="tree-view" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
 
   return (
     <div

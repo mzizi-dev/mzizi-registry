@@ -4,8 +4,48 @@ import * as React from "react"
 import { CreditCard } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
-function PaymentMethodCard({
+type PaymentMethodCardProps = {
+  /** Render the skeleton instead of the content. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for the payment method went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  brand: string
+  lastFour: string
+  expiry: string
+  isDefault?: boolean
+  onSetDefault?: () => void
+} & React.ComponentProps<"div">
+
+function PaymentMethodCard({ state: asked, onRetry, ...card }: PaymentMethodCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="This way to pay"
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.lastFour}
+    >
+      <Method {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="payment-method-card" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Method({
   loading = false,
   brand,
   lastFour,
@@ -14,15 +54,7 @@ function PaymentMethodCard({
   onSetDefault,
   className,
   ...props
-}: {
-  /** Render the skeleton instead of the content. */
-  loading?: boolean
-  brand: string
-  lastFour: string
-  expiry: string
-  isDefault?: boolean
-  onSetDefault?: () => void
-} & React.ComponentProps<"div">) {
+}: Omit<PaymentMethodCardProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div

@@ -26,6 +26,7 @@
  */
 import { Icon } from "@/components/ui/site-icon"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /**
  * @deprecated Not used by the meter since it became a server component (#543); kept so
@@ -50,6 +51,10 @@ interface TrustSignalCount {
 
 interface MziziTrustMeterProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the score went wrong. No level is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** Composite trust score (0.000 – 1.000) */
   trustScore: number
   /** Individual signal values */
@@ -149,7 +154,32 @@ const ASSURANCE_FILL = {
   licensed: "fill-assurance-licensed",
 } as const
 
-function MziziTrustMeter({
+function MziziTrustMeter({ state: asked, onRetry, ...card }: MziziTrustMeterProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title ?? "Trust"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.trustScore}
+    >
+      <Meter {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-trust-meter" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Meter({
   loading = false,
   trustScore,
   verificationScore = 0,
@@ -165,7 +195,7 @@ function MziziTrustMeter({
   signals,
   showScore = false,
   className,
-}: MziziTrustMeterProps) {
+}: Omit<MziziTrustMeterProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div
@@ -271,7 +301,7 @@ function MziziTrustMeter({
         </svg>
       </span>
 
-      {!compact && signals && (
+      {!compact && signals && signals.length > 0 && (
         <ul data-slot="trust-signal-list" className="mt-4 flex flex-col divide-y divide-border">
           {signals.map((s) => (
             <li

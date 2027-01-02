@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    SEVERITY BADGE — Layer 2 Primitive
@@ -49,16 +50,48 @@ interface SeverityBadgeProps {
   label?: string
   showDot?: boolean
   loading?: boolean
+  /** Draws the failed or the not found version: the request for it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
-export function SeverityBadge({
+export function SeverityBadge({ state: asked, onRetry, ...card }: SeverityBadgeProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section="The severity"
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.severity}
+    >
+      <Badge {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div
+      data-slot="severity-badge"
+      className={cn("inline-flex items-center text-xs text-muted-foreground", card.className)}
+    >
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Badge({
   severity,
   label,
   showDot = true,
   loading = false,
   className,
-}: SeverityBadgeProps) {
+}: Omit<SeverityBadgeProps, "state" | "onRetry">) {
   const colors = severityColors[severity]
   const displayLabel = label || severity.charAt(0).toUpperCase() + severity.slice(1)
 

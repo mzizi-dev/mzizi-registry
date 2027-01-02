@@ -14,6 +14,7 @@ interface QuickActionGridProps {
 }
 
 export function QuickActionGrid({ actions, className }: QuickActionGridProps) {
+  if (actions.length === 0) return null
   return (
     <div
       data-slot="quick-action-grid"

@@ -4,8 +4,58 @@ import * as React from "react"
 import { Minus, Plus, Trash2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
-function CartItem({
+type CartItemProps = {
+  /** Render the skeleton instead of the content. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for the item went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  title: string
+  image: string
+  price: number
+  currency?: string
+  quantity: number
+  onQuantityChange: (quantity: number) => void
+  onRemove: () => void
+} & React.ComponentProps<"div">
+
+function CartItem({ state: asked, onRetry, ...card }: CartItemProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title || "This item"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.price}
+    >
+      <Item {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div
+      data-slot="cart-item"
+      className={cn(
+        "flex flex-wrap items-center gap-4 border-b border-border py-4 last:border-b-0",
+        card.className
+      )}
+    >
+      <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{card.title}</span>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Item({
   loading = false,
   title,
   image,
@@ -16,17 +66,7 @@ function CartItem({
   onRemove,
   className,
   ...props
-}: {
-  /** Render the skeleton instead of the content. */
-  loading?: boolean
-  title: string
-  image: string
-  price: number
-  currency?: string
-  quantity: number
-  onQuantityChange: (quantity: number) => void
-  onRemove: () => void
-} & React.ComponentProps<"div">) {
+}: Omit<CartItemProps, "state" | "onRetry">) {
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   if (loading)

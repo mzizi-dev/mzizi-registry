@@ -4,6 +4,7 @@ import * as React from "react"
 import { Download } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const statusStyles = {
   paid: "bg-status-success-container text-status-success-on-container",
@@ -12,7 +13,49 @@ const statusStyles = {
   overdue: "bg-destructive-container text-destructive-text",
 } as const
 
-function InvoiceRow({
+type InvoiceRowProps = {
+  /** Render the skeleton instead of the content. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for the invoice went wrong. No status is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  id: string
+  date: string
+  amount: number
+  currency?: string
+  status: "paid" | "pending" | "overdue"
+  onDownload?: () => void
+} & React.ComponentProps<"div">
+
+function InvoiceRow({ state: asked, onRetry, ...card }: InvoiceRowProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.id ? `Invoice ${card.id}` : "This invoice"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.amount}
+    >
+      <Invoice {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="invoice-row" className={cn("flex flex-wrap items-center gap-4 border-b border-border py-3 text-sm last:border-b-0", card.className)}>
+      <span className="min-w-0 flex-auto font-medium text-foreground">{card.id}</span>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Invoice({
   loading = false,
   id,
   date,
@@ -22,16 +65,7 @@ function InvoiceRow({
   onDownload,
   className,
   ...props
-}: {
-  /** Render the skeleton instead of the content. */
-  loading?: boolean
-  id: string
-  date: string
-  amount: number
-  currency?: string
-  status: "paid" | "pending" | "overdue"
-  onDownload?: () => void
-} & React.ComponentProps<"div">) {
+}: Omit<InvoiceRowProps, "state" | "onRetry">) {
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   if (loading)

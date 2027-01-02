@@ -11,17 +11,20 @@ interface PodStorageMeterProps extends React.ComponentProps<"div"> {
   totalGB: number
   categories: StorageCategory[]
   nstAllocation?: number
+  /** What it says when nothing is stored yet. */
+  emptyMessage?: string
 }
 
 function PodStorageMeter({
   totalGB,
   categories,
   nstAllocation,
+  emptyMessage = "Nothing stored yet.",
   className,
   ...props
 }: PodStorageMeterProps) {
   const usedGB = categories.reduce((sum, c) => sum + c.sizeGB, 0)
-  const usedPct = (usedGB / totalGB) * 100
+  const usedPct = totalGB > 0 ? (usedGB / totalGB) * 100 : 0
 
   return (
     <div
@@ -54,6 +57,9 @@ function PodStorageMeter({
           />
         ))}
       </div>
+      {categories.length === 0 && (
+        <p className="mt-2 text-sm text-muted-foreground">{emptyMessage}</p>
+      )}
       {/* Legend */}
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
         {categories.map((cat, i) => (

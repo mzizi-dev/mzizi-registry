@@ -8,6 +8,7 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { Award, Calendar, Building2, Shield, Check, X, Clock, AlertTriangle } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type CredentialStatus = "active" | "expired" | "revoked" | "suspended" | "pending"
 
@@ -24,6 +25,10 @@ const statusConfig: Record<
 
 interface MziziCredentialCardProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the credential went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   issuingBody: string
   credentialType?: string
@@ -36,7 +41,32 @@ interface MziziCredentialCardProps {
   className?: string
 }
 
-function MziziCredentialCard({
+function MziziCredentialCard({ state: asked, onRetry, ...card }: MziziCredentialCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.name || "This credential"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.status}
+    >
+      <Credential {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-credential-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Credential({
   loading = false,
   name,
   issuingBody,
@@ -48,7 +78,7 @@ function MziziCredentialCard({
   verifiedByPlatform,
   onClick,
   className,
-}: MziziCredentialCardProps) {
+}: Omit<MziziCredentialCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("credential-card")
   const animStyle = React.useMemo(
     () =>

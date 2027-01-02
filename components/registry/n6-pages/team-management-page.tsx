@@ -2,6 +2,8 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface TeamMember {
   name: string
   email: string
@@ -12,23 +14,34 @@ interface TeamMember {
 interface TeamManagementPageProps {
   teamName?: string
   members?: TeamMember[]
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
   inviteAction?: () => void
   tabs?: { key: string; label: string }[]
   activeTab?: string
   onTabChange?: (key: string) => void
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the members went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the members again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function TeamManagementPage({
   teamName,
   members,
+  emptyTitle = "No members yet",
+  emptyMessage,
   inviteAction,
   tabs,
   activeTab,
   onTabChange,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: TeamManagementPageProps) {
   const { motion } = useMziziHarness("team-management-page")
@@ -67,7 +80,7 @@ export function TeamManagementPage({
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold">{teamName || "Team"}</h1>
-          {members && (
+          {members && !state && (
             <p className="text-sm text-muted-foreground">
               {members.length} member{members.length !== 1 ? "s" : ""}
             </p>
@@ -100,38 +113,46 @@ export function TeamManagementPage({
           ))}
         </nav>
       )}
-      {members && (
+      {(state || members) && (
         <section
           aria-label="Members"
           className="divide-y divide-border rounded-[var(--radius-lg,14px)] shadow-soft bg-card"
         >
-          {members.map((m, i) => (
-            <div key={i} className="flex items-center justify-between px-4 py-3">
-              <div className="flex items-center gap-3">
-                <div className="size-9 overflow-hidden rounded-full bg-muted">
-                  {m.avatar && <img src={m.avatar} alt="" className="size-full object-cover" />}
-                </div>
-                <div>
-                  <p className="text-sm font-medium">{m.name}</p>
-                  <p className="text-xs text-muted-foreground">{m.email}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{m.role}</span>
-                {m.status === "invited" && (
-                  <span
-                    className="text-xs"
-                    style={{ color: "var(--status-warning)" }}
-                  >
-                    Pending
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
+          <SectionErrorBoundary section="The members" state={state} onRetry={onRetry}>
+            {() =>
+              members?.length === 0 ? (
+                <EmptyState look="plain" title={emptyTitle} message={emptyMessage} />
+              ) : (
+                members?.map((m, i) => (
+                  <div key={i} className="flex items-center justify-between px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <div className="size-9 overflow-hidden rounded-full bg-muted">
+                        {m.avatar && <img src={m.avatar} alt="" className="size-full object-cover" />}
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium">{m.name}</p>
+                        <p className="text-xs text-muted-foreground">{m.email}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{m.role}</span>
+                      {m.status === "invited" && (
+                        <span
+                          className="text-xs"
+                          style={{ color: "var(--status-warning)" }}
+                        >
+                          Pending
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )
+            }
+          </SectionErrorBoundary>
         </section>
       )}
-      {children}
+      <PageErrorBoundary section="This part">{children}</PageErrorBoundary>
     </main>
   )
 }

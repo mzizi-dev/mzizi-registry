@@ -30,10 +30,12 @@ interface Props {
   error?: string;
   /** The phone number field, drawn when a method needs one. */
   phone?: PhoneField;
+  /** Said in place of the methods when there are none. */
+  emptyMessage?: string;
   /** The id the parts' are built from. */
   id?: string;
 }
-const { legend, methods, name = "method", selected, error, phone = {}, id = "payment-method" } = Astro.props;
+const { legend, methods, name = "method", selected, error, phone = {}, emptyMessage = "There is no way to pay here yet.", id = "payment-method" } = Astro.props;
 const phoneId = `${id}-phone`;
 const asksPhone = methods.some((m) => m.needsPhone);
 const always = methods.every((m) => m.needsPhone);
@@ -45,7 +47,8 @@ const pictureOf = (m: PaymentMethod) => (m.image ? safeHref(m.image) : null);
 <fieldset data-slot="payment-method-picker" aria-describedby={error ? `${id}-error` : undefined}>
   <legend data-slot="payment-method-legend">{legend}</legend>
   {error && <p data-slot="payment-error" id={`${id}-error`}>{error}</p>}
-  <div data-slot="payment-method-list">
+  {methods.length === 0 && <p data-slot="payment-method-empty">{emptyMessage}</p>}
+  {methods.length > 0 && <div data-slot="payment-method-list">
     {
       methods.map((m) => (
         <label data-slot="payment-method">
@@ -62,7 +65,7 @@ const pictureOf = (m: PaymentMethod) => (m.image ? safeHref(m.image) : null);
         </label>
       ))
     }
-  </div>
+  </div>}
   {
     asksPhone && (
       <div data-slot="payment-phone" data-when={always ? "always" : "chosen"}>

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI SUITABILITY CARD — Layer 3 Brand Component (Pre-Wired)
@@ -23,6 +24,10 @@ const levelConfig: Record<SuitabilityLevel, { color: string; label: string }> = 
 
 interface MziziSuitabilityCardProps {
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the answer went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   icon?: React.ReactNode
   title: string
   description?: string
@@ -32,6 +37,35 @@ interface MziziSuitabilityCardProps {
 }
 
 export function MziziSuitabilityCard({
+  state: asked,
+  onRetry,
+  ...card
+}: MziziSuitabilityCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title || "This"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.level}
+    >
+      <Suitability {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-suitability-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Suitability({
   loading = false,
   icon,
   title,
@@ -39,7 +73,7 @@ export function MziziSuitabilityCard({
   level,
   score,
   className,
-}: MziziSuitabilityCardProps) {
+}: Omit<MziziSuitabilityCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("suitability-card")
   const animStyle = React.useMemo(
     () =>

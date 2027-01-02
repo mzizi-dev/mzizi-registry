@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface TimeSlot {
   time: string
@@ -13,13 +14,25 @@ function TimeSlotPicker({
   slots,
   selected,
   onSelect,
+  emptyTitle = "No times left",
+  emptyMessage,
   className,
   ...props
 }: {
   slots: TimeSlot[]
   selected?: string
   onSelect: (time: string) => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & Omit<React.ComponentProps<"div">, "onSelect">) {
+  if (slots.length === 0)
+    return (
+      <div data-slot="time-slot-picker" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+
   return (
     <div
       data-slot="time-slot-picker"

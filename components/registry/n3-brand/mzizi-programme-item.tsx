@@ -8,10 +8,15 @@ import { useMziziHarness } from "@/lib/harness"
 import * as React from "react"
 import { User } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface MziziProgrammeItemProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the session went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   time: string
   title: string
   speaker?: string
@@ -32,7 +37,38 @@ const mineralColors: Record<string, string> = {
   terracotta: "var(--color-terracotta)",
 }
 
-function MziziProgrammeItem({
+function MziziProgrammeItem({ state: asked, onRetry, ...card }: MziziProgrammeItemProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title || "This session"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.title}
+    >
+      <Session {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div
+      data-slot="mzizi-programme-item"
+      role="listitem"
+      className={cn("flex flex-wrap items-center gap-x-3 pb-6", card.className)}
+    >
+      <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{card.title}</span>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Session({
   loading = false,
   time,
   title,
@@ -44,7 +80,7 @@ function MziziProgrammeItem({
   isActive = false,
   isLast = false,
   className,
-}: MziziProgrammeItemProps) {
+}: Omit<MziziProgrammeItemProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("programme-item")
   const animStyle = React.useMemo(
     () =>

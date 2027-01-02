@@ -4,6 +4,7 @@ import * as React from "react"
 import { Monitor, Smartphone, Globe } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface Session {
   id: string
@@ -29,12 +30,24 @@ function getDeviceIcon(device: string) {
 function SessionList({
   sessions,
   onRevoke,
+  emptyTitle = "No devices signed in",
+  emptyMessage,
   className,
   ...props
 }: {
   sessions: Session[]
   onRevoke: (sessionId: string) => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & React.ComponentProps<"div">) {
+  if (sessions.length === 0)
+    return (
+      <div data-slot="session-list" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+
   return (
     <div
       data-slot="session-list"

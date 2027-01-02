@@ -13,6 +13,7 @@ import {
   TIER_CONFIG,
   type VerificationTier,
 } from "@/components/ui/mzizi-verified-badge"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type PlaceVerification = VerificationTier
 
@@ -32,6 +33,10 @@ type MziziPlaceCardLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement
 interface MziziPlaceCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the place went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   category?: string
   address?: string
@@ -137,7 +142,32 @@ function TierMark({ tier, showLabel, label }: { tier: PlaceVerification; showLab
   )
 }
 
-function MziziPlaceCard({
+function MziziPlaceCard({ state: asked, onRetry, ...card }: MziziPlaceCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.name || "This place"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.name}
+    >
+      <Place {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-place-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Place({
   loading = false,
   name,
   category,
@@ -160,7 +190,7 @@ function MziziPlaceCard({
   onClick,
   footer,
   className,
-}: MziziPlaceCardProps) {
+}: Omit<MziziPlaceCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("place-card")
   const animStyle = React.useMemo(
     () =>

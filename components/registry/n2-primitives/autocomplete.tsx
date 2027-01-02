@@ -4,6 +4,7 @@ import * as React from "react"
 import { Loader2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface AutocompleteProps extends Omit<React.ComponentProps<"input">, "value" | "onChange"> {
   value: string
@@ -11,6 +12,10 @@ interface AutocompleteProps extends Omit<React.ComponentProps<"input">, "value" 
   onSearch?: (query: string) => void | Promise<void>
   suggestions?: string[]
   loading?: boolean
+  /** Draws the failed or the not found version: the suggestions didn't come. What is typed still counts. */
+  state?: "failed" | "missing"
+  /** Asks for the suggestions again. Without it the failed version has no button. */
+  onRetry?: () => void
 }
 
 function Autocomplete({
@@ -20,6 +25,8 @@ function Autocomplete({
   onSearch,
   suggestions = [],
   loading = false,
+  state,
+  onRetry,
   placeholder,
   ...props
 }: AutocompleteProps) {
@@ -67,7 +74,9 @@ function Autocomplete({
     [open, suggestions, activeIndex, handleSelect]
   )
 
-  const showDropdown = open && (suggestions.length > 0 || loading)
+  // Said only for something typed, and as long as it is there, so that the button can be reached.
+  const failed = !loading && !!state && value !== ""
+  const showDropdown = !failed && open && (suggestions.length > 0 || loading)
 
   return (
     <div
@@ -102,6 +111,18 @@ function Autocomplete({
           <Loader2 className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
         )}
       </div>
+      {failed && (
+        <div className="absolute z-50 mt-1 w-full rounded-[var(--radius-xl,17px)] bg-popover text-sm shadow-lg ring-1 ring-foreground/10">
+          <SectionErrorBoundary
+            section="Suggestions"
+            look="plain"
+            level={3}
+            message="You can still type what you need."
+            state={state}
+            onRetry={onRetry}
+          />
+        </div>
+      )}
       {showDropdown && (
         <ul
           ref={listRef}

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Shield } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface Role {
   id: string
@@ -16,13 +17,24 @@ function RoleSelector({
   roles,
   value,
   onChange,
+  emptyTitle = "No roles yet",
+  emptyMessage,
   className,
   ...props
 }: {
   roles: Role[]
   value?: string
   onChange: (roleId: string) => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & Omit<React.ComponentProps<"div">, "onChange">) {
+  if (roles.length === 0)
+    return (
+      <div data-slot="role-selector" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
   return (
     <div
       data-slot="role-selector"

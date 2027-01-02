@@ -4,6 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI LISTING CARD — Universal Brand Component (Pre-Wired)
@@ -54,6 +55,10 @@ interface MukokoListingMeta {
 interface MziziListingCardProps extends VariantProps<typeof listingCardVariants> {
   /** When true, renders a skeleton matching the card variant proportions */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the listing went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   description?: string
   category?: string
@@ -71,7 +76,32 @@ interface MziziListingCardProps extends VariantProps<typeof listingCardVariants>
   index?: number
 }
 
-function MziziListingCard({
+function MziziListingCard({ state: asked, onRetry, ...card }: MziziListingCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.title || "This listing"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.title}
+    >
+      <Listing {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-listing-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Listing({
   loading = false,
   title,
   description,
@@ -88,7 +118,7 @@ function MziziListingCard({
   className,
   onClick,
   index,
-}: MziziListingCardProps) {
+}: Omit<MziziListingCardProps, "state" | "onRetry">) {
   // ── HARNESS: Connect to infrastructure ──────────────────
   const { motion, LiveRegion } = useMziziHarness("listing-card")
 

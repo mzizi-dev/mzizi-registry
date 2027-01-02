@@ -4,8 +4,49 @@ import * as React from "react"
 import { Check } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
-function SubscriptionCard({
+type SubscriptionCardProps = {
+  /** Render the skeleton instead of the content. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for the plan went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+  name: string
+  price: string
+  period: string
+  features: string[]
+  highlighted?: boolean
+  onSelect?: () => void
+} & React.ComponentProps<"div">
+
+function SubscriptionCard({ state: asked, onRetry, ...card }: SubscriptionCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.name || "This plan"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.features}
+    >
+      <Plan {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="subscription-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Plan({
   loading = false,
   name,
   price,
@@ -15,16 +56,7 @@ function SubscriptionCard({
   onSelect,
   className,
   ...props
-}: {
-  /** Render the skeleton instead of the content. */
-  loading?: boolean
-  name: string
-  price: string
-  period: string
-  features: string[]
-  highlighted?: boolean
-  onSelect?: () => void
-} & React.ComponentProps<"div">) {
+}: Omit<SubscriptionCardProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div
@@ -59,14 +91,19 @@ function SubscriptionCard({
           <span className="text-sm text-muted-foreground">/{period}</span>
         </div>
       </div>
-      <ul className="flex flex-1 flex-col gap-2.5">
-        {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-sm text-foreground">
-            <Check className="mt-0.5 size-4 shrink-0 text-status-success-text" />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
+      {features.length > 0 ? (
+        <ul className="flex flex-1 flex-col gap-2.5">
+          {features.map((feature) => (
+            <li key={feature} className="flex items-start gap-2 text-sm text-foreground">
+              <Check className="mt-0.5 size-4 shrink-0 text-status-success-text" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        // The button stays at the bottom of the card.
+        <div className="flex-1" />
+      )}
       {onSelect && (
         <button
           type="button"

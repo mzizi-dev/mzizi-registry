@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 type MineralColor = "cobalt" | "tanzanite" | "malachite" | "gold" | "terracotta"
 
@@ -17,6 +18,9 @@ interface CategoryItem {
 interface CategoryBrowserProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
   categories: CategoryItem[]
   onSelect?: (name: string) => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const MINERAL_STYLES: Record<MineralColor, { bg: string; text: string; border: string }> = {
@@ -47,7 +51,21 @@ const MINERAL_STYLES: Record<MineralColor, { bg: string; text: string; border: s
   },
 }
 
-function CategoryBrowser({ className, categories, onSelect, ...props }: CategoryBrowserProps) {
+function CategoryBrowser({
+  className,
+  categories,
+  onSelect,
+  emptyTitle = "No categories yet",
+  emptyMessage,
+  ...props
+}: CategoryBrowserProps) {
+  if (categories.length === 0)
+    return (
+      <div data-slot="category-browser" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+
   return (
     <div
       data-slot="category-browser"

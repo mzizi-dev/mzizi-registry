@@ -17,6 +17,7 @@ import {
   X,
 } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
 type TransactionStatus = "pending" | "completed" | "failed" | "cancelled"
@@ -45,6 +46,10 @@ const statusConfig: Record<
 interface MziziTransactionRowProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the payment went wrong. No amount or status is claimed then. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   type: TransactionType
   amount: number
   currency?: string
@@ -56,7 +61,40 @@ interface MziziTransactionRowProps {
   className?: string
 }
 
-function MziziTransactionRow({
+function MziziTransactionRow({ state: asked, onRetry, ...card }: MziziTransactionRowProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.description || card.counterparty || "This payment"}
+      level={3}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.amount}
+    >
+      <Transaction {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div
+      data-slot="mzizi-transaction-row"
+      role="listitem"
+      className={cn("flex flex-wrap items-center gap-3 px-4 py-3", card.className)}
+    >
+      <span className="min-w-0 flex-auto truncate text-sm font-medium text-foreground">
+        {card.description || card.counterparty}
+      </span>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Transaction({
   loading = false,
   type,
   amount,
@@ -67,7 +105,7 @@ function MziziTransactionRow({
   timestamp,
   onClick,
   className,
-}: MziziTransactionRowProps) {
+}: Omit<MziziTransactionRowProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("transaction-row")
   const animStyle = React.useMemo(
     () =>

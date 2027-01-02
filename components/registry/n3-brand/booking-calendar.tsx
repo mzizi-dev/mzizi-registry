@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 type SlotStatus = "available" | "partial" | "unavailable" | "selected"
 
@@ -20,6 +21,9 @@ interface BookingCalendarProps extends React.ComponentProps<"div"> {
   days: BookingDay[]
   selectedSlot?: { date: string; time: string }
   onSlotSelect?: (date: string, time: string) => void
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const slotStyles: Record<SlotStatus, string> = {
@@ -35,9 +39,18 @@ function BookingCalendar({
   days,
   selectedSlot,
   onSlotSelect,
+  emptyTitle = "No days to book yet",
+  emptyMessage,
   className,
   ...props
 }: BookingCalendarProps) {
+  if (days.length === 0)
+    return (
+      <div data-slot="booking-calendar" className={className} {...props}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+
   return (
     <div
       data-slot="booking-calendar"

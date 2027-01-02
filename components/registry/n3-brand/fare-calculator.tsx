@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface FareSegment {
   label: string
@@ -11,6 +12,9 @@ interface FareCalculatorProps extends React.ComponentProps<"div"> {
   currency?: string
   discount?: { label: string; amount: number }
   total?: number
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 function FareCalculator({
@@ -18,11 +22,24 @@ function FareCalculator({
   currency = "MXT",
   discount,
   total,
+  emptyTitle = "No fare yet",
+  emptyMessage,
   className,
   ...props
 }: FareCalculatorProps) {
   const computedTotal =
     total ?? segments.reduce((sum, s) => sum + s.amount, 0) - (discount?.amount ?? 0)
+
+  if (segments.length === 0 && total === undefined)
+    return (
+      <div
+        data-slot="fare-calculator"
+        className={cn("rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft", className)}
+        {...props}
+      >
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
 
   return (
     <div

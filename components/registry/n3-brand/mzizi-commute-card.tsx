@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ArrowRight, Car, Navigation, Shuffle } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI COMMUTE CARD — Brand Component (Pre-Wired)
@@ -15,6 +16,10 @@ import { useMziziHarness } from "@/lib/harness"
 interface MziziCommuteCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the trip went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   label: string
   origin: string
   destination: string
@@ -29,7 +34,32 @@ interface MziziCommuteCardProps {
 
 const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Shuffle } as const
 
-export function MziziCommuteCard({
+export function MziziCommuteCard({ state: asked, onRetry, ...card }: MziziCommuteCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  const held = (
+    <SectionErrorBoundary
+      section={card.label || "This trip"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card.mode}
+    >
+      <Commute {...card} />
+    </SectionErrorBoundary>
+  )
+  // The app's own class places it in its list, so the failed version keeps it.
+  return state ? (
+    <div data-slot="mzizi-commute-card" role="article" className={card.className}>
+      {held}
+    </div>
+  ) : (
+    held
+  )
+}
+
+/** Drawn inside the boundary. */
+function Commute({
   loading = false,
   label,
   origin,
@@ -41,7 +71,7 @@ export function MziziCommuteCard({
   onStart,
   onClick,
   className,
-}: MziziCommuteCardProps) {
+}: Omit<MziziCommuteCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("commute-card")
   const animStyle = React.useMemo(
     () =>

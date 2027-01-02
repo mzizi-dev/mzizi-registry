@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { User, Bell, Shield, Palette, Lock, Upload } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const sections = [
   { id: "account", label: "Account", icon: User },
@@ -25,7 +26,17 @@ const sections = [
  * @deprecated A sample with made-up data. Use `mzizi-profile-page-layout` with `mzizi-profile-card`,
  * `mzizi-profile-parts` and `settings-layout`.
  */
-function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
+function ProfileSettings({
+  loading = false,
+  state,
+  onRetry,
+}: {
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+} = {}) {
   const [active, setActive] = React.useState("account")
 
   const { motion } = useMziziHarness("profile-settings")
@@ -69,6 +80,13 @@ function ProfileSettings({ loading = false }: { loading?: boolean } = {}) {
             </div>
           </div>
         </div>
+      </div>
+    )
+
+  if (state)
+    return (
+      <div data-slot="profile-settings" className="mx-auto max-w-4xl p-4">
+        <SectionErrorBoundary section="Your settings" state={state} onRetry={onRetry} />
       </div>
     )
 

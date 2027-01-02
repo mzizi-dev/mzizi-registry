@@ -44,6 +44,8 @@ export interface MziziProfileTabsProps extends Omit<React.ComponentProps<"div">,
   section?: ProfileOpenSection
   /** Set the tab's sections in two columns on a wide screen. Off for a page of chips. */
   columns?: boolean
+  /** Said in the panel when the open tab has nothing in it, in the reader's language. */
+  emptyMessage?: string
 }
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),[tabindex="0"]'
@@ -55,6 +57,7 @@ export function MziziProfileTabs({
   label,
   section,
   columns = false,
+  emptyMessage,
   className,
   children,
   ...props
@@ -113,42 +116,46 @@ export function MziziProfileTabs({
     onTabChange(tabs[to].id)
   }
 
+  const shown = children ?? (emptyMessage && <p data-slot="profile-tab-empty">{emptyMessage}</p>)
+
   return (
     <div data-slot="mzizi-profile-tabs" className={className} {...props}>
-      <div
-        ref={list}
-        role="tablist"
-        aria-label={label ?? words.profile}
-        data-slot="profile-tab-list"
-        onKeyDown={onKeyDown}
-      >
-        {tabs.map((tab) => {
-          const active = tab.id === activeTab
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              data-slot="profile-tab"
-              data-state={active ? "active" : "inactive"}
-              id={`${base}-${tab.id}`}
-              aria-selected={active}
-              aria-controls={`${base}-panel`}
-              tabIndex={tab.id === reachable ? 0 : -1}
-              onClick={() => onTabChange(tab.id)}
-            >
-              {tab.label}
-              {tab.count != null && <span data-slot="profile-tab-count">{tab.count}</span>}
-            </button>
-          )
-        })}
-      </div>
+      {tabs.length > 0 && (
+        <div
+          ref={list}
+          role="tablist"
+          aria-label={label ?? words.profile}
+          data-slot="profile-tab-list"
+          onKeyDown={onKeyDown}
+        >
+          {tabs.map((tab) => {
+            const active = tab.id === activeTab
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                data-slot="profile-tab"
+                data-state={active ? "active" : "inactive"}
+                id={`${base}-${tab.id}`}
+                aria-selected={active}
+                aria-controls={`${base}-panel`}
+                tabIndex={tab.id === reachable ? 0 : -1}
+                onClick={() => onTabChange(tab.id)}
+              >
+                {tab.label}
+                {tab.count != null && <span data-slot="profile-tab-count">{tab.count}</span>}
+              </button>
+            )
+          })}
+        </div>
+      )}
       <div
         ref={panel}
-        role="tabpanel"
+        role={tabs.length > 0 ? "tabpanel" : undefined}
         data-slot="profile-tab-panel"
         id={`${base}-panel`}
-        aria-labelledby={`${base}-${activeTab}`}
+        aria-labelledby={tabs.length > 0 ? `${base}-${activeTab}` : undefined}
         tabIndex={-1}
       >
         {section ? (
@@ -163,11 +170,11 @@ export function MziziProfileTabs({
             {section.description && (
               <p data-slot="profile-section-description">{section.description}</p>
             )}
-            {children}
+            {shown}
           </div>
         ) : (
           <div data-slot="profile-tab-page" data-columns={columns || undefined}>
-            {children}
+            {shown}
           </div>
         )}
       </div>
