@@ -527,8 +527,8 @@ fn money_cases() -> Vec<Case> {
 /// The same props with the probe in every text. What picks a value, a picture or a day stays.
 fn probed_by_name(name: &str, value: &Value) -> Value {
     const KEPT: &[&str] = &[
-        "activity", "align", "currency", "ecc", "from", "icon", "kind", "layout", "links",
-        "locale", "privacy", "size", "status", "trend", "variant",
+        "activity", "align", "currency", "does", "ecc", "from", "icon", "kind", "layout", "links",
+        "locale", "privacy", "shape", "size", "status", "trend", "variant",
     ];
     match value {
         Value::String(text)
@@ -587,7 +587,7 @@ fn event_cases() -> Vec<Case> {
         }
         // Another state's choice that would leave the texts out: what is over, and HTML with tags in it.
         let choice = match *registry {
-            "device-code" => "status",
+            "device-code" | "mzizi-artifact" | "mzizi-seating-plan" => "status",
             "markdown-renderer" => "from",
             _ => "",
         };

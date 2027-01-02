@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/bar-chart",
   "title": "BarChart",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "node": 2,
   "kind": "pattern",
   "summary": "A bar chart rendered on the server as plain HTML: columns over time or labelled rows, the exact figures in a real table under \"Show the figures\", following the theme through tokens.",
@@ -93,7 +93,7 @@
     "A null value draws no bar. In columns it leaves a small muted baseline tick (`fill-muted-foreground`) on a column marked `data-missing`, whose title reads \"<label>: <missingLabel>\"; in rows the bar is empty and the value is the missingLabel in muted text.",
     "The figures table shows the missingLabel (muted) for a null; the total sums the known values and reads \"At least <n>\" when any value is null (values are non-negative counts).",
     "Every value null: \"No figure in this range can be shown: <missingLabel, lower-cased> for every point.\"",
-    "Axis labels (columns) are thinned so they never crowd: always the first and the last, never one crowding the last; at most 6 from sm up, and below sm only the first, the middle (with at least 5 points) and the last.",
+    "A short chart (columns) names every bar, each under its own, where all of the labels have room at 240px: five of five letters, or seven of three. In a longer one the labels are thinned so they never crowd: always the first and the last, never one crowding the last; at most 6 from sm up, and below sm only the first, the middle (with at least 5 points) and the last.",
     "Bar sizes are SVG geometry (a <rect>'s height or width in a 0–100 viewBox), never inline styles: a CSP needs no style-src-attr 'unsafe-inline'."
   ],
   "states": {
@@ -314,6 +314,12 @@
       "select": "tfoot th",
       "count": 1,
       "text": "Total"
+    },
+    {
+      "say": "A short chart names every bar, on a phone too.",
+      "state": "default",
+      "select": "[data-axis] span:not(.hidden)",
+      "count": 3
     },
     {
       "say": "On a phone, twelve points show three axis labels.",

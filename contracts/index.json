@@ -284,7 +284,7 @@
     {
       "name": "app/bar-chart",
       "title": "BarChart",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "file": "app/bar-chart.contract.json",
       "astro": "app-bar-chart",
       "tsx": "app-bar-chart",
@@ -1065,6 +1065,15 @@
       "rs": "mzizi-rsvp-button"
     },
     {
+      "name": "ui/seating-plan",
+      "title": "SeatingPlan",
+      "version": "1.0.0",
+      "file": "ui/seating-plan.contract.json",
+      "astro": "mzizi-seating-plan",
+      "tsx": null,
+      "rs": "mzizi-seating-plan"
+    },
+    {
       "name": "ui/ticket-card",
       "title": "TicketCard",
       "version": "1.1.0",
@@ -1153,6 +1162,24 @@
       "astro": "table",
       "tsx": null,
       "rs": "table"
+    },
+    {
+      "name": "ui/artifact",
+      "title": "Artifact",
+      "version": "1.0.0",
+      "file": "ui/artifact.contract.json",
+      "astro": "mzizi-artifact",
+      "tsx": null,
+      "rs": "mzizi-artifact"
+    },
+    {
+      "name": "ui/diagram",
+      "title": "Diagram",
+      "version": "1.0.0",
+      "file": "ui/diagram.contract.json",
+      "astro": "mzizi-diagram",
+      "tsx": null,
+      "rs": "mzizi-diagram"
     },
     {
       "name": "ui/timeline",

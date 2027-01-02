@@ -1,0 +1,875 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/seating-plan",
+  "title": "SeatingPlan",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A hall with its stage, its aisles and its ways out, where a person picks the seats they want. A plain form of checkboxes with no script; with it, the seats are added up, the arrow keys move from one to the next and a wide hall can be seen whole. Its rules are in the Rust core.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-seating-plan",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/SeatingPlan.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-seating-plan",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "hall",
+      "type": "{ areas: { id?: string; name?: string; band?: string; rows: { label: string; seats: string | string[]; band?: string }[] }[]; stage?: string | false; doors?: { side: \"left\" | \"right\" | \"back\"; at?: \"front\" | \"back\" | \"left\" | \"middle\" | \"right\" | number; way?: \"exit\" | \"entrance\"; label?: string; stepFree?: boolean }[] }",
+      "required": true,
+      "description": "The place. It stays the same from one event to the next. A row's seats are written a block at a time, with an aisle between each two: [\"1-2\", \"3-6\", \"7-8\"]. A block is numbers and runs of them (\"8-5\", \"1,3,5\"), and \"_\" is room with no seat in it. A door in a side wall is beside the stage (\"front\"), behind the last row (\"back\") or behind so many areas."
+    },
+    {
+      "name": "bands",
+      "type": "{ id: string; name?: string; priceMinor?: number; priceText?: string }[]",
+      "required": false,
+      "description": "What the seats cost, as a whole number of the currency's smallest unit (1500 is 15.00), or words in its place. A row or an area names its band by `id`; what names none takes the first. With none, no price is shown."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "The ISO 4217 code of the prices. Required where one is not free, or `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing money, such as \"en-ZW\"."
+    },
+    {
+      "name": "taken",
+      "type": "string[]",
+      "required": false,
+      "description": "The seats somebody has, by row and number: \"B-6\", with the area's `id` before it where there is one. One that is not in the hall is left out."
+    },
+    {
+      "name": "held",
+      "type": "string[]",
+      "required": false,
+      "description": "The seats somebody else is buying. They can come back."
+    },
+    {
+      "name": "wheelchair",
+      "type": "string[]",
+      "required": false,
+      "description": "The places for a wheelchair. Each takes the room of two seats."
+    },
+    {
+      "name": "picked",
+      "type": "string[]",
+      "required": false,
+      "description": "The seats this person picked already. One that is taken or held is let go."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": 10,
+      "description": "The most seats one person can pick. Where it is 1, another seat takes its place."
+    },
+    {
+      "name": "status",
+      "type": "\"ready\" | \"loading\" | \"failed\"",
+      "required": false,
+      "default": "ready",
+      "description": "Where it stands. A hall with no seats in it is the empty version by itself.",
+      "values": ["ready", "loading", "failed"]
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "description": "It only shows the hall: nothing can be picked, and each row is there in words for a screen reader."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Choose your seats",
+      "description": "What the plan is called."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "required": false,
+      "description": "The title is only for a screen reader, because the page already says it."
+    },
+    {
+      "name": "helper",
+      "type": "string",
+      "required": false,
+      "description": "A line under the title."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong, from the server, such as \"Seat B6 has just been taken\"."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Nothing can be changed."
+    },
+    {
+      "name": "sending",
+      "type": "boolean",
+      "required": false,
+      "description": "It was sent and the answer is not here yet."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form goes. An address that is not a web address is left out."
+    },
+    {
+      "name": "method",
+      "type": "\"get\" | \"post\"",
+      "required": false,
+      "default": "post",
+      "description": "How the form goes.",
+      "values": ["get", "post"]
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": 2,
+      "description": "The level of the title's heading.",
+      "values": [2, 3, 4]
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "seating",
+      "description": "The id the parts' are built from."
+    },
+    {
+      "name": "words",
+      "type": "{ seat?: string; seatIn?: string; picked?: string; letGo?: string; none?: string; one?: string; many?: string; full?: string; send?: string; sending?: string; noPrice?: string; seats?: string; free?: string; yours?: string; held?: string; taken?: string; wheelchair?: string; left?: string; gone?: string; exit?: string; entrance?: string; stepFree?: string; atLeft?: string; atRight?: string; atBack?: string; keys?: string; whole?: string; closer?: string; clear?: string; row?: string; loading?: string; empty?: string; failed?: string; failedHelp?: string; retry?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. `seat` has {row} and {n} in it, `seatIn` also {area}, `picked` and `letGo` have {seat}, `many` and `full` have {n}, and `left` has {n} and {all}."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "What else the form sends: the app's own hidden fields, such as which event the seats are for."
+    }
+  ],
+  "behaviour": [
+    "A <form> that sends `seat` once for each seat picked. With no script a person picks and sends, and the server checks every seat and gives the page back with `error` and the new `taken`.",
+    "Holding a seat while somebody pays, taking the money and being sure that nobody else has it are the app's. The part asks nothing of a server and shows what it is told.",
+    "Every rule is in `mzizi_core::seating`, in Rust. The Rust build calls it, the Astro build draws with the same module as JavaScript, and the page loads it as WebAssembly once it is quiet. A page with no plan on it loads none of it.",
+    "A taken seat and a held one can't be picked, and one that is lost while it is picked is let go.",
+    "A person picks no more than `max`. One more does nothing, and says so.",
+    "The total is whole minor units. Where one of the seats is priced in words there is none.",
+    "A seat is never under the floor of what can be pressed: 45px on a touch screen. A hall that is wider than the page scrolls in its own frame, and the button that shows it whole is there only then. In that view a press goes closer and picks nothing. It starts that way, unless a seat is picked already.",
+    "The plan is drawn as the place is, from left to right in every language.",
+    "With the script, the app hears `mzizi:changed` and `mzizi:send` from the form, each with { picked, totalMinor }. If it answers `mzizi:send` with preventDefault, it sends the seats itself.",
+    "A hall that can't be drawn, such as one with the same seat twice, is the failed version, with the reason on `data-why` for a developer. The page round it still stands.",
+    "It draws 5,000 seats at most. A larger place is shown an area at a time.",
+    "It carries no class and no inline style: `styles/pattern/mzizi-seating.css` draws it, and `mzizi-theme.css` the buttons."
+  ],
+  "states": {
+    "default": {
+      "description": "A school hall: two prices, two aisles, seats that are taken, one that is held and a place for a wheelchair.",
+      "props": {
+        "hall": {
+          "stage": "Stage",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "right",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "way": "entrance",
+              "stepFree": true
+            }
+          ],
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "C",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "back"
+                },
+                {
+                  "label": "D",
+                  "seats": ["1-2", "3-6", "7"],
+                  "band": "back"
+                }
+              ]
+            }
+          ]
+        },
+        "bands": [
+          {
+            "id": "front",
+            "name": "Front rows",
+            "priceMinor": 1500
+          },
+          {
+            "id": "back",
+            "name": "Back rows",
+            "priceMinor": 1000
+          }
+        ],
+        "country": "ZW",
+        "locale": "en",
+        "taken": [
+          "A-3",
+          "A-4",
+          "A-5",
+          "A-6",
+          "B-1",
+          "B-2",
+          "B-4",
+          "C-5",
+          "C-6"
+        ],
+        "held": ["B-5"],
+        "wheelchair": ["D-7"],
+        "helper": "Harare Jazz Night, Friday 14 May at 18:00",
+        "action": "/seats",
+        "max": 6
+      }
+    },
+    "picked": {
+      "description": "Given back by the server with what the person picked, one of which somebody else has now.",
+      "props": {
+        "hall": {
+          "stage": "Stage",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "right",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "way": "entrance",
+              "stepFree": true
+            }
+          ],
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "C",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "back"
+                },
+                {
+                  "label": "D",
+                  "seats": ["1-2", "3-6", "7"],
+                  "band": "back"
+                }
+              ]
+            }
+          ]
+        },
+        "bands": [
+          {
+            "id": "front",
+            "name": "Front rows",
+            "priceMinor": 1500
+          },
+          {
+            "id": "back",
+            "name": "Back rows",
+            "priceMinor": 1000
+          }
+        ],
+        "country": "ZW",
+        "locale": "en",
+        "taken": [
+          "A-3",
+          "A-4",
+          "A-5",
+          "A-6",
+          "B-1",
+          "B-2",
+          "B-4",
+          "C-5",
+          "C-6"
+        ],
+        "held": ["B-5"],
+        "wheelchair": ["D-7"],
+        "helper": "Harare Jazz Night, Friday 14 May at 18:00",
+        "action": "/seats",
+        "max": 6,
+        "picked": ["C-3", "C-4", "A-3"],
+        "error": "Seat A3 has just been taken. The others are still yours.",
+        "headingLevel": 3,
+        "id": "again"
+      }
+    },
+    "read-only": {
+      "description": "The plan for somebody who only looks at it.",
+      "props": {
+        "hall": {
+          "stage": "Stage",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "right",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "way": "entrance",
+              "stepFree": true
+            }
+          ],
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "C",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "back"
+                },
+                {
+                  "label": "D",
+                  "seats": ["1-2", "3-6", "7"],
+                  "band": "back"
+                }
+              ]
+            }
+          ]
+        },
+        "taken": [
+          "A-3",
+          "A-4",
+          "A-5",
+          "A-6",
+          "B-1",
+          "B-2",
+          "B-4",
+          "C-5",
+          "C-6",
+          "B-5"
+        ],
+        "wheelchair": ["D-7"],
+        "title": "School hall",
+        "readOnly": true,
+        "headingLevel": 3
+      }
+    },
+    "areas": {
+      "description": "Two areas with the same row letters, doors between them, and no stage but a screen.",
+      "props": {
+        "hall": {
+          "stage": "Screen",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "right",
+              "at": 1,
+              "way": "exit",
+              "label": "Fire exit"
+            },
+            {
+              "side": "left",
+              "at": "back",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "at": "left",
+              "way": "entrance"
+            },
+            {
+              "side": "back",
+              "at": "right",
+              "way": "exit"
+            }
+          ],
+          "areas": [
+            {
+              "id": "floor",
+              "name": "Floor",
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-6", "7-14", "15-20"]
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-6", "7-14", "15-20"]
+                }
+              ]
+            },
+            {
+              "id": "balcony",
+              "name": "Balcony",
+              "band": "up",
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-3,_,_,_", "4-9", "_,_,_,10-12"]
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-6", "7-14", "15-20"]
+                }
+              ]
+            }
+          ]
+        },
+        "bands": [
+          {
+            "id": "down",
+            "priceMinor": 800
+          },
+          {
+            "id": "up",
+            "name": "Balcony",
+            "priceMinor": 500
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-ZW",
+        "taken": ["floor-A-7", "balcony-A-4"],
+        "hideTitle": true
+      }
+    },
+    "one-block": {
+      "description": "One block of seats with no aisle, no stage, no door and no price.",
+      "props": {
+        "hall": {
+          "stage": false,
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "1",
+                  "seats": "1-5"
+                },
+                {
+                  "label": "2",
+                  "seats": "5-1"
+                }
+              ]
+            }
+          ]
+        },
+        "max": 1
+      }
+    },
+    "sold-out": {
+      "description": "Every seat is taken.",
+      "props": {
+        "hall": {
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": "1-3"
+                }
+              ]
+            }
+          ]
+        },
+        "taken": ["A-1", "A-2", "A-3"]
+      }
+    },
+    "sending": {
+      "description": "Sent, and the answer is not here yet.",
+      "props": {
+        "hall": {
+          "stage": "Stage",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "right",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "way": "entrance",
+              "stepFree": true
+            }
+          ],
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "B",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "front"
+                },
+                {
+                  "label": "C",
+                  "seats": ["1-2", "3-6", "7-8"],
+                  "band": "back"
+                },
+                {
+                  "label": "D",
+                  "seats": ["1-2", "3-6", "7"],
+                  "band": "back"
+                }
+              ]
+            }
+          ]
+        },
+        "bands": [
+          {
+            "id": "front",
+            "name": "Front rows",
+            "priceMinor": 1500
+          },
+          {
+            "id": "back",
+            "name": "Back rows",
+            "priceMinor": 1000
+          }
+        ],
+        "country": "ZW",
+        "locale": "en",
+        "taken": [
+          "A-3",
+          "A-4",
+          "A-5",
+          "A-6",
+          "B-1",
+          "B-2",
+          "B-4",
+          "C-5",
+          "C-6"
+        ],
+        "held": ["B-5"],
+        "wheelchair": ["D-7"],
+        "helper": "Harare Jazz Night, Friday 14 May at 18:00",
+        "action": "/seats",
+        "max": 6,
+        "picked": ["C-3"],
+        "sending": true
+      }
+    },
+    "loading": {
+      "description": "The hall is on its way.",
+      "props": {
+        "hall": {
+          "areas": []
+        },
+        "status": "loading"
+      }
+    },
+    "empty": {
+      "description": "Nobody has drawn the hall yet.",
+      "props": {
+        "hall": {
+          "areas": []
+        }
+      }
+    },
+    "failed": {
+      "description": "It can't be fetched.",
+      "props": {
+        "hall": {
+          "areas": []
+        },
+        "status": "failed",
+        "retryHref": "/e/jazz/seats"
+      }
+    },
+    "wrong": {
+      "description": "A hall with the same seat twice can't be drawn: it is the failed version.",
+      "props": {
+        "hall": {
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-4", "4-8"]
+                }
+              ]
+            }
+          ]
+        },
+        "retryHref": "/e/jazz/seats"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona, with an address that runs a script.",
+      "props": {
+        "hall": {
+          "stage": "Dariro",
+          "doors": [
+            {
+              "side": "left",
+              "way": "exit"
+            },
+            {
+              "side": "back",
+              "way": "entrance"
+            }
+          ],
+          "areas": [
+            {
+              "rows": [
+                {
+                  "label": "A",
+                  "seats": ["1-2", "3-4"]
+                }
+              ]
+            }
+          ]
+        },
+        "bands": [
+          {
+            "id": "a",
+            "name": "Zvese",
+            "priceMinor": 0
+          }
+        ],
+        "title": "Sarudza zvigaro",
+        "locale": "sn-ZW",
+        "action": "javascript:alert(1)",
+        "method": "get",
+        "words": {
+          "seat": "Mutsetse {row}, chigaro {n}",
+          "none": "Hapana chigaro chasarudzwa",
+          "send": "Enderera mberi",
+          "noPrice": "Mahara",
+          "free": "chakasununguka",
+          "yours": "Zvako",
+          "taken": "chatorwa",
+          "left": "{n} pa{all} zvakasununguka",
+          "exit": "Kubuda",
+          "entrance": "Kupinda",
+          "atLeft": "kuruboshwe",
+          "atBack": "kumashure",
+          "clear": "Bvisa zvese",
+          "whole": "Ona yese"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "form, named by its title",
+      "group (fieldset), named Seats",
+      "checkbox, one for each seat",
+      "status (each change)",
+      "alert (what is wrong)"
+    ],
+    "keyboard": [
+      "Tab reaches the seats once, then the buttons. The arrow keys move to the next seat that can be had, by row and by column, and Home and End to the ends of a row.",
+      "Space picks a seat or lets it go.",
+      "With no script Tab reaches every seat that can be had."
+    ],
+    "focus": [
+      "`--ring` focus ring on each seat and each button.",
+      "Nothing moves the focus. A seat that is reached is scrolled into view."
+    ],
+    "aria": [
+      "A seat is named by its row, its number, a place for a wheelchair, whether it can be had and its price: \"Row B, seat 6, free, $10.00\".",
+      "A seat that can't be had is a checkbox that is not available, and says why.",
+      "Each door says which wall it is in.",
+      "A change is said once, in one sentence, with the total.",
+      "Where nothing can be picked the drawing is left out, and each row is said in words."
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.3.1",
+      "1.3.3",
+      "1.4.1",
+      "1.4.4",
+      "1.4.10",
+      "1.4.11",
+      "2.1.1",
+      "2.4.3",
+      "2.5.8",
+      "3.3.1",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--elevation-soft",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--ring",
+      "--space-card",
+      "--space-control-between",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "A seat that is picked takes `--primary`, and nothing else changes by brand.",
+    "statusColours": ["malachite"]
+  },
+  "noJs": {
+    "script": "enhancement",
+    "without": "Everything but the running total, the arrow keys, the button that lets every seat go and the whole hall at once."
+  },
+  "responsive": [
+    "A seat is 45px on a touch screen and 30px to 42px with a mouse, by the room there is. A wider hall scrolls in its own frame, and never the page."
+  ],
+  "contract": "contract\n  slot is \"mzizi-seating-plan\"\n  uses seat\n  uses button\n  when default shows h2 \"Choose your seats\"\n  when default shows button \"Continue\"\n  when picked shows h3 \"Choose your seats\"\n  when sending shows button \"Sending\"\n  when localised shows button \"Enderera mberi\"\nend",
+  "checks": [
+    {
+      "say": "Every seat is drawn.",
+      "state": "default",
+      "select": "[data-slot=\"seating-area\"] [data-slot=\"seat\"]",
+      "count": 31
+    },
+    {
+      "say": "Only the free seats can be picked.",
+      "state": "default",
+      "select": "input[name=\"seat\"]",
+      "count": 21
+    },
+    {
+      "say": "A seat says its row, its number, that it is free and what it costs.",
+      "state": "default",
+      "select": "input[aria-label=\"Row B, seat 6, free, US$15.00\"]",
+      "count": 1
+    },
+    {
+      "say": "A taken seat says so, and can't be picked.",
+      "state": "default",
+      "select": "input[disabled][aria-label=\"Row A, seat 3, taken\"]",
+      "count": 1
+    },
+    {
+      "say": "Each way in and out is drawn.",
+      "state": "default",
+      "select": "[data-slot=\"seating-door\"]",
+      "count": 3
+    },
+    {
+      "say": "What was picked is still picked, without the seat that is gone.",
+      "state": "picked",
+      "select": "input[checked]",
+      "count": 2
+    },
+    {
+      "say": "Where nothing can be picked there is nothing to press.",
+      "state": "read-only",
+      "select": "input, button[type=\"submit\"]",
+      "absent": true
+    },
+    {
+      "say": "Each row is there in words.",
+      "state": "read-only",
+      "select": "[data-slot=\"seating-told\"] li",
+      "count": 4
+    },
+    {
+      "say": "Two areas can have the same row letters.",
+      "state": "areas",
+      "select": "input[value=\"balcony-A-5\"]",
+      "count": 1
+    },
+    {
+      "say": "A hall that is wrong is the failed version, and says why.",
+      "state": "wrong",
+      "select": "[data-status=\"failed\"][data-why=\"row A has seat 4 twice\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is left out.",
+      "state": "localised",
+      "select": "form[action]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "Rows are straight, and the walls are a rectangle: a curved or a slanted block is drawn straight.",
+    "It has no Swift or Kotlin build, and no set holds it yet.",
+    "It is not told when somebody else takes a seat while the page is open: the app draws it again."
+  ]
+}

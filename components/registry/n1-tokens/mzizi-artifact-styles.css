@@ -1,0 +1,498 @@
+/* GENERATED from styles/pattern/mzizi-artifact.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-artifact.css: the Mzizi look of something that was made, with its name, its
+ * versions and what can be done with it: a document, code, a table, a picture, a file,
+ * a page, a chart, slides or a diagram. A diagram on its own is here too.
+ *
+ * It targets what `mzizi-artifact.rs` and `mzizi-diagram.rs` emit, and reads values only
+ * from tokens.css. Load it once in the app's global stylesheet, after the sheets of
+ * what an artifact can hold: mzizi-parts.css, mzizi-markdown.css, mzizi-data.css,
+ * mzizi-navigation.css (the two views), mzizi-overlays.css (the versions),
+ * mzizi-page.css (empty and failed), mzizi-theme.css (buttons) and mzizi-workspace.css
+ * (the panel). Nothing in it moves.
+ *
+ * It answers to its own width, not the window's: in a narrow panel what can be done
+ * stands in a bar at the foot, near the thumb, so the name has the whole line.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --background --border --border-control --card --elevation-soft --font-family-mono
+ *   --font-family-serif --foreground --fs-body --fs-body-lg --fs-code --fs-h3 --fs-h4
+ *   --fs-small --muted --muted-foreground --primary --r-full --radius-unit --ring
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="mzizi-artifact"] {
+  container: artifact / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  /* In a panel, the panel is the card. */
+  &[data-panel] { display: contents; }
+}
+/* The name and the way out, then what it holds, then what can be done. */
+[data-slot="artifact-grid"] {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border-radius: inherit;
+  grid-template: "head window" auto "body body" minmax(0, 1fr) "actions actions" auto / minmax(0, 1fr) auto;
+  height: 100%;
+  @container artifact (width >= 28rem) {
+    grid-template: "head actions window" auto "body body body" minmax(0, 1fr) / minmax(0, 1fr) auto auto;
+  }
+}
+
+/* ── Its name ─────────────────────────────────────────────────────────────── */
+
+[data-slot="artifact-head"] {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-self: center;
+  column-gap: 0.75rem;
+  padding: 0.875rem 0 0.875rem 1.0625rem; /* mzizi-spacing-exempt: the buttons after it carry their own inset */
+  /* On the narrowest phone the name needs the room more than the mark of its kind. */
+  @container artifact (width < 21rem) { grid-template-columns: minmax(0, 1fr); }
+}
+[data-slot="artifact-grid"]:not(:has(> [data-slot="artifact-window"])) > [data-slot="artifact-head"] { padding-inline-end: 1.0625rem; }
+[data-slot="artifact-mark"] {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  align-self: start;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  @container artifact (width < 21rem) { display: none; }
+}
+[data-slot="artifact-title"] {
+  grid-column: -2 / -1;
+  min-width: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: 1.3; /* mzizi-spacing-exempt: a heading, not body text */
+  overflow-wrap: anywhere;
+}
+/* Its kind, its version and when it was made: facts on a line, and the version opens the others. */
+[data-slot="artifact-about"] {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: -2 / -1;
+  align-items: center;
+  column-gap: 0.875rem;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  & > [data-slot="dropdown-menu"] > [data-slot="button"] {
+    min-height: 2.8125rem;
+    padding: 0 0.5625rem; /* mzizi-spacing-exempt: a few words in a 45px box, on a line of facts */
+    border-color: transparent;
+    background: none;
+    color: var(--foreground);
+    font-size: inherit;
+    & > svg { width: 1.0625rem; height: 1.0625rem; }
+    @media (pointer: fine) { min-height: 1.6875rem; }
+    @media (hover: hover) { &:hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+  }
+}
+
+/* ── What can be done ─────────────────────────────────────────────────────── */
+
+/* A bar at the foot: each has an equal share, and its word under its icon. */
+[data-slot="artifact-actions"] {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: flex;
+  grid-area: actions;
+  padding: 0.3125rem 0.5625rem calc(0.3125rem + env(safe-area-inset-bottom, 0px)); /* mzizi-spacing-exempt: each button carries its own inset */
+  border-block-start: 1px solid var(--border);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background-color: var(--card);
+  @container artifact (width >= 28rem) {
+    position: relative;
+    align-self: start;
+    padding: 0.625rem 0.4375rem 0 0.875rem; /* mzizi-spacing-exempt: each button carries its own inset */
+    border: 0;
+    background: none;
+  }
+}
+[data-slot="artifact-action"] {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1875rem; /* mzizi-spacing-exempt: an icon and its own word, one button */
+  min-width: 2.8125rem;
+  min-height: 3.1875rem;
+  margin: 0;
+  padding: 0.1875rem; /* mzizi-spacing-exempt: an icon over a word in a box taller than 45px */
+  border: 0;
+  border-radius: calc(var(--radius-unit) * 2);
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  &[hidden] { display: none; }
+  & > svg { display: block; flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  &:disabled { color: var(--muted-foreground); cursor: default; }
+  @media (hover: hover) { &:not(:disabled):hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+  @container artifact (width >= 28rem) { flex: none; min-height: 2.8125rem; }
+  @container artifact (width >= 48rem) { flex-direction: row; gap: 0.4375rem; padding-inline: 0.75rem; } /* mzizi-spacing-exempt: an icon and a word in a 45px box */
+}
+/* With room for the icons only, the word shows when it is pointed at or reached with a key. */
+[data-slot="artifact-action-label"] {
+  @container artifact (28rem <= width < 48rem) {
+    position: absolute;
+    top: calc(100% + 0.3125rem);
+    padding: 0.3125rem 0.5625rem; /* mzizi-spacing-exempt: a word on a small tag */
+    border-radius: var(--radius-unit);
+    background-color: var(--foreground);
+    color: var(--background);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    [data-slot="artifact-action"]:is(:hover, :focus-visible) > & { opacity: 1; }
+  }
+}
+/* What came of a press, in words. */
+[data-slot="artifact-said"] {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.5625rem);
+  width: fit-content;
+  max-width: 90%;
+  margin-inline: auto;
+  padding: 0.4375rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--foreground);
+  color: var(--background);
+  font-size: var(--fs-small);
+  &:empty { visibility: hidden; }
+  @container artifact (width >= 28rem) { inset: calc(100% + 0.5625rem) 0 auto auto; width: max-content; max-width: 17.5rem; }
+}
+[data-slot="artifact-window"] {
+  display: flex;
+  grid-area: window;
+  align-self: start;
+  padding: 0.625rem 0.4375rem 0 0; /* mzizi-spacing-exempt: the buttons are 45px tall and carry their own inset */
+  & > a { box-sizing: border-box; }
+}
+
+/* ── What it holds ────────────────────────────────────────────────────────── */
+
+[data-slot="artifact-body"] {
+  display: flex;
+  flex-direction: column;
+  grid-area: body;
+  gap: 1.0625rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0.4375rem 1.0625rem 1.3125rem; /* mzizi-spacing-exempt: the head over it has its own inset */
+  overflow-wrap: anywhere;
+  [data-slot="mzizi-side-panel"] & { overflow-y: auto; overscroll-behavior: contain; }
+  @container artifact (width >= 48rem) { padding-inline: 1.75rem; }
+  & > [data-slot="markdown-renderer"] { max-width: 42rem; }
+  /* What it stands in is the card already. */
+  & > [data-slot="bar-chart"] { padding: 0; border-radius: 0; background: none; box-shadow: none; outline: none; } /* mzizi-spacing-exempt: the body carries the inset */
+  /* A panel's page and picture have the whole of what is left. */
+  & > :is([data-slot="artifact-frame"], [data-slot="artifact-picture"], [data-slot="artifact-file"]) { flex: 1; }
+}
+[data-slot="artifact-note"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1875rem 0.5625rem; /* mzizi-spacing-exempt: a sentence and its own link */
+  margin: 0;
+  padding: 0.5625rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  font-size: var(--fs-small);
+  &:has(> svg) { flex-wrap: nowrap; }
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; color: var(--primary); }
+  & > a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.1875rem;
+    &:focus-visible { border-radius: 0.1875rem; outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (pointer: coarse) { display: inline-flex; align-items: center; min-height: 2.8125rem; }
+  }
+}
+[data-slot="artifact-wait"] { display: grid; gap: 0.875rem; padding-block: 0.4375rem; max-width: 42rem; }
+
+/* Code: each line has its number, which is drawn and never copied. A long line goes on under itself. */
+[data-slot="artifact-code"] {
+  margin: 0;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-code);
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-reset: line;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  & > code { font: inherit; }
+}
+[data-slot="code-line"] {
+  position: relative;
+  display: block;
+  padding-inline-start: 2.625rem;
+  counter-increment: line;
+  &::before {
+    content: counter(line);
+    content: counter(line) / "";
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1.875rem;
+    color: var(--muted-foreground);
+    text-align: end;
+    user-select: none;
+  }
+}
+
+[data-slot="artifact-picture"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  /* The icon is seen while the picture loads, and where it does not. */
+  & > * { grid-area: 1 / 1; }
+  & > svg { width: 2.625rem; height: 2.625rem; color: var(--muted-foreground); }
+  & > img {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    max-height: 75dvh;
+    border-radius: inherit;
+    color: var(--muted-foreground);
+    font-size: var(--fs-small);
+    object-fit: contain;
+  }
+}
+[data-slot="artifact-file"] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4375rem;
+  min-height: 12rem;
+  text-align: center;
+  & > svg { width: 2.625rem; height: 2.625rem; color: var(--muted-foreground); }
+  & > p { margin: 0; }
+}
+[data-slot="artifact-file-name"] { font-weight: 600; }
+[data-slot="artifact-file-about"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+
+/* A page somebody made stands on white in either theme, as it would on its own. */
+[data-slot="artifact-frame"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 24rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: white;
+  color-scheme: light;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+/* ── Slides ───────────────────────────────────────────────────────────────── */
+
+[data-slot="artifact-slides"] {
+  display: grid;
+  gap: 1.0625rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the slides carry the inset */
+  list-style: none;
+}
+/* As wide as a screen is, and taller where the words need it: none are cut. */
+[data-slot="slide"] {
+  container: slide / inline-size;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-rows: minmax(11rem, auto);
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--background);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: clip;
+}
+[data-slot="slide-words"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5625rem;
+  min-width: 0;
+  padding: clamp(1.0625rem, 5cqi, 3.9375rem);
+  & > [data-slot="markdown-renderer"] { font-size: clamp(var(--fs-body), 2.6cqi, 1.6875rem); }
+}
+[data-slot="slide-count"] { margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="slide-title"] {
+  margin: 0;
+  font-family: var(--font-family-serif);
+  font-size: clamp(var(--fs-h4), 5cqi, 3.1875rem);
+  font-weight: 700;
+  line-height: 1.2; /* mzizi-spacing-exempt: a heading, not body text */
+  text-wrap: balance;
+}
+[data-slot="slide-picture"] {
+  min-width: 0;
+  min-height: 9rem;
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  & > img { display: block; width: 100%; height: 100%; max-height: 21rem; object-fit: cover; }
+}
+@container artifact (width >= 36rem) {
+  [data-slot="slide"]:has(> [data-slot="slide-picture"]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  [data-slot="slide-picture"] > img { max-height: none; }
+}
+/* One at a time, over the whole screen. */
+[data-slot="artifact-show"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the slide has the whole screen */
+  border: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  &[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+}
+[data-slot="show-stage"] {
+  display: grid;
+  container: artifact / inline-size;
+  min-height: 0;
+  overflow-y: auto;
+  & > [data-slot="slide"] { align-content: center; aspect-ratio: auto; border-radius: 0; box-shadow: none; list-style: none; }
+  & [data-slot="slide-count"] { display: none; }
+}
+[data-slot="show-bar"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5625rem;
+  padding: 0.4375rem 0.875rem calc(0.4375rem + env(safe-area-inset-bottom, 0px)); /* mzizi-spacing-exempt: the buttons are 45px tall and carry their own inset */
+  & > button {
+    display: grid;
+    place-items: center;
+    width: 2.8125rem;
+    height: 2.8125rem;
+    margin: 0;
+    padding: 0; /* mzizi-spacing-exempt: one icon in a 45px box */
+    border: 0;
+    border-radius: calc(var(--radius-unit) * 2);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    &:disabled { color: var(--muted-foreground); opacity: 0.5; cursor: default; }
+    @media (hover: hover) { &:not(:disabled):hover { background-color: color-mix(in oklab, var(--foreground) 6%, transparent); } }
+  }
+}
+[data-slot="show-count"] { min-width: 7rem; margin: 0; color: var(--muted-foreground); font-size: var(--fs-small); text-align: center; }
+
+/* ── A diagram ────────────────────────────────────────────────────────────── */
+
+[data-slot="mzizi-diagram"] {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+[data-slot="diagram-title"] { font-size: var(--fs-body-lg); font-weight: 600; }
+[data-slot="diagram-none"] { margin: 0; color: var(--muted-foreground); }
+[data-slot="diagram-frame"] {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @container artifact (width < 28rem) { padding-inline: 0; } /* mzizi-spacing-exempt: the artifact round it has the inset, and the boxes need the room */
+}
+/* It is as large as its own letters, which are as large as the reader has them. */
+[data-slot="diagram-drawing"] { display: block; margin-inline: auto; font-size: var(--fs-small); & text { font-family: inherit; font-size: 14px; fill: var(--foreground); } }
+[data-slot="diagram-box"] {
+  & > :is(rect, path) { fill: var(--background); stroke: var(--border-control); stroke-width: 1.25; }
+  &[data-shape="choice"] > path { fill: color-mix(in oklab, var(--primary) 9%, var(--card)); stroke: var(--primary); }
+  &[data-shape="end"] > rect { fill: color-mix(in oklab, var(--foreground) 9%, var(--card)); }
+  @media (forced-colors: active) { & > :is(rect, path) { fill: Canvas; stroke: CanvasText; } }
+}
+[data-slot="diagram-line"] { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; }
+[data-slot="diagram-arrow"] { fill: var(--muted-foreground); }
+/* The line behind the word is hidden by an edge in the colour it stands on. */
+[data-slot="diagram-answer"] { font-weight: 600; paint-order: stroke; stroke: var(--card); stroke-width: 7px; stroke-linejoin: round; }
+[data-slot="diagram-list"] > summary {
+  display: flow-root list-item;
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 2.8125rem;
+  padding-block: 0.6875rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  cursor: pointer;
+  &:focus-visible { border-radius: var(--radius-unit); outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+[data-slot="diagram-list"] {
+  font-size: var(--fs-small);
+  & :is(ol, ul) { margin: 0; padding-inline-start: 1.3125rem; }
+  & li { margin-block-start: 0.4375rem; }
+  & ul { color: var(--muted-foreground); list-style: none; }
+}
+
+/* ── Beside the page ──────────────────────────────────────────────────────── */
+
+/* A phone: the whole screen. */
+[data-slot="mzizi-side-panel"][data-holds="artifact"] > [data-slot="artifact-grid"] { padding-bottom: 0; /* mzizi-spacing-exempt: its body and its bar carry the inset */ }
+[data-slot="mzizi-side-panel"][data-holds="artifact"] {
+  container: artifact / inline-size;
+  inset: 0;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* A desktop: a column beside the page, half of it where there is room, and more where it is asked for. */
+@media (min-width: 64rem) {
+  [data-slot="mzizi-side-panel"][data-holds="artifact"] { inset: 0 0 0 auto; width: 40vw; box-shadow: inset 1px 0 0 var(--border); }
+  :root:has([data-holds="artifact"]:popover-open) [data-slot="app-main"] { margin-inline-end: 40vw; }
+  [data-slot="mzizi-side-panel"][data-holds="artifact"][data-wide] { width: 66vw; }
+  :root:has([data-holds="artifact"][data-wide]:popover-open) [data-slot="app-main"] { margin-inline-end: 66vw; }
+}
+@media (min-width: 80rem) {
+  [data-slot="mzizi-side-panel"][data-holds="artifact"]:not([data-wide]) { width: min(42rem, 50vw); }
+  :root:has([data-holds="artifact"]:not([data-wide]):popover-open) [data-slot="app-main"] { margin-inline-end: min(42rem, 50vw); }
+}

@@ -2562,6 +2562,40 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "brand"],
+      "dependencies": [],
+      "description": "The script of an artifact: the button that copies what it says, and its slides one at a time over the whole screen.",
+      "docs": "Use it for: The script of a page that shows something that was made.\nIncludes: setupArtifacts makes a server-drawn page work, What only a script can do is not on the page without it, Framework-free, so Astro, React and plain pages share it.\nAccessibility: What came of a press is said in words, The arrow keys, Space, Home and End turn the slides, and Escape ends them.\nInstall: npx @nyuchi/mzizi-cli add artifact-parts",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/artifact-parts.ts",
+          "target": "lib/artifact-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "What came of a press is said in words",
+          "The arrow keys, Space, Home and End turn the slides, and Escape ends them"
+        ],
+        "collection": "lib",
+        "features": [
+          "setupArtifacts makes a server-drawn page work",
+          "What only a script can do is not on the page without it",
+          "Framework-free, so Astro, React and plain pages share it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["The script of a page that shows something that was made"]
+      },
+      "name": "artifact-parts",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-nav"],
+      "title": "Artifact Parts",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["components", "primitives"],
       "dependencies": ["radix-ui"],
       "description": "Displays content within a desired ratio.",
@@ -12968,6 +13002,78 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "Something that was made, to be looked at, kept and passed on: a document, code, a table, a picture, a file, a page, a chart, slides or a diagram, with its versions and what can be done with it.",
+      "docs": "Use it for: What an assistant made, beside the chat, A file, a report or a chart that somebody shared.\nIncludes: Nine kinds under one head, or the app's own in its slot, A panel beside a chat on a desktop, and the whole screen on a phone, Only what the app says can be done is drawn, A page is shown in a sandboxed frame with no origin, What can't be drawn is the failed version, and the head still stands, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is.\nAccessibility: 45px to press, Said once while it is being made, and not word by word, The focus goes back to what opened it, Everything but Copy and Present works with no script.\nInstall: npx @nyuchi/mzizi-cli add mzizi-artifact",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-artifact.astro",
+          "target": "components/mzizi/mzizi-artifact.astro",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "45px to press",
+          "Said once while it is being made, and not word by word",
+          "The focus goes back to what opened it",
+          "Everything but Copy and Present works with no script"
+        ],
+        "collection": "brand",
+        "contract": "ui/artifact",
+        "features": [
+          "Nine kinds under one head, or the app's own in its slot",
+          "A panel beside a chat on a desktop, and the whole screen on a phone",
+          "Only what the app says can be done is drawn",
+          "A page is shown in a sandboxed frame with no origin",
+          "What can't be drawn is the failed version, and the head still stands",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "rs"],
+        "useCases": [
+          "What an assistant made, beside the chat",
+          "A file, a report or a chart that somebody shared"
+        ]
+      },
+      "name": "mzizi-artifact",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server",
+        "https://api.mzizi.dev/v1/ui/artifact-parts",
+        "https://api.mzizi.dev/v1/ui/shell-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-side-panel",
+        "https://api.mzizi.dev/v1/ui/mzizi-artifact-styles"
+      ],
+      "title": "Mzizi Artifact",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of something that was made, with its name, its versions and what can be done with it: a document, code, a table, a picture, a file, a page, a chart, slides or a diagram.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-artifact-styles.css",
+          "target": "styles/mzizi/mzizi-artifact.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-artifact-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Artifact Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["agentic-components", "brand"],
       "dependencies": [],
       "description": "Inline sign-in and registration rendered inside an AI surface (Claude, Claude Code, any MCP client) — never a browser tab. Drives the MCP inline-auth handoff (OAuth 2.1, Dynamic Client Registration, elicitation) and takes its accent from --brand-accent, so it carries the host brand's mineral.",
@@ -14679,6 +14785,49 @@
       ],
       "title": "Mzizi Device Code Styles",
       "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives"],
+      "dependencies": [],
+      "description": "Boxes and the lines between them, from a list of both. Nobody says where a box stands, and the same thing is under it in words.",
+      "docs": "Use it for: How a request moves through an app, A choice and what follows from each answer.\nIncludes: Laid out on the server, with no script, A way back up is drawn beside the way down, A box or a link that makes no sense is left out, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is.\nAccessibility: The same thing in words, as a list, It grows with the reader's own size of letters, A wide one scrolls in its own frame, which a keyboard reaches.\nInstall: npx @nyuchi/mzizi-cli add mzizi-diagram",
+      "files": [
+        {
+          "path": "components/registry/n2-primitives/mzizi-diagram.astro",
+          "target": "components/mzizi/mzizi-diagram.astro",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The same thing in words, as a list",
+          "It grows with the reader's own size of letters",
+          "A wide one scrolls in its own frame, which a keyboard reaches"
+        ],
+        "collection": "primitives",
+        "contract": "ui/diagram",
+        "features": [
+          "Laid out on the server, with no script",
+          "A way back up is drawn beside the way down",
+          "A box or a link that makes no sense is left out",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "rs"],
+        "useCases": [
+          "How a request moves through an app",
+          "A choice and what follows from each answer"
+        ]
+      },
+      "name": "mzizi-diagram",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server",
+        "https://api.mzizi.dev/v1/ui/mzizi-artifact-styles"
+      ],
+      "title": "Mzizi Diagram",
+      "type": "registry:ui"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -19415,6 +19564,81 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "A hall with its stage, its aisles and its ways out, where a person picks the seats they want: free, held, taken, for a wheelchair, and what they come to.",
+      "docs": "Use it for: Numbered seats for an event, a theatre or a cinema, The plan of a hall for the people who run it, A bus or a boat with its seats in rows.\nIncludes: The app gives the hall once, as rows such as 1-4, and who has which seat, Two areas or more, aisles, doors, a stage and prices by row or area, A wide hall scrolls in its own frame on a phone, and one press shows all of it, What was picked and what it comes to, in the currency of the country, Loading, empty, failed and sold out versions, and a hall that is wrong never takes the page down, Holding and selling a seat is the app's: the part asks nothing of a server, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is.\nAccessibility: Each seat is a checkbox that says its row, number, state and price, The arrow keys go from seat to seat, and Space picks one, Free, yours, held and taken are told apart by shape and not only by color, 45px to press on a touch screen, Works as a plain form with no script.\nInstall: npx @nyuchi/mzizi-cli add mzizi-seating-plan",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-seating-plan.astro",
+          "target": "components/mzizi/mzizi-seating-plan.astro",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Each seat is a checkbox that says its row, number, state and price",
+          "The arrow keys go from seat to seat, and Space picks one",
+          "Free, yours, held and taken are told apart by shape and not only by color",
+          "45px to press on a touch screen",
+          "Works as a plain form with no script"
+        ],
+        "collection": "brand",
+        "contract": "ui/seating-plan",
+        "features": [
+          "The app gives the hall once, as rows such as 1-4, and who has which seat",
+          "Two areas or more, aisles, doors, a stage and prices by row or area",
+          "A wide hall scrolls in its own frame on a phone, and one press shows all of it",
+          "What was picked and what it comes to, in the currency of the country",
+          "Loading, empty, failed and sold out versions, and a hall that is wrong never takes the page down",
+          "Holding and selling a seat is the app's: the part asks nothing of a server",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "rs"],
+        "useCases": [
+          "Numbered seats for an event, a theatre or a cinema",
+          "The plan of a hall for the people who run it",
+          "A bus or a boat with its seats in rows"
+        ]
+      },
+      "name": "mzizi-seating-plan",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server",
+        "https://api.mzizi.dev/v1/ui/mzizi-core",
+        "https://api.mzizi.dev/v1/ui/seating-parts",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-seating-styles"
+      ],
+      "title": "Mzizi Seating Plan",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a seating plan: the hall, its stage, its aisles and its ways out, and the seats a person can pick.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-seating-styles.css",
+          "target": "styles/mzizi/mzizi-seating.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-seating-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Seating Styles",
+      "type": "registry:file"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["resilience"],
       "dependencies": [],
       "description": "The workhorse section wrapper for every page. Combines error boundary, loading skeleton, health reporting, and optional lazy mounting into a single component. Every section of every page is wrapped in MziziSection. If one section fails, the rest keep working. Reports health status (healthy/degraded/error/loading) to the global health monitor. The architecture doc says: \"Every section of every page is wrapped in resilience.\"",
@@ -19722,6 +19946,7 @@
       },
       "name": "mzizi-side-panel",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/shell-parts",
         "https://api.mzizi.dev/v1/ui/site-icon",
         "https://api.mzizi.dev/v1/ui/section-error-boundary",
         "https://api.mzizi.dev/v1/ui/mzizi-workspace-styles"
@@ -25272,6 +25497,43 @@
       ],
       "title": "Search Results",
       "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "brand"],
+      "dependencies": [],
+      "description": "The shape of what a seating plan takes, and the script that moves from seat to seat with the arrow keys and shows a wide hall whole.",
+      "docs": "Use it for: Passing a hall to a seating plan, The script of a page with a seating plan.\nIncludes: The shape of a hall, its rows, its doors and its prices, setupSeating adds the arrow keys and the whole hall at once to a server-drawn page, Framework-free.\nAccessibility: One stop for Tab, and the arrow keys from there, A seat that is reached is scrolled into view.\nInstall: npx @nyuchi/mzizi-cli add seating-parts",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/seating-parts.ts",
+          "target": "lib/seating-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "One stop for Tab, and the arrow keys from there",
+          "A seat that is reached is scrolled into view"
+        ],
+        "collection": "lib",
+        "features": [
+          "The shape of a hall, its rows, its doors and its prices",
+          "setupSeating adds the arrow keys and the whole hall at once to a server-drawn page",
+          "Framework-free"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Passing a hall to a seating plan",
+          "The script of a page with a seating plan"
+        ]
+      },
+      "name": "seating-parts",
+      "registryDependencies": [],
+      "title": "Seating Parts",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",

@@ -239,6 +239,10 @@ chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too
 address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
 
+A seating plan (`seating_plan`) is drawn by `styles/pattern/mzizi-seating.css`, with the rules in `mzizi-core-seating.wasm`.
+It is a form of checkboxes, so it works with no script. Run `setupCore` and `setupSeating` (`seating-parts`) for the total,
+the arrow keys and the whole hall at once.
+
 ## For a host that is not Rust
 
 A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup (`draw::draw`). The

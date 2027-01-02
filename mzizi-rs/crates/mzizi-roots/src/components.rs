@@ -144,6 +144,15 @@ pub mod docs_shell;
 #[path = "generated/mzizi-bottom-nav.rs"]
 pub mod bottom_nav;
 
+#[path = "generated/mzizi-artifact.rs"]
+pub mod artifact;
+
+#[path = "generated/mzizi-seating-plan.rs"]
+pub mod seating_plan;
+
+#[path = "generated/mzizi-diagram.rs"]
+pub mod diagram;
+
 #[path = "generated/mzizi-group-card.rs"]
 pub mod group_card;
 
@@ -573,6 +582,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("markdown-renderer", markdown_renderer::CONTRACT),
     ("mzizi-action-sheet", action_sheet::CONTRACT),
     ("mzizi-alert-banner", alert_banner::CONTRACT),
+    ("mzizi-artifact", artifact::CONTRACT),
     ("mzizi-avatar-stack", avatar_stack::CONTRACT),
     ("mzizi-badge-display", badge_display::CONTRACT),
     ("mzizi-bottom-nav", bottom_nav::CONTRACT),
@@ -582,6 +592,8 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-content-composer", content_composer::CONTRACT),
     ("mzizi-cover-wash-header", cover_wash_header::CONTRACT),
     ("mzizi-create-listing", create_listing::CONTRACT),
+    ("mzizi-diagram", diagram::CONTRACT),
+    ("mzizi-seating-plan", seating_plan::CONTRACT),
     ("mzizi-empty-state", empty_state::CONTRACT),
     ("mzizi-error-page", error_page::CONTRACT),
     ("mzizi-footer", footer::CONTRACT),

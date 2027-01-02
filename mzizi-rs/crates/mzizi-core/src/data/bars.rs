@@ -3,7 +3,8 @@
 //! - A value that is withheld or not known is drawn as no bar, never as 0, and the total is then only
 //!   the least it can be.
 //! - A bar that stands for anything at all is long enough to see.
-//! - The first and the last label are always there, and none crowds the last.
+//! - A short chart names every bar, under the bar itself. In a longer one the first and the last label
+//!   are always there, and none crowds the last.
 //!
 //! Mzizi next, once the language has: option types; calls from Rust.
 
@@ -52,6 +53,23 @@ pub fn total(values: &[Option<Decimal>]) -> Total {
             .fold(Decimal::new(0, 0), |sum, v| sum.plus(*v)),
         at_least: values.iter().any(Option::is_none),
     }
+}
+
+/// Whether every one of these labels has room under its own bar, on the narrowest phone.
+#[must_use]
+pub fn names_all<'a>(labels: impl ExactSizeIterator<Item = &'a str>) -> bool {
+    /// How wide a chart is there, at least.
+    const NARROWEST: usize = 240;
+    /// A letter, at most, and the room between two labels.
+    const LETTER: usize = 8;
+    const APART: usize = 7;
+    let count = labels.len();
+    // The letters of Chinese, Japanese and Korean are twice as wide.
+    let long = labels.map(|label| {
+        let wide = label.chars().filter(|c| *c >= '\u{1100}').count();
+        label.chars().count() + wide
+    });
+    count * (long.max().unwrap_or(0) * LETTER + APART) <= NARROWEST
 }
 
 /// A bar for each of these.

@@ -1,0 +1,90 @@
+---
+/**
+ * SeatingPlan: a hall with its stage, its aisles and its ways out, where a person picks the seats they
+ * want. It is a <form> and each seat is a checkbox called `seat`, so a person can pick and send with no
+ * script. With the script it also says what they come to, keeps to `max`, reads each change out, moves
+ * from seat to seat with the arrow keys and shows the whole hall at once.
+ *
+ * The app keeps the hall and the seats. Holding a seat while somebody pays, taking the money and being
+ * sure that nobody else has it are the app's: check every seat again when they are sent, and give the
+ * page back with `error` and the new `taken` where one is gone.
+ *
+ * The app hears `mzizi:changed` and `mzizi:send` from it, each with `{ picked, totalMinor }`. Where it
+ * answers `mzizi:send` with preventDefault, it sends the seats itself.
+ *
+ * The markup is the Rust build's own (`mzizi-seating-plan.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-seating.css`, which an app loads once.
+ */
+import coreSrc from "./assets/mzizi-core-seating.wasm?url";
+import { draw } from "./mzizi-part";
+import type { SeatingBand, SeatingHall } from "./seating-parts";
+
+interface Props {
+  /** The place: its areas, rows and doors. It stays the same from one event to the next. */
+  hall: SeatingHall;
+  /** What the seats cost. A row or an area names its band by `id`; what names none takes the first. */
+  bands?: SeatingBand[];
+  /** The ISO 4217 code of the prices. Required where one is not free: there is no default. */
+  currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
+  /** Whose way of writing money: "en-ZW". */
+  locale?: string;
+  /** The seats somebody has, by row and number: "B-6". */
+  taken?: string[];
+  /** The seats somebody else is buying. */
+  held?: string[];
+  /** The places for a wheelchair. */
+  wheelchair?: string[];
+  /** The seats this person picked already. */
+  picked?: string[];
+  /** The most seats one person can pick. */
+  max?: number;
+  /** Where it stands. */
+  status?: "ready" | "loading" | "failed";
+  /** It only shows the hall. */
+  readOnly?: boolean;
+  /** What the plan is called. */
+  title?: string;
+  /** The title is only for a screen reader, because the page already says it. */
+  hideTitle?: boolean;
+  /** A line under it. */
+  helper?: string;
+  /** What is wrong, from the server: "Seat B6 has just been taken". */
+  error?: string;
+  /** Nothing can be changed. */
+  disabled?: boolean;
+  /** It was sent and the answer is not here yet. */
+  sending?: boolean;
+  /** Where the form goes. */
+  action?: string;
+  method?: "get" | "post";
+  /** Where trying again leads. This page, unless it is given. */
+  retryHref?: string;
+  /** The level of the title's heading. */
+  headingLevel?: 2 | 3 | 4;
+  /** The id the parts' are built from. */
+  id?: string;
+  /** The part's own words, for another language. */
+  words?: Record<string, string>;
+}
+const { retryHref = Astro.url.pathname + Astro.url.search, ...props } = Astro.props;
+// The app's own hidden fields, such as which event the seats are for.
+const slots: Record<string, string> = {};
+if (Astro.slots.has("default")) slots.default = await Astro.slots.render("default");
+const html = draw("mzizi-seating-plan", { ...props, retryHref, coreSrc }, slots);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupCore } from "./mzizi-core";
+  import { setupSeating } from "./seating-parts";
+
+  function setup(): void {
+    setupCore();
+    setupSeating();
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

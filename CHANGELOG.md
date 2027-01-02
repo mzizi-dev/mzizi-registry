@@ -10,6 +10,31 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a seating plan where a person picks their seats (2027-01-02, #963)
+
+Refs #963. For an organizer who sells numbered seats: the hall as it stands, with its stage, its aisles, its entrance and its exits, and the seats a person can pick.
+
+- **`mzizi-seating-plan`** is given a hall (areas, rows, blocks and doors) and which seats are taken, held or for a wheelchair. It says what was picked and what it comes to, in the currency of the country it is priced in. It draws 5,000 seats at most.
+- **No seat is told from another by its color alone.** A free seat is an outline, one that was picked has a tick, one that is held has a broken outline and stripes, and one that is taken is filled.
+- **On a phone the whole hall is shown first**, and a press goes closer, to seats of the size a finger needs. Nothing on the page moves when the script comes.
+- **Every seat is a checkbox in a form**, so a person can pick and send with no script. With it, the arrow keys go from seat to seat, and each change is read out: "Row B, seat 7 picked. 1 seat, US$15.00".
+- **Loading, empty and failed versions**, and one that only shows the hall, which the artifact viewer can hold. A hall that makes no sense is the failed version, and the page around it stands.
+- **The app keeps the seats.** Holding one while somebody pays, taking the money and being sure nobody else has it are the app's. It checks every seat again when they are sent.
+- One Rust build with a thin Astro file, held to the contract `ui/seating-plan` 1.0.0. The rules are `seating` in `mzizi-core`, sent to a browser as `mzizi-core-seating.wasm` (under 16 KB). An app loads `mzizi-seating.css` once.
+
+### Added — an artifact viewer, and a diagram drawn from a list (2027-01-02, #963)
+
+Refs #963. Something that was made in a chat can be opened beside it, looked at, kept and passed on.
+
+- **`mzizi-artifact`** shows a document, code, a table, a picture, a file, a page, a chart, slides or a diagram, under one head with its name, its versions and what can be done with it. On a phone it has the whole screen, with the actions in a bar at its foot. On a desktop it is a panel beside the page. The app keeps the thing, says what may be done and owns every address.
+- **What is in it is never trusted.** Text is text, and an address that runs a script is left out. A page somebody made is in a sandboxed frame with no origin: given as HTML it runs no script and can't ask anything of any site, and given by its address it runs its scripts only when the app says so.
+- **It fails on its own.** What can't be drawn is the failed version, under its own name and with its versions and its way out. There is a version for loading, for still being made and for nothing in it.
+- **`mzizi-diagram`** draws boxes and the lines between them from two lists, with no script and no library. Nobody says where a box stands. The same thing is under it in words, for a screen reader and for a phone. The layout is in `mzizi-core` (`data::flow`).
+- **Slides can be presented**, one at a time over the whole screen, with the arrow keys. `artifact-parts` has that and the button that copies.
+- **A short chart names every bar**, each under its own, on a phone too: `app-bar-chart`, contract 1.4.0, in all three of its builds. A longer one still shows the first, the middle and the last there.
+- **A table drawn as cards on a phone** has no line for a cell with nothing in it.
+- The viewer and the diagram are one Rust build each with a thin Astro file, held to the contracts `ui/artifact` and `ui/diagram` 1.0.0. The script of `mzizi-side-panel` moved to `setupSidePanels` in `shell-parts`, so that both use it. Nothing in it changed.
+
 ### Added — work, health, developer and page head parts, built once in Rust (2027-01-02)
 
 Refs #978, #973. 49 parts that had only a React or an Astro build are written once in Rust, and Astro draws the new ones from that same build. The React versions stay as they are.

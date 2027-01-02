@@ -1,0 +1,88 @@
+---
+/**
+ * Artifact: something that was made, to be looked at, kept and passed on: a document, code, a table, a
+ * picture, a file, a page, a chart, slides or a diagram, under one head with its name, its versions and
+ * what can be done with it. With `panel` it opens beside the page from any button with `popovertarget`.
+ *
+ * The app keeps it, decides who may see it and says what can be done: only what it says is drawn. A page
+ * is shown in a sandboxed frame with no origin of its own.
+ *
+ * The markup is the Rust build's own (`mzizi-artifact.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-artifact.css`, which an app loads once. The
+ * script is a file of the app's own origin, so a CSP of `script-src 'self'` holds.
+ */
+import { draw } from "./mzizi-part";
+import type { ComponentProps } from "astro/types";
+import type Table from "./table.astro";
+import type BarChart from "./app-bar-chart.astro";
+import type Diagram from "./mzizi-diagram.astro";
+
+interface Props {
+  /** Unique on the page, with no space. */
+  id: string;
+  /** What it is called. */
+  title: string;
+  kind?: "document" | "code" | "table" | "image" | "file" | "page" | "chart" | "slides" | "diagram";
+  /** Where it stands. `making` shows what there is of it so far. */
+  status?: "ready" | "loading" | "making" | "empty" | "failed";
+  /** When it was made, and by whom, in words. */
+  about?: string;
+  /** A document's Markdown, the code, or the text another kind was made from. */
+  text?: string;
+  /** Shows the text beside what it makes. */
+  source?: boolean;
+  table?: ComponentProps<typeof Table>;
+  image?: { src: string; alt: string };
+  file?: { name: string; about?: string };
+  /** `html` runs no script and asks nothing of another site. `src` runs its scripts only with `runs`. */
+  page?: { html?: string; src?: string; runs?: boolean };
+  chart?: ComponentProps<typeof BarChart>;
+  slides?: { title?: string; text?: string; src?: string; alt?: string }[];
+  diagram?: ComponentProps<typeof Diagram>;
+  /** The newest first. */
+  versions?: { label: string; href: string; about?: string; current?: boolean }[];
+  /** What can be done. Copy, and Present for slides, need nothing more: the part does them itself. */
+  actions?: {
+    does: "copy" | "download" | "edit" | "share" | "run" | "present";
+    label?: string;
+    /** Goes to an address. */
+    href?: string;
+    /** The id of a popover that it opens. */
+    opens?: string;
+    /** Is a button with this on `data-action`. */
+    action?: string;
+  }[];
+  /** It opens over the page. */
+  panel?: boolean;
+  /** Where the button that closes it leads, where it has a page of its own. */
+  closeHref?: string;
+  /** Where trying again leads. This page, unless it is given. */
+  retryHref?: string;
+  /** The address of the page, with its query: which view is open is read from it. This page's own. */
+  at?: string;
+  headingLevel?: 2 | 3 | 4;
+  /** The part's own words, for another language. */
+  words?: Record<string, string>;
+}
+const here = Astro.url.pathname + Astro.url.search;
+const { at = here, retryHref = here, ...props } = Astro.props;
+const slots: Record<string, string> = {};
+if (Astro.slots.has("default"))
+  slots.default = await Astro.slots.render("default");
+const html = draw("mzizi-artifact", { ...props, at, retryHref }, slots);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupArtifacts } from "./artifact-parts";
+  import { setupSidePanels, setupTabs } from "./shell-parts";
+
+  function setup(): void {
+    setupArtifacts();
+    setupSidePanels();
+    setupTabs();
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

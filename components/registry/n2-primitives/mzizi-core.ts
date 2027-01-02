@@ -10,6 +10,7 @@
  *   data-core-props="{…}"         what the app passed, as JSON
  *   data-on-click="add"           a press does this (click, input, change, submit)
  *   data-bind="text:total.text"   this shows that, whenever it changes
+ *   data-bind="checked:picked"    this box is ticked while that list has its value
  *   data-live                     hidden until the rules are here
  *   data-key="ArrowRight"         this key does what a press of this button does
  *   data-on-swipe="swipe"         so does a swipe across the part, by how far it went
@@ -111,7 +112,13 @@ function show(root: HTMLElement, view: unknown): void {
         const text = String(value ?? "");
         // A text that is the same is left alone: a screen reader reads one that is set again.
         if (element.textContent !== text) element.textContent = text;
-      } else if (typeof value === "boolean" && name in element)
+      }
+      // A box in a list of them is ticked where the list has its value.
+      else if (name === "checked" && Array.isArray(value))
+        (element as HTMLInputElement).checked = value.includes(
+          (element as HTMLInputElement).value,
+        );
+      else if (typeof value === "boolean" && name in element)
         (element as unknown as Record<string, boolean>)[name] = value;
       // An attribute that is there or not. One with a hyphen says "true" or "false".
       else if (typeof value === "boolean" && !name.includes("-"))
@@ -163,7 +170,12 @@ function run(root: HTMLElement, core: Core): void {
   /** A view can say how long until something in it goes, in milliseconds, and is told when it has. */
   const go = (next: unknown) => {
     // Nothing goes while a person is on it, or is not looking.
-    if (typeof next !== "number" || document.hidden || root.matches(":hover, :focus-within")) return;
+    if (
+      typeof next !== "number" ||
+      document.hidden ||
+      root.matches(":hover, :focus-within")
+    )
+      return;
     since = Date.now();
     clock = setTimeout(pause, next, true);
   };
@@ -201,13 +213,19 @@ function run(root: HTMLElement, core: Core): void {
     );
   };
   if (typeof act().view.next === "number" || root.hasAttribute("data-clock")) {
-    for (const type of ["pointerenter", "focusin"]) root.addEventListener(type, () => pause());
+    for (const type of ["pointerenter", "focusin"])
+      root.addEventListener(type, () => pause());
     const on = () => setTimeout(() => clock === undefined && act());
-    for (const type of ["pointerleave", "focusout"]) root.addEventListener(type, on);
-    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : on()));
+    for (const type of ["pointerleave", "focusout"])
+      root.addEventListener(type, on);
+    document.addEventListener("visibilitychange", () =>
+      document.hidden ? pause() : on(),
+    );
   }
   // What the app tells the part: see `tell`.
-  root.addEventListener("mzizi:do", (event) => act((event as CustomEvent<Action>).detail));
+  root.addEventListener("mzizi:do", (event) =>
+    act((event as CustomEvent<Action>).detail),
+  );
   for (const element of root.querySelectorAll<HTMLElement>("[data-live]")) {
     element.hidden = false;
     element.removeAttribute("data-live");
@@ -417,21 +435,29 @@ export function setupCore(): void {
             "[data-on-change]",
           ))
             if (
-              field.type === "radio"
-                ? field.checked && !field.defaultChecked
-                : field.value !== field.defaultValue
+              field.type === "checkbox"
+                ? field.checked !== field.defaultChecked
+                : field.type === "radio"
+                  ? field.checked && !field.defaultChecked
+                  : field.value !== field.defaultValue
             )
               waiting.add(field);
-          const held = [...waiting].map(
-            (field) => [field, field.value] as const,
-          );
+          // A box that was ticked and cleared again is as it was.
+          const held = [...waiting]
+            .filter(
+              (f) => f.type !== "checkbox" || f.checked !== f.defaultChecked,
+            )
+            .map((field) => [field, field.value] as const);
           run(root, core);
           for (const [field, value] of held) {
-            if (field.type === "radio") field.checked = true;
+            if (field.type === "checkbox")
+              field.checked = !field.defaultChecked;
+            else if (field.type === "radio") field.checked = true;
             else field.value = value;
             field.dispatchEvent(new Event("change", { bubbles: true }));
           }
-          for (const detail of told) root.dispatchEvent(new CustomEvent("mzizi:do", { detail }));
+          for (const detail of told)
+            root.dispatchEvent(new CustomEvent("mzizi:do", { detail }));
         },
         () => (started = false),
       );

@@ -17,23 +17,24 @@ use crate::components::{
     account_panel, action_sheet, alert_banner, api_explorer_page, api_key_display, api_usage_meter,
     app_brand_mark, app_data_table, app_detail_panel, app_form_field, app_form_layout, app_notice,
     app_page_header, app_quick_search, app_shell, app_switcher, application_tracker,
-    appointment_card, assignee_picker, audit_log_entry, avatar, avatar_stack, badge, badge_display,
-    bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, code_block, code_editor,
-    code_tabs, connection_notice, console_dashboard_page, content_composer, cover_wash_header,
-    create_listing, deployment_status_card, device_code, dialog, discover_breadcrumb,
-    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
-    discover_detail_hero, discover_hero, discover_meta, discover_meta_list, discover_result_grid,
-    discover_search, discover_section, drawer, dropdown_menu, empty, empty_state, endpoint_card,
-    env_editor, error_page, feature_flag_toggle, filter_bar, footer, group_card, header,
-    health_dashboard, health_dashboard_page, health_record_summary, infrastructure_page, input,
-    invoice, job_board_page, job_card, json_viewer, kanban_board, label, lazy_section,
-    leaderboard_row, learning_page, lesson_card, listing_card, log_viewer, logs_page, map_sheet,
-    map_zoom, markdown_renderer, medication_reminder, meta_tile, mzizi_calendar, node_status_card,
-    note_card, note_editor, notification_item, order_summary, pagination, payment_method_card,
-    payment_method_picker, payment_receipt, payment_status, phrase_card, place_card, plan_picker,
-    popover, profile_card, profile_page_layout, profile_parts, profile_tabs, programme_item,
-    progress, qr_code, radio_group, rating, registration_card, review_card, rsvp_button,
-    safe_area_frame, schema_viewer, search_view, select, separator, service_health_card,
+    appointment_card, artifact, assignee_picker, audit_log_entry, avatar, avatar_stack, badge,
+    badge_display, bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, code_block,
+    code_editor, code_tabs, connection_notice, console_dashboard_page, content_composer,
+    cover_wash_header, create_listing, deployment_status_card, device_code, diagram, dialog,
+    discover_breadcrumb, discover_card, discover_category_chip, discover_category_chips,
+    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta,
+    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
+    dropdown_menu, empty, empty_state, endpoint_card, env_editor, error_page, feature_flag_toggle,
+    filter_bar, footer, group_card, header, health_dashboard, health_dashboard_page,
+    health_record_summary, infrastructure_page, input, invoice, job_board_page, job_card,
+    json_viewer, kanban_board, label, lazy_section, leaderboard_row, learning_page, lesson_card,
+    listing_card, log_viewer, logs_page, map_sheet, map_zoom, markdown_renderer,
+    medication_reminder, meta_tile, mzizi_calendar, node_status_card, note_card, note_editor,
+    notification_item, order_summary, pagination, payment_method_card, payment_method_picker,
+    payment_receipt, payment_status, phrase_card, place_card, plan_picker, popover, profile_card,
+    profile_page_layout, profile_parts, profile_tabs, programme_item, progress, qr_code,
+    radio_group, rating, registration_card, review_card, rsvp_button, safe_area_frame,
+    schema_viewer, search_view, seating_plan, select, separator, service_health_card,
     settings_group, settings_layout, settings_row, sheet, side_nav, site_breadcrumb,
     site_head_meta, site_mineral_strip, site_section_header, site_social_icon, skeleton, sonner,
     spinner, state_message, stats_card, status_badge, subscription_status, switch, symptom_checker,
@@ -356,6 +357,7 @@ const PRICED: &[&str] = &[
     "mzizi-listing-card",
     "mzizi-registration-card",
     "mzizi-rsvp-button",
+    "mzizi-seating-plan",
     "mzizi-ticket-card",
     "order-summary",
     "payment-receipt",
@@ -483,6 +485,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-badge-display", |g| {
         Ok(badge_display::node(&badge_display::read(g)?))
     }),
+    ("mzizi-artifact", |g| {
+        Ok(artifact::node(&artifact::read(g)?))
+    }),
     ("mzizi-bottom-nav", |g| {
         Ok(bottom_nav::menu(&bottom_nav::read(g)?))
     }),
@@ -501,6 +506,7 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-create-listing", |g| {
         Ok(create_listing::node(&create_listing::read(g)?))
     }),
+    ("mzizi-diagram", |g| Ok(diagram::node(&diagram::read(g)?))),
     ("mzizi-empty-state", |g| {
         Ok(empty_state::node(&empty_state::read(g)?))
     }),
@@ -556,6 +562,9 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("mzizi-search-view", |g| {
         Ok(search_view::node(&search_view::read(g)?))
+    }),
+    ("mzizi-seating-plan", |g| {
+        Ok(seating_plan::node(&seating_plan::read(g)?))
     }),
     ("mzizi-settings-group", |g| {
         Ok(settings_group::node(&settings_group::read(g)?))

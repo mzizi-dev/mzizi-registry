@@ -353,11 +353,21 @@ describe.each([
     "n3-brand/mzizi-registration-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-ticket-card.rs n3-brand/mzizi-programme-item.rs n1-tokens/qr-code.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
     ["registration-tier"],
   ],
+  [
+    "mzizi-seating.css",
+    "n3-brand/mzizi-seating-plan.rs n3-brand/mzizi-artifact.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    [],
+  ],
   ["mzizi-device-code.css", "n3-brand/device-code.rs", []],
   ["mzizi-markdown.css", "n3-brand/markdown-renderer.rs", []],
   [
     "mzizi-parts.css",
     "n1-tokens/qr-code.rs n2-primitives/status-badge.rs n3-brand/device-code.rs n3-brand/safe-area-frame.rs n2-primitives/avatar.rs n3-brand/mzizi-avatar-stack.rs n2-primitives/stats-card.rs n3-brand/mzizi-rsvp-button.rs n3-brand/mzizi-group-card.rs ../../mzizi-rs/crates/mzizi-roots/src/kit.rs",
+    [],
+  ],
+  [
+    "mzizi-artifact.css",
+    "n3-brand/mzizi-artifact.rs n2-primitives/mzizi-diagram.rs n2-primitives/dropdown-menu.rs n3-brand/markdown-renderer.rs n2-primitives/app-bar-chart.rs n7-shell/app-shell.rs",
     [],
   ],
   [

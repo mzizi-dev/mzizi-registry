@@ -76,6 +76,8 @@ pub mod resilience;
 
 #[cfg(feature = "layout")]
 pub mod layout;
+#[cfg(feature = "seating")]
+pub mod seating;
 
 #[cfg(feature = "work")]
 pub mod work;
@@ -146,6 +148,8 @@ pub const PARTS: &[&str] = &[
     "connection",
     #[cfg(feature = "resilience")]
     "fault",
+    #[cfg(feature = "seating")]
+    "seating",
 ];
 
 /// One step of a part, as JSON.
@@ -192,6 +196,8 @@ pub fn step(part: &str, input: &str) -> String {
             "connection" => resilience::connection::step(&input),
             #[cfg(feature = "resilience")]
             "fault" => resilience::fault::step(&input),
+            #[cfg(feature = "seating")]
+            "seating" => seating::step(&input),
             _ => Err(Error::new(["no part is called \"", part, "\""].concat())),
         });
     let mut out = String::new();
