@@ -525,7 +525,11 @@ fn probed_by_name(name: &str, value: &Value) -> Value {
         "locale", "privacy", "size", "status", "trend", "variant",
     ];
     match value {
-        Value::String(text) if KEPT.contains(&name) || text.starts_with("202") => value.clone(),
+        Value::String(text)
+            if KEPT.contains(&name) || (text.starts_with("202") && name != "datetime") =>
+        {
+            value.clone()
+        }
         Value::String(_) => PROBE.into(),
         Value::Array(list) => list.iter().map(|v| probed_by_name(name, v)).collect(),
         Value::Object(pairs) => pairs
