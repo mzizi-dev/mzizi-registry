@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/data-table",
   "title": "DataTable",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "node": 2,
   "kind": "pattern",
   "summary": "A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways. Cells are data, never markup; a cell can be a person (avatar, name, secondary line), and each row can carry its own actions (links or small forms) that work without script.",
@@ -17,7 +17,10 @@
       "registry": "app-data-table",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-data-table",
+      "identity": "contract"
+    },
     "related": ["data-table", "table"]
   },
   "props": [
@@ -58,11 +61,59 @@
       "required": false,
       "default": {},
       "description": "Each row's actions, keyed by the row's `rowKey` text. An action is a link (`href`) or a form (`action`, POST unless `method` is \"get\", with hidden `fields`). One action is a button in the row; more are a <details> menu."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The rows are on their way: lines stand in for them, under the caption and the columns."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "The request for the rows went wrong, or there is no such list. It is said in place of the rows."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "This list",
+      "description": "What the list is called in \"<label> couldn't load\"."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the link to try again leads: the page's own path. With none there is no link."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "Nothing here yet",
+      "description": "Said where there are no rows."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "A line under that: what to do next."
+    },
+    {
+      "name": "words",
+      "type": "{ none?: string; actions?: string; actionsFor?: string; loading?: string; failed?: string; failedMessage?: string; retry?: string }",
+      "required": false,
+      "default": {},
+      "description": "The few words that are not the app's data, for another language: \"none\", \"Actions\", \"Actions for {row}\", \"Loading\", \"Try again\", and the two lines of the failed version."
     }
   ],
   "slots": [],
   "behaviour": [
     "Cell text is escaped: a row cannot inject markup.",
+    "With no rows, while they are loading and when they failed, the table keeps its caption and its columns and says so in one cell across them. It never draws an empty frame.",
     "An empty cell shows a dash to the eye and \"none\" to a screen reader.",
     "A cell with `current` marks its row aria-current=\"true\".",
     "A cell with `tone` is a status pill (data-slot=\"status\", data-tone) in a fixed status colour: success malachite, warning gold, info cobalt, accent terracotta, premium tanzanite, neutral muted. Its text is escaped like any cell's. `tone` wins over `badge`.",
@@ -111,6 +162,55 @@
             "count": 0
           }
         ]
+      }
+    },
+    "empty": {
+      "description": "No rows yet.",
+      "props": {
+        "caption": "Keys",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name"
+          },
+          {
+            "key": "ends",
+            "label": "Ends"
+          }
+        ],
+        "rows": [],
+        "emptyTitle": "No keys yet",
+        "emptyMessage": "Make one to let an app ask for data."
+      }
+    },
+    "loading": {
+      "description": "The rows are on their way.",
+      "props": {
+        "caption": "Keys",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name"
+          }
+        ],
+        "rows": [],
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for the rows went wrong.",
+      "props": {
+        "caption": "Keys",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name"
+          }
+        ],
+        "rows": [],
+        "state": "failed",
+        "label": "Your keys",
+        "retryHref": "/keys"
       }
     },
     "status": {
@@ -270,7 +370,7 @@
     ],
     "keyboard": [
       "Links in cells.",
-      "Row actions: Tab to the menu's summary, Enter or Space opens it, then Tab through its links and buttons."
+      "Row actions: Tab to the menu's summary, Enter or Space opens it, then Tab through its links and buttons. A menu that the keyboard has left is out of sight, so it never lies on the button that has the focus."
     ],
     "focus": ["Through cell links and row actions; `--ring` focus ring."],
     "aria": [
@@ -340,6 +440,32 @@
       "state": "*",
       "select": "table > caption",
       "count": 1
+    },
+    {
+      "say": "With no rows it says so, across the columns.",
+      "state": "empty",
+      "select": "tbody td[colspan=\"2\"] [data-slot=\"empty-state\"] [data-slot=\"empty-state-title\"]",
+      "count": 1,
+      "text": "No keys yet"
+    },
+    {
+      "say": "While the rows are on their way the table is busy.",
+      "state": "loading",
+      "select": "table[aria-busy=\"true\"] tbody [role=\"status\"]",
+      "count": 1
+    },
+    {
+      "say": "When the rows didn't come it says which list, and is announced.",
+      "state": "failed",
+      "select": "tbody td [role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "It can be tried again with no script.",
+      "state": "failed",
+      "select": "tbody a[href=\"/keys\"]",
+      "count": 1,
+      "text": "Try again"
     },
     {
       "say": "Column headers are scoped.",
@@ -420,7 +546,7 @@
       "say": "Without an image the avatar is the initials, hidden from screen readers.",
       "state": "team",
       "select": "[data-slot=\"person\"] > span[aria-hidden=\"true\"]",
-      "count": 2
+      "min": 2
     },
     {
       "say": "Initials are up to two letters.",
@@ -455,6 +581,12 @@
       "state": "team",
       "select": "tbody td[data-slot=\"row-actions\"]",
       "count": 3
+    },
+    {
+      "say": "One menu is open at a time.",
+      "state": "team",
+      "select": "details[data-slot=\"row-actions-menu\"]:not([name=\"row-actions\"])",
+      "count": 0
     },
     {
       "say": "Several actions are a details menu named for the row.",

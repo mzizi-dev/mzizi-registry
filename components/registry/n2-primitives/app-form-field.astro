@@ -48,6 +48,8 @@ interface Props {
   type?: "text" | "email" | "tel" | "url" | "search" | "number" | "date" | "file";
   as?: "input" | "textarea" | "select" | "checkbox" | "switch" | "radio-group" | "checkbox-group";
   options?: FieldOption[];
+  /** Said in place of the choices of a select or a group that has none. */
+  empty?: string;
   /** The choices ticked, in a checkbox group. */
   values?: readonly string[];
   /** How many columns a group's choices take where there is room. */
@@ -64,6 +66,8 @@ interface Props {
   hint?: string;
   error?: string | null;
   required?: boolean;
+  /** The words beside the label of a required field. */
+  requiredLabel?: string;
   readonly?: boolean;
   autocomplete?: string;
   maxlength?: number;
@@ -76,6 +80,7 @@ const {
   type = "text",
   as = "input",
   options = [],
+  empty = "Nothing to choose from yet.",
   values = [],
   columns = 1,
   checked = false,
@@ -90,6 +95,7 @@ const {
   hint,
   error,
   required = false,
+  requiredLabel = "(required)",
   readonly = false,
   autocomplete,
   maxlength,
@@ -102,6 +108,7 @@ const file = type === "file";
 const toggle = as === "checkbox" || as === "switch";
 const group = as === "radio-group" || as === "checkbox-group";
 const many = as === "checkbox-group";
+const none = options.length === 0;
 ---
 
 <div class={cn("grid content-start gap-2", wide && "@xl:col-span-2")} data-slot="form-field">
@@ -124,16 +131,17 @@ const many = as === "checkbox-group";
         />
         <span>
           {label}
-          {required && <span class="text-muted-foreground"> (required)</span>}
+          {required && <span class="text-muted-foreground"> {requiredLabel}</span>}
         </span>
       </label>
     ) : group ? (
       <fieldset data-slot={as} id={id} class="grid content-start" aria-describedby={describedBy}>
         <legend data-slot="label" class={cn(labelClasses, "mb-1")}>
           {label}
-          {required && <span class="text-muted-foreground"> (required)</span>}
+          {required && <span class="text-muted-foreground"> {requiredLabel}</span>}
         </legend>
         <div class={cn("grid content-start", columns > 1 && "gap-x-6 @lg:grid-cols-2", columns === 3 && "@3xl:grid-cols-3")} data-slot="choices">
+          {none && <p data-slot="field-empty" class="text-body-sm text-muted-foreground">{empty}</p>}
           {
             options.map((o) => (
               <label class={cn(appChoiceRowClasses, o.hint && "items-start py-2")}>
@@ -161,7 +169,7 @@ const many = as === "checkbox-group";
     ) : (
       <Label for={id}>
         {label}
-        {required && <span class="text-muted-foreground"> (required)</span>}
+        {required && <span class="text-muted-foreground"> {requiredLabel}</span>}
       </Label>
     )
   }
@@ -186,11 +194,12 @@ const many = as === "checkbox-group";
         id={id}
         name={name}
         required={required}
-        disabled={readonly}
+        disabled={readonly || (none && emptyOption === undefined)}
         aria-describedby={describedBy}
         aria-invalid={invalid}
       >
         {emptyOption !== undefined && <option value="" selected={!value}>{emptyOption}</option>}
+        {none && emptyOption === undefined && <option value="" selected>{empty}</option>}
         {options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
       </select>
     ) : (

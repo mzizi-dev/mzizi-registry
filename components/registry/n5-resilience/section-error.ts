@@ -136,6 +136,66 @@ export function sectionErrorWords(
   };
 }
 
+/** What a part that draws a list or a record is told about it, by the names the contracts share. */
+export interface InsteadProps {
+  /** It is on its way: lines stand in for it. */
+  loading?: boolean;
+  /** The request went wrong, or there is no such thing. */
+  state?: SectionErrorState;
+  /** What it is called in "<label> couldn't load". */
+  label?: string;
+  /** Where the link to try again leads: the page's own path. With none there is no link. */
+  retryHref?: string;
+  /** Said where there is none. */
+  emptyTitle?: string;
+  /** A line under that: what to do next. */
+  emptyMessage?: string;
+}
+
+/** The words of those versions, for another language. */
+export interface InsteadWords {
+  loading?: string;
+  /** In place of "<label> couldn't load". */
+  failed?: string;
+  /** What a person can do about it. */
+  failedMessage?: string;
+  /** The link that asks again. */
+  retry?: string;
+}
+
+/** What StateMessage is given, and the link under it. */
+export interface Instead {
+  kind: "empty" | "error" | "missing" | "loading";
+  title: string;
+  message?: string;
+  retry?: { href: string; text: string };
+}
+
+/**
+ * What a part says in place of what it draws: that there is none, that it is on its way, or that
+ * it didn't come. `null` when it has something to draw.
+ */
+export function insteadOf(
+  { loading, state, label = "This part", retryHref, emptyTitle, emptyMessage }: InsteadProps,
+  words: InsteadWords,
+  none: boolean,
+): Instead | null {
+  if (loading) return { kind: "loading", title: words.loading ?? "Loading" };
+  if (state) {
+    const usual = sectionErrorWords(label, state);
+    return {
+      kind: state === "missing" ? "missing" : "error",
+      title: words.failed ?? usual.title,
+      message: words.failedMessage ?? usual.message,
+      ...(state === "failed" &&
+        retryHref && { retry: { href: retryHref, text: words.retry ?? "Try again" } }),
+    };
+  }
+  return none
+    ? { kind: "empty", title: emptyTitle ?? "Nothing here yet", message: emptyMessage }
+    : null;
+}
+
 /** More than this many failures cleared in a row, each within a second, is a page drawing in circles. */
 const MOST_CLEARS = 5;
 const IN_A_ROW_MS = 1000;

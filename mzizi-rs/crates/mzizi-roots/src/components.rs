@@ -36,6 +36,18 @@ pub mod app_switcher;
 #[path = "generated/app-notice.rs"]
 pub mod app_notice;
 
+#[path = "generated/app-data-table.rs"]
+pub mod app_data_table;
+
+#[path = "generated/app-detail-panel.rs"]
+pub mod app_detail_panel;
+
+#[path = "generated/app-form-field.rs"]
+pub mod app_form_field;
+
+#[path = "generated/app-form-layout.rs"]
+pub mod app_form_layout;
+
 #[path = "generated/app-page-header.rs"]
 pub mod app_page_header;
 
@@ -379,6 +391,10 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("app-account-panel", account_panel::CONTRACT),
     ("app-bar-chart", bar_chart::CONTRACT),
     ("app-brand-mark", app_brand_mark::CONTRACT),
+    ("app-data-table", app_data_table::CONTRACT),
+    ("app-detail-panel", app_detail_panel::CONTRACT),
+    ("app-form-field", app_form_field::CONTRACT),
+    ("app-form-layout", app_form_layout::CONTRACT),
     ("app-money", app_money::CONTRACT),
     ("app-notice", app_notice::CONTRACT),
     ("app-page-header", app_page_header::CONTRACT),

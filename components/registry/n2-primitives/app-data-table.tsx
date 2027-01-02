@@ -1,4 +1,10 @@
+import { StateMessage } from "@/components/ui/app-state-message";
 import { Icon } from "@/components/ui/site-icon";
+import {
+  insteadOf,
+  type InsteadWords,
+  type SectionErrorState,
+} from "@/lib/section-error";
 import { cn, initialsOf } from "@/lib/ui-utils";
 import {
   appButtonVariants,
@@ -31,6 +37,11 @@ import {
  * hidden `fields`), so it works with no script; `destructive` marks one that
  * removes something (its label says what; it is drawn in the destructive
  * colour and listed last; pair it with ConfirmAction).
+ *
+ * 1.3: with no rows (`emptyTitle`, `emptyMessage`), while they are on their way
+ * (`loading`) and when they didn't come (`state`, `label`, `retryHref`), the table
+ * keeps its caption and its columns and says so in one cell across them. `words`
+ * holds the few words that are not the app's data, for another language.
  */
 interface CellObject {
   text: string;
@@ -69,6 +80,16 @@ interface Column {
   primary?: boolean;
 }
 
+/** The few words that are not the app's data. */
+interface DataTableWords extends InsteadWords {
+  /** Said for an empty cell, to a screen reader. */
+  none?: string;
+  /** The name of the column of actions. */
+  actions?: string;
+  /** The name of a row's menu; `{row}` is the row's own name. */
+  actionsFor?: string;
+}
+
 interface DataTableProps {
   caption: string;
   /** Show the caption to sighted readers too (default: screen readers only). */
@@ -79,7 +100,34 @@ interface DataTableProps {
   rowKey?: string;
   /** Each row's actions, keyed by its `rowKey` text. */
   actions?: Record<string, RowAction[]>;
+  /** It is on its way: lines stand in for it. */
+  loading?: boolean;
+  /** The request went wrong, or there is no such thing. */
+  state?: SectionErrorState;
+  /** What it is called in "<label> couldn't load". */
+  label?: string;
+  /** Where the link to try again leads: the page's own path. With none there is no link. */
+  retryHref?: string;
+  /** Said where there is none. */
+  emptyTitle?: string;
+  /** A line under that: what to do next. */
+  emptyMessage?: string;
+  /** The few words that are not the app's data, for another language. */
+  words?: DataTableWords;
 }
+
+/**
+ * A keyboard that goes on past an open menu is not followed by it: it would lie on the
+ * next row's button. And an open menu of the last row is not cut off by the table.
+ */
+const CSS = `
+:root:has(:focus-visible) [data-slot="row-actions-menu"][open]:not(:focus-within) > ul {
+  display: none;
+}
+[data-slot="data-table"]:has([data-slot="row-actions-menu"][open]) {
+  overflow: visible;
+}
+`;
 
 const itemClasses = (destructive?: boolean) =>
   cn(
@@ -97,7 +145,15 @@ function Hidden({ fields }: { fields?: Record<string, string> }) {
   );
 }
 
-function RowActions({ list, name }: { list: RowAction[]; name: string }) {
+function RowActions({
+  list,
+  name,
+  menu,
+}: {
+  list: RowAction[];
+  name: string;
+  menu: string;
+}) {
   const sorted = [...list].sort(
     (a, b) => Number(!!a.destructive) - Number(!!b.destructive),
   );
@@ -130,15 +186,16 @@ function RowActions({ list, name }: { list: RowAction[]; name: string }) {
   return (
     <details
       data-slot="row-actions-menu"
+      name="row-actions"
       className="relative inline-block text-start"
     >
       <summary className="inline-flex h-control-sm cursor-pointer list-none items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
         <Icon name="more" className="h-4 w-4 shrink-0" />
-        <span className="sr-only">Actions for {name}</span>
+        <span className="sr-only">{menu}</span>
       </summary>
       <ul
         role="list"
-        aria-label={`Actions for ${name}`}
+        aria-label={menu}
         className="absolute end-0 z-40 mt-1 grid min-w-44 gap-2 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg"
       >
         {sorted.map((a) => (
@@ -176,12 +233,18 @@ const asObject = (cell: Cell): CellObject | null => {
   return { text: String(cell) };
 };
 
-function CellContent({ cell }: { cell: CellObject | null }) {
+function CellContent({
+  cell,
+  none,
+}: {
+  cell: CellObject | null;
+  none: string;
+}) {
   if (cell === null) {
     return (
       <span className="text-muted-foreground">
         <span aria-hidden="true">—</span>
-        <span className="sr-only">none</span>
+        <span className="sr-only">{none}</span>
       </span>
     );
   }
@@ -276,14 +339,27 @@ function DataTable({
   rows,
   rowKey,
   actions = {},
+  words = {},
+  label = "This list",
+  ...about
 }: DataTableProps) {
-  const hasActions = Object.values(actions).some((list) => list.length > 0);
+  const instead = insteadOf({ ...about, label }, words, rows.length === 0);
+  const hasActions =
+    !instead && Object.values(actions).some((list) => list.length > 0);
   return (
     <div
       className="overflow-hidden rounded-md shadow-soft bg-card"
       data-slot="data-table"
     >
-      <table className="w-full border-collapse text-body-sm">
+      {hasActions && (
+        <style href="mzizi-app-data-table" precedence="default">
+          {CSS}
+        </style>
+      )}
+      <table
+        aria-busy={instead?.kind === "loading" ? "true" : undefined}
+        className="w-full border-collapse text-body-sm"
+      >
         <caption
           className={
             showCaption
@@ -306,17 +382,44 @@ function DataTable({
             ))}
             {hasActions && (
               <th scope="col" className="h-9 px-3.5 text-end">
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{words.actions ?? "Actions"}</span>
               </th>
             )}
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
-          {rows.map((row, r) => {
+          {instead && (
+            <tr>
+              <td
+                colSpan={columns.length}
+                data-slot="table-instead"
+                className="px-3.5 py-2.5"
+              >
+                <StateMessage
+                  kind={instead.kind}
+                  title={instead.title}
+                  message={instead.message}
+                  level={3}
+                  look="plain"
+                >
+                  {instead.retry && (
+                    <a
+                      href={instead.retry.href}
+                      className={appButtonVariants({ variant: "outline", size: "sm" })}
+                    >
+                      {instead.retry.text}
+                    </a>
+                  )}
+                </StateMessage>
+              </td>
+            </tr>
+          )}
+          {(instead ? [] : rows).map((row, r) => {
             const id = rowKey
               ? String((asObject(row[rowKey]) ?? { text: "" }).text)
               : undefined;
             const current = columns.some((c) => asObject(row[c.key])?.current);
+            const name = asObject(row[columns[0]?.key ?? ""])?.text ?? "";
             return (
               <tr
                 key={id ?? r}
@@ -340,7 +443,7 @@ function DataTable({
                         {c.label}
                       </span>
                       <span className="min-w-0 text-end md:text-start">
-                        <CellContent cell={cell} />
+                        <CellContent cell={cell} none={words.none ?? "none"} />
                         {cell?.sub && !cell.person && (
                           <span className="block text-caption text-muted-foreground">
                             {cell.sub}
@@ -357,7 +460,11 @@ function DataTable({
                   >
                     <RowActions
                       list={actions[id ?? ""] ?? []}
-                      name={asObject(row[columns[0]?.key ?? ""])?.text ?? ""}
+                      name={name}
+                      menu={(words.actionsFor ?? "Actions for {row}").replace(
+                        "{row}",
+                        () => name,
+                      )}
                     />
                   </td>
                 )}
@@ -377,6 +484,7 @@ export {
   type CellObject,
   type Column,
   type DataTableProps,
+  type DataTableWords,
   type RowAction,
   type StatusTone,
 };
