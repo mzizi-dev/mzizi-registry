@@ -38,6 +38,8 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("app-account-panel", &["mzizi-shell"]),
     ("app-bar-chart", &["mzizi-data"]),
     ("app-brand-mark", &["mzizi-layout"]),
+    ("app-data-table", &["mzizi-data", "mzizi-feedback", "mzizi-page", "mzizi-parts"]),
+    ("app-detail-panel", &["mzizi-data", "mzizi-layout", "mzizi-page"]),
     ("app-form-field", &["mzizi-forms"]),
     ("app-form-layout", &["mzizi-forms"]),
     ("app-money", &[]),

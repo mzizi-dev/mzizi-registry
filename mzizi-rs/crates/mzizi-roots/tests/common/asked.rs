@@ -10,6 +10,8 @@ use serde_json::{Value, json};
 /// The registry builds [`render`] draws.
 pub const RENDERED: &[&str] = &[
     "app-brand-mark",
+    "app-data-table",
+    "app-detail-panel",
     "app-form-field",
     "app-form-layout",
     "app-page-header",

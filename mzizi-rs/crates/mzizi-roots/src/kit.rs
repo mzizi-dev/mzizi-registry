@@ -1,12 +1,17 @@
 //! What the parts have in common: a few small drawings that more than one of them holds, so each is
 //! written once. `styles/pattern/mzizi-parts.css` draws them.
 
+use mzizi_core::Error;
 use mzizi_core::json::fill;
 use mzizi_core::number::Decimal;
+use mzizi_resilience::section_error::{self, State};
 
 use crate::components::avatar::{self, AvatarSize};
+use crate::components::empty::EmptyLook;
 use crate::components::markdown_renderer::{MarkdownLinks, safe_link};
 use crate::components::site_icon;
+use crate::components::state_message::{self, StateKind};
+use crate::draw::Given;
 use crate::node::Node;
 
 /// An element with a `data-slot` round these.
@@ -191,6 +196,144 @@ pub fn loading(tag: &'static str, slot: &str, label: &str, lines: usize) -> Node
         ],
         inside,
     )
+}
+
+/// Whether what a part draws is here.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum PartState {
+    /// It is, or there is none.
+    #[default]
+    Ready,
+    /// It is on its way.
+    Loading,
+    /// The request went wrong.
+    Failed,
+    /// There is no such thing.
+    Missing,
+}
+
+/// What a part says in place of what it draws: that there is none, that it is on its way, or that it
+/// didn't come. It stands inside the part, which keeps its own frame and its own name.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Instead {
+    /// Whether it is here.
+    pub state: PartState,
+    /// What the part is called in "<label> couldn't load".
+    pub label: String,
+    /// The page's own path, to ask again. With none there is no link.
+    pub retry_href: String,
+    /// Said where there is none.
+    pub empty_title: String,
+    /// A line under that: what to do next.
+    pub empty_message: Option<String>,
+    /// Said while it is on its way.
+    pub loading: String,
+    /// In place of "<label> couldn't load" or "<label> isn't here".
+    pub failed: Option<String>,
+    /// What a person can do about it, in place of the usual words.
+    pub failed_message: Option<String>,
+    /// The words of the link that asks again.
+    pub retry: String,
+}
+
+impl Instead {
+    /// For a part with this name.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            state: PartState::Ready,
+            label: label.into(),
+            retry_href: String::new(),
+            empty_title: "Nothing here yet".to_owned(),
+            empty_message: None,
+            loading: "Loading".to_owned(),
+            failed: None,
+            failed_message: None,
+            retry: "Try again".to_owned(),
+        }
+    }
+
+    /// As a host that is not Rust gives it, by the names the contracts share.
+    ///
+    /// # Errors
+    ///
+    /// There is no such state.
+    pub fn read(given: Given<'_>, label: &str) -> Result<Self, Error> {
+        let own = Self::new(label);
+        let say = given.of("words");
+        Ok(Self {
+            state: match given.text("state").as_deref() {
+                _ if given.is("loading") => PartState::Loading,
+                None => PartState::Ready,
+                Some("failed") => PartState::Failed,
+                Some("missing") => PartState::Missing,
+                Some(other) => return Err(Error::new(format!("state can't be \"{other}\""))),
+            },
+            label: given.text_or("label", own.label),
+            retry_href: given.text_or("retryHref", own.retry_href),
+            empty_title: given.text_or("emptyTitle", own.empty_title),
+            empty_message: given.text("emptyMessage"),
+            loading: say.text_or("loading", own.loading),
+            failed: say.text("failed"),
+            failed_message: say.text("failedMessage"),
+            retry: say.text_or("retry", own.retry),
+        })
+    }
+
+    /// What is said, or nothing where the part has something to draw.
+    #[must_use]
+    pub fn node(&self, none: bool) -> Option<Node> {
+        let say = |kind, title: &str, message: Option<String>, children| {
+            state_message::node(&state_message::RenderProps {
+                kind,
+                title: Some(title.to_owned()),
+                message,
+                level: 3,
+                look: EmptyLook::Plain,
+                children,
+                ..state_message::RenderProps::default()
+            })
+        };
+        let failed = |kind, state| {
+            let usual = section_error::words(&self.label, state, 0);
+            let again = address(&self.retry_href)
+                .filter(|_| state == State::Failed)
+                .map(|href| {
+                    Node::element(
+                        "a",
+                        &[
+                            ("href", href.as_str()),
+                            ("data-slot", "button"),
+                            ("data-variant", "outline"),
+                            ("data-size", "sm"),
+                        ],
+                        vec![Node::text(self.retry.as_str())],
+                    )
+                });
+            say(
+                kind,
+                self.failed.as_deref().unwrap_or(&usual.title),
+                Some(
+                    self.failed_message
+                        .clone()
+                        .unwrap_or_else(|| usual.message.to_owned()),
+                ),
+                again.into_iter().collect(),
+            )
+        };
+        match self.state {
+            PartState::Loading => Some(say(StateKind::Loading, &self.loading, None, vec![])),
+            PartState::Failed => Some(failed(StateKind::Error, State::Failed)),
+            PartState::Missing => Some(failed(StateKind::Missing, State::Missing)),
+            PartState::Ready if none => Some(say(
+                StateKind::Empty,
+                &self.empty_title,
+                self.empty_message.clone(),
+                vec![],
+            )),
+            PartState::Ready => None,
+        }
+    }
 }
 
 #[cfg(test)]

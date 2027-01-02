@@ -3,13 +3,28 @@
  * DetailPanel — one record as a description list, with an optional
  * read-only "full record" disclosure and an actions slot. Used for a
  * selected row beside a DataTable, and for single-record sections.
+ *
+ * 1.1: with nothing known (`emptyTitle`, `emptyMessage`), while the record is on
+ * its way (`loading`) and when it didn't come (`state`, `label`, `retryHref`), the
+ * card keeps its title and says so in place of the list. `words` holds the few
+ * words that are not the app's data, for another language.
  */
+import { insteadOf, type InsteadWords, type SectionErrorState } from "./section-error";
+import { appButtonVariants } from "./ui-variants";
 import Card from "./app-card.astro";
+import StateMessage from "./app-state-message.astro";
 
 export interface DetailItem {
   label: string;
   value: string | null | undefined;
   mono?: boolean;
+}
+/** The few words that are not the app's data. */
+export interface DetailPanelWords extends InsteadWords {
+  /** Said for an item with no value. */
+  notSet?: string;
+  /** The name of the disclosure of the whole record. */
+  record?: string;
 }
 interface Props {
   title: string;
@@ -20,8 +35,23 @@ interface Props {
   /** Shown as formatted JSON under a "Full record" disclosure. */
   record?: unknown;
   id?: string;
+  /** It is on its way: lines stand in for it. */
+  loading?: boolean;
+  /** The request went wrong, or there is no such thing. */
+  state?: SectionErrorState;
+  /** What it is called in "<label> couldn't load". */
+  label?: string;
+  /** Where the link to try again leads: the page's own path. With none there is no link. */
+  retryHref?: string;
+  /** Said where there is none. */
+  emptyTitle?: string;
+  /** A line under that: what to do next. */
+  emptyMessage?: string;
+  /** The few words that are not the app's data, for another language. */
+  words?: DetailPanelWords;
 }
-const { title, level = 2, description, items, record, id } = Astro.props;
+const { title, level = 2, description, items, record, id, words = {}, label = title, ...about } = Astro.props;
+const instead = insteadOf({ ...about, label }, words, items.length === 0 && record === undefined && !Astro.slots.has("default"));
 const Heading = level === 2 ? "h2" : "h3";
 const headingId = `${id ?? "detail"}-title`;
 ---
@@ -32,27 +62,37 @@ const headingId = `${id ?? "detail"}-title`;
       <Heading id={headingId} class="text-h6 font-semibold">{title}</Heading>
       {description && <p class="text-body-sm text-muted-foreground">{description}</p>}
     </div>
-    <dl class="divide-y divide-border">
-      {
-        items.map((item) => (
-          <div class="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6">
-            <dt class="text-body-sm font-medium text-muted-foreground">{item.label}</dt>
-            <dd class={item.mono ? "font-mono text-caption" : "text-body-sm"}>
-              {item.value ? (
-                item.value
-              ) : (
-                <span class="text-muted-foreground">Not set</span>
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    {
+      instead ? (
+        <div class="px-4 py-3">
+          <StateMessage kind={instead.kind} title={instead.title} message={instead.message} level={3} look="plain">
+            {instead.retry && (
+              <a href={instead.retry.href} class={appButtonVariants({ variant: "outline", size: "sm" })}>{instead.retry.text}</a>
+            )}
+          </StateMessage>
+        </div>
+      ) : items.length > 0 && (
+        <dl class="divide-y divide-border">
+          {items.map((item) => (
+            <div class="grid gap-control-between px-4 py-2.5 @lg:grid-cols-[11rem_minmax(0,1fr)] @lg:gap-6">
+              <dt class="text-body-sm font-medium text-muted-foreground">{item.label}</dt>
+              <dd class={item.mono ? "font-mono text-caption" : "text-body-sm"}>
+                {item.value ? (
+                  item.value
+                ) : (
+                  <span class="text-muted-foreground">{words.notSet ?? "Not set"}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
     <slot />
     {
       record !== undefined && (
         <details class="border-t border-border px-4 py-2">
-          <summary class="min-h-control-sm cursor-pointer py-1.5 text-body-sm font-medium pointer-coarse:min-h-touch-min">Full record</summary>
+          <summary class="min-h-control-sm cursor-pointer py-1.5 text-body-sm font-medium pointer-coarse:min-h-touch-min">{words.record ?? "Full record"}</summary>
           <pre class="mt-3 max-h-[32.0625rem] overflow-auto rounded-md bg-muted p-container-dense font-mono text-body-sm whitespace-pre-wrap break-all">{JSON.stringify(record, null, 2)}</pre>
         </details>
       )

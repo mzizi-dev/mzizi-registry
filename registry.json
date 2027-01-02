@@ -1165,7 +1165,7 @@
       "categories": ["app", "primitives"],
       "dependencies": [],
       "description": "A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways. Cells are data, never markup; a cell can be a person (avatar, name, secondary line), and rows can carry their own actions (links or small POST forms, one inline or several in a <details> menu) that work without script.",
-      "docs": "Use it for: A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways (Mzizi Dashboard Standard).\nIncludes: Cell text is escaped: a row cannot inject markup., An empty cell shows a dash to the eye and \"none\" to a screen reader., A cell with `current` marks its row aria-current=\"true\"., A cell with `tone` is a status pill (data-slot=\"status\", data-tone) in a fixed status colour: success malachite, warning gold, info cobalt, accent terracotta, premium tanzanite, neutral muted. Its text is escaped like any cell's. `tone` wins over `badge`., Filtering and paging are server-side (`@bundu/ui/lib/table`); pair with FilterBar or Toolbar and Pagination., A `person` cell: an avatar (image, or initials) beside the name and a secondary line., `actions` per row, keyed by rowKey: one action is a button in the row, more are a <details> menu; each is a link or a small form, so it works with no script. Destructive actions are listed last..\nAccessibility: <caption> always present., Phone card labels are aria-hidden duplicates of the headers., aria-current=\"true\" on the current row., Row actions are named for their row (\"Actions for Tendai Moyo\")..\nInstall: npx @nyuchi/mzizi-cli add app-data-table",
+      "docs": "Use it for: A real <table> with a caption and scoped headers, that becomes one card per row on narrow screens so a phone never scrolls sideways (Mzizi Dashboard Standard).\nIncludes: Cell text is escaped: a row cannot inject markup., An empty cell shows a dash to the eye and \"none\" to a screen reader., A cell with `current` marks its row aria-current=\"true\"., A cell with `tone` is a status pill (data-slot=\"status\", data-tone) in a fixed status colour: success malachite, warning gold, info cobalt, accent terracotta, premium tanzanite, neutral muted. Its text is escaped like any cell's. `tone` wins over `badge`., Filtering and paging are server-side (`@bundu/ui/lib/table`); pair with FilterBar or Toolbar and Pagination., A `person` cell: an avatar (image, or initials) beside the name and a secondary line., `actions` per row, keyed by rowKey: one action is a button in the row, more are a <details> menu; each is a link or a small form, so it works with no script. Destructive actions are listed last., With none, while it is on its way and when it didn't come, it says so in its own frame (`loading`, `state`, `label`, `retryHref`, `emptyTitle`, `emptyMessage`), and never draws an empty one..\nAccessibility: <caption> always present., Phone card labels are aria-hidden duplicates of the headers., aria-current=\"true\" on the current row., Row actions are named for their row (\"Actions for Tendai Moyo\")..\nInstall: npx @nyuchi/mzizi-cli add app-data-table",
       "files": [
         {
           "path": "components/registry/n2-primitives/app-data-table.tsx",
@@ -1189,7 +1189,8 @@
           "A cell with `tone` is a status pill (data-slot=\"status\", data-tone) in a fixed status colour: success malachite, warning gold, info cobalt, accent terracotta, premium tanzanite, neutral muted. Its text is escaped like any cell's. `tone` wins over `badge`.",
           "Filtering and paging are server-side (`@bundu/ui/lib/table`); pair with FilterBar or Toolbar and Pagination.",
           "A `person` cell: an avatar (image, or initials) beside the name and a secondary line.",
-          "`actions` per row, keyed by rowKey: one action is a button in the row, more are a <details> menu; each is a link or a small form, so it works with no script. Destructive actions are listed last."
+          "`actions` per row, keyed by rowKey: one action is a button in the row, more are a <details> menu; each is a link or a small form, so it works with no script. Destructive actions are listed last.",
+          "With none, while it is on its way and when it didn't come, it says so in its own frame (`loading`, `state`, `label`, `retryHref`, `emptyTitle`, `emptyMessage`), and never draws an empty one."
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -1200,6 +1201,8 @@
       },
       "name": "app-data-table",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-state-message",
+        "https://api.mzizi.dev/v1/ui/section-error",
         "https://api.mzizi.dev/v1/ui/site-icon",
         "https://api.mzizi.dev/v1/ui/ui-utils",
         "https://api.mzizi.dev/v1/ui/ui-variants"
@@ -1212,7 +1215,7 @@
       "categories": ["app", "primitives"],
       "dependencies": [],
       "description": "One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions. Used beside a DataTable and for single-record sections.",
-      "docs": "Use it for: One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions (Mzizi Dashboard Standard).\nIncludes: A <section> labelled by its heading., Empty values read \"Not set\"., The record is text in a <pre>, never markup..\nAccessibility: aria-labelledby to the heading..\nInstall: npx @nyuchi/mzizi-cli add app-detail-panel",
+      "docs": "Use it for: One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions (Mzizi Dashboard Standard).\nIncludes: A <section> labelled by its heading., Empty values read \"Not set\"., The record is text in a <pre>, never markup., With none, while it is on its way and when it didn't come, it says so in its own frame (`loading`, `state`, `label`, `retryHref`, `emptyTitle`, `emptyMessage`), and never draws an empty one..\nAccessibility: aria-labelledby to the heading..\nInstall: npx @nyuchi/mzizi-cli add app-detail-panel",
       "files": [
         {
           "path": "components/registry/n2-primitives/app-detail-panel.tsx",
@@ -1227,7 +1230,8 @@
         "features": [
           "A <section> labelled by its heading.",
           "Empty values read \"Not set\".",
-          "The record is text in a <pre>, never markup."
+          "The record is text in a <pre>, never markup.",
+          "With none, while it is on its way and when it didn't come, it says so in its own frame (`loading`, `state`, `label`, `retryHref`, `emptyTitle`, `emptyMessage`), and never draws an empty one."
         ],
         "hasDemo": false,
         "owner": "mzizi",
@@ -1238,6 +1242,8 @@
       },
       "name": "app-detail-panel",
       "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-state-message",
+        "https://api.mzizi.dev/v1/ui/section-error",
         "https://api.mzizi.dev/v1/ui/ui-utils",
         "https://api.mzizi.dev/v1/ui/ui-variants"
       ],
@@ -13786,7 +13792,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "The Mzizi look of what is counted and what is in order: a table, a bar chart, one figure, a place on a leaderboard, the days of a timeline, and when or where something is.",
+      "description": "The Mzizi look of what is counted and what is in order: a table, the rows a person works with, one record, a bar chart, one figure, a place on a leaderboard, the days of a timeline, and when or where something is.",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-data-styles.css",

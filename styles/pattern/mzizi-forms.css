@@ -19,7 +19,7 @@
  *   --mineral-cobalt --mineral-copper --mineral-gold --mineral-malachite
  *   --mineral-sodalite --mineral-tanzanite --mineral-terracotta --muted --muted-foreground
  *   --primary --primary-foreground --r-full --r-lg --r-sm --r-xs --ring --secondary
- *   --size-field --size-field-sm --space-card --space-control-gap --space-field-x
+ *   --size-control --size-field --size-field-sm --space-card --space-control-gap --space-field-x
  *   --space-label-gap --status-warning --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
@@ -346,7 +346,10 @@ label[data-choice]:not([class]) {
   align-items: center;
   gap: 0.5625rem;
   /* On a phone the buttons share the width of the form. */
-  @container mzizi-form (max-width: 26.25rem) { & > * { flex: 1 1 8.75rem; } }
+  @container mzizi-form (max-width: 26.25rem) {
+    & > * { flex: 1 1 8.75rem; min-width: 0; max-width: 100%; }
+    & > [data-slot="button"] { height: auto; min-height: var(--size-control); padding-block: 0.4375rem; white-space: normal; } /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+  }
 }
 
 /* ── Stars ────────────────────────────────────────────────────────────────── */

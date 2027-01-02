@@ -18,10 +18,17 @@
  * hidden `fields`), so it works with no script; `destructive` marks one that
  * removes something (its label says what; it is drawn in the destructive
  * colour and listed last; pair it with ConfirmAction).
+ *
+ * 1.3: with no rows (`emptyTitle`, `emptyMessage`), while they are on their way
+ * (`loading`) and when they didn't come (`state`, `label`, `retryHref`), the table
+ * keeps its caption and its columns and says so in one cell across them. `words`
+ * holds the few words that are not the app's data, for another language.
  */
 import type { BadgeVariant, StatusTone } from "./ui-variants";
 import { appButtonVariants, statusToneClasses } from "./ui-variants";
+import { insteadOf, type InsteadWords, type SectionErrorState } from "./section-error";
 import Badge from "./badge.astro";
+import StateMessage from "./app-state-message.astro";
 import Icon from "./site-icon.astro";
 import { cn, initialsOf } from "./ui-utils";
 
@@ -59,6 +66,15 @@ export interface Column {
   /** Hidden visually on narrow screens' card view (still in the table). */
   primary?: boolean;
 }
+/** The few words that are not the app's data. */
+export interface DataTableWords extends InsteadWords {
+  /** Said for an empty cell, to a screen reader. */
+  none?: string;
+  /** The name of the column of actions. */
+  actions?: string;
+  /** The name of a row's menu; `{row}` is the row's own name. */
+  actionsFor?: string;
+}
 interface Props {
   caption: string;
   /** Show the caption to sighted readers too (default: screen readers only). */
@@ -69,9 +85,24 @@ interface Props {
   rowKey?: string;
   /** Each row's actions, keyed by its `rowKey` text. */
   actions?: Record<string, RowAction[]>;
+  /** It is on its way: lines stand in for it. */
+  loading?: boolean;
+  /** The request went wrong, or there is no such thing. */
+  state?: SectionErrorState;
+  /** What it is called in "<label> couldn't load". */
+  label?: string;
+  /** Where the link to try again leads: the page's own path. With none there is no link. */
+  retryHref?: string;
+  /** Said where there is none. */
+  emptyTitle?: string;
+  /** A line under that: what to do next. */
+  emptyMessage?: string;
+  /** The few words that are not the app's data, for another language. */
+  words?: DataTableWords;
 }
-const { caption, showCaption = false, columns, rows, rowKey, actions = {} } = Astro.props;
-const hasActions = Object.values(actions).some((list) => list.length > 0);
+const { caption, showCaption = false, columns, rows, rowKey, actions = {}, words = {}, label = "This list", ...about } = Astro.props;
+const instead = insteadOf({ ...about, label }, words, rows.length === 0);
+const hasActions = !instead && Object.values(actions).some((list) => list.length > 0);
 const itemClasses = (destructive?: boolean) =>
   cn(
     "flex min-h-control-sm w-full items-center rounded-sm px-3.5 text-start text-body-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-touch-min",
@@ -85,7 +116,7 @@ const asObject = (cell: Cell): CellObject | null => {
 ---
 
 <div class="overflow-hidden rounded-md shadow-soft bg-card" data-slot="data-table">
-  <table class="w-full border-collapse text-body-sm">
+  <table aria-busy={instead?.kind === "loading" ? "true" : undefined} class="w-full border-collapse text-body-sm">
     <caption class={showCaption ? "px-3.5 py-2 text-start text-caption text-muted-foreground" : "sr-only"}>{caption}</caption>
     <thead class="hidden border-b border-border bg-surface-muted md:table-header-group">
       <tr>
@@ -98,14 +129,27 @@ const asObject = (cell: Cell): CellObject | null => {
         }
         {hasActions && (
           <th scope="col" class="h-9 px-3.5 text-end">
-            <span class="sr-only">Actions</span>
+            <span class="sr-only">{words.actions ?? "Actions"}</span>
           </th>
         )}
       </tr>
     </thead>
     <tbody class="divide-y divide-border">
       {
-        rows.map((row) => {
+        instead && (
+          <tr>
+            <td colspan={columns.length} data-slot="table-instead" class="px-3.5 py-2.5">
+              <StateMessage kind={instead.kind} title={instead.title} message={instead.message} level={3} look="plain">
+                {instead.retry && (
+                  <a href={instead.retry.href} class={appButtonVariants({ variant: "outline", size: "sm" })}>{instead.retry.text}</a>
+                )}
+              </StateMessage>
+            </td>
+          </tr>
+        )
+      }
+      {
+        (instead ? [] : rows).map((row) => {
           const id = rowKey ? String((asObject(row[rowKey]) ?? { text: "" }).text) : undefined;
           const current = columns.some((c) => asObject(row[c.key])?.current);
           return (
@@ -125,7 +169,7 @@ const asObject = (cell: Cell): CellObject | null => {
                       {cell === null ? (
                         <span class="text-muted-foreground">
                           <span aria-hidden="true">—</span>
-                          <span class="sr-only">none</span>
+                          <span class="sr-only">{words.none ?? "none"}</span>
                         </span>
                       ) : cell.person ? (
                         <span data-slot="person" class="inline-flex min-w-0 items-center gap-2.5 text-start">
@@ -170,6 +214,7 @@ const asObject = (cell: Cell): CellObject | null => {
                   {(() => {
                     const list = [...(actions[id ?? ""] ?? [])].sort((a, b) => Number(!!a.destructive) - Number(!!b.destructive));
                     const name = asObject(row[columns[0]?.key ?? ""])?.text ?? "";
+                    const menu = (words.actionsFor ?? "Actions for {row}").replace("{row}", () => name);
                     if (list.length === 0) return null;
                     if (list.length === 1) {
                       const a = list[0]!;
@@ -193,9 +238,9 @@ const asObject = (cell: Cell): CellObject | null => {
                       <details data-slot="row-actions-menu" class="relative inline-block text-start">
                         <summary class="inline-flex h-control-sm cursor-pointer list-none items-center justify-center gap-2 rounded-sm px-3.5 text-body-sm font-medium outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min [&::-webkit-details-marker]:hidden">
                           <Icon name="more" class="h-4 w-4 shrink-0" />
-                          <span class="sr-only">Actions for {name}</span>
+                          <span class="sr-only">{menu}</span>
                         </summary>
-                        <ul role="list" aria-label={`Actions for ${name}`} class="absolute end-0 z-40 mt-1 grid min-w-44 gap-2 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg">
+                        <ul role="list" aria-label={menu} class="absolute end-0 z-40 mt-1 grid min-w-44 gap-2 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg">
                           {list.map((a) => (
                             <li>
                               {a.href ? (

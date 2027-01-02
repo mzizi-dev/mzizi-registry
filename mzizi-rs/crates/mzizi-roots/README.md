@@ -53,8 +53,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`&#38;` `&#60;` `&#62;` `&#34;` `&#39;`). It is the node shape of the Mzizi language's renderer
   (`compiler/src/render.rs` in `mzizi-dev/mzizi`), so a component written in Rust and one compiled
   from `.mz` produce the same tree.
-- **`components`**: the primitives, and the parts that stand alone. alert, app-form-field,
-  app-form-layout, app-money, app-notice,
+- **`components`**: the primitives, and the parts that stand alone. alert, app-data-table,
+  app-detail-panel, app-form-field, app-form-layout, app-money, app-notice,
   app-state-message (`state_message`), avatar, badge, button, calendar, card, chart, checkbox,
   device-code, docs-shell, empty, filter-bar, input, label, map-zoom, markdown-renderer,
   mzizi-alert-banner (`alert_banner`), mzizi-calendar, mzizi-chat-message (`chat_message`),

@@ -158,11 +158,11 @@
     {
       "name": "app/data-table",
       "title": "DataTable",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "file": "app/data-table.contract.json",
       "astro": "app-data-table",
       "tsx": "app-data-table",
-      "rs": null
+      "rs": "app-data-table"
     },
     {
       "name": "app/plan-summary",
@@ -212,11 +212,11 @@
     {
       "name": "app/detail-panel",
       "title": "DetailPanel",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/detail-panel.contract.json",
       "astro": "app-detail-panel",
       "tsx": "app-detail-panel",
-      "rs": null
+      "rs": "app-detail-panel"
     },
     {
       "name": "app/form-layout",

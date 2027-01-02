@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/detail-panel",
   "title": "DetailPanel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "pattern",
   "summary": "One record as a titled description list, with an optional read-only \"Full record\" disclosure and actions. Used beside a DataTable and for single-record sections.",
@@ -14,7 +14,7 @@
       "since": "0.3.0"
     },
     "tsx": { "registry": "app-detail-panel", "identity": "contract" },
-    "rs": null,
+    "rs": { "registry": "app-detail-panel", "identity": "contract" },
     "related": ["mzizi-detail-layout"]
   },
   "props": [
@@ -55,6 +55,52 @@
       "type": "string",
       "required": false,
       "description": "The section's id; also prefixes the heading id."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The record is on its way: lines stand in for the list, and the title stays."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "The request for the record went wrong, or there is no such record. It is said in place of the list."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What the record is called in \"<label> couldn't load\". The title, unless it is given."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the link to try again leads: the page's own path. With none there is no link."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "Nothing here yet",
+      "description": "Said where nothing is known."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "A line under that: what to do next."
+    },
+    {
+      "name": "words",
+      "type": "{ notSet?: string; record?: string; loading?: string; failed?: string; failedMessage?: string; retry?: string }",
+      "required": false,
+      "default": {},
+      "description": "The few words that are not the app's data, for another language: \"Not set\", \"Full record\", \"Loading\", \"Try again\", and the two lines of the failed version."
     }
   ],
   "slots": [
@@ -71,7 +117,8 @@
   "behaviour": [
     "A <section> labelled by its heading.",
     "Empty values read \"Not set\".",
-    "The record is text in a <pre>, never markup."
+    "The record is text in a <pre>, never markup.",
+    "With nothing known, while the record is loading and when it failed, the card keeps its title and says so in place of the list."
   ],
   "states": {
     "default": {
@@ -94,6 +141,31 @@
       },
       "slots": {
         "actions": "<a href='/edit'>Edit</a>"
+      }
+    },
+    "empty": {
+      "description": "Nothing is known yet.",
+      "props": {
+        "title": "Billing address",
+        "items": [],
+        "emptyTitle": "No address yet"
+      }
+    },
+    "loading": {
+      "description": "The record is on its way.",
+      "props": {
+        "title": "Ticket desk",
+        "items": [],
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for the record went wrong.",
+      "props": {
+        "title": "Ticket desk",
+        "items": [],
+        "state": "failed",
+        "retryHref": "/keys/1"
       }
     }
   },
@@ -144,6 +216,26 @@
       "say": "Each item is a dt/dd pair.",
       "select": "dl dt",
       "count": 2
+    },
+    {
+      "say": "With nothing known it says so, and draws no empty list.",
+      "state": "empty",
+      "select": "[data-slot=\"empty-state-title\"]",
+      "count": 1,
+      "text": "No address yet"
+    },
+    {
+      "say": "While the record is on its way a screen reader is told.",
+      "state": "loading",
+      "select": "[role=\"status\"]",
+      "count": 1
+    },
+    {
+      "say": "When the record didn't come the title stays, and it can be tried again.",
+      "state": "failed",
+      "select": "[role=\"alert\"] a[href=\"/keys/1\"]",
+      "count": 1,
+      "text": "Try again"
     }
   ]
 }

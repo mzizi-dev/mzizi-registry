@@ -7,6 +7,8 @@ pub const UNSTYLED: &[&str] = &[
     "app-account-panel",
     "app-bar-chart",
     "app-brand-mark",
+    "app-data-table",
+    "app-detail-panel",
     "app-form-field",
     "app-form-layout",
     "app-money",

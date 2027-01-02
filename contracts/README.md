@@ -68,13 +68,13 @@ Every format that exists is tested against the contract, here:
 | `app/info-tip`               | InfoTip              | N2   | 1.0.0   | `app-info-tip`              | `app-info-tip` (contract)            | —                                      |
 | `app/empty-state`            | EmptyState           | N2   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                                      |
 | `app/brand-mark`             | BrandMark            | N3   | 1.6.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | `app-brand-mark` (contract)            |
-| `app/data-table`             | DataTable            | N2   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                                      |
+| `app/data-table`             | DataTable            | N2   | 1.3.0   | `app-data-table`            | `app-data-table` (contract)          | `app-data-table` (contract)            |
 | `app/plan-summary`           | PlanSummary          | N3   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                                      |
 | `app/tier-status`            | TierStatus           | N3   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                                      |
 | `app/confirm-action`         | ConfirmAction        | N2   | 1.0.0   | `app-confirm-action`        | `app-confirm-action` (contract)      | —                                      |
 | `app/filter-bar`             | FilterBar            | N2   | 1.1.0   | `app-filter-bar`            | `app-filter-bar` (contract)          | —                                      |
 | `app/pagination`             | Pagination           | N2   | 1.1.0   | `app-pagination`            | `app-pagination` (contract)          | `app-pagination` (contract)            |
-| `app/detail-panel`           | DetailPanel          | N2   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)        | —                                      |
+| `app/detail-panel`           | DetailPanel          | N2   | 1.1.0   | `app-detail-panel`          | `app-detail-panel` (contract)        | `app-detail-panel` (contract)          |
 | `app/form-layout`            | FormLayout           | N2   | 1.2.0   | `app-form-layout`           | `app-form-layout` (contract)         | `app-form-layout` (contract)           |
 | `app/form-field`             | FormField            | N2   | 1.4.0   | `app-form-field`            | `app-form-field` (contract)          | `app-form-field` (contract)            |
 | `app/state-message`          | StateMessage         | N2   | 1.2.0   | `app-state-message`         | `app-state-message` (contract)       | `app-state-message` (contract)         |

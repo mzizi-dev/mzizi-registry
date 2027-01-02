@@ -19,12 +19,11 @@
 //! Mzizi next, once the language has: option types; calls from Rust; enum fields; parts inside parts.
 
 use mzizi_core::Error;
-use mzizi_core::json::{Json, digits};
 
 use super::textarea;
 use crate::draw::Given;
 use crate::node::{El, Node, el, render_to_string};
-use crate::parts::{Notes, given, icon, words};
+use crate::parts::{Notes, given, icon, plain, words};
 
 /// Which control answers the question.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -225,14 +224,6 @@ impl Default for RenderProps {
     }
 }
 
-/// A bound, which an app may write as a number or as text.
-fn bound(given: Given<'_>, name: &str) -> Option<String> {
-    match given.props.get(name) {
-        Json::Int(n) => Some(digits(*n)),
-        other => other.text().map(str::to_owned),
-    }
-}
-
 /// The props, from what an app that is not Rust gives, by the names in the contract.
 ///
 /// # Errors
@@ -261,9 +252,9 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         rows: given.count("rows")?.unwrap_or(own.rows),
         accept: given.text("accept"),
         multiple: given.is("multiple"),
-        min: bound(given, "min"),
-        max: bound(given, "max"),
-        step: bound(given, "step"),
+        min: plain(given.props.get("min")),
+        max: plain(given.props.get("max")),
+        step: plain(given.props.get("step")),
         wide: given.is("wide"),
         hint: given.text("hint"),
         error: given.text("error"),

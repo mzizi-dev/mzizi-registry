@@ -1,18 +1,25 @@
 /* GENERATED from styles/pattern/mzizi-data.css by `pnpm sets:generate`. Edit that file. */
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-data.css: the Mzizi look of what is counted and what is in order: a table,
- * a bar chart, one figure, a place on a leaderboard, the days of a timeline, and when
- * or where something is.
+ * the rows a person works with, one record, a bar chart, one figure, a place on a
+ * leaderboard, the days of a timeline, and when or where something is.
  *
- * It targets the attributes that table, app-bar-chart, stats-card,
+ * It targets the attributes that table, app-data-table, app-detail-panel, app-bar-chart, stats-card,
  * mzizi-leaderboard-row, mzizi-timeline and mzizi-meta-tile emit, and reads values only from
  * tokens.css. Load it once, after mzizi-parts.css.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
- *   --background --border --card --elevation-soft --foreground --fs-body --fs-body-lg
- *   --fs-h2 --fs-h3 --fs-h4 --fs-small --muted --muted-foreground --primary --r-full
- *   --radius-unit --ring --space-card --space-card-stack --target-floor
+ *   --background --border --border-control --card --destructive-text --elevation-lg
+ *   --elevation-soft --font-family-mono --foreground --fs-body --fs-body-lg --fs-h2
+ *   --fs-h3 --fs-h4 --fs-small --muted --muted-foreground --popover
+ *   --popover-foreground --primary --r-full --r-md --r-xs --radius-unit --ring
+ *   --size-control-sm --space-card --space-card-stack --status-danger-container
+ *   --status-danger-on-container --status-info-container --status-info-on-container
+ *   --status-neutral-container --status-neutral-on-container
+ *   --status-premium-container --status-premium-on-container
+ *   --status-success-container --status-success-on-container
+ *   --status-warning-container --status-warning-on-container --target-floor
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── A table ──────────────────────────────────────────────────────────────── */
@@ -77,6 +84,238 @@
     }
     & :is(tbody, tfoot) th { font-size: var(--fs-body); font-weight: 600; }
     & [data-slot="table-empty"] { display: block; text-align: center; }
+  }
+}
+
+/* ── The rows a person works with ─────────────────────────────────────────── */
+
+/* Each row is a card where the columns have no room beside each other. How much room they need goes by
+   how many there are: an em in the condition below is the size of text set here, which nothing is
+   written in. */
+[data-slot="data-table"]:not([class]) {
+  container: mzizi-rows / inline-size;
+  position: relative;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  &[data-room="some"] { font-size: 1.4rem; }
+  &[data-room="many"] { font-size: 1.95rem; }
+  & > table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: calc(var(--radius-unit) * 2);
+    background-color: var(--card);
+    box-shadow: var(--elevation-soft);
+    @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+  & :is(th, td) {
+    box-sizing: border-box;
+    min-width: 6.125rem;
+    height: 3.0625rem;
+    padding: 0.5625rem 0.875rem; /* mzizi-spacing-exempt: the lines of one row, which has a height of its own */
+    border-block-end: 1px solid var(--border);
+    font-weight: 400;
+    text-align: start;
+    overflow-wrap: anywhere;
+    &:first-child { min-width: 9.625rem; }
+    &[data-align="end"] { text-align: end; font-variant-numeric: tabular-nums; }
+  }
+  & thead th { height: auto; color: var(--muted-foreground); font-weight: 500; }
+  & tbody > tr:last-child > * { border-block-end: 0; }
+  & tbody > tr[aria-current] > * { background-color: color-mix(in oklab, var(--foreground) 5%, transparent); }
+  & tbody > tr:last-child > :first-child { border-end-start-radius: calc(var(--radius-unit) * 2); }
+  & tbody > tr:last-child > :last-child { border-end-end-radius: calc(var(--radius-unit) * 2); }
+  @media (hover: hover) { & tbody > tr:not(:has(> [data-slot="table-instead"])):hover > * { background-color: color-mix(in oklab, var(--foreground) 5%, transparent); } }
+  & tbody th :is([data-slot="cell-text"], [data-slot="cell-link"]) { font-weight: 500; }
+}
+[data-slot="data-table"]:not([class]) [data-slot="table-instead"] { padding-block: 0.875rem; }
+[data-slot="cell-label"] { display: none; color: var(--muted-foreground); }
+[data-slot="cell-value"] { min-width: 0; }
+[data-slot="cell-sub"] { display: block; color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 400; }
+[data-slot="cell-none"] { color: var(--muted-foreground); }
+[data-slot="cell-mono"] { font-family: var(--font-family-mono); }
+[data-slot="cell-link"] {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.1875rem;
+  &:hover { text-decoration-color: currentColor; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--r-xs); }
+  /* Room to press above and under the words, which stay where they are. A finger needs more of it than a mouse. */
+  padding-block: max(0px, calc((var(--target-floor) - 1lh) / 2));
+}
+[data-slot="person"] { display: flex; align-items: center; gap: 0.5625rem; min-width: 0; }
+[data-slot="person-words"] { min-width: 0; }
+/* A status has its word, so its colour only says it again. */
+[data-slot="status"][data-tone]:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 1.5rem;
+  padding: 0.0625rem 0.5625rem; /* mzizi-spacing-exempt: a word or two in a pill that sits in a line of text */
+  border-radius: var(--r-full);
+  background-color: var(--status-neutral-container);
+  color: var(--status-neutral-on-container);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  /* A word or two stays on one line in a column; on a card it has the whole width to wrap in. */
+  td > [data-slot="cell-value"] > & { white-space: nowrap; }
+  &[data-tone="success"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  &[data-tone="warning"] { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+  &[data-tone="info"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  &[data-tone="accent"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  &[data-tone="premium"] { background-color: var(--status-premium-container); color: var(--status-premium-on-container); }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+td[data-slot="row-actions"]:not([class]) { text-align: end; & > form { margin: 0; } & [data-slot="button"] { white-space: nowrap; } }
+[data-slot="row-actions-menu"]:not([class]) {
+  position: relative;
+  display: inline-block;
+  text-align: start;
+  & > summary {
+    display: grid;
+    place-items: center;
+    width: max(2.25rem, var(--target-floor));
+    height: max(2.25rem, var(--target-floor));
+    border-radius: var(--r-full);
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 8%, transparent); }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    & > svg { width: 1.3125rem; height: 1.3125rem; }
+  }
+  & > ul {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 12.25rem;
+    max-width: min(20rem, 80vw);
+    margin: 0;
+    padding: 0.4375rem; /* mzizi-spacing-exempt: each item has an inset of its own */
+    border-radius: calc(var(--radius-unit) * 2);
+    background-color: var(--popover);
+    box-shadow: var(--elevation-soft), var(--elevation-lg);
+    @media (forced-colors: active) { outline: 1px solid; }
+    color: var(--popover-foreground);
+    font-size: var(--fs-body);
+    list-style: none;
+  }
+  & form { margin: 0; }
+  & li :is(a, button) {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: max(2.25rem, var(--target-floor));
+    margin: 0;
+    padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: one line in a row with a height of its own */
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &:hover { background-color: color-mix(in oklab, var(--foreground) 8%, transparent); }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+    &[data-destructive] { color: var(--destructive-text); }
+  }
+}
+@container mzizi-rows (max-width: 30em) {
+  [data-slot="data-table"]:not([class]) {
+    & > table, & caption, & tbody, & tr, & :is(th, td) { display: block; }
+    & :is(th, td):first-child { min-width: 0; }
+    & > table { background: none; box-shadow: none; @media (forced-colors: active) { outline: 0; } }
+    & thead { position: absolute; width: 1px; height: 1px; /* mzizi-spacing-exempt: the screen-reader-only clip, never drawn */ overflow: hidden; clip-path: inset(50%); }
+    /* One card under the other on a phone, and two beside each other where many columns fold on a wide screen. */
+    & tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.5625rem; }
+    & tbody > tr {
+      position: relative;
+      padding: 0.875rem;
+      border-radius: calc(var(--radius-unit) * 2);
+      background-color: var(--card);
+      box-shadow: var(--elevation-soft);
+      @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+      & > *, &:hover > *, &[aria-current] > * { min-width: 0; height: auto; border: 0; background: none; text-align: start; }
+      &[aria-current] { box-shadow: 0 0 0 1px var(--border-control), var(--elevation-soft); }
+      /* Two lines of a name stay clear of the button in the corner. */
+      &:has([data-slot="row-actions-menu"]) > th { padding-inline-end: 2.625rem; }
+    }
+    & tbody th { padding: 0 0 0.4375rem; font-size: var(--fs-body); & :is([data-slot="cell-text"], [data-slot="cell-link"]) { font-weight: 600; } } /* mzizi-spacing-exempt: the card has the inset */
+    & tbody th:only-child { padding: 0; } /* mzizi-spacing-exempt: the card has the inset */
+    /* The name of the column and its cell, on one line until they have to be two. */
+    & tbody > tr > td:not([data-slot]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.875rem; padding: 0.1875rem 0; } /* mzizi-spacing-exempt: the card has the inset */
+    & [data-slot="cell-label"] { display: block; }
+    & td > [data-slot="cell-value"] > [data-slot="status"] { white-space: normal; }
+    & tr:has(> [data-slot="table-instead"]) { grid-column: 1 / -1; }
+    & [data-slot="table-instead"] { padding: 0; } /* mzizi-spacing-exempt: the card has the inset */
+    & td[data-slot="row-actions"] {
+      padding: 0.5625rem 0 0; /* mzizi-spacing-exempt: the card has the inset */
+      &:empty { display: none; }
+      &:has(> [data-slot="row-actions-menu"]) { position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; padding: 0; } /* mzizi-spacing-exempt: a button in the corner, whose dots line up with the words */
+      & [data-slot="button"] { width: 100%; height: auto; min-height: var(--size-control-sm); padding-block: 0.4375rem; white-space: normal; } /* mzizi-spacing-exempt: a control's block inset, and the floor is for the inline one */
+    }
+  }
+}
+
+/* ── One record ───────────────────────────────────────────────────────────── */
+
+[data-slot="detail-panel"]:not([class]) {
+  container: mzizi-detail / inline-size;
+  min-width: 0;
+  & [data-slot="card-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); line-height: 1.5; }
+  & [data-slot="card-description"] { margin: 0; }
+  & [data-slot="card-content"] > * + * { margin-block-start: 0.875rem; }
+}
+[data-slot="detail-list"] {
+  margin: 0;
+  & > div {
+    display: grid;
+    gap: 0.1875rem 1.3125rem; /* mzizi-spacing-exempt: a name and its value are one thing */
+    padding-block: 0.5625rem;
+    border-block-end: 1px solid var(--border);
+    &:first-child { padding-block-start: 0; } /* mzizi-spacing-exempt: the title above has the gap */
+    &:last-child { padding-block-end: 0; border-block-end: 0; } /* mzizi-spacing-exempt: the card has the inset */
+  }
+  & dt { color: var(--muted-foreground); font-size: var(--fs-small); }
+  & dd { min-width: 0; margin: 0; overflow-wrap: anywhere; &[data-mono] { font-family: var(--font-family-mono); font-size: var(--fs-small); } }
+  @container mzizi-detail (min-width: 30rem) { & > div { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; } }
+}
+[data-slot="detail-none"] { color: var(--muted-foreground); }
+[data-slot="detail-record"]:not([class]) {
+  min-width: 0;
+  & > summary {
+    box-sizing: border-box;
+    min-height: var(--target-floor);
+    padding-block: max(0.1875rem, (var(--target-floor) - 1lh) / 2); /* mzizi-spacing-exempt: one line with a height of its own */
+    font-weight: 500;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--r-xs); }
+  }
+  & > pre {
+    max-height: 32rem;
+    margin: 0.5625rem 0 0;
+    padding: 0.875rem;
+    border-radius: calc(var(--radius-unit) * 1.5);
+    background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+    font-family: var(--font-family-mono);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   }
 }
 

@@ -319,13 +319,17 @@ Refs #978, #973. Owner, 2027-01-01: one build for each part. No app in the organ
 - **An amount in Astro** is written for English, Shona and Ndebele readers. Any other language shows the code and spaces, as in `EUR 1 234.50`, where the browser's own rules were used before.
 - **Breaking, in Rust:** `device_code::RenderProps::new` takes the time now, its own QR code is gone for `qr_code`, and `status_badge_variants` and `STATUS_BADGE_STATUSES` are gone. `device_code` no longer needs the `ui` feature, which is empty and stays so that nothing that names it breaks.
 
-### Added — the form parts of a console have a Rust build (2027-01-02, #401)
+### Added — four parts of a console have a Rust build (2027-01-02, #401)
 
-Refs #401. Both keep their names and their contracts, and a Rust, an Astro and a React app can ask for them by name. They are plain forms that post, and need no script.
+Refs #401. All four keep their names and their contracts, and a Rust, an Astro and a React app can ask for them by name. They are plain links and forms, and need no script.
 
 - **`app-form-field`** (contract 1.4.0): a question with its control, its hint and its error, for all seven controls. Two new words in every build: `requiredLabel`, which was always "(required)", and `empty`, which a select or a group says where there is nothing to choose from.
 - **`app-form-layout`** (contract 1.2.0): a form in a soft card. Two fields stand beside each other where each has 17.5rem, at any size of text, and one under the other on a phone, where the buttons share the width. `errorTitle` is the words above the error.
-- **`styles/pattern/mzizi-forms.css`** draws both. What is read only has a quiet fill and words at full strength.
+- **`app-data-table`** (contract 1.3.0): rows with their cells, a person's picture, a status and what can be done with each. A row becomes a card where its columns have no room, by the room the table has and not the size of the screen, so a table in a narrow column folds too. A screen reader still hears a table.
+- **`app-detail-panel`** (contract 1.1.0): one record in a soft card. Each name stands beside its value, or above it where there is less room.
+- **New in every build of both:** `loading`, `state` with `label` and `retryHref`, and `emptyTitle` with `emptyMessage`. With nothing to show, while it is on its way and when it didn't come, the part keeps its name and its frame and says so, where it drew an empty frame before. `words` holds the few words that are not the app's data. An app that copied the React or Astro build gets `app-state-message` and `section-error` with it when it installs it again.
+- **`section-error`** has `insteadOf`, which gives those words to a part that draws a list or a record. `mzizi_roots::kit::Instead` is the same in Rust.
+- **`styles/pattern/mzizi-forms.css`** draws the form parts, and `mzizi-data.css` the table and the panel. In a form, what is read only has a quiet fill and words at full strength.
 
 ## [4.87.0] - 2027-01-01
 
