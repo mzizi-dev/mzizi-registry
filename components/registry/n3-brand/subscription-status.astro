@@ -1,0 +1,41 @@
+---
+/**
+ * SubscriptionStatus — how a person's plan is doing, in words and a picture: on
+ * trial, active, a payment due, on hold, cancelled or ended, with the date that
+ * matters next. One rule: a plan nobody could check is never shown as ended,
+ * because a person who reads "ended" pays for a second one. A word that is no
+ * state is that one, for the same reason.
+ *
+ * `app/plan-summary` says what the plan is and costs; this says how it is doing
+ * and what to do. The app says which of its provider's answers is which state.
+ *
+ * The date is two texts, one for machines and one for the reader, because only
+ * the app knows the reader's time zone.
+ *
+ * The markup is the Rust build's own (`subscription-status.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once. Slot `actions`: what a person
+ * can do next.
+ */
+import { draw, filled } from "./mzizi-part";
+import type { SubscriptionState } from "./payment-parts";
+
+interface Props {
+  state: SubscriptionState;
+  /** The heading, in the reader's language. Without it, the state's own in English. */
+  title?: string;
+  /** The sentence under it. Without it, the state's own in English; "" for none. */
+  message?: string;
+  /** The date that matters next, for machines: an ISO 8601 date. */
+  date?: string;
+  /** The same date for the reader. The date is drawn when both are given. */
+  dateText?: string;
+  /** The word beside it. Without it, the state's own in English. */
+  dateLabel?: string;
+  /** The id the heading's is built from. */
+  id?: string;
+  headingLevel?: 2 | 3 | 4;
+}
+const html = draw("subscription-status", Astro.props, await filled(Astro.slots, ["actions"]));
+---
+
+<Fragment set:html={html} />

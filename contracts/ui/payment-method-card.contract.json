@@ -1,0 +1,229 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/payment-method-card",
+  "title": "PaymentMethodCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "primitive",
+  "summary": "A way to pay that a person has saved: its name, enough of its number to know it by, what is wrong with it if anything, and whether it is the one used first. It names no provider and has no place for a whole card or account number.",
+  "implementations": {
+    "astro": {
+      "registry": "payment-method-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PaymentMethodCard.astro",
+      "since": "2.12.0"
+    },
+    "tsx": {
+      "registry": "payment-method-card",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "payment-method-card",
+      "identity": "contract"
+    },
+    "related": ["payment-method-picker"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Its name, as the person knows it."
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "required": false,
+      "description": "Enough of its number to know it by (\"Ends in 4242\"). Never the whole number."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "A glyph of the set."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "The address of the app's own picture for it, drawn in place of `icon`."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": "More about it, such as when it expires."
+    },
+    {
+      "name": "problem",
+      "type": "string",
+      "required": false,
+      "description": "What is wrong with it, such as that it has expired."
+    },
+    {
+      "name": "isDefault",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Whether it is the one used first."
+    },
+    {
+      "name": "defaultLabel",
+      "type": "string",
+      "required": false,
+      "default": "Default",
+      "description": "The word that says so."
+    }
+  ],
+  "slots": [
+    {
+      "name": "actions",
+      "description": "What a person can do with it: use it first, remove it. Name the method in each button (\"Remove Blue Bank card\"), because a list has several."
+    }
+  ],
+  "behaviour": [
+    "A group named by the method's name and the end of its number, so a list of several is told apart by ear.",
+    "`detail` is the app's words. A whole card or account number, an expiry with its security code, a PIN or a token has no place in it.",
+    "`problem` is said in words beside the method, not in colour alone.",
+    "An `image` address that is not a web address is not loaded; the icon is drawn, if there is one.",
+    "It changes nothing itself: a button that removes a method belongs in the app's own form.",
+    "It carries no class of its own: `styles/pattern/mzizi-payment.css` draws every build."
+  ],
+  "states": {
+    "default": {
+      "description": "A saved card, used first.",
+      "props": {
+        "label": "Blue Bank card",
+        "detail": "Ends in 4242",
+        "icon": "credit-card",
+        "note": "Expires April 2028",
+        "isDefault": true
+      },
+      "slots": {
+        "actions": "Remove Blue Bank card"
+      }
+    },
+    "problem": {
+      "description": "A saved card that has expired.",
+      "props": {
+        "label": "Green Bank card",
+        "detail": "Ends in 0119",
+        "icon": "credit-card",
+        "problem": "Expired in May 2026"
+      }
+    },
+    "bare": {
+      "description": "The least it has, with the app's own picture.",
+      "props": {
+        "label": "Mobile money",
+        "image": "/mobile-money.png"
+      }
+    },
+    "localised": {
+      "description": "Every word passed in, in Shona.",
+      "props": {
+        "label": "Kadhi reBlue Bank",
+        "detail": "Inoperera na4242",
+        "icon": "credit-card",
+        "isDefault": true,
+        "defaultLabel": "Inotanga"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group (named by the method and the end of its number)"],
+    "keyboard": ["What stands in `actions`."],
+    "focus": ["Not focusable of itself."],
+    "aria": [
+      "aria-label is the name and `detail`.",
+      "The picture is decorative."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.10"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--card",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius-unit",
+      "--space-card",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "The word that marks the one used first takes `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: server-rendered."
+  },
+  "responsive": [
+    "The actions go under the words where they do not fit beside them."
+  ],
+  "contract": "contract\n  slot is \"payment-method-card\"\n  uses payment-method-label\n  when default shows span \"Default\"\n  when problem shows span \"Expired in May 2026\"\n  when localised shows span \"Inotanga\"\nend",
+  "checks": [
+    {
+      "say": "A group named by the method and the end of its number.",
+      "select": "[data-slot=\"payment-method-card\"][role=\"group\"]",
+      "count": 1,
+      "attr": {
+        "aria-label": "Blue Bank card, Ends in 4242"
+      }
+    },
+    {
+      "say": "The one used first says so in a word.",
+      "select": "[data-default] > [data-slot=\"payment-tag\"]",
+      "count": 1,
+      "text": "Default"
+    },
+    {
+      "say": "The picture is decorative.",
+      "select": "[data-slot=\"payment-method-mark\"] svg[aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "What a person can do is a part of its own.",
+      "select": "[data-slot=\"payment-method-actions\"]",
+      "count": 1
+    },
+    {
+      "say": "What is wrong is in words.",
+      "state": "problem",
+      "select": "[data-problem] [data-slot=\"payment-method-problem\"]",
+      "count": 1,
+      "text": "Expired in May 2026"
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"payment-tag\"]",
+      "absent": true
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"payment-method-actions\"]",
+      "absent": true
+    },
+    {
+      "say": "What is not given is not drawn.",
+      "state": "bare",
+      "select": "[data-slot=\"payment-method-detail\"]",
+      "absent": true
+    },
+    {
+      "say": "The app's own picture has no words of its own.",
+      "state": "bare",
+      "select": "img[src=\"/mobile-money.png\"][alt=\"\"]",
+      "count": 1
+    }
+  ]
+}

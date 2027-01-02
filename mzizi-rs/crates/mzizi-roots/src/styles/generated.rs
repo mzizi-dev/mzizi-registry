@@ -78,6 +78,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("empty", &["mzizi-feedback"]),
     ("filter-bar", &["mzizi-actions", "mzizi-forms"]),
     ("input", &["mzizi-forms", "mzizi-profile", "classes"]),
+    ("invoice", &["mzizi-payment"]),
     ("label", &["mzizi-forms", "classes"]),
     ("lazy-section", &["mzizi-layout"]),
     ("map-zoom", &["mzizi-map"]),
@@ -139,9 +140,11 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("mzizi-user-card", &["classes"]),
     ("mzizi-verified-badge", &["mzizi-profile"]),
     ("order-summary", &["mzizi-payment"]),
+    ("payment-method-card", &["mzizi-payment"]),
     ("payment-method-picker", &["mzizi-payment"]),
     ("payment-receipt", &["mzizi-payment"]),
     ("payment-status", &["mzizi-payment"]),
+    ("plan-picker", &["mzizi-payment"]),
     ("popover", &["mzizi-overlays"]),
     ("progress", &["mzizi-feedback"]),
     ("qr-code", &["mzizi-parts"]),
@@ -161,6 +164,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("spinner", &["mzizi-feedback"]),
     ("stats-card", &["mzizi-data"]),
     ("status-badge", &["mzizi-parts"]),
+    ("subscription-status", &["mzizi-payment"]),
     ("switch", &["mzizi-forms"]),
     ("table", &["mzizi-data"]),
     ("tabs", &["mzizi-navigation"]),
@@ -169,6 +173,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("toggle", &["mzizi-actions"]),
     ("toggle-group", &["mzizi-actions"]),
     ("tooltip", &["mzizi-overlays"]),
+    ("usage-meter", &["mzizi-payment"]),
 ];
 
 /// The parts that no sheet draws yet. They show with the browser's own look until they have one.

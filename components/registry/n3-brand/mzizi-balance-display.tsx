@@ -7,13 +7,17 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { ArrowUpRight, ArrowDownLeft, Repeat, Eye, EyeOff } from "@/lib/icons"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface MziziBalanceDisplayProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
   balance: number
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   fiatEquivalent?: string
   onSend?: () => void
   onReceive?: () => void
@@ -24,7 +28,8 @@ interface MziziBalanceDisplayProps {
 function MziziBalanceDisplay({
   loading = false,
   balance,
-  currency = "MIT",
+  currency,
+  country,
   fiatEquivalent,
   onSend,
   onReceive,
@@ -97,7 +102,9 @@ function MziziBalanceDisplay({
         <span className="text-3xl font-bold text-foreground tabular-nums">
           {hidden ? "••••••" : balance.toLocaleString()}
         </span>
-        <span className="ml-1.5 text-sm font-medium text-muted-foreground">{currency}</span>
+        <span className="ml-1.5 text-sm font-medium text-muted-foreground">
+          {requireCurrency(currency, "mzizi-balance-display", "currency", country)}
+        </span>
       </div>
       {fiatEquivalent && !hidden && (
         <div className="mt-1 text-sm text-muted-foreground">≈ {fiatEquivalent}</div>

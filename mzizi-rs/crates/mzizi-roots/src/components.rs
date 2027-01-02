@@ -155,6 +155,8 @@ pub mod listing_card;
 
 #[path = "generated/mzizi-error-page.rs"]
 pub mod error_page;
+#[path = "generated/invoice.rs"]
+pub mod invoice;
 
 #[path = "generated/mzizi-footer.rs"]
 pub mod footer;
@@ -209,6 +211,8 @@ pub mod order_summary;
 
 #[path = "generated/app-pagination.rs"]
 pub mod pagination;
+#[path = "generated/payment-method-card.rs"]
+pub mod payment_method_card;
 
 #[path = "generated/payment-method-picker.rs"]
 pub mod payment_method_picker;
@@ -221,6 +225,8 @@ pub mod payment_status;
 
 #[path = "generated/mzizi-place-card.rs"]
 pub mod place_card;
+#[path = "generated/plan-picker.rs"]
+pub mod plan_picker;
 
 #[path = "generated/mzizi-programme-item.rs"]
 pub mod programme_item;
@@ -302,6 +308,8 @@ pub mod site_icons;
 
 #[path = "generated/stats-card.rs"]
 pub mod stats_card;
+#[path = "generated/subscription-status.rs"]
+pub mod subscription_status;
 
 #[path = "generated/table.rs"]
 pub mod table;
@@ -314,6 +322,8 @@ pub mod timeline;
 
 #[path = "generated/app-tab-nav.rs"]
 pub mod tab_nav;
+#[path = "generated/usage-meter.rs"]
+pub mod usage_meter;
 
 #[path = "generated/tabs.rs"]
 pub mod tabs;
@@ -390,6 +400,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("button", button::CONTRACT),
     ("calendar", calendar::CONTRACT),
     ("card", card::CONTRACT),
+    ("invoice", invoice::CONTRACT),
     ("card-deck", card_deck::CONTRACT),
     ("checkbox", checkbox::CONTRACT),
     ("device-code", device_code::CONTRACT),
@@ -452,9 +463,11 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-update-prompt", update_prompt::CONTRACT),
     ("mzizi-verified-badge", verified_badge::CONTRACT),
     ("order-summary", order_summary::CONTRACT),
+    ("payment-method-card", payment_method_card::CONTRACT),
     ("payment-method-picker", payment_method_picker::CONTRACT),
     ("payment-receipt", payment_receipt::CONTRACT),
     ("payment-status", payment_status::CONTRACT),
+    ("plan-picker", plan_picker::CONTRACT),
     ("popover", popover::CONTRACT),
     ("progress", progress::CONTRACT),
     ("qr-code", qr_code::CONTRACT),
@@ -466,6 +479,8 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("select", select::CONTRACT),
     ("sheet", sheet::CONTRACT),
     ("site-icon", site_icon::CONTRACT),
+    ("subscription-status", subscription_status::CONTRACT),
+    ("usage-meter", usage_meter::CONTRACT),
     ("site-mineral-strip", site_mineral_strip::CONTRACT),
     ("stats-card", stats_card::CONTRACT),
     ("table", table::CONTRACT),

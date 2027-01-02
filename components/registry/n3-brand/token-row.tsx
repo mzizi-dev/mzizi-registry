@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface TokenRowProps {
@@ -8,7 +9,10 @@ interface TokenRowProps {
   icon?: React.ReactNode
   balance: number
   value?: number
+  /** An ISO 4217 code. Required with `value`: there is no default. */
   valueCurrency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   change?: number
   onClick?: () => void
   className?: string
@@ -20,7 +24,8 @@ export function TokenRow({
   icon,
   balance,
   value,
-  valueCurrency = "USD",
+  valueCurrency,
+  country,
   change,
   onClick,
   className,
@@ -54,7 +59,7 @@ export function TokenRow({
           <p className="text-xs text-muted-foreground tabular-nums">
             {new Intl.NumberFormat(undefined, {
               style: "currency",
-              currency: valueCurrency,
+              currency: requireCurrency(valueCurrency, "token-row", "valueCurrency", country),
             }).format(value)}
           </p>
         )}

@@ -11,6 +11,7 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("app-bar-chart", "app/bar-chart"),
     ("avatar", "ui/avatar"),
     ("device-code", "ui/device-code"),
+    ("invoice", "ui/invoice"),
     ("map-zoom", "ui/map-zoom"),
     ("markdown-renderer", "ui/markdown-renderer"),
     ("mzizi-avatar-stack", "ui/avatar-stack"),
@@ -29,14 +30,18 @@ pub const CONTRACTS: &[(&str, &str)] = &[
     ("mzizi-timeline", "ui/timeline"),
     ("mzizi-timeline-scrubber", "ui/timeline-scrubber"),
     ("order-summary", "ui/order-summary"),
+    ("payment-method-card", "ui/payment-method-card"),
     ("payment-method-picker", "ui/payment-method-picker"),
     ("payment-receipt", "ui/payment-receipt"),
     ("payment-status", "ui/payment-status"),
+    ("plan-picker", "ui/plan-picker"),
     ("qr-code", "ui/qr-code"),
     ("safe-area-frame", "ui/safe-area-frame"),
     ("stats-card", "ui/stats-card"),
     ("status-badge", "ui/status-badge"),
+    ("subscription-status", "ui/subscription-status"),
     ("table", "ui/table"),
+    ("usage-meter", "ui/usage-meter"),
 ];
 
 /// Render one state (`{ "props": …, "slots": … }`) of one of them, or `None` for any other part.

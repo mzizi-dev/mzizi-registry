@@ -1,0 +1,36 @@
+---
+/**
+ * PaymentMethodCard — a way to pay that a person has saved: its name, enough of
+ * its number to know it by, and whether it is the one used first. The app passes
+ * the words; this names no provider. It has no place for a whole card or account
+ * number: `detail` is the end of one at most.
+ *
+ * The markup is the Rust build's own (`payment-method-card.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-payment.css`, which an app loads once.
+ *
+ * Slot `actions`: what a person can do with it. Name the method in each button
+ * ("Remove Blue Bank card"), because a list has several.
+ */
+import { draw, filled } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** Its name, as the person knows it. */
+  label: string;
+  /** Enough of its number to know it by ("Ends in 4242"). Never the whole number. */
+  detail?: string;
+  icon?: IconName;
+  /** The address of the app's own picture for it, drawn in place of `icon`. */
+  image?: string;
+  /** More about it, such as when it expires. */
+  note?: string;
+  /** What is wrong with it, such as that it has expired. */
+  problem?: string;
+  /** Whether it is the one used first. */
+  isDefault?: boolean;
+  defaultLabel?: string;
+}
+const html = draw("payment-method-card", Astro.props, await filled(Astro.slots, ["actions"]));
+---
+
+<Fragment set:html={html} />

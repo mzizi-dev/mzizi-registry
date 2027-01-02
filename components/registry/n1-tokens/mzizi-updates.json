@@ -4523,8 +4523,10 @@
     "was": []
    },
    "--assurance-documented-on-container": {
-    "now": "#141a5c",
-    "was": []
+    "now": "var(--mineral-sodalite-on-container)",
+    "was": [
+     "#141a5c"
+    ]
    },
    "--assurance-documented-text": {
     "now": "var(--mineral-sodalite-text)",
@@ -4555,8 +4557,10 @@
     "was": []
    },
    "--assurance-licensed-on-container": {
-    "now": "#2e004d",
-    "was": []
+    "now": "var(--mineral-tanzanite-on-container)",
+    "was": [
+     "#2e004d"
+    ]
    },
    "--assurance-licensed-text": {
     "now": "var(--mineral-tanzanite-text)",
@@ -6361,8 +6365,10 @@
     "was": []
    },
    "--status-premium-on-container": {
-    "now": "#2e004d",
-    "was": []
+    "now": "var(--mineral-tanzanite-on-container)",
+    "was": [
+     "#2e004d"
+    ]
    },
    "--status-premium-text": {
     "now": "var(--mineral-tanzanite-text)",
@@ -6674,8 +6680,10 @@
     "was": []
    },
    "--assurance-documented-on-container": {
-    "now": "#c7ccea",
-    "was": []
+    "now": "var(--mineral-sodalite-on-container)",
+    "was": [
+     "#c7ccea"
+    ]
    },
    "--assurance-documented-text": {
     "now": "var(--mineral-sodalite-text)",
@@ -6706,8 +6714,10 @@
     "was": []
    },
    "--assurance-licensed-on-container": {
-    "now": "#e3c2e8",
-    "was": []
+    "now": "var(--mineral-tanzanite-on-container)",
+    "was": [
+     "#e3c2e8"
+    ]
    },
    "--assurance-licensed-text": {
     "now": "var(--mineral-tanzanite-text)",
@@ -7389,8 +7399,10 @@
     "was": []
    },
    "--mineral-sodalite-on-container": {
-    "now": "#c5cae9",
-    "was": []
+    "now": "#c7ccea",
+    "was": [
+     "#c5cae9"
+    ]
    },
    "--mineral-sodalite-text": {
     "now": "#c6cfff",
@@ -7415,8 +7427,10 @@
     "was": []
    },
    "--mineral-tanzanite-on-container": {
-    "now": "#e1bee7",
-    "was": []
+    "now": "#e3c2e8",
+    "was": [
+     "#e1bee7"
+    ]
    },
    "--mineral-tanzanite-text": {
     "now": "#dcc8ff",
@@ -7734,8 +7748,10 @@
     "was": []
    },
    "--status-premium-on-container": {
-    "now": "#e3c2e8",
-    "was": []
+    "now": "var(--mineral-tanzanite-on-container)",
+    "was": [
+     "#e3c2e8"
+    ]
    },
    "--status-premium-text": {
     "now": "var(--mineral-tanzanite-text)",

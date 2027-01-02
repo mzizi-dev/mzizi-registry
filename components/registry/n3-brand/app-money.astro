@@ -5,18 +5,20 @@
  * exact decimal ("12.50") and `data-currency` the code, so a machine reads it
  * without parsing the formatted text.
  *
- * Provider-neutral (mzizi-registry#569): no default currency and no default
- * locale; the caller passes both. The formatting is `formatMoney` in the
+ * Provider-neutral (mzizi-registry#569). Nothing is guessed: the caller passes
+ * the currency, or the country the amount is priced in, and the locale. The formatting is `formatMoney` in the
  * framework-free `money` module, shared with the React build and any server.
  */
-import { formatMoney, moneyValue, type CurrencyDisplay } from "./money";
+import { formatMoney, localeIn, moneyValue, requireCurrency, type CurrencyDisplay } from "./money";
 import { cn } from "./ui-utils";
 
 interface Props {
   /** The amount in the currency's minor unit, as an integer (1250 = 12.50). */
   amountMinor: number;
-  /** An ISO 4217 code ("USD", "ZWG", "ZAR"). Required: there is no default. */
-  currency: string;
+  /** The amount's own currency, an ISO 4217 code ("USD", "ZAR"). Or pass `country`: there is no default. */
+  currency?: string;
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string;
   /** A BCP 47 locale ("en-ZW", "sn-ZW", "fr-SN"). Required: there is no default. */
   locale: string;
   /** How the currency is shown. */
@@ -24,8 +26,9 @@ interface Props {
   class?: string;
 }
 
-const { amountMinor, currency, locale, display = "symbol", class: className } = Astro.props;
+const { amountMinor, currency: given, country, locale, display = "symbol", class: className } = Astro.props;
+const currency = requireCurrency(given, "app-money", "currency", country);
 const money = { amountMinor, currency };
 ---
 
-<data data-slot="money" data-currency={currency} value={moneyValue(money)} class={cn("tabular-nums", className)}>{formatMoney(money, locale, display)}</data>
+<data data-slot="money" data-currency={currency} value={moneyValue(money)} class={cn("tabular-nums", className)}>{formatMoney(money, localeIn(locale, country), display)}</data>

@@ -1,11 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
 /* ═══════════════════════════════════════════════════════════════
-   NYUCHI PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
+   PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
 
    Inline payment authorization rendered in the AI client. Selects a
    payment handler (rail) and authorizes an AP2 Payment Mandate — no
@@ -23,7 +24,9 @@ export interface PaymentHandlerOption {
 export interface MziziPaymentMandateCardProps {
   summary: string
   amount: number
-  currency: string
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   intentMandateId?: string
   cartMandateId?: string
   handlers: PaymentHandlerOption[]
@@ -35,7 +38,8 @@ export interface MziziPaymentMandateCardProps {
 export function MziziPaymentMandateCard({
   summary,
   amount,
-  currency,
+  currency: given,
+  country,
   intentMandateId,
   cartMandateId,
   handlers,
@@ -46,6 +50,7 @@ export function MziziPaymentMandateCard({
   const { log, motion } = useMziziHarness("payment-mandate-card")
   const [handler, setHandler] = React.useState<string>(() => handlers[0]?.id ?? "")
   const [pending, setPending] = React.useState(false)
+  const currency = requireCurrency(given, "mzizi-payment-mandate-card", "currency", country)
   const fmt = new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount)
 
   async function authorize() {
@@ -104,7 +109,7 @@ export function MziziPaymentMandateCard({
               <span className="font-medium">{h.label}</span>
               <input
                 type="radio"
-                name="nyuchi-payment-handler"
+                name="payment-handler"
                 value={h.id}
                 checked={active}
                 onChange={() => setHandler(h.id)}
