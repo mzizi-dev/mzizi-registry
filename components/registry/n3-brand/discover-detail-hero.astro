@@ -7,25 +7,38 @@
  *
  * The image is the item's own, so it loads eagerly (it is likely the
  * largest paint); decorative by default, since the title names the item.
- * The `media` slot replaces it (a map, a weather figure, a gallery). With
- * media the hero is two columns from 64rem, text first; without, one.
+ * The `media` slot replaces it (a date, an icon, a map, a gallery).
+ *
+ * `look` is how the words and the picture stand together, the same three as in
+ * DiscoverHero. Without a picture every look is the words. `loading` holds its
+ * room while the item is read, and `state` says that it couldn't be read or
+ * isn't there; put "Try again" in `actions`. What an app puts in `media` is
+ * held, so a part that fails there leaves the words up.
  *
  * Text props that may arrive empty from a server-filled shell hide
- * themselves (`empty:hidden`), so a `{{placeholder}}` that fills to "" leaves
- * no gap.
+ * themselves, so a `{{placeholder}}` that fills to "" leaves no gap.
+ *
+ * It carries no class: the look is in `styles/pattern/mzizi-discover.css`,
+ * which an app loads once.
  *
  * Mzizi Discover Standard (contracts/discover/detail-hero).
  */
-import { cn } from "./ui-utils";
+import SectionErrorBoundary from "./section-error-boundary.astro";
 import Icon from "./site-icon.astro";
+import { PAGE_ERROR, sectionErrorWords } from "./section-error";
 
 interface Props {
-  /** The item's name: the page's only <h1>. */
-  title: string;
+  /**
+   * The item's name: the page's only <h1>. Without one, an item that isn't
+   * loading is "missing". With a `state`, what it says in place of the usual words.
+   */
+  title?: string;
   /** The service, source or category, e.g. "Mukoko Events". */
   eyebrow?: string;
-  /** One or two sentences. */
+  /** One or two sentences. With a `state`, what to do next. */
   lead?: string;
+  /** How the words and the picture stand together (default "words"). */
+  look?: "words" | "side" | "cover";
   /** An image URL; replaced by the `media` slot. */
   image?: string;
   imageAlt?: string;
@@ -34,60 +47,116 @@ interface Props {
   dateLabel?: string;
   /** Venue, town or region. */
   place?: string;
+  /** The item is being read. */
+  loading?: boolean;
+  /** What a person who hears the page is told meanwhile (default "<label> is loading"). */
+  loadingLabel?: string;
+  /** The item couldn't be read, or isn't there. */
+  state?: "failed" | "missing";
+  /** What the item is called where it can't be named, e.g. "This event" (default "This page"). */
+  label?: string;
 }
-const { title, eyebrow, lead, image, imageAlt = "", datetime, dateLabel, place } = Astro.props;
-const hasMedia = Astro.slots.has("media") || image !== undefined;
-const hasWhen = dateLabel !== undefined || place !== undefined;
+const {
+  title,
+  eyebrow,
+  lead,
+  look = "words",
+  image,
+  imageAlt = "",
+  datetime,
+  dateLabel,
+  place,
+  loading = false,
+  loadingLabel,
+  state,
+  label = "This page",
+} = Astro.props;
+// A page is never left without a heading: an item with no name is one that isn't there.
+const kind = state ?? (loading || title ? undefined : "missing");
+const said = kind && sectionErrorWords(label, kind);
+const waiting = loading && !said;
+const there = !waiting && !said;
+const ownMedia = there && Astro.slots.has("media");
+// While it loads, the room that the picture will have, so nothing moves when it comes.
+const hasMedia = there ? ownMedia || !!image : waiting && look !== "words";
+const drawn = hasMedia ? look : "words";
+const before = drawn !== "words";
+const hasWhen = there && (dateLabel !== undefined || place !== undefined);
+// It stands for the whole page, so what still works is the menu round it.
+const about = said ? lead || (kind === "failed" ? PAGE_ERROR.message : said.message) : lead;
+const picture = { src: image, alt: imageAlt, width: "1200", height: "675", decoding: "async", "data-slot": "detail-hero-media" } as const;
 ---
 
-<header class="border-b border-border bg-background" data-slot="detail-hero" data-media={hasMedia ? "true" : "false"}>
-  <div class={cn("container-custom grid gap-8 py-10 md:py-14", hasMedia && "lg:grid-cols-2 lg:items-center lg:gap-12")}>
-    <div class="min-w-0">
+<header
+  data-slot="detail-hero"
+  data-look={drawn}
+  data-media={hasMedia ? "true" : "false"}
+  data-state={kind}
+  data-loading={waiting ? "true" : undefined}
+  aria-busy={waiting ? "true" : undefined}
+>
+  <div data-slot="detail-hero-body">
+    {waiting && hasMedia && <div data-slot="detail-hero-media" />}
+    {there && before && !ownMedia && <img {...picture} />}
+    {
+      before && ownMedia && (
+        <div data-slot="detail-hero-media">
+          <SectionErrorBoundary section="This part" look="plain">
+            <slot name="media" />
+          </SectionErrorBoundary>
+        </div>
+      )
+    }
+    <div data-slot="detail-hero-words" role={said ? "alert" : undefined}>
       {
         Astro.slots.has("breadcrumb") && (
-          <div class="mb-4">
+          <div data-slot="detail-hero-crumbs">
             <slot name="breadcrumb" />
           </div>
         )
       }
-      {eyebrow !== undefined && <p class="eyebrow empty:hidden">{eyebrow}</p>}
-      <h1 class="max-w-4xl font-serif text-h1 text-balance">{title}</h1>
+      <div data-slot="detail-hero-head">
+        {there && eyebrow !== undefined && <p data-slot="detail-hero-eyebrow">{eyebrow}</p>}
+        <h1 data-slot="detail-hero-title">
+          {waiting ? <span data-slot="discover-said">{loadingLabel ?? `${label} is loading`}</span> : title || said?.title}
+        </h1>
+        {waiting && <span data-slot="detail-hero-skeleton" />}
+        {
+          hasWhen && (
+            <ul data-slot="detail-hero-when">
+              {dateLabel !== undefined && (
+                <li>
+                  <Icon name="calendar" />
+                  <time datetime={datetime}>{dateLabel}</time>
+                </li>
+              )}
+              {place !== undefined && (
+                <li>
+                  <Icon name="map-pin" />
+                  <span>{place}</span>
+                </li>
+              )}
+            </ul>
+          )
+        }
+      </div>
+      {!waiting && about !== undefined && <p data-slot="detail-hero-lead">{about}</p>}
       {
-        hasWhen && (
-          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-body font-semibold text-foreground" data-slot="detail-hero-when">
-            {dateLabel !== undefined && (
-              <li class="inline-flex items-center gap-2">
-                <Icon name="calendar" class="shrink-0 text-muted-foreground" />
-                <time datetime={datetime} class="empty:hidden">{dateLabel}</time>
-              </li>
-            )}
-            {place !== undefined && (
-              <li class="inline-flex items-center gap-2">
-                <Icon name="map-pin" class="shrink-0 text-muted-foreground" />
-                <span class="empty:hidden">{place}</span>
-              </li>
-            )}
-          </ul>
-        )
-      }
-      {lead !== undefined && <p class="mt-4 max-w-2xl text-body-lg text-muted-foreground text-pretty empty:hidden">{lead}</p>}
-      {
-        Astro.slots.has("actions") && (
-          <div class="mt-6">
+        !waiting && Astro.slots.has("actions") && (
+          <div data-slot="detail-hero-actions">
             <slot name="actions" />
           </div>
         )
       }
     </div>
+    {there && !before && !ownMedia && !!image && <img {...picture} />}
     {
-      Astro.slots.has("media") ? (
-        <div class="min-w-0 overflow-hidden rounded-lg bg-muted" data-slot="detail-hero-media">
-          <slot name="media" />
+      !before && ownMedia && (
+        <div data-slot="detail-hero-media">
+          <SectionErrorBoundary section="This part" look="plain">
+            <slot name="media" />
+          </SectionErrorBoundary>
         </div>
-      ) : (
-        image !== undefined && (
-          <img src={image} alt={imageAlt} width="1200" height="675" decoding="async" class="aspect-video w-full rounded-lg bg-muted object-cover" data-slot="detail-hero-media" />
-        )
       )
     }
   </div>

@@ -386,6 +386,19 @@ Refs #998, #973, #988, #960. Three apps kept the same files each. Now one part i
 - **`server-account-handover`**: an app tells an account site who is signed in, so nobody signs in twice. The browser carries a code sealed for one app and one minute, never a token. The answer names the app (`iss`, RFC 9207).
 - **The `account` feature of `mzizi-core`** has the same rules in Rust. Both are held to the same files in `__tests__/fixtures/account/`. They are functions for a Rust app and not parts, so `step` has no name for them. What a page downloads does not grow.
 
+### Changed — one hero with three looks, and it says when something is missing (2027-01-02, #973)
+
+Refs #973. Owner, 2027-01-02: the hero depends on the app, and all three looks stay. `discover-hero` (contract 2.1.0) and `discover-detail-hero` (contract 1.2.0) take `look` in Rust, Astro and React: `words` first on a panel of the app's colour (the default), `side` by side with a small picture, a date or an icon, and the picture as a `cover`. `design-system/README.md` says when to use which. Weather keeps its own.
+
+- **The two soft stains of colour behind a Discover page are gone.** The page has its own background, and the words stand on a tint of the app's colour. The line under the hero is gone too.
+- **No picture, no gap.** Without `image` or `media` every look is the words, and nothing is drawn in place of a picture that an app doesn't have. A picture that never comes leaves a quiet panel of the app's colour.
+- **`discover-hero` takes a picture** (`image`, `imageAlt`, `media`), which it did not before.
+- **`discover-detail-hero` has the versions it lacked:** `loading` keeps the heading and the room of the picture, and `state` ("failed" or "missing") says in the heading that the item couldn't be read or isn't there. `title` is not needed for those, and an item with no name is one that is missing, so a page always has a heading.
+- **What an app puts in `media` and `aside` is held** in React and Astro: if it fails, the name, the search and the actions stay up.
+- **Words get the width.** The layout follows the hero's own width and not the window's, and on the smallest phone a long name is drawn a step smaller, so it is not broken in the middle of a word.
+- **Load `mzizi-discover.css` once** for `discover-detail-hero` too. Its Astro and React builds carry no class any more.
+- **Breaking, in Rust:** the `RenderProps` of both have new fields (`..RenderProps::default()` takes them), and the eyebrow and the title stand in a `discover-hero-head` or `detail-hero-head` of their own.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

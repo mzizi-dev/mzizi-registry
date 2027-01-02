@@ -126,7 +126,7 @@ One design for every public discover and browse page in the Mukoko family (circl
 | --------------------------- | ------------------ | ---- | ------- | ------------------------- | ------------------------------------ | ------------------------------------ |
 | `discover/discover-shell`   | DiscoverShell      | N7   | 1.2.0   | `discover-shell`          | `discover-shell` (contract)          | —                                    |
 | `discover/discover-meta`    | DiscoverMeta       | N3   | 1.0.0   | `discover-meta`           | `discover-meta` (contract)           | —                                    |
-| `discover/discover-hero`    | DiscoverHero       | N3   | 2.0.0   | `discover-hero`           | `discover-hero` (contract)           | `discover-hero` (contract)           |
+| `discover/discover-hero`    | DiscoverHero       | N3   | 2.1.0   | `discover-hero`           | `discover-hero` (contract)           | `discover-hero` (contract)           |
 | `discover/discover-search`  | DiscoverSearch     | N3   | 1.1.0   | `discover-search`         | `discover-search` (contract)         | `discover-search` (contract)         |
 | `discover/category-chips`   | CategoryChips      | N3   | 2.0.0   | `discover-category-chips` | `discover-category-chips` (contract) | `discover-category-chips` (contract) |
 | `discover/category-chip`    | CategoryChip       | N3   | 2.0.0   | `discover-category-chip`  | `discover-category-chip` (contract)  | `discover-category-chip` (contract)  |
@@ -137,7 +137,7 @@ One design for every public discover and browse page in the Mukoko family (circl
 | `discover/open-in-app`      | OpenInApp          | N3   | 1.2.0   | `discover-open-in-app`    | `discover-open-in-app` (contract)    | —                                    |
 | `discover/breadcrumb`       | DiscoverBreadcrumb | N3   | 1.0.0   | `discover-breadcrumb`     | `discover-breadcrumb` (contract)     | —                                    |
 | `discover/detail-actions`   | DetailActions      | N3   | 1.2.0   | `discover-detail-actions` | `discover-detail-actions` (contract) | `discover-detail-actions` (contract) |
-| `discover/detail-hero`      | DetailHero         | N3   | 1.1.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | `discover-detail-hero` (contract)    |
+| `discover/detail-hero`      | DetailHero         | N3   | 1.2.0   | `discover-detail-hero`    | `discover-detail-hero` (contract)    | `discover-detail-hero` (contract)    |
 | `discover/meta-list`        | MetaList           | N3   | 1.2.0   | `discover-meta-list`      | `discover-meta-list` (contract)      | `discover-meta-list` (contract)      |
 | `discover/related-rail`     | RelatedRail        | N3   | 1.0.0   | `discover-related-rail`   | `discover-related-rail` (contract)   | —                                    |
 

@@ -4563,7 +4563,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "title",
       "type": "string",
-      "required": true
+      "required": false
     },
     {
       "name": "eyebrow",
@@ -4573,6 +4573,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "lead",
       "type": "string",
+      "required": false
+    },
+    {
+      "name": "look",
+      "type": "HeroLook",
       "required": false
     },
     {
@@ -4597,6 +4602,26 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "place",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false
+    },
+    {
+      "name": "label",
       "type": "string",
       "required": false
     },
@@ -4648,6 +4673,21 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "look",
+      "type": "HeroLook",
+      "required": false
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "titleEnd",
       "type": "ReactNode",
       "required": false
@@ -4664,6 +4704,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "actions",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "media",
       "type": "ReactNode",
       "required": false
     },
