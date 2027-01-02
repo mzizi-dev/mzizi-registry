@@ -61,6 +61,10 @@ function Items({ items, emptyTitle, emptyMessage }) {
 11. **Say only what failed.** A page that draws its own title or figures above `children` gives `PageErrorBoundary` a `section` and its `onRetry`, or a broken child reads "This page couldn't load".
 12. **Good data brings the part back.** Pass the data as `resetKey`, and `onRetry` to every boundary that can catch a bad row, or Try again only draws the same row again. `__tests__/components/part-comes-back.test.tsx` holds the pages to both.
 
+13. **Nothing to choose, nothing to press.** A menu, a set of steps or a bar of tabs with nothing in it draws nothing, and so does the button that opens it. A page that stands on it still draws.
+14. **Hooks come before every version.** A `return` for loading or for failed never stands above a hook.
+15. **`asChild` goes round the boundary.** The one thing inside gets its props from its parent, and a boundary in between would drop them.
+
 Add `section-error-boundary` (and `app-empty-state`) to the part's `registryDependencies` in `registry.json`, or `mz add` won't bring them.
 
 ## How to write it in Rust and Astro
@@ -83,4 +87,4 @@ It is the soft card's, in both themes: no red, no edge down one side, the icon a
 
 ## The test
 
-Add the part to `PARTS` in `__tests__/components/error-versions.test.tsx`. Where one row or one panel fails by itself, `breaks` names it and `keeps` is what must still be there. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.
+Add the part to its family in `__tests__/fixtures/resilience/family-versions.tsx` or `more-family-versions.tsx`. What a part draws when there is nothing to show is in `__tests__/components/nothing-to-show.test.tsx`. Where one row or one panel fails by itself, `breaks` names it and `keeps` is what must still be there. The same checks then run on it: the failed version asks again, the not found one has nothing to press, the empty one has its title, and something broken inside it leaves what is beside it.

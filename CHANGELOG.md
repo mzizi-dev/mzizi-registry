@@ -107,9 +107,9 @@ Refs #472, #973, #978. What a failed part says, where trying again leads and whe
 - **`section-error-boundary` on Mzizi Roots** (contract 1.1.0): give `hold` the part's `Result` and the function that reports the error, and the rest of the page stays up. `hold_panic` holds a part that may panic, on a native server.
 - **`breaker-set`, `deadline` and `last-good`** are in the component list, so `mz add` finds them. They were in the crate only. Nothing changes for an app that uses the crate.
 
-### Added — 76 parts show a calm version of themselves when something goes wrong (2027-01-01, #472)
+### Added — every part shows a calm version of itself when something goes wrong (2027-01-02, #472)
 
-Refs #472. Data, Chat, Content, Work, Health, Developer, Safety, Resilience, Assurance and Foundations have no part left on the list of `pnpm versions:list`.
+Refs #472. 179 React parts got theirs, in all 22 families, and `pnpm versions:list` has no part left. A new part brings its own, or the check fails.
 
 - **Failed and not found:** a part that waits for data takes `state` and `onRetry`, by the same names everywhere. What the app already knows stays: a figure keeps its label, a chat row its name, a page its title and its search.
 - **Empty:** a list says what belongs there, with `emptyTitle` and `emptyMessage` for the app's own words.
@@ -117,6 +117,11 @@ Refs #472. Data, Chat, Content, Work, Health, Developer, Safety, Resilience, Ass
 - **A page's parts are held one by one:** filters, charts and side lists of the 15 pages here each fail by themselves.
 - **The safety gates stay shut:** a gate whose check failed says so and never draws what it guards.
 - **Nothing is claimed that isn't known:** a failed task has no box to tick, a failed webhook no "inactive", a failed gauge no 0. `mzizi-platform-health` said "All Systems Operational" when it had no services to ask; it now says "Status Unavailable", as the Rust build does.
+- **Money and bookings:** a payment, an order or a booking that isn't known to have gone through is never said to be sent or confirmed, and the page says to check before doing it again. With no way to pay, no tickets or no total there is no button to press. A `mzizi-verified-badge` that can't be worked out draws nothing.
+- **With nothing to choose,** a menu, a mega menu, steps, a time slider and quick actions draw nothing, and the page around profile tabs and settings still draws.
+- **In Rust too:** `payment-method-picker` says that there is no way to pay (`emptyMessage`), and `timeline-scrubber` and `profile-tabs` draw no empty bar.
+- **Contracts:** `payment-method-picker`, `timeline-scrubber` and `profile-tabs` 1.1.0, `tab-nav` 1.2.0.
+- **Fixed:** `virtual-list` broke React's rule on hooks when it went from loading to its rows, and then never measured its box. `mzizi-payment-mandate-card` could authorize a way to pay that was no longer there.
 - **Changed:** No part shows an `Error`'s own words any more, which can hold an address or a key: `MziziListView`, `MziziSection`, `error-boundary`, `SectionFallback` and the two older section boundaries did. A string your app gives is still shown. `MziziSection` draws the same calm card as every page, and now uses its `errorFallback`, which it took and never drew. Press Try again inside a card or a link, and the card or the link doesn't open.
 
 ### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)

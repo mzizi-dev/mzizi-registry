@@ -9,6 +9,7 @@ import * as React from "react"
 import { Award, Lock } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 interface BadgeItem {
   id: string
@@ -35,6 +36,9 @@ interface MziziBadgeDisplayProps {
   /** Asks for it again. Without it the failed version has no button. */
   onRetry?: () => void
   badges: BadgeItem[]
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string
+  emptyMessage?: string
   layout?: "grid" | "strip"
   maxVisible?: number
   className?: string
@@ -68,6 +72,8 @@ function MziziBadgeDisplay({ state: asked, onRetry, ...card }: MziziBadgeDisplay
 function Badges({
   loading = false,
   badges,
+  emptyTitle = "No badges yet",
+  emptyMessage,
   layout = "grid",
   maxVisible,
   className,
@@ -95,6 +101,13 @@ function Badges({
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="size-12 rounded-[var(--radius-md,12px)] bg-muted" />
         ))}
+      </div>
+    )
+
+  if (badges.length === 0)
+    return (
+      <div data-slot="mzizi-badge-display" className={className}>
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       </div>
     )
 

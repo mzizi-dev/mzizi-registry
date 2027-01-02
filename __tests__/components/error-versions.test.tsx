@@ -13,6 +13,7 @@ import { log } from "@/lib/observability"
 import { onSectionError } from "@/lib/section-error"
 
 import { Broken, FAMILY_PARTS, type Versions } from "../fixtures/resilience/family-versions"
+import { MORE_FAMILY_PARTS } from "../fixtures/resilience/more-family-versions"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -20,7 +21,10 @@ const PARTS: Record<string, Versions> = {
   "activity-feed": {
     name: "Activity",
     failed: (props) => <ActivityFeed items={[]} {...props} />,
-    empty: { title: "No activity yet", draw: () => <ActivityFeed items={[]} /> },
+    empty: {
+      title: "No activity yet",
+      draw: () => <ActivityFeed items={[]} />,
+    },
     broken: () => <ActivityFeed items={[null as never]} />,
   },
   chart: {
@@ -37,6 +41,7 @@ const PARTS: Record<string, Versions> = {
     ),
   },
   ...FAMILY_PARTS,
+  ...MORE_FAMILY_PARTS,
 }
 
 const mounted: Root[] = []
@@ -71,43 +76,50 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe.each(Object.entries(PARTS))("%s", (_part, { name, inline, failed, empty, broken, breaks, keeps }) => {
-  if (failed) {
-    it("says that it couldn't load, and asks again", () => {
-      const onRetry = vi.fn()
-      const box = render(failed({ state: "failed", onRetry }))
-      const said = inline
-        ? box.querySelector('[data-slot="section-error-boundary"] button')?.getAttribute("aria-label")
-        : box.querySelector('[role="alert"]')?.textContent
-      expect(said).toContain(`${name} couldn't load`)
-      act(() => box.querySelector<HTMLElement>('[data-slot="section-error-boundary"] button')?.click())
-      expect(onRetry).toHaveBeenCalledOnce()
-    })
-    it("says that it can't be found, with nothing to try", () => {
-      const box = render(failed({ state: "missing", onRetry: () => {} }))
-      expect(box.textContent).toContain(`${name} can't be found`)
-      expect(box.querySelector('[data-slot="section-error-boundary"] button')).toBeNull()
-    })
+describe.each(Object.entries(PARTS))(
+  "%s",
+  (_part, { name, inline, failed, empty, broken, breaks, keeps }) => {
+    if (failed) {
+      it("says that it couldn't load, and asks again", () => {
+        const onRetry = vi.fn()
+        const box = render(failed({ state: "failed", onRetry }))
+        const said = inline
+          ? box
+              .querySelector('[data-slot="section-error-boundary"] button')
+              ?.getAttribute("aria-label")
+          : box.querySelector('[role="alert"]')?.textContent
+        expect(said).toContain(`${name} couldn't load`)
+        act(() =>
+          box.querySelector<HTMLElement>('[data-slot="section-error-boundary"] button')?.click()
+        )
+        expect(onRetry).toHaveBeenCalledOnce()
+      })
+      it("says that it can't be found, with nothing to try", () => {
+        const box = render(failed({ state: "missing", onRetry: () => {} }))
+        expect(box.textContent).toContain(`${name} can't be found`)
+        expect(box.querySelector('[data-slot="section-error-boundary"] button')).toBeNull()
+      })
+    }
+    if (empty) {
+      it("says what belongs there when there is nothing", () => {
+        const box = render(empty.draw())
+        expect(box.querySelector('[data-slot="empty-state-title"]')?.textContent).toBe(empty.title)
+        expect(box.querySelector('[data-slot="section-error-boundary"]')).toBeNull()
+      })
+    }
+    if (broken) {
+      it("holds what fails in it, and reports it", () => {
+        const box = render(
+          <>
+            {broken()}
+            <p id="beside" />
+          </>
+        )
+        expect(box.querySelector("#beside")).not.toBeNull()
+        expect(reports).toEqual([breaks ?? name])
+        if (keeps) expect(box.textContent).toContain(keeps)
+        expect(box.textContent).not.toContain("postgres")
+      })
+    }
   }
-  if (empty) {
-    it("says what belongs there when there is nothing", () => {
-      const box = render(empty.draw())
-      expect(box.querySelector('[data-slot="empty-state-title"]')?.textContent).toBe(empty.title)
-      expect(box.querySelector('[data-slot="section-error-boundary"]')).toBeNull()
-    })
-  }
-  if (broken) {
-    it("holds what fails in it, and reports it", () => {
-      const box = render(
-        <>
-          {broken()}
-          <p id="beside" />
-        </>
-      )
-      expect(box.querySelector("#beside")).not.toBeNull()
-      expect(reports).toEqual([breaks ?? name])
-      if (keeps) expect(box.textContent).toContain(keeps)
-      expect(box.textContent).not.toContain("postgres")
-    })
-  }
-})
+)

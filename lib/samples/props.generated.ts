@@ -7740,6 +7740,16 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": true
     },
     {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "layout",
       "type": "\"grid\" | \"strip\"",
       "required": false

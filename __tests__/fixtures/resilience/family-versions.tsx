@@ -14,7 +14,11 @@ import { Poll } from "@/components/registry/n3-brand/poll"
 import { ChapterList } from "@/components/registry/n3-brand/chapter-list"
 import { CommentThread } from "@/components/registry/n3-brand/comment-thread"
 import { MziziArticleCard } from "@/components/registry/n3-brand/mzizi-article-card"
-import { MziziImageGallery, MziziMediaMessage, MziziReaderMode } from "@/components/registry/n3-brand/mzizi-media"
+import {
+  MziziImageGallery,
+  MziziMediaMessage,
+  MziziReaderMode,
+} from "@/components/registry/n3-brand/mzizi-media"
 import { MziziReviewCard } from "@/components/registry/n3-brand/mzizi-review-card"
 import { MziziSourceBadge } from "@/components/registry/n3-brand/mzizi-source-badge"
 import { PresetPicker } from "@/components/registry/n3-brand/preset-picker"
@@ -100,7 +104,10 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "app-detail-panel": {
     name: "Tendai",
-    empty: { title: "No details yet", draw: () => <DetailPanel title="Tendai" items={[]} /> },
+    empty: {
+      title: "No details yet",
+      draw: () => <DetailPanel title="Tendai" items={[]} />,
+    },
   },
   "arc-gauge": {
     name: "Battery",
@@ -109,8 +116,12 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "canvas-chart": {
     name: "Rain",
-    failed: (p) => <CanvasChart type="line" data={{ datasets: [] }} config={{}} ariaLabel="Rain" {...p} />,
-    broken: () => <CanvasChart type="line" data={{ datasets: [] }} config={none} ariaLabel="Rain" />,
+    failed: (p) => (
+      <CanvasChart type="line" data={{ datasets: [] }} config={{}} ariaLabel="Rain" {...p} />
+    ),
+    broken: () => (
+      <CanvasChart type="line" data={{ datasets: [] }} config={none} ariaLabel="Rain" />
+    ),
   },
   "data-explorer-page": {
     name: "Rainfall",
@@ -124,7 +135,10 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "description-list": {
     name: "Details",
-    empty: { title: "No details yet", draw: () => <DescriptionList items={[]} /> },
+    empty: {
+      title: "No details yet",
+      draw: () => <DescriptionList items={[]} />,
+    },
   },
   "info-row": {
     name: "Phone",
@@ -155,7 +169,10 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "mzizi-stats-row": {
     name: "Statistics",
     failed: (p) => <MziziStatsRow stats={[]} {...p} />,
-    empty: { title: "No figures yet", draw: () => <MziziStatsRow stats={[]} /> },
+    empty: {
+      title: "No figures yet",
+      draw: () => <MziziStatsRow stats={[]} />,
+    },
     broken: () => <MziziStatsRow stats={[none]} />,
   },
   "mzizi-timeline": {
@@ -195,12 +212,20 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "chat-list": {
     name: "Conversations",
     failed: (p) => <ChatList conversations={[]} {...p} />,
-    empty: { title: "No conversations yet", draw: () => <ChatList conversations={[]} /> },
+    empty: {
+      title: "No conversations yet",
+      draw: () => <ChatList conversations={[]} />,
+    },
     broken: () => (
       <ChatList
         conversations={[
           none,
-          { id: "2", name: "Rudo Moyo", lastMessage: "See you there", timestamp: "9:12" },
+          {
+            id: "2",
+            name: "Rudo Moyo",
+            lastMessage: "See you there",
+            timestamp: "9:12",
+          },
         ]}
       />
     ),
@@ -221,10 +246,21 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "message-thread": {
     name: "Messages",
     failed: (p) => <MessageThread messages={[]} {...p} />,
-    empty: { title: "No messages yet", draw: () => <MessageThread messages={[]} /> },
+    empty: {
+      title: "No messages yet",
+      draw: () => <MessageThread messages={[]} />,
+    },
     broken: () => (
       <MessageThread
-        messages={[none, { id: "2", sender: "Rudo", content: "See you there", timestamp: "9:12" }]}
+        messages={[
+          none,
+          {
+            id: "2",
+            sender: "Rudo",
+            content: "See you there",
+            timestamp: "9:12",
+          },
+        ]}
       />
     ),
     breaks: "This message",
@@ -272,12 +308,18 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "chapter-list": {
     name: "Chapters",
-    empty: { title: "No chapters yet", draw: () => <ChapterList chapters={[]} /> },
+    empty: {
+      title: "No chapters yet",
+      draw: () => <ChapterList chapters={[]} />,
+    },
   },
   "comment-thread": {
     name: "Comments",
     failed: (p) => <CommentThread comments={[]} {...p} />,
-    empty: { title: "No comments yet", draw: () => <CommentThread comments={[]} /> },
+    empty: {
+      title: "No comments yet",
+      draw: () => <CommentThread comments={[]} />,
+    },
     broken: () => (
       <CommentThread
         comments={[none, { id: "2", author: "Rudo", content: "Well said", timestamp: "9:12" }]}
@@ -300,7 +342,10 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "mzizi-media (gallery)": {
     name: "Photos",
     failed: (p) => <MziziImageGallery images={[]} {...p} />,
-    empty: { title: "No photos yet", draw: () => <MziziImageGallery images={[]} /> },
+    empty: {
+      title: "No photos yet",
+      draw: () => <MziziImageGallery images={[]} />,
+    },
     broken: () => <MziziImageGallery images={[none]} />,
   },
   "mzizi-media (reader)": {
@@ -326,7 +371,13 @@ export const FAMILY_PARTS: Record<string, Versions> = {
     empty: {
       title: "No sizes yet",
       draw: () => (
-        <PresetPicker groups={[]} active="" onActiveChange={noop} included={[]} onIncludedChange={noop} />
+        <PresetPicker
+          groups={[]}
+          active=""
+          onActiveChange={noop}
+          included={[]}
+          onIncludedChange={noop}
+        />
       ),
     },
   },
@@ -372,7 +423,9 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "mzizi-application-tracker": {
     name: "The steps",
-    failed: (p) => <MziziApplicationTracker jobTitle="Nurse" company="Parirenyatwa" stages={[]} {...p} />,
+    failed: (p) => (
+      <MziziApplicationTracker jobTitle="Nurse" company="Parirenyatwa" stages={[]} {...p} />
+    ),
     empty: {
       title: "No news yet",
       draw: () => <MziziApplicationTracker jobTitle="Nurse" company="Parirenyatwa" stages={[]} />,
@@ -424,14 +477,20 @@ export const FAMILY_PARTS: Record<string, Versions> = {
     name: "Your health record",
     failed: (p) => <MziziHealthDashboard {...p} />,
     broken: () => (
-      <MziziHealthDashboard vitals={[none]} medications={[{ name: "Amodiaquine", dosage: "10 ml" }]} />
+      <MziziHealthDashboard
+        vitals={[none]}
+        medications={[{ name: "Amodiaquine", dosage: "10 ml" }]}
+      />
     ),
     breaks: "Vitals",
     keeps: "Amodiaquine",
   },
   "vitals-display": {
     name: "Vitals",
-    empty: { title: "No readings yet", draw: () => <VitalsDisplay vitals={[]} /> },
+    empty: {
+      title: "No readings yet",
+      draw: () => <VitalsDisplay vitals={[]} />,
+    },
   },
 
   // Developer
@@ -460,7 +519,10 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   },
   "env-editor": {
     name: "Variables",
-    empty: { title: "No variables yet", draw: () => <EnvEditor variables={[]} onChange={noop} /> },
+    empty: {
+      title: "No variables yet",
+      draw: () => <EnvEditor variables={[]} onChange={noop} />,
+    },
   },
   "infrastructure-page": {
     name: "The state of the services",
@@ -483,7 +545,9 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "webhook-card": {
     name: "This webhook",
     inline: true,
-    failed: (p) => <WebhookCard url="https://example.com/hook" events={[]} status="inactive" {...p} />,
+    failed: (p) => (
+      <WebhookCard url="https://example.com/hook" events={[]} status="inactive" {...p} />
+    ),
     broken: () => <WebhookCard url="https://example.com/hook" events={none} status="active" />,
     keeps: "https://example.com/hook",
   },
@@ -507,9 +571,15 @@ export const FAMILY_PARTS: Record<string, Versions> = {
   "mzizi-platform-health": {
     name: "The state of the services",
     failed: (p) => <MziziPlatformHealth services={[]} {...p} />,
-    empty: { title: "No services yet", draw: () => <MziziPlatformHealth services={[]} /> },
+    empty: {
+      title: "No services yet",
+      draw: () => <MziziPlatformHealth services={[]} />,
+    },
     broken: () => (
-      <MziziPlatformHealth services={[{ name: "API", status: "on fire" as never }]} title="Mukoko" />
+      <MziziPlatformHealth
+        services={[{ name: "API", status: "on fire" as never }]}
+        title="Mukoko"
+      />
     ),
     keeps: "Mukoko",
   },
