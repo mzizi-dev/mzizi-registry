@@ -60,8 +60,9 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   mzizi-create-listing (`create_listing`), mzizi-empty-state (`empty_state`), mzizi-map-sheet
   (`map_sheet`), mzizi-notification-item (`notification_item`), mzizi-registration-card
   (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`), mzizi-update-prompt
-  (`update_prompt`), order-summary, payment-method-picker, payment-receipt, payment-status,
-  progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
+  (`update_prompt`), order-summary, invoice, payment-method-card,
+  payment-method-picker, payment-receipt, payment-status, plan-picker, subscription-status,
+  usage-meter, progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
   set), skeleton, sonner, spinner, status-badge, switch, textarea, theme-toggle, toggle and
   toggle-group. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
   `mzizi-`, avatar-stack, content-composer, group-card, leaderboard-row, listing-card, meta-tile, place-card, programme-item, review-card,

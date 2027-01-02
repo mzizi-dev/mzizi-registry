@@ -322,10 +322,12 @@ describe.each([
   ],
   [
     "mzizi-navigation.css",
-    "n7-shell/app-switcher.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
+    "n7-shell/app-switcher.rs n7-shell/mzizi-footer.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
     [
       "app-switcher-button",
       "app-switcher-app",
+      "foot-app",
+      "foot-home",
       "pagination-link",
       "search-view-field",
       "search-view-item",
@@ -338,8 +340,8 @@ describe.each([
   ],
   [
     "mzizi-payment.css",
-    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx",
-    ["payment-method", "payment-phone-input"],
+    "n3-brand/order-summary.tsx n3-brand/payment-method-picker.tsx n3-brand/payment-status.tsx n3-brand/payment-receipt.tsx n3-brand/payment-method-card.tsx n3-brand/plan-picker.tsx n3-brand/subscription-status.tsx n3-brand/usage-meter.tsx n3-brand/invoice.tsx",
+    ["payment-method", "payment-phone-input", "plan-option-choice"],
   ],
   [
     "mzizi-map.css",

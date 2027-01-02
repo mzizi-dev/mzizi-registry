@@ -1,30 +1,36 @@
 "use client"
 
 import * as React from "react"
-import { amountText, readAmount } from "@/lib/money"
+import { amountText, readAmount, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface CurrencyInputProps extends Omit<React.ComponentProps<"input">, "value" | "onChange"> {
   value?: number
   onChange?: (value: number) => void
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   onCurrencyChange?: (currency: string) => void
+  /** The currencies to choose from. Required with `onCurrencyChange`: there is no default list. */
   currencies?: string[]
   placeholder?: string
 }
 
-const defaultCurrencies = ["MXT", "ZWL", "USD", "ZAR", "KES", "GHS", "NGN", "BWP"]
-
 function CurrencyInput({
   value,
   onChange,
-  currency = "MXT",
+  currency: currencyProp,
+  country,
   onCurrencyChange,
-  currencies = defaultCurrencies,
+  currencies,
   placeholder = "0.00",
   className,
   ...props
 }: CurrencyInputProps) {
+  const currency = requireCurrency(currencyProp, "currency-input", "currency", country)
+  if (onCurrencyChange && !currencies?.length)
+    throw new TypeError("currency-input: `onCurrencyChange` needs `currencies`, the list to choose from; there is no default.")
   const [typed, setTyped] = React.useState<string>()
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { text, amount } = readAmount(e.target.value)
@@ -48,7 +54,7 @@ function CurrencyInput({
           className="h-full rounded-l-full border-r border-border bg-transparent px-3 text-xs font-bold outline-none"
           aria-label="Currency"
         >
-          {currencies.map((c) => (
+          {currencies?.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>

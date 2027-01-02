@@ -27,6 +27,8 @@ interface Props {
   tiers: RegistrationTier[];
   /** The ISO 4217 code of the prices. Required where one is not free: there is no default. */
   currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
   /** Whose way of writing money: "en-ZW". */
   locale?: string;
   /** The id of the ticket chosen already. The first that can be had, unless it is given. */

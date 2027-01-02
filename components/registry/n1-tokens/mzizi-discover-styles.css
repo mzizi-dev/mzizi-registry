@@ -613,7 +613,6 @@
     flex-wrap: wrap;
     gap: 0.4375rem 0.875rem;
     margin: 0;
-    margin-block-start: auto;
     padding: 0; /* mzizi-spacing-exempt: a list with no edge and no markers */
     color: var(--muted-foreground);
     font-size: var(--fs-small);
@@ -624,7 +623,6 @@
   [data-slot="discover-card-facts"] {
     display: grid;
     gap: 0.4375rem;
-    margin-block-start: auto;
     color: var(--foreground);
     font-size: var(--fs-small);
     line-height: 1.5;
@@ -655,6 +653,25 @@
     @media (min-width: 40rem) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
   [data-slot="discover-search"] > [data-slot="discover-search-submit"] { flex: 1 0 auto; @media (min-width: 40rem) { flex: none; } }
+  [data-slot="discover-search-submit"] > svg { display: block; flex: none; width: 1.3125rem; height: 1.3125rem; }
+  @media (min-width: 40rem) { [data-slot="discover-search-submit"] > svg { display: none; } }
+  /* On a phone the button is an icon at the end of the field, so the field has the whole line. */
+  @media (width < 40rem) {
+    [data-slot="discover-search"]:has(> [data-slot="discover-search-submit"] > svg) {
+      position: relative;
+      & > [data-slot="discover-search-field"] { padding-inline-end: 3.0625rem; }
+      & > [data-slot="discover-search-submit"] {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        width: 2.8125rem;
+        padding: 0; /* mzizi-spacing-exempt: a round button that holds one icon */
+        border-color: transparent;
+        background-color: transparent;
+        & > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      }
+    }
+  }
   [data-slot="discover-search-field"] {
     /* It takes the room there is; the button takes the whole line once it is under it. */
     flex: 999 1 14rem;

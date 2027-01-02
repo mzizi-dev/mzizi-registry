@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/ticket-card",
   "title": "TicketCard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "A ticket somebody has: the event, whose it is, and a real QR code to show at the door. A ticket that no longer lets anybody in shows no code.",
@@ -72,7 +72,13 @@
       "name": "currency",
       "type": "string",
       "required": false,
-      "description": "The ISO 4217 code of the amount. Required where it is not free: there is no default."
+      "description": "The ISO 4217 code of the amount. Required where it is not free, or `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -192,6 +198,23 @@
           "valid": "Inoshanda",
           "free": "Mahara"
         }
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Harare Jazz Night",
+        "date": "Sat 16 January, 18:00",
+        "dateTime": "2027-01-16T18:00+02:00",
+        "venue": "Reps Theatre",
+        "tier": "General",
+        "priceMinor": 1500,
+        "country": "ZW",
+        "locale": "en",
+        "holder": "Tendai Moyo",
+        "code": "HJN-7K2P",
+        "qrValue": "https://events.example/t/HJN-7K2P",
+        "href": "/tickets/1"
       }
     }
   },

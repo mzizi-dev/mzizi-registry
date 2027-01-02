@@ -46,6 +46,7 @@ interface Props {
 const { items: given, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
 // A locked place is for the sidebar, which has room for the reason.
 const items = given.filter((item) => !item.locked);
+// With no place to show there is no menu, and AppShell keeps no room for one.
 const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
 const mark = (item: BottomNavItem) =>
   item.current === undefined
@@ -55,23 +56,27 @@ const aside = items.find((item) => item.aside);
 const group = items.filter((item) => item !== aside);
 ---
 
-<nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom}>
-  <div data-slot="bottom-nav-group">
-    {
-      group.map((item) => (
-        <a href={item.href} aria-current={mark(item)} data-slot="bottom-nav-item">
-          {item.icon && <Icon name={item.icon} />}
-          <span data-slot="bottom-nav-label">{item.label}</span>
-        </a>
-      ))
-    }
-  </div>
-  {
-    aside && (
-      <a href={aside.href} aria-current={mark(aside)} data-slot="bottom-nav-item" data-aside>
-        {aside.icon && <Icon name={aside.icon} />}
-        <span data-slot="bottom-nav-label">{aside.label}</span>
-      </a>
-    )
-  }
-</nav>
+{
+  items.length > 0 && (
+    <nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom}>
+      <div data-slot="bottom-nav-group">
+        {
+          group.map((item) => (
+            <a href={item.href} aria-current={mark(item)} data-slot="bottom-nav-item">
+              {item.icon && <Icon name={item.icon} />}
+              <span data-slot="bottom-nav-label">{item.label}</span>
+            </a>
+          ))
+        }
+      </div>
+      {
+        aside && (
+          <a href={aside.href} aria-current={mark(aside)} data-slot="bottom-nav-item" data-aside>
+            {aside.icon && <Icon name={aside.icon} />}
+            <span data-slot="bottom-nav-label">{aside.label}</span>
+          </a>
+        )
+      }
+    </nav>
+  )
+}

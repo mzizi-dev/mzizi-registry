@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/order-summary",
   "title": "OrderSummary",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "node": 3,
   "kind": "primitive",
   "summary": "What a person pays for, line by line (items, fees, tax, discounts), and the total, in one currency. Provider-neutral: no default currency or locale.",
@@ -39,8 +39,14 @@
     {
       "name": "currency",
       "type": "string",
-      "required": true,
-      "description": "An ISO 4217 code for every amount. Required: there is no default."
+      "required": false,
+      "description": "An ISO 4217 code for every amount. Or pass `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -162,6 +168,27 @@
         "currency": "USD",
         "locale": "sn-ZW",
         "totalLabel": "Mari yese"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Your order",
+        "lines": [
+          {
+            "label": "Early bird ticket",
+            "detail": "2 × US$10.00",
+            "amountMinor": 2000
+          },
+          {
+            "label": "Booking fee",
+            "amountMinor": 50,
+            "kind": "fee"
+          }
+        ],
+        "totalMinor": 2050,
+        "country": "ZW",
+        "locale": "en"
       }
     }
   },

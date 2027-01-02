@@ -140,7 +140,7 @@
     "without": "Everything: the component is server-rendered HTML with no script."
   },
   "responsive": [
-    "Stacks below sm; from sm the actions sit right of the title.",
+    "The actions share the title's line, at its end, and go under it when they do not fit. The Astro and React builds stack below sm.",
     "Crumbs and the title row wrap."
   ],
   "contract": "contract\n  slot is \"page-header\"\n  when default shows h1 \"People\"\n  when default shows a \"Dashboard\"\n  when plain shows h1 \"People\"\nend",

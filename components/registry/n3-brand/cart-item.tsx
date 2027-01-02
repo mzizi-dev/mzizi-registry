@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Minus, Plus, Trash2 } from "@/lib/icons"
 
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 function CartItem({
@@ -10,7 +11,8 @@ function CartItem({
   title,
   image,
   price,
-  currency = "USD",
+  currency: given,
+  country,
   quantity,
   onQuantityChange,
   onRemove,
@@ -22,13 +24,14 @@ function CartItem({
   title: string
   image: string
   price: number
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   quantity: number
   onQuantityChange: (quantity: number) => void
   onRemove: () => void
 } & React.ComponentProps<"div">) {
-  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
-
   if (loading)
     return (
       <div
@@ -42,6 +45,9 @@ function CartItem({
         <div className="h-3 w-1/2 rounded bg-muted" />
       </div>
     )
+
+  const currency = requireCurrency(given, "cart-item", "currency", country)
+  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (
     <div

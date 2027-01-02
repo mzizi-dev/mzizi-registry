@@ -1,23 +1,24 @@
 /* ════════════════════════════════════════════════════════════════════════════
  * mzizi-navigation.css: the Mzizi look of the parts that lead from one place to
- * another: the app switcher, the links between pages of a list, tabs, and the
- * search view.
+ * another: the app switcher, the foot of an app, the links between pages of a list,
+ * tabs, and the search view.
  *
- * It targets the attributes that the Rust builds of app-switcher, app-pagination,
- * tabs and mzizi-search-view emit, and reads values only from tokens.css. Load it
+ * It targets the attributes that the Rust builds of app-switcher, mzizi-footer,
+ * app-pagination, tabs and mzizi-search-view emit, and reads values only from tokens.css. Load it
  * once in the app's global stylesheet. Those builds carry no class of their own,
  * so without this sheet they are plain. Their buttons are `mzizi-theme.css`.
  *
  * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
  * token file adds the ones it lacks):
  *   --background --border --border-control --card --destructive-text
- *   --elevation-lg --elevation-soft --exp-storm-text --foreground --fs-body --fs-small
+ *   --elevation-lg --elevation-soft --exp-storm-text --font-family-serif --foreground
+ *   --fs-body --fs-small
  *   --heritage-baobab-text --heritage-river-text --input
  *   --mineral-cobalt-text --mineral-copper-text --mineral-gold-text
  *   --mineral-malachite-text --mineral-sodalite-text --mineral-tanzanite-text
  *   --mineral-terracotta-text --muted --muted-foreground --popover
  *   --popover-foreground --primary --primary-foreground --radius-unit --ring
- *   --size-control-sm --space-control-gap --surface
+ *   --size-control-sm --space-control-gap --space-page-x --space-page-x-wide --surface
  * ════════════════════════════════════════════════════════════════════════════ */
 
 /* ── The app switcher ─────────────────────────────────────────────────────── */
@@ -103,7 +104,7 @@
 [data-slot="app-switcher-empty"] { margin: 0; padding: 0.4375rem 0.875rem 0.875rem; color: var(--muted-foreground); }
 
 /* The palette's own tones, for the icon of an app and the tag of a result. */
-:is([data-slot="app-switcher-icon"], [data-slot="search-view-tag"]) {
+:is([data-slot="app-switcher-icon"], [data-slot="foot-app-icon"], [data-slot="search-view-tag"]) {
   &[data-mineral="cobalt"] { color: var(--mineral-cobalt-text); }
   &[data-mineral="tanzanite"] { color: var(--mineral-tanzanite-text); }
   &[data-mineral="malachite"] { color: var(--mineral-malachite-text); }
@@ -114,6 +115,122 @@
   &[data-mineral="baobab"] { color: var(--heritage-baobab-text); }
   &[data-mineral="river"] { color: var(--heritage-river-text); }
   &[data-mineral="storm"] { color: var(--exp-storm-text); }
+}
+
+/* ── The foot of an app ───────────────────────────────────────────────────── */
+
+/* The one with no class of its own: the React build of the same name keeps its classes. */
+[data-slot="mzizi-footer"][data-look="shell"] {
+  container: footer / inline-size;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--muted-foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  & a {
+    color: inherit;
+    border-radius: var(--radius-unit);
+    @media (hover: hover) { &:hover { color: var(--foreground); } }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+  & ul { margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: each row carries its own height */
+  & [data-slot="keyboard-help"] { @container footer (width < 48rem) { display: none; } }
+}
+[data-slot="foot-inner"] {
+  box-sizing: border-box;
+  display: grid;
+  gap: 2.0625rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2.625rem min(var(--space-page-x), 21px);
+  @container footer (width >= 48rem) { padding-inline: var(--space-page-x-wide); }
+  & > * { min-width: 0; }
+}
+[data-slot="foot-title"] { margin: 0 0 0.5625rem; color: var(--muted-foreground); font-family: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
+[data-slot="foot-apps"] > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
+  gap: 0.5625rem;
+  @container footer (width >= 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @container footer (width >= 72rem) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+[data-slot="foot-app"] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  height: 100%;
+  min-height: 3.9375rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  text-decoration: none;
+  @media (hover: hover) { a&:hover { background-color: color-mix(in oklab, var(--foreground) 6%, var(--card)); } }
+  /* Where a person is already: pressed in, and it says so in words. */
+  &[aria-current] { background-color: var(--muted); box-shadow: none; }
+}
+/* On the narrowest phone its words need the whole row; the apps after it close the gap. */
+@container footer (width < 22rem) {
+  [data-slot="foot-apps"] > ul { grid-auto-flow: dense; }
+  [data-slot="foot-apps"] > ul > li:has(> [aria-current]) { grid-column: 1 / -1; }
+}
+[data-slot="foot-app-icon"] { flex-shrink: 0; & > svg { display: block; width: 1.5rem; height: 1.5rem; } }
+[data-slot="foot-app-words"] { display: grid; min-width: 0; font-size: var(--fs-small); overflow-wrap: anywhere; }
+[data-slot="foot-app-name"] { font-weight: 600; }
+[data-slot="foot-app-here"] { color: var(--muted-foreground); }
+[data-slot="foot-columns"] {
+  /* Each group is as wide as its longest name, so short ones share a row and a long one takes its own. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.0625rem 1.3125rem;
+  @container footer (width >= 48rem) { gap: 2.0625rem; }
+  & > * { box-sizing: border-box; flex: 1 1 auto; min-width: min(9.5rem, 100%); max-width: 100%; }
+  & > [data-slot="foot-about"] { flex-basis: 100%; @container footer (width >= 72rem) { flex: 0 1 18rem; } }
+}
+[data-slot="foot-home"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-height: 2.8125rem;
+  text-decoration: none;
+  & > :is(svg, img) { flex-shrink: 0; width: 1.75rem; height: 1.75rem; }
+}
+[data-slot="foot-name"] { color: var(--foreground); font-family: var(--font-family-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.5; }
+[data-slot="foot-tagline"] { max-width: 65ch; margin: 0; }
+[data-slot="foot-links"] {
+  min-width: 0;
+  /* 45px tall to a finger, closer together for a mouse. */
+  & a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.6875rem;
+    text-decoration: none;
+    @media (pointer: fine) { padding-block: 0.1875rem; }
+  }
+  /* The mark takes no width of its own, so it never stands alone on a line. */
+  & a:has(svg) { padding-inline-end: 1.3125rem; }
+  & svg { position: absolute; width: 0.875rem; height: 0.875rem; margin-block-start: calc((1lh - 0.875rem) / 2); margin-inline-start: 0.4375rem; }
+}
+/* Said, and not shown. */
+[data-slot="foot-said"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot="foot-controls"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5625rem 2.0625rem; }
+[data-slot="foot-buttons"] { display: flex; align-items: center; gap: 0.5625rem; margin-inline-start: auto; }
+[data-slot="foot-notice"] { max-width: 65ch; font-size: var(--fs-small); }
+[data-slot="foot-small"] {
+  display: grid;
+  gap: 0.875rem;
+  padding-top: 2.0625rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-small);
+  & > p { margin: 0; }
+  & a { text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 4px; }
+  & [lang="sn"] { font-style: italic; }
+  & kbd { padding-inline: 0.4375rem; border: 1px solid var(--border); border-radius: var(--radius-unit); color: var(--foreground); font-family: inherit; } /* mzizi-spacing-exempt: a key inside a sentence */
 }
 
 /* ── The pages of a list ──────────────────────────────────────────────────── */

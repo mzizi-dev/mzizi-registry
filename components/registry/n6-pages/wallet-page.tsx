@@ -1,11 +1,15 @@
 "use client"
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 
 interface WalletPageProps {
-  balance?: { amount: number; currency: string; change?: number }
-  tokens?: { symbol: string; balance: number; value?: number }[]
+  balance?: { amount: number; currency?: string; change?: number }
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string
+  /** `value` is in `valueCurrency`, or in the balance's currency when it has none of its own. */
+  tokens?: { symbol: string; balance: number; value?: number; valueCurrency?: string }[]
   actions?: { label: string; icon: React.ReactNode; onClick: () => void }[]
   children?: React.ReactNode
   loading?: boolean
@@ -14,6 +18,7 @@ interface WalletPageProps {
 
 export function WalletPage({
   balance,
+  country,
   tokens,
   actions,
   children,
@@ -67,7 +72,7 @@ export function WalletPage({
           <p className="mt-1 text-3xl font-bold">
             {new Intl.NumberFormat(undefined, {
               style: "currency",
-              currency: balance.currency,
+              currency: requireCurrency(balance.currency, "wallet-page", "balance.currency", country),
             }).format(balance.amount)}
           </p>
           {balance.change != null && (
@@ -108,7 +113,17 @@ export function WalletPage({
               <div className="text-right">
                 <p className="text-sm font-medium">{t.balance.toLocaleString()}</p>
                 {t.value != null && (
-                  <p className="text-xs text-muted-foreground">${t.value.toFixed(2)}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {new Intl.NumberFormat(undefined, {
+                      style: "currency",
+                      currency: requireCurrency(
+                        t.valueCurrency ?? balance?.currency,
+                        "wallet-page",
+                        "valueCurrency",
+                        country
+                      ),
+                    }).format(t.value)}
+                  </p>
                 )}
               </div>
             </div>

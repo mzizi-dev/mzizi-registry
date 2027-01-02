@@ -15,8 +15,10 @@ interface Props {
   lines: OrderLine[];
   /** What is paid, in the currency's minor unit, as an integer. */
   totalMinor: number;
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string;
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
   /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
   locale: string;
   /** The heading. Leave it out where something round it already names it. */

@@ -11,6 +11,7 @@ import { ActivityFeed } from "@/components/registry/n2-primitives/activity-feed"
 import { ChartContainer } from "@/components/registry/n2-primitives/chart"
 import { DetailHero } from "@/components/registry/n3-brand/discover-detail-hero"
 import { DiscoverHero } from "@/components/registry/n3-brand/discover-hero"
+import { MobileMoneySelector } from "@/components/registry/n3-brand/mobile-money-selector"
 import { log } from "@/lib/observability"
 import { onSectionError } from "@/lib/section-error"
 
@@ -50,6 +51,10 @@ const PARTS: Record<string, Versions> = {
         <Broken />
       </ChartContainer>
     ),
+  },
+  "mobile-money-selector": {
+    name: "Mobile money",
+    empty: { title: "No mobile money here yet", draw: () => <MobileMoneySelector providers={[]} /> },
   },
 }
 

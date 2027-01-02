@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { amountText, readAmount } from "@/lib/money"
+import { amountText, readAmount, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 interface Participant {
@@ -14,7 +14,10 @@ interface Participant {
 
 interface SplitBillProps extends React.ComponentProps<"div"> {
   totalAmount: number
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   participants: Participant[]
   splitType?: "equal" | "custom"
   onSplitTypeChange?: (type: "equal" | "custom") => void
@@ -26,7 +29,8 @@ interface SplitBillProps extends React.ComponentProps<"div"> {
 
 function SplitBill({
   totalAmount,
-  currency = "MXT",
+  currency: currencyProp,
+  country,
   participants,
   splitType = "equal",
   onSplitTypeChange,
@@ -37,6 +41,7 @@ function SplitBill({
   className,
   ...props
 }: SplitBillProps) {
+  const currency = requireCurrency(currencyProp, "split-bill", "currency", country)
   const [typedTip, setTypedTip] = React.useState<string>()
   const [typed, setTyped] = React.useState<Record<string, string>>({})
   const subtotal = totalAmount + tip
