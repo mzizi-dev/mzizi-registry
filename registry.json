@@ -133,6 +133,41 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity", "brand"],
+      "dependencies": [],
+      "description": "The home and the work address of a profile, and the only part of one that leaves it: the area it is in. A map is asked for the area and never told which house it is.",
+      "docs": "Use it for: Opening a map or a forecast near somebody's home, Checking which of the two addresses a form sends.\nVariants: default.\nIncludes: Every word with a number in it stays behind, The street first, then the suburb and town, Nothing where the area can't be told from the house, The same rule in the Rust core, held to one file.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add address-areas",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/address-areas.ts",
+          "target": "lib/address-areas.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "identity",
+        "features": [
+          "Every word with a number in it stays behind",
+          "The street first, then the suburb and town",
+          "Nothing where the area can't be told from the house",
+          "The same rule in the Rust core, held to one file"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Opening a map or a forecast near somebody's home",
+          "Checking which of the two addresses a form sends"
+        ],
+        "variants": ["default"]
+      },
+      "name": "address-areas",
+      "registryDependencies": [],
+      "title": "Address Areas",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
       "description": "A Kweli address code as a chip: the code (NYU-7K2Q) in the mono face as a <code>, and a link that opens the address (45px on touch, drawn 28px on a desktop), whose accessible name names the code. Without href the chip is the code alone. Semantic colour only, so a brand overlay (Kweli's malachite) colours the link. Astro and React builds under contract ui/address-code.",
@@ -7833,6 +7868,41 @@
       "name": "device-code-format",
       "registryDependencies": [],
       "title": "Device Code Format",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity", "brand"],
+      "dependencies": [],
+      "description": "What an app says about a device, from its user agent: Safari on iOS. Only the system, the browser and the kind of device come out, and the user agent is never kept.",
+      "docs": "Use it for: Naming a device in a list of sessions, Telling an installed app from a browser tab.\nVariants: default.\nIncludes: System, browser and phone, tablet or desktop, Reads the browser's own hints where it gives any, The W3C display mode, The same rules in the Rust core, held to one file.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add device-info",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/device-info.ts",
+          "target": "lib/device-info.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "identity",
+        "features": [
+          "System, browser and phone, tablet or desktop",
+          "Reads the browser's own hints where it gives any",
+          "The W3C display mode",
+          "The same rules in the Rust core, held to one file"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Naming a device in a list of sessions",
+          "Telling an installed app from a browser tab"
+        ],
+        "variants": ["default"]
+      },
+      "name": "device-info",
+      "registryDependencies": [],
+      "title": "Device Info",
       "type": "registry:lib"
     },
     {
@@ -24364,6 +24434,41 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "safety"],
       "dependencies": [],
+      "description": "Tells an account site who is signed in to an app, so that nobody signs in twice. The browser carries a sealed code for one minute and never a token, and a code is no use without its PKCE verifier. Framework-free on Web APIs, so it runs in Next.js routes, Astro server routes, Node and Cloudflare Workers.",
+      "docs": "Use it for: Opening an account site from an app without a second sign-in.\nIncludes: Both answers of /auth/account as Request in, Response out, Goes back to no site that is not on the app's list, and says which app answered, Sealed with server-seal for one app, No place for a refresh token, The same rules in the Rust core, held to one file.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add server-account-handover",
+      "files": [
+        {
+          "path": "components/registry/n4-safety/server-account-handover.ts",
+          "target": "lib/server-account-handover.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "lib",
+        "features": [
+          "Both answers of /auth/account as Request in, Response out",
+          "Goes back to no site that is not on the app's list, and says which app answered",
+          "Sealed with server-seal for one app",
+          "No place for a refresh token",
+          "The same rules in the Rust core, held to one file"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Opening an account site from an app without a second sign-in"
+        ]
+      },
+      "name": "server-account-handover",
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/server-seal"],
+      "title": "Server Account Handover",
+      "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "safety"],
+      "dependencies": [],
       "description": "base64url encoding on Web APIs. Framework-free on Web APIs (Web Crypto, URL, Headers), so it runs in Astro server routes and middleware, Node and Cloudflare Workers. The TypeScript mirror of Mzizi Roots' mzizi-roots-server.",
       "docs": "Use it for: base64url encoding on Web APIs.\nIncludes: base64url encoding on Web APIs.\nAccessibility: Non-visual helper - no direct a11y requirements.\nInstall: npx @nyuchi/mzizi-cli add server-base64url",
       "files": [
@@ -24847,6 +24952,40 @@
       ],
       "title": "Share Dialog",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity", "brand"],
+      "dependencies": [],
+      "description": "The 40 interests and their activities, with the same ids and names in every Mukoko app, so a choice made in one means the same in the others.",
+      "docs": "Use it for: Offering the same interests in every app, Checking an id before it is saved.\nVariants: default.\nIncludes: 40 interests and 55 activities in one order, isInterestId and isActivityId, The same list in the Rust core, held to one file.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add shared-interests",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/shared-interests.ts",
+          "target": "lib/shared-interests.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "identity",
+        "features": [
+          "40 interests and 55 activities in one order",
+          "isInterestId and isActivityId",
+          "The same list in the Rust core, held to one file"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Offering the same interests in every app",
+          "Checking an id before it is saved"
+        ],
+        "variants": ["default"]
+      },
+      "name": "shared-interests",
+      "registryDependencies": [],
+      "title": "Shared Interests",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -28305,6 +28444,42 @@
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity", "brand"],
+      "dependencies": [],
+      "description": "One list of picks, interests or activities, kept on the device while nobody is signed in and on the account after. The app passes how to read and save; the hook holds no sign-in and knows no server.",
+      "docs": "Use it for: Keeping interests chosen before sign-in, Showing a pick as chosen only once it is saved, Reading the account again when the page comes back.\nVariants: default.\nIncludes: Picks on this device join the account once, at sign-in, A list that could not be read is failed and never empty, Two open lists stay the same, Takes what mzizi-pick-list needs.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add use-picks",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/use-picks.ts",
+          "target": "hooks/use-picks.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "identity",
+        "features": [
+          "Picks on this device join the account once, at sign-in",
+          "A list that could not be read is failed and never empty",
+          "Two open lists stay the same",
+          "Takes what mzizi-pick-list needs"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Keeping interests chosen before sign-in",
+          "Showing a pick as chosen only once it is saved",
+          "Reading the account again when the page comes back"
+        ],
+        "variants": ["default"]
+      },
+      "name": "use-picks",
+      "registryDependencies": [],
+      "title": "Use Picks",
+      "type": "registry:hook"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Moves focus with the arrow keys, the way a TV remote expects: up and down between rows, left and right inside one, and across columns. The page marks its rows with data attributes, so any screen can take part.",
@@ -28339,6 +28514,40 @@
       "name": "use-remote-navigation",
       "registryDependencies": [],
       "title": "Use Remote Navigation",
+      "type": "registry:hook"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["identity", "brand"],
+      "dependencies": [],
+      "description": "The tab and the open section of a Profile or Settings page, kept in the address, so that every tab can be linked to and Back returns to the one before. Works with any router or none.",
+      "docs": "Use it for: Linking to one tab of a settings page, Making Back close an open section.\nVariants: default.\nIncludes: A tab changes without asking the server for the page, A section opened here closes with Back, one from a link closes in place, Follows the app's router where it is given one.\nAccessibility: Not applicable: it draws nothing.\nInstall: npx @nyuchi/mzizi-cli add use-tab-address",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/use-tab-address.ts",
+          "target": "hooks/use-tab-address.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "meta": {
+        "a11y": ["Not applicable: it draws nothing"],
+        "collection": "identity",
+        "features": [
+          "A tab changes without asking the server for the page",
+          "A section opened here closes with Back, one from a link closes in place",
+          "Follows the app's router where it is given one"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "useCases": [
+          "Linking to one tab of a settings page",
+          "Making Back close an open section"
+        ],
+        "variants": ["default"]
+      },
+      "name": "use-tab-address",
+      "registryDependencies": [],
+      "title": "Use Tab Address",
       "type": "registry:hook"
     },
     {
