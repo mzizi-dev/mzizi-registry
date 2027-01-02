@@ -916,7 +916,10 @@
       "components": [
         "server-account-handover",
         "server-base64url",
+        "server-blog",
         "server-cookies",
+        "server-csp",
+        "server-domains",
         "server-flash",
         "server-m2m",
         "server-origin",
@@ -924,6 +927,7 @@
         "server-redirect",
         "server-seal",
         "server-security",
+        "server-sentry",
         "server-table",
         "server-theme"
       ]
