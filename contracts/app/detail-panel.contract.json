@@ -86,7 +86,7 @@
       "name": "emptyTitle",
       "type": "string",
       "required": false,
-      "default": "Nothing here yet",
+      "default": "No details yet",
       "description": "Said where nothing is known."
     },
     {

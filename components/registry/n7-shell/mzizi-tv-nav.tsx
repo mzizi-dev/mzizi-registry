@@ -121,7 +121,13 @@ export function MziziTvNav({
 
   const focusCurrent = React.useCallback(() => {
     const at = bar.current?.querySelector<HTMLElement>('[aria-current="page"]')
-    ;(at ?? bar.current?.querySelector<HTMLElement>('[data-slot="tv-nav-item"]'))?.focus()
+    const first = (part: HTMLElement | null) =>
+      part?.querySelector<HTMLElement>('[data-slot="tv-nav-item"]')
+    const inBar = at ?? first(bar.current)
+    if (inBar) return inBar.focus()
+    // With no bar the screen is where the remote stays, and the sidebar only where the screen has nothing.
+    if (screen.current?.contains(document.activeElement)) return
+    ;((screen.current && landingIn(screen.current)) ?? first(sidebar.current))?.focus()
   }, [])
 
   /** One arrow press. The sidebar, the screen and the bar each keep to themselves, and meet only here. */
@@ -276,28 +282,32 @@ export function MziziTvNav({
             </SectionErrorBoundary>
           </div>
         )}
-        <ul>
-          {sidebarItems.map((item) => (
-            <li key={item.id} data-remote-row="">
-              <Item item={item} current={item.id === activeId} />
-            </li>
-          ))}
-        </ul>
+        {sidebarItems.length > 0 && (
+          <ul>
+            {sidebarItems.map((item) => (
+              <li key={item.id} data-remote-row="">
+                <Item item={item} current={item.id === activeId} />
+              </li>
+            ))}
+          </ul>
+        )}
       </nav>
       <div ref={screen} data-slot="tv-nav-screen">
         <PageErrorBoundary resetKey={activeId}>{children}</PageErrorBoundary>
       </div>
-      <nav ref={bar} aria-label="Main" data-slot="tv-nav-bar">
-        {/* Shows that there is more to the left. */}
-        <PanelLeft aria-hidden="true" />
-        <ul data-remote-row="">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Item item={item} current={item.id === activeId} />
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {items.length > 0 && (
+        <nav ref={bar} aria-label="Main" data-slot="tv-nav-bar">
+          {/* Shows that there is more to the left. */}
+          <PanelLeft aria-hidden="true" />
+          <ul data-remote-row="">
+            {items.map((item) => (
+              <li key={item.id}>
+                <Item item={item} current={item.id === activeId} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   )
 }

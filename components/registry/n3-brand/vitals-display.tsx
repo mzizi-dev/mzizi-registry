@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 type VitalStatus = "normal" | "warning" | "critical"
@@ -16,6 +17,9 @@ interface Vital {
 interface VitalsDisplayProps extends React.ComponentProps<"div"> {
   vitals: Vital[]
   lastUpdated?: string
+  /** What it says when `vitals` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
 const statusColors: Record<VitalStatus, string> = {
@@ -29,7 +33,14 @@ const statusBg: Record<VitalStatus, string> = {
   critical: "bg-destructive/10",
 }
 
-function VitalsDisplay({ vitals, lastUpdated, className, ...props }: VitalsDisplayProps) {
+function VitalsDisplay({
+  vitals,
+  lastUpdated,
+  emptyTitle = "No readings yet",
+  emptyMessage,
+  className,
+  ...props
+}: VitalsDisplayProps) {
   return (
     <div
       data-slot="vitals-display"
@@ -44,6 +55,9 @@ function VitalsDisplay({ vitals, lastUpdated, className, ...props }: VitalsDispl
           <span className="text-sm text-muted-foreground">Updated {lastUpdated}</span>
         )}
       </div>
+      {vitals.length === 0 && (
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      )}
       <div className="mt-4 grid grid-cols-2 gap-3">
         {vitals.map((vital, i) => {
           const st = vital.status || "normal"

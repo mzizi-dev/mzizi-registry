@@ -43,15 +43,15 @@ interface Props {
   label?: string;
   /** Where the link to try again leads: the page's own path. With none there is no link. */
   retryHref?: string;
-  /** Said where there is none. */
+  /** Said where nothing is known (default "No details yet"). */
   emptyTitle?: string;
   /** A line under that: what to do next. */
   emptyMessage?: string;
   /** The few words that are not the app's data, for another language. */
   words?: DetailPanelWords;
 }
-const { title, level = 2, description, items, record, id, words = {}, label = title, ...about } = Astro.props;
-const instead = insteadOf({ ...about, label }, words, items.length === 0 && record === undefined && !Astro.slots.has("default"));
+const { title, level = 2, description, items, record, id, words = {}, label = title, emptyTitle = "No details yet", ...about } = Astro.props;
+const instead = insteadOf({ ...about, label, emptyTitle }, words, items.length === 0 && record === undefined && !Astro.slots.has("default"));
 const Heading = level === 2 ? "h2" : "h3";
 const headingId = `${id ?? "detail"}-title`;
 ---
@@ -65,7 +65,7 @@ const headingId = `${id ?? "detail"}-title`;
     {
       instead ? (
         <div class="px-4 py-3">
-          <StateMessage kind={instead.kind} title={instead.title} message={instead.message} level={3} look="plain">
+          <StateMessage kind={instead.kind} title={instead.title} message={instead.message} level={level === 2 ? 3 : 4} look="plain">
             {instead.retry && (
               <a href={instead.retry.href} class={appButtonVariants({ variant: "outline", size: "sm" })}>{instead.retry.text}</a>
             )}

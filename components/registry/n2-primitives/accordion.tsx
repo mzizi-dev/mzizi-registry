@@ -5,6 +5,7 @@ import { Accordion as AccordionPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon, ChevronUpIcon } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return (
@@ -65,8 +66,12 @@ function AccordionTrigger({
 function AccordionContent({
   className,
   children,
+  label = "This part",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Content> & {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
+}) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
@@ -79,7 +84,9 @@ function AccordionContent({
           className
         )}
       >
-        {children}
+        <SectionErrorBoundary section={label} look="plain" level={4}>
+          {children}
+        </SectionErrorBoundary>
       </div>
     </AccordionPrimitive.Content>
   )

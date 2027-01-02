@@ -78,7 +78,10 @@ impl RenderProps {
     pub fn new(title: impl Into<String>, items: Vec<Item>) -> Self {
         let title = title.into();
         Self {
-            instead: Instead::new(title.clone()),
+            instead: Instead {
+                empty_title: "No details yet".to_owned(),
+                ..Instead::new(title.clone())
+            },
             title,
             level: 2,
             description: None,
@@ -154,14 +157,19 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
         })
     })?;
     let own = RenderProps::new(title, items);
+    let level = given.small("level")?.clamp(2, 3);
     Ok(RenderProps {
-        level: given.small("level")?.clamp(2, 3),
+        level,
         description: given.text("description"),
         record,
         id: given.text("id"),
         not_set: say.text_or("notSet", own.not_set),
         record_label: say.text_or("record", own.record_label),
-        instead: Instead::read(given, &own.title)?,
+        instead: Instead {
+            level: level + 1,
+            empty_title: given.text_or("emptyTitle", own.instead.empty_title),
+            ..Instead::read(given, &own.title)?
+        },
         children: given.content("default"),
         actions: given.content("actions"),
         title: own.title,

@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import {
   Ban,
   CircleAlert,
@@ -29,6 +30,10 @@ interface MziziDIDGateProps {
   onVerify?: () => void
   fallback?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -72,6 +77,8 @@ export function MziziDIDGate({
   onVerify,
   fallback,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziDIDGateProps) {
   const { motion } = useMziziHarness("did-gate")
@@ -96,11 +103,25 @@ export function MziziDIDGate({
       />
     )
 
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-did-gate" className={className}>
+        <SectionErrorBoundary
+          section="The credential check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+
   const status = credential?.status ?? "missing"
   const isAccessible = status === "verified" || status === "locally-verified"
   const typeMatch = !requiredType || credential?.type === requiredType
 
-  if (isAccessible && typeMatch) return <>{children}</>
+  if (isAccessible && typeMatch) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (fallback) return <>{fallback}</>
 
   const config = STATUS_CONFIG[status]

@@ -2,7 +2,10 @@
 
 import * as React from "react"
 import { CanvasChart, resolveColor, type CanvasChartConfig } from "@/components/ui/canvas-chart"
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { hexWithAlpha } from "@/lib/tokens"
+import { cn } from "@/lib/utils"
 import type { ChartData, ChartOptions } from "chart.js"
 
 /* ═══════════════════════════════════════════════════════════════
@@ -12,6 +15,8 @@ import type { ChartData, ChartOptions } from "chart.js"
    Mineral colors auto-assigned by index.
    ✅ TOKENS  ✅ ARIA  ✅ LOADING  ✅ MOBILE  ✅ MEMORY
    ═══════════════════════════════════════════════════════════════ */
+
+const ASPECT = "aspect-[2/1] sm:aspect-[16/5]"
 
 export interface SeriesConfig {
   key: string
@@ -51,11 +56,42 @@ export interface TimeSeriesChartProps {
   maxTicksLimit?: number
   aspect?: string
   loading?: boolean
+  /** What the chart is called: "<ariaLabel> couldn't load" (default "Time series chart"). */
   ariaLabel?: string
+  /** Draws the failed or the not found version: the request for `data` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when `data` has no points. */
+  emptyTitle?: string
+  emptyMessage?: string
   className?: string
 }
 
 export function TimeSeriesChart({
+  emptyTitle = "No readings yet",
+  emptyMessage = "The chart fills in as readings arrive.",
+  ...chart
+}: TimeSeriesChartProps) {
+  const { data, loading, state, aspect = ASPECT, ariaLabel = "Time series chart", className } = chart
+  if (!loading && !state && data?.length === 0)
+    return (
+      <div
+        data-slot="time-series-chart"
+        className={cn("flex w-full items-center justify-center", aspect, className)}
+      >
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
+  return (
+    <SectionErrorBoundary section={ariaLabel} onRetry={chart.onRetry} resetKey={data}>
+      <Series {...chart} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary: it works its points out from the app's rows before it draws them. */
+function Series({
   data,
   labelKey,
   series,
@@ -64,11 +100,13 @@ export function TimeSeriesChart({
   tooltipTitle,
   xTickFormat,
   maxTicksLimit = 8,
-  aspect = "aspect-[2/1] sm:aspect-[16/5]",
+  aspect = ASPECT,
   loading = false,
   ariaLabel = "Time series chart",
+  state,
+  onRetry,
   className,
-}: TimeSeriesChartProps) {
+}: Omit<TimeSeriesChartProps, "emptyTitle" | "emptyMessage">) {
   const gridColor = resolveColor("var(--muted-foreground)")
 
   const resolvedColors = React.useMemo(
@@ -213,6 +251,8 @@ export function TimeSeriesChart({
       config={config}
       loading={loading}
       ariaLabel={ariaLabel}
+      state={state}
+      onRetry={onRetry}
       className={`${aspect} w-full ${className || ""}`}
     />
   )

@@ -24,13 +24,21 @@ interface TabNavProps {
   tabs: Tab[]
   /** The bar's accessible name: what the views are of. */
   label: string
+  /** Said in place of the bar when there are no views, in the reader's language. Without it nothing is drawn. */
+  emptyMessage?: string
   /** The view shown, by its href. Read from `requestUrl` when left out. */
   current?: string
   /** The page's address. */
   requestUrl?: string | URL
 }
 
-function TabNav({ tabs, label, current: currentProp, requestUrl }: TabNavProps) {
+function TabNav({ tabs, label, emptyMessage, current: currentProp, requestUrl }: TabNavProps) {
+  if (tabs.length === 0)
+    return emptyMessage ? (
+      <p data-slot="tab-nav-empty" data-look="shell">
+        {emptyMessage}
+      </p>
+    ) : null
   const url = requestUrl === undefined ? null : new URL(requestUrl, "http://localhost")
   const hrefs = tabs.map((t) => t.href)
   const current = currentProp ?? (url && currentView(url, hrefs))

@@ -1,10 +1,15 @@
 import * as React from "react"
 import { Star, QuoteIcon } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 interface ReviewCardProps {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the review didn't come, or was taken away. */
+  state?: "failed" | "missing"
+  /** Asks for the review again. Without it the failed version has no button. */
+  onRetry?: () => void
   author: string
   rating: number
   content: string
@@ -13,37 +18,16 @@ interface ReviewCardProps {
   className?: string
 }
 
-function ReviewCard({
-  loading = false,
+/** Drawn inside the boundary, so a review with something missing takes only the card's own room. */
+function Review({
   author,
   rating,
   content,
   date,
   avatar,
-  className,
-}: ReviewCardProps) {
-  if (loading)
-    return (
-      <div
-        data-slot="review-card"
-        data-portal="https://mzizi.dev/components/review-card"
-        data-loading
-        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
-      >
-        <div className="h-4 w-2/3 rounded bg-muted" />
-        <div className="h-3 w-full rounded bg-muted" />
-        <div className="h-3 w-1/2 rounded bg-muted" />
-      </div>
-    )
-
+}: Pick<ReviewCardProps, "author" | "rating" | "content" | "date" | "avatar">) {
   return (
-    <div
-      data-slot="review-card"
-      className={cn(
-        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm text-card-foreground shadow-soft",
-        className
-      )}
-    >
+    <>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {Array.from({ length: 5 }, (_, i) => (
@@ -74,6 +58,52 @@ function ReviewCard({
           {date && <span className="text-xs text-muted-foreground">{date}</span>}
         </div>
       </div>
+    </>
+  )
+}
+
+function ReviewCard({
+  loading = false,
+  state,
+  onRetry,
+  author,
+  rating,
+  content,
+  date,
+  avatar,
+  className,
+}: ReviewCardProps) {
+  if (loading)
+    return (
+      <div
+        data-slot="review-card"
+        data-portal="https://mzizi.dev/components/review-card"
+        data-loading
+        className="animate-pulse space-y-3 rounded-[var(--radius-lg,14px)] bg-card p-4 shadow-soft"
+      >
+        <div className="h-4 w-2/3 rounded bg-muted" />
+        <div className="h-3 w-full rounded bg-muted" />
+        <div className="h-3 w-1/2 rounded bg-muted" />
+      </div>
+    )
+
+  return (
+    <div
+      data-slot="review-card"
+      className={cn(
+        "flex flex-col gap-4 rounded-[var(--radius-lg,14px)] bg-card p-6 text-sm text-card-foreground shadow-soft",
+        className
+      )}
+    >
+      <SectionErrorBoundary
+        section="This review"
+        look="plain"
+        level={3}
+        state={state}
+        onRetry={onRetry}
+      >
+        <Review author={author} rating={rating} content={content} date={date} avatar={avatar} />
+      </SectionErrorBoundary>
     </div>
   )
 }

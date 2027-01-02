@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 type LogLevel = "debug" | "info" | "warn" | "error" | "fatal"
 interface LogsPageProps {
   title?: string
@@ -14,6 +15,10 @@ interface LogsPageProps {
   onToggleStream?: () => void
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the entries didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the entries again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 const LEVEL_COLORS: Record<LogLevel, string> = {
@@ -34,6 +39,8 @@ export function LogsPage({
   onToggleStream,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: LogsPageProps) {
   const { motion } = useMziziHarness("logs-page")
@@ -99,8 +106,12 @@ export function LogsPage({
           )}
         </div>
         <div className="flex items-center gap-2">
-          {search}
-          {timeRange}
+          <SectionErrorBoundary section="Search" size="inline">
+            {search}
+          </SectionErrorBoundary>
+          <SectionErrorBoundary section="Dates" size="inline">
+            {timeRange}
+          </SectionErrorBoundary>
         </div>
       </header>
       <nav className="flex items-center gap-2 border-b border-border px-4 py-2">
@@ -130,7 +141,9 @@ export function LogsPage({
         ))}
       </nav>
       <section aria-label="Log entries" className="flex-1 overflow-y-auto p-4 font-mono text-xs">
-        {children}
+        <SectionErrorBoundary section={title} state={state} onRetry={onRetry}>
+          <PageErrorBoundary section={title} onRetry={onRetry}>{children}</PageErrorBoundary>
+        </SectionErrorBoundary>
       </section>
     </main>
   )

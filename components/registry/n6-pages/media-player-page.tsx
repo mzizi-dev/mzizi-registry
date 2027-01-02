@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface MediaPlayerPageProps {
   mediaType?: "video" | "audio" | "live"
@@ -11,6 +12,10 @@ interface MediaPlayerPageProps {
   engagement?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the media didn't come, or isn't there. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -23,6 +28,8 @@ export function MediaPlayerPage({
   engagement,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MediaPlayerPageProps) {
   if (loading)
@@ -49,14 +56,23 @@ export function MediaPlayerPage({
       aria-label={title || "Media"}
       className={cn("flex flex-col", className)}
     >
-      {player && (
+      {(player || state) && (
         <section aria-label="Player" className={mediaType === "audio" ? "p-4" : ""}>
-          {player}
+          <SectionErrorBoundary
+            section={mediaType === "audio" ? "The sound" : "The video"}
+            state={state}
+            onRetry={onRetry}
+          >
+            {player}
+          </SectionErrorBoundary>
         </section>
       )}
-      {controls && (
+      {/* There is nothing to control without the media. */}
+      {controls && !state && (
         <section aria-label="Controls" className="px-4 py-2">
-          {controls}
+          <SectionErrorBoundary section="Controls" size="inline">
+            {controls}
+          </SectionErrorBoundary>
         </section>
       )}
       <div className="px-4 py-3">
@@ -74,11 +90,13 @@ export function MediaPlayerPage({
       </div>
       {engagement && (
         <section aria-label="Engagement" className="border-y border-border px-4 py-2">
-          {engagement}
+          <SectionErrorBoundary section="Reactions" size="inline">
+            {engagement}
+          </SectionErrorBoundary>
         </section>
       )}
       <section aria-label="Related content" className="p-4">
-        {children}
+        <PageErrorBoundary section="Related content" onRetry={onRetry}>{children}</PageErrorBoundary>
       </section>
     </main>
   )

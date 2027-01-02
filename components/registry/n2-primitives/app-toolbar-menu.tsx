@@ -21,6 +21,8 @@ interface ToolbarMenuProps {
 }
 
 function ToolbarMenu({ label, choices, icon }: ToolbarMenuProps) {
+  // With nothing to choose there is no menu.
+  if (choices.length === 0) return null;
   const current = choices.find((c) => c.current) ?? choices[0];
   return (
     <details className="relative" data-slot="toolbar-menu">

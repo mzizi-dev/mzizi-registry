@@ -54,7 +54,7 @@ interface DetailPanelProps {
   label?: string;
   /** Where the link to try again leads: the page's own path. With none there is no link. */
   retryHref?: string;
-  /** Said where there is none. */
+  /** Said where nothing is known (default "No details yet"). */
   emptyTitle?: string;
   /** A line under that: what to do next. */
   emptyMessage?: string;
@@ -75,10 +75,11 @@ function DetailPanel({
   actions,
   words = {},
   label = title,
+  emptyTitle = "No details yet",
   ...about
 }: DetailPanelProps) {
   const instead = insteadOf(
-    { ...about, label },
+    { ...about, label, emptyTitle },
     words,
     items.length === 0 && record === undefined && !children,
   );
@@ -114,7 +115,7 @@ function DetailPanel({
               kind={instead.kind}
               title={instead.title}
               message={instead.message}
-              level={3}
+              level={level === 2 ? 3 : 4}
               look="plain"
             >
               {instead.retry && (

@@ -233,6 +233,10 @@ fn step(step: &TimelineStep) -> Node {
 /// The slider as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
+    // With no steps there is no time to move through.
+    if props.steps.is_empty() {
+        return Node::fragment(vec![]);
+    }
     let last = props.steps.len().saturating_sub(1);
     let at = props.value.min(last);
     Node::element(

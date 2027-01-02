@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/tab-nav",
   "title": "TabNav",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "The views of one page as links, so each view has its own address and works with no script.",
@@ -41,6 +41,12 @@
       "type": "string",
       "required": false,
       "description": "The view shown, by its href. Read from the page's address and query when left out."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "Said in place of the bar when there are no views, in the reader's language. Without it nothing is drawn."
     }
   ],
   "slots": [],
@@ -48,6 +54,7 @@
     "Each view is a link, so the Back button and a shared address work.",
     "With no `current`, the view whose query is in the page's address is marked, so `/people` is not also marked on `/people?view=invited`.",
     "Where the names don't fit, `setupTabRows` in `shell-parts.ts` lets the row scroll sideways in its own box, never the page: only the side that holds more fades, over a name partly in view, and the chosen one and the one with the focus stand clear of the fade. It wraps, with no fade, without that script, where the device asks for more contrast, forced colours or less motion, where the text is at 175% or more, beside a name so long that no other can be partly in view, and where a browser can't tell which side has more.",
+    "With no views there is no bar: it says `emptyMessage`, or draws nothing.",
     "It carries no class: `styles/pattern/mzizi-shell.css` draws it."
   ],
   "states": {

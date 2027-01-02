@@ -218,6 +218,8 @@ pub enum PartState {
 pub struct Instead {
     /// Whether it is here.
     pub state: PartState,
+    /// The level of its heading, 3 or 4: one under the part's own.
+    pub level: u8,
     /// What the part is called in "<label> couldn't load".
     pub label: String,
     /// The page's own path, to ask again. With none there is no link.
@@ -242,6 +244,7 @@ impl Instead {
     pub fn new(label: impl Into<String>) -> Self {
         Self {
             state: PartState::Ready,
+            level: 3,
             label: label.into(),
             retry_href: String::new(),
             empty_title: "Nothing here yet".to_owned(),
@@ -269,6 +272,7 @@ impl Instead {
                 Some("missing") => PartState::Missing,
                 Some(other) => return Err(Error::new(format!("state can't be \"{other}\""))),
             },
+            level: own.level,
             label: given.text_or("label", own.label),
             retry_href: given.text_or("retryHref", own.retry_href),
             empty_title: given.text_or("emptyTitle", own.empty_title),
@@ -288,7 +292,7 @@ impl Instead {
                 kind,
                 title: Some(title.to_owned()),
                 message,
-                level: 3,
+                level: self.level,
                 look: EmptyLook::Plain,
                 children,
                 ..state_message::RenderProps::default()

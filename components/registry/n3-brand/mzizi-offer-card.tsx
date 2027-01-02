@@ -9,10 +9,15 @@ import * as React from "react"
 import { ShoppingBag, MessageCircle, Shield } from "@/lib/icons"
 import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface MziziOfferCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the offer went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   title: string
   image?: string
   price: number
@@ -31,7 +36,28 @@ interface MziziOfferCardProps {
   className?: string
 }
 
-function MziziOfferCard({
+function MziziOfferCard({ state: asked, onRetry, ...card }: MziziOfferCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.title || "This offer"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-offer-card" role="article" className={card.className} />
+      }
+    >
+      <Offer {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Offer({
   loading = false,
   title,
   image,
@@ -47,7 +73,7 @@ function MziziOfferCard({
   onInquire,
   onClick,
   className,
-}: MziziOfferCardProps) {
+}: Omit<MziziOfferCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("offer-card")
   const animStyle = React.useMemo(
     () =>

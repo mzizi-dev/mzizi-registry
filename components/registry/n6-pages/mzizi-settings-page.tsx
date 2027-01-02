@@ -62,28 +62,30 @@ export function MziziSettingsPage({
         <h1 className="mb-6 text-xl font-bold text-foreground">{title}</h1>
         <div className="flex flex-col gap-6 md:flex-row">
           {/* Sidebar nav (desktop) / horizontal scroll (mobile) */}
-          <nav className="shrink-0 md:w-48">
-            <div className="flex scrollbar-none gap-2 overflow-x-auto md:flex-col md:overflow-visible">
-              {sections.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => {
-                    setActive(s.id)
-                    onSectionChange?.(s.id)
-                  }}
-                  className={cn(
-                    "flex min-h-touch-min shrink-0 items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-sm font-medium transition-colors",
-                    active === s.id
-                      ? "bg-secondary text-foreground"
-                      : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
-                  )}
-                >
-                  {s.icon && <span className="text-base">{s.icon}</span>}
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </nav>
+          {sections.length > 0 && (
+            <nav className="shrink-0 md:w-48">
+              <div className="flex scrollbar-none gap-2 overflow-x-auto md:flex-col md:overflow-visible">
+                {sections.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => {
+                      setActive(s.id)
+                      onSectionChange?.(s.id)
+                    }}
+                    className={cn(
+                      "flex min-h-touch-min shrink-0 items-center gap-2 rounded-[var(--radius-md,12px)] px-3 py-2.5 text-sm font-medium transition-colors",
+                      active === s.id
+                        ? "bg-secondary text-foreground"
+                        : "text-muted-foreground hover:bg-foreground/6 hover:text-foreground"
+                    )}
+                  >
+                    {s.icon && <span className="text-base">{s.icon}</span>}
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </nav>
+          )}
           {/* Content */}
           <div className="min-w-0 flex-1">
             <PageErrorBoundary resetKey={active}>{children}</PageErrorBoundary>

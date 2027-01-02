@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface HealthDashboardPageProps {
   vitals?: React.ReactNode
   activity?: React.ReactNode
@@ -9,6 +10,10 @@ interface HealthDashboardPageProps {
   appointments?: React.ReactNode
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the health record didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the record again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 export function HealthDashboardPage({
@@ -18,6 +23,8 @@ export function HealthDashboardPage({
   appointments,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: HealthDashboardPageProps) {
   const { motion } = useMziziHarness("health-dashboard-page")
@@ -57,11 +64,29 @@ export function HealthDashboardPage({
       className={cn("flex flex-col gap-4 p-4", className)}
     >
       <h1 className="text-xl font-bold">Health</h1>
-      {vitals && <section aria-label="Vitals">{vitals}</section>}
-      {activity && <section aria-label="Activity">{activity}</section>}
-      {medications && <section aria-label="Medications">{medications}</section>}
-      {appointments && <section aria-label="Appointments">{appointments}</section>}
-      {children}
+      <SectionErrorBoundary section="Your health record" state={state} onRetry={onRetry}>
+        {vitals && (
+          <section aria-label="Vitals">
+            <SectionErrorBoundary section="Vitals">{vitals}</SectionErrorBoundary>
+          </section>
+        )}
+        {activity && (
+          <section aria-label="Activity">
+            <SectionErrorBoundary section="Activity">{activity}</SectionErrorBoundary>
+          </section>
+        )}
+        {medications && (
+          <section aria-label="Medications">
+            <SectionErrorBoundary section="Medications">{medications}</SectionErrorBoundary>
+          </section>
+        )}
+        {appointments && (
+          <section aria-label="Appointments">
+            <SectionErrorBoundary section="Appointments">{appointments}</SectionErrorBoundary>
+          </section>
+        )}
+        <PageErrorBoundary section="The rest of the dashboard" onRetry={onRetry}>{children}</PageErrorBoundary>
+      </SectionErrorBoundary>
     </main>
   )
 }

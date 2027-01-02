@@ -320,9 +320,10 @@ function SectionFallback({
     >
       <AlertTriangle className="size-8 text-destructive-text" />
       <p className="mt-3 text-sm font-medium text-foreground">{sectionName} could not load</p>
+      {/* An Error's own words can hold an address or a key, so only a string is shown. */}
       {error && (
         <p className="mt-1 text-xs text-muted-foreground">
-          {typeof error === "string" ? error : error.message}
+          {typeof error === "string" ? error : "The rest of the page still works."}
         </p>
       )}
       {onRetry && (

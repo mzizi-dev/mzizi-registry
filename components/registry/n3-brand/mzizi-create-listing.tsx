@@ -7,6 +7,7 @@
 import * as React from "react"
 import { X, Image, Check } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI CREATE LISTING — Universal Brand Component
@@ -134,11 +135,13 @@ function CoverThemePicker({
 
 /* ── Form Section Card ──────────────────────────────────────── */
 interface FormSectionProps {
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
   children: React.ReactNode
   className?: string
 }
 
-function FormSection({ children, className }: FormSectionProps) {
+function FormSection({ label = "This part of the form", children, className }: FormSectionProps) {
   return (
     <div
       data-slot="form-section"
@@ -147,7 +150,9 @@ function FormSection({ children, className }: FormSectionProps) {
         className
       )}
     >
-      {children}
+      <SectionErrorBoundary section={label} look="plain" level={3}>
+        {children}
+      </SectionErrorBoundary>
     </div>
   )
 }

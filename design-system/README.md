@@ -99,6 +99,21 @@ There are three groups of seven, and each colour works in both themes.
 - Other radii come from a 7px unit, giving the ecosystem numbers 5 / 7 / 12 / 14 / 17: `radius-xs` for the smallest marks (legend swatches, kbd keys), `radius-sm` for checkboxes, `radius-md` for inner corners, `radius-lg` for cards, `radius-xl` for dialogs and vertical tabs.
 - Media is square by default (`aspect-media`). Use `aspect-media-wide` only for footage that is really 16:9.
 
+### The top of a page
+
+One hero with three looks, set with `look` on `discover-hero` (a list, a home page) and `discover-detail-hero` (one item). An app picks a look for each kind of page and keeps it, so people know where the name is (owner decision, 2027-01-02).
+
+| Look              | What it is                                                                                 | Use it for                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `words` (default) | The words on a panel of the app's colour, with the picture after them                      | One thing that people decide on, such as an event, and every console       |
+| `side`            | A small picture, a date or an icon, with the words beside it                               | A page that leads to others: a home page, what's on today, a place, a shop |
+| `cover`           | The picture first, as wide as the page on a phone, with the words on a sheet over its foot | An app whose every item has a good photo of its own, such as News          |
+
+- **No photo is no problem.** Never draw a stand-in picture. Without one, `words` and `cover` are the words on their panel, and `side` takes a date or an icon tile in `media`.
+- **Weather keeps its own hero**, where the sky is the page.
+- A picture that never comes leaves a quiet panel of the app's colour. An item that can't be read, or isn't there, says so in the hero itself (`state`), with the way out in `actions`.
+- The panel is a 10% tint of `primary` on `card`. Words on it are `foreground` and `muted-foreground`. The one line above the name is `primary` mixed with a fifth of `foreground`, which keeps 4.5:1 in every app's colour.
+
 ### Spacing and density
 
 - **The Bundu Order.** Every size you choose is a multiple of 3, a multiple of 7 or a prime number, and page layout uses multiples of 7. If a size is off the Order, take the next number above it. A 1px border stays 1px. The type sizes, spacing, corner radii, page margins and widths, control heights and shadow offsets all follow it. So do the sizes inside the components.

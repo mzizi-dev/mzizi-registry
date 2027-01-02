@@ -4,6 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const bentoGridVariants = cva("grid auto-rows-[minmax(180px,auto)] gap-4", {
   variants: {
@@ -73,9 +74,18 @@ function BentoGrid({ className, columns, density, children, ...props }: BentoGri
 interface BentoTileProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof bentoTileVariants> {
   asChild?: boolean
+  /** What it is called where what is in it couldn't be drawn: "<label> couldn't load". */
+  label?: string
 }
 
-function BentoTile({ className, size, tone, children, ...props }: BentoTileProps) {
+function BentoTile({
+  className,
+  size,
+  tone,
+  label = "This part",
+  children,
+  ...props
+}: BentoTileProps) {
   return (
     <div
       data-slot="bento-tile"
@@ -85,7 +95,11 @@ function BentoTile({ className, size, tone, children, ...props }: BentoTileProps
       className={cn(bentoTileVariants({ size, tone }), className)}
       {...props}
     >
-      {children}
+      {children != null && (
+        <SectionErrorBoundary section={label} look="plain" level={3}>
+          {children}
+        </SectionErrorBoundary>
+      )}
     </div>
   )
 }

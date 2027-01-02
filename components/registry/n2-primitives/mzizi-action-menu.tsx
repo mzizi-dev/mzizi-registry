@@ -50,6 +50,8 @@ function ActionMenu({
   text,
   onAction,
 }: ActionMenuProps) {
+  // With nothing to do there is no menu, and so no button that opens one.
+  if (items.length === 0) return null;
   return (
     <span data-slot="mzizi-action-menu">
       <button

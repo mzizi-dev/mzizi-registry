@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MapPin, Share2, MessageCircle, UserPlus, Calendar } from "@/lib/icons"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 const stats = [
   { label: "Followers", value: "2,847", color: "text-cobalt-text" },
@@ -27,7 +28,17 @@ const posts = [
   { title: "Recap: Harare marathon experience", date: "1w ago", likes: 96, category: "Sports" },
 ]
 
-function ProfilePage({ loading = false }: { loading?: boolean } = {}) {
+function ProfilePage({
+  loading = false,
+  state,
+  onRetry,
+}: {
+  loading?: boolean
+  /** Draws the failed or the not found version: the request for it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
+} = {}) {
   const { motion } = useMziziHarness("profile-page")
   const animStyle = React.useMemo(
     () =>
@@ -71,6 +82,13 @@ function ProfilePage({ loading = false }: { loading?: boolean } = {}) {
             ))}
           </div>
         </div>
+      </div>
+    )
+
+  if (state)
+    return (
+      <div data-slot="profile-page" className="mx-auto max-w-4xl p-4">
+        <SectionErrorBoundary section="This profile" state={state} onRetry={onRetry} />
       </div>
     )
 

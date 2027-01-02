@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { Link } from "@/lib/icons"
 
 type ChainId =
@@ -23,6 +24,10 @@ interface MziziChainGateProps {
   onSwitch?: (chain: ChainId) => void
   fallback?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the check could not be made. */
+  state?: "failed" | "missing"
+  /** Makes the check again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -33,6 +38,8 @@ export function MziziChainGate({
   onSwitch,
   fallback,
   loading = false,
+  state,
+  onRetry,
   className,
 }: MziziChainGateProps) {
   const { motion } = useMziziHarness("chain-gate")
@@ -56,7 +63,21 @@ export function MziziChainGate({
         className="h-32 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted"
       />
     )
-  if (requiredChains.includes(currentChain)) return <>{children}</>
+
+  // A check that failed lets nobody through: what it guards is not drawn.
+  if (state)
+    return (
+      <div data-slot="mzizi-chain-gate" className={className}>
+        <SectionErrorBoundary
+          section="The network check"
+          message="This part stays closed until the check is done."
+          level={3}
+          state={state}
+          onRetry={onRetry}
+        />
+      </div>
+    )
+  if (requiredChains.includes(currentChain)) return <SectionErrorBoundary section="This part">{children}</SectionErrorBoundary>
   if (fallback) return <>{fallback}</>
 
   return (
@@ -81,7 +102,8 @@ export function MziziChainGate({
           Wrong Network
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Currently on <strong>{CHAIN_INFO[currentChain].label}</strong>. Switch to:
+          Currently on <strong>{CHAIN_INFO[currentChain].label}</strong>.{" "}
+          {requiredChains.length > 0 ? "Switch to:" : "No network is open for this yet."}
         </p>
       </div>
       <div className="flex flex-wrap justify-center gap-2">

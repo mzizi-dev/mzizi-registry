@@ -2,6 +2,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { PageErrorBoundary, SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 interface ConsoleProject {
   name: string
   status: "active" | "deploying" | "error" | "paused"
@@ -15,8 +16,43 @@ interface ConsoleDashboardPageProps {
   quickActions?: { label: string; onClick: () => void }[]
   children?: React.ReactNode
   loading?: boolean
+  /** Draws the failed or the not found version: the account's data didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for the data again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
+/** Drawn inside its own boundary, so usage and traffic stay. */
+function Projects({ projects }: { projects: ConsoleProject[] }) {
+  return projects.map((p) => (
+    <div
+      key={p.name}
+      className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
+    >
+      <div className="flex items-center justify-between">
+        <span className="font-medium">{p.name}</span>
+        <div
+          className="size-2 rounded-full"
+          style={{
+            backgroundColor:
+              p.status === "active"
+                ? "var(--status-success)"
+                : p.status === "error"
+                  ? "var(--destructive)"
+                  : p.status === "deploying"
+                    ? "var(--status-info)"
+                    : "var(--color-muted-foreground)",
+          }}
+        />
+      </div>
+      <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+        {p.region && <span>{p.region}</span>}
+        {p.lastDeploy && <span>{p.lastDeploy}</span>}
+      </div>
+    </div>
+  ))
+}
+
 export function ConsoleDashboardPage({
   projects,
   usage,
@@ -24,6 +60,8 @@ export function ConsoleDashboardPage({
   quickActions,
   children,
   loading = false,
+  state,
+  onRetry,
   className,
 }: ConsoleDashboardPageProps) {
   const { motion } = useMziziHarness("console-dashboard-page")
@@ -77,45 +115,31 @@ export function ConsoleDashboardPage({
           </div>
         )}
       </header>
-      {projects && (
-        <section
-          aria-label="Projects"
-          className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {projects.map((p) => (
-            <div
-              key={p.name}
-              className="rounded-[var(--radius-lg,14px)] shadow-soft bg-card p-4"
+      <SectionErrorBoundary section="The dashboard" state={state} onRetry={onRetry}>
+        {projects && (
+          <SectionErrorBoundary section="Projects" onRetry={onRetry} resetKey={projects}>
+            <section
+              aria-label="Projects"
+              className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-medium">{p.name}</span>
-                <div
-                  className="size-2 rounded-full"
-                  style={{
-                    backgroundColor:
-                      p.status === "active"
-                        ? "var(--status-success)"
-                        : p.status === "error"
-                          ? "var(--destructive)"
-                          : p.status === "deploying"
-                            ? "var(--status-info)"
-                            : "var(--color-muted-foreground)",
-                  }}
-                />
-              </div>
-              <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-                {p.region && <span>{p.region}</span>}
-                {p.lastDeploy && <span>{p.lastDeploy}</span>}
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {usage && <section aria-label="Usage">{usage}</section>}
-        {traffic && <section aria-label="Traffic">{traffic}</section>}
-      </div>
-      {children}
+              <Projects projects={projects} />
+            </section>
+          </SectionErrorBoundary>
+        )}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {usage && (
+            <section aria-label="Usage">
+              <SectionErrorBoundary section="Usage">{usage}</SectionErrorBoundary>
+            </section>
+          )}
+          {traffic && (
+            <section aria-label="Traffic">
+              <SectionErrorBoundary section="Traffic">{traffic}</SectionErrorBoundary>
+            </section>
+          )}
+        </div>
+        <PageErrorBoundary section="The rest of the dashboard" onRetry={onRetry}>{children}</PageErrorBoundary>
+      </SectionErrorBoundary>
     </main>
   )
 }

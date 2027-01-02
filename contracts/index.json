@@ -275,7 +275,7 @@
     {
       "name": "app/tab-nav",
       "title": "TabNav",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/tab-nav.contract.json",
       "astro": "app-tab-nav",
       "tsx": "app-tab-nav",
@@ -374,7 +374,7 @@
     {
       "name": "app/profile-tabs",
       "title": "ProfileTabs",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/profile-tabs.contract.json",
       "astro": "mzizi-profile-tabs",
       "tsx": null,
@@ -500,7 +500,7 @@
     {
       "name": "discover/discover-hero",
       "title": "DiscoverHero",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "file": "discover/discover-hero.contract.json",
       "astro": "discover-hero",
       "tsx": "discover-hero",
@@ -599,7 +599,7 @@
     {
       "name": "discover/detail-hero",
       "title": "DetailHero",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "discover/detail-hero.contract.json",
       "astro": "discover-detail-hero",
       "tsx": "discover-detail-hero",
@@ -896,7 +896,7 @@
     {
       "name": "ui/payment-method-picker",
       "title": "PaymentMethodPicker",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/payment-method-picker.contract.json",
       "astro": "payment-method-picker",
       "tsx": "payment-method-picker",
@@ -1040,7 +1040,7 @@
     {
       "name": "ui/timeline-scrubber",
       "title": "TimelineScrubber",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/timeline-scrubber.contract.json",
       "astro": "mzizi-timeline-scrubber",
       "tsx": "mzizi-timeline-scrubber",

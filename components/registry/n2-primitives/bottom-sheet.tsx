@@ -4,6 +4,7 @@ import * as React from "react"
 import { XIcon } from "@/lib/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface BottomSheetProps {
   open: boolean
@@ -73,7 +74,11 @@ function BottomSheet({ open, onClose, title, children, className }: BottomSheetP
             </Button>
           </div>
         )}
-        <div className="flex-1 overflow-y-auto p-4">{children}</div>
+        <div className="flex-1 overflow-y-auto p-4">
+          <SectionErrorBoundary section={title ?? "This part"} look="plain" level={3}>
+            {children}
+          </SectionErrorBoundary>
+        </div>
       </div>
     </div>
   )

@@ -1,10 +1,15 @@
 import * as React from "react"
 import { MailIcon, PhoneIcon, MapPinIcon } from "@/lib/icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface ContactCardProps {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   name: string
   email?: string
   phone?: string
@@ -14,7 +19,38 @@ interface ContactCardProps {
   className?: string
 }
 
-function ContactCard({
+function ContactCard({ state: asked, onRetry, ...card }: ContactCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.name || "This contact"}
+      size="inline"
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="contact-card"
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {state !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.name ?? ""}`}</span>
+          )}
+        </div>
+      }
+    >
+      <Contact {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Contact({
   loading = false,
   name,
   email,
@@ -23,7 +59,7 @@ function ContactCard({
   avatar,
   role,
   className,
-}: ContactCardProps) {
+}: Omit<ContactCardProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div

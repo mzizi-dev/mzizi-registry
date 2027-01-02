@@ -485,7 +485,7 @@ class MziziHarnessBoundary extends React.Component<MziziHarnessProps, HarnessSta
               </div>
               <p className="text-sm font-medium text-foreground">{name} could not load</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {this.state.error?.message || "An unexpected error occurred"}
+                The rest of the page still works.
               </p>
               <button
                 onClick={this.handleRetry}

@@ -43,24 +43,29 @@ function BatchActionBar({
         {selectedCount}
         {totalCount ? `/${totalCount}` : ""} selected
       </span>
-      <div className="h-4 w-px bg-border" />
-      <div className="flex gap-2">
-        {actions.map((action, i) => (
-          <button
-            key={i}
-            onClick={action.onClick}
-            className={cn(
-              "h-8 rounded-full px-3 text-xs font-medium transition-colors",
-              action.variant === "destructive"
-                ? "bg-destructive-container text-destructive-text hover:bg-destructive/20"
-                : "bg-primary/10 text-foreground hover:bg-primary/20"
-            )}
-          >
-            {action.icon && <span className="mr-1">{action.icon}</span>}
-            {action.label}
-          </button>
-        ))}
-      </div>
+      {/* With nothing to do, the count and Clear still stand. */}
+      {actions.length === 0 ? null : (
+        <>
+          <div className="h-4 w-px bg-border" />
+          <div className="flex gap-2">
+            {actions.map((action, i) => (
+              <button
+                key={i}
+                onClick={action.onClick}
+                className={cn(
+                  "h-8 rounded-full px-3 text-xs font-medium transition-colors",
+                  action.variant === "destructive"
+                    ? "bg-destructive-container text-destructive-text hover:bg-destructive/20"
+                    : "bg-primary/10 text-foreground hover:bg-primary/20"
+                )}
+              >
+                {action.icon && <span className="mr-1">{action.icon}</span>}
+                {action.label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       {onClearSelection && (
         <button
           onClick={onClearSelection}

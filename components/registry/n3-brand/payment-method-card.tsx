@@ -5,6 +5,8 @@ import { CreditCard } from "@/lib/icons"
 import { safeHref } from "@/lib/markdown-parse"
 import type { IconName } from "@/lib/site-icons"
 import { cn } from "@/lib/utils"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { placeOf } from "@/lib/section-error"
 
 interface PaymentMethodCardProps {
   /** Its name, as the person knows it. */
@@ -23,12 +25,20 @@ interface PaymentMethodCardProps {
   defaultLabel?: string
   /** What a person can do with it. Name the method in each button. */
   actions?: React.ReactNode
+  /** Draws the failed or the not found version: the request for the payment method went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
 }
 
 /** @deprecated Pass `label`, `detail`, `note` and `actions`. */
 type LegacyPaymentMethodCardProps = {
   /** Render the skeleton instead of the content. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the payment method went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   brand: string
   lastFour: string
   expiry: string
@@ -48,10 +58,67 @@ type LegacyPaymentMethodCardProps = {
  *
  * An app that still passes `brand` and `lastFour` gets what it got before.
  */
-function PaymentMethodCard(props: PaymentMethodCardProps | LegacyPaymentMethodCardProps) {
-  return "label" in props ? <Method {...props} /> : <LegacyMethod {...props} />
+function PaymentMethodCard({
+  state,
+  onRetry,
+  ...card
+}: PaymentMethodCardProps | LegacyPaymentMethodCardProps) {
+  if ("label" in card) {
+    const name = card.label || "This way to pay"
+    return (
+      <SectionErrorBoundary
+        section={name}
+        size="inline"
+        state={state}
+        onRetry={onRetry}
+        resetKey={card}
+        frame={
+          <div data-slot="payment-method-card" role="group" aria-label={name}>
+            {state !== "missing" && (
+              <div data-slot="payment-method-text">
+                <span data-slot="payment-method-label">{name}</span>
+              </div>
+            )}
+          </div>
+        }
+      >
+        <Method {...card} />
+      </SectionErrorBoundary>
+    )
+  }
+  // While it is asked for again it is loading, whatever the last answer was.
+  const failed = card.loading ? undefined : state
+  return (
+    <SectionErrorBoundary
+      section="This way to pay"
+      size="inline"
+      state={failed}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="payment-method-card"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 rounded-[var(--radius-lg,14px)] bg-card px-4 py-3 shadow-soft",
+            card.className
+          )}
+        >
+          {failed !== "missing" && (
+            <span className="min-w-0 flex-auto text-sm font-medium text-foreground">
+              This way to pay
+            </span>
+          )}
+        </div>
+      }
+    >
+      <LegacyMethod {...card} />
+    </SectionErrorBoundary>
+  )
 }
 
+/** Drawn inside the boundary, like the one below. */
 function Method({
   label,
   detail,
@@ -62,7 +129,7 @@ function Method({
   isDefault = false,
   defaultLabel = "Default",
   actions,
-}: PaymentMethodCardProps) {
+}: Omit<PaymentMethodCardProps, "state" | "onRetry">) {
   // An address that is not a web address is never loaded.
   const picture = image ? safeHref(image) : null
   return (
@@ -101,7 +168,7 @@ function LegacyMethod({
   onSetDefault,
   className,
   ...props
-}: LegacyPaymentMethodCardProps) {
+}: Omit<LegacyPaymentMethodCardProps, "state" | "onRetry">) {
   if (loading)
     return (
       <div

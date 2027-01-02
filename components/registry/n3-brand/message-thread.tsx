@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 import { cn } from "@/lib/utils"
 
 interface ThreadMessage {
@@ -85,16 +87,50 @@ function MessageItem({
   )
 }
 
+/** Each message is held by itself with its replies, so one that can't be drawn leaves the others. */
+function Messages({
+  messages,
+  onReply,
+}: {
+  messages: ThreadMessage[]
+  onReply?: (parentId: string) => void
+}) {
+  return messages.map((message, i) => (
+    <SectionErrorBoundary
+      key={message?.id ?? i}
+      section="This message"
+      size="row"
+      resetKey={message}
+    >
+      <MessageItem message={message} onReply={onReply} />
+    </SectionErrorBoundary>
+  ))
+}
+
 function MessageThread({
   loading = false,
   className,
   messages,
+  label = "Messages",
+  state,
+  onRetry,
+  emptyTitle = "No messages yet",
+  emptyMessage = "What people write shows up here.",
   onReply,
   ...props
 }: React.ComponentProps<"div"> & {
   /** Render the skeleton instead of the thread. */
   loading?: boolean
   messages: ThreadMessage[]
+  /** What this is called where it stands: "<label> couldn't load" (default "Messages"). */
+  label?: string
+  /** Draws the failed or the not found version: the request for `messages` went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for the messages again. Without it the failed version has no button. */
+  onRetry?: () => void
+  /** What it says when `messages` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
   onReply?: (parentId: string) => void
 }) {
   if (loading)
@@ -112,14 +148,18 @@ function MessageThread({
     <div
       data-slot="message-thread"
       role="log"
-      aria-label="Messages"
+      aria-label={label}
       aria-live="polite"
       className={cn("flex flex-col gap-4", className)}
       {...props}
     >
-      {messages.map((message) => (
-        <MessageItem key={message.id} message={message} onReply={onReply} />
-      ))}
+      <SectionErrorBoundary section={label} look="plain" state={state} onRetry={onRetry}>
+        {messages?.length === 0 ? (
+          <EmptyState look="plain" icon="inbox" title={emptyTitle} message={emptyMessage} />
+        ) : (
+          <Messages messages={messages} onReply={onReply} />
+        )}
+      </SectionErrorBoundary>
     </div>
   )
 }

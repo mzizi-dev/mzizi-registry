@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { CloudDrizzle, MapPin, Sun, Waves, Wheat } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI FORECAST CARD — Brand Component (Pre-Wired)
@@ -22,6 +23,10 @@ interface DayForecast {
 interface MziziForecastCardProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
+  /** Draws the failed or the not found version: the request for the weather went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   location: string
   temperature: number
   unit?: "C" | "F"
@@ -37,7 +42,26 @@ interface MziziForecastCardProps {
   className?: string
 }
 
-export function MziziForecastCard({
+export function MziziForecastCard({ state: asked, onRetry, ...card }: MziziForecastCardProps) {
+  // While it is asked for again it is loading, whatever the last answer was.
+  const state = card.loading ? undefined : asked
+  return (
+    <SectionErrorBoundary
+      section={card.location ? `The weather in ${card.location}` : "The weather"}
+      level={3}
+      state={state}
+      onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-forecast-card" role="article" className={card.className} />}
+    >
+      <Forecast {...card} />
+    </SectionErrorBoundary>
+  )
+}
+
+/** Drawn inside the boundary. */
+function Forecast({
   loading = false,
   location,
   temperature,
@@ -52,7 +76,7 @@ export function MziziForecastCard({
   lastUpdated,
   onClick,
   className,
-}: MziziForecastCardProps) {
+}: Omit<MziziForecastCardProps, "state" | "onRetry">) {
   const { motion } = useMziziHarness("forecast-card")
   const animStyle = React.useMemo(
     () =>

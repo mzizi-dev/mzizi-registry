@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Copy, Check } from "@/lib/icons"
 
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface DescriptionItem {
@@ -42,11 +43,27 @@ function CopyableDetail({ detail }: { detail: React.ReactNode }) {
 
 function DescriptionList({
   items,
+  emptyTitle = "No details yet",
+  emptyMessage,
   className,
   ...props
 }: {
   items: DescriptionItem[]
+  /** What it says when `items` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 } & React.ComponentProps<"dl">) {
+  // A <dl> may hold only terms and details, so the empty version stands in its place.
+  if (items.length === 0)
+    return (
+      <div
+        data-slot="description-list"
+        className={className}
+        {...(props as React.ComponentProps<"div">)}
+      >
+        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
   return (
     <dl
       data-slot="description-list"

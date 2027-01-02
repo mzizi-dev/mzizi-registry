@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/profile-tabs",
   "title": "ProfileTabs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The tab bar under the profile card, and the page shown in it, as links: the same one for Profile and for Settings.",
@@ -52,6 +52,12 @@
       "type": "{ title: string; description?: string; backHref: string; backLabel?: string }",
       "required": false,
       "description": "The section a row opened, in place of the tab's page. `backLabel` is the open tab's label when left out."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "description": "Said in the panel when the open tab has nothing in it, in the reader's language."
     }
   ],
   "slots": [
@@ -65,6 +71,7 @@
     "Each tab is a link, so it has its own address, the Back button works, and only the open one is drawn.",
     "With no `current`, the tab whose query is in the page's address is marked.",
     "A `section` takes the place of the tab's page, under a way back.",
+    "With no tabs there is no tab bar, and the page still shows.",
     "It carries no class: `styles/pattern/mzizi-profile.css` draws it."
   ],
   "states": {

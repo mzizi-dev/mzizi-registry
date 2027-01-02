@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { BadgeCheck, Clock, ImageIcon, Search } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI SEARCH VIEW — Universal Brand Component (Pre-Wired)
@@ -42,6 +43,10 @@ interface MziziSearchViewProps {
   results?: SearchResult[]
   /** Loading state */
   loading?: boolean
+  /** Draws the failed or the not found version: the search went wrong. */
+  state?: "failed" | "missing"
+  /** Searches again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** Result click handler */
   onResultClick?: (result: SearchResult) => void
   /** Recent searches */
@@ -80,6 +85,8 @@ export function MziziSearchView({
   onCategoryChange,
   results = [],
   loading = false,
+  state,
+  onRetry,
   onResultClick,
   recentSearches = [],
   trending = [],
@@ -117,7 +124,7 @@ export function MziziSearchView({
             onSearch?.(e.target.value)
           }}
           aria-label="Search the ecosystem"
-          placeholder="Search everything\u2026"
+          placeholder="Search everything…"
           className="h-12 w-full rounded-full border border-border bg-muted pr-4 pl-11 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-primary"
         />
       </div>
@@ -152,6 +159,9 @@ export function MziziSearchView({
             <div key={i} className="h-16 animate-pulse rounded-[var(--radius-lg,14px)] bg-muted" />
           ))}
         </div>
+      ) : state ? (
+        // The box and the filters stay, so that a reader can look for something else.
+        <SectionErrorBoundary section="Results" state={state} onRetry={onRetry} />
       ) : results.length > 0 ? (
         <div className="space-y-2">
           {results.map((r) => (

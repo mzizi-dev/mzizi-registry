@@ -26,227 +26,79 @@
     "tabs",
     "virtual-list"
   ],
-  "needsNo": {},
-  "lacking": {
-    "actions": {
-      "app-toolbar-menu": ["empty"],
-      "batch-action-bar": ["empty"],
-      "mzizi-action-menu": ["empty"],
-      "quick-action-grid": ["empty"]
+  "needsNo": {
+    "mzizi-conversation-row": {
+      "versions": ["empty"],
+      "because": "The list that the check reads is the letters of a name."
     },
-    "forms": {
-      "autocomplete": ["failed"],
-      "mzizi-calendar": ["holds", "failed"],
-      "role-selector": ["empty"],
-      "segmented-control": ["empty"]
+    "reaction-picker": {
+      "versions": ["empty"],
+      "because": "With no reactions yet, the button that adds the first one stands there by itself."
     },
-    "layout": {
-      "accordion": ["holds"],
-      "app-card": ["holds"],
-      "bento-grid": ["holds"],
-      "carousel": ["holds"],
-      "collapsible": ["holds"],
-      "horizontal-scroll": ["holds", "failed"],
-      "infinite-scroll": ["holds", "failed"],
-      "masonry-grid": ["holds"],
-      "mzizi-side-panel": ["holds"],
-      "pull-to-refresh": ["holds", "failed"],
-      "resizable": ["holds"],
-      "split-view": ["holds"],
-      "virtual-list": ["holds", "failed"]
+    "avatar": {
+      "versions": ["failed"],
+      "because": "AvatarFallback stands in for a picture that is loading, failed or isn't there."
     },
-    "overlays": {
-      "alert-dialog": ["holds"],
-      "bottom-sheet": ["holds"],
-      "hover-card": ["holds"],
-      "mzizi-command-palette": ["failed"]
+    "co-author-strip": {
+      "versions": ["empty"],
+      "because": "It is there only for a work of two people or more, and draws nothing for one or none."
     },
-    "navigation": {
-      "app-tab-nav": ["empty"],
-      "mega-menu": ["empty"],
-      "mzizi-search-view": ["failed"],
-      "mzizi-tv-nav": ["empty"],
-      "react-tabs": ["holds"],
-      "tabs": ["holds"],
-      "tree-view": ["empty"]
+    "markdown-renderer": {
+      "versions": ["empty"],
+      "because": "The lists that the check reads are the pieces of one text, and a text with nothing in it draws nothing."
     },
-    "feedback": {
-      "mzizi-notification-item": ["failed"],
-      "notification-list": ["failed"],
-      "severity-badge": ["failed"],
-      "step-progress": ["empty"],
-      "stepper": ["empty"]
+    "mzizi-chaos": {
+      "versions": ["failed"],
+      "because": "It has no look of its own. What it asks for is a check on an address, and a failure is the answer it reports."
     },
-    "data": {
-      "analytics-dashboard-page": ["failed"],
-      "arc-gauge": ["failed"],
-      "avatar": ["failed"],
-      "canvas-chart": ["failed"],
-      "data-explorer-page": ["failed"],
-      "description-list": ["empty"],
-      "info-row": ["failed"],
-      "kpi-card": ["failed"],
-      "mzizi-gauge-card": ["failed"],
-      "mzizi-hero-stat": ["failed"],
-      "mzizi-stats-row": ["empty", "failed"],
-      "mzizi-timeline": ["failed"],
-      "property-list": ["empty"],
-      "report-page": ["failed"],
-      "time-series-chart": ["empty", "failed"]
+    "app-brand-mark": {
+      "versions": ["failed"],
+      "because": "Its `loading` says when the browser fetches the picture, and the picture comes with the package."
     },
-    "account": {
-      "admin-page": ["failed"],
-      "contact-card": ["failed"],
-      "individual-profile-page": ["failed"],
-      "mzizi-badge-display": ["failed"],
-      "mzizi-credential-card": ["failed"],
-      "mzizi-leaderboard-row": ["empty", "failed"],
-      "mzizi-mission-card": ["failed"],
-      "mzizi-profile-block": ["empty", "failed"],
-      "mzizi-profile-header": ["empty", "failed"],
-      "mzizi-profile-page": ["failed"],
-      "mzizi-profile-settings": ["failed"],
-      "mzizi-profile-tabs": ["empty"],
-      "mzizi-settings-page": ["empty"],
-      "mzizi-trust-meter": ["failed"],
-      "mzizi-tv-settings": ["empty"],
-      "mzizi-user-card": ["empty", "failed"],
-      "mzizi-verified-badge": ["failed"],
-      "org-profile-page": ["failed"],
-      "pod-storage-meter": ["empty"],
-      "session-list": ["empty"],
-      "team-management-page": ["failed"],
-      "verification-page": ["failed"]
+    "mzizi-harness": {
+      "versions": ["failed"],
+      "because": "It has a boundary of its own, with `fallback` for what it shows. It is under every part, so it can't use one that stands on other parts."
     },
-    "chat": {
-      "chat-list": ["empty", "failed"],
-      "chat-page": ["failed"],
-      "message-thread": ["empty", "failed"],
-      "mzizi-conversation-row": ["empty", "failed"],
-      "mzizi-group-card": ["failed"],
-      "mzizi-message-bubble": ["failed"],
-      "poll": ["empty"],
-      "reaction-picker": ["empty"],
-      "suggested-prompts": ["empty"]
+    "site-breadcrumb": {
+      "versions": ["empty"],
+      "because": "A trail of fewer than two pages draws nothing, which is its empty version."
     },
-    "content": {
-      "article-page": ["failed"],
-      "chapter-list": ["empty"],
-      "co-author-strip": ["empty"],
-      "comment-thread": ["empty", "failed"],
-      "markdown-renderer": ["empty"],
-      "media-filter-strip": ["empty"],
-      "media-player-page": ["failed"],
-      "mzizi-article-card": ["failed"],
-      "mzizi-media": ["empty", "failed"],
-      "mzizi-review-card": ["failed"],
-      "mzizi-source-badge": ["failed"],
-      "preset-picker": ["empty"],
-      "review-card": ["failed"],
-      "social-feed-page": ["failed"]
+    "mzizi-leaderboard-row": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
     },
-    "commerce": {
-      "billing-page": ["failed"],
-      "cart-item": ["failed"],
-      "category-browser": ["empty"],
-      "checkout-page": ["failed"],
-      "invoice-row": ["failed"],
-      "marketplace-page": ["failed"],
-      "mzizi-balance-display": ["failed"],
-      "mzizi-create-listing": ["failed"],
-      "mzizi-escalation-card": ["empty"],
-      "mzizi-listing-card": ["failed"],
-      "mzizi-offer-card": ["failed"],
-      "mzizi-payment-mandate-card": ["empty"],
-      "mzizi-payment-summary": ["empty", "failed"],
-      "mzizi-provider-card": ["failed"],
-      "mzizi-transaction-row": ["failed"],
-      "order-summary": ["empty"],
-      "payment-method-card": ["failed"],
-      "payment-method-picker": ["empty"],
-      "payment-page": ["failed"],
-      "pricing-card": ["empty", "failed"],
-      "subscription-card": ["empty", "failed"],
-      "token-balance-card": ["empty"],
-      "transaction-history-page": ["failed"],
-      "wallet-page": ["failed"]
+    "mzizi-profile-block": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
     },
-    "events": {
-      "booking-calendar": ["empty"],
-      "booking-page": ["failed"],
-      "mzizi-programme-item": ["failed"],
-      "mzizi-registration-card": ["empty", "failed"],
-      "mzizi-rsvp-button": ["failed"],
-      "mzizi-ticket-card": ["failed"],
-      "time-slot-picker": ["empty"]
+    "mzizi-profile-header": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
     },
-    "places": {
-      "fare-calculator": ["empty"],
-      "itinerary-timeline": ["empty"],
-      "map-page": ["failed"],
-      "mzizi-commute-card": ["failed"],
-      "mzizi-forecast-card": ["failed"],
-      "mzizi-place-card": ["failed"],
-      "mzizi-route-planner": ["failed"],
-      "mzizi-suitability-card": ["failed"],
-      "mzizi-timeline-scrubber": ["empty"]
+    "mzizi-user-card": {
+      "versions": ["empty"],
+      "because": "The only list in it is the letters of a name."
     },
-    "work": {
-      "job-board-page": ["failed"],
-      "learning-page": ["failed"],
-      "mzizi-application-tracker": ["empty", "failed"],
-      "mzizi-job-card": ["failed"],
-      "mzizi-lesson-card": ["failed"],
-      "mzizi-phrase-card": ["failed"],
-      "note-card": ["failed"],
-      "todo-item": ["failed"]
+    "order-summary": {
+      "versions": ["empty"],
+      "because": "With no lines the total still stands, and the total is what is paid."
     },
-    "health": {
-      "health-dashboard-page": ["failed"],
-      "mzizi-health-dashboard": ["failed"],
-      "vitals-display": ["empty"]
+    "mzizi-tv-nav": {
+      "versions": ["empty"],
+      "because": "With no places there is no bar, and focus goes to the sidebar."
     },
-    "developer": {
-      "api-explorer-page": ["failed"],
-      "code-tabs": ["empty"],
-      "console-dashboard-page": ["failed"],
-      "endpoint-card": ["failed"],
-      "env-editor": ["empty"],
-      "infrastructure-page": ["failed"],
-      "logs-page": ["failed"],
-      "webhook-card": ["empty", "failed"]
+    "mzizi-settings-page": {
+      "versions": ["empty"],
+      "because": "With no sections there is no menu, and the page still stands."
     },
-    "site": {
-      "changelog-entry": ["empty"],
-      "mzizi-changelog-renderer": ["empty"],
-      "mzizi-docs-engine": ["holds"],
-      "site-breadcrumb": ["empty"]
+    "mzizi-tv-settings": {
+      "versions": ["empty"],
+      "because": "With no sections there is no menu, and focus goes to Close."
     },
-    "foundations": {
-      "app-brand-mark": ["failed"],
-      "mzizi-data": ["holds"],
-      "mzizi-harness": ["failed"]
-    },
-    "safety": {
-      "mzizi-chain-gate": ["empty", "failed"],
-      "mzizi-content-gate": ["failed"],
-      "mzizi-crypto-gate": ["failed"],
-      "mzizi-did-gate": ["failed"],
-      "mzizi-feature-gate": ["failed"],
-      "mzizi-geo-gate": ["failed"],
-      "mzizi-moderation-gate": ["failed"],
-      "mzizi-offline-gate": ["failed"],
-      "mzizi-permission-gate": ["failed"],
-      "mzizi-rate-gate": ["failed"],
-      "mzizi-trust-gate": ["failed"],
-      "mzizi-wallet-gate": ["failed"]
-    },
-    "resilience": {
-      "mzizi-section": ["failed"]
-    },
-    "assurance": {
-      "mzizi-chaos": ["failed"],
-      "mzizi-platform-health": ["empty", "failed"]
+    "mzizi-payment-summary": {
+      "versions": ["empty"],
+      "because": "With no lines the total still stands, and the total is what is paid."
     }
-  }
+  },
+  "lacking": {}
 }
