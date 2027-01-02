@@ -12,18 +12,18 @@ use mzizi_core::Error;
 use mzizi_core::json::{self, Json};
 
 use crate::components::{
-    account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
-    app_quick_search, app_shell, app_switcher, badge, badge_display, button, calendar, card,
-    card_deck, checkbox, connection_notice, cover_wash_header, create_listing, dialog,
-    discover_card, discover_category_chip, discover_category_chips, discover_detail_actions,
-    discover_detail_hero, discover_hero, discover_meta_list, discover_result_grid, discover_search,
-    discover_section, drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, header,
-    input, label, lazy_section, mzizi_calendar, notification_item, pagination, popover,
-    profile_card, profile_page_layout, profile_parts, profile_tabs, progress, radio_group, rating,
-    registration_card, search_view, select, separator, settings_group, settings_layout,
-    settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message,
-    switch, tab_nav, tabs, textarea, theme_toggle, toggle, toggle_group, tooltip, update_prompt,
-    verified_badge,
+    account_panel, action_sheet, alert_banner, app_brand_mark, app_form_field, app_form_layout,
+    app_notice, app_page_header, app_quick_search, app_shell, app_switcher, badge, badge_display,
+    button, calendar, card, card_deck, checkbox, connection_notice, cover_wash_header,
+    create_listing, dialog, discover_card, discover_category_chip, discover_category_chips,
+    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
+    discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, empty,
+    empty_state, error_page, filter_bar, header, input, label, lazy_section, mzizi_calendar,
+    notification_item, pagination, popover, profile_card, profile_page_layout, profile_parts,
+    profile_tabs, progress, radio_group, rating, registration_card, search_view, select, separator,
+    settings_group, settings_layout, settings_row, sheet, side_nav, site_mineral_strip, skeleton,
+    sonner, spinner, state_message, switch, tab_nav, tabs, textarea, theme_toggle, toggle,
+    toggle_group, tooltip, update_prompt, verified_badge,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -226,6 +226,12 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 pub const PARTS: &[(&str, Part)] = &[
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-form-field", |g| {
+        Ok(app_form_field::node(&app_form_field::read(g)?))
+    }),
+    ("app-form-layout", |g| {
+        Ok(app_form_layout::node(&app_form_layout::read(g)?))
     }),
     ("app-notice", |g| {
         Ok(app_notice::node(&app_notice::read(g)?))

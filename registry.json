@@ -14742,7 +14742,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "The Mzizi look of a form: fields, boxes to tick, switches, answers to choose, stars, a month of days, a filter bar and the page a person makes something on.",
+      "description": "The Mzizi look of a form: fields, boxes to tick, switches, answers to choose, a question with its control, a form in a card, stars, a month of days, a filter bar and the page a person makes something on.",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-forms-styles.css",

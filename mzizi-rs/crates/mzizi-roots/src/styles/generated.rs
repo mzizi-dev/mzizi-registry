@@ -29,9 +29,11 @@ pub const SHEETS: &[(&str, &str)] = &[
 
 /// Each part, and the sheets it needs besides `tokens`, `floor` and `mzizi-theme`.
 pub const PARTS: &[(&str, &[&str])] = &[
-    ("alert", &["mzizi-page"]),
+    ("alert", &["mzizi-forms", "mzizi-page"]),
     ("app-account-panel", &["mzizi-shell"]),
     ("app-brand-mark", &["mzizi-layout"]),
+    ("app-form-field", &["mzizi-forms"]),
+    ("app-form-layout", &["mzizi-forms"]),
     ("app-money", &[]),
     ("app-notice", &["mzizi-shell"]),
     ("app-page-header", &["mzizi-page"]),

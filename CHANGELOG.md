@@ -291,6 +291,14 @@ Refs #988.
 - **`mzizi-message-box`** is one row while nothing is typed. With a microphone in `end`, the send button shows once there is something to send, so the words keep their room on a 320px phone. Attachments and notes keep the two rows.
 - **`cn()` keeps Mzizi's own text sizes.** `text-body`, `text-body-sm`, `text-caption` and the heading sizes were removed when a text colour came after them in one call, so the words took the size around them. It touched `react-tabs`, `react-tooltip`, `app-data-table`, `app-tier-status` and `discover-card`, and any app that passes one of these sizes with a colour.
 
+### Added — the form parts of a console have a Rust build (2027-01-02, #401)
+
+Refs #401. Both keep their names and their contracts, and a Rust, an Astro and a React app can ask for them by name. They are plain forms that post, and need no script.
+
+- **`app-form-field`** (contract 1.4.0): a question with its control, its hint and its error, for all seven controls. Two new words in every build: `requiredLabel`, which was always "(required)", and `empty`, which a select or a group says where there is nothing to choose from.
+- **`app-form-layout`** (contract 1.2.0): a form in a soft card. Two fields stand beside each other where each has 17.5rem, at any size of text, and one under the other on a phone, where the buttons share the width. `errorTitle` is the words above the error.
+- **`styles/pattern/mzizi-forms.css`** draws both. What is read only has a quiet fill and words at full strength.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).

@@ -75,8 +75,8 @@ Every format that exists is tested against the contract, here:
 | `app/filter-bar`             | FilterBar            | N2   | 1.1.0   | `app-filter-bar`            | `app-filter-bar` (contract)          | —                                      |
 | `app/pagination`             | Pagination           | N2   | 1.1.0   | `app-pagination`            | `app-pagination` (contract)          | `app-pagination` (contract)            |
 | `app/detail-panel`           | DetailPanel          | N2   | 1.0.0   | `app-detail-panel`          | `app-detail-panel` (contract)        | —                                      |
-| `app/form-layout`            | FormLayout           | N2   | 1.1.0   | `app-form-layout`           | `app-form-layout` (contract)         | —                                      |
-| `app/form-field`             | FormField            | N2   | 1.3.0   | `app-form-field`            | `app-form-field` (contract)          | —                                      |
+| `app/form-layout`            | FormLayout           | N2   | 1.2.0   | `app-form-layout`           | `app-form-layout` (contract)         | `app-form-layout` (contract)           |
+| `app/form-field`             | FormField            | N2   | 1.4.0   | `app-form-field`            | `app-form-field` (contract)          | `app-form-field` (contract)            |
 | `app/state-message`          | StateMessage         | N2   | 1.2.0   | `app-state-message`         | `app-state-message` (contract)       | `app-state-message` (contract)         |
 | `app/toast`                  | Toast                | N2   | 1.0.0   | `app-toast`                 | `app-toast` (contract)               | —                                      |
 | `app/account-menu`           | AccountMenu          | N7   | 1.0.0   | `app-account-menu`          | `app-account-menu` (contract)        | —                                      |

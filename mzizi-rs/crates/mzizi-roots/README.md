@@ -53,7 +53,8 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   (`&#38;` `&#60;` `&#62;` `&#34;` `&#39;`). It is the node shape of the Mzizi language's renderer
   (`compiler/src/render.rs` in `mzizi-dev/mzizi`), so a component written in Rust and one compiled
   from `.mz` produce the same tree.
-- **`components`**: the primitives, and the parts that stand alone. alert, app-money, app-notice,
+- **`components`**: the primitives, and the parts that stand alone. alert, app-form-field,
+  app-form-layout, app-money, app-notice,
   app-state-message (`state_message`), avatar, badge, button, calendar, card, chart, checkbox,
   device-code, docs-shell, empty, filter-bar, input, label, map-zoom, markdown-renderer,
   mzizi-alert-banner (`alert_banner`), mzizi-calendar, mzizi-chat-message (`chat_message`),
@@ -176,8 +177,8 @@ for failure in case.failures() {
 ## Buttons, fields and messages
 
 The buttons, fields and messages are drawn by three sheets: `mzizi-actions.css` (`toggle`, `toggle-group`, the chips of
-`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars and
-`mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
+`filter-bar`), `mzizi-forms.css` (`checkbox`, `switch`, `radio-group`, `select`, `textarea`, `rating`, both calendars,
+`app-form-field`, `app-form-layout` and `mzizi-create-listing`) and `mzizi-feedback.css` (`badge`, `progress`, `spinner`, both empty places, `mzizi-alert-banner`,
 `mzizi-notification-item` and `sonner`). With `tailwind` off, `mzizi-forms.css` draws `input` and `label` too, and
 `mzizi-feedback.css` draws `skeleton`. `mzizi-shell.css` draws `app-notice` and `mzizi-update-prompt`. Load them beside
 `mzizi-theme.css`, which draws the buttons in them. Only `calendar`

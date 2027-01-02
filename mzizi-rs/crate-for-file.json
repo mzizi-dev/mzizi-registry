@@ -2,6 +2,8 @@
   "n1-tokens/mzizi-theme-provider.rs": "mzizi-roots",
   "n1-tokens/site-icon.rs": "mzizi-roots",
   "n1-tokens/site-icons.rs": "mzizi-roots",
+  "n2-primitives/app-form-field.rs": "mzizi-roots",
+  "n2-primitives/app-form-layout.rs": "mzizi-roots",
   "n2-primitives/app-page-header.rs": "mzizi-roots",
   "n2-primitives/card-deck.rs": "mzizi-roots",
   "n2-primitives/dialog.rs": "mzizi-roots",
