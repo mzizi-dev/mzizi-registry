@@ -1,0 +1,326 @@
+## The ticket card of an event, whole: which ticket, how many, what it comes to, and the button
+## that sends it. It is a form, so a person can choose, type a number and send it with no script.
+## What can be chosen, how many and what it costs are in `registration.mz`, and this calls them.
+##
+## In a page it remembers the choice, answers a tap with no trip to the server, and says each
+## change to a screen reader. Its stepper and its total are only there for a page that can answer.
+## The registry's ticket card (`mzizi-registration-card`) is the same card in Rust, and its
+## stylesheet draws this one.
+component mzizi_registration_card
+  import registration
+
+  ## The glyphs of Mzizi's own set that the card shows, each one path on a 24 by 24 square.
+  enum glyph
+    ticket  path "M5 6h14a2 2 0 0 1 2 2v1.7a2.3 2.3 0 0 0 0 4.6V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.7a2.3 2.3 0 0 0 0-4.6V8a2 2 0 0 1 2-2zM14.5 9.5v0.01M14.5 12v0.01M14.5 14.5v0.01"
+    minus   path "M5 12h14"
+    plus    path "M12 5v14M5 12h14"
+  end
+
+  enum send_by
+    post
+    get
+  end
+
+  prop given: registration.props
+  ## The id of the ticket chosen already. The first that can be had, unless it is given.
+  prop selected: option(text)
+  prop quantity: option(int)
+  prop title: text = "Registration"
+  prop helper: text = ""
+  ## What is wrong, from the server.
+  prop problem: text = ""
+  prop tickets_label: text = "Tickets"
+  prop quantity_label: text = "Quantity"
+  prop fewer_label: text = "One fewer"
+  prop more_label: text = "One more"
+  prop total_label: text = "Total"
+  prop action: text = ""
+  prop method: send_by = post
+  ## The level of the title's heading, 2 to 4.
+  prop level: int = 2
+  prop id: text = "registration"
+  ## Another ticket, or another number.
+  prop on_changed: event(registration.choice)
+  ## The person wants what the card holds.
+  prop on_send: event(registration.choice)
+
+  state kept: registration.choice = registration.start(given, selected, quantity)
+  state said: text = ""
+
+  ## What the person finds. The tickets, their words and their prices stay as they are here, so a
+  ## page never has to draw the card again: a choice only changes values.
+  let first: registration.screen = registration.shown(given, registration.start(given, selected, quantity))
+  let now: registration.screen = registration.shown(given, kept)
+  let amount: text = when now.total is none
+    ""
+  else
+    now.total.words
+  end
+
+  let high: bool = level <= 2
+  let low: bool = level > 3
+
+  view
+    form
+      slot = "mzizi-registration-card"
+      action = none when action is "" else action
+      method = method
+      aria_labelledby = "{id}-title"
+      aria_describedby = none when problem is "" else "{id}-error"
+      submit = send
+      row
+        slot = "registration-head"
+        mark
+          slot = "registration-mark"
+          drawing
+            width = "1em"
+            height = "1em"
+            view_box = "0 0 24 24"
+            fill = "none"
+            stroke = "currentColor"
+            stroke_width = "1.75"
+            stroke_linecap = "round"
+            stroke_linejoin = "round"
+            slot = "icon"
+            icon = ticket
+            aria_hidden = "true"
+            path
+              d = ticket.path
+            end
+          end
+        end
+        row
+          slot = "registration-words"
+          when high
+            heading
+              slot = "registration-title"
+              id = "{id}-title"
+              text = title
+            end
+          end
+          when level is 3
+            heading_3
+              slot = "registration-title"
+              id = "{id}-title"
+              text = title
+            end
+          end
+          when low
+            heading_4
+              slot = "registration-title"
+              id = "{id}-title"
+              text = title
+            end
+          end
+          when helper is ""
+            nothing
+          else
+            paragraph
+              slot = "registration-helper"
+              text = helper
+            end
+          end
+        end
+      end
+      when problem is ""
+        nothing
+      else
+        paragraph
+          slot = "registration-error"
+          id = "{id}-error"
+          role = "alert"
+          text = problem
+        end
+      end
+      when first.empty is none
+        group
+          slot = "registration-tiers"
+          disabled = now.still
+          legend
+            slot = "registration-legend"
+            text = tickets_label
+          end
+          for each tier in first.tiers
+            key = tier.id
+            let chosen: bool = kept.tier is not none and kept.tier is tier.id
+            caption
+              slot = "registration-tier"
+              entry
+                type = "radio"
+                name = "tier"
+                value = tier.id
+                required = true
+                checked = chosen
+                disabled = tier.closed
+                change = choose
+              end
+              mark
+                slot = "registration-tier-text"
+                mark
+                  slot = "registration-tier-name"
+                  text = tier.name
+                end
+                when tier.note is none
+                  nothing
+                else
+                  mark
+                    slot = "registration-tier-note"
+                    text = tier.note
+                  end
+                end
+              end
+              mark
+                slot = "registration-tier-price"
+                text = tier.price
+              end
+            end
+          end
+        end
+        row
+          slot = "registration-number"
+          caption
+            slot = "registration-number-label"
+            for_id = "{id}-quantity"
+            text = quantity_label
+          end
+          row
+            slot = "registration-stepper"
+            button
+              type = "button"
+              slot = "button"
+              variant = "secondary"
+              size = "icon"
+              aria_label = fewer_label
+              tap = take
+              disabled = false when now.can_take else true
+              live = ""
+              hidden = true
+              drawing
+                width = "1em"
+                height = "1em"
+                view_box = "0 0 24 24"
+                fill = "none"
+                stroke = "currentColor"
+                stroke_width = "1.75"
+                stroke_linecap = "round"
+                stroke_linejoin = "round"
+                slot = "icon"
+                icon = minus
+                aria_hidden = "true"
+                path
+                  d = minus.path
+                end
+              end
+            end
+            entry
+              slot = "registration-quantity"
+              id = "{id}-quantity"
+              type = "number"
+              name = "quantity"
+              inputmode = "numeric"
+              min = now.min
+              max = now.max
+              value = now.quantity
+              required = true
+              disabled = false when now.can_count else true
+              change = set_to
+            end
+            button
+              type = "button"
+              slot = "button"
+              variant = "secondary"
+              size = "icon"
+              aria_label = more_label
+              tap = add
+              disabled = false when now.can_add else true
+              live = ""
+              hidden = true
+              drawing
+                width = "1em"
+                height = "1em"
+                view_box = "0 0 24 24"
+                fill = "none"
+                stroke = "currentColor"
+                stroke_width = "1.75"
+                stroke_linecap = "round"
+                stroke_linejoin = "round"
+                slot = "icon"
+                icon = plus
+                aria_hidden = "true"
+                path
+                  d = plus.path
+                end
+              end
+            end
+          end
+        end
+        row
+          slot = "registration-total"
+          live = ""
+          hidden = true
+          mark
+            slot = "registration-total-label"
+            text = total_label
+          end
+          mark
+            slot = "registration-total-amount"
+            text = amount
+          end
+        end
+      else
+        paragraph
+          slot = "registration-none"
+          text = first.empty
+        end
+      end
+      button
+        type = "submit"
+        slot = "button"
+        variant = "default"
+        size = "lg"
+        aria_busy = "true" when now.sending
+        disabled = false when now.can_send else true
+        text = now.send
+      end
+      mark
+        slot = "registration-said"
+        role = "status"
+        text = said
+      end
+    end
+  end
+
+  fn choose(tier: text)
+    take_in(registration.choose(given, kept, tier))
+  end
+  fn add
+    take_in(registration.step_by(given, kept, 1))
+  end
+  fn take
+    take_in(registration.step_by(given, kept, -1))
+  end
+  fn set_to(number: text)
+    take_in(registration.set_number(given, kept, registration.typed(number)))
+  end
+  fn take_in(came: registration.outcome)
+    said = came.say otherwise ""
+    when came.news is registration.news.changed
+      kept = came.choice
+      emit on_changed(came.choice)
+    end
+  end
+  fn send
+    said = ""
+    when registration.submit(given, kept).news is registration.news.sent
+      emit on_send(kept)
+    end
+  end
+
+  contract
+    slot is "mzizi-registration-card"
+    quantity_label is "Quantity"
+    title is "Registration"
+    every glyph path not_empty
+  end
+
+end component mzizi_registration_card

@@ -9,37 +9,24 @@
 
 //! LABEL — N2 primitive, Mzizi Roots.
 //!
-//! The Rust sibling of `label.tsx`, which wraps Radix's `Label.Root`. The contract that
-//! matters here is two states that come from OUTSIDE this element, not from its own
-//! props: `group-data-[disabled=true]` (an ancestor group marked disabled) and
-//! `peer-disabled` (a sibling form control that is itself disabled). Both are plain CSS
-//! attribute/pseudo selectors, so they need no Rust-side state at all — the classes are
-//! static and the browser does the rest, exactly as in the TypeScript.
+//! The name of a form control. Two of its states come from outside it: a group around it that is
+//! marked disabled, and a control beside it that is off. Both are selectors, so it holds neither.
 //!
-//! Written against the contract, NOT machine-translated from the `.tsx` (registry
-//! issue #222, rule 1).
-//!
-//! `registry #223`: 31 dependents.
-//!
-//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
+//! Written in Mzizi: `label.mz` is the part, and this gives it the names the other parts have.
 
 use crate::draw::Given;
-use crate::node::{Node, el, render_to_string};
+use crate::node::{Node, render_to_string};
+use crate::written;
 use mzizi_core::Error;
+use mzizi_written::label::{Props, html};
 
-/// The classes every label carries. No variants — `label.tsx` has none either, only the
-/// `for` association and these two external-state selectors.
-const BASE: &str = "flex items-center gap-2 text-sm leading-normal font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
-
-/// Compose the full class string for a label.
+/// The class string of a label, with these after it.
+#[must_use]
 pub fn label_variants(extra: &str) -> String {
-    let mut out = String::with_capacity(BASE.len() + 32);
-    out.push_str(BASE);
-    if !extra.is_empty() {
-        out.push(' ');
-        out.push_str(extra);
-    }
-    out
+    written::class(&html(&Props {
+        class: extra.to_owned(),
+        ..mzizi_written::label::defaults()
+    }))
 }
 
 /// The props a render takes.
@@ -81,15 +68,13 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
 /// ```
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    Node::from(
-        el("label")
-            .attr("data-slot", "label")
-            .attr("data-portal", "https://mzizi.dev/components/label")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes)
-            .child(&props.children),
-    )
+    let drawn = html(&Props {
+        class: props.class.clone(),
+        tailwind: cfg!(feature = "tailwind"),
+        default: (&Node::from(&props.children)).into(),
+        ..mzizi_written::label::defaults()
+    });
+    written::more(&drawn, &props.attributes)
 }
 
 /// Render it to an HTML string.

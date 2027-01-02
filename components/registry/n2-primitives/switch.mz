@@ -1,0 +1,71 @@
+## A setting that is on or off: the browser's own checkbox with the switch role.
+component switch
+  import texts
+  enum switch_size
+    default
+    sm
+  end
+  prop label: text
+  prop name: text
+  prop value: option(text)
+  prop on: bool = false
+  prop hide_label: bool = false
+  prop hint: option(text)
+  prop error: option(text)
+  prop size: switch_size = default
+  prop disabled: bool = false
+  prop id: option(text)
+
+  let own_id: text = texts.given(id) otherwise name
+  let sent: text = texts.given(value) otherwise "on"
+  let hinted: option(text) = texts.given(hint)
+  let wrong: option(text) = texts.given(error)
+  let notes: option(text) = texts.notes_of(own_id, hint, error)
+
+  view
+    row
+      slot = "switch"
+      size = size
+      caption
+        slot = "switch-line"
+        mark
+          slot = "switch-label"
+          data_hidden = "" when hide_label
+          text = label
+        end
+        entry
+          type = "checkbox"
+          role = "switch"
+          id = own_id
+          name = name
+          value = sent
+          checked = on
+          disabled = disabled
+          aria_invalid = none when wrong is none else "true"
+          aria_describedby = none when notes is none else notes
+        end
+      end
+      when hinted is none
+        nothing
+      else
+        paragraph
+          slot = "field-hint"
+          text = hinted
+          id = "{own_id}-hint"
+        end
+      end
+      when wrong is none
+        nothing
+      else
+        paragraph
+          slot = "field-error"
+          text = wrong
+          id = "{own_id}-error"
+        end
+      end
+    end
+  end
+  contract
+    slot is "switch"
+  end
+end component switch

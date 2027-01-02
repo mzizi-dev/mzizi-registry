@@ -196,7 +196,7 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/invoice`               | Invoice               | N3   | 1.0.0   | `invoice`                 | `invoice` (contract)                 | `invoice` (contract)                 |
 | `ui/plan-picker`           | PlanPicker            | N3   | 1.0.0   | `plan-picker`             | `plan-picker` (contract)             | `plan-picker` (contract)             |
 | `ui/usage-meter`           | UsageMeter            | N3   | 1.0.0   | `usage-meter`             | `usage-meter` (contract)             | `usage-meter` (contract)             |
-| `ui/registration-card`     | RegistrationCard      | N3   | 1.1.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
+| `ui/registration-card`     | RegistrationCard      | N3   | 1.2.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
 | `ui/rsvp-button`           | RsvpButton            | N3   | 1.1.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
 | `ui/ticket-card`           | TicketCard            | N3   | 1.1.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |
 | `ui/programme-item`        | ProgrammeItem         | N3   | 1.0.0   | `mzizi-programme-item`    | —                                    | `mzizi-programme-item` (contract)    |

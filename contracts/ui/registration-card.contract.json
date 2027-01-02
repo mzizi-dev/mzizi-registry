@@ -2,10 +2,10 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/registration-card",
   "title": "RegistrationCard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 3,
   "kind": "pattern",
-  "summary": "The tickets of an event, how many, and the button that sends it. A plain form with no script; with it, the number steps, the total shows and each change is read out. Its rules are in the Rust core.",
+  "summary": "The tickets of an event, how many, and the button that sends it. A plain form with no script; with it, the number steps, the total shows and each change is read out. It is written in Mzizi, its rules included.",
   "implementations": {
     "astro": {
       "registry": "mzizi-registration-card",
@@ -147,12 +147,18 @@
       "required": false,
       "default": "registration",
       "description": "The id the parts' are built from."
+    },
+    {
+      "name": "coreSrc",
+      "type": "string",
+      "required": false,
+      "description": "The address of its rules, `mzizi-core-tickets.wasm`. An Astro app leaves it out. Empty, the card is the plain form."
     }
   ],
   "slots": [],
   "behaviour": [
     "A <form> that sends `tier` (the chosen ticket's id) and `quantity`. With no script a person chooses, types a number and sends it, and the server checks it and gives the page back with `error`.",
-    "Every rule is in `mzizi_core::events::registration`, in Rust. The Rust build calls it, the Astro build draws with the same module as JavaScript, and the page loads it as WebAssembly once it is quiet. The cases it is held to are in `__tests__/fixtures/core/registration.cases.json`.",
+    "The card is written in Mzizi: `mzizi-registration-card.mz` draws it and answers a person, and its rules are in `registration.mz`. Every build draws with it, and the page loads it as WebAssembly once it is quiet. `mzizi_core::events::registration` has the same rules for Swift and Kotlin, and the cases both are held to are in `__tests__/fixtures/core/registration.cases.json`.",
     "A ticket with none left is sold out, whether the app or the count says so, and cannot be chosen.",
     "A person can take no more than are left of the ticket they chose, and never more than `max`. Choosing another ticket brings the number back inside what that one allows.",
     "The total is whole minor units. A ticket priced in words has no total.",
@@ -189,7 +195,8 @@
         "currency": "USD",
         "locale": "en-US",
         "helper": "Doors open at 18:00",
-        "action": "/register"
+        "action": "/register",
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "chosen": {
@@ -222,7 +229,8 @@
         "quantity": 5,
         "error": "Choose fewer tickets or another kind.",
         "headingLevel": 3,
-        "id": "again"
+        "id": "again",
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "free": {
@@ -236,7 +244,8 @@
           }
         ],
         "title": "Reserve a place",
-        "max": 4
+        "max": 4,
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "words": {
@@ -248,7 +257,8 @@
             "name": "At the gate",
             "priceText": "Pay on arrival"
           }
-        ]
+        ],
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "sold-out": {
@@ -269,13 +279,15 @@
           }
         ],
         "currency": "USD",
-        "locale": "en-US"
+        "locale": "en-US",
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "empty": {
       "description": "No tickets yet: it says so, and shows nothing to fill in.",
       "props": {
-        "tiers": []
+        "tiers": [],
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "sending": {
@@ -305,7 +317,8 @@
         "currency": "USD",
         "locale": "en-US",
         "quantity": 2,
-        "sending": true
+        "sending": true,
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "localised": {
@@ -341,7 +354,8 @@
           "total": "Zvese"
         },
         "action": "javascript:alert(1)",
-        "method": "get"
+        "method": "get",
+        "coreSrc": "/mzizi-core-tickets.wasm"
       }
     },
     "by-country": {
@@ -371,7 +385,39 @@
         "country": "ZW",
         "locale": "en",
         "helper": "Doors open at 18:00",
-        "action": "/register"
+        "action": "/register",
+        "coreSrc": "/mzizi-core-tickets.wasm"
+      }
+    },
+    "plain": {
+      "description": "No rules: the plain form.",
+      "props": {
+        "tiers": [
+          {
+            "id": "general",
+            "name": "General",
+            "priceMinor": 1500,
+            "remaining": 24
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "priceMinor": 4500,
+            "note": "Front rows and a meal",
+            "remaining": 3
+          },
+          {
+            "id": "early",
+            "name": "Early bird",
+            "priceMinor": 1000,
+            "soldOut": true
+          }
+        ],
+        "currency": "USD",
+        "locale": "en-US",
+        "helper": "Doors open at 18:00",
+        "action": "/register",
+        "coreSrc": ""
       }
     }
   },

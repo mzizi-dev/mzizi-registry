@@ -10,6 +10,15 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — the first 12 parts written in the Mzizi language (2027-01-02)
+
+Refs #973, mzizi-dev/mzizi#153. A Mzizi component can now be Mzizi all the way down. These draw from their `.mz` in every host that drew their Rust build: `checkbox`, `input`, `label`, `mzizi-registration-card`, `progress`, `separator`, `skeleton`, `spinner`, `switch`, `textarea`, `toggle` and `toggle-group`. Their names, their props and what they draw are as they were.
+
+- **`mzizi-written`** is a new crate with what the language makes of them. `mzizi-roots` uses it, and nobody who uses a part needs the language. `pnpm mz:build` writes it, and CI holds it to the `.mz` files.
+- **The ticket card's rules are in the same file as its markup.** A page loads `mzizi-core-tickets.wasm` for it, 15 KB over the wire, where it loaded the rules of the whole events family. Pass `coreSrc` that file where an app passes its own address. Swift and Kotlin still call the rules in `mzizi-core`, and one list of cases holds both.
+- **`mzizi-core.ts`** answers a picture that does not come (`data-on-error`), and a part inside another answers for itself.
+- `input.mz` and `label.mz` replace two that drew another size and that nothing used.
+
 ### Added — a price is shown in its country's own currency, and Zimbabwe is US dollars (2027-01-02, #950)
 
 Refs #569. An app no longer has to name a currency where it can name a country: `country="ZW"` shows US dollars, `"ZA"` rand, `"SG"` Singapore dollars and `"RW"` francs with no cents. The country also finishes a language that names none, so "en" in Zimbabwe reads US$12.50 and in South Africa R 12,50.

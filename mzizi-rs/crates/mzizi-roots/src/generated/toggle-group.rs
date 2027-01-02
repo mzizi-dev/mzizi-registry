@@ -14,124 +14,42 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
+//! Written in Mzizi: `toggle-group.mz` is the part, and this gives it the names the other parts have.
 
-use super::toggle::{ToggleSize, ToggleVariant, face};
-use crate::draw::Given;
-use crate::node::{Node, el, render_to_string};
 use mzizi_core::Error;
+use mzizi_core::json::Json;
 
-/// One of the toggles.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct ToggleOption {
-    /// What is sent when it is on.
-    pub value: String,
-    /// Its words.
-    pub label: String,
-    /// Its picture, by name.
-    pub icon: Option<String>,
-    /// It cannot be pressed.
-    pub disabled: bool,
+use crate::draw::Given;
+use crate::node::{Node, render_to_string};
+use crate::written;
+
+pub use mzizi_written::toggle_group::{
+    HowMany, Props as RenderProps, ToggleOption, ToggleOrientation, defaults,
+};
+
+/// The group for a host that is not Rust, which may say what is on as one value or as a list.
+pub(crate) fn drawn(given: Given<'_>) -> Result<Node, Error> {
+    let (Json::Object(props), Json::Text(_)) = (given.props, given.props.get("value")) else {
+        return written::draw("toggle-group", given);
+    };
+    let props = props.iter().map(|(name, value)| match value {
+        Json::Text(_) if name == "value" => (name.clone(), Json::List(vec![value.clone()])),
+        _ => (name.clone(), value.clone()),
+    });
+    let props = Json::Object(props.collect());
+    written::draw(
+        "toggle-group",
+        Given {
+            props: &props,
+            ..given
+        },
+    )
 }
 
-/// The props a render takes.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct RenderProps {
-    /// What is chosen here.
-    pub legend: String,
-    /// The name they share in the form.
-    pub name: String,
-    /// The toggles, in order.
-    pub options: Vec<ToggleOption>,
-    /// What is on.
-    pub value: Vec<String>,
-    /// Any of them can be on, not one.
-    pub multiple: bool,
-    /// Draw the legend above them.
-    pub show_legend: bool,
-    /// One under another.
-    pub vertical: bool,
-    /// How tall they are drawn.
-    pub size: ToggleSize,
-    /// None can be pressed.
-    pub disabled: bool,
-}
-
-/// The props, from what an app that is not Rust gives, by the names in the contract.
-///
-/// # Errors
-///
-/// What is missing, or is not one of the values it may have.
-pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
-    Ok(RenderProps {
-        legend: given.must("legend")?,
-        name: given.must("name")?,
-        options: given.each("options", |o| {
-            Ok(ToggleOption {
-                value: o.must("value")?,
-                label: o.must("label")?,
-                icon: o.text("icon"),
-                disabled: o.is("disabled"),
-            })
-        })?,
-        value: given.texts("value"),
-        multiple: given.text("type").as_deref() == Some("multiple"),
-        show_legend: given.is("showLegend"),
-        vertical: given.text("orientation").as_deref() == Some("vertical"),
-        size: given.one_of(
-            "size",
-            &[ToggleSize::Default, ToggleSize::Sm],
-            ToggleSize::slug,
-        )?,
-        disabled: given.is("disabled"),
-    })
-}
-
-/// The group as a node tree.
+/// It as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let kind = if props.multiple { "checkbox" } else { "radio" };
-    // Only one radio button can be on, so the first that is asked for is.
-    let on = if props.multiple {
-        &props.value[..]
-    } else {
-        props.value.get(..1).unwrap_or_default()
-    };
-    el("fieldset")
-        .attr("data-slot", "toggle-group")
-        .attr(
-            "data-orientation",
-            if props.vertical {
-                "vertical"
-            } else {
-                "horizontal"
-            },
-        )
-        .flag("disabled", props.disabled)
-        .child(
-            el("legend")
-                .attr("data-slot", "toggle-legend")
-                .flag("data-hidden", !props.show_legend)
-                .text(&props.legend),
-        )
-        .child(Node::each(&props.options, |option| {
-            let control = el("input")
-                .attr("type", kind)
-                .attr("name", &props.name)
-                .attr("value", &option.value)
-                .flag("checked", on.contains(&option.value))
-                .flag("disabled", option.disabled);
-            face(
-                control,
-                ToggleVariant::Default,
-                props.size,
-                &option.icon,
-                &option.label,
-                false,
-                None,
-            )
-        }))
-        .into()
+    written::node(&mzizi_written::toggle_group::html(props))
 }
 
 /// Render it to an HTML string.

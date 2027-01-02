@@ -1,7 +1,8 @@
 /**
  * The rules under the registration card, as a browser runs them: the WebAssembly
  * module, held to the cases the Rust tests are held to (`mzizi-rs/crates/mzizi-core/tests/registration.rs` writes them).
- * Then the page script itself, on the markup the Rust build draws.
+ * Then the page script itself, on the card as a page gets it: its markup and its rules are written in
+ * Mzizi, and `mzizi-rs/crates/mzizi-roots/src/written.rs` holds those rules to the same cases.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -20,6 +21,10 @@ const bytes = readFileSync(
 );
 const browser = new WebAssembly.Instance(new WebAssembly.Module(bytes))
   .exports as unknown as Core;
+
+const tickets = readFileSync(
+  path.join(ROOT, "components/registry/assets/mzizi-core-tickets.wasm"),
+);
 
 describe("the WebAssembly a browser loads", () => {
   const core = browser;
@@ -56,8 +61,8 @@ describe("the page script", () => {
   function page(): HTMLFormElement {
     // A new address each time: an address is fetched once for a page.
     document.body.innerHTML = golden.replace(
-      "data-core=",
-      `data-core-src="/core-${n++}.wasm" data-core=`,
+      "/mzizi-core-tickets.wasm",
+      `/core-${n++}.wasm`,
     );
     return document.querySelector("form")!;
   }
@@ -70,7 +75,7 @@ describe("the page script", () => {
 
   beforeEach(() => {
     fetched.mockReset();
-    fetched.mockImplementation(async () => new Response(bytes));
+    fetched.mockImplementation(async () => new Response(tickets));
     vi.stubGlobal("fetch", fetched);
     vi.stubGlobal("requestIdleCallback", (run: () => void) => setTimeout(run));
   });

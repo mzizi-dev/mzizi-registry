@@ -1,0 +1,310 @@
+## What is under a ticket card: which ticket, how many, what it comes to, and whether it can be
+## sent. It draws nothing and knows of no browser: plain data in, plain data out.
+##
+## - A ticket with none left is sold out, whether the app said so or the count says so.
+## - A person can take no more than are left of the ticket they chose, and never more than
+##   `max`. Choosing another ticket brings the number back inside what that one allows.
+## - The total is the price in the currency's smallest unit times the number. Where it would be
+##   too large to hold, none is shown and nothing can be sent.
+## - A price in words ("Tickets separate") has no total.
+##
+## These are the rules of the registry's ticket card (`mzizi-registration-card`), which are in
+## Rust there. Its case file holds both to the same answers.
+module registration
+  import money
+
+  ## One kind of ticket. It has an amount, or words in place of one.
+  public record tier
+    field id: text
+    field name: text
+    field amount: option(money.money)
+    field words: text
+    field note: option(text)
+    field remaining: option(int)
+    field sold_out: bool
+  end
+
+  ## Every word the part writes itself, for another language. `{n}`, `{name}` and `{total}`
+  ## are filled.
+  public record wording
+    field free: text
+    field sold_out: text
+    field left: text
+    field empty: text
+    field send: text
+    field sending: text
+    field chosen: text
+    field number: text
+    field number_and_total: text
+  end
+
+  ## What the app passes.
+  public record props
+    field tiers: list(tier)
+    field locale: text
+    field min: int
+    field max: int
+    field disabled: bool
+    field sending: bool
+    field words: wording
+  end
+
+  ## What a person has done so far. The app keeps it.
+  public record choice
+    field tier: option(text)
+    field quantity: int
+  end
+
+  ## What the app should hear.
+  public enum news
+    nothing_new
+    changed
+    sent
+  end
+
+  ## What an action came to: the choice now, what the app should hear, and what a screen
+  ## reader should say.
+  public record outcome
+    field choice: choice
+    field news: news
+    field say: option(text)
+  end
+
+  ## A ticket as it is shown.
+  public record tier_view
+    ## Its place in the list, from 0.
+    field at: int
+    field id: text
+    field name: text
+    field price: text
+    field note: option(text)
+    field chosen: bool
+    field closed: bool
+  end
+
+  public record total
+    field minor: int
+    field value: text
+    field words: text
+  end
+
+  ## What to show now.
+  public record screen
+    field tiers: list(tier_view)
+    field empty: option(text)
+    field quantity: int
+    field min: int
+    field max: int
+    ## Whether nothing can be changed now.
+    field still: bool
+    field can_count: bool
+    field can_add: bool
+    field can_take: bool
+    field total: option(total)
+    field send: text
+    field can_send: bool
+    field sending: bool
+  end
+
+  public fn english: wording
+    return wording(free = "Free", sold_out = "Sold out", left = "\{n\} left", empty = "No tickets yet", send = "Register", sending = "Sending", chosen = "\{name\} chosen", number = "Quantity \{n\}", number_and_total = "Quantity \{n\}, \{total\}")
+  end fn english
+
+  fn closed(t: tier): bool
+    return t.sold_out or (t.remaining is not none and t.remaining is 0)
+  end fn closed
+
+  fn open(t: tier): bool
+    return not closed(t)
+  end fn open
+
+  ## The ticket called `id`, where it can be had.
+  fn tier_called(p: props, id: option(text)): option(tier)
+    when id is none
+      return none
+    end
+    for each t in p.tiers
+      when t.id is id and open(t)
+        return t
+      end
+    end
+    return none
+  end fn tier_called
+
+  ## The most of a ticket a person can take.
+  fn most(p: props, t: option(tier)): int
+    when t is none
+      return p.max.max(p.min)
+    end
+    return (t.remaining otherwise p.max).min(p.max).max(p.min)
+  end fn most
+
+  ## Where a person starts: the first ticket that can be had, and the fewest of it. An app
+  ## that knows better passes what it knows, and it is brought inside the limits.
+  public fn start(p: props, tier: option(text), quantity: option(int)): choice
+    let asked = tier_called(p, tier)
+    let chosen = asked otherwise p.tiers.first(open)
+    let number = (quantity otherwise p.min).max(p.min).min(most(p, chosen))
+    when chosen is none
+      return choice(tier = none, quantity = number)
+    end
+    return choice(tier = chosen.id, quantity = number)
+  end fn start
+
+  fn still(p: props): bool
+    return p.disabled or p.sending
+  end fn still
+
+  fn nothing_changed(c: choice): outcome
+    return outcome(choice = c, news = nothing_new, say = none)
+  end fn nothing_changed
+
+  ## Choose a ticket. One that cannot be had does nothing and says nothing.
+  public fn choose(p: props, kept: choice, id: text): outcome
+    let c = start(p, kept.tier, kept.quantity)
+    when still(p) or tier_called(p, id) is none
+      return nothing_changed(c)
+    end
+    return told(p, c, start(p, id, c.quantity))
+  end fn choose
+
+  ## Ask for this many. It is brought inside the limits.
+  public fn set_number(p: props, kept: choice, number: int): outcome
+    let c = start(p, kept.tier, kept.quantity)
+    when still(p)
+      return nothing_changed(c)
+    end
+    return told(p, c, start(p, c.tier, number))
+  end fn set_number
+
+  ## The number somebody typed. What is not a number asks for the fewest, and one too long to
+  ## hold asks for the most.
+  public fn typed(words: text): int
+    let digits = words.trim()
+    when digits is "" or not digits.chars().all(is_digit)
+      return 0
+    end
+    return digits.parse_int() otherwise 9223372036854775807
+  end fn typed
+
+  fn is_digit(c: text): bool
+    return "0123456789".contains(c)
+  end fn is_digit
+
+  ## One more, or one fewer with -1.
+  public fn step_by(p: props, kept: choice, change: int): outcome
+    let c = start(p, kept.tier, kept.quantity)
+    return set_number(p, c, c.quantity + change)
+  end fn step_by
+
+  public fn submit(p: props, kept: choice): outcome
+    let c = start(p, kept.tier, kept.quantity)
+    when not sendable(p, tier_called(p, c.tier), c.quantity)
+      return nothing_changed(c)
+    end
+    return outcome(choice = c, news = sent, say = none)
+  end fn submit
+
+  ## The outcome of a change from `before` to `after`, with what a screen reader says.
+  fn told(p: props, before: choice, after: choice): outcome
+    when before is after
+      return nothing_changed(after)
+    end
+    let n = "{after.quantity}"
+    let t = tier_called(p, after.tier)
+    let sum = total_of(p, t, after.quantity)
+    let number = when sum is none
+      p.words.number.replace("\{n\}", by = n)
+    else
+      p.words.number_and_total.replace("\{n\}", by = n).replace("\{total\}", by = sum.words)
+    end
+    when t is none or same(before.tier, t.id)
+      return outcome(choice = after, news = changed, say = number)
+    end
+    let name = p.words.chosen.replace("\{name\}", by = t.name)
+    return outcome(choice = after, news = changed, say = "{name}. {number}")
+  end fn told
+
+  fn same(a: option(text), b: text): bool
+    return a is not none and a is b
+  end fn same
+
+  fn amount_in_words(p: props, m: money.money): text
+    return when m.minor is 0
+      p.words.free
+    else
+      money.written(m, p.locale)
+    end
+  end fn amount_in_words
+
+  ## Whether `minor` times `number` fits in an int.
+  fn fits(minor: int, number: int): bool
+    return number is 0 or minor.abs() <= 9223372036854775807 / number
+  end fn fits
+
+  fn total_of(p: props, t: option(tier), number: int): option(total)
+    when t is none
+      return none
+    end
+    when t.amount is none or not fits(t.amount.minor, number)
+      return none
+    end
+    let sum = money.money(minor = t.amount.minor * number, currency = t.amount.currency)
+    return total(minor = sum.minor, value = money.value(sum), words = amount_in_words(p, sum))
+  end fn total_of
+
+  ## Whether a ticket can be sent: enough of it is left for the fewest a person can take, and
+  ## its total is not too large to hold.
+  fn sendable(p: props, t: option(tier), number: int): bool
+    when t is none or still(p)
+      return false
+    end
+    when t.remaining is not none and t.remaining < p.min
+      return false
+    end
+    return t.amount is none or fits(t.amount.minor, number)
+  end fn sendable
+
+  fn note_of(p: props, t: tier): option(text)
+    when closed(t)
+      return p.words.sold_out
+    end
+    when t.note is not none or t.remaining is none
+      return t.note
+    end
+    return p.words.left.replace("\{n\}", by = "{t.remaining}")
+  end fn note_of
+
+  fn tier_shown(p: props, at: int, t: tier, chosen: option(text)): tier_view
+    let price = when t.amount is none
+      t.words
+    else
+      amount_in_words(p, t.amount)
+    end
+    return tier_view(at = at, id = t.id, name = t.name, price = price, note = note_of(p, t), chosen = same(chosen, t.id), closed = closed(t))
+  end fn tier_shown
+
+  ## What to show for a choice.
+  public fn shown(p: props, kept: choice): screen
+    let c = start(p, kept.tier, kept.quantity)
+    let t = tier_called(p, c.tier)
+    let max = most(p, t)
+    var tiers: list(tier_view) = []
+    for each one in p.tiers
+      tiers.push(tier_shown(p, tiers.length(), one, c.tier))
+    end
+    let empty: option(text) = when p.tiers is none
+      p.words.empty
+    else
+      none
+    end
+    let button = when p.sending
+      p.words.sending
+    else
+      p.words.send
+    end
+    let moves = not still(p) and t is not none
+    return screen(tiers = tiers, empty = empty, quantity = c.quantity, min = p.min, max = max, still = still(p), can_count = moves, can_add = moves and c.quantity < max, can_take = moves and c.quantity > p.min, total = total_of(p, t, c.quantity), send = button, can_send = sendable(p, t, c.quantity), sending = p.sending)
+  end fn shown
+
+end module registration

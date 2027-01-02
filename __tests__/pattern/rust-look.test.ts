@@ -7,7 +7,7 @@
  *
  * A component still listed in contracts/unstyled-baseline.json carries classes of its own, so it is left out.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -15,9 +15,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
 
 /** No sheet names these yet. Give one its rules in its family's sheet, then take it off. Never add one. */
-const WAITING = [
-  "chart",
-];
+const WAITING = ["chart"];
 
 /** These look right with no rule of their own. */
 const NEEDS_NONE: Record<string, string> = {
@@ -45,6 +43,15 @@ const named = new Set(
     .map((m) => m[1]!),
 );
 
+/** The `.mz` that a copied `.rs` is written in, from its own node. */
+function mzizi(file: string): string {
+  const name = file.replace(/\.rs$/, ".mz");
+  const node = readdirSync(path.join(ROOT, "components/registry")).find((n) =>
+    existsSync(path.join(ROOT, "components/registry", n, name)),
+  );
+  return read(`components/registry/${node}/${name}`);
+}
+
 /** Class-free Roots components that write at least one `data-slot`, with the slots they write. */
 const parts = readdirSync(path.join(ROOT, GENERATED))
   .filter((file) => file.endsWith(".rs") && !styled.has(file))
@@ -55,6 +62,10 @@ const parts = readdirSync(path.join(ROOT, GENERATED))
     );
     // `slot("card", …)`: a component's own helper for an element with a slot.
     for (const m of code.matchAll(/\bslot\(\s*"([\w-]+)"/g)) slots.add(m[1]!);
+    // One that is written in Mzizi has its markup in its `.mz`.
+    if (code.includes("mzizi_written::"))
+      for (const m of mzizi(file).matchAll(/^ +slot = "([\w-]+)"$/gm))
+        slots.add(m[1]!);
     return { name: path.basename(file, ".rs"), slots: [...slots] };
   })
   .filter((p) => p.slots.length > 0);

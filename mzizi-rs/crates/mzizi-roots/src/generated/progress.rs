@@ -14,137 +14,17 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Written in Mzizi: `progress.mz` is the part, and this gives it the names the other parts have.
 
-use crate::draw::Given;
-use crate::node::{Node, el, render_to_string};
-use crate::parts::{given, words};
-use mzizi_core::Error;
-use mzizi_core::json::Json;
+use crate::node::{Node, render_to_string};
+use crate::written;
 
-/// How thick the bar is.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum ProgressSize {
-    /// The usual bar.
-    #[default]
-    Default,
-    /// A thin one.
-    Sm,
-}
+pub use mzizi_written::progress::{ProgressSize, Props as RenderProps, defaults};
 
-impl ProgressSize {
-    /// The `data-size` value.
-    #[must_use]
-    pub const fn slug(self) -> &'static str {
-        match self {
-            Self::Default => "default",
-            Self::Sm => "sm",
-        }
-    }
-}
-
-/// The props a render takes.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RenderProps {
-    /// What is on its way.
-    pub label: String,
-    /// How far it is. Nothing where nobody knows.
-    pub value: Option<i64>,
-    /// Where it is done.
-    pub max: i64,
-    /// How far it is, in words.
-    pub text: Option<String>,
-    /// The name is for a screen reader only.
-    pub hide_label: bool,
-    /// How thick the bar is.
-    pub size: ProgressSize,
-    /// The id the parts' are built from.
-    pub id: String,
-}
-
-impl Default for RenderProps {
-    fn default() -> Self {
-        Self {
-            label: String::new(),
-            value: None,
-            max: 100,
-            text: None,
-            hide_label: false,
-            size: ProgressSize::default(),
-            id: "progress".to_owned(),
-        }
-    }
-}
-
-/// How far it is and where it is done, inside what a bar can show. With nothing left to do it is done.
-fn reading(value: Option<i64>, max: i64) -> (Option<i64>, i64) {
-    if max <= 0 {
-        (value.map(|_| 1), 1)
-    } else {
-        (value.map(|v| v.clamp(0, max)), max)
-    }
-}
-
-fn whole(given: Given<'_>, name: &str) -> Result<Option<i64>, Error> {
-    match given.props.get(name) {
-        Json::Null => Ok(None),
-        Json::Int(n) => Ok(Some(*n)),
-        _ => Err(Error::new(format!("{name} is not a whole number"))),
-    }
-}
-
-/// The props, from what an app that is not Rust gives, by the names in the contract.
-///
-/// # Errors
-///
-/// What is missing, or is not one of the values it may have.
-pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
-    Ok({
-        let own = RenderProps::default();
-        RenderProps {
-            label: given.must("label")?,
-            value: whole(given, "value")?,
-            max: whole(given, "max")?.unwrap_or(own.max),
-            text: given.text("text"),
-            hide_label: given.is("hideLabel"),
-            size: given.one_of(
-                "size",
-                &[ProgressSize::Default, ProgressSize::Sm],
-                ProgressSize::slug,
-            )?,
-            id: given.text_or("id", own.id),
-        }
-    })
-}
-
-/// The bar as a node tree.
+/// It as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let (value, max) = reading(props.value, props.max);
-    let text = given(&props.text);
-    el("div")
-        .attr("data-slot", "progress")
-        .attr("data-size", props.size.slug())
-        .child(
-            el("div")
-                .attr("data-slot", "progress-head")
-                .child(
-                    words("label", "progress-label", &props.label)
-                        .attr("for", &props.id)
-                        .flag("data-hidden", props.hide_label),
-                )
-                // The bar says it.
-                .child(text.map(|t| words("span", "progress-text", t).attr("aria-hidden", "true"))),
-        )
-        .child(
-            el("progress")
-                .attr("data-slot", "progress-bar")
-                .attr("id", &props.id)
-                .attr_opt("value", value)
-                .attr("max", max)
-                .attr_opt("aria-valuetext", text),
-        )
-        .into()
+    written::node(&mzizi_written::progress::html(props))
 }
 
 /// Render it to an HTML string.
@@ -165,17 +45,27 @@ end"#;
 mod tests {
     use super::*;
 
-    #[test]
-    fn a_reading_is_never_outside_the_bar() {
-        assert_eq!(reading(Some(12), 30), (Some(12), 30));
-        assert_eq!(reading(Some(42), 30), (Some(30), 30));
-        assert_eq!(reading(Some(-4), 30), (Some(0), 30));
-        assert_eq!(reading(None, 30), (None, 30));
+    fn bar(value: Option<i64>, max: i64) -> String {
+        let html = render(&RenderProps {
+            value,
+            max,
+            ..defaults("Saving")
+        });
+        let (_, bar) = html.split_once("<progress ").unwrap();
+        bar.split_once('>').unwrap().0.to_owned()
     }
 
     #[test]
-    fn nothing_left_to_do_is_done() {
-        assert_eq!(reading(Some(0), 0), (Some(1), 1));
-        assert_eq!(reading(None, 0), (None, 1));
+    fn a_bar_never_shows_more_than_it_has() {
+        for (value, max, shown) in [
+            (Some(12), 30, r#"value="12" max="30""#),
+            (Some(42), 30, r#"value="30" max="30""#),
+            (Some(-4), 30, r#"value="0" max="30""#),
+            // With nothing left to do it is done.
+            (Some(0), 0, r#"value="1" max="1""#),
+        ] {
+            assert!(bar(value, max).ends_with(shown), "{}", bar(value, max));
+        }
+        assert!(!bar(None, 30).contains("value="));
     }
 }

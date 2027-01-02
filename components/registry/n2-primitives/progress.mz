@@ -1,28 +1,65 @@
-## A determinate progress bar: a pill track on muted with a primary indicator.
-## The indicator's offset (translateX of 100 minus the value, in percent) needs arithmetic,
-## which the language does not have yet (LANGUAGE-TRACKER C1); progress.tsx and progress.rs
-## compute it. This file holds the structure, slots and classes.
-## Siblings: progress.tsx (React) and progress.rs (Mzizi Roots). One contract.
+## How far something is.
 component progress
+  import texts
+  enum progress_size
+    default
+    sm
+  end
+  prop label: text
+  prop value: option(int)
+  prop max: int = 100
+  prop text: option(text)
+  prop hide_label: bool = false
+  prop size: progress_size = default
+  prop id: text = "progress"
 
-  prop value: int = 0
+  ## With nothing left to do it is done.
+  let whole: int = when max <= 0
+    1
+  else
+    max
+  end
+  let reached: option(int) = when value is none
+    none
+  else when max <= 0
+    1
+  else
+    value.max(0).min(max)
+  end
+  let says: option(text) = texts.given(text)
 
   view
     row
       slot = "progress"
-      portal = "https://mzizi.dev/components/progress"
-      role = "progressbar"
-      class = "relative flex h-3 w-full items-center overflow-x-hidden rounded-full bg-muted"
+      size = size
       row
-        slot = "progress-indicator"
-        class = "size-full flex-1 bg-primary transition-all"
+        slot = "progress-head"
+        caption
+          slot = "progress-label"
+          for_id = id
+          data_hidden = "" when hide_label
+          text = label
+        end
+        when says is none
+          nothing
+        else
+          mark
+            slot = "progress-text"
+            aria_hidden = "true"
+            text = says
+          end
+        end
+      end
+      progress
+        slot = "progress-bar"
+        id = id
+        value = none when reached is none else reached
+        max = whole
+        aria_valuetext = none when says is none else says
       end
     end
   end
-
   contract
     slot is "progress"
-    value at_least 0
   end
-
 end component progress

@@ -3,7 +3,8 @@
  * Builds the Rust under the parts for the hosts that are not Rust and not native.
  *
  * - `components/registry/assets/mzizi-core-<family>.wasm`, for each family of parts with rules: the
- *   rules (`mzizi-rs/crates/mzizi-core`), which a browser downloads once, after the page is shown.
+ *   rules (`mzizi-rs/crates/mzizi-core`), which a browser downloads once, after the page is shown. A
+ *   family of parts that are written in Mzizi comes from their `.mz` files.
  * - `components/registry/n2-primitives/mzizi-parts-server.ts`: every part, drawn
  *   (`mzizi-rs/crates/mzizi-roots`), for the server of an Astro or a React app. It is JavaScript
  *   (binaryen's wasm2js), because some servers refuse to compile WebAssembly while they run and all
@@ -13,7 +14,8 @@
  * they were built from: `--check` compares that, because two Rust releases do not write the same
  * bytes, and the tests hold both files to what the Rust tests are held to.
  *
- *   node scripts/build-core.mjs           build (needs cargo and the wasm32-unknown-unknown target)
+ *   node scripts/build-core.mjs           build (needs cargo and the wasm32-unknown-unknown target, and
+ *                                         MZ, as scripts/check-mz.mjs does)
  *   node scripts/build-core.mjs --check   fail if a file is not from this source, or is too large
  */
 import { execFileSync } from "node:child_process";
@@ -32,6 +34,8 @@ import { brotliCompressSync } from "node:zlib";
 
 import { minifySync } from "vite";
 
+import { closure, sources, stage } from "./mz-stage.mjs";
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const RUST = join(ROOT, "mzizi-rs");
 const REGISTRY = join(ROOT, "components", "registry");
@@ -40,7 +44,18 @@ const REGISTRY = join(ROOT, "components", "registry");
  * The families a page can load, and the most each may weigh over the wire, in bytes after brotli. A
  * family that reaches its limit is split or trimmed; the limit is not raised to fit it.
  */
-const FAMILIES = { events: 16_384, feedback: 16_384, forms: 16_384, layout: 16_384 };
+const FAMILIES = {
+  events: 16_384,
+  feedback: 16_384,
+  forms: 16_384,
+  layout: 16_384,
+  tickets: 16_384,
+};
+
+/** The families whose parts are written in Mzizi, and the parts, by their names there. */
+const WRITTEN = { tickets: ["mzizi_registration_card"] };
+const written = (family) => closure(sources(ROOT), WRITTEN[family]);
+const PIN = join(ROOT, "scripts", "mz-commit");
 
 /** What the built files are made from, in these crates, each text as `read` gives it. */
 function digestOf(crates, read = (path) => readFileSync(path)) {
@@ -72,11 +87,19 @@ function digestOf(crates, read = (path) => readFileSync(path)) {
  * two people can work on two families at once.
  */
 function sourceOf(family) {
-  const others = Object.keys(FAMILIES).filter((name) => name !== family);
+  if (WRITTEN[family]) {
+    const digest = createHash("sha256").update(
+      readFileSync(PIN, "utf8").trim(),
+    );
+    for (const { name, source } of written(family))
+      digest.update(`\0${name}\0${source}`);
+    return digest.digest("hex").slice(0, 16);
+  }
+  const others = Object.keys(FAMILIES).filter(
+    (name) => name !== family && !WRITTEN[name],
+  );
   return digestOf(["mzizi-core", "mzizi-core-host"], (path) =>
-    others.some((name) =>
-      path.replaceAll("\\", "/").includes(`/src/${name}/`),
-    )
+    others.some((name) => path.replaceAll("\\", "/").includes(`/src/${name}/`))
       ? null
       : others.reduce(
           (text, name) =>
@@ -92,11 +115,23 @@ function sourceOf(family) {
   );
 }
 
-const partsSource = digestOf(["mzizi-core", "mzizi-core-host", "mzizi-roots"]);
+const partsSource = digestOf([
+  "mzizi-core",
+  "mzizi-core-host",
+  "mzizi-roots",
+  "mzizi-written",
+]);
 const PARTS = join(REGISTRY, "n2-primitives", "mzizi-parts-server.ts");
 
 const wasmOf = (family) =>
   join(REGISTRY, "assets", `mzizi-core-${family}.wasm`);
+
+/** Whether a family's module is built from its source as it is now. */
+function isCurrent(family) {
+  const module = new WebAssembly.Module(readFileSync(wasmOf(family)));
+  const [mark] = WebAssembly.Module.customSections(module, "source");
+  return !!mark && Buffer.from(mark).toString() === sourceOf(family);
+}
 
 if (process.argv.includes("--check")) {
   let bad = false;
@@ -107,11 +142,7 @@ if (process.argv.includes("--check")) {
   for (const [family, most] of Object.entries(FAMILIES)) {
     const wasm = wasmOf(family);
     const module = readFileSync(wasm);
-    const mark = WebAssembly.Module.customSections(
-      new WebAssembly.Module(module),
-      "source",
-    )[0];
-    if (!mark || Buffer.from(mark).toString() !== sourceOf(family))
+    if (!isCurrent(family))
       fail(
         `${relative(ROOT, wasm)} is not built from this source. Run: pnpm core:build`,
       );
@@ -186,8 +217,52 @@ function build(feature, target, flags) {
   return join(target, "wasm32-unknown-unknown/page/mzizi_core_host.wasm");
 }
 
+/** The module `mz` makes of these parts, whose crate says how to build it for a page. */
+function buildWritten(family) {
+  const { MZ } = process.env;
+  if (!MZ)
+    throw new Error(
+      `a part of ${family} changed, and it is written in Mzizi: set MZ to the \`mz\` at scripts/mz-commit (see the header of scripts/check-mz.mjs)`,
+    );
+  const from = join(work, "mz", family);
+  const crate = join(work, "mz", `${family}-lib`);
+  stage(written(family), from);
+  execFileSync(MZ, ["build", "--lib", from, "--out", crate]);
+  const page = [
+    "--features",
+    "page",
+    "--crate-type",
+    "cdylib",
+    "--target",
+    "wasm32-unknown-unknown",
+  ];
+  execFileSync(
+    "cargo",
+    ["rustc", "--quiet", "--release", "--offline", ...page],
+    {
+      cwd: crate,
+      stdio: "inherit",
+      env: {
+        ...process.env,
+        CARGO_TARGET_DIR: join(crate, "target"),
+        RUSTFLAGS: "",
+      },
+    },
+  );
+  return join(
+    crate,
+    "target/wasm32-unknown-unknown/release",
+    `mz_${family}.wasm`,
+  );
+}
+
 try {
   for (const family of Object.keys(FAMILIES)) {
+    // Somebody who changed nothing in Mzizi needs no `mz`.
+    if (WRITTEN[family] && !process.env.MZ && isCurrent(family)) {
+      console.log(`✓ ${family}: as it was, with nothing in Mzizi changed`);
+      continue;
+    }
     const small = join(work, "small.wasm");
     tool(
       "wasm-opt",
@@ -196,7 +271,9 @@ try {
       "--strip-debug",
       "--strip-producers",
       "--strip-target-features",
-      build(family, join(work, "page"), ""),
+      WRITTEN[family]
+        ? buildWritten(family)
+        : build(family, join(work, "page"), ""),
       "-o",
       small,
     );
@@ -225,8 +302,8 @@ try {
       module: true,
       // Folding statements into one expression nests them deeper than ESLint can read.
       compress: false,
-    // A short name can be one the style checks look for, such as `cn`.
-    mangle: false,
+      // A short name can be one the style checks look for, such as `cn`.
+      mangle: false,
     },
   );
   if (errors.length) throw new Error(errors[0].message);

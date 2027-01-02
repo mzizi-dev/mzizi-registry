@@ -747,6 +747,7 @@ dependencies = [
  "mzizi-resilience",
  "mzizi-roots",
  "mzizi-tokens",
+ "mzizi-written",
  "qrcode",
  "regex",
  "serde_json",
@@ -784,6 +785,10 @@ version = "0.29.0"
 dependencies = [
  "mzizi-roots",
 ]
+
+[[package]]
+name = "mzizi-written"
+version = "0.29.0"
 
 [[package]]
 name = "nu-ansi-term"

@@ -1,0 +1,30 @@
+## A pulsing place for content that is still on its way.
+component skeleton
+  ## Classes of your own, after the part's.
+  prop class: text = ""
+  ## Whether it has the part's own classes, for a page with Tailwind.
+  prop tailwind: bool = true
+  ## Any other attribute that a page can have here. An app in Rust adds its own, whatever they are.
+  prop attributes: attrs allow "id" "title" "lang" "dir" "role" "hidden" "tabindex" "aria-*" "data-*"
+
+  let own: text = "animate-pulse rounded-[var(--radius-xl,17px)] bg-muted"
+  let classes: text = when not tailwind
+    class
+  else when class is ""
+    own
+  else
+    "{own} {class}"
+  end
+
+  view
+    row
+      slot = "skeleton"
+      portal = "https://mzizi.dev/components/skeleton"
+      class = none when classes is "" else classes
+      attributes
+    end
+  end
+  contract
+    slot is "skeleton"
+  end
+end component skeleton

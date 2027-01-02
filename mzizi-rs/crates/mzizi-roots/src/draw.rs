@@ -16,30 +16,30 @@ use mzizi_core::price::{self, Price};
 use crate::components::{
     account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
     app_quick_search, app_shell, app_switcher, avatar, avatar_stack, badge, badge_display,
-    bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, connection_notice,
-    content_composer, cover_wash_header, create_listing, device_code, dialog, discover_card,
-    discover_category_chip, discover_category_chips, discover_detail_actions, discover_detail_hero,
-    discover_hero, discover_meta_list, discover_result_grid, discover_search, discover_section,
-    drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header,
-    input, invoice, label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom,
+    bar_chart, bottom_nav, button, calendar, card, card_deck, connection_notice, content_composer,
+    cover_wash_header, create_listing, device_code, dialog, discover_card, discover_category_chip,
+    discover_category_chips, discover_detail_actions, discover_detail_hero, discover_hero,
+    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
+    dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header, input,
+    invoice, label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom,
     markdown_renderer, meta_tile, mzizi_calendar, notification_item, order_summary, pagination,
     payment_method_card, payment_method_picker, payment_receipt, payment_status, place_card,
     plan_picker, popover, profile_card, profile_page_layout, profile_parts, profile_tabs,
-    programme_item, progress, qr_code, radio_group, rating, registration_card, review_card,
-    rsvp_button, safe_area_frame, search_view, select, separator, settings_group, settings_layout,
-    settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message,
-    stats_card, status_badge, subscription_status, switch, tab_nav, table, tabs, textarea,
-    theme_toggle, ticket_card, timeline, timeline_scrubber, toggle, toggle_group, tooltip,
-    update_prompt, usage_meter, verified_badge,
+    programme_item, qr_code, radio_group, rating, registration_card, review_card, rsvp_button,
+    safe_area_frame, search_view, select, settings_group, settings_layout, settings_row, sheet,
+    side_nav, site_mineral_strip, skeleton, sonner, state_message, stats_card, status_badge,
+    subscription_status, tab_nav, table, tabs, theme_toggle, ticket_card, timeline,
+    timeline_scrubber, toggle_group, tooltip, update_prompt, usage_meter, verified_badge,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
+use crate::written;
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
 #[derive(Debug, Clone, Copy)]
 pub struct Given<'a> {
     /// The props, by the names the contract gives them.
     pub props: &'a Json,
-    slots: &'a Json,
+    pub(crate) slots: &'a Json,
 }
 
 impl Given<'_> {
@@ -387,7 +387,7 @@ pub const PARTS: &[(&str, Part)] = &[
     ("calendar", |g| Ok(calendar::node(&calendar::read(g)?))),
     ("card", |g| Ok(card::node(&card::read(g)?))),
     ("card-deck", |g| Ok(card_deck::node(&card_deck::read(g)?))),
-    ("checkbox", |g| Ok(checkbox::node(&checkbox::read(g)?))),
+    ("checkbox", |g| written::draw("checkbox", g)),
     ("device-code", |g| {
         Ok(device_code::node(&device_code::read(g)?))
     }),
@@ -520,9 +520,7 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-programme-item", |g| {
         Ok(programme_item::node(&programme_item::read(g)?))
     }),
-    ("mzizi-registration-card", |g| {
-        Ok(registration_card::node(&registration_card::read(g)?))
-    }),
+    ("mzizi-registration-card", registration_card::drawn),
     ("mzizi-review-card", |g| {
         Ok(review_card::node(&review_card::read(g)?))
     }),
@@ -574,7 +572,7 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(plan_picker::node(&plan_picker::read(g)?))
     }),
     ("popover", |g| Ok(popover::node(&popover::read(g)?))),
-    ("progress", |g| Ok(progress::node(&progress::read(g)?))),
+    ("progress", |g| written::draw("progress", g)),
     ("qr-code", |g| Ok(qr_code::node(&qr_code::read(g)?))),
     ("radio-group", |g| {
         Ok(radio_group::node(&radio_group::read(g)?))
@@ -584,7 +582,7 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(safe_area_frame::node(&safe_area_frame::read(g)?))
     }),
     ("select", |g| Ok(select::node(&select::read(g)?))),
-    ("separator", |g| Ok(separator::node(&separator::read(g)?))),
+    ("separator", |g| written::draw("separator", g)),
     ("settings-layout", |g| {
         Ok(settings_layout::node(&settings_layout::read(g)?))
     }),
@@ -594,7 +592,7 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("skeleton", |g| Ok(skeleton::node(&skeleton::read(g)?))),
     ("sonner", |g| Ok(sonner::node(&sonner::read(g)?))),
-    ("spinner", |g| Ok(spinner::node(&spinner::read(g)?))),
+    ("spinner", |g| written::draw("spinner", g)),
     ("stats-card", |g| {
         Ok(stats_card::node(&stats_card::read(g)?))
     }),
@@ -604,17 +602,15 @@ pub const PARTS: &[(&str, Part)] = &[
     ("subscription-status", |g| {
         Ok(subscription_status::node(&subscription_status::read(g)?))
     }),
-    ("switch", |g| Ok(switch::node(&switch::read(g)?))),
+    ("switch", |g| written::draw("switch", g)),
     ("table", |g| Ok(table::node(&table::read(g)?))),
     ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
-    ("textarea", |g| Ok(textarea::node(&textarea::read(g)?))),
+    ("textarea", |g| written::draw("textarea", g)),
     ("theme-toggle", |g| {
         Ok(theme_toggle::node(&theme_toggle::read(g)?))
     }),
-    ("toggle", |g| Ok(toggle::node(&toggle::read(g)?))),
-    ("toggle-group", |g| {
-        Ok(toggle_group::node(&toggle_group::read(g)?))
-    }),
+    ("toggle", |g| written::draw("toggle", g)),
+    ("toggle-group", toggle_group::drawn),
     ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
     ("usage-meter", |g| {
         Ok(usage_meter::node(&usage_meter::read(g)?))

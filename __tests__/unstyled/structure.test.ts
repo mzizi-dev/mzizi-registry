@@ -5,6 +5,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { rustSource } from "../helpers/rust-source";
 import { SOURCE_EXTENSIONS, stylingReasons } from "./styling-scan";
 
 const ROOT = join(__dirname, "..", "..");
@@ -34,7 +35,7 @@ const baseline: Baseline = JSON.parse(readFileSync(BASELINE_PATH, "utf8"));
 const listed = new Set(baseline.files);
 
 const sources = walk(REGISTRY).map((abs) => {
-  const src = readFileSync(abs, "utf8");
+  const src = rustSource(abs);
   return { path: rel(abs), reasons: stylingReasons(src) };
 });
 const styled = sources.filter((s) => s.reasons.length > 0).map((s) => s.path);

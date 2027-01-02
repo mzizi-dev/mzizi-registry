@@ -17,7 +17,7 @@
 //!
 //! Mzizi next, once the language has: option types; calls from Rust; parts inside parts.
 
-use super::toggle::{ToggleSize, ToggleVariant, face};
+use super::toggle::{self, ToggleKind, ToggleSize};
 use crate::draw::Given;
 use crate::node::{Node, el, render_to_string};
 use crate::parts::{address, given, keep, words};
@@ -131,23 +131,24 @@ pub fn node(props: &RenderProps) -> Node {
         .take(if props.single { 1 } else { usize::MAX })
         .collect();
     let chip = |option: &FilterOption, checked: bool| {
-        let control = el("input")
-            .attr("type", if props.single { "radio" } else { "checkbox" })
-            .attr("name", &props.name)
-            .attr("value", &option.value)
-            .flag("checked", checked)
-            .flag("disabled", option.disabled);
-        face(
-            control,
-            ToggleVariant::Default,
-            ToggleSize::Sm,
-            &option.icon,
-            &option.label,
-            false,
-            option
-                .count
-                .map(|n| el("span").attr("data-slot", "filter-count").text(n).into()),
-        )
+        let mut toggle = toggle::RenderProps {
+            kind: if props.single {
+                ToggleKind::Radio
+            } else {
+                ToggleKind::Checkbox
+            },
+            value: option.value.clone(),
+            on: checked,
+            disabled: option.disabled,
+            icon: option.icon.clone(),
+            size: ToggleSize::Sm,
+            ..toggle::defaults(&option.label, &props.name)
+        };
+        if let Some(n) = option.count {
+            let count = el("span").attr("data-slot", "filter-count").text(n);
+            toggle.more = (&Node::from(count)).into();
+        }
+        toggle::node(&toggle)
     };
     let all = props.single.then(|| {
         let all = FilterOption {

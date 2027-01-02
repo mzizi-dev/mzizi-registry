@@ -1,22 +1,32 @@
-## A form label. Not interactive on its own, so no touch floor applies; it names the control
-## beside it.
-## Siblings: label.tsx (React) and label.rs (Mzizi Roots). One contract.
+## The name of a form control. It fades while the control beside it is off.
 component label
+  ## Classes of your own, after the part's.
+  prop class: text = ""
+  ## Whether it has the part's own classes, for a page with Tailwind.
+  prop tailwind: bool = true
+  ## Any other attribute that a page can have here. An app in Rust adds its own, whatever they are.
+  prop attributes: attrs allow "id" "title" "lang" "dir" "role" "hidden" "tabindex" "aria-*" "data-*" "for" "form"
+  prop default: content
 
-  prop text: text
+  let own: text = "flex items-center gap-2 text-sm leading-normal font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+  let classes: text = when not tailwind
+    class
+  else when class is ""
+    own
+  else
+    "{own} {class}"
+  end
 
   view
     caption
       slot = "label"
       portal = "https://mzizi.dev/components/label"
-      class = "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
-      text = text
+      class = none when classes is "" else classes
+      attributes
+      default
     end
   end
-
   contract
     slot is "label"
-    class contains "font-medium"
   end
-
 end component label

@@ -1,29 +1,23 @@
 //! SKELETON — N2 primitive, Mzizi Roots.
 //!
-//! The Rust build of `contracts/ui/skeleton.contract.json`, beside `skeleton.tsx` and
-//! `skeleton.astro`: a loading placeholder on the `muted` token with the 17px card-scale
-//! corner, sized by `class`. The Dashboard Standard skeleton is `app-skeleton`.
+//! A pulsing place for content that is still on its way, sized by `class`. The Dashboard Standard
+//! skeleton is `app-skeleton`.
 //!
-//! Written against the contract, NOT machine-translated from the `.tsx` (registry issue #222,
-//! rule 1).
-//!
-//! Mzizi next, once the language has: option types; calls from Rust; extra attributes.
+//! Written in Mzizi: `skeleton.mz` is the part, and this gives it the names the other parts have.
 
 use crate::draw::Given;
-use crate::node::{Node, el, render_to_string};
+use crate::node::{Node, render_to_string};
+use crate::written;
 use mzizi_core::Error;
+use mzizi_written::skeleton::{Props, html};
 
-/// The classes every skeleton carries.
-const BASE: &str = "animate-pulse rounded-[var(--radius-xl,17px)] bg-muted";
-
-/// Compose the full class string for a skeleton.
+/// The class string of a skeleton, with these after it.
 #[must_use]
 pub fn skeleton_variants(extra: &str) -> String {
-    if extra.is_empty() {
-        BASE.to_owned()
-    } else {
-        format!("{BASE} {extra}")
-    }
+    written::class(&html(&Props {
+        class: extra.to_owned(),
+        ..mzizi_written::skeleton::defaults()
+    }))
 }
 
 /// The props a render takes.
@@ -50,14 +44,12 @@ pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
 /// A pulsing placeholder for content that is loading.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    Node::from(
-        el("div")
-            .attr("data-slot", "skeleton")
-            .attr("data-portal", "https://mzizi.dev/components/skeleton")
-            .class(BASE)
-            .extra_class(&props.class)
-            .attrs(&props.attributes),
-    )
+    let drawn = html(&Props {
+        class: props.class.clone(),
+        tailwind: cfg!(feature = "tailwind"),
+        ..mzizi_written::skeleton::defaults()
+    });
+    written::more(&drawn, &props.attributes)
 }
 
 /// Render it to an HTML string.

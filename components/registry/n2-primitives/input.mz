@@ -1,37 +1,30 @@
-## A single-line text field. Interactive, so the 48px floor applies.
-## Corpus reference: n2-primitives/input.tsx.
+## One line of writing, in a pill.
 component input
+  ## Classes of your own, after the part's.
+  prop class: text = ""
+  ## Whether it has the part's own classes, for a page with Tailwind.
+  prop tailwind: bool = true
+  ## Any other attribute that a page can have here. An app in Rust adds its own, whatever they are.
+  prop attributes: attrs allow "id" "title" "lang" "dir" "role" "hidden" "tabindex" "aria-*" "data-*" "type" "name" "value" "placeholder" "required" "disabled" "readonly" "checked" "min" "max" "step" "minlength" "maxlength" "size" "pattern" "autocomplete" "autocapitalize" "autofocus" "spellcheck" "inputmode" "enterkeyhint" "list" "form" "accept" "multiple" "capture"
 
-  enum input_size
-    default  class "h-14 px-4"    height 56
-    sm       class "h-12 px-3"    height 48
+  let own: text = "h-field w-full min-w-0 rounded-full border border-border-control bg-input/30 px-4 py-1 text-base transition-colors outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+  let classes: text = when not tailwind
+    class
+  else when class is ""
+    own
+  else
+    "{own} {class}"
   end
-
-  prop size: input_size = default
-  prop value: text
-  prop placeholder: text
-  prop disabled: bool = false
-  prop invalid: bool = false
-  prop on_change: event(text)
 
   view
-    field
+    entry
       slot = "input"
       portal = "https://mzizi.dev/components/input"
-      size = size
-      disabled = disabled
-      invalid = invalid
-      value = value
-      placeholder = placeholder
-      class = "w-full min-w-0 rounded-[var(--radius-lg,14px)] border border-border bg-input/30 text-sm outline-none transition-all placeholder:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20 {size.class}"
-      change = on_change
+      class = none when classes is "" else classes
+      attributes
     end
   end
-
   contract
-    every input_size height at_least 48
-    input_size.default height is 56
     slot is "input"
   end
-
 end component input

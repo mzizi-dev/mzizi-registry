@@ -228,7 +228,7 @@ assert!(html.contains(r#"<data data-slot="money" data-currency="USD" value="20.5
 
 The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mzizi-events.css`. Its rules (what can be
 chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too. Pass `core_src`, the
-address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
+address of `mzizi-core-tickets.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
 
 ## For a host that is not Rust

@@ -1,0 +1,64 @@
+## A few toggles that belong together: one of them is on, or any of them.
+component toggle_group
+  import toggle
+  record toggle_option
+    field value: text
+    field label: text
+    field icon: option(text)
+    field disabled: bool
+  end
+  enum how_many
+    single
+    multiple
+  end
+  enum toggle_orientation
+    horizontal
+    vertical
+  end
+  prop legend: text
+  prop name: text
+  prop options: list(toggle_option)
+  prop value: list(text)
+  prop type: how_many = single
+  prop show_legend: bool = false
+  prop orientation: toggle_orientation = horizontal
+  prop size: toggle.toggle_size = default
+  prop disabled: bool = false
+
+  ## Only one radio button can be on, so the first that is asked for is.
+  let on_now: list(text) = when type is single
+    value.slice(0, to = 1) otherwise []
+  else
+    value
+  end
+
+  view
+    group
+      slot = "toggle-group"
+      orientation = orientation
+      disabled = disabled
+      legend
+        slot = "toggle-legend"
+        data_hidden = none when show_legend else ""
+        text = legend
+      end
+      for each o in options
+        key = o.value
+        toggle
+          kind = toggle.toggle_kind.checkbox when type is multiple else toggle.toggle_kind.radio
+          name = name
+          value = o.value
+          label = o.label
+          icon = o.icon
+          on = true when o.value in on_now else false
+          disabled = o.disabled
+          size = size
+        end
+      end
+    end
+  end
+  contract
+    slot is "toggle-group"
+    uses toggle
+  end
+end component toggle_group

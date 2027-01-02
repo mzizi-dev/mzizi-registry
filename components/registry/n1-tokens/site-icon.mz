@@ -1,0 +1,44 @@
+## One of Mzizi's own icons, by name. A name there is no icon for draws nothing.
+component site_icon
+  import site_icons
+  prop name: text
+  prop title: option(text)
+
+  let line_here: option(text) = site_icons.line_of(name)
+
+  view
+    when line_here is none
+      nothing
+    else
+      drawing
+        width = "1em"
+        height = "1em"
+        view_box = "0 0 24 24"
+        fill = "none"
+        stroke = "currentColor"
+        stroke_width = "1.75"
+        stroke_linecap = "round"
+        stroke_linejoin = "round"
+        slot = "icon"
+        icon = name
+        role = none when title is none else "img"
+        aria_label = none when title is none else title
+        aria_hidden = "true" when title is none
+        when title is none
+          nothing
+        else
+          drawing_title
+            text = title
+          end
+        end
+        path
+          d = line_here
+        end
+      end
+    end
+  end
+
+  contract
+    slot is "icon"
+  end
+end component site_icon

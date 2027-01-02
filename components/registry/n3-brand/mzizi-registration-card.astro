@@ -6,20 +6,19 @@
  * ticket's price and no total.
  *
  * With the script it also steps the number up and down, keeps it inside what is
- * left of the ticket chosen, says the total and reads each change out. The rules
- * for all of that are in Rust (`mzizi-rs/crates/mzizi-core`, `events::registration`),
- * the same ones the Rust, Swift and Kotlin builds use; `mzizi-core` fetches them
- * once the page is quiet.
+ * left of the ticket chosen, says the total and reads each change out. The card and
+ * its rules are written in Mzizi (`mzizi-registration-card.mz`, `registration.mz`);
+ * `mzizi-core` fetches them once the page is quiet.
  *
  * The app hears `mzizi:changed` and `mzizi:send` from it, each with `{ tier,
  * quantity }`. Where the app answers `mzizi:send` with preventDefault, it sends the
  * registration itself and the form stays where it is.
  *
- * The markup is the Rust build's own (`mzizi-registration-card.rs`): this file only
+ * The markup is the part's own (`mzizi-registration-card.mz`): this file only
  * puts it in the page. It carries no class: the look is in `styles/pattern/mzizi-events.css`, which an
  * app loads once.
  */
-import coreSrc from "./assets/mzizi-core-events.wasm?url";
+import coreSrc from "./assets/mzizi-core-tickets.wasm?url";
 import { draw } from "./mzizi-part";
 import type { RegistrationLabels, RegistrationTier, RegistrationWords } from "./registration-parts";
 
@@ -60,8 +59,10 @@ interface Props {
   headingLevel?: 2 | 3 | 4;
   /** The id the parts' are built from. */
   id?: string;
+  /** The address of its rules. Empty, the card is the plain form. */
+  coreSrc?: string;
 }
-const html = draw("mzizi-registration-card", { ...Astro.props, coreSrc });
+const html = draw("mzizi-registration-card", { coreSrc, ...Astro.props });
 ---
 
 <Fragment set:html={html} />

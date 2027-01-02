@@ -1,0 +1,49 @@
+## Room for more than one line of writing.
+component textarea
+  import texts
+  prop id: text
+  prop name: option(text)
+  prop value: text = ""
+  prop rows: int = 3
+  prop placeholder: option(text)
+  prop label: option(text)
+  prop maxlength: option(int)
+  prop required: bool = false
+  prop disabled: bool = false
+  prop readonly: bool = false
+  prop invalid: bool = false
+  prop described_by: option(text)
+
+  let own_name: text = texts.given(name) otherwise id
+  let lines: int = rows.max(1)
+  let named: option(text) = texts.given(label)
+  let example: option(text) = texts.given(placeholder)
+  let notes: option(text) = texts.given(described_by)
+  ## A browser drops the first line break of a textarea, so one that is written is sent twice.
+  let written: text = when value.starts_with("\n")
+    "\n{value}"
+  else
+    value
+  end
+
+  view
+    textarea
+      slot = "textarea"
+      id = id
+      name = own_name
+      rows = lines
+      aria_label = none when named is none else named
+      placeholder = none when example is none else example
+      maxlength = none when maxlength is none else maxlength
+      aria_invalid = "true" when invalid
+      aria_describedby = none when notes is none else notes
+      required = required
+      disabled = disabled
+      readonly = readonly
+      text = written
+    end
+  end
+  contract
+    slot is "textarea"
+  end
+end component textarea

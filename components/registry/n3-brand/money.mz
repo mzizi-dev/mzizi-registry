@@ -1,0 +1,206 @@
+## Money as a component shows it: a whole number of the currency's smallest unit, and the
+## ISO 4217 code of the currency. It is written for the locales in `known`, in any case, with the characters
+## a browser uses for them; any other locale gets a form that reads the same everywhere: the
+## code, groups of three with a thin space, and a point.
+module money
+
+  public record money
+    field minor: int
+    field currency: text
+  end
+
+  ## Whether `code` is three capital letters.
+  public fn is_currency(code: text): bool
+    return code.length() is 3 and code.chars().all(is_capital)
+  end fn is_currency
+
+  fn is_capital(c: text): bool
+    return capitals().contains(c)
+  end fn is_capital
+
+  ## How many digits the currency's smaller unit has: 2 for USD, 0 for JPY, 3 for KWD.
+  public fn digits_of(currency: text): int
+    match currency
+      case "BIF" "CLP" "DJF" "GNF" "ISK" "JPY" "KMF" "KRW" "PYG" "RWF" "UGX" "UYI" "VND" "VUV" "XAF" "XOF" "XPF"
+        return 0
+      case "BHD" "IQD" "JOD" "KWD" "LYD" "OMR" "TND"
+        return 3
+      case "CLF" "UYW"
+        return 4
+      else
+        return 2
+    end
+  end fn digits_of
+
+  ## Whether `locale`, in small letters, is one the amounts below are written for.
+  fn known(locale: text): bool
+    match locale
+      case "en" "en-bw" "en-gb" "en-gh" "en-ke" "en-mw" "en-ng" "en-rw" "en-tz"
+        return true
+      case "en-ug" "en-us" "en-za" "en-zm" "en-zw" "nd" "nd-zw" "sn" "sn-zw"
+        return true
+      else
+        return false
+    end
+  end fn known
+
+  ## A locale or a currency code in small letters: both are plain ASCII.
+  fn small(code: text): text
+    var out = ""
+    for each c in code.chars()
+      let at = capitals().find(c)
+      let letter = when at is none
+        c
+      else
+        "abcdefghijklmnopqrstuvwxyz"[at] otherwise c
+      end
+      out = "{out}{letter}"
+    end
+    return out
+  end fn small
+
+  fn capitals: text
+    return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  end fn capitals
+
+  ## A currency's own sign in a locale, or `none` where the locale writes its code.
+  fn sign_of(locale: text, currency: text): option(text)
+    match "{locale} {currency}"
+      case "en USD" "en-us USD"
+        return "$"
+      case "en JPY" "en-us JPY"
+        return "¥"
+      case "en-bw BWP"
+        return "P"
+      case "en-gh GHS"
+        return "GH₵"
+      case "en-ke KES"
+        return "Ksh"
+      case "en-mw MWK"
+        return "MK"
+      case "en-ng NGN"
+        return "₦"
+      case "en-rw RWF"
+        return "RF"
+      case "en-tz TZS"
+        return "TSh"
+      case "en-ug UGX"
+        return "USh"
+      case "en-za ZAR"
+        return "R"
+      case "en-zm ZMW"
+        return "K"
+      else
+        return shared_sign(currency)
+    end
+  end fn sign_of
+
+  fn shared_sign(currency: text): option(text)
+    match currency
+      case "USD"
+        return "US$"
+      case "EUR"
+        return "€"
+      case "GBP"
+        return "£"
+      case "JPY"
+        return "JP¥"
+      case "CNY"
+        return "CN¥"
+      case "INR"
+        return "₹"
+      case "XAF"
+        return "FCFA"
+      case "XOF"
+        return "F\u{202f}CFA"
+      else
+        return none
+    end
+  end fn shared_sign
+
+  ## The figures in groups of three.
+  fn grouped(major: text, separator: text): text
+    var out = ""
+    var left = major.length()
+    for each c in major.chars()
+      when left < major.length() and left % 3 is 0
+        out = "{out}{separator}"
+      end
+      out = "{out}{c}"
+      left = left - 1
+    end
+    return out
+  end fn grouped
+
+  ## The figures before the point, without a sign.
+  fn major_of(m: money): text
+    return "{m.minor / 10.pow(digits_of(m.currency))}".replace("-", by = "")
+  end fn major_of
+
+  ## The figures after the point: as many as the currency has, or none.
+  fn minor_of(m: money): text
+    let digits = digits_of(m.currency)
+    when digits is 0
+      return ""
+    end
+    let figures = "{m.minor % 10.pow(digits)}".replace("-", by = "")
+    let zeros = "0".repeat(digits - figures.length())
+    return "{zeros}{figures}"
+  end fn minor_of
+
+  fn minus(m: money): text
+    return when m.minor < 0
+      "-"
+    else
+      ""
+    end
+  end fn minus
+
+  fn with_point(minor: text, point: text): text
+    return when minor is ""
+      ""
+    else
+      "{point}{minor}"
+    end
+  end fn with_point
+
+  ## The figures as a locale groups and points them, without a sign.
+  fn figures_of(m: money, group: text, point: text): text
+    let major = grouped(major_of(m), group)
+    let minor = with_point(minor_of(m), point)
+    return "{major}{minor}"
+  end fn figures_of
+
+  ## The exact decimal, for a machine to read: `12.50`, `-0.05`, `1235`.
+  public fn value(m: money): text
+    let minor = with_point(minor_of(m), ".")
+    return "{minus(m)}{major_of(m)}{minor}"
+  end fn value
+
+  ## The amount in words a reader of `locale` knows: `US$12.50` for `en-ZW`.
+  public fn written(m: money, locale: text): text
+    let own = small(locale)
+    when not known(own)
+      let figures = figures_of(m, "\u{202f}", ".")
+      return "{minus(m)}{m.currency}\u{a0}{figures}"
+    end
+    let mark = sign_of(own, m.currency) otherwise m.currency
+    let figures = when own is "en-za"
+      figures_of(m, "\u{a0}", ",")
+    else
+      figures_of(m, ",", ".")
+    end
+    return "{minus(m)}{mark}{gap_after(mark)}{figures}"
+  end fn written
+
+  ## Letters stand off the figures; a sign such as `$` does not.
+  fn gap_after(mark: text): text
+    let last = mark[mark.length() - 1] otherwise ""
+    return when capitals().contains(last) or "abcdefghijklmnopqrstuvwxyz".contains(last)
+      "\u{a0}"
+    else
+      ""
+    end
+  end fn gap_after
+
+end module money

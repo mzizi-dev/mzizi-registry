@@ -1,0 +1,81 @@
+## A box to tick, with its words beside it.
+component checkbox
+  import texts
+  prop label: text
+  prop name: text
+  prop value: option(text)
+  prop checked: bool = false
+  prop mixed: option(text)
+  prop hide_label: bool = false
+  prop hint: option(text)
+  prop error: option(text)
+  prop required: bool = false
+  prop disabled: bool = false
+  prop id: option(text)
+
+  let own_id: text = texts.given(id) otherwise name
+  let sent: text = texts.given(value) otherwise "on"
+  let some_of_it: option(text) = when checked
+    none
+  else
+    texts.given(mixed)
+  end
+  let hinted: option(text) = texts.given(hint)
+  let wrong: option(text) = texts.given(error)
+  let notes: option(text) = texts.notes_of(own_id, hint, error)
+
+  view
+    row
+      slot = "checkbox"
+      caption
+        slot = "checkbox-line"
+        entry
+          type = "checkbox"
+          id = own_id
+          name = name
+          value = sent
+          checked = checked
+          data_mixed = none when some_of_it is none else ""
+          required = required
+          disabled = disabled
+          aria_invalid = none when wrong is none else "true"
+          aria_describedby = none when notes is none else notes
+        end
+        mark
+          slot = "checkbox-label"
+          data_hidden = "" when hide_label
+          text = label
+        end
+        when some_of_it is none
+          nothing
+        else
+          mark
+            slot = "checkbox-mixed"
+            text = some_of_it
+          end
+        end
+      end
+      when hinted is none
+        nothing
+      else
+        paragraph
+          slot = "field-hint"
+          text = hinted
+          id = "{own_id}-hint"
+        end
+      end
+      when wrong is none
+        nothing
+      else
+        paragraph
+          slot = "field-error"
+          text = wrong
+          id = "{own_id}-error"
+        end
+      end
+    end
+  end
+  contract
+    slot is "checkbox"
+  end
+end component checkbox

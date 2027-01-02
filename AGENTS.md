@@ -43,10 +43,8 @@ then TypeScript, with native builds (Swift, Kotlin) where they exist (owner, 202
 language, from the owner's work in progress), `.rs` (Mzizi Roots, on
 Mzizi's own runtime), `.tsx` (React) and `.astro` (pure Astro). `mz add` (the Mzizi CLI, 0.14.1) serves every type (owner direction, not yet built).
 One component has one name and one contract; each format is a
-sibling file `components/registry/n<N>-*/<name>.<ext>`. **Do not create, edit or move `.mz`
-files or `mz`-language directories here**: they are being built elsewhere and land as their
-own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
-`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source (the Rust one
+sibling file `components/registry/n<N>-*/<name>.<ext>`. CI checks every `.mz` with the language at the commit in
+`scripts/mz-commit`. `registry.json` lists one file for each item, the React or TypeScript source (the Rust one
 where a part is only in Rust, as `docs-shell` is): the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
 `.tsx` beside it is server code (such as `n8-assurance`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
 built in React yet (`docs-shell`).
@@ -85,6 +83,11 @@ caught up to switch it"). A new part is built once, in Rust, and every other hos
   `mzizi-part.ts`. Copy `mzizi-registration-card.astro`.
 - **In React** it is `<MziziPart name="…" props={…}>` from `mzizi-part-react.tsx`, in a server component. A component marked
   "use client" can't draw one yet, so a React build that such components use stays.
+- **Where the language can say it, the part is its `.mz`**, and the `.rs` beside it only gives it the names the other parts
+  have: copy `switch.mz` and `switch.rs`. `MZ=… pnpm mz:build` writes the crate `mzizi-written` from every `.mz` whose
+  `.rs` uses it, and CI holds the crate to them. An `.mz` with no such `.rs` is a third build of the same contract. Get
+  `mz` as the header of `scripts/check-mz.mjs` says. A page that answers taps gets its rules from the same file:
+  `WRITTEN` in `scripts/build-core.mjs`.
 - **The note to switch it** is the last line of the file's opening comment: `//! Mzizi next, once the language has: …`, with
   what the language still lacks for this part (mzizi-dev/mzizi#153). It takes the names
   that `lib/mzizi-next.json` has, with a semicolon

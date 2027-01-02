@@ -149,7 +149,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("safe-area-frame", &["mzizi-parts"]),
     ("section-error-boundary", &["mzizi-page"]),
     ("select", &["mzizi-forms"]),
-    ("separator", &["mzizi-layout"]),
+    ("separator", &["mzizi-layout", "classes"]),
     ("settings-layout", &["mzizi-profile"]),
     ("sheet", &["mzizi-overlays"]),
     ("site-icon", &[]),

@@ -36,6 +36,7 @@ import { SafeAreaFrame } from "@/components/ui/safe-area-frame";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs } from "@/components/ui/tabs";
+import { rustSource } from "../helpers/rust-source";
 
 const ROOT = path.resolve(__dirname, "../..");
 const DIR = path.join(ROOT, "contracts");
@@ -307,7 +308,7 @@ function registryFile(name: string, ext: "tsx" | "rs"): string {
   for (const node of readdirSync(dir)) {
     const p = path.join(dir, node, `${name}.${ext}`);
     try {
-      return readFileSync(p, "utf8");
+      return rustSource(p);
     } catch {
       // not in this node
     }
@@ -368,13 +369,14 @@ describe("Rust (.rs) siblings carry the contract's identity", () => {
     const rs = registryFile(sib.registry, "rs");
     // A Roots build writes its attributes as `"name", "value"` pairs (mzizi-roots `node`). An element
     // with attributes that may be missing writes `"name", Some("value")` (`Node::with`). `part("article",
-    // "<slot>", …)` of its `kit` writes the slot's pair for the part.
+    // "<slot>", …)` of its `kit` writes the slot's pair for the part. Mzizi writes `slot = "<slot>"`.
     const attr = (name: string, value: string) =>
       new RegExp(`"${name}", ?(?:Some\\()?"${value}"`);
     const slot = slotOf(c) ?? "";
     expect(rs).toMatch(
       new RegExp(
-        `${attr("data-slot", slot).source}|\\bpart\\(\\s*"[a-z]+",\\s*"${slot}",`,
+        `${attr("data-slot", slot).source}|\\bpart\\(\\s*"[a-z]+",\\s*"${slot}",|^ +slot = "${slot}"$`,
+        "m",
       ),
     );
     if (sib.identity === "slot+variants") {

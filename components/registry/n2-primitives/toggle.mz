@@ -1,0 +1,71 @@
+## One thing that is on or off and looks like a button. It is the browser's own checkbox, or one
+## of a set of radio buttons, under a face.
+component toggle
+  import site_icon
+  import texts
+
+  enum toggle_kind
+    checkbox
+    radio
+  end
+  enum toggle_variant
+    default
+    outline
+  end
+  enum toggle_size
+    default
+    sm
+  end
+
+  prop label: text
+  prop name: text
+  prop value: text = "on"
+  prop on: bool = false
+  prop icon: option(text)
+  prop hide_label: bool = false
+  prop variant: toggle_variant = default
+  prop size: toggle_size = default
+  prop disabled: bool = false
+  ## One of a set of radio buttons, where only one of them can be on.
+  prop kind: toggle_kind = checkbox
+  ## What stands after the words, such as a count.
+  prop more: content
+
+  let picture: option(text) = texts.given(icon)
+
+  view
+    caption
+      slot = "toggle"
+      variant = variant
+      size = size
+      entry
+        type = kind
+        name = name
+        value = value
+        checked = on
+        disabled = disabled
+      end
+      mark
+        slot = "toggle-face"
+        when picture is none
+          nothing
+        else
+          site_icon
+            name = picture
+          end
+        end
+        mark
+          slot = "toggle-label"
+          data_hidden = "" when hide_label
+          text = label
+        end
+        more
+      end
+    end
+  end
+
+  contract
+    slot is "toggle"
+    uses site_icon
+  end
+end component toggle

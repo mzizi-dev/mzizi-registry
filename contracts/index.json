@@ -968,7 +968,7 @@
     {
       "name": "ui/registration-card",
       "title": "RegistrationCard",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "ui/registration-card.contract.json",
       "astro": "mzizi-registration-card",
       "tsx": null,

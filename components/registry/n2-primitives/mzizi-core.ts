@@ -9,6 +9,8 @@
  *   data-core-src="/….wasm"       where its family's rules are
  *   data-core-props="{…}"         what the app passed, as JSON
  *   data-on-click="add"           a press does this (click, input, change, submit)
+ *   data-on-error="gone"          a picture that does not come does this
+ *   data-value="2"                what goes with it, where the element holds no value
  *   data-bind="text:total.text"   this shows that, whenever it changes
  *   data-live                     hidden until the rules are here
  *   data-key="ArrowRight"         this key does what a press of this button does
@@ -47,6 +49,12 @@ export interface Answer<
   event: string | null;
   /** What a screen reader should say. */
   say: string | null;
+  /** What the app is told with the event, where that is not the state. */
+  with?: unknown;
+  /** What else the app should hear. */
+  then?: { event: string; with: unknown }[];
+  /** What goes inside the part now, where its elements are not the ones it had. */
+  html?: string;
 }
 
 /** What a person did: the action's name, and what the control holds. */
@@ -101,10 +109,25 @@ function read(view: unknown, path: string): unknown {
     );
 }
 
+/** A part's own elements: one that an app put inside it has rules of its own. */
+function own<E extends HTMLElement = HTMLElement>(
+  root: HTMLElement,
+  selector: string,
+): E[] {
+  return [...root.querySelectorAll<E>(selector)].filter((element) =>
+    isOwn(root, element),
+  );
+}
+
+/** Whether an element is the part's, and not that of a part inside it. */
+function isOwn(root: HTMLElement, element: Element): boolean {
+  return element.closest("[data-core]") === root;
+}
+
 /** Shows a view in the elements of a part that are bound to it. */
 function show(root: HTMLElement, view: unknown): void {
-  for (const element of root.querySelectorAll<HTMLElement>("[data-bind]"))
-    for (const pair of element.dataset.bind!.split(" ")) {
+  for (const element of [root, ...own(root, "[data-bind]")])
+    for (const pair of element.dataset.bind?.split(" ") ?? []) {
       const [name, path] = pair.split(":") as [string, string];
       const value = read(view, path);
       if (name === "text") {
@@ -121,6 +144,26 @@ function show(root: HTMLElement, view: unknown): void {
       else if (value == null) element.removeAttribute(name);
       else element.setAttribute(name, String(value));
     }
+}
+
+/** What a person can be on with the keyboard. */
+const FOCUS = "a[href], button, input, select, textarea, summary, [tabindex]";
+
+/** Shows what is only there for a page that answers. */
+function reveal(root: HTMLElement): void {
+  for (const element of own(root, "[data-live]")) {
+    element.hidden = false;
+    element.removeAttribute("data-live");
+  }
+}
+
+/** Puts new elements in a part, and somebody on the keyboard back where they were. */
+function redraw(root: HTMLElement, html: string): void {
+  const all = () => [...root.querySelectorAll<HTMLElement>(FOCUS)];
+  const at = all().indexOf(document.activeElement as HTMLElement);
+  root.innerHTML = html;
+  reveal(root);
+  if (at >= 0) all()[at]?.focus();
 }
 
 const loaded = new Map<string, Promise<Core>>();
@@ -156,6 +199,7 @@ function run(root: HTMLElement, core: Core): void {
     if (action) pause();
     const answer: Answer = step(core, part, { props, state, action });
     state = answer.state;
+    if (answer.html !== undefined) redraw(root, answer.html);
     show(root, { ...answer.view, say: answer.say });
     go(answer.view.next);
     return answer;
@@ -163,7 +207,12 @@ function run(root: HTMLElement, core: Core): void {
   /** A view can say how long until something in it goes, in milliseconds, and is told when it has. */
   const go = (next: unknown) => {
     // Nothing goes while a person is on it, or is not looking.
-    if (typeof next !== "number" || document.hidden || root.matches(":hover, :focus-within")) return;
+    if (
+      typeof next !== "number" ||
+      document.hidden ||
+      root.matches(":hover, :focus-within")
+    )
+      return;
     since = Date.now();
     clock = setTimeout(pause, next, true);
   };
@@ -179,6 +228,7 @@ function run(root: HTMLElement, core: Core): void {
     });
     state = answer.state;
     if (!on) return;
+    if (answer.html !== undefined) redraw(root, answer.html);
     show(root, { ...answer.view, say: answer.say });
     go(answer.view.next);
   };
@@ -189,43 +239,67 @@ function run(root: HTMLElement, core: Core): void {
     stay(root, held);
     // The app hears it from the part, with what the person has now. Where it takes what was
     // sent into its own hands with preventDefault, the form stays where it is.
-    return (
-      !!answer.event &&
+    const tell = (event: string, detail: unknown) =>
       root.dispatchEvent(
-        new CustomEvent(`mzizi:${answer.event}`, {
+        new CustomEvent(`mzizi:${event}`, {
           bubbles: true,
           cancelable: true,
-          detail: answer.state,
+          detail: detail ?? answer.state,
         }),
-      )
-    );
+      );
+    const goes = !!answer.event && tell(answer.event, answer.with);
+    for (const also of answer.then ?? []) tell(also.event, also.with);
+    return goes;
   };
   if (typeof act().view.next === "number" || root.hasAttribute("data-clock")) {
-    for (const type of ["pointerenter", "focusin"]) root.addEventListener(type, () => pause());
+    for (const type of ["pointerenter", "focusin"])
+      root.addEventListener(type, () => pause());
     const on = () => setTimeout(() => clock === undefined && act());
-    for (const type of ["pointerleave", "focusout"]) root.addEventListener(type, on);
-    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : on()));
+    for (const type of ["pointerleave", "focusout"])
+      root.addEventListener(type, on);
+    document.addEventListener("visibilitychange", () =>
+      document.hidden ? pause() : on(),
+    );
   }
   // What the app tells the part: see `tell`.
-  root.addEventListener("mzizi:do", (event) => act((event as CustomEvent<Action>).detail));
-  for (const element of root.querySelectorAll<HTMLElement>("[data-live]")) {
-    element.hidden = false;
-    element.removeAttribute("data-live");
-  }
+  root.addEventListener("mzizi:do", (event) =>
+    act((event as CustomEvent<Action>).detail),
+  );
+  reveal(root);
+  // A part can say what it does once it can answer, such as lay its cards on a stack.
+  if (root.dataset.onReady) perform({ do: root.dataset.onReady });
   for (const type of EVENTS)
     root.addEventListener(type, (event) => {
       const from = (event.target as Element).closest<HTMLInputElement>(
         `[data-on-${type}]`,
       );
-      if (!from) return;
+      if (!from || !isOwn(root, from)) return;
       const go = perform({
         do: from.getAttribute(`data-on-${type}`)!,
-        value: from.value,
+        value: from.value ?? from.dataset.value,
       });
       if (type === "submit" && !go) event.preventDefault();
       // A button that the rules answered does not send the form as well, as it does with no script.
       if (type === "click" && from.type === "submit") event.preventDefault();
     });
+  // A picture that did not come says so once: new elements with the same one do not ask again.
+  const missing = new Set<string>();
+  const gone = (picture: HTMLElement) => {
+    const { onError: action, value } = picture.dataset;
+    const which = `${action} ${value} ${picture.getAttribute("src")}`;
+    if (!action || !isOwn(root, picture) || missing.has(which)) return;
+    missing.add(which);
+    perform({ do: action, value });
+  };
+  root.addEventListener(
+    "error",
+    (event) => gone(event.target as HTMLElement),
+    true,
+  );
+  // One that failed before the rules were here says it now. A lazy one can say it is complete
+  // before it was asked for, and `decode` waits for that.
+  for (const picture of own<HTMLImageElement>(root, "img[data-on-error]"))
+    if (picture.complete) picture.decode().catch(() => gone(picture));
   root.addEventListener("keydown", (event) => {
     const { target, key } = event;
     if (
@@ -241,7 +315,7 @@ function run(root: HTMLElement, core: Core): void {
       (target as Element).closest("input, select, textarea, [contenteditable]")
     )
       return;
-    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-key]"))
+    for (const button of own<HTMLButtonElement>(root, "[data-key]"))
       if (button.dataset.key === key && !button.disabled) {
         event.preventDefault();
         perform({ do: button.dataset.onClick! });
@@ -431,7 +505,8 @@ export function setupCore(): void {
             else field.value = value;
             field.dispatchEvent(new Event("change", { bubbles: true }));
           }
-          for (const detail of told) root.dispatchEvent(new CustomEvent("mzizi:do", { detail }));
+          for (const detail of told)
+            root.dispatchEvent(new CustomEvent("mzizi:do", { detail }));
         },
         () => (started = false),
       );

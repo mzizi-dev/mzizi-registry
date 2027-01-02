@@ -7,12 +7,14 @@
  *     between the BEGIN and END markers. Each glyph's path is inlined in its own component so a
  *     bundler keeps only the icons an app imports; reading ICON_PATHS there would ship all of them.
  *   - `components/registry/n1-tokens/site-icons.rs`: the same paths for the Rust build.
+ *   - `components/registry/n1-tokens/site-icons.mz`: and for the parts written in Mzizi, whose crate
+ *     `pnpm mz:build` then writes.
  *
  * The React names come from `lib/icon-names.source.ts`.
  *
  * Usage:
- *   tsx scripts/sync-icons.ts           write both
- *   tsx scripts/sync-icons.ts --check   fail if either has drifted
+ *   tsx scripts/sync-icons.ts           write them
+ *   tsx scripts/sync-icons.ts --check   fail if one has drifted
  */
 
 import { readFileSync, writeFileSync } from "node:fs"
@@ -24,6 +26,7 @@ import { ICON_EXPORTS } from "../lib/icon-names.source"
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const REACT = "components/registry/n1-tokens/mzizi-icons.tsx"
 const RUST = "components/registry/n1-tokens/site-icons.rs"
+const MZIZI = "components/registry/n1-tokens/site-icons.mz"
 const BEGIN = "// BEGIN GENERATED: icons (pnpm icons:sync)"
 const END = "// END GENERATED: icons"
 
@@ -85,12 +88,32 @@ pub fn icon_path(name: &str) -> Option<&'static str> {
 `
 }
 
+function mzizi() {
+  const rows = [...glyphs].sort(([a], [b]) => (a < b ? -1 : 1))
+  return `## The drawings of Mzizi's own icons, by name.
+## GENERATED from site-icons.ts by pnpm icons:sync: edit that file, never this one.
+module site_icons
+
+  ## The line an icon is drawn with, or none where there is no such icon.
+  public fn line_of(name: text): option(text)
+    match name
+${rows.map(([name, d]) => `      case ${JSON.stringify(name)}\n        return ${JSON.stringify(d)}`).join("\n")}
+      else
+        return none
+    end
+  end fn line_of
+
+end module site_icons
+`
+}
+
 const check = process.argv.includes("--check")
 const stale: string[] = []
 
 for (const [file, render] of [
   [REACT, react],
   [RUST, rust],
+  [MZIZI, mzizi],
 ] as const) {
   const path = join(ROOT, file)
   let current = ""
@@ -101,6 +124,7 @@ for (const [file, render] of [
   }
   const next = render(current)
   if (next === current) continue
+  if (file === MZIZI && !check) console.log("An icon changed: run `pnpm mz:build` too (see scripts/check-mz.mjs).")
   if (check) stale.push(file)
   else writeFileSync(path, next)
 }
@@ -109,4 +133,4 @@ if (stale.length > 0) {
   console.error(`Out of date with site-icons.ts: ${stale.join(", ")}. Run \`pnpm icons:sync\`.`)
   process.exit(1)
 }
-console.log(`${glyphs.length} icons ${check ? "match" : "written to"} the React and Rust builds.`)
+console.log(`${glyphs.length} icons ${check ? "match" : "written to"} the React, Rust and Mzizi builds.`)

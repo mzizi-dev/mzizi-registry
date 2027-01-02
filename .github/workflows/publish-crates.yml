@@ -145,13 +145,14 @@ jobs:
           manifest=mzizi-rs/Cargo.toml
           agent="mzizi-registry publish-crates workflow (https://github.com/mzizi-dev/mzizi-registry)"
 
-          # Dependencies first. mzizi-roots draws with the rules in mzizi-core and mzizi-resilience and
-          # the values in mzizi-tokens; mzizi-ui, mzizi-brand, mzizi-shell and mzizi-docs depend on
+          # Dependencies first. mzizi-roots draws with the rules in mzizi-core and mzizi-resilience,
+          # the parts in mzizi-written and the values in mzizi-tokens; mzizi-ui, mzizi-brand, mzizi-shell and mzizi-docs depend on
           # mzizi-roots; mzizi-mongodb on mzizi-data and mzizi-harness. mzizi-roots-server re-exports
           # node crates, so it goes last. `__tests__/publish-order.test.ts` holds this list to the
           # Cargo.toml files on every pull request.
           order=(
-            mzizi-tokens mzizi-core mzizi-resilience mzizi-roots mzizi-ui mzizi-brand mzizi-shell
+            mzizi-tokens mzizi-core mzizi-resilience mzizi-written mzizi-roots mzizi-ui mzizi-brand
+            mzizi-shell
             mzizi-assurance mzizi-chaos-engine mzizi-fundi mzizi-docs mzizi-discovery
             mzizi-activitypub mzizi-harness mzizi-data mzizi-mongodb mzizi-roots-server
           )

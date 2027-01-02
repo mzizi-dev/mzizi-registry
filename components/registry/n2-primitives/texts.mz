@@ -1,0 +1,26 @@
+## What several parts say the same way.
+module texts
+
+  ## A text that says something, or none.
+  public fn given(value: option(text)): option(text)
+    when value is none or value is ""
+      return none
+    end
+    return value
+  end fn given
+
+  ## The ids of the notes of a field, the hint first: what ties them to its control.
+  public fn notes_of(id: text, hint: option(text), problem: option(text)): option(text)
+    let hinted = given(hint) is not none
+    let wrong = given(problem) is not none
+    when hinted and wrong
+      return "{id}-hint {id}-error"
+    else when hinted
+      return "{id}-hint"
+    else when wrong
+      return "{id}-error"
+    end
+    return none
+  end fn notes_of
+
+end module texts

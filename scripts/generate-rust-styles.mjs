@@ -15,7 +15,9 @@
  *   node scripts/generate-rust-styles.mjs [--check]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
+import { basename, join } from "node:path"
+
+import { sources } from "./mz-stage.mjs"
 
 const CRATE = "mzizi-rs/crates/mzizi-roots/src/styles"
 const DIST = "styles/pattern/dist"
@@ -31,8 +33,13 @@ const drawing = (name) => drawn.includes(`[data-slot="${name}"]`) ? [] : SHEETS.
 
 const COPIES = "mzizi-rs/crates/mzizi-roots/src/generated"
 /** A part that writes its own utility classes, and a part that only has hooks. */
-const classed = (source) => /\.class\(/.test(source)
-const copies = readdirSync(COPIES).filter((f) => f.endsWith(".rs")).map((f) => [f.slice(0, -3), readFileSync(join(COPIES, f), "utf8")])
+const classed = (source) => /\.class\(|^ +class = /m.test(source)
+// A part that is written in Mzizi carries its classes in its `.mz`.
+const mz = new Map(sources(".").flatMap((f) => (f.written ? [[basename(f.path, ".mz"), f.source]] : [])))
+const copies = readdirSync(COPIES)
+  .filter((f) => f.endsWith(".rs"))
+  .map((f) => f.slice(0, -3))
+  .map((name) => [name, readFileSync(join(COPIES, `${name}.rs`), "utf8") + (mz.get(name) ?? "")])
 const parts = copies
   .map(([name, source]) => {
     const sheets = [...source.matchAll(/styles\/pattern\/([\w-]+)\.css/g)].map((m) => m[1]).filter((s) => !BASE.includes(s))

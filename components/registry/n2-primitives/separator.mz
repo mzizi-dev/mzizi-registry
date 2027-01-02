@@ -1,29 +1,24 @@
-## A rule between things. Decorative by default, so it is hidden from assistive tech.
-## Corpus reference: n2-primitives/separator.tsx.
+## A line between two things.
 component separator
-
-  enum separator_axis
-    horizontal  class "h-px w-full"
-    vertical    class "w-px self-stretch"
+  enum separator_orientation
+    horizontal
+    vertical
   end
-
-  prop axis: separator_axis = horizontal
+  prop orientation: separator_orientation = horizontal
   prop decorative: bool = true
-
+  ## Classes an app adds, as they are.
+  prop class: text = ""
   view
     rule
       slot = "separator"
       portal = "https://mzizi.dev/components/separator"
-      axis = axis
-      decorative = decorative
-      class = "shrink-0 bg-border {axis.class}"
+      orientation = orientation
+      role = "none" when decorative else "separator"
+      aria_orientation = none when decorative else "vertical" when orientation is vertical
+      class = none when class is "" else class
     end
   end
-
   contract
-    separator_axis.horizontal class contains "w-full"
-    separator_axis.vertical class contains "self-stretch"
     slot is "separator"
   end
-
 end component separator

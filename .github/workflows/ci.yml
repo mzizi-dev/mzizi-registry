@@ -306,9 +306,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    # Every `.mz` beside a component's `.tsx` and `.rs` is checked with `mz check` and its
-    # contract evaluated with `mz contract`. `mz` is the released CLI, @nyuchi/mzizi-cli at the
-    # version in `scripts/mz-pin`, so a language change reaches this registry only by moving the pin.
+    # Every `.mz` is checked with `mz check` and its contract evaluated with `mz contract`, and the
+    # crate `mzizi-written` is held to what they give. The language is built at the commit in
+    # `scripts/mz-commit`, so a change to it reaches this registry only by moving that line. `mz floor`
+    # is the released CLI, @nyuchi/mzizi-cli, at the version in `scripts/mz-pin`.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -316,8 +317,15 @@ jobs:
           node-version: 22
       - name: Install the pinned mz
         run: npm install --prefix "$RUNNER_TEMP/mz" --ignore-scripts --no-audit --no-fund "@nyuchi/mzizi-cli@$(cat scripts/mz-pin)"
+      - name: Build the Mzizi language at its pinned commit
+        run: >-
+          cargo install --locked --root "$RUNNER_TEMP/mz"
+          --git https://github.com/mzizi-dev/mzizi --rev "$(cat scripts/mz-commit)"
+          --features driver --bin mz-driver mzizi-lang-compiler
       - name: mz check and mz contract on every registry .mz
-        run: MZ="$RUNNER_TEMP/mz/node_modules/.bin/mz" node scripts/check-mz.mjs
+        run: MZ="$RUNNER_TEMP/mz/bin/mz-driver" node scripts/check-mz.mjs
+      - name: Verify mzizi-written is what its .mz files give
+        run: MZ="$RUNNER_TEMP/mz/bin/mz-driver" node scripts/build-written.mjs --check
       # The shared stylesheets held to the spacing floor. It ran only on beta.mzizi.dev, against a
       # released registry, so a line under the floor was found after it shipped.
       - name: mz floor on the pattern stylesheets

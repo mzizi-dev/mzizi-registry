@@ -5,153 +5,19 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-actions.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Written in Mzizi: `toggle.mz` is the part, and this gives it the names the other parts have.
 
-use crate::draw::Given;
-use crate::node::{El, Node, el, render_to_string};
-use crate::parts::{given, icon};
-use mzizi_core::Error;
+use crate::node::{Node, render_to_string};
+use crate::written;
 
-/// How it looks before it is pressed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum ToggleVariant {
-    /// A fill and an edge.
-    #[default]
-    Default,
-    /// An edge and no fill.
-    Outline,
-}
+pub use mzizi_written::toggle::{
+    Props as RenderProps, ToggleKind, ToggleSize, ToggleVariant, defaults,
+};
 
-impl ToggleVariant {
-    /// The `data-variant` value.
-    #[must_use]
-    pub const fn slug(self) -> &'static str {
-        match self {
-            Self::Default => "default",
-            Self::Outline => "outline",
-        }
-    }
-}
-
-/// How tall it is drawn.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum ToggleSize {
-    /// The height of a control.
-    #[default]
-    Default,
-    /// The small height.
-    Sm,
-}
-
-impl ToggleSize {
-    /// The `data-size` value.
-    #[must_use]
-    pub const fn slug(self) -> &'static str {
-        match self {
-            Self::Default => "default",
-            Self::Sm => "sm",
-        }
-    }
-}
-
-/// The props a render takes.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct RenderProps {
-    /// What is on or off.
-    pub label: String,
-    /// Its name in the form.
-    pub name: String,
-    /// What is sent when it is on. `on`, unless it is given.
-    pub value: Option<String>,
-    /// It is on.
-    pub on: bool,
-    /// Its picture, by name.
-    pub icon: Option<String>,
-    /// The name is for a screen reader only.
-    pub hide_label: bool,
-    /// How it looks before it is pressed.
-    pub variant: ToggleVariant,
-    /// How tall it is drawn.
-    pub size: ToggleSize,
-    /// It cannot be pressed.
-    pub disabled: bool,
-}
-
-/// A control under a face with a picture and words: what every toggle and chip is.
-pub(crate) fn face(
-    control: El,
-    variant: ToggleVariant,
-    size: ToggleSize,
-    picture: &Option<String>,
-    label: &str,
-    hide_label: bool,
-    after: Option<Node>,
-) -> Node {
-    el("label")
-        .attr("data-slot", "toggle")
-        .attr("data-variant", variant.slug())
-        .attr("data-size", size.slug())
-        .child(control)
-        .child(
-            el("span")
-                .attr("data-slot", "toggle-face")
-                .child(given(picture).map(icon))
-                .child(
-                    el("span")
-                        .attr("data-slot", "toggle-label")
-                        .flag("data-hidden", hide_label)
-                        .text(label),
-                )
-                .child(after),
-        )
-        .into()
-}
-
-/// The props, from what an app that is not Rust gives, by the names in the contract.
-///
-/// # Errors
-///
-/// What is missing, or is not one of the values it may have.
-pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
-    Ok(RenderProps {
-        label: given.must("label")?,
-        name: given.must("name")?,
-        value: given.text("value"),
-        on: given.is("on"),
-        icon: given.text("icon"),
-        hide_label: given.is("hideLabel"),
-        variant: given.one_of(
-            "variant",
-            &[ToggleVariant::Default, ToggleVariant::Outline],
-            ToggleVariant::slug,
-        )?,
-        size: given.one_of(
-            "size",
-            &[ToggleSize::Default, ToggleSize::Sm],
-            ToggleSize::slug,
-        )?,
-        disabled: given.is("disabled"),
-    })
-}
-
-/// The toggle as a node tree.
+/// It as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let control = el("input")
-        .attr("type", "checkbox")
-        .attr("name", &props.name)
-        .attr("value", given(&props.value).unwrap_or("on"))
-        .flag("checked", props.on)
-        .flag("disabled", props.disabled);
-    face(
-        control,
-        props.variant,
-        props.size,
-        &props.icon,
-        &props.label,
-        props.hide_label,
-        None,
-    )
+    written::node(&mzizi_written::toggle::html(props))
 }
 
 /// Render it to an HTML string.

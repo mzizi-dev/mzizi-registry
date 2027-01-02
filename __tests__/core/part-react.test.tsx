@@ -85,7 +85,7 @@ describe("a Mzizi part in React", () => {
 
   test("React leaves alone what the rules changed", async () => {
     const bytes = readFileSync(
-      path.join(ROOT, "components/registry/assets/mzizi-core-events.wasm"),
+      path.join(ROOT, "components/registry/assets/mzizi-core-tickets.wasm"),
     );
     vi.stubGlobal("fetch", async () => new Response(bytes));
     vi.stubGlobal("requestIdleCallback", (then: () => void) =>
@@ -117,7 +117,7 @@ describe("a Mzizi part in React", () => {
     await vi.waitFor(() => expect(more.hidden).toBe(false));
     more.click();
     const total = () =>
-      at.querySelector('[data-bind="text:total.text"]')!.textContent;
+      at.querySelector('[data-slot="registration-total-amount"]')!.textContent;
     const number = at.querySelector<HTMLInputElement>('[name="quantity"]')!;
     expect([number.value, total()]).toEqual(["2", "$20.00"]);
     await act(async () => again());

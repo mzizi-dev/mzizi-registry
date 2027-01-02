@@ -5,98 +5,17 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-feedback.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Written in Mzizi: `spinner.mz` is the part, and this gives it the names the other parts have.
 
-use crate::draw::Given;
-use crate::node::{Node, el, render_to_string};
-use crate::parts::{icon, words};
-use mzizi_core::Error;
+use crate::node::{Node, render_to_string};
+use crate::written;
 
-/// How large it is drawn.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum SpinnerSize {
-    /// Beside small text.
-    Sm,
-    /// Beside body text.
-    #[default]
-    Default,
-    /// On its own.
-    Lg,
-}
+pub use mzizi_written::spinner::{Props as RenderProps, SpinnerSize, defaults};
 
-impl SpinnerSize {
-    /// The `data-size` value.
-    #[must_use]
-    pub const fn slug(self) -> &'static str {
-        match self {
-            Self::Sm => "sm",
-            Self::Default => "default",
-            Self::Lg => "lg",
-        }
-    }
-}
-
-/// The props a render takes.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RenderProps {
-    /// What is on its way.
-    pub label: String,
-    /// Draw the words beside it.
-    pub show_label: bool,
-    /// How large it is drawn.
-    pub size: SpinnerSize,
-    /// The words beside it say so already.
-    pub decorative: bool,
-}
-
-impl Default for RenderProps {
-    fn default() -> Self {
-        Self {
-            label: "Loading".to_owned(),
-            show_label: false,
-            size: SpinnerSize::default(),
-            decorative: false,
-        }
-    }
-}
-
-/// The props, from what an app that is not Rust gives, by the names in the contract.
-///
-/// # Errors
-///
-/// What is missing, or is not one of the values it may have.
-pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
-    Ok({
-        let own = RenderProps::default();
-        RenderProps {
-            label: given.text_or("label", own.label),
-            show_label: given.is("showLabel"),
-            size: given.one_of(
-                "size",
-                &[SpinnerSize::Sm, SpinnerSize::Default, SpinnerSize::Lg],
-                SpinnerSize::slug,
-            )?,
-            decorative: given.is("decorative"),
-        }
-    })
-}
-
-/// The spinner as a node tree.
+/// It as a node tree.
 #[must_use]
 pub fn node(props: &RenderProps) -> Node {
-    let root = el("span")
-        .attr("data-slot", "spinner")
-        .attr("data-size", props.size.slug());
-    if props.decorative {
-        return root
-            .attr("aria-hidden", "true")
-            .child(icon("loader"))
-            .into();
-    }
-    root.attr("role", "status")
-        .child(icon("loader"))
-        .child(words("span", "spinner-label", &props.label).flag("data-hidden", !props.show_label))
-        .into()
+    written::node(&mzizi_written::spinner::html(props))
 }
 
 /// Render it to an HTML string.

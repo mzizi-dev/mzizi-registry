@@ -1,0 +1,24 @@
+[package]
+name = "mzizi-written"
+description = "The Mzizi parts that are written in the Mzizi language, lowered to Rust by mz. Use them through mzizi-roots."
+readme = "README.md"
+keywords = ["ui", "components", "design-system", "ssr", "mzizi"]
+categories = ["gui", "web-programming"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+# `src/` is written by `pnpm mz:build` from the `.mz` files in `components/registry`. No dependency, by
+# design: a part's rules reach a browser, a phone and a server from here.
+[dependencies]
+
+[features]
+# A module for a page. scripts/build-core.mjs builds those from the same files, one family at a time.
+page = []
+
+# `mz` writes the Rust, and its own tests hold it to what the part says. Style is for what people write.
+[lints.clippy]
+all = { level = "allow", priority = -1 }

@@ -1,33 +1,36 @@
-## A busy indicator. Motion is a declared capability, so a reader knows it animates.
-## Corpus reference: n2-primitives/spinner.tsx.
+## Something is on its way.
 component spinner
-
-  use motion
-
+  import site_icon
   enum spinner_size
-    default  class "size-6"
-    sm       class "size-4"
-    lg       class "size-10"
+    sm
+    default
+    lg
   end
-
+  prop label: text = "Loading"
+  prop show_label: bool = false
   prop size: spinner_size = default
-  prop announce: text = "Loading"
-
+  prop decorative: bool = false
   view
-    busy
+    mark
       slot = "spinner"
-      portal = "https://mzizi.dev/components/spinner"
       size = size
-      role = "status"
-      label = announce
-      class = "animate-spin rounded-full border-2 border-muted border-t-primary {size.class}"
+      aria_hidden = "true" when decorative
+      role = none when decorative else "status"
+      site_icon
+        name = "loader"
+      end
+      when not decorative
+        mark
+          slot = "spinner-label"
+          data_hidden = none when show_label else ""
+          text = label
+        end
+      end
     end
   end
-
   contract
-    role is "status"
-    announce not_empty
     slot is "spinner"
+    label is "Loading"
+    uses site_icon
   end
-
 end component spinner

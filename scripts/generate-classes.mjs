@@ -16,6 +16,8 @@ import { join } from "node:path"
 import { transform } from "lightningcss"
 import { __unstable__loadDesignSystem as loadDesignSystem } from "tailwindcss"
 
+import { sources } from "./mz-stage.mjs"
+
 const REGISTRY = "components/registry"
 const OUT = `${REGISTRY}/n1-tokens/mzizi-classes.json`
 const VALUES = "styles/pattern/tokens.css"
@@ -47,6 +49,8 @@ const system = await loadDesignSystem(
 const parts = readdirSync(REGISTRY, { recursive: true })
   .filter((f) => /\.(tsx?|astro|rs)$/.test(f))
   .map((f) => read(join(REGISTRY, f)))
+// A part that is written in Mzizi carries its classes there, and not in its `.rs`.
+parts.push(...sources(".").flatMap((f) => (f.written ? [f.source] : [])))
 const words = new Set(parts.flatMap((text) => SEPARATORS.flatMap((s) => text.split(s))))
 const list = [...words]
 const compiled = system.candidatesToCss(list)
@@ -66,14 +70,14 @@ const rules = list
   })
 
 // The keyframes the classes name, from the same two sources.
-const sources = [read(STYLESHEETS["tw-animate-css"]), read("node_modules/tailwindcss/theme.css"), read(`${REGISTRY}/n1-tokens/mzizi-tailwind-styles.css`)].join("\n")
+const styles = [read(STYLESHEETS["tw-animate-css"]), read("node_modules/tailwindcss/theme.css"), read(`${REGISTRY}/n1-tokens/mzizi-tailwind-styles.css`)].join("\n")
 const keyframes = {}
-for (const [, name] of sources.matchAll(/@keyframes\s+([\w-]+)/g)) {
-  const from = sources.indexOf("{", sources.search(new RegExp(`@keyframes\\s+${name}\\b`)))
+for (const [, name] of styles.matchAll(/@keyframes\s+([\w-]+)/g)) {
+  const from = styles.indexOf("{", styles.search(new RegExp(`@keyframes\\s+${name}\\b`)))
   let [at, depth] = [from, 0]
-  do depth += { "{": 1, "}": -1 }[sources[at++]] ?? 0
+  do depth += { "{": 1, "}": -1 }[styles[at++]] ?? 0
   while (depth)
-  keyframes[name] = lower(`@keyframes ${name}${sources.slice(from, at)}`)
+  keyframes[name] = lower(`@keyframes ${name}${styles.slice(from, at)}`)
 }
 
 // A class, or a part's own `style`, can read a theme value that the values sheet does not carry
