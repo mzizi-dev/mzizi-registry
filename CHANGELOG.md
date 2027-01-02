@@ -329,6 +329,18 @@ Found by looking at the pictures of these families.
 - **An event card has no empty band.** The place follows the date, and the spare room in a row of cards is at the bottom.
 - **The search box keeps the whole line on a phone.** The button is an icon at the end of the field, with its words for a screen reader. From 40rem it is a button with words, as before.
 
+### Added — the account logic the Mukoko apps share is six parts (2027-01-01, #998)
+
+Refs #998, #973, #988, #960. Three apps kept the same files each. Now one part is updated and the apps take it, without a release of a whole app.
+
+- **`shared-interests`**: the 40 interests and 55 activities, with the ids and names every app uses.
+- **`use-picks`**: picks made before sign-in join the account once, and a pick shows as chosen only once it is saved. A press before the list was read no longer hides the rest of it, or replaces what the device had.
+- **`device-info`**: "Safari on iOS" from a user agent, which is never kept. A browser that says "Microsoft" is no longer called a Chromebook.
+- **`address-areas`**: a map is asked for the area of a home or work address, and never told which house it is. Numbers in every script stay behind.
+- **`use-tab-address`**: the tab and the open section of a page in its address, with any router or none.
+- **`server-account-handover`**: an app tells an account site who is signed in, so nobody signs in twice. The browser carries a code sealed for one app and one minute, never a token. The answer names the app (`iss`, RFC 9207).
+- **The `account` feature of `mzizi-core`** has the same rules in Rust. Both are held to the same files in `__tests__/fixtures/account/`. They are functions for a Rust app and not parts, so `step` has no name for them. What a page downloads does not grow.
+
 ## [4.87.0] - 2027-01-01
 
 Releases the changes merged since 4.86.0 as the next minor (nyuchi/.github#80).
