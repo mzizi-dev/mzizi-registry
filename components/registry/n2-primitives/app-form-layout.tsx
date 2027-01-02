@@ -23,6 +23,8 @@ interface FormLayoutProps {
   title: string;
   description?: string;
   error?: string | null;
+  /** The words above the error. */
+  errorTitle?: string;
   action?: string;
   /** "multipart/form-data" for a form with a file field. */
   enctype?: "multipart/form-data";
@@ -37,6 +39,7 @@ function FormLayout({
   title,
   description,
   error,
+  errorTitle = "Not saved",
   action,
   enctype,
   id = "form",
@@ -78,7 +81,7 @@ function FormLayout({
               className={cn(alertVariants({ variant: "destructive" }))}
             >
               <p data-slot="alert-title" className={alertTitleClasses}>
-                Not saved
+                {errorTitle}
               </p>
               <div
                 data-slot="alert-description"

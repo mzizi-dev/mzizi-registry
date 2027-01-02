@@ -14,14 +14,15 @@ use mzizi_core::money::Currency;
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    account_panel, action_sheet, alert_banner, app_brand_mark, app_notice, app_page_header,
-    app_quick_search, app_shell, app_switcher, avatar, avatar_stack, badge, badge_display,
-    bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, connection_notice,
-    content_composer, cover_wash_header, create_listing, device_code, dialog, discover_card,
-    discover_category_chip, discover_category_chips, discover_detail_actions, discover_detail_hero,
-    discover_hero, discover_meta_list, discover_result_grid, discover_search, discover_section,
-    drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header,
-    input, invoice, label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom,
+    account_panel, action_sheet, alert_banner, app_brand_mark, app_data_table, app_detail_panel,
+    app_form_field, app_form_layout, app_notice, app_page_header, app_quick_search, app_shell,
+    app_switcher, avatar, avatar_stack, badge, badge_display, bar_chart, bottom_nav, button,
+    calendar, card, card_deck, checkbox, connection_notice, content_composer, cover_wash_header,
+    create_listing, device_code, dialog, discover_card, discover_category_chip,
+    discover_category_chips, discover_detail_actions, discover_detail_hero, discover_hero,
+    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
+    dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header, input,
+    invoice, label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom,
     markdown_renderer, meta_tile, mzizi_calendar, notification_item, order_summary, pagination,
     payment_method_card, payment_method_picker, payment_receipt, payment_status, place_card,
     plan_picker, popover, profile_card, profile_page_layout, profile_parts, profile_tabs,
@@ -359,6 +360,18 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("app-brand-mark", |g| {
         Ok(app_brand_mark::node(&app_brand_mark::read(g)?))
+    }),
+    ("app-data-table", |g| {
+        Ok(app_data_table::node(&app_data_table::read(g)?))
+    }),
+    ("app-detail-panel", |g| {
+        Ok(app_detail_panel::node(&app_detail_panel::read(g)?))
+    }),
+    ("app-form-field", |g| {
+        Ok(app_form_field::node(&app_form_field::read(g)?))
+    }),
+    ("app-form-layout", |g| {
+        Ok(app_form_layout::node(&app_form_layout::read(g)?))
     }),
     ("app-notice", |g| {
         Ok(app_notice::node(&app_notice::read(g)?))

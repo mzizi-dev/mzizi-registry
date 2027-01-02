@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/form-layout",
   "title": "FormLayout",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 2,
   "kind": "pattern",
   "summary": "A titled form card: fields in two columns from the container's xl and one below, actions at the foot, a form-level error as an alert. Posts to itself (Post/Redirect/Get).",
@@ -14,7 +14,7 @@
       "since": "0.3.0"
     },
     "tsx": { "registry": "app-form-layout", "identity": "contract" },
-    "rs": null,
+    "rs": { "registry": "app-form-layout", "identity": "contract" },
     "related": ["form", "mzizi-settings-page"]
   },
   "props": [
@@ -34,7 +34,14 @@
       "name": "error",
       "type": "string | null",
       "required": false,
-      "description": "A form-level error, shown as a destructive Alert titled \"Not saved\"."
+      "description": "A form-level error, shown as a destructive Alert titled `errorTitle`."
+    },
+    {
+      "name": "errorTitle",
+      "type": "string",
+      "required": false,
+      "default": "Not saved",
+      "description": "The words above the error."
     },
     {
       "name": "action",
