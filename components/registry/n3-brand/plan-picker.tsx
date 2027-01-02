@@ -23,9 +23,11 @@ interface PlanPickerProps {
   /** The question it asks. */
   legend: string
   plans: PlanOption[]
-  /** An ISO 4217 code for every price. Required: there is no default. */
-  currency: string
-  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
+  /** An ISO 4217 code for every price. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
+  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Or pass `country`: there is no default. */
   locale: string
   /** The plan's name in the form. */
   name?: string
@@ -43,6 +45,7 @@ function PlanPicker({
   legend,
   plans,
   currency,
+  country,
   locale,
   name = "plan",
   selected,
@@ -80,7 +83,7 @@ function PlanPicker({
                     <span data-slot="plan-option-price">{plan.priceText}</span>
                   ) : plan.amountMinor !== undefined ? (
                     <span data-slot="plan-option-price">
-                      <Money amountMinor={plan.amountMinor} currency={currency} locale={locale} />
+                      <Money amountMinor={plan.amountMinor} currency={currency} country={country} locale={locale} />
                       {plan.interval && (
                         <span data-slot="plan-option-per">
                           {per[plan.interval] ?? PLAN_PER[plan.interval]}

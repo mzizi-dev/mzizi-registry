@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/payment-receipt",
   "title": "PaymentReceipt",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "node": 3,
   "kind": "primitive",
   "summary": "What a person keeps after paying: its reference, when it was paid, further facts, what it was for and the total. It prints.",
@@ -63,8 +63,14 @@
     {
       "name": "currency",
       "type": "string",
-      "required": true,
-      "description": "An ISO 4217 code for every amount. Required: there is no default."
+      "required": false,
+      "description": "An ISO 4217 code for every amount. Or pass `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -208,6 +214,44 @@
         "totalLabel": "Mari yese",
         "currency": "USD",
         "locale": "sn-ZW"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Receipt",
+        "reference": "7F3K-29QD",
+        "date": "2026-12-29T10:05:00+02:00",
+        "dateText": "29 December 2026, 10:05",
+        "details": [
+          {
+            "label": "Paid to",
+            "value": "Riverside Jazz Evening"
+          },
+          {
+            "label": "Paid with",
+            "value": "Mobile money"
+          }
+        ],
+        "linesTitle": "What you paid for",
+        "lines": [
+          {
+            "label": "Early bird ticket",
+            "detail": "2 × US$10.00",
+            "amountMinor": 2000
+          },
+          {
+            "label": "Booking fee",
+            "amountMinor": 50,
+            "kind": "fee"
+          }
+        ],
+        "totalMinor": 2050,
+        "country": "ZW",
+        "locale": "en"
+      },
+      "slots": {
+        "actions": "Back to the event"
       }
     }
   },

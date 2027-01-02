@@ -64,6 +64,8 @@ interface MziziListingCardProps extends VariantProps<typeof listingCardVariants>
   price?: string | number
   /** An ISO 4217 code. Required with a numeric `price` other than 0: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   trailing?: React.ReactNode
   href?: string
   heroGradient?: [string, string]
@@ -83,6 +85,7 @@ function MziziListingCard({
   meta,
   price,
   currency,
+  country,
   trailing,
   href,
   heroGradient,
@@ -155,7 +158,7 @@ function MziziListingCard({
         ? "Free"
         : new Intl.NumberFormat(undefined, {
             style: "currency",
-            currency: requireCurrency(currency, "mzizi-listing-card"),
+            currency: requireCurrency(currency, "mzizi-listing-card", "currency", country),
           }).format(price)
       : price
 

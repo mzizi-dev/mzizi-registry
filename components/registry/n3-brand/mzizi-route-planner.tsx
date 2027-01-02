@@ -28,8 +28,10 @@ interface MziziRoutePlannerProps {
   duration?: string
   distance?: string
   fare?: string
-  /** The currency's code. Required with `fare`: there is no default. */
+  /** The currency's code. With `fare`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   departureTime?: string
   arrivalTime?: string
   onBook?: () => void
@@ -50,6 +52,7 @@ export function MziziRoutePlanner({
   distance,
   fare,
   currency,
+  country,
   departureTime,
   arrivalTime,
   onBook,
@@ -155,7 +158,7 @@ export function MziziRoutePlanner({
             <p className="text-sm font-bold text-primary">
               {new Intl.NumberFormat(undefined, {
                 style: "currency",
-                currency: requireCurrency(currency, "mzizi-route-planner"),
+                currency: requireCurrency(currency, "mzizi-route-planner", "currency", country),
               }).format(Number(fare) || 0)}
             </p>
             <p className="text-sm text-muted-foreground">est. fare</p>

@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { localeIn, requireCurrency } from "@/lib/money"
+
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI LOCALE SYSTEM
    
@@ -146,8 +148,8 @@ interface LocaleContextValue {
   setLocale: (locale: LocaleCode) => void
   t: (key: string, fallback?: string) => string
   formatDate: (date: Date | string, style?: "short" | "medium" | "long" | "relative") => string
-  /** `currency` is an ISO 4217 code. Required: there is no default. */
-  formatCurrency: (amount: number, currency: string) => string
+  /** In `currency` (an ISO 4217 code), or in that of the `country` the amount is priced in. There is no default. */
+  formatCurrency: (amount: number, currency?: string, country?: string) => string
   formatNumber: (n: number) => string
   formatRelativeTime: (date: Date | string) => string
 }
@@ -221,8 +223,9 @@ export function MziziLocaleProvider({
   )
 
   const formatCurrency = React.useCallback(
-    (amount: number, currency: string): string => {
-      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(amount)
+    (amount: number, given?: string, country?: string): string => {
+      const currency = requireCurrency(given, "formatCurrency", "currency", country)
+      return new Intl.NumberFormat(localeIn(locale, country), { style: "currency", currency }).format(amount)
     },
     [locale]
   )

@@ -2,14 +2,16 @@
  * Provider-neutral billing (mzizi-registry#569; owner, 2026-10-24: "mzizi is not
  * an internal architecture it's also public so mzizi should never limit to our
  * providers"). The money module and the components built on it name no payment
- * provider, no platform token and no brand, and default no currency and no
- * locale: the caller always passes both.
+ * provider, no platform token and no brand, and guess no currency and no
+ * locale. An amount with no currency of its own takes that of the country it is
+ * priced in (owner, 2027-01-02: "every currency should be displayed based on the
+ * country"), and one that has its own keeps it.
  */
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 
 import { OrderSummary } from "@/components/registry/n3-brand/order-summary"
 import { PaymentMethodCard } from "@/components/registry/n3-brand/payment-method-card"
@@ -26,7 +28,19 @@ import {
 } from "@/components/registry/n3-brand/payment-parts"
 
 import CASES from "../fixtures/money.cases.json"
-import { type CurrencyDisplay, currencyDigits, formatMoney, isCurrencyCode, moneyValue } from "@/components/registry/n3-brand/money"
+import {
+  type CurrencyDisplay,
+  appCountry,
+  currencyDigits,
+  currencyOf,
+  formatMoney,
+  isCurrencyCode,
+  localeIn,
+  moneyValue,
+  requireCurrency,
+  setAppCountry,
+} from "@/components/registry/n3-brand/money"
+import { draw } from "@/components/registry/n2-primitives/mzizi-part"
 
 const ROOT = path.resolve(__dirname, "../..")
 const FILES = [
@@ -54,6 +68,59 @@ describe("no provider, no token, no default currency", () => {
 
   it.each(FILES)("%s defaults no currency and no locale", (f) => {
     expect(code(f)).not.toMatch(/\b(?:currency|locale)\s*(?:=|\?\?|\|\|)\s*["']/)
+  })
+})
+
+describe("a country says the currency", () => {
+  afterEach(() => setAppCountry(null))
+
+  it("writes an amount as its country does, like the Rust build", () => {
+    for (const [country, currency, language, locale, amountMinor, formatted] of CASES.countries as [string, string, string, string, number, string][]) {
+      expect(currencyOf(country), country).toBe(currency)
+      expect(localeIn(language, country), country).toBe(locale)
+      expect(formatMoney({ amountMinor, currency }, locale), country).toBe(formatted)
+    }
+    for (const no of ["", "Z", "ZZ", "ZWE", "4W", "Zimbabwe"]) expect(currencyOf(no), no).toBeUndefined()
+    for (const own of ["en-US", "es-419", "x-test"]) expect(localeIn(own, "ZW"), own).toBe(own)
+    expect(localeIn("sn-Latn", "ZW")).toBe("sn-Latn-ZW")
+  })
+
+  it("has the list the Rust build has", () => {
+    const text = (f: string, at: RegExp) => code(`components/registry/n3-brand/${f}`).match(at)![1]!.replace(/["+\\]/g, "").split(/\s+/).filter(Boolean)
+    const ts = text("money.ts", /COUNTRIES =([\s\S]*?)\n\n/)
+    expect(ts).toEqual(text("money.rs", /COUNTRIES: &str =([\s\S]*?);/))
+    const countries = ts.flatMap((row) => row.slice(3).match(/../g)!)
+    expect(new Set(countries).size).toBe(countries.length)
+    expect(ts.every((row) => isCurrencyCode(row.slice(0, 3)) && row.length % 2 === 1)).toBe(true)
+  })
+
+  it("keeps an amount's own currency, whatever the country", () => {
+    setAppCountry("ZW")
+    expect(requireCurrency("ZWG", "x", "currency", "ZW")).toBe("ZWG")
+    expect(requireCurrency("ZAR", "x")).toBe("ZAR")
+  })
+
+  it("takes the country passed in, then the app's own, and then asks", () => {
+    expect(() => requireCurrency(undefined, "x")).toThrow("x: `currency` is missing")
+    setAppCountry("zw")
+    expect(appCountry()).toBe("ZW")
+    expect(requireCurrency(undefined, "x")).toBe("USD")
+    expect(requireCurrency("", "x", "currency", "SG")).toBe("SGD")
+    expect(() => requireCurrency(undefined, "x", "currency", "Zimbabwe")).toThrow('x: "Zimbabwe" is not a country')
+  })
+
+  it("is set once, because it is the app's country and not the reader's", () => {
+    expect(() => setAppCountry("Zimbabwe")).toThrow(RangeError)
+    setAppCountry("ZW")
+    setAppCountry("ZW")
+    expect(() => setAppCountry("ZA")).toThrow(/already/)
+  })
+
+  it("reaches a part that is drawn in Rust", () => {
+    const card = () => draw("mzizi-ticket-card", { title: "Fair", priceMinor: 1500, locale: "en" })
+    expect(card).toThrow(/currency is missing/)
+    setAppCountry("ZW")
+    expect(card()).toContain("US$15.00")
   })
 })
 

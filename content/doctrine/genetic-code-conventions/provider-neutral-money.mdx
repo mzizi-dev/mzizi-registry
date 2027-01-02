@@ -13,7 +13,7 @@ slug: "provider-neutral-money"
 status: "active"
 strand: "genetic-code"
 title: "Provider-neutral money"
-version: "1.0.0"
+version: "1.1.0"
 ---
 
 # Provider-neutral money
@@ -26,9 +26,25 @@ architecture it's also public so mzizi should never limit to our providers."
 1. **Money is integer minor units plus an ISO 4217 code.** `{ amountMinor, currency }`:
    1250 with `USD` is 12.50 US dollars, 1235 with `JPY` is ¥1,235. Never a float,
    never a pre-formatted string.
-2. **There is no default currency and no default locale.** The caller passes both.
-   A component that formats money takes `currency` and `locale` as required props.
-3. **Format with the currency's own digits, for the reader's locale.** Use
+2. **Every price is shown in its country's currency, and nothing is guessed** (owner,
+   2027-01-02: "In zimbabwe we use usd, but every currency should be displayed based on
+   the country"). In this order:
+   1. An amount that has its own `currency` keeps it, whoever reads it. Nothing is ever
+      converted or given another sign: R100 shown as $100 is another price.
+   2. Where it has none, the `country` it is priced in says which (`currencyOf("ZW")` is
+      US dollars). That is where the business or the event sells, never where the reader is.
+   3. Else the one country the app sells in: `setAppCountry("ZW")`, once, where the app
+      starts. An app that sells in several passes the country or the currency each time.
+   4. With none of these a part stops and names what is missing.
+
+   The list of countries is in one place, `money` (`money.ts` and `money.rs`, held to each
+   other by a test). It is Unicode's CLDR, except that Zimbabwe is set to US dollars
+   and Lesotho to its own loti.
+   There is no default locale either: the caller passes it.
+
+3. **Format for the country and the language.** "en" in Zimbabwe is written as "en-ZW"
+   (US$12.50) and in South Africa as "en-ZA" (R 12,50). A locale that names its country
+   keeps it. Use the currency's own digits: Use
    `formatMoney(money, locale)` from the `money` module (`Intl.NumberFormat`, the
    currency's minor-unit digits from ISO 4217, the decimal placed from the integer), or
    `Money::format` from its Rust sibling in `mzizi-roots`. Put the exact
@@ -50,7 +66,7 @@ platform tokens and currency or locale defaults.
 
 The older React parts that show an amount (`price-display`, `currency-input`, `wallet-card`,
 `mobile-money-selector` and the rest) follow rules 2 and 5 for the currency and the
-provider: the type requires a currency, or the render stops and names the missing prop
-(`requireCurrency` in the `money` module). `__tests__/components/no-default-currency.test.tsx`
+provider: they take `currency` or `country`, and with neither the render stops and names the
+missing prop (`requireCurrency` in the `money` module). `__tests__/components/no-default-currency.test.tsx`
 scans every component file for a guess. They still take amounts in major units and format
 for the browser's own locale, so a new page uses the parts named above.

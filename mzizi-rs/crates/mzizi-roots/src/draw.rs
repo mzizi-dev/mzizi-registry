@@ -147,8 +147,9 @@ impl Given<'_> {
     ///
     /// It is missing, or not an ISO 4217 code.
     pub fn currency(&self) -> Result<Currency, Error> {
-        price::currency(self.props)?
-            .ok_or_else(|| Error::new("currency is missing. There is no default."))
+        price::currency(self.props)?.ok_or_else(|| {
+            Error::new("currency is missing. Pass it, or the country; there is no default.")
+        })
     }
 
     /// The level of the part's heading, or `own` where it is not given.
@@ -335,6 +336,18 @@ pub fn need(of: &Json, name: &str) -> Result<String, Error> {
 
 /// How a part reads its props and draws itself.
 type Part = fn(Given<'_>) -> Result<Node, Error>;
+
+/// The parts that show or take money: a price with no currency of its own takes its country's.
+const PRICED: &[&str] = &[
+    "invoice",
+    "mzizi-listing-card",
+    "mzizi-registration-card",
+    "mzizi-rsvp-button",
+    "mzizi-ticket-card",
+    "order-summary",
+    "payment-receipt",
+    "plan-picker",
+];
 
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
@@ -610,12 +623,17 @@ pub fn draw(part: &str, input: &str) -> String {
     let answer = json::parse(input)
         .map_err(|e| Error::new(format!("the input is not JSON: {e}")))
         .and_then(|input| {
-            let (_, part) = PARTS
+            let (name, part) = PARTS
                 .iter()
                 .find(|(name, _)| *name == part)
                 .ok_or_else(|| Error::new(format!("no part is called \"{part}\"")))?;
+            let props = input.get("props");
+            let priced = PRICED
+                .contains(name)
+                .then(|| price::in_country(props, input.get("country").text()))
+                .transpose()?;
             let node = part(Given {
-                props: input.get("props"),
+                props: priced.as_ref().unwrap_or(props),
                 slots: input.get("slots"),
             })?;
             Ok(if input.get("as").text() == Some("tree") {

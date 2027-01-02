@@ -24,6 +24,8 @@ interface TokenBalanceCardProps extends React.ComponentProps<"div"> {
   totalFiatValue?: number
   /** An ISO 4217 code. Required with a fiat value: there is no default. */
   fiatCurrency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
 }
 
 const mineralColors: Record<TokenMineral, string> = {
@@ -37,6 +39,7 @@ function TokenBalanceCard({
   tokens,
   totalFiatValue,
   fiatCurrency,
+  country,
   className,
   ...props
 }: TokenBalanceCardProps) {
@@ -46,7 +49,7 @@ function TokenBalanceCard({
   const fiat = (value: number, currency = fiatCurrency) =>
     new Intl.NumberFormat(undefined, {
       style: "currency",
-      currency: requireCurrency(currency, "token-balance-card", "fiatCurrency"),
+      currency: requireCurrency(currency, "token-balance-card", "fiatCurrency", country),
       minimumFractionDigits: 2,
     }).format(value)
 

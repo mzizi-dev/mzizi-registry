@@ -14,8 +14,10 @@ interface MziziBalanceDisplayProps {
   /** Renders the skeleton branch this component already implements. */
   loading?: boolean
   balance: number
-  /** The currency's code or unit, written after each amount. Required: there is no default. */
-  currency: string
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   fiatEquivalent?: string
   onSend?: () => void
   onReceive?: () => void
@@ -27,6 +29,7 @@ function MziziBalanceDisplay({
   loading = false,
   balance,
   currency,
+  country,
   fiatEquivalent,
   onSend,
   onReceive,
@@ -100,7 +103,7 @@ function MziziBalanceDisplay({
           {hidden ? "••••••" : balance.toLocaleString()}
         </span>
         <span className="ml-1.5 text-sm font-medium text-muted-foreground">
-          {requireCurrency(currency, "mzizi-balance-display")}
+          {requireCurrency(currency, "mzizi-balance-display", "currency", country)}
         </span>
       </div>
       {fiatEquivalent && !hidden && (

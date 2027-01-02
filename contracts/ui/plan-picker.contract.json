@@ -44,8 +44,14 @@
     {
       "name": "currency",
       "type": "string",
-      "required": true,
-      "description": "An ISO 4217 code for every price. Required: there is no default."
+      "required": false,
+      "description": "An ISO 4217 code for every price. Or pass `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -208,6 +214,38 @@
         },
         "currency": "USD",
         "locale": "sn-ZW"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "legend": "Choose a plan",
+        "plans": [
+          {
+            "id": "starter",
+            "label": "Starter",
+            "note": "For one person",
+            "priceText": "Free",
+            "features": ["1 project"]
+          },
+          {
+            "id": "team",
+            "label": "Team",
+            "note": "For a small group",
+            "tag": "Your plan",
+            "amountMinor": 1500,
+            "interval": "month",
+            "features": ["10 projects", "5 members"]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "amountMinor": 15000,
+            "interval": "year"
+          }
+        ],
+        "country": "ZW",
+        "locale": "en"
       }
     }
   },

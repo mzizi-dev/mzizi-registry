@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "ui/rsvp-button",
   "title": "RsvpButton",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "Where a person's reply to an event stands, and the one thing they can do about it: take a place, join the waitlist, or give it up. A plain form with no script. Its rules are in the Rust core.",
@@ -44,7 +44,13 @@
       "name": "currency",
       "type": "string",
       "required": false,
-      "description": "The ISO 4217 code of the amount. Required where it is not free: there is no default."
+      "description": "The ISO 4217 code of the amount. Required where it is not free, or `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -193,6 +199,15 @@
           "reserve": "Chengetedza nzvimbo",
           "left": "{n} dzasara"
         }
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "priceMinor": 1500,
+        "country": "ZW",
+        "locale": "en",
+        "remaining": 12
       }
     }
   },

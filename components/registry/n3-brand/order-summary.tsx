@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { Money } from "@/components/ui/app-money"
+import { requireCurrency } from "@/lib/money"
 import { headingTag, type OrderLine } from "@/lib/payment-parts"
 import { cn } from "@/lib/utils"
 
@@ -14,8 +15,10 @@ interface OrderSummaryProps {
   lines: OrderLine[]
   /** What is paid, in the currency's minor unit, as an integer. */
   totalMinor: number
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string
   /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
   locale: string
   /** The heading. Leave it out where something round it already names it. */
@@ -31,7 +34,8 @@ interface OrderSummaryProps {
 type LegacyOrderSummaryProps = {
   items: OrderSummaryItem[]
   total: number
-  currency: string
+  currency?: string
+  country?: string
 } & React.ComponentProps<"div">
 
 /**
@@ -55,6 +59,7 @@ function Order({
   lines,
   totalMinor,
   currency,
+  country,
   locale,
   title,
   totalLabel = "Total",
@@ -77,14 +82,14 @@ function Order({
               {line.detail && <span data-slot="order-summary-detail">{line.detail}</span>}
             </dt>
             <dd>
-              <Money amountMinor={line.amountMinor} currency={currency} locale={locale} />
+              <Money amountMinor={line.amountMinor} currency={currency} country={country} locale={locale} />
             </dd>
           </div>
         ))}
         <div data-slot="order-summary-total">
           <dt>{totalLabel}</dt>
           <dd>
-            <Money amountMinor={totalMinor} currency={currency} locale={locale} />
+            <Money amountMinor={totalMinor} currency={currency} country={country} locale={locale} />
           </dd>
         </div>
       </dl>
@@ -95,10 +100,12 @@ function Order({
 function LegacyOrder({
   items,
   total,
-  currency,
+  currency: given,
+  country,
   className,
   ...props
 }: LegacyOrderSummaryProps) {
+  const currency = requireCurrency(given, "order-summary", "currency", country)
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (

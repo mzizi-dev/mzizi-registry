@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { CreditCard, Lock } from "@/lib/icons"
 import { useMziziHarness } from "@/lib/harness"
@@ -30,8 +31,10 @@ interface MziziPaymentSummaryProps {
   items: LineItem[]
   /** Total amount */
   total: string
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   /** Payment method label */
   paymentMethod?: string
   /** Whether payment is escrow-backed */
@@ -54,6 +57,7 @@ export function MziziPaymentSummary({
   items,
   total,
   currency,
+  country,
   paymentMethod,
   escrow,
   confirmLabel = "Pay Now",
@@ -161,7 +165,7 @@ export function MziziPaymentSummary({
         <span className="text-lg font-bold text-foreground">
           {new Intl.NumberFormat(undefined, {
             style: "currency",
-            currency,
+            currency: requireCurrency(currency, "mzizi-payment-summary", "currency", country),
           }).format(Number(total) || 0)}
         </span>
       </div>

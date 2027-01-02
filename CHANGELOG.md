@@ -10,9 +10,21 @@ From 2026-10-04 releases follow the org versioning policy ([nyuchi/.github#80](h
 
 ## [Unreleased]
 
+### Added — a price is shown in its country's own currency, and Zimbabwe is US dollars (2027-01-02, #950)
+
+Refs #569. An app no longer has to name a currency where it can name a country: `country="ZW"` shows US dollars, `"ZA"` rand, `"SG"` Singapore dollars and `"RW"` francs with no cents. The country also finishes a language that names none, so "en" in Zimbabwe reads US$12.50 and in South Africa R 12,50.
+
+- **Every part that shows or takes money** has `country` beside `currency`, in React, Astro and Rust. Pass where it is priced: the country of the shop or the event, never of the reader.
+- **One setting for an app that sells in one country:** `setAppCountry("ZW")` from `money`, once, where the app starts. It refuses a second country, because a server answers many readers at once.
+- **An amount that has its own currency keeps it.** Nothing is converted or given another sign. With no currency and no country, a part still stops and says what is missing.
+- **One list** of 255 countries and territories, in `money.ts` and `money.rs` (`currencyOf`, `Currency::of_country`), from Unicode's CLDR 49. Zimbabwe is set to US dollars there, and Lesotho to its loti.
+- The Rust build writes Singapore's numbers as a browser does (`en-SG`).
+
+The rule is `content/doctrine/genetic-code-conventions/provider-neutral-money.mdx`.
+
 ### Added — the parts for a plan and what is owed (2026-12-29, #950)
 
-Refs #569. Five parts in Rust, Astro and React with one contract and one markup each, drawn by `mzizi-payment.css`. They take any currency and any provider: `currency` and `locale` are required where there is an amount, amounts are integers in the minor unit, and every word can be the app's own.
+Refs #569. Five parts in Rust, Astro and React with one contract and one markup each, drawn by `mzizi-payment.css`. They are written once, in Rust, and Astro draws them from it. They take any currency and any provider: amounts are integers in the minor unit, and every word can be the app's own.
 
 - `plan-picker`: which plan a person wants, as a group of radio buttons inside the app's own form. It works with no script, and none is chosen unless the app says so.
 - `subscription-status`: on trial, active, a payment due, on hold, cancelled or ended, with the date that matters next. A plan nobody could check, or a state it does not know, reads as not confirmed and never as ended.
@@ -26,8 +38,8 @@ An app that has a copy of `mzizi-payment.css` installs it again before it uses t
 
 Refs #569. Thirty-four older React parts fell back to US dollars, a platform token or a list of mobile money services when an app passed none, so a forgotten setting showed the wrong money. Now the app always says. An app that copied a part keeps its copy as it is until it installs the part again.
 
-- **Pass `currency`** to `cart-item`, `currency-input`, `escrow-status`, `fare-calculator`, `invoice-row`, `mzizi-balance-display`, `mzizi-offer-card`, `mzizi-payment-summary`, `mzizi-product-card`, `mzizi-transaction-row`, `order-summary` (with the older `items`), `price-display`, `revenue-dashboard-widget`, `send-money-flow`, `split-bill` and `transaction-receipt`, and to `formatCurrency` from `mzizi-locale`. TypeScript asks for it.
-- **Pass `currency` when there is an amount** to `mzizi-job-card` (`salary`), `mzizi-listing-card`, `mzizi-registration-card`, `mzizi-rsvp-button` and `mzizi-ticket-card` (a price that is a number and not 0), `mzizi-route-planner` and `route-card` (`fare`), `payment-page` (`amount`), `subscription-gate` (`price`) and `vehicle-card` (`pricePerDay`). In the same way `token-row` needs `valueCurrency`, and `wallet-page` needs `valueCurrency` for a token's value unless the balance has a currency.
+- **Pass `currency` or `country`** to `cart-item`, `currency-input`, `escrow-status`, `fare-calculator`, `invoice-row`, `mzizi-balance-display`, `mzizi-offer-card`, `mzizi-payment-summary`, `mzizi-product-card`, `mzizi-transaction-row`, `order-summary` (with the older `items`), `price-display`, `revenue-dashboard-widget`, `send-money-flow`, `split-bill` and `transaction-receipt`, and to `formatCurrency` from `mzizi-locale`, unless the app has said its own country.
+- **Pass either when there is an amount** to `mzizi-job-card` (`salary`), `mzizi-listing-card`, `mzizi-registration-card`, `mzizi-rsvp-button` and `mzizi-ticket-card` (a price that is a number and not 0), `mzizi-route-planner` and `route-card` (`fare`), `payment-page` (`amount`), `subscription-gate` (`price`) and `vehicle-card` (`pricePerDay`). In the same way `token-row` needs `valueCurrency`, and `wallet-page` needs `valueCurrency` for a token's value unless the balance has a currency.
 - A missing currency stops the render with an error that names the part and the prop, from `requireCurrency`, new in `money`. A free or already written price needs none.
 - `currency-input`: `currencies` is required with `onCurrencyChange`. There is no built-in list.
 - `mobile-money-selector`: `providers` is required and shown in the app's order; with none in the list it says so. The phone number's example comes from `phonePlaceholder`. A new page can use `payment-method-picker`, which needs no script.

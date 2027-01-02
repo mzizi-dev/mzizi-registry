@@ -6,9 +6,11 @@
  * Astro and React builds of `app/money` and `app/plan-summary` and any server
  * share it.
  *
- * THE RULE. There is no default currency and no default locale: the caller
- * always passes both, because the platform cannot know what a business
- * charges in or where its reader is. Amounts are integers in the currency's
+ * THE RULE. Nothing guesses a currency or a locale. An amount that has its own
+ * currency keeps it, whoever reads it. Where it has none, the country it is
+ * priced in says which (`currencyOf`): the one passed in, or the one the app
+ * sells in (`setAppCountry`). With neither, a part stops and asks. Nothing is
+ * ever converted: another sign on the same figures is another price. Amounts are integers in the currency's
  * minor unit (cents for USD, none for JPY, fils for KWD), never floats, so
  * nothing is lost to rounding; the decimal is placed by the currency's own
  * digits from ISO 4217. A code that is not three capital letters is refused
@@ -45,14 +47,93 @@ function assertMoney(money: Money): void {
 }
 
 /**
- * The currency a component was given, or a clear error when it was given none.
- * For the older components that take a price only sometimes, or write an amount
- * and its unit side by side: a missing currency stops the render with the name
- * of the component and the prop, and is never replaced by a guess.
+ * The currency prices are set in, by country: a code, then the countries that use it, in ISO 3166's
+ * two letters. From Unicode's CLDR 49, with two choices of our own. **Zimbabwe is US dollars**, which
+ * is how prices are shown there (owner, 2027-01-02); CLDR puts ZWG first. Lesotho is its own loti
+ * and not the rand beside it. `money.rs` has the same text, and a test holds the two together.
  */
-export function requireCurrency(currency: string | null | undefined, component: string, prop = "currency"): string {
+const COUNTRIES =
+  "AEDAE AFNAF ALLAL AMDAM AOAAO ARSAR AUDAUCCCXHMKINFNRTV AWGAW AZNAZ BAMBA BBDBB BDTBD BHDBH BIFBI BMDBM " +
+  "BNDBN BOBBO BRLBR BSDBS BTNBT BWPBW BYNBY BZDBZ CADCA CDFCD CHFCHLI CLPCL CNYCN COPCO CRCCR CUPCU CVECV " +
+  "CZKCZ DJFDJ DKKDKFOGL DOPDO DZDDZ EGPEG ERNER ETBET " +
+  "EURADATAXBEBGBLCYDEEAEEESEUFIFRGFGPGRHRICIEITLTLULVMCMEMFMQMTNLPMPTRESISKSMTFVAXKYT FJDFJ FKPFK " +
+  "GBPGBGGGSIMJETA GELGE GHSGH GIPGI GMDGM GNFGN GTQGT GYDGY HKDHK HNLHN HTGHT HUFHU IDRID ILSILPS INRIN " +
+  "IQDIQ IRRIR ISKIS JMDJM JODJO JPYJP KESKE KGSKG KHRKH KMFKM KPWKP KRWKR KWDKW KYDKY KZTKZ LAKLA LBPLB " +
+  "LKRLK LRDLR LSLLS LYDLY MADEHMA MDLMD MGAMG MKDMK MMKMM MNTMN MOPMO MRUMR MURMU MVRMV MWKMW MXNMX MYRMY " +
+  "MZNMZ NADNA NGNNG NIONI NOKBVNOSJ NPRNP NZDCKNUNZPNTK OMROM PABPA PENPE PGKPG PHPPH PKRPK PLNPL PYGPY " +
+  "QARQA RONRO RSDRS RUBRU RWFRW SARSA SBDSB SCRSC SDGSD SEKSE SGDSG SHPACSH SLESL SOSSO SRDSR SSPSS STNST " +
+  "SYPSY SZLSZ THBTH TJSTJ TMTTM TNDTN TOPTO TRYTR TTDTT TWDTW TZSTZ UAHUA UGXUG " +
+  "USDASBQDGECFMGUIOMHMPPRPWSVTCTLUMUSVGVIZW UYUUY UZSUZ VESVE VNDVN VUVVU WSTWS XAFCFCGCMGAGQTD " +
+  "XCDAGAIDMGDKNLCMSVC XCGCWSX XOFBFBJCIGWMLNESNTG XPFNCPFWF YERYE ZARZA ZMWZM"
+
+/** The currency prices are set in in a country ("ZW" is "USD"), or nothing for letters that are no country. */
+export function currencyOf(country: string): string | undefined {
+  const two = country.trim().toUpperCase()
+  if (!/^[A-Z]{2}$/.test(two)) return undefined
+  return COUNTRIES.split(" ")
+    .find((row) => row.slice(3).match(/../g)?.includes(two))
+    ?.slice(0, 3)
+}
+
+const APP_COUNTRY = Symbol.for("mzizi.country")
+const shared = globalThis as { [APP_COUNTRY]?: string }
+
+/**
+ * The country the app sells in, for an app that sells in one: `setAppCountry("ZW")`, once, where
+ * the app starts (on the server and in the browser). Every part then prices in that country's
+ * currency where an amount has none of its own.
+ *
+ * It is the app's and never the reader's: a server answers many readers at once, and a price does
+ * not change with who looks at it. So a second country is refused. An app that sells in several
+ * passes `country` or `currency` with each amount. `null` takes the setting back, for a test.
+ */
+export function setAppCountry(country: string | null): void {
+  if (country === null) {
+    delete shared[APP_COUNTRY]
+    return
+  }
+  const two = country.trim().toUpperCase()
+  if (!currencyOf(two)) throw new RangeError(`money: "${country}" is not a country's two letters from ISO 3166, such as "ZW"`)
+  if (shared[APP_COUNTRY] && shared[APP_COUNTRY] !== two)
+    throw new Error(`money: the app's country is ${shared[APP_COUNTRY]} already. Pass \`country\` with each amount where there are several.`)
+  shared[APP_COUNTRY] = two
+}
+
+/** The country `setAppCountry` was given, or nothing. */
+export function appCountry(): string | undefined {
+  return shared[APP_COUNTRY]
+}
+
+/** The locale with the country in it where it names none: "en" in Zimbabwe is "en-ZW". One that names a country keeps it. */
+export function localeIn(locale: string, country?: string | null): string
+export function localeIn(locale: string | undefined, country?: string | null): string | undefined
+export function localeIn(locale: string | undefined, country: string | null | undefined = appCountry()): string | undefined {
+  const two = country?.trim().toUpperCase()
+  if (!locale || !two || !currencyOf(two)) return locale
+  const parts = locale.split("-")
+  const named = parts.slice(1).some((part) => /^([A-Za-z]{2}|[0-9]{3})$/.test(part))
+  if (named || parts.some((part) => part.length === 1)) return locale
+  return `${locale}-${two}`
+}
+
+/**
+ * The currency a component shows an amount in: the one it was given, or its
+ * country's, or the app's own country's. With none of them the render stops with
+ * the name of the component and the prop. It is never replaced by a guess.
+ */
+export function requireCurrency(
+  currency: string | null | undefined,
+  component: string,
+  prop = "currency",
+  country?: string | null,
+): string {
   if (typeof currency === "string" && currency.trim() !== "") return currency
-  throw new TypeError(`${component}: \`${prop}\` is missing. Pass the currency the amount is in; there is no default.`)
+  const where = country?.trim() || appCountry()
+  const own = where && currencyOf(where)
+  if (own) return own
+  if (where)
+    throw new RangeError(`${component}: "${where}" is not a country's two letters from ISO 3166, such as "ZW". Pass \`${prop}\`, or a country.`)
+  throw new TypeError(`${component}: \`${prop}\` is missing. Pass the currency the amount is in, or the \`country\` it is priced in; there is no default.`)
 }
 
 /** Codes whose minor unit is not two digits, from ISO 4217. */

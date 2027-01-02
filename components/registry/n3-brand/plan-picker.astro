@@ -19,8 +19,10 @@ interface Props {
   /** The question it asks. */
   legend: string;
   plans: PlanOption[];
-  /** An ISO 4217 code for every price. Required: there is no default. */
-  currency: string;
+  /** An ISO 4217 code for every price. Or pass `country`: there is no default. */
+  currency?: string;
+  /** The country the amounts are priced in, as two letters ("ZW"), where they have no currency of their own. Not the reader's. */
+  country?: string;
   /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
   locale: string;
   /** The plan's name in the form. */

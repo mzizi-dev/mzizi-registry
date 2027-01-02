@@ -49,9 +49,11 @@ interface InvoiceProps {
   totalMinor: number
   /** What is still to pay, when that is not the total. */
   owedMinor?: number
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
-  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
+  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Or pass `country`: there is no default. */
   locale: string
   /** A sentence under it, such as how to pay. */
   note?: string
@@ -87,6 +89,7 @@ function Invoice({
   totalMinor,
   owedMinor,
   currency,
+  country,
   locale,
   note,
   linesTitle,
@@ -162,7 +165,7 @@ function Invoice({
         title={linesTitle}
         lines={lines}
         totalMinor={totalMinor}
-        currency={currency}
+        currency={currency} country={country}
         locale={locale}
         totalLabel={totalLabel}
         id={`${id}-lines`}
@@ -173,7 +176,7 @@ function Invoice({
           <div data-slot="invoice-owed-row">
             <dt>{owedLabel}</dt>
             <dd>
-              <Money amountMinor={owedMinor} currency={currency} locale={locale} />
+              <Money amountMinor={owedMinor} currency={currency} country={country} locale={locale} />
             </dd>
           </div>
         </dl>

@@ -8,8 +8,10 @@ type TransactionType = "send" | "receive" | "purchase" | "reward" | "swap"
 interface TransactionReceiptProps extends React.ComponentProps<"div"> {
   type: TransactionType
   amount: string
-  /** The currency's code or unit, written after each amount. Required: there is no default. */
-  currency: string
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   txId: string
   from?: string
   to?: string
@@ -31,6 +33,7 @@ function TransactionReceipt({
   type,
   amount,
   currency: currencyProp,
+  country,
   txId,
   from,
   to,
@@ -41,7 +44,7 @@ function TransactionReceipt({
   className,
   ...props
 }: TransactionReceiptProps) {
-  const currency = requireCurrency(currencyProp, "transaction-receipt")
+  const currency = requireCurrency(currencyProp, "transaction-receipt", "currency", country)
   const d = new Date(timestamp)
   return (
     <div

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Download } from "@/lib/icons"
 
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 const statusStyles = {
@@ -17,7 +18,8 @@ function InvoiceRow({
   id,
   date,
   amount,
-  currency,
+  currency: given,
+  country,
   status,
   onDownload,
   className,
@@ -28,8 +30,10 @@ function InvoiceRow({
   id: string
   date: string
   amount: number
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   status: "paid" | "pending" | "overdue"
   onDownload?: () => void
 } & React.ComponentProps<"div">) {
@@ -47,6 +51,7 @@ function InvoiceRow({
       </div>
     )
 
+  const currency = requireCurrency(given, "invoice-row", "currency", country)
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (

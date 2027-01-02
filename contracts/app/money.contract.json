@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/money",
   "title": "Money",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "node": 3,
   "kind": "primitive",
   "summary": "An amount of money formatted for a locale, from integer minor units and an ISO 4217 code, inside a <data> element whose value is the exact decimal. No default currency and no default locale: the caller passes both.",
@@ -33,8 +33,14 @@
     {
       "name": "currency",
       "type": "string",
-      "required": true,
-      "description": "An ISO 4217 code, three capital letters (\"USD\", \"ZWG\", \"ZAR\", \"KES\"). Required: there is no default. Anything else is refused with a RangeError."
+      "required": false,
+      "description": "An ISO 4217 code, three capital letters (\"USD\", \"ZWG\", \"ZAR\", \"KES\"). Or pass `country`: there is no default. Anything else is refused with a RangeError."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -107,6 +113,14 @@
         "locale": "en-ZW",
         "display": "code"
       }
+    },
+    "by-country": {
+      "props": {
+        "amountMinor": 1250,
+        "country": "ZW",
+        "locale": "en"
+      },
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars."
     }
   },
   "accessibility": {

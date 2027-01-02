@@ -10,8 +10,10 @@ interface VehicleCardProps extends React.ComponentProps<"div"> {
   seats?: number
   rating?: number
   pricePerDay?: string
-  /** The currency's code. Required with `pricePerDay`: there is no default. */
+  /** The currency's code. With `pricePerDay`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   available?: boolean
   driverName?: string
   verified?: boolean
@@ -26,6 +28,7 @@ function VehicleCard({
   rating,
   pricePerDay,
   currency,
+  country,
   available = true,
   driverName,
   verified,
@@ -81,7 +84,7 @@ function VehicleCard({
           {pricePerDay && (
             <div>
               <span className="text-sm font-bold">
-                {pricePerDay} {requireCurrency(currency, "vehicle-card")}
+                {pricePerDay} {requireCurrency(currency, "vehicle-card", "currency", country)}
               </span>
               <span className="text-xs text-muted-foreground"> /day</span>
             </div>

@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils"
 interface GasEstimatorProps extends React.ComponentProps<"div"> {
   /** The estimated fee, in `feeUnit`. */
   estimatedFee: number
-  /** The symbol of what the fee is paid in. Required: there is no default. */
+  /** The symbol of what the fee is paid in. Or pass `country`: there is no default. */
   feeUnit: string
   fiatEquivalent?: string
   /** An ISO 4217 code. Required with `fiatEquivalent`: there is no default. */
   fiatCurrency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   /** Whether this person pays a fixed fee. */
   isStaticPrice?: boolean
   /** The fixed fee, in `feeUnit`. */
@@ -21,6 +23,7 @@ function GasEstimator({
   feeUnit,
   fiatEquivalent,
   fiatCurrency,
+  country,
   isStaticPrice = false,
   staticPrice,
   className,
@@ -43,7 +46,7 @@ function GasEstimator({
         <span className="font-medium tabular-nums">{estimatedFee.toFixed(4)} {unit}</span>
         {fiatEquivalent && (
           <span className="text-xs text-muted-foreground">
-            (~{fiatEquivalent} {requireCurrency(fiatCurrency, "gas-estimator", "fiatCurrency")})
+            (~{fiatEquivalent} {requireCurrency(fiatCurrency, "gas-estimator", "fiatCurrency", country)})
           </span>
         )}
       </div>

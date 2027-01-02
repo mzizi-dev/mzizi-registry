@@ -7,7 +7,7 @@ import { useMziziHarness } from "@/lib/harness"
 
 import * as React from "react"
 import { QrCode, Calendar, MapPin, Ticket, Check, X, ArrowRightLeft } from "@/lib/icons"
-import { formatTicketPrice, requireCurrency } from "@/lib/money"
+import { formatTicketPrice, localeIn, requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 type TicketStatus = "valid" | "used" | "cancelled" | "transferred"
@@ -32,6 +32,8 @@ interface MziziTicketCardProps {
   tierPrice?: string | number
   /** ISO 4217 for numeric ticket prices. Required with a numeric price other than 0: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   /** BCP 47 locale. Omit to keep the runtime's own. */
   locale?: string
   ticketCode?: string
@@ -50,6 +52,7 @@ function MziziTicketCard({
   tierName = "General Admission",
   tierPrice,
   currency,
+  country,
   locale,
   ticketCode,
   status = "valid",
@@ -161,7 +164,7 @@ function MziziTicketCard({
               {typeof tierPrice === "number"
                 ? tierPrice === 0
                   ? "Free"
-                  : formatTicketPrice(tierPrice, requireCurrency(currency, "mzizi-ticket-card"), locale)
+                  : formatTicketPrice(tierPrice, requireCurrency(currency, "mzizi-ticket-card", "currency", country), localeIn(locale, country))
                 : tierPrice}
             </div>
           )}

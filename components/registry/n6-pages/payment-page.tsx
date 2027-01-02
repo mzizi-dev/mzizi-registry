@@ -11,8 +11,10 @@ interface PaymentPageProps {
   step?: PaymentStep
   recipient?: { name: string; avatar?: string; address?: string }
   amount?: number
-  /** The currency's code. Required with `amount`: there is no default. */
+  /** The currency's code. With `amount`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   children?: React.ReactNode
   loading?: boolean
   className?: string
@@ -25,6 +27,7 @@ export function PaymentPage({
   recipient,
   amount,
   currency,
+  country,
   children,
   loading = false,
   className,
@@ -60,7 +63,7 @@ export function PaymentPage({
   const paid = amount
     ? new Intl.NumberFormat(undefined, {
         style: "currency",
-        currency: requireCurrency(currency, "payment-page"),
+        currency: requireCurrency(currency, "payment-page", "currency", country),
       }).format(amount)
     : null
 

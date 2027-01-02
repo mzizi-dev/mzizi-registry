@@ -13,8 +13,10 @@ interface PayoutEntry {
 interface RevenueDashboardWidgetProps extends React.ComponentProps<"div"> {
   totalEarnings: number
   periodLabel?: string
-  /** The currency's code or unit, written after each amount. Required: there is no default. */
-  currency: string
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   platformFee?: number
   creatorShare?: number
   nextPayoutDate?: string
@@ -26,6 +28,7 @@ function RevenueDashboardWidget({
   totalEarnings,
   periodLabel = "This month",
   currency: currencyProp,
+  country,
   platformFee,
   creatorShare,
   nextPayoutDate,
@@ -34,7 +37,7 @@ function RevenueDashboardWidget({
   className,
   ...props
 }: RevenueDashboardWidgetProps) {
-  const currency = requireCurrency(currencyProp, "revenue-dashboard-widget")
+  const currency = requireCurrency(currencyProp, "revenue-dashboard-widget", "currency", country)
   return (
     <div
       data-slot="revenue-dashboard-widget"

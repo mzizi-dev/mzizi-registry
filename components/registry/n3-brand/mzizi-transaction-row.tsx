@@ -48,8 +48,10 @@ interface MziziTransactionRowProps {
   loading?: boolean
   type: TransactionType
   amount: number
-  /** The currency's code or unit, written after each amount. Required: there is no default. */
-  currency: string
+  /** The currency's code or unit, written after each amount. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   counterparty?: string
   description?: string
   status?: TransactionStatus
@@ -63,6 +65,7 @@ function MziziTransactionRow({
   type,
   amount,
   currency,
+  country,
   counterparty,
   description,
   status = "completed",
@@ -154,7 +157,7 @@ function MziziTransactionRow({
       </div>
       <span className={cn("text-sm font-semibold tabular-nums")} style={{ color: tc.color }}>
         {tc.sign}
-        {amount.toLocaleString()} {requireCurrency(currency, "mzizi-transaction-row")}
+        {amount.toLocaleString()} {requireCurrency(currency, "mzizi-transaction-row", "currency", country)}
       </span>
     </div>
   )

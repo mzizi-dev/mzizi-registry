@@ -1,12 +1,14 @@
 import * as React from "react"
 
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 
 function ProductCard({
   title,
   image,
   price,
-  currency,
+  currency: given,
+  country,
   originalPrice,
   badge,
   className,
@@ -15,11 +17,14 @@ function ProductCard({
   title: string
   image: string
   price: number
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   originalPrice?: number
   badge?: string
 } & React.ComponentProps<"div">) {
+  const currency = requireCurrency(given, "mzizi-product-card", "currency", country)
   const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency })
 
   return (

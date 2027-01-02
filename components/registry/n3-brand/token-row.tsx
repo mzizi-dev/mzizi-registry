@@ -11,6 +11,8 @@ interface TokenRowProps {
   value?: number
   /** An ISO 4217 code. Required with `value`: there is no default. */
   valueCurrency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   change?: number
   onClick?: () => void
   className?: string
@@ -23,6 +25,7 @@ export function TokenRow({
   balance,
   value,
   valueCurrency,
+  country,
   change,
   onClick,
   className,
@@ -56,7 +59,7 @@ export function TokenRow({
           <p className="text-xs text-muted-foreground tabular-nums">
             {new Intl.NumberFormat(undefined, {
               style: "currency",
-              currency: requireCurrency(valueCurrency, "token-row", "valueCurrency"),
+              currency: requireCurrency(valueCurrency, "token-row", "valueCurrency", country),
             }).format(value)}
           </p>
         )}

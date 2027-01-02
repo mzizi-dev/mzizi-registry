@@ -113,8 +113,14 @@
     {
       "name": "currency",
       "type": "string",
-      "required": true,
-      "description": "An ISO 4217 code for every amount. Required: there is no default."
+      "required": false,
+      "description": "An ISO 4217 code for every amount. Or pass `country`: there is no default."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "description": "The country the amount is priced in, as ISO 3166's two letters (\"ZW\", where prices are US dollars). It says the currency where there is none, and the country of a locale that names none. Never the reader's own."
     },
     {
       "name": "locale",
@@ -364,6 +370,26 @@
         "owedLabel": "Yasara",
         "currency": "USD",
         "locale": "sn-ZW"
+      }
+    },
+    "by-country": {
+      "description": "Priced in Zimbabwe, with no currency passed: US dollars.",
+      "props": {
+        "title": "Invoice",
+        "number": "8",
+        "state": "uncollectible",
+        "date": "2026-12-01",
+        "dateText": "1 December 2026",
+        "from": {
+          "name": "A"
+        },
+        "to": {
+          "name": "B"
+        },
+        "lines": [],
+        "totalMinor": 100,
+        "country": "ZW",
+        "locale": "en"
       }
     }
   },

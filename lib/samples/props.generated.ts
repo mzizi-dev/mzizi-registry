@@ -1127,7 +1127,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "locale",
@@ -1279,7 +1284,7 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "price",
-      "type": "{ amountMinor: number; currency: string } | null",
+      "type": "{ amountMinor: number; currency?: string; country?: string } | null",
       "required": false
     },
     {
@@ -2589,7 +2594,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "quantity",
@@ -3932,7 +3942,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "onCurrencyChange",
@@ -5181,7 +5196,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "buyerName",
@@ -5309,7 +5329,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "discount",
@@ -5482,6 +5507,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "fiatCurrency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -5932,7 +5962,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "locale",
@@ -6024,7 +6059,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "status",
@@ -7425,7 +7465,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "fiatEquivalent",
@@ -9509,6 +9554,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "type",
       "type": "\"full-time\" | \"part-time\" | \"contract\" | \"gig\" | \"internship\"",
       "required": false
@@ -9723,6 +9773,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -10275,7 +10330,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "sellerName",
@@ -10460,7 +10520,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "intentMandateId",
@@ -10517,7 +10582,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "paymentMethod",
@@ -10982,7 +11052,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "originalPrice",
@@ -11515,6 +11590,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "locale",
       "type": "string",
       "required": false
@@ -11790,6 +11870,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "departureTime",
       "type": "string",
       "required": false
@@ -11828,6 +11913,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -12529,6 +12619,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "locale",
       "type": "string",
       "required": false
@@ -12654,7 +12749,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "counterparty",
@@ -13508,7 +13608,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "locale",
@@ -13720,6 +13825,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "loading",
       "type": "boolean",
       "required": false
@@ -13796,7 +13906,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "locale",
@@ -13946,7 +14061,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "locale",
@@ -14118,7 +14238,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "originalAmount",
@@ -14711,7 +14836,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "platformFee",
@@ -14838,6 +14968,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -15030,7 +15165,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "fee",
@@ -15606,7 +15746,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "participants",
@@ -15921,6 +16066,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -16384,6 +16534,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "name": "fiatCurrency",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     }
   ],
   "token-row": [
@@ -16414,6 +16569,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "valueCurrency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -16461,7 +16621,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     {
       "name": "currency",
       "type": "string",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false
     },
     {
       "name": "txId",
@@ -16689,6 +16854,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
     },
     {
       "name": "currency",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "country",
       "type": "string",
       "required": false
     },
@@ -16949,6 +17119,11 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
       "required": false
     },
     {
+      "name": "country",
+      "type": "string",
+      "required": false
+    },
+    {
       "name": "address",
       "type": "string",
       "required": false
@@ -16989,7 +17164,12 @@ export const COMPONENT_PROPS: Record<string, PropInfo[]> = {
   "wallet-page": [
     {
       "name": "balance",
-      "type": "{ amount: number; currency: string; change?: number }",
+      "type": "{ amount: number; currency?: string; change?: number }",
+      "required": false
+    },
+    {
+      "name": "country",
+      "type": "string",
       "required": false
     },
     {

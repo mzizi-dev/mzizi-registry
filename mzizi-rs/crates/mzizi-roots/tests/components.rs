@@ -503,10 +503,16 @@ fn money_cases() -> Vec<Case> {
         .iter()
         .map(|(state, body)| {
             let p = &body["props"];
-            let currency = money::Currency::parse(p["currency"].as_str().unwrap()).unwrap();
+            // A Rust app says the country itself: `app_money` takes a currency and a locale.
+            let country = p["country"].as_str().unwrap_or_default();
+            let currency = p["currency"]
+                .as_str()
+                .and_then(money::Currency::parse)
+                .or_else(|| money::Currency::of_country(country))
+                .unwrap();
             let html = app_money::render(&app_money::RenderProps {
                 money: money::Money::new(p["amountMinor"].as_i64().unwrap(), currency),
-                locale: p["locale"].as_str().unwrap().to_owned(),
+                locale: money::locale_in(p["locale"].as_str().unwrap(), country),
                 display: match p["display"].as_str() {
                     Some("code") => money::CurrencyDisplay::Code,
                     _ => money::CurrencyDisplay::Symbol,

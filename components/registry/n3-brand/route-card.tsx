@@ -22,8 +22,10 @@ interface RouteCardProps extends React.ComponentProps<"div"> {
   duration: number
   /** Fare amount */
   fare?: string
-  /** The currency's code. Required with `fare`: there is no default. */
+  /** The currency's code. With `fare`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   /** Number of stops */
   stopCount?: number
   /** Departure frequency */
@@ -54,6 +56,7 @@ function RouteCard({
   duration,
   fare,
   currency,
+  country,
   stopCount,
   frequency,
   className,
@@ -105,7 +108,7 @@ function RouteCard({
           <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
             {fare && (
               <span className="font-medium text-foreground">
-                {fare} {requireCurrency(currency, "route-card")}
+                {fare} {requireCurrency(currency, "route-card", "currency", country)}
               </span>
             )}
             {frequency && <span>Every {frequency}</span>}

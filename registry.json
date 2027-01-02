@@ -3642,7 +3642,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "cart-item",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Cart Item",
       "type": "registry:ui"
     },
@@ -10052,7 +10055,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "invoice-row",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Invoice Row",
       "type": "registry:ui"
     },
@@ -15847,7 +15853,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-locale",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-tokens"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Mzizi Locale",
       "type": "registry:lib"
     },
@@ -16516,7 +16525,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-listing-card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Offer Card",
       "type": "registry:ui"
@@ -16885,7 +16895,8 @@
       "name": "mzizi-payment-mandate-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Payment Mandate Card",
       "type": "registry:ui"
@@ -16950,7 +16961,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Payment Summary",
       "type": "registry:ui"
@@ -17463,7 +17475,7 @@
         "variants": ["default", "compact", "grid", "list-row"]
       },
       "name": "mzizi-product-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Mzizi Product Card",
       "type": "registry:ui"
     },
@@ -21642,6 +21654,7 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-money",
         "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/money",
         "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Order Summary",
@@ -22457,7 +22470,7 @@
         "variants": ["default"]
       },
       "name": "price-display",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Price Display",
       "type": "registry:ui"
     },

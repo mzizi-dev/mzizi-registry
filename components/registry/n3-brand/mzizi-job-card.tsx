@@ -23,8 +23,10 @@ interface MziziJobCardProps {
   location?: string
   remote?: boolean
   salary?: string
-  /** The currency's code. Required with `salary`: there is no default. */
+  /** The currency's code. With `salary`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   type?: "full-time" | "part-time" | "contract" | "gig" | "internship"
   skills?: string[]
   postedAt?: string
@@ -45,6 +47,7 @@ export function MziziJobCard({
   remote,
   salary,
   currency,
+  country,
   type,
   skills = [],
   postedAt,
@@ -145,7 +148,7 @@ export function MziziJobCard({
           <span className="font-medium text-foreground">
             {new Intl.NumberFormat(undefined, {
               style: "currency",
-              currency: requireCurrency(currency, "mzizi-job-card"),
+              currency: requireCurrency(currency, "mzizi-job-card", "currency", country),
             }).format(Number(salary) || 0)}
           </span>
         )}

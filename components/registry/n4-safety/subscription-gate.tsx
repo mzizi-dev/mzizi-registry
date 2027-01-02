@@ -9,8 +9,10 @@ interface SubscriptionGateProps extends React.ComponentProps<"div"> {
   description?: string
   tierName?: string
   price?: string
-  /** The currency's code. Required with `price`: there is no default. */
+  /** The currency's code. With `price`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   period?: string
   features?: string[]
   onSubscribe?: () => void
@@ -23,6 +25,7 @@ function SubscriptionGate({
   tierName,
   price,
   currency,
+  country,
   period = "month",
   features,
   onSubscribe,
@@ -74,7 +77,7 @@ function SubscriptionGate({
             <span className="text-2xl font-bold">{price}</span>
             <span className="text-sm text-muted-foreground">
               {" "}
-              {requireCurrency(currency, "subscription-gate")}/{period}
+              {requireCurrency(currency, "subscription-gate", "currency", country)}/{period}
             </span>
           </div>
         )}

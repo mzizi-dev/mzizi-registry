@@ -18,6 +18,8 @@ interface WalletCardProps extends React.ComponentProps<"div"> {
   fiatValue?: number
   /** An ISO 4217 code. Required with `fiatValue`: there is no default. */
   fiatCurrency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   address?: string
 }
 
@@ -59,6 +61,7 @@ function WalletCard({
   balance,
   fiatValue,
   fiatCurrency,
+  country,
   address,
   className,
   ...props
@@ -86,7 +89,7 @@ function WalletCard({
         </div>
         {fiatValue !== undefined && (
           <div className="mt-0.5 text-sm opacity-70">
-            ≈ {requireCurrency(fiatCurrency, "wallet-card", "fiatCurrency")}{" "}
+            ≈ {requireCurrency(fiatCurrency, "wallet-card", "fiatCurrency", country)}{" "}
             {fiatValue.toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </div>
         )}

@@ -69,7 +69,7 @@ Every format that exists is tested against the contract, here:
 | `app/empty-state`            | EmptyState           | N2   | 1.1.0   | `app-empty-state`           | `app-empty-state` (contract)         | —                                      |
 | `app/brand-mark`             | BrandMark            | N3   | 1.6.0   | `app-brand-mark`            | `app-brand-mark` (contract)          | `app-brand-mark` (contract)            |
 | `app/data-table`             | DataTable            | N2   | 1.2.1   | `app-data-table`            | `app-data-table` (contract)          | —                                      |
-| `app/plan-summary`           | PlanSummary          | N3   | 1.0.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                                      |
+| `app/plan-summary`           | PlanSummary          | N3   | 1.1.0   | `app-plan-summary`          | `app-plan-summary` (contract)        | —                                      |
 | `app/tier-status`            | TierStatus           | N3   | 1.2.0   | `app-tier-status`           | `app-tier-status` (contract)         | —                                      |
 | `app/confirm-action`         | ConfirmAction        | N2   | 1.0.0   | `app-confirm-action`        | `app-confirm-action` (contract)      | —                                      |
 | `app/filter-bar`             | FilterBar            | N2   | 1.1.0   | `app-filter-bar`            | `app-filter-bar` (contract)          | —                                      |
@@ -91,7 +91,7 @@ Every format that exists is tested against the contract, here:
 | `app/input`                  | Input                | N2   | 1.0.0   | `app-input`                 | `app-input` (contract)               | —                                      |
 | `app/label`                  | Label                | N2   | 1.0.0   | `app-label`                 | `app-label` (contract)               | —                                      |
 | `app/skeleton`               | Skeleton             | N2   | 1.0.0   | `app-skeleton`              | `app-skeleton` (contract)            | —                                      |
-| `app/money`                  | Money                | N3   | 1.0.1   | `app-money`                 | `app-money` (contract)               | `app-money` (contract)                 |
+| `app/money`                  | Money                | N3   | 1.1.0   | `app-money`                 | `app-money` (contract)               | `app-money` (contract)                 |
 | `app/profile-card`           | ProfileCard          | N3   | 1.0.0   | `mzizi-profile-card`        | —                                    | `mzizi-profile-card` (contract)        |
 | `app/profile-tabs`           | ProfileTabs          | N3   | 1.0.0   | `mzizi-profile-tabs`        | —                                    | `mzizi-profile-tabs` (contract)        |
 | `app/profile-page`           | ProfilePage          | N6   | 1.1.0   | `mzizi-profile-page-layout` | —                                    | `mzizi-profile-page-layout` (contract) |
@@ -183,24 +183,24 @@ Each registry primitive's one contract, for its `.astro`, `.tsx` and `.rs`. Wher
 | `ui/address-share-card`    | AddressShareCard      | N3   | 1.1.0   | `address-share-card`      | `address-share-card` (contract)      | —                                    |
 | `ui/mzizi-trust-meter`     | MziziTrustMeter       | N3   | 2.2.0   | `mzizi-trust-meter`       | `mzizi-trust-meter` (contract)       | —                                    |
 | `ui/mzizi-verified-badge`  | MziziVerifiedBadge    | N3   | 1.2.0   | `mzizi-verified-badge`    | `mzizi-verified-badge` (contract)    | `mzizi-verified-badge` (contract)    |
-| `ui/order-summary`         | OrderSummary          | N3   | 1.0.1   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
+| `ui/order-summary`         | OrderSummary          | N3   | 1.1.0   | `order-summary`           | `order-summary` (contract)           | `order-summary` (contract)           |
 | `ui/payment-method-picker` | PaymentMethodPicker   | N3   | 1.0.0   | `payment-method-picker`   | `payment-method-picker` (contract)   | `payment-method-picker` (contract)   |
 | `ui/map-zoom`              | MapZoomControls       | N3   | 1.0.0   | `map-zoom`                | `map-zoom` (contract)                | `map-zoom` (contract)                |
 | `ui/timeline-scrubber`     | TimelineScrubber      | N3   | 1.0.0   | `mzizi-timeline-scrubber` | `mzizi-timeline-scrubber` (contract) | `mzizi-timeline-scrubber` (contract) |
 | `ui/map-sheet`             | MapSheet              | N3   | 1.0.0   | `mzizi-map-sheet`         | `mzizi-map-sheet` (contract)         | `mzizi-map-sheet` (contract)         |
 | `ui/payment-status`        | PaymentStatus         | N3   | 1.0.0   | `payment-status`          | `payment-status` (contract)          | `payment-status` (contract)          |
-| `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.0.1   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
+| `ui/payment-receipt`       | PaymentReceipt        | N3   | 1.1.0   | `payment-receipt`         | `payment-receipt` (contract)         | `payment-receipt` (contract)         |
 | `ui/payment-method-card`   | PaymentMethodCard     | N3   | 1.0.0   | `payment-method-card`     | `payment-method-card` (contract)     | `payment-method-card` (contract)     |
 | `ui/subscription-status`   | SubscriptionStatus    | N3   | 1.0.0   | `subscription-status`     | `subscription-status` (contract)     | `subscription-status` (contract)     |
 | `ui/invoice`               | Invoice               | N3   | 1.0.0   | `invoice`                 | `invoice` (contract)                 | `invoice` (contract)                 |
 | `ui/plan-picker`           | PlanPicker            | N3   | 1.0.0   | `plan-picker`             | `plan-picker` (contract)             | `plan-picker` (contract)             |
 | `ui/usage-meter`           | UsageMeter            | N3   | 1.0.0   | `usage-meter`             | `usage-meter` (contract)             | `usage-meter` (contract)             |
-| `ui/registration-card`     | RegistrationCard      | N3   | 1.0.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
-| `ui/rsvp-button`           | RsvpButton            | N3   | 1.0.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
-| `ui/ticket-card`           | TicketCard            | N3   | 1.0.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |
+| `ui/registration-card`     | RegistrationCard      | N3   | 1.1.0   | `mzizi-registration-card` | —                                    | `mzizi-registration-card` (contract) |
+| `ui/rsvp-button`           | RsvpButton            | N3   | 1.1.0   | `mzizi-rsvp-button`       | —                                    | `mzizi-rsvp-button` (contract)       |
+| `ui/ticket-card`           | TicketCard            | N3   | 1.1.0   | `mzizi-ticket-card`       | —                                    | `mzizi-ticket-card` (contract)       |
 | `ui/programme-item`        | ProgrammeItem         | N3   | 1.0.0   | `mzizi-programme-item`    | —                                    | `mzizi-programme-item` (contract)    |
 | `ui/place-card`            | PlaceCard             | N3   | 1.0.0   | `mzizi-place-card`        | —                                    | `mzizi-place-card` (contract)        |
-| `ui/listing-card`          | ListingCard           | N3   | 1.0.0   | `mzizi-listing-card`      | —                                    | `mzizi-listing-card` (contract)      |
+| `ui/listing-card`          | ListingCard           | N3   | 1.1.0   | `mzizi-listing-card`      | —                                    | `mzizi-listing-card` (contract)      |
 | `ui/group-card`            | GroupCard             | N3   | 1.0.0   | `mzizi-group-card`        | —                                    | `mzizi-group-card` (contract)        |
 | `ui/review-card`           | ReviewCard            | N3   | 1.0.0   | `mzizi-review-card`       | —                                    | `mzizi-review-card` (contract)       |
 | `ui/content-composer`      | ContentComposer       | N3   | 1.0.0   | `mzizi-content-composer`  | —                                    | `mzizi-content-composer` (contract)  |
